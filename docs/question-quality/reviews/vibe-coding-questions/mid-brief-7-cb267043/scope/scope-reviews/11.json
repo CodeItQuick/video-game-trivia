@@ -1,0 +1,100 @@
+{
+  "questionKey": "LvjMiYFb5e1K",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students without programming experience.",
+      "inEvidence": "\"Learners without programming knowledge\", 50 learners in one study and 36 non-major students in another.",
+      "standing": "match",
+      "explanation": "The applicants are the same type of learner.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The students build small tools with ChatGPT in a course, after a short exercise.",
+      "inEvidence": "Learners who developed software with ChatGPT, with a computational thinking score as the predictor.",
+      "standing": "match",
+      "explanation": "The tool and the work agree. The short exercise about a loan is an example of a check of the ability \"to break a task into parts\", although the study used a score and not this exercise.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Who will succeed at building a tool.",
+      "inEvidence": "\"Who could develop software with ChatGPT\".",
+      "standing": "match",
+      "explanation": "Success at a build with the model is the predicted result in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A better division of a task into steps points to more success.",
+      "inEvidence": "The ability to break a task into parts \"predicts success\".",
+      "standing": "match",
+      "explanation": "The exercise measures the predictor. The exercises on clear text and on AI use measure communication skill and AI familiarity, which did not predict success.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question does not mention the small studies or technical expertise.",
+      "inEvidence": "The authors call the 2023 experiment limited, and technical expertise predicted success in the 2025 study.",
+      "standing": "match",
+      "explanation": "No applicant has programming experience, so this expertise cannot separate them. The limits do not make one of the other three exercises a better choice.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The exercise is used \"to estimate\" who will succeed.",
+      "inEvidence": "Grade moderate, \"predicts\" and \"predicted\".",
+      "standing": "match",
+      "explanation": "An estimate is not a guarantee, and this agrees with a moderate prediction.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2023 experiment with ChatGPT of that year ..., a 2024 quasi-experiment with 50 learners and ChatGPT, and a 2025 study of 36 non-major students\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The exercise helps to estimate success.",
+      "inEvidence": "A score that predicted success.",
+      "severity": "none",
+      "explanation": "The question uses the ability as a predictor. It does not say that training in it creates success.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The exercise supports a selection of five persons from 20.",
+      "inEvidence": "A prediction over groups of learners.",
+      "severity": "none",
+      "explanation": "The word \"estimate\" keeps the result for each student uncertain, and the question asks only which exercise estimates best.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "An estimate of future success.",
+      "inEvidence": "A predictor of success.",
+      "severity": "none",
+      "explanation": "The question does not say that a student with good steps always builds a tool.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The course did not start, and no build failed.",
+      "inEvidence": "Studies of learners.",
+      "severity": "none",
+      "explanation": "The question does not explain why a system failed a task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students without experience who use ChatGPT.",
+      "inEvidence": "Students and learners who used ChatGPT.",
+      "severity": "none",
+      "explanation": "The question names the same product and the same type of person, and it makes no statement about professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

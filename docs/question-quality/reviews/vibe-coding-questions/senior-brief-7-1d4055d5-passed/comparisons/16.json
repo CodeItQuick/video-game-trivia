@@ -1,0 +1,18 @@
+{
+  "questionKey": "pz1bCgwSY0+w",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both say that correct results on short tasks do not show reliability on a long chain of dependent calculations. The reviewer adds the mechanism, that an early error spoils later results, and this does not change the concept.",
+  "flags": [
+    {
+      "kind": "different-type",
+      "explanation": "The setup gives a start state (ten correct sheets), a change (one model with 30 calculations) and a condition (no calculation is harder). The question then asks \"How reliable do you expect the results of the whole model to be\", and the answers are results: less, as or more reliable. The player says what happens next, and does not say where an idea stops.",
+      "suggestedFix": "Change the assessment type to prediction, and start the objective with the verb \"Predict\"."
+    },
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup says that \"Each calculation uses the result of an earlier one\", and the key repeats this as \"a long chain\". General reasoning about errors that add up gives the answer without knowledge of AI agents.",
+      "suggestedFix": "Remove the word \"chain\" from the key and ask for a consequence that needs knowledge of agents, such as which check of the whole model the ten sheets do not replace."
+    }
+  ]
+}

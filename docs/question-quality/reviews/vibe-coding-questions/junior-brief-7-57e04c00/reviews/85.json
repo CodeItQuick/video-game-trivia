@@ -1,0 +1,39 @@
+{
+  "questionKey": "POpELoLoZ00S",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A teacher forces students to plan because good students planned more. Which extra fact gives the strongest reason to doubt that forced plans help the weak students?",
+  "inferredObjective": "The player can tell a correlation from a cause and can recognize a third factor that explains both planning and success.",
+  "givenInformation": [
+    "The study compared successful and struggling students who used an AI coding assistant",
+    "The successful students planned more before they prompted",
+    "The teacher now requires a plan and expects that the struggling students improve"
+  ],
+  "explanationOnly": [
+    "Prior experience is a confounding factor: it can cause both the plan and the success"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "If experienced students plan more, experience can explain the success and the plan can be only a sign of it. A forced plan gives a struggling student no experience.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Programming experience helps a student to succeed with an AI coding assistant.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The study observed the students and did not assign the plans at random.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The player looks for a counterexample to the link between planning and success.", "answer": "D", "removedByText": true, "resolvedBy": "The setup says that successful students planned \"more\", so a few planners among the struggling students are already expected." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Experience is a rival explanation for the whole result, so the plan possibly has no effect of its own.", "assumptions": ["Experience contributes to success"], "contradictsScenario": false, "standing": "defensible", "reason": "It attacks the step from \"successful students plan\" to \"a plan makes students successful\", on which the teacher depends.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Perhaps the smaller number of prompts, and not the plan, led to success.", "assumptions": ["The number of prompts affects success independently of the plan"], "contradictsScenario": false, "standing": "wrong", "reason": "Fewer prompts are a natural result of a plan. That is a way in which the plan can work, so the expectation survives.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A result from one tool possibly does not hold for another tool.", "assumptions": ["The teacher's class uses a different assistant"], "contradictsScenario": false, "standing": "wrong", "reason": "One common tool removes a difference between the groups, which makes the comparison in the study stronger.", "resolvedBy": "" },
+    { "answer": "D", "argument": "These students planned and still struggled, so a plan is not enough.", "assumptions": ["The few cases represent most struggling students"], "contradictsScenario": false, "standing": "wrong", "reason": "A few exceptions fit a real average benefit. They reduce the expectation much less than a rival cause for the entire pattern.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most", "decidedBy": "How much of the inference from the study to the teacher's expectation the fact removes", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

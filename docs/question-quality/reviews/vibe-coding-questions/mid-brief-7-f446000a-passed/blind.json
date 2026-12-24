@@ -1,0 +1,31 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798137709433",
+  "questions": [
+    {
+      "position": 43,
+      "questionKey": "Ueec2r1YSNqg",
+      "setup": "Four product teams of your company each vibe coded an app. In each team, the AI tool generated all screens in a few days, and users liked them. Each app also had to use the customer and order systems of the company. Each app needed months to reach production. Your team now plans its own vibe-coded app.",
+      "question": "Which property of your app is the best reason to expect a shorter way to production?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It has fewer screens than the apps of the four teams"
+        },
+        {
+          "label": "B",
+          "text": "It gets its screens from a newer and stronger AI model"
+        },
+        {
+          "label": "C",
+          "text": "It has a clickable prototype that its future users already approved"
+        },
+        {
+          "label": "D",
+          "text": "It works without the other systems of the company"
+        }
+      ]
+    }
+  ]
+}

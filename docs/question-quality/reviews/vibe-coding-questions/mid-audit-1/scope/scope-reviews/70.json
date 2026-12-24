@@ -1,0 +1,100 @@
+{
+  "questionKey": "qu/INyLvhVfQ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The best model on 392 backend tasks of BaxBench.",
+      "inEvidence": "\"BaxBench, 392 backend tasks in 2025 with OpenAI o1 best\".",
+      "standing": "match",
+      "explanation": "The benchmark, the number of tasks, the year and the best model as the subject all agree.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Backend tasks \"across several web frameworks\".",
+      "inEvidence": "Generated backends in frameworks that range from minimal to convention-heavy.",
+      "standing": "match",
+      "explanation": "The claim compares frameworks, so a spread of tasks across several of them is consistent with it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How often the model was correct.",
+      "inEvidence": "\"62 percent correct\".",
+      "standing": "match",
+      "explanation": "The measure is correctness in both. The figure comes from the boundary and not from the main sentence of the claim, which is about differences between frameworks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A level of about 60 percent, with no comparison.",
+      "inEvidence": "A level of 62 percent.",
+      "standing": "match",
+      "explanation": "The question states one score, so there is no effect that can point the wrong way.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup gives the year and the benchmark.",
+      "inEvidence": "The score is for one benchmark in 2025, and exploit rates are kept apart.",
+      "standing": "match",
+      "explanation": "The year and the name limit the score. The question says \"correct\" and does not say \"secure\", so it makes no statement about exploits.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"About 60 percent\".",
+      "inEvidence": "62 percent, with a moderate grade.",
+      "standing": "match",
+      "explanation": "\"About\" covers the rounding, and the other options are far from 62 percent.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"BaxBench, 392 backend tasks in 2025 with OpenAI o1 best at 62 percent correct\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A score only.",
+      "inEvidence": "A score on a fixed set of tasks.",
+      "severity": "none",
+      "explanation": "The question does not say why the model failed the other tasks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The share of tasks that one model solved.",
+      "inEvidence": "The same share for the same model.",
+      "severity": "none",
+      "explanation": "The rate stays a rate and is not applied to one backend.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"How often\", answered with a percentage.",
+      "inEvidence": "62 percent correct.",
+      "severity": "none",
+      "explanation": "The answer keeps the frequency and does not turn it into \"always\" or \"never\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task is described.",
+      "inEvidence": "A total across 392 tasks.",
+      "severity": "none",
+      "explanation": "The question asks for the total and does not explain one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The best model on BaxBench in 2025.",
+      "inEvidence": "OpenAI o1 on BaxBench in 2025.",
+      "severity": "none",
+      "explanation": "\"The best model\" limits the score to one model, and the setup limits it to one benchmark.",
+      "suggestedFix": ""
+    }
+  ]
+}

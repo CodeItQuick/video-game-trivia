@@ -1,0 +1,97 @@
+{
+  "questionKey": "ExBQQDFaonh4",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two-player board games that an AI model generates from written rules.",
+      "inEvidence": "3,330 generated projects from 14 LLMs, 97 games in 11 genres, and board games in Boardwalk.",
+      "standing": "match",
+      "explanation": "Generated games are the studied artifacts, and one of the sources covers board games directly.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The games are compared with their written rules by a check that makes moves.",
+      "inEvidence": "Generated projects compared with a specification, apart from whether they execute.",
+      "standing": "match",
+      "explanation": "The written rules have the role of the specification. The limit of one check for each game is a detail of the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Games that break their rules, found at a win or a draw.",
+      "inEvidence": "\"game rules and ending conditions are the hardest parts\"",
+      "standing": "match",
+      "explanation": "A win or a draw is an ending condition. The measure is agreement with the rules and not only execution.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The end of a game is the place where a check finds the most.",
+      "inEvidence": "Ending conditions are among the hardest parts for the models.",
+      "standing": "match",
+      "explanation": "A part that models get wrong more often gives a check more to find. A situation near the end also exercises the move rules, so it covers both hard parts of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No model and no error rate are given.",
+      "inEvidence": "LLMs of 2025 and 2026, with rates that belong to single benchmarks.",
+      "standing": "match",
+      "explanation": "The choice of the situation does not depend on one model or on a rate such as 55.6 percent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which situation do you load in the check?\", with the aim to find games that break their rules.",
+      "inEvidence": "Moderate grade, with a comparison of the parts of a game.",
+      "standing": "match",
+      "explanation": "The question asks for the best use of one check. It does not promise that the check finds each fault.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "\"Spec2Game, 14 LLMs and 3,330 generated projects in 2026. GameXpert-Bench, 97 games across 11 genres\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause of the broken rules is given.",
+      "inEvidence": "Scores that differ between the parts of a game.",
+      "severity": "none",
+      "explanation": "The question selects a place to test and does not explain why models fail there.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One check for each game of a weekly series.",
+      "inEvidence": "Differences across many games.",
+      "severity": "none",
+      "explanation": "The same check runs over many games, so the player uses the group result as a group result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The player wants to find faulty games.",
+      "inEvidence": "Generated games are \"often\" not what was asked for.",
+      "severity": "none",
+      "explanation": "The question does not say that each game fails at its end. The check decides that.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed game is in the setup.",
+      "inEvidence": "Benchmark differences between parts of a game.",
+      "severity": "none",
+      "explanation": "The benchmark result guides where to look and is not used to explain one fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"an AI model\" that generates board games.",
+      "inEvidence": "14 LLMs in one source, and coding agents and Claude 3.7 Sonnet in the others.",
+      "severity": "none",
+      "explanation": "The evidence spans many models and genres, and the board games of the setup are inside it.",
+      "suggestedFix": ""
+    }
+  ]
+}

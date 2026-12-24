@@ -1,0 +1,57 @@
+{
+  "questionKey": "3FH9mIMKK2Qt",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Six models wrote infrastructure-as-code templates for 153 cases. Which share of the templates deployed without a correction?",
+  "inferredObjective": "The player remembers the first-attempt deployment rate that one benchmark reported for generated infrastructure code.",
+  "givenInformation": [
+    "Six LLMs wrote the templates in 2025.",
+    "There were 153 scenarios.",
+    "A cloud infrastructure template is a configuration file that deploys an app."
+  ],
+  "explanationOnly": ["The number of models and the number of scenarios."],
+  "selectedAnswer": "A",
+  "selectedReason": "I recall a 2025 benchmark of this size with first-attempt deployment rates between about 20 and 30 percent. Templates are often valid in syntax and then fail on real cloud constraints.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The rate was near 25 percent for these models and scenarios.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The published first-attempt rate, or the difficulty of the scenarios and the names of the models." },
+    { "text": "Deployable means that the cloud provider accepted the template and created the resources, not that the syntax was valid.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A definition of deployable in the setup." }
+  ],
+  "otherReadings": [
+    { "reading": "Deployable means that the template passes a syntax or schema validation.", "answer": "B", "removedByText": false, "resolvedBy": "Say that each template was deployed to a real cloud account." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Real deployment needs correct permissions, regions, names and dependencies, and a model without feedback misses one of them in most cases.", "assumptions": ["The scenarios are realistic and the deployment is real."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the first-attempt rate that I recall for a benchmark of this description.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Strong 2025 models write common templates well, and many scenarios are standard web apps.", "assumptions": ["The scenarios are simple."], "contradictsScenario": false, "standing": "edge-case", "reason": "Simple single-resource cases can give this rate, but the setup does not say that the cases are simple.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Every template needs account-specific values that the model cannot know.", "assumptions": ["The scenarios omit those values."], "contradictsScenario": false, "standing": "edge-case", "reason": "Many templates use parameters or defaults, so a part of them deploys.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Templates are declarative and well documented, so models saw many correct examples.", "assumptions": ["Good syntax is enough for a deployment."], "contradictsScenario": false, "standing": "wrong", "reason": "A person who deploys infrastructure knows that valid syntax often fails on quotas, permissions and dependencies.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["deployable"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "\"How often was a template deployable\" asks for a measured rate, and the setup gives no fact that leads to it. A skilled cloud engineer cannot choose between \"About a quarter\" and \"About two thirds\" without the paper.",
+      "recommendation": "Give the rate in the setup, and ask for the process that the rate calls for."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Deployable\" is not defined. A schema validation and a real deployment to a cloud account give very different rates.",
+      "recommendation": "Say that a template counted only when it deployed to a real account."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The question tests the memory of one percentage for six unnamed models of 2025. No decision about templates, reviews or deployment checks is asked.",
+      "recommendation": "Test the decision that follows from a low first-attempt rate, and move the rate out of the answers."
+    }
+  ],
+  "verdict": "replace"
+}

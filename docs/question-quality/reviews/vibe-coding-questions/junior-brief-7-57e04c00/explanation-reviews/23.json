@@ -1,0 +1,15 @@
+{
+  "explanationKey": "5VmbdP7pQJZi",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A search for the first wrong value is that work\" supports the marked rule to find the line where a value becomes wrong. No sentence supports another rule.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The explanation covers the displayed rules: \"An explanation from the tool, a better request and three new versions\". The study details are support for the answer and are not presented as the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It defines debugging as the work where \"a person finds where and why the code goes wrong\" and then ties the marked rule to that definition.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who let the tool explain the fault reads that this explanation can help with the task, but \"The student still does not look for the fault\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The observation is that novices \"returned the wrong code and asked for a fix\". The last sentence, \"The studies did not test this rule\", marks the rule as a conclusion of the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the population (novices), the years 2024 and 2025, the tools ChatGPT and GPT-4o, and the condition that the tool could not solve the task directly. The exact sample sizes do not change how a teacher uses the rule.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns that help from the tool can move the task forward while the student gets no debugging practice, so the student must do the search for the fault.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the beginners, the task that the tool cannot solve, the returned code and the goal of the teacher. The explanation adds only a definition and findings.", "suggestedFix": "" }
+  ]
+}

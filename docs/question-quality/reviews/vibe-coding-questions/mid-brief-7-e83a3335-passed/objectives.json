@@ -1,0 +1,190 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 9,
+      "questionKey": "8w0SmQfcPumE",
+      "setup": "A professional developer and a colleague who cannot code each vibe coded a tool for your company. They describe the strengths and the weaknesses of their tools in nearly the same words. Your manager therefore plans the same short review for both tools.",
+      "question": "Which difference between the two builders does this review plan most likely ignore?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Their ability to find faults in their tool"
+        },
+        {
+          "label": "B",
+          "text": "Their trust in the output of the AI"
+        },
+        {
+          "label": "C",
+          "text": "Their standards for the quality of software"
+        },
+        {
+          "label": "D",
+          "text": "Their openness about faults in their tool"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a similar view of software quality from a similar ability to check the software.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "what vibe coding is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that similar self-assessments do not show similar skill in checking generated software, so the tool of a non-coder needs a deeper review.",
+        "selectedReason": "Coding skill is the stated difference, and it decides who can detect a hidden fault. Similar words can hide faults that the non-coder never noticed, and a short review does not find them either.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 44,
+      "questionKey": "jR6E5So1kz9Z",
+      "setup": "An AI tool built an invoice app from this prompt: \"Users can log in, create invoices and search invoices.\" One company used the app without problems. Now four companies share the app and its database. Each search shows the invoices of all four companies, and each invoice names the correct company.",
+      "question": "What most likely causes the mixed search results?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The app saves some invoices under the wrong company"
+        },
+        {
+          "label": "B",
+          "text": "The tool ignored an instruction that the prompt contains"
+        },
+        {
+          "label": "C",
+          "text": "The login gives some users the session of another company"
+        },
+        {
+          "label": "D",
+          "text": "The prompt states no rule that separates the companies"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose mixed customer data in a generated app as a constraint that the prompt never stated.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "what a user session is",
+          "how a search reads from a shared database"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can trace a missing tenant separation to a requirement that the prompt never stated, and can exclude data and session faults from the symptoms.",
+        "selectedReason": "The prompt never mentions companies or who can see what, so the search has no company filter. The correct company names and the fact that every search is mixed exclude the data and session causes.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 49,
+      "questionKey": "1TvDXqbzhO0m",
+      "setup": "A dataset of coding agent sessions from open-source projects records who wrote the committed code. In 25 percent of the sessions, the person wrote all of it. A colleague says: \"In those sessions, the agent was useless.\"",
+      "question": "Which session belongs to this 25 percent and speaks against the colleague?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The agent found the faulty function, and the person wrote the fix"
+        },
+        {
+          "label": "B",
+          "text": "The agent wrote a first version, and the person corrected some lines"
+        },
+        {
+          "label": "C",
+          "text": "The agent wrote the code, and the person wrote the detailed plan"
+        },
+        {
+          "label": "D",
+          "text": "The agent wrote the fix, and the person reviewed and committed it"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish who wrote the committed code of an agent session from how much the agent helped.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "what committed code is",
+          "what a coding agent can do in a session"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see that a measure of code authorship does not measure usefulness, because an agent can help without a committed line.",
+        "selectedReason": "The person wrote the whole fix, so the session is in the 25 percent, and the agent located the fault, so it was useful. In the other three sessions the agent wrote committed code.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 51,
+      "questionKey": "0S371AodhXsD",
+      "setup": "An agent built a backend that passed almost all API tests. You then asked for the same API with new rules: separate code layers, a PostgreSQL database and an ORM. An ORM maps objects to tables. The new backend starts, but many tests report wrong response content.",
+      "question": "Which part of the new backend do you inspect first?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The database queries and the object mapping"
+        },
+        {
+          "label": "B",
+          "text": "The function calls between the code layers"
+        },
+        {
+          "label": "C",
+          "text": "The route definitions and the status codes"
+        },
+        {
+          "label": "D",
+          "text": "The validation of the request fields"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose the data layer as the most likely source of failures after structural rules were added to an agent-built backend.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "what a backend route is",
+          "what a database query is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can connect wrong response content after a rebuild with a database and an ORM to the data access code, the most frequent fault area.",
+        "selectedReason": "The content of a response comes from the data. The database and the ORM are new, and wrong queries or mappings return wrong data without a crash.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 55,
+      "questionKey": "u55mKngERMpk",
+      "setup": "Small studies of research prototypes found that visible steps help people check an AI data analysis better than raw code in a chat. Your product shows raw code. You build a second display with visible steps, and two groups of users try the two displays.",
+      "question": "Which measurement tests whether your users get the same benefit?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The time that each group needs to approve an analysis"
+        },
+        {
+          "label": "B",
+          "text": "The share of correct analyses that the AI writes for each group"
+        },
+        {
+          "label": "C",
+          "text": "The share of users in each group who trust the analysis"
+        },
+        {
+          "label": "D",
+          "text": "The share of planted mistakes that each group notices"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a measurement that shows whether visible steps help the users of a product find mistakes in an AI data analysis.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "how a comparison of two groups works"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can choose an outcome measure that matches the claimed benefit, and does not confuse checking ability with speed, trust or model quality.",
+        "selectedReason": "The benefit is better checking. The share of known, planted mistakes that people notice measures that directly.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

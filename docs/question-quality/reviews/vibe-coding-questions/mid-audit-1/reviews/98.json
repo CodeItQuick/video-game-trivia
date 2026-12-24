@@ -1,0 +1,37 @@
+{
+  "questionKey": "zJz8ZtRgUuIK",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Learners had an AI write code with no limits, and then had to maintain code alone. What proportion did not succeed?",
+  "inferredObjective": "The player knows that unrestricted AI use leaves most learners unable to maintain the code without help.",
+  "givenInformation": ["The year is 2026.", "The learners used an AI in Cursor without limits.", "A maintenance task followed.", "The AI was not available for that task."],
+  "explanationOnly": ["The year 2026", "The name Cursor"],
+  "selectedAnswer": "A",
+  "selectedReason": "Learners who did not write or study the code do badly when they must change it alone, so a large majority failed. Almost total failure is less likely, because some learners have earlier skill.",
+  "confidence": 0.78,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The maintenance task was hard enough that most learners failed it.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The difficulty of the task or the failure rate of a comparison group" },
+    { "text": "The learners maintained the code that the AI wrote for them.", "kind": "missing", "changesAnswer": false, "resolvedBy": "A statement of which code the task used" },
+    { "text": "Code that a person did not write or explain is hard for that person to maintain.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks about a typical learner task with moderate difficulty, where fewer than half fail.", "answer": "C", "removedByText": false, "resolvedBy": "The failure rate of a group that had to explain or limit the AI output" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Free generation skips the step in which a learner builds a mental model, so most of them cannot repair the code alone.", "assumptions": ["The task needed an understanding of the code."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the known loss of skill after full delegation to an AI, and it allows for some learners who succeed.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Pure novices who never read the code can fail almost without exception.", "assumptions": ["No learner had earlier experience."], "contradictsScenario": false, "standing": "wrong", "reason": "A group of learners nearly always has some members who can finish a maintenance task.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Many learners read the output as they go, so a failure rate a little under half is realistic.", "assumptions": ["The task was of moderate difficulty."], "contradictsScenario": false, "standing": "defensible", "reason": "The setup gives no difficulty and no comparison group, so a person who knows the subject cannot exclude this rate.", "resolvedBy": "The failure rate of a comparison group, or a statement that most of the group failed" },
+    { "answer": "D", "argument": "Maintenance can be a small edit that nearly everybody can do.", "assumptions": ["The task was very easy."], "contradictsScenario": false, "standing": "wrong", "reason": "The setup contrasts free AI use with work alone, and a rate this low shows no effect.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["write freely"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "answers", "category": "one-defensible-answer", "severity": "major", "explanation": "\"About 75 percent\" and \"About 40 percent\" both agree with the setup, because the text does not show how hard the maintenance task was.", "recommendation": "Add the failure rate of a group that had to explain the AI code, and ask how the free group compared with it." },
+    { "part": "setup", "category": "sufficient-information", "severity": "major", "explanation": "\"Faced a maintenance task\" gives no difficulty and no baseline, so the player must guess an assumption that changes the answer.", "recommendation": "Give the baseline group and its result." },
+    { "part": "setup", "category": "comprehension", "severity": "minor", "explanation": "\"Let an AI write freely\" can mean without limits, or without review by the learner. The two describe different habits.", "recommendation": "Write \"accepted AI code without a need to explain it\", if that is what the study did." },
+    { "part": "question", "category": "practical-relevance", "severity": "minor", "explanation": "The exact share is a fact to recall. The decision at work is how to use an AI and still be able to maintain the code.", "recommendation": "Ask which habit reduces the failures." }
+  ],
+  "verdict": "reword"
+}

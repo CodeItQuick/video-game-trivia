@@ -1,0 +1,100 @@
+{
+  "questionKey": "hw93KtTsAKCU",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two AI agents that click through generated web apps and mark test steps.",
+      "inEvidence": "Evaluators that check generated apps in two 2026 end-to-end web application benchmarks.",
+      "standing": "match",
+      "explanation": "The question is about automated evaluators of generated web apps, which are the evaluators that the claim compares.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The test steps stay the same and only the evaluating agent changes.",
+      "inEvidence": "Different evaluators marked steps, and their pairwise step-level agreement was measured.",
+      "standing": "match",
+      "explanation": "A change of evaluator with fixed steps is the situation in which the study found agreement from 31.8 to 93.6 percent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The two agents give the same marks on the same apps.",
+      "inEvidence": "Pairwise step-level agreement between evaluators.",
+      "standing": "match",
+      "explanation": "\"Gives the marks of the old agent on the same apps\" is step-level agreement in plain words.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A different evaluator can move the pass rate, so agreement is necessary before the old limit is kept.",
+      "inEvidence": "\"Whether a generated app counts as working depends on who checks\".",
+      "standing": "match",
+      "explanation": "Both say that the verdict depends on the evaluator.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The aim is a rule that is as strict as today, not a rule that is correct.",
+      "inEvidence": "Two 2026 benchmarks with frontier models. Only a purpose-built evaluator reached 99 percent agreement with human experts.",
+      "standing": "match",
+      "explanation": "The question asks only for equal strictness, so it does not present agreement with the old agent as agreement with human experts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The trial result \"supports\" the same rule.",
+      "inEvidence": "Moderate grade, with a wide range of agreement between evaluators.",
+      "standing": "match",
+      "explanation": "\"Supports\" is a careful word, and the question does not predict how much the two agents will agree.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Two 2026 end-to-end web application benchmarks with frontier models\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The marks can depend on the agent that gives them.",
+      "inEvidence": "The claim says that the verdict \"depends on who checks\", from evaluators that were compared pairwise.",
+      "severity": "none",
+      "explanation": "The question asks which trial supports the rule and states no cause beyond the words of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The team must run a trial with its own two agents.",
+      "inEvidence": "Agreement differed between pairs of evaluators, from 31.8 to 93.6 percent.",
+      "severity": "none",
+      "explanation": "The question asks for a measurement of this pair and does not assume the result of the study for it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No frequency is stated for disagreement.",
+      "inEvidence": "A range of agreement values.",
+      "severity": "none",
+      "explanation": "The question does not say that a new agent always gives other marks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No system failed a task in the setup.",
+      "inEvidence": "Benchmark agreement across many steps.",
+      "severity": "none",
+      "explanation": "The question selects a trial result and does not explain a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Any replacement of an AI agent that tests generated web apps.",
+      "inEvidence": "Several evaluators in two web application benchmarks.",
+      "severity": "none",
+      "explanation": "The scenario stays with generated web apps and evaluators, and the finding covers more than one evaluator.",
+      "suggestedFix": ""
+    }
+  ]
+}

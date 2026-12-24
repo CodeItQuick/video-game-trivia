@@ -1,0 +1,100 @@
+{
+  "questionKey": "0S371AodhXsD",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A backend API that an agent built.",
+      "inEvidence": "Agent-built backends in 80 greenfield and 20 feature tasks across eight web frameworks.",
+      "standing": "match",
+      "explanation": "The backend in the setup is one case of the studied systems.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The same API is requested again with code layers, PostgreSQL and an ORM.",
+      "inEvidence": "Structural requirements accumulate from a baseline to fully specified tasks.",
+      "standing": "match",
+      "explanation": "The first backend is the baseline, and the three new rules are structural requirements.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Tests report wrong response content, and the fault is probably in queries and mapping.",
+      "inEvidence": "Lower assertion pass rates, with data-layer defects the leading cause.",
+      "standing": "match",
+      "explanation": "Wrong response content is a failed assertion, and database queries with object mapping are the data layer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "More rules come with more failed tests.",
+      "inEvidence": "Pass rates \"fell 27.28 points on average\" as requirements were added.",
+      "standing": "match",
+      "explanation": "The setup shows the same fall from a good first result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No framework and no model are named.",
+      "inEvidence": "Mid-tier models did better on minimal frameworks and worse on convention-heavy ones.",
+      "standing": "match",
+      "explanation": "That limit changes how many tests fail. The boundary does not say that it changes the leading cause.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which part do you inspect first?\"",
+      "inEvidence": "Moderate grade, with a leading cause and not the only cause.",
+      "standing": "match",
+      "explanation": "A first place to look fits a leading cause, and it leaves room for other faults.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"80 greenfield and 20 feature tasks across eight web frameworks\", with \"assertion pass rates\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The data layer is the first suspect for the failed tests.",
+      "inEvidence": "\"data-layer defects the leading cause\"",
+      "severity": "none",
+      "explanation": "The claim itself names the cause of the failures, and the answer adds no stronger causal statement.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "An inspection order for one backend.",
+      "inEvidence": "An average fall and a leading cause across tasks.",
+      "severity": "none",
+      "explanation": "The question asks where to start and does not say that this backend certainly has a data fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"inspect first\"",
+      "inEvidence": "The most frequent cause in the tasks.",
+      "severity": "none",
+      "explanation": "\"First\" turns a frequency into a priority and not into a rule without exceptions.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The best first place to look in one failed backend.",
+      "inEvidence": "A cause that led across a benchmark.",
+      "severity": "none",
+      "explanation": "The question uses the benchmark for the most probable place, and the symptom in the setup is also the measured one. It does not state the actual cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An agent and a framework without names.",
+      "inEvidence": "Eight web frameworks and models of different levels.",
+      "severity": "none",
+      "explanation": "The finding covers several frameworks, and the question describes one backend only.",
+      "suggestedFix": ""
+    }
+  ]
+}

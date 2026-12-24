@@ -1,0 +1,86 @@
+{
+  "questionKey": "Jj58Nff7x8y2",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An audit found 30 accessibility faults. Then a model changed every screen after a vague request, and nobody measured again. What can the old count still say about the present screens?",
+  "inferredObjective": "The player knows that a model that must improve accessibility can also add new faults, so an old audit gives no bound for the changed screens.",
+  "givenInformation": [
+    "A model generated the Android screens with Jetpack Compose.",
+    "An audit last week counted 30 accessibility faults.",
+    "The model changed every screen after the request \"improve the accessibility\".",
+    "Nobody repeated the audit."
+  ],
+  "explanationOnly": [
+    "The name of the toolkit, except as the basis of answer C."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Each screen changed after the audit. The model can remove some faults and add others, such as wrong labels or a broken focus order, so the total can go up or down and the old count is not valid for the new screens.",
+  "confidence": 0.86,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Changes by a model with a general accessibility request often add new faults.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The model also removes some of the old faults, so the old count is no lower limit.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The count describes screens that no longer exist in that form, and a rewrite by a model has side effects.",
+      "assumptions": ["Model changes add faults often enough that no improvement is certain."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "All screens changed and no new measurement exists. The answer claims no limit that the facts do not support.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The request names no fault from the audit, so the model probably does not touch the old faults and can only add to them.",
+      "assumptions": ["The model repairs almost none of the 30 faults."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Models usually repair some common faults, such as missing descriptions. Each repair lets the total go below 30, so the count is no lower limit.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Compose gives default semantics to its components, so many properties of a screen come from the toolkit.",
+      "assumptions": ["The code of the app has little influence on accessibility."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Labels, touch sizes, contrast and custom components depend on the code of each screen, and all that code changed.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The request had one goal, accessibility, so it is natural to expect no more faults than before.",
+      "assumptions": ["The changes add no more faults than they remove."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A goal in a prompt guarantees no result. Even if changes usually remove faults, they can add others, and nobody measured the total.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The reason \"changes for accessibility often add faults\" reads as a claim about all accessibility work, also by experts. In that general form it is doubtful. It also names only an increase, although \"outdated\" follows from changes in both directions.",
+      "recommendation": "Limit the reason to changes by a model, and say that they can remove old faults and add new ones. Use the same subject in the other answers."
+    }
+  ],
+  "verdict": "keep"
+}

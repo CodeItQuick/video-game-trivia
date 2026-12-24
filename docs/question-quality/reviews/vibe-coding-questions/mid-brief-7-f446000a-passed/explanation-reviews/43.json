@@ -1,0 +1,55 @@
+{
+  "explanationKey": "5n7Vx3eoGTsP",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"An app that needs no other company system avoids a large part of this work\" supports the marked answer. The last sentence, \"They do not prove that a standalone app is fast\", limits the claim but does not make the answer false, because the question asks only for the best reason to expect a shorter way.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "Each scenario detail is on the screen: \"only a few days\", users who liked the screens, and apps that \"needed months\". \"Fewer screens\", \"a stronger model\" and \"Approval by users\" match the three wrong answers by content, with no letter or position. The 22 interviews are a research finding, not a part of the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives a cause: the main bottleneck after the minimum viable product was \"the connection to backends, APIs and deployment pipelines\", and an app with no other company system avoids much of that work.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A player who picked the approved prototype reads \"Approval by users helps, but the four teams had it too, and their apps still needed months\". This shows that approval did not remove the delay. The setup supports it with \"users liked them\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The first two sentences report the interviews, and the finding matches the claim in the evidence. The sentence about an app with no other company system carries no attribution to the study, and \"They do not prove that a standalone app is fast\" tells the player that this step is a conclusion.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the year, the sample and the method (\"In 2025, 22 members of product teams described their work in interviews\") and the limit of the tools (\"with the tools of 2025\"). It does not mention the 2026 study of 85 surveyed users, but it also does not use that study, so the omission changes nothing for the player.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "A player learns to expect the delay in the connection to other systems and not in the screens, and to still plan \"work such as tests and security checks\" for a standalone app.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the facts that the answer needs: screens in a few days, users who liked them, the required customer and order systems, and months to production. The explanation adds only a research finding and general knowledge about tests and security checks.",
+      "suggestedFix": ""
+    }
+  ]
+}

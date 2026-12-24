@@ -1,0 +1,100 @@
+{
+  "questionKey": "VFco3RS2LCYc",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Learners in a training who build a small app with an AI coding tool.",
+      "inEvidence": "78 AI-native learners who built with Cursor on Claude 3.5 Sonnet, plus non-technical users in a second study.",
+      "standing": "match",
+      "explanation": "The question speaks of 'learners in a training', which is the kind of person in the experiment.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The learners 'accept its changes freely' and later maintain apps at a site without AI tools.",
+      "inEvidence": "Builders who let the AI write freely did a maintenance task during an AI blackout.",
+      "standing": "match",
+      "explanation": "Free acceptance and the loss of the AI are the two conditions of the 77 percent group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Builders fail when they change an app alone, although each app passes its tests.",
+      "inEvidence": "The code works as well as the code of scaffolded builders, but 77 percent failed a maintenance task.",
+      "standing": "match",
+      "explanation": "The question keeps the working code apart from the ability to maintain it, as the claim does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Free acceptance goes with failure at maintenance without the AI.",
+      "inEvidence": "77 percent failed after free use, against 39 percent with an explanation gate.",
+      "standing": "match",
+      "explanation": "Both say that a working app does not show that its builder can maintain it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The learners will maintain apps at a site. The decision is about one trial task.",
+      "inEvidence": "Short tasks, not months of upkeep.",
+      "standing": "match",
+      "explanation": "The answer speaks of a change to an app, which is a short task. It makes no statement about long upkeep, and the limit does not make the skipped trial safer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The plan is 'risky', because 'many such builders fail'.",
+      "inEvidence": "Moderate grade, with a failure rate of 77 percent.",
+      "standing": "match",
+      "explanation": "'Many' and 'risky' are weaker than the measured majority.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "'A 2026 between-subjects experiment with 78 AI-native learners' together with 'a 2026 mixed-methods study'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The reason for the risk is that many such builders fail.",
+      "inEvidence": "A between-subjects experiment compared free use with an explanation gate.",
+      "severity": "none",
+      "explanation": "The 'because' gives a failure rate as the reason for a judgment. It does not add a cause that the experiment lacks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The plan for this group of learners is risky.",
+      "inEvidence": "A failure rate across a group.",
+      "severity": "none",
+      "explanation": "No learner is said to fail. The answer speaks of 'many such builders'.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Many builders fail.",
+      "inEvidence": "77 percent failed.",
+      "severity": "none",
+      "explanation": "'Many' leaves room for the builders who succeed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question looks forward to a maintenance job and explains no single failure.",
+      "inEvidence": "A failure rate on a maintenance task.",
+      "severity": "none",
+      "explanation": "There is no failed case to diagnose.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'An AI coding tool' without a name, used by learners.",
+      "inEvidence": "Cursor on Claude 3.5 Sonnet, used by learners.",
+      "severity": "none",
+      "explanation": "The people stay learners, and the scenario is one case of such a tool. It makes no statement about professionals or all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 2,
+      "questionKey": "hw93KtTsAKCU",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 3,
+      "questionKey": "PWNTLAJuOil7",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 4,
+      "questionKey": "QD/IujdmB/tJ",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 6,
+      "questionKey": "TIp+fu7doxLa",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 10,
+      "questionKey": "srucOoqQCmOu",
+      "score": 97,
+      "verdict": "keep",
+      "why": "The score is 97 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: minor: The question overstates the evidence a little (cause): The frameworks can differ in more than their conventions, and the claim does not say that the conventions alone produced the gap. The result on added requirements makes the reason plausible, and the player chooses the same framework without it."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 11,
+      "questionKey": "zqSfn/v9NDTN",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 12,
+      "questionKey": "fs5tVHW5/MrI",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 19,
+      "questionKey": "mlfQTRm5OR7h",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 21,
+      "questionKey": "zDfgUqh2yV9x",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 22,
+      "questionKey": "lUbW/AAFMG+O",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 23,
+      "questionKey": "qNiIBdzhbTu9",
+      "score": 97,
+      "verdict": "keep",
+      "why": "The score is 97 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: minor: The question overstates the evidence a little (cause): The word \"because\" and the prediction for a larger window go past an observational report that did not test a window size. The setup itself removes each path from the old chats to the new session, so the player acts the same as with the exact finding: write the decisions down."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 25,
+      "questionKey": "+my+lKJ4Nziy",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 26,
+      "questionKey": "MADobFZV4GDK",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 27,
+      "questionKey": "QGquMZB7Ks0+",
+      "score": 99,
+      "verdict": "keep",
+      "why": "The score is 99 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Resistance to guesses: minor: answer A: The question asks about \"the plan for the live app\", and only answer A contains the words \"the live app\". A player can match the words without the thought about the baseline."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 28,
+      "questionKey": "jTJTgf+TrqCG",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The words \"with no step for the staff\" are compressed. A player can stop to work out that the staff did not have to do anything after the request."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 29,
+      "questionKey": "noqhUCmHTXla",
+      "score": 99,
+      "verdict": "keep",
+      "why": "The score is 99 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Resistance to guesses: minor: question: The setup ends with \"The survey asked only about AI use\", and the question repeats \"this survey about AI use\". The repeat points at the one answer that is not about use."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 30,
+      "questionKey": "YP3rYGWeW5LT",
+      "score": 93,
+      "verdict": "keep",
+      "why": "The score is 93 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: \"Students use chatbots each day\" adds no fact that the answer needs.",
+        "Evidence alignment: minor: The question overstates the evidence a little (cause): 'Addresses this fault' implies an effect of teaching, but the claim gives a prediction. A player who learns the exact finding would still select this topic, because the fault is a wrong idea of what the model receives."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 31,
+      "questionKey": "EDRA1lwsLbQQ",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 32,
+      "questionKey": "yeD3tupGI1Gc",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 33,
+      "questionKey": "tOrehyRT7/qx",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 35,
+      "questionKey": "JhBV5uB8uuuT",
+      "score": 98,
+      "verdict": "keep",
+      "why": "The score is 98 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: minor: answer C: \"Check the final figure\" collides with \"Nobody knows the correct final figure\", so a careful reader drops this answer at once. Answers B and D stay plausible."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 41,
+      "questionKey": "6q9akKN3w9aL",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 42,
+      "questionKey": "+nTencdlOKQg",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 43,
+      "questionKey": "SVQUdwyuwtLb",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 45,
+      "questionKey": "LFe1UZDqbWcD",
+      "score": 97,
+      "verdict": "keep",
+      "why": "The score is 97 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Sufficient context: minor: setup: \"Grows steadily\" gives no rate, so the player infers that a month between restarts is long enough for a failure. The answer stays the same, but the harm is not stated."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "questionKey": "VYH/dbsXOMHT",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Agents built identical backends in eight web frameworks that range from small and explicit to large with many conventions. In which kind of framework did models of middle strength do worst?",
+  "inferredObjective": "The player knows that implicit framework rules are harder for a weaker model than explicit code, which matters for the choice of a stack for agents.",
+  "givenInformation": [
+    "The same backends were built in eight web frameworks.",
+    "The frameworks range from minimal, like Flask, to convention-heavy, like Django.",
+    "The question concerns mid-tier models."
+  ],
+  "explanationOnly": [
+    "The year 2026.",
+    "The number of frameworks."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A framework with many conventions has implicit rules for structure, data models and configuration. A weaker model breaks these rules more often, while minimal frameworks keep the behavior visible in the code.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The score measures whether the backend works and respects the required structure.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The measure of performance, for example the share of behavior tests that pass."
+    },
+    {
+      "text": "Implicit conventions cause more faults for a weaker model than the extra code that a minimal framework needs.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "'Perform worst' concerns completeness or security, where a minimal framework gives no built-in help.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "A statement of what the benchmark scored."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Hidden rules about files, settings and the data layer must all be right at once, and a mid-tier model misses some of them.",
+      "assumptions": [
+        "The score depends on correct use of the framework."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with experience of agents in large frameworks, and the setup draws this same contrast.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Flask gives no data layer, no login and no validation, so the model must write and connect more code itself.",
+      "assumptions": [
+        "The backends need many parts that a large framework supplies."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It holds when the score covers built-in features such as security, and the setup does not mention that. Models usually write explicit code well.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The backends are the same and all the frameworks are common in training data, so the framework does not matter.",
+      "assumptions": [
+        "Training data covers all eight frameworks equally."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question asks where performance was worst, so it already says that there was a difference.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Models know new frameworks least, because little training data exists for them.",
+      "assumptions": [
+        "Some of the eight frameworks are recent."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The effect is real, but the setup sorts the frameworks by convention and does not mention age.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "worst",
+      "decidedBy": "The score of the generated backends, which the text does not define.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The measure of performance, such as passed behavior tests or the number of security faults."
+    }
+  ],
+  "secondReadWords": [
+    "mid-tier models",
+    "convention-heavy"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'perform worst' has no measure. If the score covers security or completeness, 'Minimal frameworks' is a fair answer, because Flask supplies few parts.",
+      "recommendation": "Say what was scored, for example the share of behavior tests that passed."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'convention-heavy' and 'mid-tier' have no definition. A player who does not know Django must stop to work out what a convention is here, and which models count as mid-tier.",
+      "recommendation": "Describe such a framework as one with many implicit rules for structure, and write 'models below the strongest ones'."
+    },
+    {
+      "part": "answer C",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "'Equal everywhere' does not answer 'Where did mid-tier models perform worst?', because the question already states a difference. The player can drop it from the grammar.",
+      "recommendation": "Replace it with a type of framework, or ask how the framework type affected the results."
+    }
+  ],
+  "verdict": "reword"
+}

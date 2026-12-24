@@ -1,0 +1,7 @@
+{
+  "questionKey": "QJrRh/l8wqAE",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that a result from an established app is too optimistic for a build from an empty folder. The reviewer also gives the mechanism that the author expects as knowledge: the existing code supplies structure and decisions. The question goes from a changed condition to its result, so prediction fits, and no number from a study is necessary.",
+  "flags": []
+}

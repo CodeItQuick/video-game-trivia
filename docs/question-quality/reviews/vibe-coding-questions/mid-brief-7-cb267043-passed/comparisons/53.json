@@ -1,0 +1,9 @@
+{
+  "questionKey": "te6YkPlktf8a",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate a game that runs from a game that behaves as its specification says. The reviewer adds that logic faults are more common than crashes, which is a wider statement of the same idea. The words \"do you expect\" also fit prediction, but the player must see what a clean start does not cover, so the written type fits too.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup ends with \"only if it does what its specification says\", and the key is the only answer that checks \"the rules and the winner\". The match between these two gives the answer without experience of generated games.", "suggestedFix": "Make another answer check a different part of the specification, so that the player must know which part generated games fail most." }
+  ]
+}

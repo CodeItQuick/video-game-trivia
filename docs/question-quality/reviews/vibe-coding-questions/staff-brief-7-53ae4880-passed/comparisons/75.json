@@ -1,0 +1,13 @@
+{
+  "questionKey": "TZysmuRpMOTc",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate the errors that people find from the errors that the AI makes. The setup shows a result and its method, and the player says what it does not support, so evidence-interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says that the analyses \"contained equally many errors\" and that people \"found clearly more errors with the steps\". Only one answer speaks of the errors that the AI makes, so general reasoning finds it.",
+      "suggestedFix": "Replace one wrong answer with a conclusion that also seems to go beyond the test but that the random order or the equal error count supports, so that the player must know what this design shows."
+    }
+  ]
+}

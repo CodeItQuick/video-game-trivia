@@ -1,0 +1,100 @@
+{
+  "questionKey": "J50JHNRZrpKA",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "People who do not program, next to novices and professional developers.",
+      "inEvidence": "Non-developers, novices and professionals.",
+      "standing": "match",
+      "explanation": "The three groups are the same, and the question asks about the first one.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A tool that builds apps from prompts, but needs an installation and a project setup first.",
+      "inEvidence": "What draws each group to vibe coding.",
+      "standing": "match",
+      "explanation": "The tool is a vibe coding tool. The installation step is a scenario detail that makes the tool less accessible, so the motive of the claim applies to it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The change that 'fits the main motive' of the group.",
+      "inEvidence": "The motive: 'non-developers come for accessibility'.",
+      "standing": "match",
+      "explanation": "The question asks about the motive and not about the number of new users. The claim does not define accessibility, but a start with no installation is a plain example of it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Easy access attracts people who do not program, and lessons or work links fit other groups.",
+      "inEvidence": "Accessibility for non-developers, learning for novices, work contexts for professionals.",
+      "standing": "match",
+      "explanation": "Each group has the motive that the claim gives it. The options on explained code and on a course fit novices, and the option on company systems fits professionals.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Names 'a 2026 survey' as the source and says that the reasons differ by experience.",
+      "inEvidence": "One 2026 survey and a review of 518 first-hand accounts that names speed and accessibility as the main motives.",
+      "standing": "match",
+      "explanation": "The source is stated. The second main motive, speed, also fits a start with one prompt, so it does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'The main motive of people who do not program'.",
+      "inEvidence": "Moderate grade, and accessibility is the one motive that the claim gives for this group.",
+      "standing": "match",
+      "explanation": "'Main motive' describes a group tendency, and the boundary also uses 'main motives'.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'2026 survey' and 'a 2025 grey literature review of 518 first-hand accounts'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Asks which change fits a motive.",
+      "inEvidence": "Reported motives, with no test of a product change.",
+      "severity": "none",
+      "explanation": "'Fits' does not predict that the change brings more users.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Speaks of a group of users.",
+      "inEvidence": "Results for groups by experience.",
+      "severity": "none",
+      "explanation": "No single person gets the motive of the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The 'main' motive.",
+      "inEvidence": "Motives that differ by experience.",
+      "severity": "none",
+      "explanation": "'Main' leaves room for other motives in the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Asks for a product change, although the setup says that this group rarely starts.",
+      "inEvidence": "Survey and first-hand accounts, not a benchmark.",
+      "severity": "none",
+      "explanation": "The question does not ask why the group rarely starts, and it uses no score across tasks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One unnamed tool that builds apps from prompts.",
+      "inEvidence": "Vibe coding in general, not one product.",
+      "severity": "none",
+      "explanation": "The claim is already general across tools, and the question keeps each experience group apart.",
+      "suggestedFix": ""
+    }
+  ]
+}

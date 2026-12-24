@@ -1,0 +1,100 @@
+{
+  "questionKey": "jbjqC+izK27s",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Blind programmers at a company who use a screen reader.",
+      "inEvidence": "Developers with visual impairments, 16 screen reader programmers, and 39 interviews with blind and low-vision software professionals.",
+      "standing": "match",
+      "explanation": "Professional blind programmers with a screen reader are inside the studied groups.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A month of work with an AI code assistant.",
+      "inEvidence": "A task study, a two-week study with GitHub Copilot, and interviews about work.",
+      "standing": "match",
+      "explanation": "The month is a detail of the scenario. The use of an assistant for real coding tasks is the situation that was studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Tasks go faster, and the assistant can add new barriers.",
+      "inEvidence": "Programmers 'gain speed and access' but 'meet new barriers', such as output across views and a flood of suggestions.",
+      "standing": "match",
+      "explanation": "The question names both results of the claim: the time gain and the new barriers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The assistant adds barriers at the same time as it saves time.",
+      "inEvidence": "The gain and the new barriers come together with the use of the assistant.",
+      "standing": "match",
+      "explanation": "The claim attaches both effects to the assistant, in the same directions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The advice is to keep the accessibility support.",
+      "inEvidence": "The studies did not measure the effect of the support or of its removal.",
+      "standing": "match",
+      "explanation": "The answer does not say that the support removes the new barriers. It says only that speed is no proof that barriers are gone, and the claim supports that.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The assistant 'can add new barriers'.",
+      "inEvidence": "Moderate grade from small studies and interviews.",
+      "standing": "match",
+      "explanation": "'Can' states a possibility, which small studies are able to show.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'A 2025 task study', 'a two-week 2025 study of 16 screen reader programmers' and '39 interviews', with no assigned conditions named"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The assistant can add barriers.",
+      "inEvidence": "Programmers met new barriers in the use of the assistant itself, such as a flood of suggestions.",
+      "severity": "none",
+      "explanation": "The barriers are properties of the interaction with the assistant, so the wording follows directly from what the studies saw.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Advice for the blind programmers of one company.",
+      "inEvidence": "Barriers across several small groups.",
+      "severity": "none",
+      "explanation": "The answer does not claim that these programmers already met the barriers.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "New barriers are possible.",
+      "inEvidence": "The studied programmers met new barriers.",
+      "severity": "none",
+      "explanation": "'Can add' is not a statement about what always happens.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The scenario contains a success and a plan, not a failed task.",
+      "inEvidence": "Reports about the use of assistants.",
+      "severity": "none",
+      "explanation": "Nothing is diagnosed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI code assistant at a company.",
+      "inEvidence": "GitHub Copilot, one more AI coding assistant, and interviews with software professionals.",
+      "severity": "none",
+      "explanation": "The evidence covers more than one source and includes professionals, and the answer keeps to what an assistant 'can' do.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "j6wOa3Wlmzwj",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"If the failures are spread over all five apps, no app is ready\" is the marked possibility and shows a number much lower than three.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the workflows, the five apps, the failures in one app, the runs and the specifications, which the player sees. The benchmark numbers are presented as separate research and not as facts of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the unit error, \"A share of workflows is not a share of apps\", and then shows how the spread of the failures decides the number of ready apps.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For failures that sit mostly in one app, it says that \"the other apps can be ready, so this alone does not make the number lower\". That corrects a player who saw the importance of the spread but chose the wrong direction.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The argument about the five apps uses \"If\" and cites no study. The research part starts at \"The 2026 benchmarks\", and its 61.8 and 46 percent agree with the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year 2026, says that the numbers come from different benchmarks, and names the 16 models and Claude Opus 4.6. The answer is a point of arithmetic, so no other limit changes its use.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns not to turn a pass rate for workflows into a count of ready apps, and to look at how the failures are spread over the apps.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the five apps, the 60 percent of workflows and the claim of the manager. That an app with a failed sign-up or checkout is not ready is ordinary knowledge of the subject, and the spread is only a possibility.", "suggestedFix": "" }
+  ]
+}

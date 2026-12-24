@@ -1,0 +1,97 @@
+{
+  "questionKey": "e8KJh5Ucmvx6",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "\"a strong AI agent of 2026\" and a file format reader of 8,000 lines.",
+      "inEvidence": "2026 frontier agents, on standards-driven tasks of 1,000 to 10,000 lines.",
+      "standing": "match",
+      "explanation": "The agent, the year and the size of the correct job are inside the studied range.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The agent works alone for several days from the material that it gets, and the correct job has an official standard.",
+      "inEvidence": "\"Given a precise authoritative specification\", with large budgets of up to 19 days for one attempt.",
+      "standing": "match",
+      "explanation": "An official standard is a precise authoritative specification, and several days fit the large budgets. The claim gives no result for a wish list or a recorded talk. The question uses these only as jobs without the condition of the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The job passes strict tests of the complete behavior.",
+      "inEvidence": "\"solved 19 of 22 standards-driven tasks\"",
+      "standing": "match",
+      "explanation": "A solved task in a benchmark of whole systems is the same kind of result as a job that passes strict tests.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A precise standard outweighs the larger size of the job.",
+      "inEvidence": "19 of 22 with a specification for up to 10,000 lines, and 56 percent from behavior alone.",
+      "standing": "match",
+      "explanation": "Success was high at a large size when the specification was precise, and lower when only the behavior was known. The two numbers come from different benchmarks, but they point the same way as the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup states a strong agent and several days of work.",
+      "inEvidence": "Two named models, large budgets, up to 19 days.",
+      "standing": "match",
+      "explanation": "The two limits that matter for use, a frontier agent and a large budget, are both in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"the best basis to pass the strict tests\"",
+      "inEvidence": "Moderate grade, 19 of 22 for the best agent.",
+      "standing": "match",
+      "explanation": "The question ranks the starting material of four jobs and does not promise that the agent passes.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "\"SWE-AGI with gpt-5.3-codex and claude-opus-4.6, and MirrorCode\", with scores such as \"19 of 22 standards-driven tasks\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The standard gives the agent a better basis.",
+      "inEvidence": "High success under the condition of a precise specification.",
+      "severity": "none",
+      "explanation": "The word \"basis\" names the condition of the finding. The question does not say how much success the standard adds.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One job for one agent.",
+      "inEvidence": "A rate across 22 tasks.",
+      "severity": "none",
+      "explanation": "The question asks for the best chance among four jobs and not for a certain success in one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"best basis\"",
+      "inEvidence": "The best agent solved 19 of 22, not all.",
+      "severity": "none",
+      "explanation": "A best basis can still end in a failure, so the three unsolved tasks do not contradict the question.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed job is explained.",
+      "inEvidence": "Benchmark scores across tasks.",
+      "severity": "none",
+      "explanation": "The player selects a job before the work starts, so nothing failed yet.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"a strong AI agent of 2026\"",
+      "inEvidence": "The best of the 2026 frontier agents.",
+      "severity": "none",
+      "explanation": "The words \"strong\" and \"2026\" keep the statement on the class of agents that was tested.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "questionKey": "zDDLtvf5HN+o",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to pick a first project whose scope matches the reported success. The reviewer adds data sensitivity and risk, which is a wider statement of the same choice. The answers are projects to start, so practical-application fits.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The setup describes an app that 'counts medical supplies', and only 'A list that shows which wheelchairs need repair' is a similar simple record of equipment. A player can match the two by likeness, and the words 'patient record', 'login' and 'medicines' sound risky without knowledge of software.", "suggestedFix": "Replace one wrong answer with a project that also tracks equipment but hides wide work, such as a link to the stock systems of other wards, so that likeness to the supply app does not decide." }
+  ]
+}

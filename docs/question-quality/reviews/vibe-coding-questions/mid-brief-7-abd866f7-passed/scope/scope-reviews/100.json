@@ -1,0 +1,97 @@
+{
+  "questionKey": "nJPP1PtyzaDs",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A web service that an AI model generated.",
+      "inEvidence": "\"Generated service applications\" on BaxBench backend scenarios.",
+      "standing": "match",
+      "explanation": "A generated web service is a generated backend application.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Two days of functional tests that all pass, with a restart before each cycle.",
+      "inEvidence": "Applications that \"pass their functional tests\", then \"48- to 50-hour runs\" under sustained load.",
+      "standing": "match",
+      "explanation": "The setup has the same total time but no uninterrupted run. That contrast is the point of the question, and the finding depends on the sustained run. The claim does not itself describe a restart.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A \"slow decline of the service\" that the procedure can hide.",
+      "inEvidence": "Applications degrade, and \"memory grew steadily\".",
+      "standing": "match",
+      "explanation": "Steady memory growth over a long run is a slow decline, and the boundary says that \"functional tests miss it\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The decline needs a service that stays up, so a new start in each cycle hides it.",
+      "inEvidence": "Degradation comes with sustained load over time.",
+      "standing": "match",
+      "explanation": "In both, the decline grows with the time that the service runs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The service is AI-generated, with no comparison to code from people.",
+      "inEvidence": "\"the same aging patterns in human-written implementations\".",
+      "standing": "match",
+      "explanation": "The question criticizes the test procedure. It does not say that generated code ages worse.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"can hide\".",
+      "inEvidence": "Moderate grade, with growth in \"most\" combinations.",
+      "standing": "match",
+      "explanation": "The question gives a possibility and does not say that this service declines.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "\"Bolt and other LLM generation platforms on BaxBench backend scenarios\", in \"48- to 50-hour runs\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The restart can hide a decline.",
+      "inEvidence": "Degradation measured in long runs under load.",
+      "severity": "none",
+      "explanation": "The question names a gap in a test procedure. It does not name a cause of the memory growth.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One service, which possibly declines.",
+      "inEvidence": "\"most application and environment combinations\".",
+      "severity": "none",
+      "explanation": "The question does not say that this service has the decline.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"can hide\".",
+      "inEvidence": "Growth in most combinations, and not in all.",
+      "severity": "none",
+      "explanation": "A possibility is weaker than the frequent result of the studies.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Each test passed, and no failure needs a reason.",
+      "inEvidence": "Degradation across benchmark scenarios.",
+      "severity": "none",
+      "explanation": "The question examines the procedure and does not explain a failure with the benchmark result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An AI model\", with no name.",
+      "inEvidence": "Bolt and other platforms, from one research group.",
+      "severity": "none",
+      "explanation": "Several platforms were studied, and the lesson about the restart does not depend on the model.",
+      "suggestedFix": ""
+    }
+  ]
+}

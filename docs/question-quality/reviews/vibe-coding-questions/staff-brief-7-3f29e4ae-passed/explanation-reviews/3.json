@@ -1,0 +1,15 @@
+{
+  "explanationKey": "4wWMvHnMYvVd",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So the two days go to the tables and the connections\" names the marked part directly.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The two days, the team's tests, the calculations, the library functions and the buttons all appear in the displayed question. ProjDevBench and the backend study are introduced as research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives two reasons: agent-built projects \"failed on system design, the data layer and resource management\", and the tests already exercise the parts named in the other answers.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose the stock calculations reads that misunderstood calculations are real faults, but that they \"break a required function, and the tests of the team already run each one\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The findings stand in sentences with a named benchmark or study, and the reading advice starts with \"So\". The last sentence says that the studies \"do not prove that this system has such a fault\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It states \"six coding agents\", 2026 and \"generated backends\", and it warns that the pattern is not proof for this one system.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to spend scarce reading time on the data layer and on resources when function tests already pass.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The argument needs a test for each required function, and the setup says \"Your team wrote a test for each required function\". No new scenario fact appears.", "suggestedFix": "" }
+  ]
+}

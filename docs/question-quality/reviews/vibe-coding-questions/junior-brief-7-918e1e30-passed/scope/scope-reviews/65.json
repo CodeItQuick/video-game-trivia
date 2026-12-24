@@ -1,0 +1,100 @@
+{
+  "questionKey": "/uYCI0aFHNjY",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Ten student teams that build with generative AI.",
+      "inEvidence": "Student hackathon teams, team experiments with 47 students, and ten design teams of 40 students. \"Teams, not solo builders\".",
+      "standing": "match",
+      "explanation": "The question uses student teams, the same group as the studies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A four-week hackathon where all teams have the same AI tools.",
+      "inEvidence": "\"A four-week student hackathon in 2025\", with teams that build with generative AI.",
+      "standing": "match",
+      "explanation": "The length, the event and the use of AI agree. The equal access to tools removes access as an explanation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which teams need help to do well in the hackathon.",
+      "inEvidence": "\"Hackathon success depended on team structure and communication\".",
+      "standing": "match",
+      "explanation": "A team that is at risk of a weak result is the reverse side of hackathon success. The correct question asks about structure (\"who builds what\") and communication (\"decide together\").",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Poor coordination points to a weak team, and practice with code or prompts does not.",
+      "inEvidence": "How the team works decides the result \"more than technical expertise or access to AI\".",
+      "standing": "match",
+      "explanation": "The same factor ranks above the same alternatives, and the setup repeats this with weak teams that had equal practice.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A mentor of student teams asks one question after one week.",
+      "inEvidence": "Student teams only, models mostly not named, and stronger design teams that \"used AI for technical support\".",
+      "standing": "match",
+      "explanation": "The question does not leave student teams. The note on AI for technical support does not make the question about AI-written parts a better signal of need.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"most likely to show you the teams that need your help\"",
+      "inEvidence": "Grade moderate, from three small student studies.",
+      "standing": "match",
+      "explanation": "The question asks for the best signal and not for proof, which agrees with a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A four-week student hackathon in 2025\" and \"ten design teams of 40 students\" next to \"team experiments of 47 students\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The way a team divides work is a signal of the need for help.",
+      "inEvidence": "Success \"depended on\" structure and communication, with team experiments in part.",
+      "severity": "none",
+      "explanation": "The mentor looks for a sign and does not predict the effect of a change. An association is sufficient for that use.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The answers of single teams show which ones need help.",
+      "inEvidence": "A result across teams.",
+      "severity": "none",
+      "explanation": "\"Most likely to show you\" keeps the step from the group to one team uncertain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Members of weak teams \"often\" built things that did not fit together.",
+      "inEvidence": "Teamwork mattered more than expertise.",
+      "severity": "none",
+      "explanation": "The setup says \"often\" and the question says \"most likely\", so no result is presented as constant.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The mentor identifies teams at risk.",
+      "inEvidence": "Studies of human teams, not scores of systems on tasks.",
+      "severity": "none",
+      "explanation": "No benchmark difference is used to explain one failure of a system.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Student teams in a hackathon.",
+      "inEvidence": "Student teams in a hackathon, in experiments and in design work.",
+      "severity": "none",
+      "explanation": "The scenario does not move the result to professional teams or to enterprise products.",
+      "suggestedFix": ""
+    }
+  ]
+}

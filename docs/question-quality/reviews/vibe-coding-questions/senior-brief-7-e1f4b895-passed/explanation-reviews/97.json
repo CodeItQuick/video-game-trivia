@@ -1,0 +1,15 @@
+{
+  "explanationKey": "rp6PLUyml3PQ",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The nightly job is production software that handles much data, so the studies support it least\" names the marked project.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The bank, the hospital, the ambulances and the nightly job are the four displayed projects, and each is described as the answers describe it.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the pattern of the evidence, strongest for prototypes and interface work and weakest for production and data-intensive use, and places the job in the weak group.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who feared the ambulance project reads that it is only \"a demo\" and that \"The kind of use decides here, and not the industry\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The pattern is assigned to a review and a 2026 study. The text also blocks an overreach: \"Little evidence does not mean that the nightly job will fail\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The end date of the review, the sizes of both sources and the difference between thin evidence and a failure rate are all present.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"you need a trial and checks of your own\" tells the player what to do with a project outside the studied uses.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That the job runs in production on much data follows from \"A nightly job that merges the sales data of 900 shops\", so the explanation does not introduce it.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "cqGeHiPBjTTi",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two blind colleagues who program with a screen reader, compared with sighted developers.",
+      "inEvidence": "Blind and low-vision programmers, with 16 screen reader programmers in one of the studies, compared with sighted colleagues.",
+      "standing": "match",
+      "explanation": "The two colleagues are an example of the group that was studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The colleagues start to use an AI code assistant at work.",
+      "inEvidence": "Developers with visual impairments used an AI coding assistant, and screen reader programmers used GitHub Copilot for two weeks.",
+      "standing": "match",
+      "explanation": "First use of an assistant with a screen reader is the situation of the studies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Faster work, and invented functions that reach the code.",
+      "inEvidence": "A gain in speed and access, and more exposure to hallucinations.",
+      "standing": "match",
+      "explanation": "Invented functions are a form of hallucination. The claim did not test an added check, but the greater exposure is the reason that the answer gives for the check.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The blind colleagues are more exposed than the sighted developers, and they can still gain speed.",
+      "inEvidence": "They \"gain speed\" and are \"more exposed to hallucinations than sighted colleagues\".",
+      "standing": "match",
+      "explanation": "Both directions agree with the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The plan keeps the assistant and adds a check.",
+      "inEvidence": "A task study, a two-week study with 16 people and 39 interviews.",
+      "standing": "match",
+      "explanation": "The boundary gives sizes and durations, and none of them changes the plan. The question promises no size for the gain or for the effect of the check.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"because these colleagues are more exposed\", as a fact about two people.",
+      "inEvidence": "Moderate grade, from small studies of the group.",
+      "standing": "wider",
+      "explanation": "The word \"are\" gives a group tendency from small samples as a known property of two specific people.",
+      "suggestedFix": "Change the reason in the correct answer to \"because these colleagues are probably more exposed\"."
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2025 task study of developers with visual impairments\", \"a two-week 2025 study of 16 screen reader programmers\" and \"39 interviews\". The boundary names no assigned conditions."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The word \"because\" gives the greater exposure as the reason for the plan.",
+      "inEvidence": "Blind and low-vision programmers are more exposed than sighted colleagues.",
+      "severity": "none",
+      "explanation": "The \"because\" justifies a decision. It does not say what causes the exposure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"these colleagues are more exposed\" speaks of two specific people.",
+      "inEvidence": "The greater exposure is a finding about a group in small studies.",
+      "severity": "minor",
+      "explanation": "The answer is certain about two people, but a player with the exact finding also adds the check as a precaution.",
+      "suggestedFix": "Write \"are probably more exposed\" in the correct answer."
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The colleagues are \"more exposed\".",
+      "inEvidence": "\"more exposed to hallucinations than sighted colleagues\".",
+      "severity": "none",
+      "explanation": "Exposure is a higher risk, and the answer does not say that invented functions always reach the code.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question makes a plan and explains no failure.",
+      "inEvidence": "Studies and interviews with people, not a benchmark.",
+      "severity": "none",
+      "explanation": "No system failure is attributed to a measured difference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One unnamed AI code assistant for professional colleagues.",
+      "inEvidence": "Studies with an AI coding assistant and GitHub Copilot, and interviews with software professionals.",
+      "severity": "none",
+      "explanation": "The evidence includes professionals and more than one study, and the question makes no statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

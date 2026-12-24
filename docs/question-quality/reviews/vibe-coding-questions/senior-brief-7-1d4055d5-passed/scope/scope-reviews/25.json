@@ -1,0 +1,20 @@
+{
+  "questionKey": "wyjEvMDknKrY",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    { "aspect": "population", "inQuestion": "People who learned to program with AI tools", "inEvidence": "78 AI-native learners", "standing": "match", "explanation": "The first sentence of the setup describes AI-native learners in plain words.", "suggestedFix": "" },
+    { "aspect": "conditions", "inQuestion": "The AI wrote the code freely, and the change happens the next day without AI access", "inEvidence": "Builders who let the AI write freely, then a maintenance task during an AI blackout", "standing": "match", "explanation": "Free generation and then work without the AI are the two conditions of the experiment. No explanation gate appears in the setup.", "suggestedFix": "" },
+    { "aspect": "outcome", "inQuestion": "Most fail to change one function of their own working app", "inEvidence": "77 percent failed a maintenance task, although the code worked as well as scaffolded code", "standing": "match", "explanation": "A change to one function is a maintenance task, and 'all apps pass your tests' agrees with the equal function of the code. The helper follows from the expected failure and is not presented as a studied remedy.", "suggestedFix": "" },
+    { "aspect": "direction", "inQuestion": "Free AI writing goes with failure when the AI is absent", "inEvidence": "77 percent failure without the gate, against 39 percent with it", "standing": "match", "explanation": "Both texts link unguided generation to poor maintenance without the AI.", "suggestedFix": "" },
+    { "aspect": "limits", "inQuestion": "A small app and one change on the next day", "inEvidence": "Short tasks, not months of upkeep", "standing": "match", "explanation": "The scenario is short and small, so it stays inside the stated limit.", "suggestedFix": "" },
+    { "aspect": "certainty", "inQuestion": "'What you expect from this group', with 'most of them'", "inEvidence": "Moderate grade, 77 percent", "standing": "match", "explanation": "An expectation about a majority fits the rate and the grade.", "suggestedFix": "" }
+  ],
+  "design": { "kind": "mixed", "basis": "'A 2026 between-subjects experiment with 78 AI-native learners' together with 'a 2026 mixed-methods study finding non-technical users blocked at maintenance'" },
+  "overstatements": [
+    { "kind": "cause", "inQuestion": "The helper is needed 'because most of them fail to make the change alone'", "inEvidence": "A failure rate of 77 percent in the group that generated code freely", "severity": "none", "explanation": "'Because' gives the reason for the preparation. It is not a new causal claim, and the main study is an experiment.", "suggestedFix": "" },
+    { "kind": "individual", "inQuestion": "An expectation for 'this group'", "inEvidence": "A group rate", "severity": "none", "explanation": "The answer says 'most of them', so no person is certain to fail.", "suggestedFix": "" },
+    { "kind": "likelihood", "inQuestion": "'Most of them fail'", "inEvidence": "77 percent failed", "severity": "none", "explanation": "'Most' is a fair word for 77 percent, and the question asks for an expectation.", "suggestedFix": "" },
+    { "kind": "diagnosis", "inQuestion": "The question predicts a result and explains no past failure", "inEvidence": "A between-subjects comparison", "severity": "none", "explanation": "There is no failed case that needs a cause.", "suggestedFix": "" },
+    { "kind": "generalization", "inQuestion": "Learners who used unnamed AI tools", "inEvidence": "Learners who used Cursor on Claude 3.5 Sonnet", "severity": "none", "explanation": "The group stays with learners and small apps. The tool is left open, but the expectation is about people without any AI access.", "suggestedFix": "" }
+  ]
+}

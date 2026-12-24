@@ -1,0 +1,115 @@
+{
+  "questionKey": "iHChWJdPKAEX",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In one survey of 162 people who vibe code, did the opinion of their own software's quality differ by level of coding experience, and in which direction?",
+  "inferredObjective": "The player remembers the result of one survey. Behind it is the idea that self-rated quality does not follow expertise.",
+  "givenInformation": [
+    "The survey is from 2026 and had 162 respondents.",
+    "The respondents ranged from non-coders to professionals.",
+    "Each respondent rated the quality of their own vibe-coded software."
+  ],
+  "explanationOnly": [
+    "The year 2026.",
+    "The number of respondents, 162."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Answers B and D describe the same pattern from two sides, so neither can be the only correct one. Of the two that remain, equal ratings are the more notable result for a survey question.",
+  "confidence": 0.72,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The survey found no clear difference between the groups' ratings.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The rating of each experience group in the survey."
+    },
+    {
+      "text": "The ratings are self-assessments and not measured quality.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Professionals see more defects than beginners, so they judge the same kind of software more harshly.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "A fact in the setup about how the groups judged or what they were able to see in their code."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Each person judges against their own expectations. A beginner is pleased that it runs and a professional steers the tool to an acceptable result, so the ratings meet.",
+      "assumptions": ["Expectations and results rise together with experience."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is consistent with self-ratings, and it is the only plausible answer that does not imply another listed answer.",
+      "resolvedBy": "The survey's ratings for each group."
+    },
+    {
+      "answer": "B",
+      "argument": "Experts know what security holes and poor structure look like, so they mark vibe-coded software down.",
+      "assumptions": ["Experts apply a stricter standard to their own output."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "If it is true, answer D is true also, so it cannot be the single correct answer of this set.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Non-coders cannot repair what the model gets wrong, so they end with the weakest software and know it.",
+      "assumptions": ["Non-coders recognize the defects of their software."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It holds only if the defects are visible to a person who cannot read the code.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Novices do not see hidden defects and are impressed that they built something, so they give high marks.",
+      "assumptions": ["Novices rate by appearance."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It states the same relation as answer B, so the set cannot mark it as the only correct one.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "compare",
+      "decidedBy": "The self-rated quality of each experience group.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": ["Novices (the setup names only non-coders and professionals)"],
+  "answerShownByForm": "A",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The setup gives the size and the range of the survey but nothing from which the result follows. An expert has a sound reason to expect \"Experts rated lower\", and can answer correctly only with a memory of the survey.",
+      "recommendation": "State the survey result in the setup and ask what a team can conclude from self-rated quality."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"How did the groups' quality ratings compare?\" asks for the outcome of one survey. No decision at work depends on that memory.",
+      "recommendation": "Ask for the decision that the result supports, such as whether to trust a builder's own rating before a release."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "\"Experts rated lower\" and \"Novices rated higher\" are the same claim. A player removes both by logic, and answer A stands out.",
+      "recommendation": "Keep only one of the two and write a different pattern for the other."
+    }
+  ],
+  "verdict": "replace"
+}

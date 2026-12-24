@@ -1,0 +1,100 @@
+{
+  "questionKey": "zQIM4DeiviWx",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Employees who build internal tools from prompts, can read code, and \"work like most people who build in this way\".",
+      "inEvidence": "Vibe coders in 101 practitioner sources, students in a Replit study, and hackathon participants.",
+      "standing": "match",
+      "explanation": "The setup makes the employees typical vibe coders by its own words. Practitioner sources and students do not exclude people who can read code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A builder ticks \"I checked the tool\" before a release, and the form does not define the check.",
+      "inEvidence": "How builders verify in their usual practice. No release form is named.",
+      "standing": "match",
+      "explanation": "The form leaves the method open, so the usual practice still applies. The form is an added detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The method of the check: a run of the tool and a look at the result.",
+      "inEvidence": "Vibe coders \"mostly verify by running the app\".",
+      "standing": "match",
+      "explanation": "Both are about the method of verification, and the method is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A run of the tool is more usual than a look at the code or written tests.",
+      "inEvidence": "Running the app is the main check, and builders \"rarely analyze or edit the code\".",
+      "standing": "match",
+      "explanation": "The order of the methods is the same. The claim makes the two answers about reading code improbable.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Nothing is said about builders who do no check at all.",
+      "inEvidence": "Quality assurance is \"often skipped\", or delegated back to the AI. The sources are grey literature, students and a hackathon.",
+      "standing": "match",
+      "explanation": "No option offers a skipped or a delegated check, so this limit does not support a wrong answer. The lesson that a tick probably means only a run stays inside the evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What did a typical builder most likely do\"",
+      "inEvidence": "Moderate grade, with \"mostly\", \"often\" and \"rarely\".",
+      "standing": "match",
+      "explanation": "The words \"typical\" and \"most likely\" have the same strength as \"mostly\".",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2025 grey literature review of 101 practitioner sources, a 2025 Replit think-aloud study with students, and a 2025 hackathon observing limited engagement\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A description of usual behavior, with no reason for it.",
+      "inEvidence": "Observed verification habits.",
+      "severity": "none",
+      "explanation": "The question does not say why builders only run the tool.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"A typical builder\" in the company.",
+      "inEvidence": "A pattern among vibe coders as a group.",
+      "severity": "none",
+      "explanation": "The question is about the typical member of the group, not about a named person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "What the builder \"most likely\" did.",
+      "inEvidence": "Builders \"mostly\" verify by a run of the app.",
+      "severity": "none",
+      "explanation": "The question asks for the most probable behavior and leaves exceptions open.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No system failure is explained.",
+      "inEvidence": "The evidence has no benchmark or task scores.",
+      "severity": "none",
+      "explanation": "The question is about the behavior of people before a release.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Employees who build internal company tools.",
+      "inEvidence": "Practitioner sources, with students and a hackathon as further evidence.",
+      "severity": "none",
+      "explanation": "The largest source is about practitioners, and the setup limits the case to people who work like most vibe coders.",
+      "suggestedFix": ""
+    }
+  ]
+}

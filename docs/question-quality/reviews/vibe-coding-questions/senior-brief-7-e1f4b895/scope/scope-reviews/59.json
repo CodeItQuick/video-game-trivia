@@ -1,0 +1,100 @@
+{
+  "questionKey": "4jya46sJRMZt",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students who build web pages.",
+      "inEvidence": "'Students building a frontend through an LLM alone'.",
+      "standing": "match",
+      "explanation": "The same kind of person does the same kind of task.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One LLM writes all the code, and students send requests to fix errors.",
+      "inEvidence": "Students 'restricted to LLM-written code', whose 'queries asked it to fix errors'.",
+      "standing": "match",
+      "explanation": "The restriction to code from the LLM is present. The teacher's marking plan is a use of the finding that the question asks the player to examine, and not a claimed studied condition.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The link is with a page that runs. The mark needs a page that meets the assignment, and the answer asks for the missing link between the two.",
+      "inEvidence": "Students 'were more likely to end with runnable code'. No measure of how well the code met a task is given.",
+      "standing": "match",
+      "explanation": "The question keeps the measured outcome, runnable code, apart from the unmeasured one. The correct answer names exactly this gap.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Students who often ask for fixes more often end with a page that runs.",
+      "inEvidence": "Students were more likely to end with runnable code 'when their queries asked it to fix errors'.",
+      "standing": "match",
+      "explanation": "Fix requests go together with runnable code in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The scenario has one LLM and students only.",
+      "inEvidence": "'Models not compared. One study only'.",
+      "standing": "match",
+      "explanation": "Both limits stay outside the teacher's decision, because one LLM writes all the code. The wrong answer about another LLM uses a real limit, but that limit does not affect a mark in this class. The claim also covers prior knowledge with 'regardless'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The teacher 'must learn' whether pages that run also do what the assignment asks.",
+      "inEvidence": "Grade moderate, from one study about runnable code.",
+      "standing": "match",
+      "explanation": "The answer names an open point and asks for more evidence. It does not claim more certainty than one study gives.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'more likely to end with runnable code when their queries asked it to fix errors' links the students' own queries to the result. The LLM-only restriction applied to all students."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Students who often ask for fixes 'more often end with a page that runs'.",
+      "inEvidence": "An association between the kind of query and runnable code.",
+      "severity": "none",
+      "explanation": "The setup states a link and has no causal word. The correct answer concerns two outcomes and not an effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The teacher wants to mark each page from a number, and the question treats this as not yet justified.",
+      "inEvidence": "A higher likelihood across students.",
+      "severity": "none",
+      "explanation": "The answer gives a condition that must hold first. It does not say that the number is then a sure mark for each student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'more often end with a page that runs'",
+      "inEvidence": "'more likely to end with runnable code'",
+      "severity": "none",
+      "explanation": "'More often' keeps the finding as a tendency.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed page is explained.",
+      "inEvidence": "A study of student behavior.",
+      "severity": "none",
+      "explanation": "The question is about a valid measure and not about why a page failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students, web pages and one LLM.",
+      "inEvidence": "Students, a frontend framework and LLM-written code.",
+      "severity": "none",
+      "explanation": "The question stays in the student setting and does not speak of professionals or of all models.",
+      "suggestedFix": ""
+    }
+  ]
+}

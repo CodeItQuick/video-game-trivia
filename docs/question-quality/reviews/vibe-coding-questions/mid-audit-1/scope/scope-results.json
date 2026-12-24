@@ -1,0 +1,163 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 5,
+      "questionKey": "xoOvzzqpBPXf",
+      "claimIds": [
+        "vibe_coding-21"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2025 survey study of marketing and sales professionals\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "population",
+          "inQuestion": "Marketing and sales staff who checked \"AI-generated data analyses\".",
+          "inEvidence": "\"Marketing and sales professionals\" in a 2025 survey study. The claim names the artifact as \"AI-generated code\".",
+          "standing": "wider",
+          "explanation": "The people agree. The artifact does not: the claim speaks of \"AI-generated code\", and neither the claim nor the boundary says that the staff checked data analyses. The missing fact is what the study showed to its participants.",
+          "suggestedFix": "Write \"checked AI-generated code\" in the setup, or add to the claim that the code in the study was a data analysis."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 10,
+      "questionKey": "924Hnpowz8Dz",
+      "claimIds": [
+        "vibe_coding-33"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A multivocal review of 47 sources\" and \"two 2025 qualitative studies of recorded sessions\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 18,
+      "questionKey": "lTv1lgDrl6H1",
+      "claimIds": [
+        "vibe_coding-06"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"Grey literature review of 101 practitioner sources\", \"think-aloud study with students\" and \"hackathon observing limited engagement\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "The single most frequent action on returned code.",
+          "inEvidence": "\"Quality assurance is often skipped, outputs are kept unmodified, or checks are delegated back to the AI\".",
+          "standing": "wider",
+          "explanation": "The claim lists unmodified outputs as one of several behaviors and does not rank them. The only \"mostly\" in the claim belongs to \"verify by running the app\". The missing fact is a frequency that puts unchanged code first.",
+          "suggestedFix": "Ask \"What do vibe coders often do with returned code?\""
+        },
+        {
+          "aspect": "certainty",
+          "inQuestion": "\"Most often\" states a measured rank.",
+          "inEvidence": "Moderate grade, with \"often\" and \"rarely\" from practitioner accounts and small observations.",
+          "standing": "wider",
+          "explanation": "A superlative sounds like a count, but the claim gives only loose frequency words.",
+          "suggestedFix": "Replace \"most often\" with \"often\"."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "likelihood",
+          "inQuestion": "Unchanged code is the \"most often\" action.",
+          "inEvidence": "Unmodified outputs are one reported behavior, and edits are rare.",
+          "severity": "minor",
+          "explanation": "The rank goes past the claim. A player still learns that vibe coders seldom edit or review the code, which \"rarely analyze or edit the code\" supports.",
+          "suggestedFix": "Replace \"most often\" with \"often\"."
+        }
+      ]
+    },
+    {
+      "position": 33,
+      "questionKey": "NFWKE/IjApge",
+      "claimIds": [
+        "vibe_coding-43"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"RAL-Bench with 16 frontier models in 2026, zero-shot, and Web-Bench in 2025\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 46,
+      "questionKey": "83H8BKQ9dlrp",
+      "claimIds": [
+        "vibe_coding-08"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"Practitioner accounts from 2025 in a grey literature review, and a multivocal review of 47 sources\" and \"Self-report, not measurement\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 70,
+      "questionKey": "qu/INyLvhVfQ",
+      "claimIds": [
+        "vibe_coding-42"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"BaxBench, 392 backend tasks in 2025 with OpenAI o1 best at 62 percent correct\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 81,
+      "questionKey": "MNJAMU1biOLK",
+      "claimIds": [
+        "vibe_coding-78"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"Two 2025 evaluations against WCAG 2.1\" of the effect of \"asking for accessibility in the prompt\", where it \"reduced violations\" or \"did not improve compliance\". The wording implies a comparison with and without the request, but it does not describe the assignment."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 96,
+      "questionKey": "hR5EUEVpvLLa",
+      "claimIds": [
+        "vibe_coding-90"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "Copilot was scored on \"166 CS1 problems\" and ChatGPT on \"184 bioinformatics exercises\", which are fixed sets of tasks"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

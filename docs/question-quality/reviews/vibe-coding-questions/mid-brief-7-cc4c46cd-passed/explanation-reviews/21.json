@@ -1,0 +1,15 @@
+{
+  "explanationKey": "P5uRcWQJpaHJ",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"One wrong list is enough to rule out query A\" and \"try it on orders with unusual payments\" support both halves of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of query A, query B, the ten orders and a judge without SQL, which are all in the setup. The 75 percent figure is presented as a study result and not as a part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a reason for each query: one wrong list rules out A, and \"ten orders do not contain each case that the full data can hold\" leaves B open.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who thinks that ten orders are too few reads that one wrong list is enough, \"so ten orders are not too few for that\". The limit of the sample is then applied to query B only.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding starts with \"In a 2022 study\" and keeps to the 75 percent match with experts. The conclusion follows separately with \"So this kind of check is useful\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the non-programmers and the task of choosing between SQL programs by their outputs, and it says that the check \"still leaves errors\". The model name and the second study of 18 users do not change what the manager does.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to judge a query on known data, and to \"keep query B for now, and try it on orders with unusual payments\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the correct list by hand, the different list of A and the equal list of B. The remark about cases outside the ten orders is subject knowledge.", "suggestedFix": "" }
+  ]
+}

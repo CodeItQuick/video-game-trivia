@@ -1,0 +1,47 @@
+{
+  "questionKey": "xZG4E6qvM03R",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Four first prompts ask an agent for the same order-status feature. The player must say which one a developer with long professional experience probably wrote.",
+  "inferredObjective": "The player recognizes that experienced developers make the design decision themselves and give the agent a small, specific change.",
+  "givenInformation": [
+    "Four developers have the same task: customers must see the status of an order.",
+    "The colleague reads only the first message of each developer.",
+    "One developer has many years of professional experience."
+  ],
+  "explanationOnly": [
+    "Studies of professional developers report that they plan the design and control the agent."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "It is the only message in which the sender already decided where the data goes and how much to build. The others leave the design to the agent.",
+  "confidence": 0.82,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Experienced developers keep design decisions and delegate the implementation.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The other three developers have clearly less experience.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The sign of experience is attention to verification, not to design.", "answer": "D", "removedByText": true, "resolvedBy": "The task is a feature with an open design, and message D gives no decision about it." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A senior person knows that alternatives are cheap with an agent and keeps the final choice.", "assumptions": ["The choice between finished versions is a good way to control the design."], "contradictsScenario": false, "standing": "edge-case", "reason": "This fits an exploration of the look of a page. The task here is a routine feature with a data question that the message does not mention.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An experienced person thinks about design before code, and this message names design.", "assumptions": ["The sender trusts the agent to know what is best for the system."], "contradictsScenario": false, "standing": "wrong", "reason": "It gives away the one decision that experience equips the sender to make.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The sender knows the system, selects the storage and limits the change to one page, so the result is easy to review.", "assumptions": ["Specific design instructions are a sign of experience."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only message that holds a technical decision and a limit on the scope.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Professionals insist on tests, and this message closes the loop with a check.", "assumptions": ["A request for tests is rare among less experienced developers."], "contradictsScenario": false, "standing": "wrong", "reason": "A person with little experience can add 'run all tests' to any prompt, and the agent still decides the design and the repairs. Message C needs knowledge of the system.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "How strongly each message shows a habit that comes with professional experience.", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "'Which message most likely comes from the experienced developer?' asks the player to guess an author. Nobody at work decides something from that guess, although the habit behind it is useful.",
+      "recommendation": "Ask which message keeps the design decision with the developer, or which message a mentor must recommend."
+    }
+  ],
+  "verdict": "keep"
+}

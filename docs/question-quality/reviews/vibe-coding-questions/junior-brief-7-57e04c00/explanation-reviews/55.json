@@ -1,0 +1,15 @@
+{
+  "explanationKey": "xFc0F89sdRg5",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The Save button is correct code with the wrong behavior, so the compiler accepts it\" names the marked fault as the one that survives the build.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the Save button, the unknown function, the wrong type and the absent library, which are the four displayed faults. OpenHarmony and AppForge appear only as benchmarks.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It states the mechanism: a build checks that \"the names, the types and the libraries fit together\" and not that \"the app does its job\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the library that is not installed, it says that \"an absent library\" stops a Kotlin build, and the setup says that the build had no errors.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The rates 95 to 100, 48 to 58 and 18.8 percent agree with the evidence and each belongs to a named benchmark. The compiler facts are not attributed to a study, and the advice comes last with \"So\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the platform, the year and the size: OpenHarmony mobile apps in 2026, and 101 Android apps with 12 models in 2025. The omitted SWE-Bench Mobile result is not used in the text.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"use each function of a generated app before you trust it\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives Kotlin, its fixed types, the compile step and the clean build. What a compiler rejects is subject knowledge.", "suggestedFix": "" }
+  ]
+}

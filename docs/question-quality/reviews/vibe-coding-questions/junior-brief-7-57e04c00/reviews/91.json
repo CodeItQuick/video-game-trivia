@@ -1,0 +1,50 @@
+{
+  "questionKey": "nQbIbj51TULd",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two generated queries agree on test data in which each customer has a single order. How can a person who cannot read SQL find out which query is right?",
+  "inferredObjective": "The player can design a small test case with a known result that covers a situation absent from the test data.",
+  "givenInformation": [
+    "The person cannot read SQL",
+    "The wanted result is a list of customers who ordered in May",
+    "Two different queries exist",
+    "Each customer in the test data has one order",
+    "Both queries return the same correct list on that data"
+  ],
+  "explanationOnly": [
+    "A query that joins customers with orders returns a customer once for each order unless it removes duplicates"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The test data never has a customer with two orders, and that is where such queries often differ. In a small list, the person knows the right result, one line for that customer, and sees which query gives it.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The list must name each customer one time.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A query can repeat a customer who has more than one order.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The person who adds the test customer puts both orders in May, because the list is about May.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The step must only show whether the queries differ on real data.", "answer": "B", "removedByText": true, "resolvedBy": "The question asks which query to keep, so the step must also show which one is right." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The person cannot read SQL, so an explanation in plain words is the natural help.", "assumptions": ["The explanation is correct and names the difference in results"], "contradictsScenario": false, "standing": "wrong", "reason": "The clearer query is not necessarily the correct one, and the explanation shows no result.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Real orders contain all the unusual cases, and different counts reveal a problem at once.", "assumptions": ["The person knows the correct count"], "contradictsScenario": false, "standing": "wrong", "reason": "Different counts show that one query is wrong but not which one, because nobody knows the correct count for all orders.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It adds exactly the case that the data does not have, and the correct list is known in advance.", "assumptions": ["The queries differ in how they handle several orders"], "contradictsScenario": false, "standing": "defensible", "reason": "It can separate the queries, and the person can judge the result without SQL.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Repeated runs show if a query is unstable.", "assumptions": ["One query fails at random"], "contradictsScenario": false, "standing": "wrong", "reason": "The same query on the same data gives the same list, and a query with wrong results needs no error message.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "best", "decidedBy": "Whether the step shows which query gives the correct list to a person who cannot read SQL", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"A customer who ordered twice\" does not say when. If only one of the two orders is in May, a query that repeats customers still returns one line, and the test shows no difference.",
+      "recommendation": "Write \"a customer who ordered twice in May\"."
+    }
+  ],
+  "verdict": "keep"
+}

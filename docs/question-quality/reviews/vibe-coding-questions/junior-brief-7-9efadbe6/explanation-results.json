@@ -1,0 +1,78 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "results": [
+    {
+      "position": 2,
+      "questionKey": "K8loKWDBK/Ct",
+      "explanationKey": "FTUTCiEhKHtv",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 3,
+      "questionKey": "rm0zdwa4OcvS",
+      "explanationKey": "wmEkrXASfMIm",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 6,
+      "questionKey": "R9P+BupqeUTm",
+      "explanationKey": "oupmc20yeciw",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 8,
+      "questionKey": "Aej1bOkJB0L0",
+      "explanationKey": "pNxx6ctJw2cL",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 12,
+      "questionKey": "HmHYc+39g5J/",
+      "explanationKey": "77cOk5GM+qil",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 15,
+      "questionKey": "Dcpfedo/IgNQ",
+      "explanationKey": "0LK/9wcikxXS",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 17,
+      "questionKey": "2L2tc41FmRzj",
+      "explanationKey": "VA3LAcedpywA",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 21,
+      "questionKey": "CyaveX5f444m",
+      "explanationKey": "K4C2pZbE5hfD",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    }
+  ]
+}

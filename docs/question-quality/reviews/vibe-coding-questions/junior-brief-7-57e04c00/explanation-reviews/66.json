@@ -1,0 +1,15 @@
+{
+  "explanationKey": "2Ab93oL/nL9/",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the message about the database column \"contains a design decision\", and the finding that experienced developers \"mostly kept control of design\" points to the same message. The closing words \"one message does not prove experience\" only qualify a question that asks for the most likely sender.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The database column, the tests, the best design and the three versions are all in the displayed answers, and each message is named by its content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason: \"the developer decides where the data goes, and the agent does the work\", and it links this to how experienced developers steer an agent.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Tests look like the habit of a professional, so that message is the strongest wrong answer. The text accepts this (\"asks for good checks\") and then says why it fails: \"it leaves the design to the agent\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The reading of the four messages comes first, without a claim of research. The study result starts at \"In 2025, researchers observed\" and keeps the word \"mostly\" from the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 13 observed and 99 surveyed developers, and the interview study with its \"range from delegation to shared work\". That range is the limit that matters for a guess from one message.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns what to expect: an experienced developer keeps the design decision and gives the agent the work. The player also learns not to judge a person by one message.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the shared task, the four first messages and the one developer with many years of experience. The explanation adds only an analysis of the messages and research.", "suggestedFix": "" }
+  ]
+}

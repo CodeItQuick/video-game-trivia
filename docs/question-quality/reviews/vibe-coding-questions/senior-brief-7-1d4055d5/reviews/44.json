@@ -1,0 +1,44 @@
+{
+  "questionKey": "bW+WPdwkdoff",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A strong AI model writes container and cluster files for 100 apps. Each app stops at the first of four stages that fails. At which stage do most of the failed apps stop, so that logs there cover the most failures?",
+  "inferredObjective": "The player knows that files from a strong model usually pass the syntax check and the build, and that the failures collect at run time, when the services must find and reach each other.",
+  "givenInformation": [
+    "A leading model of 2026 writes the Docker and Kubernetes files for 100 apps",
+    "Each app has few packages",
+    "The services of an app call each other at the start",
+    "The stages run in the order validation, build, transfer, readiness check",
+    "The readiness check waits until each service answers requests",
+    "An app stops at the first stage that fails",
+    "Only one stage can get detailed logs, and the logs must cover as many failed apps as possible"
+  ],
+  "explanationOnly": [
+    "The failure rate that a benchmark measured for each stage",
+    "Typical run-time faults, such as a wrong service name, a wrong port or an absent environment variable"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A leading model writes valid manifests and simple Dockerfiles well. Few packages keep the build simple. Validation and build do not test ports, service names, environment variables or start order, so those faults appear only when the services start and call each other.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A leading model of 2026 rarely writes a Kubernetes or Docker file with an invalid field.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An app with few packages seldom fails at the image build.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Services that call each other at the start do not become ready when a connection setting is wrong.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The earlier stages do not find a wrong connection between services.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Put the logs at the earliest stage, because each app passes through it.", "answer": "C", "removedByText": true, "resolvedBy": "The setup asks for logs for as many failed apps as possible, and an app stops at the stage that fails, so the count of failures decides." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The readiness check is the first stage that runs the services together. Wrong ports, names and variables pass each earlier stage and stop the app here.", "assumptions": ["The model writes valid files", "The simple builds succeed"], "contradictsScenario": false, "standing": "defensible", "reason": "The strong model and the few packages make early failures rare, and the calls at the start make run-time failures common.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Image builds are a frequent failure point for generated Dockerfiles, because system libraries and versions are easy to miss.", "assumptions": ["The apps have many or difficult dependencies"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that each app has few packages, which removes the usual cause of build failures.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Kubernetes schemas are strict and verbose, and validation is the first filter, so each invalid file stops there.", "assumptions": ["The model often writes invalid fields"], "contradictsScenario": true, "standing": "wrong", "reason": "A leading model knows these common schemas well, so few files have an invalid field.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An image tag that differs between the build and the manifest is a known cause of a failed deployment.", "assumptions": ["The model writes image names that do not match"], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds only when the registry or the naming is unusual, and the setup does not suggest this.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

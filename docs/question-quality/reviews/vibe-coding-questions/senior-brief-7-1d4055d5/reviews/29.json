@@ -1,0 +1,50 @@
+{
+  "questionKey": "gAwZIrUNu34t",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A teacher with limited coaching time needs one short test that predicts which non-technical students will not manage to build a web app with ChatGPT alone. Which test predicts that?",
+  "inferredObjective": "The player knows which ability, here the division of a problem into steps, predicts success when a person without programming training builds with a chat model.",
+  "givenInformation": [
+    "The students are from outside computer science",
+    "Each builds a small web app with ChatGPT",
+    "The teacher can coach only half",
+    "The goal is to find the students who are likely to fail alone",
+    "There is time for one short task"
+  ],
+  "explanationOnly": [
+    "Research that relates computational thinking and writing skill to results with chat models"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "To build an app through a chat, a student must turn a large goal into an ordered series of requests. This task samples that ability directly and on the same type of product.",
+  "confidence": 0.72,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Failure in this course comes mostly from weak decomposition and not from unclear writing", "kind": "missing", "changesAnswer": true, "resolvedBy": "What unsuccessful students in earlier courses did wrong" },
+    { "text": "A task that resembles the real work predicts better than a general task", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The students fail because they cannot express to ChatGPT what they want, so the test must measure clear explanation", "answer": "D", "removedByText": false, "resolvedBy": "A fact in the setup about how students fail without a coach" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Past results show real experience with the same tool.", "assumptions": ["The chats concern comparable work and are not selected for show"], "contradictsScenario": false, "standing": "wrong", "reason": "A useful chat about travel or an essay says little about an app, and the student picks the best examples.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A student who understands users and their problems asks for the right product.", "assumptions": ["The course fails on the choice of features"], "contradictsScenario": false, "standing": "wrong", "reason": "The app is small, and the difficult part is to get it built. A good description of problems does not show how to get there.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Small ordered steps are the form that a chat model handles well, and a student who cannot make them gets lost when the app grows.", "assumptions": ["Decomposition is the limiting ability"], "contradictsScenario": false, "standing": "defensible", "reason": "It samples the actual work of the course and also shows some clarity of language.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The interface is language. A student who explains an unknown subject clearly gives good context to a model that does not know the intention.", "assumptions": ["Clear communication limits success more than planning does"], "contradictsScenario": false, "standing": "edge-case", "reason": "Writing skill plausibly helps, but a familiar hobby does not require the student to plan a product. It wins only if unclear requests are the main cause of failure.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "fits", "decidedBy": "How well the task predicts failure without a coach", "isStated": true, "changesAnswer": false, "resolvedBy": "" },
+    { "word": "likely", "decidedBy": "The ability that separates students who fail from students who succeed", "isStated": false, "changesAnswer": true, "resolvedBy": "The typical way in which earlier students failed" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says that some students are \"likely to fail without a coach\" but not how they fail. Planning (C) and clear explanation (D) are both known to matter with a chat model. A player who knows that must guess which one limits these students.",
+      "recommendation": "Add one fact about earlier courses that points to the cause, for example that the unsuccessful students wrote clear messages but lost control of the app as it grew."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "H717HRqUeQCK",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the data that fits a comparative claim about failures: a measured outcome and both kinds of apps. The inferred one is a general form of the written one. The choice of the missing comparison fits evidence interpretation.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The conclusion says \"fail more often than apps that developers write by hand\", and only one answer has both \"Failure counts\" and \"both kinds\". General reasoning about comparisons matches these words to the claim.",
+      "suggestedFix": "Give each answer a comparison of both kinds, and let the answers differ in a flaw that needs experience with software data, such as counts without the usage or the age of the apps."
+    }
+  ]
+}

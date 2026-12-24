@@ -1,0 +1,53 @@
+{
+  "questionKey": "JYWiutes/SGc",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A benchmark reported three weak areas of projects that agents built. Two are given, and the question asks for the third.",
+  "inferredObjective": "The player recalls the third item of a list of weak areas from one benchmark.",
+  "givenInformation": ["ProjDevBench is from 2026", "Agent-built projects failed on system design", "They also failed on resource management"],
+  "explanationOnly": ["The name ProjDevBench", "The year 2026"],
+  "selectedAnswer": "D",
+  "selectedReason": "The other three answers all name the easy part of a project, which agents usually complete. The data layer is the only distinct engineering area.",
+  "confidence": 0.5,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The benchmark listed the data layer as a weak area.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The list of weak areas in the ProjDevBench paper" },
+    { "text": "Agents do better on simple functions than on design.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The surprise of the finding is that even the simple functions failed.", "answer": "C", "removedByText": false, "resolvedBy": "A statement of how the projects did on simple functions" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "If a project fails widely, its first features fail too.", "assumptions": ["Failures reached the simplest features"], "contradictsScenario": false, "standing": "wrong", "reason": "Agents usually complete starter features, and the answer means the same as C.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A project with poor design can break on its main path.", "assumptions": ["The main path was tested and failed"], "contradictsScenario": false, "standing": "wrong", "reason": "The happy path is what agents handle best, and the answer overlaps with A and C.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An end-to-end benchmark runs the project, so many submissions fail on plain function.", "assumptions": ["The benchmark counted simple function as a weak area"], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds only if the agents were weak at everything. The two given areas suggest that the difficulty was in the complex parts.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Schemas and persistence need the same planning as system design, so agents fail there too.", "assumptions": ["The benchmark reported on the data layer as a separate area"], "contradictsScenario": false, "standing": "edge-case", "reason": "It is the most plausible of the four, but as I recall the paper, the third weak area is time complexity optimization, and basic functions and data structures were the parts that agents handled.", "resolvedBy": "The list of weak areas in the ProjDevBench paper" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["Which third area also failed", "Data layer"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "factual-correctness",
+      "severity": "blocker",
+      "explanation": "I believe that no answer is true. As I recall the benchmark, the areas were system design, time complexity optimization and resource management, and agents handled basic functionality. \"Time complexity\" is not among the answers.",
+      "recommendation": "Compare the answers with the paper, and make the marked answer the area that it reports."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Starter features\", \"Core happy paths\" and \"Basic functionality\" say almost the same thing. A player removes them together or cannot choose between them.",
+      "recommendation": "Use four distinct engineering areas."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"Which third area also failed?\" asks for the last item of a list. No decision depends on it, and the setup gives nothing from which to derive it.",
+      "recommendation": "Ask what a reviewer must examine in an agent-built project that passes its simple tests."
+    }
+  ],
+  "verdict": "replace"
+}

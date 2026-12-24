@@ -1,0 +1,48 @@
+{
+  "questionKey": "QTxLRqmJIjra",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Three features added one after the other show the same ten bookings one day early. Where does the fault most likely sit?",
+  "inferredObjective": "The player can trace one identical symptom in several features back to a shared source below them.",
+  "givenInformation": [
+    "One model wrote the app and later added a reminder, a calendar view and a monthly report, in that order",
+    "All three show the same ten bookings one day early",
+    "All other bookings are correct",
+    "The reminder had the fault before the calendar view existed"
+  ],
+  "explanationOnly": [
+    "An early design fault passes to each feature that a model builds on top of it"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The three features share the stored bookings. Ten wrong records explain the same ten errors everywhere and the correct rest with one fault.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The features read the same stored bookings.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The original booking screen does not show the correct date for the ten bookings.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement of which date the first version of the app shows for the ten bookings." }
+  ],
+  "otherReadings": [
+    { "reading": "The stored dates are correct, and the same model wrote the same time zone fault into each new feature. Such a fault moves only the bookings near midnight, so the same ten bookings are wrong each time.", "answer": "D", "removedByText": false, "resolvedBy": "The date that the first version of the app shows for the ten bookings." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A model does lose details between prompts, and a different date format gives wrong dates.", "assumptions": ["The format mismatch affects only ten bookings"], "contradictsScenario": true, "standing": "wrong", "reason": "A format mistake touches all bookings or a pattern such as swapped day and month. It does not move ten bookings by one day in three features.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A feature that writes to the stored data damages what each other feature shows.", "assumptions": ["The monthly report changes the data"], "contradictsScenario": true, "standing": "wrong", "reason": "The reminder showed the fault before the later features existed, so the newest feature cannot be the cause.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One wrong save step in the first version gives ten bad records, and each feature shows them faithfully.", "assumptions": ["The ten stored dates are wrong"], "contradictsScenario": false, "standing": "defensible", "reason": "One fault explains the identical set, the identical shift and the order of events. Three separate faults are a less simple explanation.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One model repeats its habits. The same time zone conversion in three places moves the same late bookings by one day.", "assumptions": ["The stored dates are correct", "The model repeated one conversion fault three times"], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs the same fault three times, and the scenario gives no sign of a correct date anywhere. It becomes the best answer only if the original screen shows the ten dates correctly.", "resolvedBy": "The date that the original booking screen shows." }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The cause that explains all the observations with the fewest separate faults", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says what the three new features show, but not what the first version shows for the ten bookings. If the first version shows them correctly, the stored dates are fine, and one time zone fault that the same model repeated in each feature (answer D) explains the same ten bookings.",
+      "recommendation": "Add one fact that places the wrong date in the first version, for example that its booking list also shows these ten bookings one day early."
+    }
+  ],
+  "verdict": "reword"
+}

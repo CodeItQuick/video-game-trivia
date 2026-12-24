@@ -1,0 +1,106 @@
+{
+  "questionKey": "Amy+5RdVYndb",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginner students in a course built around prompts found bugs in code that an AI generated. What was the source of the bugs?",
+  "inferredObjective": "The player knows that one course placed bugs in generated code on purpose so that students practice debugging.",
+  "givenInformation": [
+    "The course ran in 2026 and was introductory.",
+    "The course was centered on prompts.",
+    "Students met bugs in generated code."
+  ],
+  "explanationOnly": [
+    "The year 2026"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The question is only worth a question if the source is a surprise. Teachers who want debugging practice plant bugs, because modern models solve beginner exercises correctly.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The course staff or its tool added bugs to the generated code as an exercise.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The design of the course"
+    },
+    {
+      "text": "Models of 2026 rarely fail on beginner exercises.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the usual cause of bugs in generated code.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "A statement that the course wanted every student to meet the same bugs"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Generated code for beginner tasks is usually correct, so a teacher must add bugs to guarantee debugging practice.",
+      "assumptions": ["The course had debugging as a planned goal."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains why a whole class met bugs in simple code, although the setup does not state the goal.",
+      "resolvedBy": "The design of the course"
+    },
+    {
+      "answer": "B",
+      "argument": "Beginners edit the generated code and make mistakes in it.",
+      "assumptions": ["Students edited the code by hand."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup places the bugs in generated code, and a typo of a student is not generated.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Models produce wrong code at times, and beginners write vague prompts, so bugs arrive without any plan.",
+      "assumptions": ["The course did not control the output."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "This is the normal cause of bugs in generated code, and the setup says nothing against it.",
+      "resolvedBy": "The design of the course"
+    },
+    {
+      "answer": "D",
+      "argument": "A broken connection can cut a response and leave incomplete code.",
+      "assumptions": ["Responses were cut during transfer."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A network fault gives an error or cut text, not a bug that a class studies.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["prompt-centered course", "met bugs"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "The setup says only that students \"met bugs in generated code\". A person who works with AI tools picks \"Random model errors\", which is the normal cause and agrees with every given fact.",
+      "recommendation": "Replace the question. A setup that says that the course planned the bugs gives the answer away, so ask why a teacher plants bugs in generated code."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Network glitches\" is not a cause of bugs in code, and \"Student typos\" contradicts \"generated code\". Only one wrong answer attracts an informed player.",
+      "recommendation": "Use other sources that are possible in generated code, such as unclear prompts or outdated library knowledge."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The player recalls the design of one course. No decision about generated code depends on it.",
+      "recommendation": "Ask what planted bugs teach that correct output does not."
+    }
+  ],
+  "verdict": "replace"
+}

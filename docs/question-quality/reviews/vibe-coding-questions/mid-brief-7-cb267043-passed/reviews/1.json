@@ -1,0 +1,95 @@
+{
+  "questionKey": "jiePAY6rqS5q",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A strong AI model built a 20-workflow booking app in one run, and the two workflows I tried work. What condition must I assume for the 18 untested workflows when I plan the two weeks before launch?",
+  "inferredObjective": "The player knows that a one-run app from a top model usually has several broken main workflows, and that two passes are weak evidence for the other 18.",
+  "givenInformation": [
+    "One of the strongest AI models of 2026 built the app in one run from a specification",
+    "The specification has 20 user workflows, such as a booking or a refund",
+    "Two workflows were tested and both work",
+    "18 workflows are untested",
+    "The launch is in two weeks"
+  ],
+  "explanationOnly": [
+    "The pass rate of the best models in a benchmark that builds whole web apps from a specification",
+    "The name of that benchmark"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Even the best models leave a substantial share of the workflows broken when they build a whole app in one run. Two passes out of 20 do not remove that expectation, and they do speak against a near-total failure.",
+  "confidence": 0.86,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Top models in 2026 still fail a noticeable share of normal workflows in a one-run build of a whole app",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Nobody tested the other 18 workflows",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the state that I want to reach at the launch, not the state that I expect now",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The answers describe present faults, and one names repairs that the two weeks must contain"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The model is among the strongest, and both tested workflows passed. The usual remaining trouble in software is rare input.",
+      "assumptions": [
+        "A one-run build by a top model gets nearly all main paths right"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Whole apps from one run commonly have broken main paths, and a sample of two does not rule out several failures in 18.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The logic passed twice, and generated screens often need work on layout before a launch.",
+      "assumptions": [
+        "The logic of all untested workflows is correct"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Models are generally better at screens than at complete behavior, so a plan for layout only ignores the larger risk.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The top models complete many workflows of a specification but not all, so among 18 untested ones several are likely broken. Two weeks allow tests and repairs.",
+      "assumptions": [
+        "The failure share of one-run builds is well above zero for top models"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the known results of whole-app builds and with the two passes.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "One-run output is a prototype, and a cautious team plans to build the app again.",
+      "assumptions": [
+        "The two tested workflows are lucky exceptions"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Two of two passes are very unlikely when nearly every workflow fails, and strong models do better than that.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

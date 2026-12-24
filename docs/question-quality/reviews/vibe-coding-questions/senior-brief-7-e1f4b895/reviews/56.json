@@ -1,0 +1,53 @@
+{
+  "questionKey": "eU7gZa612szK",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In a randomized comparison, researchers with automated tests are as confident as researchers without them. The manager decides that the tests were useless. Why does that not follow?",
+  "inferredObjective": "The player separates the confidence of an author from evidence about correctness, and sees that the wrong outcome was measured.",
+  "givenInformation": [
+    "Researchers write scripts with an AI tool and check them by running them",
+    "Half of the researchers, chosen by lot, also use automated tests",
+    "Later, both halves are equally sure that their scripts are correct",
+    "The manager concludes that the tests found nothing useful"
+  ],
+  "explanationOnly": [
+    "Studies that found no link between the confidence of scientists in their code and their test practice",
+    "A better measure counts the errors that each half found or left in the scripts"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The only measured outcome is a feeling. It says nothing about the errors that the tests found, so the conclusion has no support.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The confidence of the authors is the only thing that was measured", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Confidence of authors is a poor sign of correct code", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The choice by lot makes the two halves similar", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "If the test group had harder scripts, equal confidence would hide a benefit of the tests.", "assumptions": ["The groups got different work"], "contradictsScenario": true, "standing": "wrong", "reason": "The choice by lot spreads difficult scripts over both halves, so \"probably\" is not justified.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The tests can find many errors while the feeling of the authors stays equal, because both halves feel sure after a clean run.", "assumptions": ["Confidence does not follow the quality of the check"], "contradictsScenario": false, "standing": "defensible", "reason": "It names the gap between the measured feeling and the claim about what the tests found.", "resolvedBy": "" },
+    { "answer": "C", "argument": "People without tests can compensate with more manual runs, which makes the halves equal.", "assumptions": ["The number of runs differed"], "contradictsScenario": false, "standing": "wrong", "reason": "Nothing in the setup shows more runs, and the outcome is still only a feeling.", "resolvedBy": "" },
+    { "answer": "D", "argument": "New test habits need time, so an early comparison can miss the effect.", "assumptions": ["Confidence will show the effect later"], "contradictsScenario": false, "standing": "wrong", "reason": "More time gives a later measure of the same feeling, which still does not show what the tests found.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["You choose half of them by lot", "their answers"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "In \"check them by running them. You choose half of them by lot\", the first two \"them\" mean the scripts and the third means the researchers. The reader takes half of the scripts first and must go back when \"this half also starts to use automated tests\" follows.",
+      "recommendation": "Write \"You choose half of the researchers by lot\"."
+    },
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"before their answers differ\" refers to answers that the setup never mentions. It says only that both halves \"are equally sure\".",
+      "recommendation": "Write \"before their confidence differs\"."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "TLvra6/EfUro",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"If X judges both sets, this difference disappears\" supports the marked change, and no sentence prefers a larger sample.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Evaluators X and Y, models A and B, and the gap of 15 points between 80 and 65 percent all match the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the cause: evaluators disagree on many steps, so the gap \"can come from the evaluators and not from the models\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It grants that more runs make each number \"more stable\", then shows the remaining fault: \"X still judges only model A and Y only model B\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The agreement range is attributed to two benchmarks. The claim about the 15 points follows as a possibility with \"can\", not as a measured result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"Two 2026 benchmarks of web apps\" gives the year and the domain. It also warns that one shared evaluator does not prove correct verdicts.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to use one evaluator for both models, and to compare that evaluator with human experts before trust in its verdicts.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says which evaluator judged which model. The explanation needs no other scenario fact.", "suggestedFix": "" }
+  ]
+}

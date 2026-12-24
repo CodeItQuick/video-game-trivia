@@ -1,0 +1,110 @@
+{
+  "questionKey": "6FpfGcS1kVCn",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Ten teams of design students made products with generative AI. The question asks what role the AI had in the teams with more technical skill.",
+  "inferredObjective": "The player knows that teams with technical skill give AI a bounded, supportive role and keep the decisions.",
+  "givenInformation": [
+    "The study is from 2026.",
+    "There were ten student design teams.",
+    "The teams built products with generative AI.",
+    "Some teams were technically stronger than others."
+  ],
+  "explanationOnly": [
+    "The number of teams",
+    "The year"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A team with technical skill can give the AI specific technical tasks and check the result. The other roles are not normal uses of generative AI in a product build.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Skilled teams use AI as help for their own technical work and keep control.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Strong teams do not need technical help, so they used the AI for the parts where they were weak, such as ideas.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "A contrast in the setup with the role that the AI had in the weaker teams."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "An AI can plan the work and assign tasks, and a strong team can execute such a plan quickly.",
+      "assumptions": ["The team gave up its own direction."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A team with skill has the least cause to let the AI lead.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A team can ask the AI to grade its product before it submits the work.",
+      "assumptions": ["'Final grading' means a self-review."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Teachers grade student work, and the teams used the AI to build.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Design work starts with many ideas, and an AI can rank them when the team has no need for help with the build.",
+      "assumptions": ["The team used the AI outside its strong area."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Design teams choose ideas themselves, and the setup speaks of a product build.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The members know what to ask for, so they use the AI for code, debugging and technical questions while they keep the design decisions.",
+      "assumptions": ["Technical skill makes it easier to direct and check the AI."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only normal role of AI in a build among the four, and it fits the skill of the teams.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "stronger",
+      "decidedBy": "The technical skill of a team in comparison with the other teams of the study.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": ["use it"],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The question says 'technically stronger teams', and only answer D contains 'Technical'. A reader without software knowledge matches the words.",
+      "recommendation": "Describe the role in other words, for example 'As a helper for set tasks'."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Final grading' is the work of a teacher, 'Idea voting' is not a usual task for generative AI, and 'Team leadership' does not fit a skilled team. Fewer than two of them attract a person with some knowledge.",
+      "recommendation": "Use roles that teams really give to AI, such as the source of the main ideas or the author of the whole product."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "The setup does not mention that the teams differed in skill or gave the AI different roles. A player can argue that skilled teams need the least technical support.",
+      "recommendation": "Add that the role of the AI differed with the technical skill of the team."
+    }
+  ],
+  "verdict": "reword"
+}

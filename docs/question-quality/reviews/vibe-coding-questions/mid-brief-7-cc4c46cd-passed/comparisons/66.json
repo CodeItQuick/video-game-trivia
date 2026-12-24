@@ -1,0 +1,7 @@
+{
+  "questionKey": "7USWPKooW0vF",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that the effect of the request language depends on the model, and that an older code model does better with English. The blind objective states the knowledge and the written one states the choice that uses it. The player chooses an action for a team, so practical-application fits. The answer needs the direction of the effect and no exact number, and it changes what the developers do.",
+  "flags": []
+}

@@ -1,0 +1,56 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 51,
+      "questionKey": "AojnoJ8Uy0mP",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 64,
+      "questionKey": "eWyDnPZuet1S",
+      "score": 98,
+      "verdict": "keep",
+      "why": "The score is 98 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: minor: answers: Answers A, C and D all say that the nurses build a prototype, and the setup says that they did exactly that. Only B says 'daily use on the wards'. A careful reader without software knowledge finds the odd plan from the text."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 92,
+      "questionKey": "+Ebq4QiVp0SY",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: minor: The question overstates the evidence a little (generalization): The reproduction half carries a result of one tool on another type of site to this agent. A player who learns the exact finding also reproduces reports from an unmeasured agent before a repair, so the action is the same.",
+        "Resistance to guesses: minor: setup: 'Nobody measured how well this agent works' together with 'enough time for each check' leads a careful reader to the most cautious plan, without knowledge of the errors of such agents."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 100,
+      "questionKey": "dbvsFAyC+uds",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: minor: The question overstates the evidence a little (generalization): The present tense extends the result of three tools to all models. A player who knows the exact result still picks Compose when accessibility is the only criterion, so the decision does not change.",
+        "Natural language: minor: answer B: Answers A, C and D each give a cause: the prompt, the training examples, the repeated faults. Answer B says only 'because models generate more accessible screens with it', which repeats the criterion of the setup and gives no cause."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

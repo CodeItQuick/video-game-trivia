@@ -1,0 +1,94 @@
+{
+  "questionKey": "NFWKE/IjApge",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Models were nearly perfect on a benchmark of single functions. When a second benchmark tested full web projects, how much of that performance remained?",
+  "inferredObjective": "The player knows that a high score on isolated functions does not predict success on project-level work.",
+  "givenInformation": [
+    "The score on HumanEval was 99.4 percent.",
+    "HumanEval tests single functions.",
+    "Web-Bench tests whole web projects."
+  ],
+  "explanationOnly": [
+    "The year 2025",
+    "The names of the two benchmarks"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Web-Bench reported a best first-attempt pass rate of about 25 percent. Project tasks need consistent work across files and steps, which a function test does not measure.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The Web-Bench pass rate was a small part of the HumanEval score.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A drop from 99 percent to about 25 percent counts as \"barely\" and not as \"mostly\".",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Whole projects give the model more context, and that context can help it.",
+      "assumptions": ["Extra context outweighs the extra difficulty."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A score of 99.4 percent leaves almost no room for a rise.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A project is a set of functions, so a model that writes each function correctly can write the project.",
+      "assumptions": ["Project work adds no difficulty of its own."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Integration, state and dependent steps add failures that function tests do not show.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Web frameworks are frequent in training data, so a strong model can lose only some points on them.",
+      "assumptions": ["The drop was moderate."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The best reported rate was about one quarter, which is far below \"mostly\".",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Errors build up over the steps of a project, so a near-perfect function score says little about it.",
+      "assumptions": ["The project pass rate was low."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The large fall in the pass rate fits this answer only.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "how well",
+      "decidedBy": "The size of the pass rate on Web-Bench next to the score on HumanEval.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"Grew stronger\" cannot be true after a score of 99.4 percent, so a reader drops it from the number alone. Two plausible wrong answers remain.",
+      "recommendation": "Replace \"Grew stronger\" with a possible outcome, such as about half carried over."
+    }
+  ],
+  "verdict": "keep"
+}

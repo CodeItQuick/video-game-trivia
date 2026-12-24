@@ -1,0 +1,13 @@
+{
+  "questionKey": "HFeqJIMFmCMD",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the habit that exposes a gap in the player's own understanding during the build, and both name self-explanation as that habit. The answers are habits to adopt, so practical application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The question asks what \"shows you in time that you do not understand a change\", and only one answer has the player show understanding: \"Explain each change in your own words before you accept it\". The others are work of the tests or of the assistant, so the wording alone gives the answer.",
+      "suggestedFix": "Make a wrong answer an activity of the player that feels like understanding, such as to read each changed line before acceptance, so that the player must know why an explanation tests more than a read."
+    }
+  ]
+}

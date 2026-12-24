@@ -1,0 +1,103 @@
+{
+  "questionKey": "pFvRmtWO6Iok",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Sales staff who cannot read SQL catch wrong queries with the help of plain-language steps. What happens to their detection when they see only the question and the raw SQL in a pull request?",
+  "inferredObjective": "The player knows that review ability which comes from an explanation in the tool does not become a skill of the person, and does not assign approvals on that basis.",
+  "givenInformation": [
+    "The tool explains each query as steps in everyday words.",
+    "A user can open and correct each step.",
+    "Sales staff without SQL knowledge find most of the wrong queries in the tool.",
+    "They used the tool for a year.",
+    "The pull requests hold similar queries and show only the question and the SQL text."
+  ],
+  "explanationOnly": [
+    "The study that compared step explanations with plain SQL",
+    "The size of the drop in detection"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The staff judged the everyday steps, not the SQL. The pull request does not have these steps, so they cannot compare the query with the question and more wrong queries pass.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The pull request has no explanation in everyday words.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A year with plain-language steps does not teach the staff to read SQL well.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The staff paste the SQL into the tool and get the explanation there.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The tool turns questions into queries, and the setup limits what the pull request shows to the question and the SQL text."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The staff know the data and the questions, so they can work through the SQL slowly and reach the same result.",
+      "assumptions": [
+        "Extra time replaces knowledge of SQL"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The staff have no SQL knowledge, and more time does not show them a wrong join or filter.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "After a year, the staff know the typical mistakes, such as a wrong period or a missing filter, and can look for them in similar queries.",
+      "assumptions": [
+        "Knowledge of typical mistakes transfers to raw SQL"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Knowledge of what to check does not help when a person cannot find it in the SQL text. The practice was with everyday words.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The good results came from the steps in the tool, and the new place of review does not have them.",
+      "assumptions": [
+        "The staff did not learn SQL by themselves"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The support disappears while the skill of the staff stays the same, so detection falls.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Speed problems need technical knowledge, while sales staff can judge whether a result makes sense.",
+      "assumptions": [
+        "The staff see the results of the query"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The pull request shows no results, only the question and the SQL text, so the staff cannot recognize a wrong result there.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "compared with",
+      "decidedBy": "The share of wrong queries that the staff find in the pull requests against the share in the tool",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

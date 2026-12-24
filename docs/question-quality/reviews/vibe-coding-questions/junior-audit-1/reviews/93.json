@@ -1,0 +1,101 @@
+{
+  "questionKey": "F9pz7HmILvMc",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People who worked on a hard web task with ChatGPT kept getting replies that did not help. What was their common reaction or result?",
+  "inferredObjective": "Awareness that repeated unhelpful AI replies on a complex task often end in abandonment.",
+  "givenInformation": [
+    "The year is 2024",
+    "The web task was complex",
+    "The replies from ChatGPT were repeatedly unhelpful"
+  ],
+  "explanationOnly": [
+    "The year"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A run of unhelpful replies on a hard task leaves a person stuck, and abandonment is the natural common outcome. Two other answers describe speed, which does not fit.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The participants had no other effective help and were free to stop.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement of the skill of the participants and whether they could stop or use other sources"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the final outcome of persistent participants, who kept prompting until the task worked.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "A fact that shows the participants ran out of ways forward"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A skilled participant drops the chat and writes the solution directly.",
+      "assumptions": ["The participant was an expert who did not need the tool"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A complex task with a series of failed replies is not one that is solved quickly.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Even poor replies can give ideas that shorten the work compared with no assistant.",
+      "assumptions": ["There was a slower comparison group"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Repeated unhelpful replies cost time, and the setup names no group to be faster than.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Developers often rephrase the prompt, split the task and reach a working result after several rounds.",
+      "assumptions": ["The participants had enough skill and time to change their approach"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs persistence and skill that the setup does not mention, while the setup stresses that the replies stayed unhelpful.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "With a hard task and no useful reply, frustration grows and the person stops.",
+      "assumptions": ["The participants depended on the assistant"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It follows most directly from a complex task and persistently unhelpful replies.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "often",
+      "decidedBy": "How frequently the behavior occurred among the participants",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Solved it quickly\" and \"Finished faster\" contradict \"kept getting unhelpful replies\" and say almost the same thing. Only \"Got there eventually\" can attract a player.",
+      "recommendation": "Replace answers A and B with real reactions to bad replies, such as a switch to another source."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup does not give the skill of the participants or their other options, so \"Got there eventually\" is also possible for persistent people.",
+      "recommendation": "Add one fact that separates the two outcomes, such as that the participants were novices who relied on ChatGPT alone."
+    }
+  ],
+  "verdict": "reword"
+}

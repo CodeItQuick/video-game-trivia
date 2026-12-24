@@ -1,0 +1,15 @@
+{
+  "explanationKey": "QnnjZxNQA9D7",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The first version already had the wrong dates. The three features then built on that fault\" is the marked diagnosis.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The early emails, the ten bookings, the three features and the report as the newest one all match the setup. ViBench is introduced as research and not as a part of the case.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It uses the order of events as proof: the emails with the early date \"went out before the first addition\", so no added feature can be the origin.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Changed stored bookings would explain why all views agree, but \"The report is the newest feature, and the emails are older than the report\" rules that out.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The diagnosis rests on the case and not on the study. The benchmark result, \"Seven of nine models did worse in that setting\", matches the claim, and the advice starts with \"So\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says that the result is from one 2026 benchmark with nine models. The 105 artifacts and the model names do not change how the player uses the diagnosis.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives an action: \"check the first version before you ask for the next feature\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says when the emails went out, that they show the early date, and in which order the features came.", "suggestedFix": "" }
+  ]
+}

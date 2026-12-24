@@ -1,0 +1,51 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798137593966",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-24T18:40:43.039Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 81,
+      "questionKey": "QP3/DyjEvboe",
+      "tags": [
+        "Prototype to Production",
+        "Progress Measures"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.93,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Closeness to production means general engineering quality of all the generated code, so the broadest quality measure is the best one.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup names the two specific changes that production brings: 40 companies on one database and the accounting connection."
+        },
+        {
+          "reading": "Closeness to production means how much of the planned scope is built.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the system already works for one company and that each change does what its prompt asks, so feature output is not the gap."
+        }
+      ],
+      "inferredObjective": "The player can pick a progress measure that follows the new production risks (tenant isolation and correct data exchange with another system) and not a measure of output, review activity or test execution.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": [
+        "comprehension"
+      ]
+    }
+  ]
+}

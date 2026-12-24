@@ -1,0 +1,35 @@
+{
+  "questionKey": "HUymqqTp8gD9",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "If novices approve AI code only by reading it, how well does that step protect the team from bad code?",
+  "inferredObjective": "The player knows that novices comprehend generated code poorly, so their approval by reading is not a sufficient gate.",
+  "givenInformation": ["The reviewers are beginning programmers.", "They approve LLM-generated code.", "Their only method is to read it."],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "A novice cannot reliably find an error in code that is above the novice's level, and generated code looks correct even when it is not.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Beginners often misread code that they did not write.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "No other gate, such as tests, is part of the plan.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Approval needs comprehension, and beginners do not yet have it for unfamiliar code.", "assumptions": ["The code is more than trivial."], "contradictsScenario": false, "standing": "defensible", "reason": "The setup combines the least experienced reviewers with the one method that depends most on experience.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A person in the loop reads each change before it lands.", "assumptions": ["Readers never miss a defect."], "contradictsScenario": false, "standing": "wrong", "reason": "Even expert review misses defects.", "resolvedBy": "" },
+    { "answer": "C", "argument": "LLM code is usually clean and commented, so a beginner can follow it and notice a problem.", "assumptions": ["Readable code shows its own errors."], "contradictsScenario": false, "standing": "wrong", "reason": "Clean style hides logic errors, and a beginner has the least ability to see past it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "If the model and the automated tests are good, human approval adds little.", "assumptions": ["Other strong gates exist."], "contradictsScenario": false, "standing": "wrong", "reason": "The setup names no other gate, and generated code needs one.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "How strong", "decidedBy": "How reliably the reading step stops bad code.", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["the evidence"],
+  "answerShownByForm": "A",
+  "findings": [
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "\"Flawless\" is absurd for any review, and \"Unneeded\" does not answer \"how strong\". Only \"Strong\" remains, and the words \"beginning programmers\" weaken it at once.", "recommendation": "Ask what the plan needs, or how often beginners understood the generated code, and offer credible values or changes to the plan." },
+    { "part": "answers", "category": "guess-resistance", "severity": "major", "explanation": "\"Flawless\" is an absolute word and \"Unneeded\" is not a degree of strength. The form leaves \"Weak\" against \"Strong\", and the question's doubt about \"how strong\" points to \"Weak\".", "recommendation": "Give four answers of one kind that all fit the question." },
+    { "part": "question", "category": "comprehension", "severity": "minor", "explanation": "\"The evidence\" refers to nothing, because the setup describes a plan and no study.", "recommendation": "Name the evidence in a few words, such as a test of how well beginners understand LLM code, or delete the phrase." }
+  ],
+  "verdict": "reword"
+}

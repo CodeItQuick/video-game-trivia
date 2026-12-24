@@ -1,0 +1,97 @@
+{
+  "questionKey": "X1kK16E+Vchf",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Business users overlooked serious faults in analyses that an AI made, although they had a warning. What did a person need to notice many of those faults?",
+  "inferredObjective": "The player knows that people miss AI errors because they do not look critically, and not because they lack technical skill.",
+  "givenInformation": [
+    "The users work in business.",
+    "They had a warning that AI makes errors.",
+    "They still missed critical flaws in AI-generated analyses."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The setup stresses that the misses are a surprise. That fits flaws that an ordinary reader can notice, so the cause is trust and not a lack of skill.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Many of the flaws were visible without technical skill, for example a wrong total or a conclusion that the data does not support.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "One or two examples of the flaws that the users missed."
+    },
+    {
+      "text": "A warning alone was not sufficient.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The flaws were errors of method in the analysis, and the business users missed them because they lack the training.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "The nature of the flaws."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A person who expects errors looks for them.",
+      "assumptions": ["A warning changes behavior."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The users had the warning and still missed the flaws.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The analysis comes from generated code, so its errors are in that code.",
+      "assumptions": ["The flaws are visible only in the code."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Errors in a business analysis normally show in the data or in the conclusions, and advanced programming is more than such a check needs.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Critical flaws in an analysis are often a wrong test, a biased sample or a confused correlation. Business users do not learn to see these.",
+      "assumptions": ["The flaws were errors of statistical method."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The words 'critical flaws in AI-generated analyses' fit statistical errors fully, and nothing in the text excludes them.",
+      "resolvedBy": "Examples of the flaws, or a statement of what kind they were."
+    },
+    {
+      "answer": "D",
+      "argument": "Many errors, such as an impossible value or a claim that the chart contradicts, need attention and business sense only.",
+      "assumptions": ["Many flaws were of this simple kind."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains why the authors stress the misses, and it agrees with known overreliance on AI output.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["Little technical knowledge"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "'Critical flaws in AI-generated analyses' does not say what kind of flaws. An analyst who thinks of sampling or test errors has a sound reason for 'Statistics training', and the text does not correct that.",
+      "recommendation": "Add an example of the missed flaws to the setup, for example conclusions that the shown data contradicts."
+    },
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'Little technical knowledge' as the answer to 'What did spotting ... require?' reads first as a lack of knowledge that somebody needed. The meaning 'not much skill was necessary' comes on the second read.",
+      "recommendation": "Name what was sufficient, for example 'Careful reading'."
+    }
+  ],
+  "verdict": "reword"
+}

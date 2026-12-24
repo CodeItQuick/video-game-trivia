@@ -1,0 +1,97 @@
+{
+  "questionKey": "T3ftlYYF81I8",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A blind colleague who writes code with a screen reader and an AI assistant.",
+      "inEvidence": "Developers with visual impairments, 16 screen reader programmers and 39 interviewed blind and low-vision software professionals.",
+      "standing": "match",
+      "explanation": "The colleague is a member of the group that the studies examined.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One request gives output in a chat panel, in several files and in a terminal.",
+      "inEvidence": "Programmers 'struggle to convey intent and to interpret output across views'.",
+      "standing": "match",
+      "explanation": "The three places are a concrete form of output across views.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "One text with each edit, its reason and its test result addresses the slow check.",
+      "inEvidence": "The speed gain and the barriers of the programmers. No change to an assistant is reported.",
+      "standing": "wider",
+      "explanation": "The claim supports the problem, but not a measured remedy. The missing fact is that output in one text makes the check easier for screen reader users.",
+      "suggestedFix": "Ask which change targets the cause of the problem, in place of which change addresses the problem."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The assistant makes the writing faster but the check of the output harder.",
+      "inEvidence": "The programmers 'gain speed and access' but 'meet new barriers'.",
+      "standing": "match",
+      "explanation": "The setup has both the gain and the barrier, each in the direction of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One colleague and one assistant with three views.",
+      "inEvidence": "Small studies and interviews from 2025, one of them with GitHub Copilot.",
+      "standing": "match",
+      "explanation": "The question gives no rate and no size, so the small samples do not change how a player uses the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One of four changes addresses the problem.",
+      "inEvidence": "Moderate grade for the barrier across views.",
+      "standing": "match",
+      "explanation": "The question asks for the change that fits the stated barrier and does not promise a size of the improvement. The gap about the remedy is recorded under the outcome.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'A 2025 task study', 'a two-week 2025 study of 16 screen reader programmers' and '39 interviews'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A change of the output to one text addresses the slow check.",
+      "inEvidence": "Studies and interviews that describe the barrier, with no test of a changed assistant.",
+      "severity": "minor",
+      "explanation": "The question predicts the effect of a change that nobody measured in the claim. The change removes the split across views that the claim names, so a player would act almost the same with the exact finding.",
+      "suggestedFix": "Ask which change targets the cause of the problem."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One colleague is faster but slow to check.",
+      "inEvidence": "The pattern of a group of blind and low-vision programmers.",
+      "severity": "none",
+      "explanation": "The setup gives the difficulty of this colleague as a fact and does not derive it from the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The colleague 'needs long to check what one request changed'.",
+      "inEvidence": "The programmers 'struggle' to interpret output across views.",
+      "severity": "none",
+      "explanation": "The question does not say that each blind programmer always has this difficulty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The difficulty comes from output that is spread over three places.",
+      "inEvidence": "Studies of users, not a benchmark or a corpus.",
+      "severity": "none",
+      "explanation": "No score across tasks is used to explain a single failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed assistant with a chat, files and a terminal.",
+      "inEvidence": "An AI coding assistant, GitHub Copilot, and interviews with professionals.",
+      "severity": "none",
+      "explanation": "The question is about one assistant with the property that caused the barrier, not about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

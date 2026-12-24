@@ -1,0 +1,100 @@
+{
+  "questionKey": "T4DMxfOnGSKC",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "\"Small studies\" of people with AI chatbots, and learners in a training on prompts.",
+      "inEvidence": "Three small studies of students who used ChatGPT or another LLM.",
+      "standing": "match",
+      "explanation": "Learners in a training are close to the students of the studies. The setup states the finding as a result of small studies and not of all users.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Work with chatbots through prompts.",
+      "inEvidence": "ChatGPT on non-coding tasks and data analysis with an LLM.",
+      "standing": "match",
+      "explanation": "A general training on prompts agrees with tasks that were mostly not about code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "\"Better results\" linked to knowledge of how a language model works.",
+      "inEvidence": "Knowledge of AI technology predicted prompt quality, and students who best understood the models scored highest.",
+      "standing": "match",
+      "explanation": "\"Better results\" covers the scores and the prompt quality. The claim does not name the variation of answers as a quiz item, so the player needs the fact that this variation comes from how a model works.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Knowledge of the model goes with better results, and general knowledge of chatbots is not the target.",
+      "inEvidence": "Knowing how the models work predicts success, and general AI familiarity does not.",
+      "standing": "match",
+      "explanation": "The wrong answers ask about benefits, products and news, which are nearer to general familiarity. The correct answer asks about the mechanism.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"Small studies linked\".",
+      "inEvidence": "Studies of 45, 36 and 33 students, one of them a preprint.",
+      "standing": "match",
+      "explanation": "The setup gives the most important limit, the size, in its first words.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Linked\" for the finding, and \"fits this purpose best\" for the answer.",
+      "inEvidence": "Moderate grade, \"predicted\".",
+      "standing": "match",
+      "explanation": "\"Linked\" is not stronger than \"predicted\", and the answer is only the best of four items.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"knowledge of AI technology predicted prompt quality\" is a measured relation, and \"a 2026 randomized pilot of 33 master's students\" is an assigned design."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "\"Linked better results with AI chatbots to one kind of knowledge\".",
+      "inEvidence": "Knowledge predicted prompt quality and went with high scores.",
+      "severity": "none",
+      "explanation": "\"Linked\" states an association. The question does not promise that the training improves results.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The quiz shows which learners have the knowledge.",
+      "inEvidence": "Relations across groups of students.",
+      "severity": "none",
+      "explanation": "The quiz sorts learners by what they know and does not predict the success of one learner.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Results were linked to knowledge.",
+      "inEvidence": "Knowledge predicted quality.",
+      "severity": "none",
+      "explanation": "The setup does not say that this knowledge always gives good results.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "A choice of a quiz item.",
+      "inEvidence": "Differences between students.",
+      "severity": "none",
+      "explanation": "No failed prompt or system is explained in the question.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"AI chatbots\" and learners of an unnamed group.",
+      "inEvidence": "Students with ChatGPT and other LLM tools.",
+      "severity": "none",
+      "explanation": "The finding is attributed to \"small studies\", and the task for the player is to recognize the kind of knowledge, not to extend the effect.",
+      "suggestedFix": ""
+    }
+  ]
+}

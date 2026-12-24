@@ -1,0 +1,100 @@
+{
+  "questionKey": "xufXZIm/yorJ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A florist who cannot program and who builds an app with an AI model",
+      "inEvidence": "People who cannot program: 67 non-programmers and 10 low-code customers",
+      "standing": "match",
+      "explanation": "\"A florist who cannot program\" is one specific case of \"people who cannot program\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "She types each wish in a chat with an AI model, and the model often builds something else",
+      "inEvidence": "Non-programmers prompt a code model, and low-code customers edit an app through GPT-4 Turbo, in \"pre-agent chat tools\"",
+      "standing": "match",
+      "explanation": "The setup says \"in a chat with an AI model\", which is the type of tool that was studied. The comparison with your own prompts is an added detail that keeps the finding applicable.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The missing names for the parts and the functions of an app cause the wrong results, and an exercise in those names addresses that cause",
+      "inEvidence": "Non-programmers lack \"the shared vocabulary and technical understanding to say what they want in terms the model can act on\"",
+      "standing": "match",
+      "explanation": "The names of parts and functions are the shared vocabulary of the claim. The question asks which exercise addresses the cause, and does not promise that the exercise repairs the results. The claim gives no test of such an exercise.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The lack of terms leads to results that differ from the wish",
+      "inEvidence": "The lack of vocabulary and understanding is what makes the communication barrier",
+      "standing": "match",
+      "explanation": "Both go from the missing vocabulary of the person to the failed communication with the model.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No model or date is named, and the tool is a chat",
+      "inEvidence": "Two studies from 2024 with pre-agent chat tools",
+      "standing": "match",
+      "explanation": "The chat in the setup keeps the player near the studied tools. The absent date does not change which exercise fits the cause.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"addresses the cause of the wrong results\" states one known cause for this florist",
+      "inEvidence": "A moderate grade, from 67 non-programmers and 10 customers, about a barrier that such people meet",
+      "standing": "wider",
+      "explanation": "The words \"the cause\" are more certain than a group finding allows for one person. The comparison with your prompts makes the cause probable, but does not prove that vocabulary is the difference.",
+      "suggestedFix": "Ask \"Which exercise for the florist addresses the most likely cause of the wrong results?\""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2024 controlled study of 67 non-programmers, and a 2024 user study of 10 low-code customers\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The missing vocabulary is the cause of the wrong results",
+      "inEvidence": "The claim itself explains the barrier by the lack of vocabulary and understanding, and one of the studies is controlled",
+      "severity": "none",
+      "explanation": "The claim says \"they lack the shared vocabulary\" as the reason for the barrier. The question uses the same reason.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The cause for this one florist is treated as known",
+      "inEvidence": "A barrier found across groups of non-programmers",
+      "severity": "minor",
+      "explanation": "\"The cause\" is certain for one person. The setup holds the length of the wishes and the model equal, so a player who learns the exact finding picks the same exercise.",
+      "suggestedFix": "Ask for \"the most likely cause\"."
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The model \"often builds something else\"",
+      "inEvidence": "Non-programmers meet a communication barrier",
+      "severity": "none",
+      "explanation": "The word \"often\" describes this scenario. The question does not say that each non-programmer always fails.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question explains why the prompts of the florist fail",
+      "inEvidence": "Studies of people who prompt, not scores of systems on a set of tasks",
+      "severity": "none",
+      "explanation": "No benchmark or corpus difference is used. The explanation comes from studies of users.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A non-programmer in a chat with an unnamed AI model",
+      "inEvidence": "Non-programmers with chat tools, one of them GPT-4 Turbo",
+      "severity": "none",
+      "explanation": "The case stays with a non-programmer and a chat tool. The question makes no statement about all tools or about professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

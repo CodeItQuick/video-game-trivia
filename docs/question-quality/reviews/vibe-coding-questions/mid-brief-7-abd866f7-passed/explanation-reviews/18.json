@@ -1,0 +1,15 @@
+{
+  "explanationKey": "CjnBOAV6UdsP",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A warning above the total is in their path\" names the marked place as the best one.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The total, the line, the list of code changes and the test report are the four displayed places, and no letter or position is used.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the habit: these people \"mostly verify by a run of the app\", so they look at the page.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the code editor it says that the builders \"rarely analyze or edit the code\", and it admits that \"developers look there\", which is the source of the error.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The sources support the habits only, and each statement about a warning follows the word \"so\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the practitioner review of 2025, the students and the hackathon, and it adds that \"some builders do read the code\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to put feedback for prompt builders in the running app and not in developer tools.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the people work like most prompt builders and that only one place is possible. The habit itself is subject knowledge.", "suggestedFix": "" }
+  ]
+}

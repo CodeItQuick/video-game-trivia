@@ -1,0 +1,176 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 33,
+      "questionKey": "HOvwNRFZpkD7",
+      "claimIds": [
+        "vibe_coding-42"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"BaxBench, 392 backend tasks in 2025 with OpenAI o1 best at 62 percent correct, and the 2026 constraint study in eight frameworks\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 38,
+      "questionKey": "NfbXr2xBM3iu",
+      "claimIds": [
+        "vibe_coding-21"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2025 survey study of marketing and sales professionals\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 40,
+      "questionKey": "oPzvTjdKS0g2",
+      "claimIds": [
+        "vibe_coding-88"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"beginners kept extending a failing prompt\" and \"students whose prompts failed clarified their intent\": the claim reports the behavior of the students and names no assigned conditions"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 50,
+      "questionKey": "0klChPSqCJjq",
+      "claimIds": [
+        "vibe_coding-94"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"A four-week student hackathon in 2025, a 2026 multi-institution study with team experiments of 47 students, and ten design teams of 40 students\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 59,
+      "questionKey": "VKdxY/5su7Qp",
+      "claimIds": [
+        "vibe_coding-61"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"2,636 sessions from 917 introductory students in a 2026 prompt-centered course with injected bugs\": the claim describes what learners did in the sessions and names no assigned groups"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "Which edit \"fits\" each fault, so which repair is the right one.",
+          "inEvidence": "Which edit learners tend to make. Success on the next attempt is reported for the code edit only.",
+          "standing": "wider",
+          "explanation": "For the prompt fault, the claim says only that it \"leads them to refine the prompt\". It does not say that this edit succeeds more. The question gives both edits as the right choice, so half of the answer rests on behavior and not on a measured benefit.",
+          "suggestedFix": "Ask \"Which edit do learners usually make for each fault?\""
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 65,
+      "questionKey": "8Jv09RiSUobf",
+      "claimIds": [
+        "vibe_coding-29"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"20 experiments with 737 participants, 2026\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 74,
+      "questionKey": "zNYo3qlnWrsJ",
+      "claimIds": [
+        "vibe_coding-72"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2024 qualitative study of 22 analysts\" and \"a 2024 formative study of 8 users\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 80,
+      "questionKey": "q/iLMgk+qAk7",
+      "claimIds": [
+        "vibe_coding-50"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"A 2026 between-subjects experiment with 78 AI-native learners\". A mixed-methods study adds support, but the comparison of the gate comes from the experiment"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "A learner with \"an AI assistant\".",
+          "inEvidence": "Learners with Cursor on Claude 3.5 Sonnet.",
+          "severity": "minor",
+          "explanation": "The result comes from one tool with one model, and the question names no tool. A player would take the same habit with the exact finding, and the population stays with learners.",
+          "suggestedFix": "Name the tool type in the setup: \"with an AI code editor such as Cursor\"."
+        }
+      ]
+    },
+    {
+      "position": 89,
+      "questionKey": "+fQXfAIWw9xV",
+      "claimIds": [
+        "vibe_coding-06"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2025 grey literature review of 101 practitioner sources, a 2025 Replit think-aloud study with students, and a 2025 hackathon observing limited engagement\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 96,
+      "questionKey": "4o0KZOcBhDPu",
+      "claimIds": [
+        "vibe_coding-47"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"more likely to end with runnable code when their queries asked it to fix errors\": the students chose their queries, and the boundary names no assigned groups"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

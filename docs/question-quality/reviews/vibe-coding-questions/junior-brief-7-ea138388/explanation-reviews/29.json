@@ -1,0 +1,15 @@
+{
+  "explanationKey": "3iY1oxA4LLJj",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The count at each share shows this\" supports the count of sessions at each share of agent code.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the 60 percent of the report, and it covers \"Monthly averages and totals\" and \"sessions for each developer\", which are the displayed answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows how the average misleads: sessions with almost only agent code and sessions with only human code \"can give an average of 60 percent together\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The monthly average looks like more detail, so it is the strongest wrong pick. \"Monthly averages and totals hide the same split\" says why it fails.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The argument about averages stands as reasoning. The 41 and 25 percent belong to \"A 2026 dataset\", and they agree with the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"open-source sessions, mostly Claude Code\" and \"Other teams can differ\" give the limits that matter to a team lead.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"look at your own sessions before you plan the review\" tells the player what to do.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The average and the plan for one review process are in the setup. The split is given as a possibility and as a result of a dataset, not as a hidden fact about this report.", "suggestedFix": "" }
+  ]
+}

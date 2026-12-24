@@ -1,0 +1,15 @@
+{
+  "explanationKey": "oqY6uHfOJuG0",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A request for accessibility reduced the violations\" and \"Keep the sentence and keep the audits\" both support the marked answer. The contrary result for design tools is set apart, because the team uses ChatGPT.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the sentence in the prompt, the audit, the missing comparison pages and the remaining faults, as displayed. Claude, WCAG 2.1 and the five design tools appear only as parts of the research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the measured effect with ChatGPT and Claude, and the explanation reconciles it with the audit: \"many faults after the request fit a request that helps in part\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expected the same faults without the sentence learns that the request reduced violations in the evaluation, and that the audit has no comparison pages, so it does not show \"that the faults stay the same\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The findings are attributed to \"a 2025 evaluation\" and to \"five AI design tools of 2025\", and they match the evidence. The reading of the team's audit starts with \"So\", and the advice is an imperative that is not presented as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year, the standard and the tested models are named. The limit that can reverse the advice is explicit: the request did not help in the design tools, \"so this advice is for chat models\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to keep the request, to continue the audits, and to expect structural barriers to remain even when the request helps.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives ChatGPT, the sentence, the many faults and \"Nobody audited pages without this sentence\". The explanation reuses these facts and adds only research findings.", "suggestedFix": "" }
+  ]
+}

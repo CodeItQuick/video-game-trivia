@@ -1,0 +1,15 @@
+{
+  "explanationKey": "FTO77X0eVfQD",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It opens with \"The style of an expert is the change with support from tests of repairs\", and both cited studies point the same way.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It refers to the clear and correct explanations of this course, to simpler words, to a more exact model and to the choice of a style. The player sees all of them.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is measured repair speed: handwritten expert explanations beat GPT-4, and a model tuned to that style beat the normal model. The goal in the question is faster repairs.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Simpler words \"improve something that is not the problem\", because the explanations are already clear.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The findings carry their year and sample, and the conclusions about this course start with \"so\" or \"So\". The claims do not exceed the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives 106 and 80 beginners, the models and the years, and it says that \"the task changed the results of these studies more than the style did\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to try the expert style, to measure repairs in a trial, and not to follow the preference of students.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Clarity, correctness, the lack of faster repairs and the single trial are all in the setup.", "suggestedFix": "" }
+  ]
+}

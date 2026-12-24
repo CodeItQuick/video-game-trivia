@@ -1,0 +1,84 @@
+{
+  "questionKey": "NAUumLGTowW7",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "With translated tasks, commercial models keep their score and open-source models drop. Which cause of the drop agrees with both observations?",
+  "inferredObjective": "The player can use a comparison group to decide if a drop comes from the test material or from the model.",
+  "givenInformation": [
+    "All models got the same chip design tasks in English and in translations.",
+    "Commercial models solved nearly as many translated tasks as English tasks.",
+    "Open-source models solved clearly fewer translated tasks than English tasks."
+  ],
+  "explanationOnly": [
+    "The subject of the tasks is chip design."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The commercial models solved the same translations, so the translations and the languages carry enough information. The drop between languages must come from how the open-source models process the other languages.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Both groups got the same translations.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The commercial models did not fill gaps of the translations from their own knowledge.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Why do the open-source models score lower than the commercial models overall?",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup compares each group with its own English score."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Weak domain knowledge makes a model fragile, and a translation then costs it more tasks.",
+      "assumptions": ["Weak knowledge shows only in translated tasks."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Missing chip knowledge lowers the English score too, so it does not explain a gap between languages.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Open models often have less training text in other languages. The gap appears only when the language changes, and only for them.",
+      "assumptions": [],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It predicts a drop for one group and no drop for the other.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Poor translations are a common fault of multilingual benchmarks, and strong models can guess a lost fact.",
+      "assumptions": ["Commercial models recover the lost facts by a guess."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Facts that the tasks need cannot be absent when another group solves nearly as many tasks from the same text.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Technical terms of hardware are mostly English, so other languages can be less precise.",
+      "assumptions": ["The loss of precision hurts only some models."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A less exact language lowers the scores of the commercial models too, and these stayed nearly equal.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

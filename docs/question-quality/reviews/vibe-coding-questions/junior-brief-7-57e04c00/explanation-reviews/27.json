@@ -1,0 +1,15 @@
+{
+  "explanationKey": "GW8FOnr9fURH",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Sample screens can show invented data, so they need no connection\" makes the sample screens the job that meets the difficulty least.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the sample screens, the page of orders, the signup form and the chat window for invoices. All four are displayed jobs.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the invented data: a screen without real data does not depend on an existing system.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The attraction of the orders page is that it is internal. The text concedes this and corrects it: \"The page of orders is internal, but it needs the real orders\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The judgment of the four jobs comes first, without a study. The interviews then support only the use for \"early front-end prototypes\" and the bottleneck, as the claim does.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the method and the size: \"In 2025 interviews, 22 product team members\". The absent model names do not change which job needs a connection.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to look at the data that a job needs, and to expect the connection to backends, APIs and deployment pipelines to be the hard part after a prototype.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup states the difficulty, and the answers state the real orders of today, the replaced form and the invoices of customers. That such data lives in existing systems is subject knowledge.", "suggestedFix": "" }
+  ]
+}

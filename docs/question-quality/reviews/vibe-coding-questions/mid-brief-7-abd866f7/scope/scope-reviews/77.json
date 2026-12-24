@@ -1,0 +1,100 @@
+{
+  "questionKey": "6ZgQ3WrzzeI4",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Developers who use a coding agent on a platform in 2026.",
+      "inEvidence": "Copilot traces of 3.2 million users in June 2026, and 4,300 Claude Code and Codex sessions in 2026.",
+      "standing": "match",
+      "explanation": "The group is users of coding agents, and the setup names the year of the traces.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Sessions with messages, replies and gaps between them.",
+      "inEvidence": "Agent workloads with turns and \"gaps between turns\".",
+      "standing": "match",
+      "explanation": "The setup has the same structure of turns. The cloud machine that stays on is a detail that makes the gaps cost money.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Paid machine minutes in a session.",
+      "inEvidence": "The length of agent turns and of user idle periods.",
+      "standing": "match",
+      "explanation": "The study measured time and not cost, but the setup charges each minute from the first message to the last reply. The length of the gaps thus gives the paid idle minutes directly.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The largest block of minutes is the time after a reply until the developer returns.",
+      "inEvidence": "\"the long waits sit at the user: agent turns complete quickly\".",
+      "standing": "match",
+      "explanation": "The wrong answers shorten the turns, which the claim calls quick. The correct answer removes the long gaps.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The case is dated 2026 and uses an agent.",
+      "inEvidence": "The claim bounds an earlier result about waits for the model in 2025 streamed chat sessions.",
+      "standing": "match",
+      "explanation": "The words \"In 2026\" and \"coding agent\" keep the player away from the 2025 chat sessions, where the wait was for the model.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which change do you expect to save the most\", with \"no logs yet\".",
+      "inEvidence": "Moderate grade, with a consistent pattern in two sets of production traces.",
+      "standing": "match",
+      "explanation": "The question asks for an expectation and says that the platform has no data of its own yet.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Production GitHub Copilot traces of 3.2 million users in June 2026, and 4,300 Claude Code and Codex sessions\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A pause in the gaps is expected to save the most minutes.",
+      "inEvidence": "Traces that show where the time goes. No pause was tested.",
+      "severity": "none",
+      "explanation": "The saving follows from the billing rule in the setup: a paused machine does not add minutes from the gap. The evidence must supply only the length of the gaps, and it does.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One platform without logs.",
+      "inEvidence": "Patterns across millions of users.",
+      "severity": "none",
+      "explanation": "\"Expect\" makes the answer the best estimate for this platform and not a certain result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The change that is expected to save the most.",
+      "inEvidence": "The long waits are user idle periods of minutes.",
+      "severity": "none",
+      "explanation": "The question ranks four options by expectation, and it does not say that each gap is long.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The bill is a design problem and not a failed task.",
+      "inEvidence": "Workload traces.",
+      "severity": "none",
+      "explanation": "No single session or failure is explained with the aggregate numbers.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed coding agent.",
+      "inEvidence": "Three coding agents in real use: Copilot, Claude Code and Codex.",
+      "severity": "none",
+      "explanation": "The pattern comes from more than one product and from production use, so a further coding agent in the same year is a fair case.",
+      "suggestedFix": ""
+    }
+  ]
+}

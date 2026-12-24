@@ -1,0 +1,124 @@
+{
+  "questionKey": "1P3ldQNuBxWy",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "When people ask a model for code in a language other than English, there is a penalty. Did that penalty get larger, smaller, opposite or stay the same with newer commercial models?",
+  "inferredObjective": "The player knows that the quality loss for non-English code requests became smaller in recent commercial models.",
+  "givenInformation": [
+    "Benchmarks compared the same code requests in English and in other languages.",
+    "The benchmarks are from 2024 to 2026.",
+    "The question is about newer commercial models."
+  ],
+  "explanationOnly": [
+    "The date range of the benchmarks"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Newer commercial models have more multilingual training and follow instructions in many languages better, so the loss of code quality against English becomes smaller.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "'Cost' is the loss of code correctness, and not the price or the number of tokens.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A definition of 'cost' in the setup, such as 'fewer correct solutions'."
+    },
+    {
+      "text": "Newer commercial models handle other languages better than older ones.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "'Cost' is the token price of a request, because non-English text often splits into more tokens.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "The words 'loss of correctness' in place of 'cost'."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Vendors tune for English coding benchmarks first, so English results can climb faster than the others.",
+      "assumptions": [
+        "The gains in English are larger than the gains in other languages."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "English results are already near the top on many code tasks, so other languages have more room to catch up.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Some studies find single languages in which a model does slightly better than in English.",
+      "assumptions": [
+        "Such cases are the general result for newer models."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is true for single pairs of model and language, and not for the general trend.",
+      "resolvedBy": "Average results by language for the newer models."
+    },
+    {
+      "answer": "C",
+      "argument": "The bias comes from the training data, which stays mostly English, so the penalty can remain.",
+      "assumptions": [
+        "The share of languages in the training data decides the penalty."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Stronger models transfer skill between languages better, also when the data is mostly English.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Multilingual ability improved with each generation of commercial models, and code itself is the same in every language. The gap to English requests then narrows.",
+      "assumptions": [
+        "'Cost' means lost quality."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the known trend of multilingual quality in commercial models.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "newer",
+      "decidedBy": "The release order of the models inside the 2024 to 2026 range",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "non-English cost"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'the non-English cost' has no definition. The setup says that benchmarks compared requests and not what they measured. A player who thinks of token count or price can pick 'Held constant'.",
+      "recommendation": "Replace 'cost' with the measure, for example 'loss of correct solutions'."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for a past trend. The useful decision, whether a team must translate its requests to English, is not in the text.",
+      "recommendation": "Add a team that writes its requests in another language and ask what the trend means for it."
+    },
+    {
+      "part": "answer C",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "'Held constant' has no subject, and the other three answers start with 'It'.",
+      "recommendation": "Write 'It held constant'."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,40 @@
+{
+  "questionKey": "3xBwO961EKIz",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two tools made ten pages each, with and without a short accessibility request. Which of four statements claims something that these results do not support?",
+  "inferredObjective": "The player can separate a conclusion that a small comparison supports from a claim about a condition that nobody tested.",
+  "givenInformation": [
+    "Both tools built the same ten pages, first without and then with the request 'make this page accessible'.",
+    "The chat model pages had fewer accessibility faults with the request.",
+    "Some chat model menus still have no name for screen readers.",
+    "The design tool pages had as many faults as before."
+  ],
+  "explanationOnly": [
+    "A general request often fixes common faults and leaves faults in names, focus and keyboard use."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Only one short request was tested. Nothing in the pages shows what a more detailed request does, so the claim that it removes the remaining faults has no support. The other three statements restate or follow from the results.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "No page was built with a more detailed request.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A menu without a name can stop a blind user who depends on a screen reader.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks which conclusion is the most ambitious one that is still supported.", "answer": "C", "removedByText": true, "resolvedBy": "The words 'further than these pages allow' ask for the unsupported conclusion." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "No blind user tried the pages, so a statement about blind users goes past a count of faults.", "assumptions": ["A fault for screen readers says nothing about users"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that menus still have no name for screen readers, and 'can still fail' is a modest claim that follows from it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The test had one vague request. A claim about a detailed request, and about the removal of the faults, is a forecast without data.", "assumptions": ["No detailed request was tested"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only statement about a condition that the ten pages do not contain.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Two tools are few, so a general statement about forecasts between tools is broad.", "assumptions": ["The statement covers all tools"], "contradictsScenario": true, "standing": "wrong", "reason": "The statement names only these two tools, and the design tool did not gain when the chat model did.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The need for an audit is a process decision, and the pages do not prescribe one.", "assumptions": ["The remaining faults are all known already"], "contradictsScenario": true, "standing": "wrong", "reason": "Faults remained after the request, so the need for a check follows directly.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "further", "decidedBy": "Whether the results of the pages support the claim", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

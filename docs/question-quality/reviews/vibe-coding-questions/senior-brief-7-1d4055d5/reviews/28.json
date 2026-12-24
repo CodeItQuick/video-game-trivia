@@ -1,0 +1,38 @@
+{
+  "questionKey": "j9HnPu9rHyGP",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A service ran two days without visible trouble but must run a month. Which measurement from the short run can reveal a fault that only grows large later?",
+  "inferredObjective": "The player knows that slow resource growth, such as a memory leak, shows as a trend over time before any request fails.",
+  "givenInformation": [
+    "The service passed its functional tests",
+    "It ran two days under normal traffic without a restart",
+    "It did not stop, and no request failed",
+    "Production needs a month between restarts"
+  ],
+  "explanationOnly": [
+    "The term software aging and studies of memory growth in generated services"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A leak adds a little memory each hour and causes no failure until the limit is reached. Hourly values show the slope, and the slope can be projected to a month.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A process that runs long can collect memory that it does not release", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "No request failed in the run", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The later problem is a traffic peak and not the long run", "answer": "B", "removedByText": true, "resolvedBy": "The setup stresses the month between restarts and gives normal traffic" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The series shows if memory returns to a stable level or climbs each hour.", "assumptions": ["The accumulating resource includes memory"], "contradictsScenario": false, "standing": "defensible", "reason": "It is a time series of a resource that accumulates, which is exactly what a month without a restart puts at risk.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The busiest hour shows how much capacity is left.", "assumptions": ["Load grows later in the month"], "contradictsScenario": false, "standing": "wrong", "reason": "One hour gives no trend, and the setup does not suggest higher load.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An hourly series can show slow loss of quality, for example from a stale state.", "assumptions": ["Replies can be wrong although no request failed"], "contradictsScenario": false, "standing": "edge-case", "reason": "With no failed request, this line is flat until the fault has already arrived, so it gives no early warning in the usual case.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Slow replies often come before a failure.", "assumptions": ["The degradation was already strong in two days"], "contradictsScenario": false, "standing": "wrong", "reason": "One average over the whole run hides any rise between the first and the last hour.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "srfD/kh5XRmd",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A learner who asks an AI model for a small program",
+      "inEvidence": "917 introductory students in a prompt-centered course",
+      "standing": "match",
+      "explanation": "The learner and the prompt fit the course that was studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A program runs and gives wrong results, some from the code and one from the prompt",
+      "inEvidence": "Runnable bugs in generated code, and wrong programs caused by the prompt",
+      "standing": "match",
+      "explanation": "The two sources of a fault in the question are the two situations in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which visible fault points to the prompt as its source",
+      "inEvidence": "What learners do next (edit the code or refine the prompt) and how often the next attempt succeeds",
+      "standing": "different",
+      "explanation": "The study measured the repair action and its success. It takes the source of the fault as given and does not say how a symptom shows that source. The missing fact is that a rule absent from the prompt, such as how to treat a missed test, marks a prompt fault.",
+      "suggestedFix": "Ask for the repair: tell the player that the prompt does not say how to treat a missed test, and ask what the learner changes next, with \"The prompt\" as the correct answer."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "From the symptom back to the source of the fault",
+      "inEvidence": "From the source of the fault forward to the reaction of the learner",
+      "standing": "different",
+      "explanation": "The claim says that a prompt-caused fault \"leads them to refine the prompt\". It does not support an inference from a fault to its source.",
+      "suggestedFix": "State the source of each fault in the setup and ask which reaction fits it."
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A small task of a learner",
+      "inEvidence": "Introductory students, injected bugs, models not named",
+      "standing": "match",
+      "explanation": "The question stays with a learner and names no model, so these limits do not change its answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Which fault \"most likely\" comes from the prompt",
+      "inEvidence": "Moderate grade, with learners who \"tend to\" react in a given way",
+      "standing": "match",
+      "explanation": "The tone is as careful as the claim. The problem is the subject of the statement and not its strength.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"2,636 sessions from 917 introductory students\" are observed behavior, and \"with injected bugs\" shows a condition that the researchers set"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The prompt is the probable source of one fault",
+      "inEvidence": "The claim accepts that a wrong program can be \"caused by the prompt\"",
+      "severity": "none",
+      "explanation": "The question does not turn a correlation from the study into a cause. It asks about something that the study did not measure, which the outcome check records.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One program of one learner",
+      "inEvidence": "Tendencies over many sessions",
+      "severity": "none",
+      "explanation": "The question asks for the most likely source and gives no group result as certain for this learner.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Most likely\"",
+      "inEvidence": "\"tend to\"",
+      "severity": "none",
+      "explanation": "No tendency becomes a rule.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player assigns a fault to the prompt or to the code",
+      "inEvidence": "No score difference between systems",
+      "severity": "none",
+      "explanation": "The player reasons from the text of the prompt, and no benchmark difference is used as the reason.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A learner in a teaching situation",
+      "inEvidence": "Introductory students",
+      "severity": "none",
+      "explanation": "The scenario does not carry the student result over to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

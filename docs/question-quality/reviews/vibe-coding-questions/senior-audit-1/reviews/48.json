@@ -1,0 +1,33 @@
+{
+  "questionKey": "8LKWG+PPta3d",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Students whose first language is not English prompted a model in that language to solve programming tasks. Which part was hard for them?",
+  "inferredObjective": "The player knows that technical vocabulary is the weak point of a prompt in a language other than English.",
+  "givenInformation": ["The students are not native English speakers.", "They solved programming problems.", "They wrote prompts in their own language."],
+  "explanationOnly": ["The year is 2024."],
+  "selectedAnswer": "A",
+  "selectedReason": "Programming terms are mostly taught in English. A student who writes in another language often does not know the local word for a term such as 'string' or 'loop'.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Students learn most programming terms in English.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The word 'solved' means that the students in general succeeded.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "'Solved' means only that the students attempted the problems.", "answer": "C", "removedByText": true, "resolvedBy": "The plain meaning of 'solved' is that they reached a solution." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The everyday part of a prompt is easy in a first language, but the technical words are known only in English.", "assumptions": ["The students met the terms in English."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the one difficulty that comes directly from a prompt in the student's own language.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The code and its keywords are in English, so the reply is harder to follow than the prompt.", "assumptions": ["The students know little English."], "contradictsScenario": false, "standing": "wrong", "reason": "Keywords are the same for each learner, and the scenario changes the language of the prompt, not of the code.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Models have less training data in other languages, so the generated programs fail more often.", "assumptions": ["The drop in quality stopped the students."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the students solved the problems.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Some scripts are slow to enter on a standard keyboard, mainly when code words are mixed in.", "assumptions": ["The language uses a script that needs an input method."], "contradictsScenario": false, "standing": "edge-case", "reason": "Students type their own language every day, and the setup names no special script.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "answer A", "category": "comprehension", "severity": "minor", "explanation": "'Naming programming terms' does not say in which language. The difficulty exists only for the student's own language, and the reader must add that.", "recommendation": "Write 'Technical terms in their language', and keep the other answers at a similar length." }
+  ],
+  "verdict": "keep"
+}

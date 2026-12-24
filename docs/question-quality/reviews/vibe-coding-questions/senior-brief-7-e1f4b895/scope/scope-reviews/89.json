@@ -1,0 +1,97 @@
+{
+  "questionKey": "ZVjFH3NXbr5+",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Users who cannot program and who use AI-written code to analyze sales data.",
+      "inEvidence": "People who cannot program, among them marketing and sales professionals.",
+      "standing": "match",
+      "explanation": "The setup keeps the lack of programming skill and the business setting of the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A warning tells the users that the AI often errs, and they check each analysis.",
+      "inEvidence": "'business users warned that the AI errs still missed critical flaws'.",
+      "standing": "match",
+      "explanation": "The warning and the check by the user are the two conditions of the studied case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of planted errors that the users report.",
+      "inEvidence": "Critical flaws that the users missed.",
+      "standing": "match",
+      "explanation": "Reported and missed errors are the two sides of the same measure. The wrong answers count rejections or requests, which do not show if a real error was found.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The claim of the vendor that warned users catch serious errors needs a test.",
+      "inEvidence": "Warned users still missed critical flaws.",
+      "standing": "match",
+      "explanation": "The finding speaks against the vendor, and the question treats the statement of the vendor as open to doubt. It does not reverse the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A test 'about these warned users' with one tool.",
+      "inEvidence": "One 2025 study of business users, with consistent results for beginners.",
+      "standing": "match",
+      "explanation": "The player learns to measure the detection in the own group, and that is useful exactly because one study does not settle each tool.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The answer names a measurement and predicts no result.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "No strength of effect is stated, so the question cannot sound surer than the evidence.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'A 2025 survey study of marketing and sales professionals'. The words do not say that conditions were assigned" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The vendor says that users catch errors because they know the risk.",
+      "inEvidence": "Warned users still missed flaws.",
+      "severity": "none",
+      "explanation": "The causal words belong to the vendor, and the question asks for a test of them. The correct answer states no cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A measurement over 40 users.",
+      "inEvidence": "A result over a group of business users.",
+      "severity": "none",
+      "explanation": "The answer counts over a group and predicts nothing for one user.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The result of the test is left open.",
+      "inEvidence": "Users 'cannot reliably verify' generated code.",
+      "severity": "none",
+      "explanation": "The question does not say that non-programmers always miss errors.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task is explained.",
+      "inEvidence": "The evidence is about the checks that people do.",
+      "severity": "none",
+      "explanation": "The question selects a measure for a future test, and there is no failure with a cause to name.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One tool for sales analysis with users who cannot program.",
+      "inEvidence": "Marketing and sales professionals, and beginners.",
+      "severity": "none",
+      "explanation": "The case lies inside the studied group. The advice to plant errors does not carry a result over to other tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

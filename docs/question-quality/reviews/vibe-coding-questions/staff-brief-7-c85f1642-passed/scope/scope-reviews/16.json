@@ -1,0 +1,100 @@
+{
+  "questionKey": "wTaeLSskmsNC",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "AI agents A and B, each with its own set of programs.",
+      "inEvidence": "The best 2026 frontier agents on SWE-AGI and on MirrorCode.",
+      "standing": "match",
+      "explanation": "The two agents and the two sets stand for the best agent on each of the two benchmarks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Set 1 is built from published standards, and set 2 from behavior only.",
+      "inEvidence": "\"Standards-driven tasks\" in one benchmark, and programs reimplemented \"from behavior alone\" in the other.",
+      "standing": "match",
+      "explanation": "The setup keeps the difference in input, in agent and in task set that the two benchmarks have.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "19 of 22 programs built, and 56 percent of the programs rebuilt.",
+      "inEvidence": "\"19 of 22 standards-driven tasks\", and programs reimplemented \"at 56 percent\".",
+      "standing": "match",
+      "explanation": "The numbers agree. The claim does not say in full what the 56 percent counts, but the correct answer does not depend on it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The gap between the two results does not yet show an advantage of the written standard.",
+      "inEvidence": "Two separate results, with no comparison of the two inputs on the same tasks.",
+      "standing": "match",
+      "explanation": "The answer asks for one agent and one set with both inputs, which is the comparison that the claim does not contain.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup does not mention the budgets of the agents.",
+      "inEvidence": "\"Large budgets, up to 19 days for one attempt\".",
+      "standing": "match",
+      "explanation": "The player learns how to compare two inputs and not how well agents perform at a normal budget. The missing budget does not mislead.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The opinion of the colleague is a statement that needs a trial.",
+      "inEvidence": "Moderate grade, from two benchmarks.",
+      "standing": "match",
+      "explanation": "The question leaves the advantage of the standard open, and the evidence does not settle it.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"the best solved 19 of 22 standards-driven tasks\" and \"SWE-AGI with gpt-5.3-codex and claude-opus-4.6, and MirrorCode\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The colleague says that a standard gives more success, and the question asks for a test of that.",
+      "inEvidence": "Scores of different agents on different task sets.",
+      "severity": "none",
+      "explanation": "The causal sentence belongs to the colleague, and the correct answer shows which control it lacks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The scores belong to the two agents that were tested.",
+      "inEvidence": "The best score on each benchmark.",
+      "severity": "none",
+      "explanation": "No result is transferred to a different agent or project.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The success is given as 19 of 22 and as 56 percent.",
+      "inEvidence": "The same two rates.",
+      "severity": "none",
+      "explanation": "The setup reports rates and does not say that agents always succeed with a standard.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question does not explain why a program failed.",
+      "inEvidence": "Total scores on two benchmarks.",
+      "severity": "none",
+      "explanation": "The gap between the scores is the subject of a new trial and not the explanation of a failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The colleague speaks of \"an agent\" in general.",
+      "inEvidence": "The best frontier agents of 2026.",
+      "severity": "none",
+      "explanation": "The question does not adopt the general sentence. The correct answer is a trial with one agent.",
+      "suggestedFix": ""
+    }
+  ]
+}

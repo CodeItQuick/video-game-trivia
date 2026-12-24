@@ -1,0 +1,15 @@
+{
+  "explanationKey": "FTUTCiEhKHtv",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"a person who runs the shop sees no fault\" supports the marked answer that the colleague used the shop and saw only its pages.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The correct pages, the wrong stored orders, the small orders and the few stored orders are all displayed. \"a careful reading of the code\" is a loose name for the answer about one reading, but the player can still match it to that answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: \"The pages are correct and only the stored orders are wrong\", so use of the pages cannot show the fault.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the single code reading learns that builders of this kind \"rarely analyze or edit the code\", so a code reading is \"a less likely story\". That matches a question about the most likely reason.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is marked with \"A 2025 review of 101 practitioner sources found\" and keeps the words \"mostly\", \"often\" and \"rarely\" of the evidence. The conclusion starts with \"So\", and the advice stands apart in the last sentence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year and the source type are given in \"2025 review of 101 practitioner sources\". The unnamed models and the two smaller studies do not change how a player uses the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"ask how it was checked, and look at the stored data yourself\" is a clear action for a person who takes over such an app.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "\"The fault is in each order\" repeats the setup, which says that the database stores each order without the tax from the first order. No new scenario fact appears.", "suggestedFix": "" }
+  ]
+}

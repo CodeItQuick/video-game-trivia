@@ -1,0 +1,100 @@
+{
+  "questionKey": "KEC2x7HPLhfD",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "40 small browser games that an AI model generated from specifications.",
+      "inEvidence": "3,330 generated projects from 14 LLMs, 97 games across 11 genres, and generated board games.",
+      "standing": "match",
+      "explanation": "The order is a set of generated games with specifications. The browser is a detail that does not remove the case from the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A script shows only that 36 games run without an error message.",
+      "inEvidence": "\"whether the project executes\" against \"whether it meets the specification\".",
+      "standing": "match",
+      "explanation": "The games passed the execution check and had no check against the specification, which is the gap in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How many games a check of the ending and the winner removes.",
+      "inEvidence": "Game rules and ending conditions are \"the hardest parts\" of the specification.",
+      "standing": "match",
+      "explanation": "A full play with a check of the winner tests the rules and the ending. A game that fails there does not meet its specification.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Games that start can still be wrong, mostly in their rules and endings.",
+      "inEvidence": "Execution \"runs well ahead\" of the specification.",
+      "standing": "match",
+      "explanation": "Both put the larger loss after the start of the game.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One model and small games.",
+      "inEvidence": "Results from three benchmarks of 2025 and 2026.",
+      "standing": "match",
+      "explanation": "The boundary gives no type of game or model for which another part is the hardest.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"most likely removes the most games\"",
+      "inEvidence": "Moderate grade, with the same pattern in several benchmarks.",
+      "standing": "match",
+      "explanation": "The question asks for a likelihood and gives no number of games that will fail.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Spec2Game, 14 LLMs and 3,330 generated projects\", \"GameXpert-Bench, 97 games across 11 genres\" and \"Boardwalk\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause of the faults is stated.",
+      "inEvidence": "Scores for execution and for the specification.",
+      "severity": "none",
+      "explanation": "The question compares tests by the faults that they find.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A prediction for a set of 36 games.",
+      "inEvidence": "Results across many generated games.",
+      "severity": "none",
+      "explanation": "The prediction concerns a group and uses \"most likely\". No single game is called faulty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"most likely\"",
+      "inEvidence": "A running game is \"often not the game that was asked for\".",
+      "severity": "none",
+      "explanation": "\"Often\" in the claim agrees with a likelihood in the question.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "A choice of test, with no failed game to explain.",
+      "inEvidence": "The hardest parts across the benchmarks.",
+      "severity": "none",
+      "explanation": "The benchmark guides where to test and does not explain one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An AI model without a name, for a paid order.",
+      "inEvidence": "14 LLMs, coding agents and Claude 3.7 Sonnet.",
+      "severity": "none",
+      "explanation": "The finding covers many models, and the customer order does not change what a generated game is.",
+      "suggestedFix": ""
+    }
+  ]
+}

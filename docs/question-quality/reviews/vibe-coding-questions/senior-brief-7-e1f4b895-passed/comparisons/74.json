@@ -1,0 +1,13 @@
+{
+  "questionKey": "08cDS0pbzC/x",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the comparison of the same beginners on code by a person. The answers are measurements that could decide a claim about a shown result, which is a use of evidence-interpretation in the type file.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The claim is about \"the style of AI code\", and \"programs by their teacher\" is the only answer with code that no AI wrote, so general reasoning about a comparison finds it.",
+      "suggestedFix": "Replace one wrong answer with a measurement that also uses human code but changes the readers, so that the player must decide what to keep equal."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798137709433",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-24T18:42:42.795Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 43,
+      "questionKey": "Ueec2r1YSNqg",
+      "tags": [
+        "Prototype to Production",
+        "Standalone Apps"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks which property reduces the total scope of the app, so fewer screens means less work.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The setup says that all screens took only a few days, so fewer screens can save days and not months."
+        },
+        {
+          "reading": "The months went to rework after users saw the app, so early approval saves the time.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup says that users liked the screens."
+        }
+      ],
+      "inferredObjective": "The player can find the bottleneck between a vibe-coded prototype and production: integration with existing company systems, not screen generation or user approval. The player then uses it to predict the delivery time of a new app.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

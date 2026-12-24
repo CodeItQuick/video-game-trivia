@@ -1,0 +1,36 @@
+{
+  "questionKey": "Qczz8owrIni9",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A teacher believes that the ability to code a small program includes the ability to describe it to an AI. Is that belief right, and why?",
+  "inferredObjective": "The player knows that a complete description of a program is a separate skill, and that beginners typically omit necessary details from a prompt.",
+  "givenInformation": [
+    "First-year students can write small programs without help.",
+    "In the next test they describe such programs in a prompt, and an AI model writes the code.",
+    "The teacher plans no practice with prompts.",
+    "The teacher says that whoever can write the program can also describe it."
+  ],
+  "explanationOnly": [
+    "Studies of beginners who prompt code models report that missing information, more than wording, causes failed prompts."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A student settles many details while writing code and does not notice them. In a prompt, students often omit the input format, the output or a special case, so the model writes a different program.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Beginners often omit necessary details when they describe a program that they can write.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The model cannot supply every omitted detail correctly.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A first-year task is short, so there is little that a student can forget.", "assumptions": ["Few details means that students state all of them."], "contradictsScenario": false, "standing": "wrong", "reason": "A small program still has inputs, outputs and special cases, and beginners omit them.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The code forces a decision on each detail, but a prompt lets a student omit one without a warning.", "assumptions": ["The omission is frequent among beginners."], "contradictsScenario": false, "standing": "defensible", "reason": "It gives the true cause of failed prompts by beginners, and it shows why the plan without practice is weak.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Exact technical terms make a prompt less ambiguous, and beginners know few of them.", "assumptions": ["A model needs expert terms to write a small program."], "contradictsScenario": false, "standing": "wrong", "reason": "Current models understand everyday words for small programs, so expert terms are not necessary.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Everyday language has no syntax, so a description needs less skill than code.", "assumptions": ["Freedom from syntax makes a description complete."], "contradictsScenario": false, "standing": "wrong", "reason": "Words are easy to write but also easy to leave incomplete, and no compiler reports the gap.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

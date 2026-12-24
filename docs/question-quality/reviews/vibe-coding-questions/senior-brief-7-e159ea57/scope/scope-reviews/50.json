@@ -1,0 +1,97 @@
+{
+  "questionKey": "w4drUtkKY9Or",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "160 small programming tasks as prompts, run on several AI models",
+      "inEvidence": "164 HumanEval prompts, run 'across several models'",
+      "standing": "match",
+      "explanation": "The setup almost repeats the 2025 study, in the number of tasks and in the use of several models.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Two versions of each prompt: fluent English, and the simple English of a language learner",
+      "inEvidence": "The study 'rewrote 164 HumanEval prompts at CEFR levels'",
+      "standing": "match",
+      "explanation": "CEFR levels are levels of language proficiency, so a fluent version and a learner version are two points on the studied scale.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of correct programs",
+      "inEvidence": "'more correct code'",
+      "standing": "match",
+      "explanation": "Both measure the correctness of the generated code and not its style or its speed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Fluent English gives more correct programs",
+      "inEvidence": "'prompts written at a higher English proficiency gave more correct code'",
+      "standing": "match",
+      "explanation": "The higher proficiency wins in both statements.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Small tasks, and English in both versions",
+      "inEvidence": "HumanEval prompts in English. Prompts in other languages belong to `-69`",
+      "standing": "match",
+      "explanation": "The setup names small tasks and keeps to English, so the player does not carry the result to large projects or to other languages.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Which result do you predict', with 'each of the models' in the answer",
+      "inEvidence": "Moderate grade, and the effect appeared 'with every model tested'",
+      "standing": "match",
+      "explanation": "The words 'each of the models' are strong, but the study found the effect without an exception, and the question asks for a prediction.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "mixed", "basis": "'preregistered 2026 study of 100 tertiary students' with correlations, and 'a 2025 study that rewrote 164 HumanEval prompts at CEFR levels across several models'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The fluent version 'gives' more correct programs than the simple version of the same tasks",
+      "inEvidence": "The researchers rewrote the same prompts at different levels and compared the code",
+      "severity": "none",
+      "explanation": "This part of the claim comes from assigned versions of the prompts and not from the student correlations, so it supports the effect of the wording.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Totals over 160 tasks",
+      "inEvidence": "Totals over 164 tasks",
+      "severity": "none",
+      "explanation": "The question predicts a count over the set and says nothing certain about one prompt.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "A predicted win on each model",
+      "inEvidence": "A win with every model tested",
+      "severity": "none",
+      "explanation": "The question asks the player to predict, and a win without an exception in the study is the best basis for that prediction.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "A forecast of the totals",
+      "inEvidence": "Totals from a fixed set of tasks",
+      "severity": "none",
+      "explanation": "The question does not use the difference to explain one wrong program.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Several unnamed AI models",
+      "inEvidence": "Several models in a 2025 study",
+      "severity": "none",
+      "explanation": "The answer speaks of the models in this run, and the evidence covers more than one model. It does not state a rule for all models.",
+      "suggestedFix": ""
+    }
+  ]
+}

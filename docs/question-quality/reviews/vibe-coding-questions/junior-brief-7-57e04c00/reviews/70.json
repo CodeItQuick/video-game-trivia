@@ -1,0 +1,40 @@
+{
+  "questionKey": "sCE3VVXVgmyN",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Managers will give an agent plain-language feature requests in a big existing repository, with no developer to help. The question asks which one-day test predicts best how often this will work.",
+  "inferredObjective": "The player can design a trial whose inputs and environment match the planned use, and does not give the agent hints that it will not have later.",
+  "givenInformation": [
+    "The requests come from product managers in everyday words.",
+    "The agent works without a developer.",
+    "The work is in the team's large repository.",
+    "The trial can take one day."
+  ],
+  "explanationOnly": [
+    "Benchmarks show lower success when a task describes behavior only and does not name files or functions."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Past features keep the real repository and have a known result to compare with. A description of only what the user sees matches what a manager can write.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The past features come from the team's own repository, and the trial starts from the code before each feature.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Managers do not know which files a feature touches.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The realistic part is the authentic wording of the managers, wherever the agent works.", "answer": "B", "removedByText": true, "resolvedBy": "The setup says that the agent works in the large repository." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It uses real features and the real repository, and the known file list makes the evaluation quick.", "assumptions": ["Someone gives the file names in normal use too."], "contradictsScenario": true, "standing": "wrong", "reason": "No developer is present to name files, so the hint makes the estimate too high.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It uses the real words of the managers, which is the new element of this plan.", "assumptions": ["Success in a small program predicts success in a large repository."], "contradictsScenario": true, "standing": "wrong", "reason": "It skips the large repository, where the agent must find the correct place for a change.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It keeps the kind of task, the repository and the level of the description, and the shipped feature shows what success looks like.", "assumptions": ["A description of visible behavior resembles a manager's request."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches each condition of the planned use and adds no help.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A failing test gives an objective result, and many bugs fit in one day.", "assumptions": ["Bug repair with a test resembles feature work from words."], "contradictsScenario": true, "standing": "wrong", "reason": "Managers send features and no tests. The test tells the agent exactly what to reach.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most realistic", "decidedBy": "How well the trial matches the planned use: everyday words, no developer, large repository.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

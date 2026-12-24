@@ -1,0 +1,100 @@
+{
+  "questionKey": "yh6mju335y6i",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "New programmers wrote prompts for a code model, for problems that they were able to solve at their level. How well did they do it?",
+  "inferredObjective": "The player knows that a prompt for a code model is hard for a beginner, even when the problem itself is at the level of that beginner.",
+  "givenInformation": [
+    "The writers of the prompts were beginning coders.",
+    "The prompts had to make a code model solve the problems.",
+    "The problems were at the skill level of the beginners."
+  ],
+  "explanationOnly": [
+    "The name of the study and the number of students",
+    "The success rate of the prompts"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Beginners leave out inputs, outputs and edge cases, and they cannot easily see why the generated code is wrong. The other answers are extreme claims.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Skill to solve a problem does not give the skill to specify it for a model.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The code model was weak enough that an imprecise prompt often failed.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The year of the study or the generation of the model"
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A prompt is a specification. Beginners omit details and misread the generated code, so many of their attempts fail.",
+      "assumptions": ["The model did not fill in the omitted details."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the known difficulty of beginners in the description of a problem, and no other answer has support.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Beginners describe the goal in plain words and do not add implementation detail that misleads the model.",
+      "assumptions": ["A group of experts did the same tasks."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup mentions no experts, and experience helps a person to give a precise specification.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The problems are simple, and a current model solves a simple exercise from a short description.",
+      "assumptions": ["The model was a strong recent one."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a strong model, which the setup does not state, and success at the first attempt for most beginners is an extreme result.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Some students object to AI in a course and decline to use it.",
+      "assumptions": ["Participation was optional and most students objected."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that they had to write the prompts, and the question asks how they managed them.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "A",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Refused the task\" does not answer how they managed the prompts, and \"Better than experts\" names a group that the setup does not contain. Only \"Easily, first try\" is a possible choice.",
+      "recommendation": "Use wrong answers that describe realistic partial results, such as success after a few edits or success on the easy problems only."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "\"Mostly struggled\" is the only moderate answer. The other three are extreme, so the tone of the set shows the answer.",
+      "recommendation": "Give each answer the same degree of qualification."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says only \"a code model\". A recent model solves beginner exercises from a loose prompt, so the result depends on the model generation.",
+      "recommendation": "Add the year of the study or the type of model to the setup."
+    }
+  ],
+  "verdict": "reword"
+}

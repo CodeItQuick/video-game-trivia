@@ -1,0 +1,46 @@
+{
+  "questionKey": "H5NIK6/kWdkN",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A team must use Django and not Flask for a generated backend. The question asks if the generated code will fail more, less or equally often.",
+  "inferredObjective": "The player knows that AI agents do worse when a framework has many implicit conventions than when it is minimal and explicit.",
+  "givenInformation": ["AI generates the backend.", "The framework is Django, which has many conventions.", "The alternative is Flask, which is minimal.", "Some evidence compares them."],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The setup stresses \"convention-heavy\" against \"minimal\". Each implicit rule about structure, settings and the ORM is one more thing that generated code can violate.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The evidence is a study that gave the same backend tasks to agents in several frameworks and found lower scores with more conventions.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The study, its tasks and what it counted as a failure." },
+    { "text": "The failures are compared with a Flask backend of the same function.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The evidence is the general experience that conventions and built-in parts guide a model and leave less code to invent.", "answer": "D", "removedByText": false, "resolvedBy": "Say what the study tested and how it scored the code." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The agent must satisfy migrations, settings, app layout and ORM rules at once, and an error in one breaks the backend.", "assumptions": ["The evaluation checks the framework structure and the behavior."], "contradictsScenario": false, "standing": "defensible", "reason": "More implicit constraints give more points of failure for generated code.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Django supplies tested parts for login, admin and data access.", "assumptions": ["The generated code uses the parts without error."], "contradictsScenario": false, "standing": "wrong", "reason": "No framework removes all errors from generated code.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Both are popular Python frameworks with much public code, so a model can know both equally well.", "assumptions": ["Only the amount of training data matters."], "contradictsScenario": false, "standing": "wrong", "reason": "The frameworks ask for different amounts of structure and code, so identical results are improbable.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Django has one standard way for most tasks, large public examples and safe defaults, so the model decides less and errs less than in a bare Flask app.", "assumptions": ["Conventions guide the model more than they constrain it."], "contradictsScenario": false, "standing": "defensible", "reason": "Experienced developers often recommend opinionated frameworks for AI work for this reason, and no given fact contradicts it.", "resolvedBy": "The result of the study, or the fact that its scoring requires each framework convention." }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["the evidence"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "\"More failures\" and \"Fewer failures\" are both defensible. A person who knows Django can argue that conventions and built-in parts guide the model, and the setup gives nothing against it.",
+      "recommendation": "Add one fact that decides the direction, such as that agents in the study often broke the implicit rules of the framework."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"The evidence\" has no source, task or measure. The player must guess which evidence is meant and what counts as a failure.",
+      "recommendation": "Name the kind of evidence, for example a benchmark that gave agents the same backend tasks in several frameworks."
+    }
+  ],
+  "verdict": "reword"
+}

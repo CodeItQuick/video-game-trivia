@@ -1,0 +1,100 @@
+{
+  "questionKey": "wkZy4kYmNlyP",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Small backends that an AI model writes in web frameworks.",
+      "inEvidence": "'Generated backends', from 392 backend tasks and a study in eight frameworks.",
+      "standing": "match",
+      "explanation": "The artifacts are the same, and the three frameworks are examples of the kinds that the claim compares.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Framework C is popular and has many conventions. Framework A is popular and minimal.",
+      "inEvidence": "Backends fail more in 'less popular or convention-heavy frameworks than in minimal ones'.",
+      "standing": "match",
+      "explanation": "The word 'or' makes a convention-heavy framework enough for more failures, also when it is popular. C is such a framework, and A is the minimal one.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of backends out of 40 that pass their tests.",
+      "inEvidence": "How often generated backends fail, with a score in 'percent correct'.",
+      "standing": "match",
+      "explanation": "A pass count on tests is the same type of measure as the share of correct backends.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "C gets fewer passes than the minimal framework A.",
+      "inEvidence": "Convention-heavy frameworks have more failures than minimal ones.",
+      "standing": "match",
+      "explanation": "More failures mean that a forecast equal to the minimal framework is too high.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question gives no expected number for C and names no model.",
+      "inEvidence": "OpenAI o1 was best at 62 percent in 2025, and a 2026 study covered eight frameworks.",
+      "standing": "match",
+      "explanation": "The answer gives only the direction. The size of the difference and the model of the year do not change it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'What do you think of 28 passes as the forecast', with the answer 'It is too high'.",
+      "inEvidence": "Grade moderate, from two benchmark studies.",
+      "standing": "match",
+      "explanation": "The question judges a forecast, so the answer is an expectation and not a report of a result for C.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'BaxBench, 392 backend tasks in 2025 with OpenAI o1 best at 62 percent correct, and the 2026 constraint study in eight frameworks'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The forecast is too high 'because the many conventions stay a problem in C'.",
+      "inEvidence": "Failure rates differ between kinds of frameworks. The claim does not say that the conventions themselves were isolated as the cause.",
+      "severity": "minor",
+      "explanation": "The words 'because' and 'a problem' turn a difference between kinds of frameworks into an effect of the conventions. A player who learns the exact finding still forecasts fewer passes for a convention-heavy framework, so the belief about C and the decision stay the same.",
+      "suggestedFix": "Change the correct answer to 'It is too high, because models fail more in frameworks with many conventions'."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A forecast for one new framework.",
+      "inEvidence": "A tendency across kinds of frameworks.",
+      "severity": "none",
+      "explanation": "The question asks for an opinion on a forecast, and the answer is what the tendency makes most likely.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "28 passes are 'too high' as a forecast.",
+      "inEvidence": "Backends 'fail more' in such frameworks.",
+      "severity": "none",
+      "explanation": "The answer rates an expected count. It does not say that C can never reach 28.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No single failed backend is explained.",
+      "inEvidence": "Differences across many tasks.",
+      "severity": "none",
+      "explanation": "The question uses the difference for a forecast over 40 backends, which is the level at which it was measured.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One unnamed AI model and invented frameworks.",
+      "inEvidence": "More than one model, since o1 was 'best', and eight frameworks in the second study.",
+      "severity": "none",
+      "explanation": "The finding is not about one tool, and the case stays with generated backends.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "G2h4KmVI4Pge",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives go from a low first-try rate on dependent tasks to a plan with a check after each feature. The answers are plans of work, so practical-application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup says that \"Each task built on the previous one\" and that the model solved \"about one in four tasks first time\". \"Test and repair each feature before it starts the next\" is the only plan that repairs anything between features, and it is also familiar good advice.",
+      "suggestedFix": "Give one wrong answer a repair step at a different point, such as a repair after each group of features, so that the player must use the failure rate and the dependence to choose."
+    }
+  ]
+}

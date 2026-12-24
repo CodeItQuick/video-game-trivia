@@ -1,0 +1,15 @@
+{
+  "explanationKey": "Za/KwkuGQcWL",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the good result \"does not show how the same people do without them, so the manager needs exactly that measurement\". That is the second group with SQL text and result only.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It addresses the manager, the steps and the \"other three results\" as displayed. The 48 and 85 percent belong to the named SQLucid study and are not presented as numbers of the sales staff.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is explicit: the result \"belongs to people who have the steps in front of them\", while the plan takes the steps away.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "More practice with the steps looks like proof of learning. The explanation answers it: \"in each of them the people still have the steps on the screen\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The rise from 48 to 85 percent is credited to the user study and matches the evidence. The text then says what such a result does not show, and the closing advice is an instruction and not a finding.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says \"a 2024 user study of the research prototype SQLucid\", which gives the year, the single study and the prototype status. The other studies in the boundary are not used in the text.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a clear action: \"Keep the steps on the screen until you have the missing result.\"", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives both groups, what each one saw and the plan to work without the steps. The explanation relies on no further fact about them.", "suggestedFix": "" }
+  ]
+}

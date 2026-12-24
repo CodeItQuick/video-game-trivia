@@ -1,0 +1,100 @@
+{
+  "questionKey": "MzVJqdnP7Rif",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A complete web app that a coding agent built.",
+      "inEvidence": "300 artifacts from three coding agents across Python, JavaScript and Java.",
+      "standing": "match",
+      "explanation": "One agent-built app is an example of the studied artifacts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The app runs on the first laptop and fails on three new laptops after the start instructions.",
+      "inEvidence": "Artifacts were run out of the box in a clean environment.",
+      "standing": "match",
+      "explanation": "A new laptop is a clean environment, and the scenario starts from a failure, which is the case that the split of causes describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The most likely cause is one thing: a package that is missing from the list.",
+      "inEvidence": "'Half of the failures were missing dependencies and configuration rather than faulty code'.",
+      "standing": "wider",
+      "explanation": "The claim gives one share for dependencies and configuration together. The question gives the first place to dependencies alone. The claim does not give the share of missing packages alone, or the share of faulty code, which is a wrong answer here.",
+      "suggestedFix": "Change the correct answer to 'A package or a setting that is missing from the project'."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Something absent from the project stops the app on another machine.",
+      "inEvidence": "Missing dependencies and configuration stopped artifacts in a clean environment.",
+      "standing": "match",
+      "explanation": "The gap in the project leads to the failed start in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No language is named, and no rate of failure is given.",
+      "inEvidence": "One study, and Java ran at 44 percent.",
+      "standing": "match",
+      "explanation": "The difference between languages changes how often an app fails. The question asks about the cause after a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'What most likely stops the app'.",
+      "inEvidence": "Moderate grade, with half of the failures in the combined group.",
+      "standing": "match",
+      "explanation": "The question asks for a likely cause and leaves room for others. The combined share is a matter of the outcome, not of the tone.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'One 2026 study of 300 artifacts from three coding agents': the researchers ran the artifacts and counted the failures and their causes"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A missing package stops the app.",
+      "inEvidence": "The study sorted failed runs by what was missing or faulty.",
+      "severity": "none",
+      "explanation": "The study named the direct reason of each failure. It is not a correlation between two measures.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The likely cause for one app.",
+      "inEvidence": "A share across many failed artifacts.",
+      "severity": "none",
+      "explanation": "'Most likely' keeps the statement about one app a probability.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The missing package is the most likely cause, not the sure one.",
+      "inEvidence": "Half of the failures were in the combined group.",
+      "severity": "none",
+      "explanation": "The question does not present the cause as certain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "One failed app is explained by a missing package.",
+      "inEvidence": "The study gives a combined share for dependencies and configuration, and no share for packages alone.",
+      "severity": "minor",
+      "explanation": "The diagnosis is more exact than the measured group. A player still learns to look first at what the project does not declare, which is what the exact finding teaches.",
+      "suggestedFix": "Name both parts of the measured group in the correct answer: a missing package or setting."
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed coding agent and an unnamed language.",
+      "inEvidence": "Three agents and three languages.",
+      "severity": "none",
+      "explanation": "The scenario is one app and makes no statement about all agents.",
+      "suggestedFix": ""
+    }
+  ]
+}

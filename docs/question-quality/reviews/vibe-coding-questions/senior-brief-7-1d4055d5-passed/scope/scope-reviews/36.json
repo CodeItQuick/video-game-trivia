@@ -1,0 +1,97 @@
+{
+  "questionKey": "LFnXSk1dqaxK",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A person who checks a data script that an AI wrote.",
+      "inEvidence": "22 analysts with Code Interpreter output, and 8 users of ChatGPT data analysis.",
+      "standing": "match",
+      "explanation": "The person in the setup does the task of the participants: the check of an AI-generated data analysis.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The code was read and has no visible error, and invoices give an independent list of the orders.",
+      "inEvidence": "People check the data as much as the code, with values that they already know and with intermediate tables.",
+      "standing": "match",
+      "explanation": "The setup finishes the code part and leaves the data part. The invoices supply the known values.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A check that shows if the averages rest on complete data.",
+      "inEvidence": "Which checks people do. The claim does not measure how many faults each check finds.",
+      "standing": "match",
+      "explanation": "The question does not state a success rate. That a count of loaded rows against a full list shows completeness follows from the setup, and the claim supports the type of check.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A look at the data adds what a look at the code does not give.",
+      "inEvidence": "\"check the data as much as the code\"",
+      "standing": "match",
+      "explanation": "Both treat the data as an object of the check next to the code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One small script, with no statement about how common the check is.",
+      "inEvidence": "\"Small qualitative samples\", with tools of 2023 and 2024.",
+      "standing": "match",
+      "explanation": "The small samples limit a statement about how many people do this. The question makes no such statement, and the check does not depend on the age of the tool.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which check tells you if the averages rest on the complete data?\"",
+      "inEvidence": "Moderate grade, qualitative.",
+      "standing": "match",
+      "explanation": "The question is firm only about completeness, which the invoices of each order settle inside the scenario. It does not say that the averages are then correct.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"A 2024 qualitative study of 22 analysts with Code Interpreter output of 2023, and a 2024 formative study of 8 users\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No effect of the check on quality is predicted.",
+      "inEvidence": "A description of how people check.",
+      "severity": "none",
+      "explanation": "\"Tells you\" describes what the comparison shows and not an improvement that it causes.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One person selects a check.",
+      "inEvidence": "Practices seen in small groups.",
+      "severity": "none",
+      "explanation": "The question does not predict what this person does or finds from the group result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The data can be complete or incomplete.",
+      "inEvidence": "No rate of missing data is given.",
+      "severity": "none",
+      "explanation": "The word \"if\" keeps the result open, so no frequency is implied.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The script has no known failure.",
+      "inEvidence": "Qualitative studies and no benchmark.",
+      "severity": "none",
+      "explanation": "The setup reports no error and no warning, and the question asks for a check and not for a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An AI\" wrote the script.",
+      "inEvidence": "Code Interpreter and ChatGPT data analysis.",
+      "severity": "none",
+      "explanation": "The question transfers a way to check and not a property of the tool. The comparison works the same for a script from another model.",
+      "suggestedFix": ""
+    }
+  ]
+}

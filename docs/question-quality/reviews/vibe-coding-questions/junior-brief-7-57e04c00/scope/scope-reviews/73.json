@@ -1,0 +1,97 @@
+{
+  "questionKey": "unvhi/RmPZRE",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The developers of one team that uses a coding assistant.",
+      "inEvidence": "899 developers with Cursor and GitHub Copilot sessions in public repositories.",
+      "standing": "match",
+      "explanation": "The team is an example, and its own logs show the habit. The question does not assume that each team has it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Chat logs with \"Why does this fail?\", \"What does this file do?\" and \"Is it correct now?\", followed by a commit.",
+      "inEvidence": "Real chat sessions in which developers delegate 'diagnosis, comprehension and validation'.",
+      "standing": "match",
+      "explanation": "The three messages are one example of each delegated activity. The commit after the last answer is a detail that shows the missing check.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The habit is to let the assistant judge the code, and the rule makes the developer look at the result.",
+      "inEvidence": "Developers delegate 'rather than checking code and outputs themselves'.",
+      "standing": "match",
+      "explanation": "To run the change and record the result is the check of outputs that the claim says is absent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The rule moves the validation from the assistant back to the developer.",
+      "inEvidence": "The validation moved from the developer to the AI.",
+      "standing": "match",
+      "explanation": "The rule reverses the exact behavior in the claim. The other three rules keep the work with an AI.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No limit is named.",
+      "inEvidence": "Sessions that were committed to public repositories, from two tools.",
+      "standing": "match",
+      "explanation": "The limits concern how common the habit is. The setup gives the habit as a fact for this team, so the answer does not change.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The rule 'addresses the habit in these logs'.",
+      "inEvidence": "Moderate grade for the habit, and no test of a rule.",
+      "standing": "match",
+      "explanation": "The question says only that the rule is aimed at the habit. It promises no fewer defects.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "11,579 Cursor and GitHub Copilot sessions from 899 developers, with a 2025 grey literature review" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A rule that addresses a habit.",
+      "inEvidence": "A description of the habit, without a measured effect of a rule.",
+      "severity": "none",
+      "explanation": "The question states no effect on quality. The rule fits the habit by its content, because it asks for the missing check.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team.",
+      "inEvidence": "Sessions of many developers.",
+      "severity": "none",
+      "explanation": "The logs of the team show the habit, so the group result is not used to accuse this team.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Messages that are 'typical', and a commit that 'usually' follows.",
+      "inEvidence": "Developers delegate these activities in real sessions.",
+      "severity": "none",
+      "explanation": "'Typical' and 'usually' do not say that it always happens.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The habit is read from the team's logs.",
+      "inEvidence": "A corpus of sessions.",
+      "severity": "none",
+      "explanation": "The question does not use the corpus to explain why a system failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed coding assistant in a team.",
+      "inEvidence": "Two common assistants, in public repositories.",
+      "severity": "none",
+      "explanation": "The question makes no statement about all assistants or all teams, and its setup supplies the behavior.",
+      "suggestedFix": ""
+    }
+  ]
+}

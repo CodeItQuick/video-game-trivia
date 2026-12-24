@@ -1,0 +1,41 @@
+{
+  "questionKey": "6ZgQ3WrzzeI4",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A cloud machine is billed for a whole agent session, with the waits for the developer included. Without data, which change probably cuts the most billed minutes?",
+  "inferredObjective": "The player knows that the time between the turns of a developer is usually the largest part of a session, so idle time is the first target for savings.",
+  "givenInformation": [
+    "Each session keeps one cloud machine from the first message to the last reply.",
+    "Each minute of the machine costs money.",
+    "There are no logs yet.",
+    "The goal is fewer paid minutes."
+  ],
+  "explanationOnly": [
+    "Measurements of agent sessions show long idle gaps between a reply and the next message."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Developers read, test, attend meetings and leave between messages. Those gaps are usually longer than the active work of the agent, and the machine is billed through all of them.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The waits for the developer are longer in total than the minutes that faster work saves.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A paused machine is not billed at the minute rate and resumes with its state.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The machine stays on while the developer is away.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Sessions are one long autonomous task with few replies, so active time dominates.", "answer": "D", "removedByText": true, "resolvedBy": "The setup describes a session as an exchange from a first message to a last reply, and the question asks for an expectation about typical use." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It stops the bill in the gaps, in which the machine does no work at all.", "assumptions": ["Gaps are a large part of a session.", "A pause stops the charge."], "contradictsScenario": false, "standing": "defensible", "reason": "People respond in minutes or hours, while a turn of an agent usually takes minutes, so the gaps hold the most billed time.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Builds and tests can be the slowest part of a turn, and more processors shorten them.", "assumptions": ["Builds and tests fill most of the session."], "contradictsScenario": false, "standing": "wrong", "reason": "It shortens only a part of the active time and leaves the gaps on the bill.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Many tool calls are independent, so parallel runs shorten each turn.", "assumptions": ["Tool time dominates the session."], "contradictsScenario": false, "standing": "wrong", "reason": "It saves some active minutes, but a turn also has model time and the wait for the developer stays.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The model generates for much of each turn, so a faster model shortens every turn.", "assumptions": ["Developers respond at once, so active time dominates."], "contradictsScenario": false, "standing": "edge-case", "reason": "It wins only when sessions have almost no gaps, and the setup does not suggest that.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most", "decidedBy": "The number of billed machine minutes that the change removes.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,107 @@
+{
+  "questionKey": "om6JXW7A7nwc",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A team let an agent build a public catalog and then prepared it for release. Which type of problem that they found mattered most?",
+  "inferredObjective": "The player knows that the dangerous defects of agent-built software are the silent ones that look correct.",
+  "givenInformation": [
+    "A coding agent built the software",
+    "The product is a public catalog of research software",
+    "The team hardened it before release"
+  ],
+  "explanationOnly": [
+    "The catalog lists research software"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Crashes, slow pages and build errors show themselves, so the team or the agent fixes them. A believable wrong entry passes unnoticed and misleads the readers of a catalog.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Agents fix loud failures quickly because they see the error message",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Consequential means harm that reaches users without a signal, not the time that users cannot open the site",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement of what made a problem consequential for the team"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Which problem stops the most users from using the catalog at all",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "The criterion for \"consequential\", such as harm that no test or error message reported"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A public site that crashes on load gives no value to anyone, so nothing has a larger effect.",
+      "assumptions": ["Consequence is measured by lost availability"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "A crash on load is visible on the first visit, so it rarely survives until a hardening phase.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Generated code often loads all records at once, and a public catalog grows.",
+      "assumptions": ["The catalog is large"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A slow page annoys users, but it does not give them false information.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A release needs a reproducible build, and agents add dependencies that break on another machine.",
+      "assumptions": ["The release pipeline differs from the development machine"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A build error stops the release before a user sees it, and the message points to the cause.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The value of a catalog is correct data. An entry that looks right and is wrong passes each quick look.",
+      "assumptions": ["Undetected harm weighs more than visible harm"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only listed defect that gives no signal, and it damages the purpose of the product.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "most consequential",
+      "decidedBy": "The harm of a problem, either by lost availability or by undetected wrong information",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "A phrase in the question that names the criterion, such as the harm to users who trust the catalog"
+    }
+  ],
+  "secondReadWords": ["hardened"],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Most consequential\" has no criterion. By lost availability, \"Crashes on load\" wins. By harm that nobody notices, \"Plausible wrong output\" wins.",
+      "recommendation": "Name the criterion in the question, for example the problems that were most likely to mislead users."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Answers A, B and C are ordinary technical faults. Only D has a judging qualifier, \"Plausible\", and it is a different type of item, so it stands out before the player reads the question.",
+      "recommendation": "Give the other answers the same form, with one believable quality defect each, such as duplicate entries or missing access checks."
+    }
+  ],
+  "verdict": "reword"
+}

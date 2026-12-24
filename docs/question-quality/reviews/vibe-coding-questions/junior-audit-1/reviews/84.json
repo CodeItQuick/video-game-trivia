@@ -1,0 +1,30 @@
+{
+  "questionKey": "aG8alTKbd+qx",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Programmers who are blind or have low vision worked with AI code assistants in studies. What benefit did they get?",
+  "inferredObjective": "The player knows that AI assistants can make programmers with a visual impairment more productive.",
+  "givenInformation": ["The participants were blind and low-vision programmers.", "They used AI code assistants.", "One study gave them two weeks with GitHub Copilot."],
+  "explanationOnly": ["The year 2025", "The two-week duration", "The product name"],
+  "selectedAnswer": "A",
+  "selectedReason": "A code assistant writes code, so its direct benefit is faster work. It does not change prices, font sizes or the audio volume.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A code assistant produces code and does not control the display or the screen reader.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Generated code removes typing and navigation, which cost more time with a screen reader.", "assumptions": ["The time saved exceeds the time to review suggestions"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that a code assistant can deliver.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An assistant can replace a paid accessibility tool.", "assumptions": ["Participants stopped paying for other tools"], "contradictsScenario": false, "standing": "wrong", "reason": "The studies observed programming work, and a price is not a gain from that work.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Low-vision programmers benefit from larger text.", "assumptions": ["The assistant changes editor settings"], "contradictsScenario": false, "standing": "wrong", "reason": "The editor or the operating system sets the font size, and blind programmers gain nothing from it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Screen reader users depend on audio, so clearer audio helps.", "assumptions": ["The assistant controls audio output"], "contradictsScenario": false, "standing": "wrong", "reason": "The screen reader and the system control volume, not the code assistant.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "\"Lower prices\", \"Larger fonts\" and \"Louder audio\" are not things that a code assistant gives. Two of them play on the disability of the participants, and nobody with some knowledge picks them.", "recommendation": "Use benefits that people do expect from a code assistant, such as fewer context switches or less review work, if the studies found the opposite." }
+  ],
+  "verdict": "reword"
+}

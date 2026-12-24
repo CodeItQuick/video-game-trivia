@@ -1,0 +1,15 @@
+{
+  "explanationKey": "mgUnvC8yqY4S",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The first sentence describes a script that skips records, and \"This fits all the facts\" supports it. The three other causes are each rejected.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The runs without an error, the 40 universities, the database and the old copy of the page all appear in the setup or the answers. The case reports are presented as research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: a script that skips records without a message \"ends normally, and the catalog looks complete\". That accounts for clean runs together with absent records.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the crash reads that it \"does not fit, because each run ended without an error\". This points to the fact in the setup that excludes it.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is tied to \"two case reports from 2026\" and repeats the claim on plausible but incomplete output. The advice to compare the counts starts with \"So\" and is not attributed to the reports.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"In two case reports from 2026\" gives the small base and the year. The unnamed models do not change how a player diagnoses the missing records.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives a concrete check: \"compare the number of records at the source with the number in the catalog\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Each fact used to exclude a cause is in the setup: no error, all 40 universities reached, records absent from the database. The skip without a message is the proposed cause, not a new fact.", "suggestedFix": "" }
+  ]
+}

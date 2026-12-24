@@ -1,0 +1,44 @@
+{
+  "questionKey": "QGquMZB7Ks0+",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A scan favored generated Compose screens over generated XML screens. The live app has handwritten XML screens that were already corrected. Before the app is generated again, which two sets of screens must be compared for accessibility faults?",
+  "inferredObjective": "The player sees that the baseline of the test, generated XML, is not the baseline of the decision, the corrected handwritten screens.",
+  "givenInformation": [
+    "The same model generated the same 40 screens in Compose and in XML.",
+    "The Compose screens had fewer accessibility faults in a scan.",
+    "The live app has XML screens that developers wrote by hand and corrected after accessibility tests.",
+    "The plan is to generate all live screens again with Compose and the same model, for fewer accessibility faults."
+  ],
+  "explanationOnly": ["The number of screens, 40", "Compose is the newer toolkit and XML layouts are the older way"],
+  "selectedAnswer": "A",
+  "selectedReason": "The plan replaces the present screens with generated Compose screens. It reaches its goal only if the new screens have fewer faults than the present ones. The scan compared Compose with generated XML, which the live app does not contain.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The live screens are handwritten and corrected, so they differ from the generated XML screens.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The purpose of the plan is fewer accessibility faults in the live app.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks how to get the best possible Compose screens from the model.", "answer": "B", "removedByText": true, "resolvedBy": "The question asks what the plan for the live app needs, and the plan is a replacement of its present screens." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A replacement decision needs the thing that goes out against the thing that comes in.", "assumptions": ["Both sets get the same accessibility test."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only comparison that contains the present screens, which are the baseline of the decision.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A prompt that asks for accessibility can lower the faults, so the team must know its effect before it generates a whole app.", "assumptions": ["Generation is already known to be better than the present screens."], "contradictsScenario": false, "standing": "wrong", "reason": "It improves the way to generate, but it does not show if any generated version is better than the live app.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It brings human work into the test, which the first scan did not include.", "assumptions": ["The team considers handwritten Compose screens."], "contradictsScenario": true, "standing": "wrong", "reason": "The app has no generated XML and no handwritten Compose. The comparison also changes the toolkit and the author together.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Another model can produce fewer faults, so a choice of model comes before a large generation.", "assumptions": ["The choice of model is open."], "contradictsScenario": true, "standing": "wrong", "reason": "The plan names the same model, and the result says nothing about the present screens.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The question asks about \"the plan for the live app\", and only answer A contains the words \"the live app\". A player can match the words without the thought about the baseline.",
+      "recommendation": "Describe the present screens in answer A without the repeated words, for example as the corrected XML screens that developers wrote by hand."
+    }
+  ],
+  "verdict": "keep"
+}

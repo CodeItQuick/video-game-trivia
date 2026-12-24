@@ -1,0 +1,13 @@
+{
+  "questionKey": "V8KnqQp9QlAF",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to weigh a test in the team's own framework against a general coding benchmark and to keep the earlier decision. The blind objective adds when an evaluation goes out of date, which is a wider statement of the same decision. The answers are actions, so practical application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup contrasts \"its specialized robot control framework\" with \"general coding\" and then says \"Neither the models nor your work changed since March\". That sentence removes the reason for a repeat, and the key states the principle itself: \"general tasks do not settle the order in your framework\".",
+      "suggestedFix": "Remove the reason from the key, or give it a reason that does not state the principle, so that the player must supply the knowledge that a benchmark measures only the kind of tasks that it contains."
+    }
+  ]
+}

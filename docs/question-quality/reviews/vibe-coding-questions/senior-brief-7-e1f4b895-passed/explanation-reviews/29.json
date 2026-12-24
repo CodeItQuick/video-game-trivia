@@ -1,0 +1,15 @@
+{
+  "explanationKey": "Tt7PvBLcLB9P",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A student who cannot divide the work has a goal but no next request\" makes the division of the recipe app the correct entry task.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The complete description, the useful chats and the knowledge of what ChatGPT does well are the three other answers, in words and without letters.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the weakness in the setup, no idea of the next request, to the skill that the task measures.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A complete description \"looks like a good test, but the students who failed also described their app clearly\", so it cannot separate the two kinds of student.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text says that a computational thinking score predicted success and then adds that such a score \"includes\" the skill to break a problem into parts. So a player sees that the entry task itself was not studied.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The years, ChatGPT and the 36 students are given, and \"the studies are small\" leads to a limit on the use of the task: assign coaches, do not reject students.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Use the task to assign coaches and not to reject students\" is a clear instruction for a person who runs such a course.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The clear descriptions of the students who failed and their lack of a next request are both in the setup.", "suggestedFix": "" }
+  ]
+}

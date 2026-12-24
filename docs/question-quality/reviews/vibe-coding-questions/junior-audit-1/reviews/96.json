@@ -1,0 +1,107 @@
+{
+  "questionKey": "Zm/CsYZrq3G2",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Students made a frontend through an LLM. Either what share of the code did the rules let them type, or what share were they able to write? The sentence does not say which.",
+  "inferredObjective": "Recall of a rule in one study: the students had to prompt for all code and could not write any by hand.",
+  "givenInformation": [
+    "The study is from 2025",
+    "Students built a frontend with an LLM",
+    "Students asked the LLM to fix errors"
+  ],
+  "explanationOnly": [
+    "The year",
+    "That the product was a frontend"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The setup says that students even asked the LLM to fix errors, which suggests a rule that all code must come from the model.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "\"Could\" means \"were allowed to\", not \"had the skill to\".",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The word \"allowed\" in the question"
+    },
+    {
+      "text": "The study prohibited handwritten code.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The rules that the study gave to the students"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks about ability: how much of this code were the students skilled enough to write without the LLM?",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "\"Were allowed to write\" in place of \"could write\""
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Students of software can write most of a simple frontend and use the LLM only for errors.",
+      "assumptions": ["The LLM had a support role"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a small role for the LLM, but the setup says that the frontend was built with it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A study of vibe coding isolates the effect of prompts by a ban on manual edits, and the request for error fixes fits that ban.",
+      "assumptions": ["The study banned manual code", "\"Could\" means permission"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that explains why students had to ask the LLM for the fixes.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A normal course lets students write any code they want, with the LLM as an optional aid.",
+      "assumptions": ["The study set no limit"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is correct only if the LLM was optional, and the setup presents it as the means of construction.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Students have partial skills, so they can produce about half of a frontend by themselves.",
+      "assumptions": ["The question is about ability and someone measured it"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It depends on a measurement of skill that the setup does not mention.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["could students write themselves"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"How much of the code could students write themselves?\" can ask about permission or about skill. The two readings lead to different answers.",
+      "recommendation": "Write \"were students allowed to write\"."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The setup does not give the rules of the study. A person who knows vibe coding cannot know whether manual code was banned, so \"All of it\" is as possible as \"None of it\".",
+      "recommendation": "State the rule in the setup and ask for its consequence."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The question asks for a design detail of one student study. No choice at work depends on the share of code that its rules permitted.",
+      "recommendation": "Ask what happens when a person repairs errors through prompts only."
+    }
+  ],
+  "verdict": "replace"
+}

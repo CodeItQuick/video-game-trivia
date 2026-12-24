@@ -1,0 +1,48 @@
+{
+  "questionKey": "LFe1UZDqbWcD",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A generated service and a hand-written service both leak memory under a long load, although both pass functional tests. Only generated services must take the load test. What does this say about the rule?",
+  "inferredObjective": "The player sees that a check must follow the kind of fault and not the author of the code, and that functional tests do not show a slow memory leak.",
+  "givenInformation": [
+    "A model and a developer each wrote a service from the same specification",
+    "Both services pass the functional tests",
+    "The memory use of both grows steadily under constant load for two days",
+    "The release rule requires this load test only for generated services",
+    "Each service runs for a month between restarts"
+  ],
+  "explanationOnly": [
+    "Both services come from the same specification"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The hand-written service has the same fault, passes its functional tests, and is exempt from the only test that shows the fault. The rule therefore lets such a service into a month of operation.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Steady growth under constant load is a sign of a leak and not of a normal warm-up", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The growth is large enough to cause a problem within a month", "kind": "missing", "changesAnswer": false, "resolvedBy": "The rate of growth and the memory limit of the service" },
+    { "text": "One hand-written service with the fault is enough to show a gap in the rule", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks only if the rule catches the fault in generated services, which it does", "answer": "C", "removedByText": true, "resolvedBy": "The setup says that the hand-written service shows the same growth and is outside the rule" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Functional tests passed for both services and showed nothing, so a hand-written service with this fault is released without a warning.", "assumptions": ["The growth matters in a month of operation"], "contradictsScenario": false, "standing": "defensible", "reason": "It uses the result of both services and fits the limit of the rule to generated code.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Services often fill caches and pools, so growth in two independent services can be ordinary behavior.", "assumptions": ["The growth stops before the memory is full"], "contradictsScenario": true, "standing": "wrong", "reason": "Growth under constant load for two days did not level off, and the services run for a month.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The generated service did pass its functional tests with a memory fault, so the additional test is justified for it.", "assumptions": ["Hand-written code does not have this problem"], "contradictsScenario": true, "standing": "wrong", "reason": "The hand-written service hid the same fault, so the restriction to generated code does not fit.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A richer functional suite can assert more behavior, and a long load test is expensive.", "assumptions": ["Short functional tests can show slow growth"], "contradictsScenario": true, "standing": "wrong", "reason": "Functional tests check results and not resource use over days, so more of them do not replace the load test.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"Grows steadily\" gives no rate, so the player infers that a month between restarts is long enough for a failure. The answer stays the same, but the harm is not stated.",
+      "recommendation": "Add that, at this rate, the memory is full before the monthly restart."
+    }
+  ],
+  "verdict": "keep"
+}

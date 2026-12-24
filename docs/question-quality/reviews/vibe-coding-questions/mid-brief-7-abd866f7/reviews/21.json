@@ -1,0 +1,45 @@
+{
+  "questionKey": "fTCpsRS2IBqy",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Sales staff who cannot read SQL select one of four queries by its result on a small example table. How often will the selected query be right?",
+  "inferredObjective": "The player knows that people without code skills can judge code through its results on small inputs, with good but imperfect accuracy.",
+  "givenInformation": [
+    "A model writes four different queries for each request.",
+    "The staff cannot read SQL.",
+    "A page shows a small example table and the result of each query.",
+    "The staff select the result that fits the request."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The staff know what they asked for and can compare it with small results. A wrong query often gives a visibly wrong result, but some wrong queries agree with the right one on a small table.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "People can judge a query from its result without knowledge of SQL.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "One of the four queries is right for the request.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A sentence that says that one of the four queries is right." },
+    { "text": "The example table makes the results of right and wrong queries differ often, but not always.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Two queries can give the same result for different reasons, and the staff cannot see the difference.", "assumptions": ["The example results rarely differ"], "contradictsScenario": false, "standing": "wrong", "reason": "The staff compare results with their request, and for that they do not need the logic.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The table is small, so the staff can work out the correct result by hand.", "assumptions": ["Each wrong query shows a different result", "The staff check each row with care"], "contradictsScenario": false, "standing": "edge-case", "reason": "Small tables hide some faults, and people make errors in the comparison, so nearly perfect picks are not usual.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A plain explanation shows a wrong filter that the result hides.", "assumptions": ["Results alone are not enough for good picks"], "contradictsScenario": false, "standing": "wrong", "reason": "An explanation can help, but the word \"only\" is too strong because results alone already carry much information.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Results make many faults visible to a person who knows the business question.", "assumptions": ["A right query is among the four"], "contradictsScenario": false, "standing": "defensible", "reason": "It accepts the value of results and also leaves space for faults that a small table hides.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "how good", "decidedBy": "The share of requests for which the staff pick a right query", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says that the model writes \"four different SQL queries\", but not that one of them is right. If often none is right, the staff cannot be \"right for most requests\", and answer D fails.",
+      "recommendation": "Add the fact that one of the four queries is right for the request."
+    }
+  ],
+  "verdict": "reword"
+}

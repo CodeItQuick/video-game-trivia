@@ -1,0 +1,99 @@
+{
+  "questionKey": "nGquY66n1lxj",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Nearly all of 100 generated mobile apps build, but only 52 do what was asked. The question asks which one automatic check after the build finds the most of the 48 bad apps.",
+  "inferredObjective": "The player knows that a functional test against the requirements finds wrong behavior that a build, a crash check and a static analysis miss.",
+  "givenInformation": [
+    "An AI model wrote 100 mobile apps from descriptions.",
+    "97 apps build without errors.",
+    "52 apps do what their description asks.",
+    "One automatic step can be added after the build.",
+    "The purpose of the step is to find the 48 apps that fail."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The apps fail because they do not do what the description asks. Only a script that performs the described actions and checks the results compares behavior with the description. It also meets most crashes on the way.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Failure means that the app does not do what its description asks.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A script with user actions and expected results can be made for each description.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The 48 failures have mixed causes, such as crashes, absent functions and wrong results.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A count of the causes of the 48 failures."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It tests the same property that separates the 52 good apps from the others.",
+      "assumptions": ["The script covers the main actions of the description."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It detects absent functions, wrong results and crashes during use, so it covers what the other checks find at run time and more.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Generated apps often build and then stop at the start, and this check is cheap and reliable.",
+      "assumptions": ["Most of the failures are crashes at the start."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "An app that starts and does the wrong thing passes this check, and an app that crashes at the start also fails in answer A.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Null values and type faults cause many failures at run time, and the analysis needs no phone.",
+      "assumptions": ["Most failures come from code faults of these types."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The analysis does not know the description, so it cannot see an absent or wrong function.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "It uses the description and visits each screen, so it finds absent screens and labels.",
+      "assumptions": ["An app with the correct texts also has the correct functions."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A button can have the correct text and do nothing. The check does not perform the actions.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "largest number",
+      "decidedBy": "The count of the 48 failed apps that the step detects.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The step comes \"after the build\" and must find \"the 48 apps that fail\". Three of these apps do not build, so the build already finds them and a script cannot start them. The answer does not change.",
+      "recommendation": "Speak of the 45 apps that build but do not do what their description asks."
+    }
+  ],
+  "verdict": "keep"
+}

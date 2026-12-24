@@ -1,0 +1,13 @@
+{
+  "questionKey": "tO0iD5i+kI22",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective asks how experts and non-experts compare when they check queries through steps. The reviewer states the result of that comparison: plain steps let both groups check about as well. The question asks for an expected result, so prediction fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup stresses \"steps in everyday words\" and says that a user \"can open each step and correct it\", and the marked answer repeats this with \"because both can examine the steps\". A player can match the two.",
+      "suggestedFix": "Remove \"because both can examine the steps\" and the other reasons from the four answers, so that the player must judge the effect of the steps."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "questionKey": "BwHDhtnaaiPD",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two students who do not study computer science",
+      "inEvidence": "'36 non-major students' and '50 learners'",
+      "standing": "match",
+      "explanation": "The setup describes non-major students, the group of the 2025 study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each builds a small web app with ChatGPT in the same time",
+      "inEvidence": "Learners who 'develop software with ChatGPT'",
+      "standing": "match",
+      "explanation": "A small web app is an example of software built with ChatGPT.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Who finishes a working app",
+      "inEvidence": "'Success when building with an LLM' and 'who could develop software with ChatGPT'",
+      "standing": "match",
+      "explanation": "A finished working app is a plain form of the success that the studies predicted.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Some programming knowledge beats daily ChatGPT use and clear writing",
+      "inEvidence": "'Technical expertise, not AI familiarity or communication skill, predicted success'",
+      "standing": "match",
+      "explanation": "Student A has the two traits that did not predict success, and Student B has the one that did.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "ChatGPT without a version or a year",
+      "inEvidence": "ChatGPT of 2023 in one experiment 'which its authors call limited', and small samples up to 2025",
+      "standing": "match",
+      "explanation": "The question stays with students, ChatGPT and a small app, so a player does not carry the result far from the studies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'More likely to finish'",
+      "inEvidence": "'Predicted', with a moderate grade",
+      "standing": "match",
+      "explanation": "A likelihood is the correct form for a predictor.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "mixed", "basis": "'A 2023 experiment', 'a 2024 quasi-experiment with 50 learners' and 'a 2025 study of 36 non-major students' in which expertise 'predicted success'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "'Because programming knowledge helps to form usable requests'",
+      "inEvidence": "Expertise 'predicted' success, and learners without programming knowledge 'could not turn a task into requests the model could act on'",
+      "severity": "minor",
+      "explanation": "The words 'because' and 'helps' state an effect of knowledge that learners brought with them, and the claim does not say that knowledge was assigned. The claim does report the difficulty with requests, so a player would expect the same result from the exact finding.",
+      "suggestedFix": "Change the correct answer to: 'Student B, because learners without programming knowledge often fail to form usable requests'"
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "'Which student is more likely'",
+      "inEvidence": "Predictors across groups of learners",
+      "severity": "none",
+      "explanation": "The question asks for the more likely of two students and does not promise the result for one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "A higher chance for Student B",
+      "inEvidence": "A trait that predicted success",
+      "severity": "none",
+      "explanation": "'More likely' keeps the finding as a probability.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task is explained",
+      "inEvidence": "Studies of learners, not a benchmark",
+      "severity": "none",
+      "explanation": "The question looks forward to a result and does not explain a past failure of a system.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students and ChatGPT",
+      "inEvidence": "Students and ChatGPT",
+      "severity": "none",
+      "explanation": "The question does not extend the result to professionals or to other tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

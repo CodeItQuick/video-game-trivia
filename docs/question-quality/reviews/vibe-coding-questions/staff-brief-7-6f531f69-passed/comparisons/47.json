@@ -1,0 +1,7 @@
+{
+  "questionKey": "8CDjpWtiC4DJ",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate control of the design from the share of typed code. The blind objective adds that experienced developers keep this control, which is the frame of the question and not a different concept. The text tests the distinction: A types little and decides the structure, and B types more and accepts the agent's structure. The answers give reasons that show where the idea of control applies, so conceptual-understanding fits.",
+  "flags": []
+}

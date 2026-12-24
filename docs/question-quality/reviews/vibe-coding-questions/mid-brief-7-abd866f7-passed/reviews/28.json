@@ -1,0 +1,40 @@
+{
+  "questionKey": "MBrLOquev8pM",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A non-programmer with an AI app builder has an app idea that will later serve 500 patient accounts for two years. How far can the educator take the work before the busy software team must take over?",
+  "inferredObjective": "The player can place the handover between a domain expert and engineers: the expert can make a working prototype, and engineers must own launch and upkeep when patient accounts are involved.",
+  "givenInformation": [
+    "The educator cannot program and can use an AI app builder",
+    "500 patients will have accounts for two years",
+    "The team has little time",
+    "The team wants to give the educator as much work as is realistic"
+  ],
+  "explanationOnly": [
+    "Case reports of clinicians who made prototypes with AI builders and then needed engineers",
+    "The rules for the protection of health data"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "An AI builder lets the educator make a realistic prototype. Accounts, patient data, launch and two years of operation need engineering skill, so the handover comes after the prototype.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "An AI app builder lets a person who cannot program make a realistic prototype", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A launch with patient accounts needs security work that the educator cannot judge", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The team wants the largest realistic share for the educator", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The team has little time, and modern builders also host and deploy the app.", "assumptions": ["Advice alone is enough to keep patient accounts safe for two years"], "contradictsScenario": false, "standing": "wrong", "reason": "A person who cannot program cannot repair or secure a live system with patient accounts, so this share is not realistic.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A builder can publish with one click, so the team can start after the launch.", "assumptions": ["The generated app is safe for real accounts without an engineering review"], "contradictsScenario": false, "standing": "wrong", "reason": "Security and data protection must be right before the first patient signs in, so the launch belongs to the team.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Engineers rebuild the app in any case, and a description avoids code that they must throw away.", "assumptions": ["A prototype adds nothing over sketches"], "contradictsScenario": true, "standing": "wrong", "reason": "The educator can use an app builder, and the team wants to hand over as much as is realistic. This gives less than that.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The educator tests the idea with something that works, and the team takes over before real patient data arrives.", "assumptions": ["The first trials do not need the full patient accounts"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the largest share that needs no engineering judgment about live patient accounts.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "as much work as is realistic", "decidedBy": "The largest share that a person who cannot program can do safely", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

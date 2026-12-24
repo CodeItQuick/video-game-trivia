@@ -1,0 +1,100 @@
+{
+  "questionKey": "HFeqJIMFmCMD",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A person who builds a small tool with an AI assistant.",
+      "inEvidence": "78 AI-native learners with Cursor, and non-technical users in a second study.",
+      "standing": "match",
+      "explanation": "The person is a builder who can fail to understand the AI's changes, as the learners did.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A repair next month at a site where no AI assistant is available.",
+      "inEvidence": "\"a maintenance task during an AI blackout\", with \"Short tasks, not months of upkeep\".",
+      "standing": "match",
+      "explanation": "One repair without the AI is the blackout task. The delay of a month is a detail, and one repair is not months of upkeep.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The habit shows the builder that he or she does not understand a change.",
+      "inEvidence": "The share that failed a maintenance task: 77 percent, against 39 percent with an explanation gate.",
+      "standing": "wider",
+      "explanation": "The experiment measured failed maintenance. It did not measure if an explanation makes a person notice a gap in understanding. The claim also does not say that the gate asks for the builder's own words.",
+      "suggestedFix": "Change the question to \"Which habit during the build makes it more likely that you can repair the tool?\""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "An explanation before each accepted change helps with the later repair.",
+      "inEvidence": "Fewer builders failed with the explanation gate than with free AI writing.",
+      "standing": "match",
+      "explanation": "Both put the explanation on the side of better maintenance without the AI.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Does not say that the habit can fail.",
+      "inEvidence": "39 percent failed also with the gate, in short tasks.",
+      "standing": "match",
+      "explanation": "The remaining failures do not change which habit is the best of the four, and a player would still use it in the same way.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which habit during the build shows you in time that you do not understand a change?\"",
+      "inEvidence": "Moderate grade, from one experiment of 78 learners and one mixed-methods study.",
+      "standing": "wider",
+      "explanation": "\"Shows you in time\" sounds like a dependable alarm. With a gate, 39 percent still failed the maintenance task.",
+      "suggestedFix": "Write \"best helps you see\" in place of \"shows you\"."
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2026 between-subjects experiment with 78 AI-native learners\" and \"a 2026 mixed-methods study\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The habit brings a gap in understanding to light.",
+      "inEvidence": "A between-subjects experiment compared free AI writing with an explanation gate.",
+      "severity": "none",
+      "explanation": "The assigned conditions can support an effect of the gate. The difference in what was measured is a matter of outcome.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"shows you in time\" speaks to one builder.",
+      "inEvidence": "Failure rates of groups, 77 and 39 percent.",
+      "severity": "minor",
+      "explanation": "A group rate becomes a sure result for \"you\". The player would still adopt the same habit with the exact finding.",
+      "suggestedFix": "Write \"is most likely to show you\" in place of \"shows you\"."
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The habit \"shows you\", without a word such as \"likely\".",
+      "inEvidence": "A lower failure rate, with 39 percent failures left.",
+      "severity": "minor",
+      "explanation": "A lower rate is told as something that works each time, but the advice to the player stays the same.",
+      "suggestedFix": "Write \"is most likely to show you\" in place of \"shows you\"."
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Describes no failure that already occurred.",
+      "inEvidence": "Failure rates in an experiment.",
+      "severity": "none",
+      "explanation": "The question looks for a habit and not for the reason of one failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A small tool, an unnamed assistant and a builder of unknown experience.",
+      "inEvidence": "Learners with \"Cursor on Claude 3.5 Sonnet\".",
+      "severity": "none",
+      "explanation": "The question does not name professionals or an enterprise product, and the small tool stays near to the short tasks.",
+      "suggestedFix": ""
+    }
+  ]
+}

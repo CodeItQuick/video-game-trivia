@@ -1,0 +1,51 @@
+{
+  "questionKey": "5vVWNfLLkKsx",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An unnamed 2024 study saw first-year students give complete assignments to ChatGPT. What was its sample size?",
+  "inferredObjective": "The player recalls the sample size of one study.",
+  "givenInformation": [
+    "The students were first-year programming students in 2024.",
+    "They often handed whole course tasks to ChatGPT."
+  ],
+  "explanationOnly": [
+    "The sample size",
+    "The year"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "One first-year course often has one to three hundred students, and a study of course tasks usually covers one course. This is an estimate, because the text does not identify the study.",
+  "confidence": 0.62,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The study covered about one large course and not a small observed group.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The name of the study or its method" }
+  ],
+  "otherReadings": [
+    { "reading": "Observe means that researchers watched students at work, one by one.", "answer": "C", "removedByText": false, "resolvedBy": "The method of the study: direct observation or analysis of chat logs" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Several cohorts or universities together reach this size, and chat logs are easy to collect.", "assumptions": ["The study covered many courses"], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs a study across institutions, and the setup does not suggest one.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It is the size of one normal introductory course, where researchers can collect the chats for each task.", "assumptions": ["The sample is one course"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the most common design of a classroom study, although the text does not confirm the design.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Observation of people at work is slow, so such studies often have 10 to 20 participants.", "assumptions": ["The researchers watched each student directly"], "contradictsScenario": false, "standing": "edge-case", "reason": "\"Observe\" supports it, but \"often\" describes a pattern across a larger group.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An online course platform can log this many learners.", "assumptions": ["The data comes from a large platform"], "contradictsScenario": false, "standing": "wrong", "reason": "First-year students with course tasks point to a university course, which is much smaller.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["that study"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The question says \"that study\", but the setup mentions no study. Several 2024 studies of first-year students and ChatGPT exist with different sample sizes, so an expert cannot know which number to give.",
+      "recommendation": "Name the study and its method in the setup."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"About how many students did that study observe?\" asks for a sample size to recall. A developer or a teacher makes no decision with it.",
+      "recommendation": "Replace the question with one about the effect of handing whole tasks to an assistant, or about a better way to use it to learn."
+    }
+  ],
+  "verdict": "replace"
+}

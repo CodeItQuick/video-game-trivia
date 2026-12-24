@@ -1,0 +1,13 @@
+{
+  "questionKey": "H6qeSS5VUhpZ",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives describe the change from an easy generated start to difficult manual customization for novices. The reviewer states the direction that the author asks the player to predict. The answers are courses of task completion, so the type prediction fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup orders the tasks by difficulty: the wizard 'makes a site', then testers with 'no web experience' and 'no help' work 'by hand', and 'Task 3 asks for more changes than task 2'. General reasoning turns this order into high, lower, lowest without knowledge of AI site generators.",
+      "suggestedFix": "Remove 'by hand' and the sentence 'Task 3 asks for more changes than task 2', and say in neutral words what the testers change in each task. The player must then judge the difficulty of the customization."
+    }
+  ]
+}

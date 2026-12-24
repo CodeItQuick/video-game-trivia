@@ -1,0 +1,15 @@
+{
+  "explanationKey": "cmhUI9nqoSOQ",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The note exists in one browser only, and this fits a site without real storage\" supports the answer that the notes never go to a server.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The reload, the second browser that never opened the page, the correct name and the first browser's list are all displayed. The benchmark and the platform tests are marked as 2026 findings.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains the misleading symptom: a page \"can keep data in the browser itself, so a note that survives a reload does not prove that a server stored it\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For a new account in each browser, it points to the contrary clue: \"A new account does not explain the correct name as well\". The sentence is short, but it names the fact that decides.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"found that agents tend to build only the frontend\" and \"masked absent data processing and storage\" repeat the claim without a stronger statement. The two-browser test stands apart as advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "Both findings carry the year 2026, and the text names their sources: one benchmark and six app builder platforms. These are the limits in the boundary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Test a generated site from two browsers before you trust its storage\" is a check that a player can do at work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Each clue that it uses is in the setup. Storage in the browser is knowledge of the subject and not a new fact of the scenario.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "questionKey": "zku4Ipi9qw0W",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Non-programmers see the start page of an app builder as often as learners do, but rarely join. What puts them off?",
+  "inferredObjective": "The player can see that a message about learning misses visitors who only want a finished app.",
+  "givenInformation": [
+    "The tool is free and builds apps from prompts.",
+    "The start page says: \"Learn programming by experiment.\"",
+    "Learners often sign up.",
+    "People who do not program visit equally often, but few sign up.",
+    "Those who do sign up soon finish an app."
+  ],
+  "explanationOnly": [
+    "Different user groups have different goals for the same tool"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The page offers a lesson. That attracts learners and gives no reason to join to a visitor who wants an app.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The slogan on the page drives the decision to sign up.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The visitors do not already expect the tool to be too hard when they read the slogan.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement of what the visitors expect of the difficulty, or an answer D that speaks of actual use" }
+  ],
+  "otherReadings": [
+    { "reading": "\"Find the tool too difficult\" means that visitors expect difficulty from the words \"Learn programming\", before they try the tool.", "answer": "D", "removedByText": false, "resolvedBy": "An answer D that says that they tried the tool, or a fact that the visitors expect it to be easy" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Low sign-up numbers often come from low awareness.", "assumptions": ["Few of these people reach the page"], "contradictsScenario": true, "standing": "wrong", "reason": "They visit the page as often as the learners do.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The slogan sells education, and these visitors came for an app.", "assumptions": ["The visitors believe the slogan"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains why one group joins and the other does not after the same page.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Price is a common reason to leave a page.", "assumptions": ["The tool costs money"], "contradictsScenario": true, "standing": "wrong", "reason": "The tool is free, so nothing costs less.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The words \"Learn programming\" sound hard to a person who does not program. The few who join are perhaps the confident ones, so their success proves little.", "assumptions": ["\"Find\" includes an expectation before use"], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs a fear that the setup does not mention, and the people who use the tool succeed soon.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The fit with the slogan, the visits, the price and the success of those who join", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"They find the tool too difficult\" can describe what visitors expect after they read \"Learn programming\". The fact that those who sign up soon finish an app does not remove this, because it covers only the people who joined.",
+      "recommendation": "Write D as \"They try the tool and find it too difficult\", so that the setup clearly excludes it."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "A conflicts with \"visit the page equally often\" and C with \"A free AI tool\". A player drops both at once, so only D competes.",
+      "recommendation": "Replace A or C with a reason that a visitor of a free page can really have, for example doubt about the quality of the finished app."
+    }
+  ],
+  "verdict": "reword"
+}

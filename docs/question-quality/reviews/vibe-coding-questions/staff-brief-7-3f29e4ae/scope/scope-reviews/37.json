@@ -1,0 +1,100 @@
+{
+  "questionKey": "eTxX1DtmYVH0",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "80 input scripts for a physics simulator, written by one AI model.",
+      "inEvidence": "LAMMPS input scripts from eight LLMs, in a molecular dynamics evaluation.",
+      "standing": "match",
+      "explanation": "Simulator input scripts from an LLM are the studied artifact. One model in place of eight is a specific case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "For one complex simulation, the parser accepted 73 of the 80 scripts, and one of the same 80 was correct.",
+      "inEvidence": "Scripts 'passed the parser 91 percent of the time', and '1 of 80 scripts for the most complex prompt was fully correct'.",
+      "standing": "wider",
+      "explanation": "The claim connects only the 1 of 80 to the most complex prompt. It does not say that the 91 percent holds for that prompt. The setup applies the general pass rate to the complex scripts, and the correct answer uses this high rate.",
+      "suggestedFix": "Give the two results separately: 'The parser accepted 91 percent of the scripts for all simulations. For the most complex simulation, 1 of 80 scripts was fully correct.' Or give the parser rate of the complex prompt in the claim."
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Acceptance by the parser, compared with fully correct science.",
+      "inEvidence": "Parser passes, compared with scripts that were 'fully correct'.",
+      "standing": "match",
+      "explanation": "The two measures are the same. The answer about the loop follows from them, because accepted scripts give the loop no error to return.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Acceptance by the parser does not show correct science.",
+      "inEvidence": "'Generated code that runs can still be scientifically wrong'.",
+      "standing": "match",
+      "explanation": "The high pass rate and the low rate of correct scripts point the same way.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A lab that wants correct scripts for a physics simulation.",
+      "inEvidence": "'Domain-specific scientific code'.",
+      "standing": "match",
+      "explanation": "The question stays inside scientific code, where the boundary puts the result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The loop 'falls short' for the goal of many correct scripts.",
+      "inEvidence": "Grade moderate, with one evaluation as the source of the numbers.",
+      "standing": "match",
+      "explanation": "The judgment rests on the numbers in the setup, and it does not say that the loop has no use.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'One 2026 molecular dynamics evaluation of eight state-of-the-art models' and 'a 2025 benchmark of open-source LLMs'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The loop falls short 'because most of the wrong scripts already pass'.",
+      "inEvidence": "Most scripts pass the parser, and few are fully correct.",
+      "severity": "none",
+      "explanation": "The 'because' gives a logical reason from the counts: the loop stops at acceptance. It does not state a measured effect of a loop.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The counts of one set of 80 scripts are given.",
+      "inEvidence": "Rates across scripts and models.",
+      "severity": "none",
+      "explanation": "The setup supplies the counts, so the answer does not predict one case from an average.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Most of the wrong scripts' pass.",
+      "inEvidence": "A pass rate of 91 percent.",
+      "severity": "none",
+      "explanation": "'Most' keeps the result as a share.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question judges a proposed loop.",
+      "inEvidence": "Scores across scripts.",
+      "severity": "none",
+      "explanation": "It does not say why one script has wrong science.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One AI model and one physics simulator.",
+      "inEvidence": "Eight models with LAMMPS.",
+      "severity": "none",
+      "explanation": "The scenario is narrower than the study and does not extend it to other kinds of code.",
+      "suggestedFix": ""
+    }
+  ]
+}

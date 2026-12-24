@@ -1,0 +1,15 @@
+{
+  "explanationKey": "7dl5RVfhQBBD",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The result after a correction is missing\" is the marked number in other words.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It answers the displayed statement of the colleague and the displayed syntax check, engineers and newer model. The 153 scenarios belong to a cited benchmark, not to the 150 templates of the team.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It contrasts a \"weak first attempt\" with what \"the model cannot produce at all\", which is why only a result after feedback tests the statement.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The first attempt of engineers \"gives a comparison, but it says nothing about the limit of this model\". That corrects a player who focused on the handwritten templates.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The range of 20.8 to 30.2 percent matches the evidence. The text then says what the number does not show, and it does not claim a measured gain from a correction.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year, the 153 scenarios, the six models and the restriction to a first attempt are stated.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns not to read a first-attempt rate as a limit, and gets the action \"Plan a trial deployment for each template\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that each template was deployed one time, exactly as the model wrote it.", "suggestedFix": "" }
+  ]
+}

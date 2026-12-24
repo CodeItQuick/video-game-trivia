@@ -1,0 +1,244 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798137616150",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-24T18:42:05.174Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 13,
+      "questionKey": "xufXZIm/yorJ",
+      "tags": [
+        "Builders & Skills",
+        "Words for Requests"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.88,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "Your sentences use other words than the sentences of the florist, although the wishes are the same.",
+          "resolvedBy": "A statement that you describe the same wishes in your own words, or one example sentence from each person."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "Your sentences use other words than the sentences of the florist, although the wishes are the same.",
+          "resolvedBy": "A statement that you describe the same wishes in your own words, or one example sentence from each person."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "You type the identical sentences of the florist, and the model still builds them correctly. Then the wording is not the cause, and an exercise about words does not address it.",
+          "answer": "B",
+          "removedByText": false,
+          "resolvedBy": "The setup says that you put the same wishes in your own words."
+        },
+        {
+          "reading": "The question asks for the general advice for better prompts, without the comparison with you.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "Your sentences are also short and have no such structure, and they work."
+        }
+      ],
+      "inferredObjective": "The player can see that a novice fails with an AI model because she lacks the vocabulary and the concept of what an app consists of, and not because her prompts lack a template or length.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": [
+        "comprehension"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 20,
+      "questionKey": "bgLim/6qX9ru",
+      "tags": [
+        "Checking Unread Code",
+        "Before and After"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The view must cover the complete table and not only a sample, because a single wrong value can be outside the sample.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The workers must judge what the script does, and a number of changes does not show if a change is right."
+        }
+      ],
+      "inferredObjective": "The player can choose a form of verification that matches the knowledge of the user: concrete data before and after, and not code, model statements or totals.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 38,
+      "questionKey": "1J4pAfWGqH4O",
+      "tags": [
+        "Checking Unread Code",
+        "Silent Faults"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.95,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The mark in answer A tells the reader that the total is incomplete.",
+          "resolvedBy": "The words that say what the mark means, for example \"as incomplete\"."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The mark in answer A tells the reader that the total is incomplete.",
+          "resolvedBy": "The words that say what the mark means, for example \"as incomplete\"."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "\"Marks the total\" means only some highlight or label, and does not say that an invoice is missing. Then a total with a false zero also looks correct.",
+          "answer": "A",
+          "removedByText": false,
+          "resolvedBy": "Answer A says that the tool marks the total as incomplete."
+        }
+      ],
+      "inferredObjective": "The player recognizes a silent failure: the program skips an error and presents an incomplete result as complete.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "distractor-quality"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 59,
+      "questionKey": "H+nu8ot22kGf",
+      "tags": [
+        "Iteration & Repair",
+        "Record of Requests"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The colleague wants to know what the app does now and how each detail came into the code.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The quoted question asks if you wanted the detail or the AI chose it."
+        }
+      ],
+      "inferredObjective": "The player knows that the full prompt history is the record of human intent in a vibe coded app, and that the code shows only the result.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 65,
+      "questionKey": "xDEfIBvLEMst",
+      "tags": [
+        "Builders & Skills",
+        "Team Check"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.8,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The way in which a team coordinates its parts separated the good results from the poor ones.",
+          "resolvedBy": "A statement of what the weak teams of the last hackathon had in common."
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "Practice with prompts did not separate the teams in the last hackathon.",
+          "resolvedBy": "A statement that practice with prompts also did not go with the best results."
+        },
+        {
+          "reason": "comparison-undecided",
+          "text": "most need your help: The factor that predicts a poor result. The setup only names one factor that does not predict the best result.",
+          "resolvedBy": "A fact about what the teams with poor results in the last hackathon had in common."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The way in which a team coordinates its parts separated the good results from the poor ones.",
+          "resolvedBy": "A statement of what the weak teams of the last hackathon had in common."
+        },
+        {
+          "text": "Practice with prompts did not separate the teams in the last hackathon.",
+          "resolvedBy": "A statement that practice with prompts also did not go with the best results."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "Only programming experience is excluded as a signal, so skill with the AI tools themselves is the next factor to ask about.",
+          "answer": "B",
+          "removedByText": false,
+          "resolvedBy": "The setup says that practice with prompts also did not predict the results, or says what did."
+        },
+        {
+          "reading": "The best results do not follow experience, but a team in which nobody can correct code can still be the team that gets stuck.",
+          "answer": "A",
+          "removedByText": false,
+          "resolvedBy": "The setup says that the weak teams also included experienced programmers."
+        }
+      ],
+      "inferredObjective": "The player knows that, when AI writes the code, the way a team makes its pieces fit together and takes decisions separates teams better than coding skill does.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "sufficient-information"
+      ]
+    }
+  ]
+}

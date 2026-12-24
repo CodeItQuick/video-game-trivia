@@ -1,0 +1,7 @@
+{
+  "questionKey": "xZG4E6qvM03R",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that an experienced developer makes the design decision and gives it to the agent. The reviewer adds that the change is small, which narrows the concept and does not replace it. The player says what a person with known experience most likely writes, so prediction is an acceptable type.",
+  "flags": []
+}

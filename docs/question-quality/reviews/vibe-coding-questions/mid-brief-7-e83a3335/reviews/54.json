@@ -1,0 +1,38 @@
+{
+  "questionKey": "jCd5+2obvv/n",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "You can check one of four AI-built finance spreadsheets, and none shows an error. Which one has the highest risk of a wrong number?",
+  "inferredObjective": "The player can rank generated spreadsheets by risk, and knows that linked calculations are riskier than many repeats of one simple formula.",
+  "givenInformation": [
+    "An AI agent built each sheet from one short request.",
+    "All four use formulas and open without an error message.",
+    "There is time to check only one.",
+    "Each answer gives the size and the calculation of its sheet."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The loan sheet has dependent steps: interest feeds profit, and profit feeds tax. An error in one step moves into the next ones, and a short request leaves the finance rules open. The other sheets repeat one simple operation.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "One formula copied over many rows does not become riskier in proportion to the number of rows.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "AI agents make more errors in linked calculations than in a single repeated operation.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "More rows give more chances for one wrong value.", "answer": "C", "removedByText": true, "resolvedBy": "The setup says that all four sheets use formulas, so the rows are not typed by hand." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Exchange rates get old, and the agent can take a wrong rate for 800 prices.", "assumptions": ["The agent supplied the rates itself"], "contradictsScenario": false, "standing": "wrong", "reason": "The sheet has three rates and one multiplication. That gives fewer places for an error than a chain of finance rules.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A department can be matched with the wrong budget line.", "assumptions": ["The names in the two lists differ"], "contradictsScenario": false, "standing": "wrong", "reason": "It is one subtraction per department on known inputs, and no result feeds another.", "resolvedBy": "" },
+    { "answer": "C", "argument": "With 5,000 orders, a range that ends too early gives a wrong total that nobody sees.", "assumptions": ["The formula range is incomplete"], "contradictsScenario": false, "standing": "wrong", "reason": "A conditional sum is a standard single step. The number of rows does not add logic.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Interest, profit and tax depend on each other in order. One wrong link or rate changes all later values and still shows no error.", "assumptions": ["The chain has rules that a short request does not state"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only sheet in which a result is the input of the next result, so errors are both more probable and carried forward.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The number of dependent calculation steps, which a person who checks spreadsheets uses as the measure of risk", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

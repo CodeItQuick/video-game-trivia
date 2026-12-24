@@ -1,0 +1,13 @@
+{
+  "questionKey": "Ty5h36WSXHjG",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives locate a fault in an analysis script with a total taken at an intermediate step and compared with a known total. The reviewer adds the join as the suspect step, which is a narrower statement of the same concept. The player chooses a check, so practical application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The question asks \"where in the script the fault is\", and only \"Sum the sales before and after the script adds the regions\" looks at a place inside the script. The other three answers compare final totals, so a match of the question with the answers is enough.",
+      "suggestedFix": "Change the wrong answers so that at least two of them also inspect a step inside the script, but a step or a value that cannot separate the load from the region step."
+    }
+  ]
+}

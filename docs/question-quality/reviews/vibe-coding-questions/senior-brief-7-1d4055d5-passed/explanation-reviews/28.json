@@ -1,0 +1,15 @@
+{
+  "explanationKey": "IUR2Ts7lMwAA",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A steady rise over two days warns you about the weeks that follow\" supports the hourly memory record.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses correct replies per hour, processor use in one busy hour and one average over the run, exactly as displayed. The 48 to 50 hours are given as study facts.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that a service \"can lose memory slowly while each reply is still correct\", so an hourly record shows a trend before any failure.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Because no request failed, the share of correct replies \"is the same in each hour\", so that record contains no signal.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The growth \"in most combinations of application and environment\" is attributed to the two studies and matches the evidence. The warning for later weeks and the advice are separate sentences.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the limit that matters most: the 2026 study found the same patterns in services that people wrote. That both studies come from one group does not change what the player records.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It ends with a direct action: \"record the memory of each service that runs for a long time\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The two-day run, the absence of failures and the month between restarts are in the setup. Slow memory loss is subject knowledge.", "suggestedFix": "" }
+  ]
+}

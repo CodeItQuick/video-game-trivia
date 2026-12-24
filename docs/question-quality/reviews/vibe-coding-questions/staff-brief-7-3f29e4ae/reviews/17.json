@@ -1,0 +1,52 @@
+{
+  "questionKey": "9CJjRTqk3lYs",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A model that leads a general benchmark wins only five of twelve framework-specific comparisons. Which of four statements claims more than those comparisons support?",
+  "inferredObjective": "The player separates what framework-specific results say about a stack choice from what they say about a general benchmark.",
+  "givenInformation": [
+    "Model A leads a public benchmark of general coding tasks.",
+    "Twelve teams compare the same ten models on tasks from their own frameworks.",
+    "Careful tests score the tasks.",
+    "Model A leads in five teams, and four other models lead in the other seven."
+  ],
+  "explanationOnly": [
+    "The name of the public benchmark and of the framework evaluations",
+    "The reason why models differ from framework to framework"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The twelve comparisons measure specialized framework tasks. They do not measure general coding, so they cannot refute the benchmark on its own subject. The other three statements are cautious and agree with the results.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The public benchmark measures general coding, and the team tasks measure specialized work.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The team trials have good quality, so a loss of model A is a normal result.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks which conclusion is correct.", "answer": "A", "removedByText": true, "resolvedBy": "The question says 'goes too far'." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The leader wins five of twelve, more than any other model on average, so its general rank is a useful guide and this statement dismisses it.", "assumptions": ["'Settle' means 'give any information about'."], "contradictsScenario": false, "standing": "wrong", "reason": "The statement says only that the rank does not settle the choice. Seven losses in twelve teams support that.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A loss of the benchmark leader is a surprise, and a surprise can point to a bad trial.", "assumptions": ["The trials are unreliable."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that careful tests score the tasks, and seven teams show the same pattern, so the cautious statement holds.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Model A repeats its first place in five teams, so a first place has some predictive value.", "assumptions": ["'Prove' means 'make more likely'."], "contradictsScenario": false, "standing": "wrong", "reason": "Five different models hold first places, so one first place is no proof for the next framework.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It moves from specialized tasks to a judgment on general coding, which no team measured.", "assumptions": ["The benchmark is a fair measure of its own subject."], "contradictsScenario": false, "standing": "defensible", "reason": "No fact in the twelve comparisons concerns general coding, so the statement has no support there.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "too far", "decidedBy": "The limit of what the twelve comparisons measured", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [
+    "goes too far, together with four answers that contain 'does not'",
+    "does not prove one in the next"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The question asks for the conclusion that 'goes too far', and each of the four answers is a negative statement: 'does not settle', 'does not prove', 'does not prove', 'does not show'. The player must reject a negation, so each answer needs a second read. A player who knows the subject can select a correct statement by mistake.",
+      "recommendation": "Write the answers as positive claims where possible, for example 'The choice for a thirteenth framework needs its own comparison' for answer A."
+    }
+  ],
+  "verdict": "reword"
+}

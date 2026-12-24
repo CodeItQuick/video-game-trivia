@@ -1,0 +1,7 @@
+{
+  "questionKey": "PC1hTUkCWPcT",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives explain the higher share of code edits by the type of fault and not by the confidence of the students. The word confounder of the reviewer names the same role. The player goes from the rise back to a possible cause, so diagnosis fits. The player must connect a bug in the code with an edit and a fault of the prompt with a new prompt, which the setup does not state.",
+  "flags": []
+}

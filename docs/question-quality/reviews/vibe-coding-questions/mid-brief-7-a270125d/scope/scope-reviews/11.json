@@ -1,0 +1,100 @@
+{
+  "questionKey": "xCGiWcKGjNdY",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a first programming course.",
+      "inEvidence": "120 beginning coders and more than 900 CS1 students. Programming students, not non-programmers.",
+      "standing": "match",
+      "explanation": "\"A first programming course\" is the CS1 group of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Students write a small function by hand, then describe the same function in a prompt for an AI model.",
+      "inEvidence": "Beginners wrote prompts for problems at their own skill level, for a program \"that they could write\".",
+      "standing": "match",
+      "explanation": "The handwritten function makes the \"could write\" of the claim concrete. The average of a list is an example of a problem at beginner level.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Prompts that do not mention the empty list, and AI code that fails the tests as a result.",
+      "inEvidence": "Struggles to write working prompts, with left-out key details as the most common failure.",
+      "standing": "match",
+      "explanation": "The missing empty list is one left-out key detail, and the failed tests show a prompt that does not work.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The ability to write the function is present, so missing knowledge of the case is a weak explanation for the poor prompt.",
+      "inEvidence": "Beginners cannot reliably describe in words a program that they could write.",
+      "standing": "match",
+      "explanation": "Both separate the skill to write the code from the skill to describe it, and both put the gap in the description.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "An unnamed AI model, and three other explanations that stay open.",
+      "inEvidence": "A code model of 2023 on 48 problems, and a course with GPT-4o mini. The claim does not say why students leave out details.",
+      "standing": "match",
+      "explanation": "The question does not choose between the open reasons, such as \"did not notice\" or \"expected the model to handle this case\", which the claim does not settle. The model limit does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The handwritten functions \"speak against\" one explanation.",
+      "inEvidence": "Moderate grade, \"cannot reliably describe\".",
+      "standing": "match",
+      "explanation": "The words claim evidence against an explanation, not proof. \"Many AI versions fail\" also agrees with \"not reliably\".",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2024 controlled study with a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini\". The first is a controlled study, and the second reports the failures of students in a course."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "One explanation for the prompts is made less plausible by the handwritten code.",
+      "inEvidence": "Left-out details are the most common failure. No reason for them is given.",
+      "severity": "none",
+      "explanation": "The question rejects a cause from facts in the setup, and it does not name the true cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A statement about the students of one course as a group.",
+      "inEvidence": "Results across groups of beginners.",
+      "severity": "none",
+      "explanation": "The setup gives the result of this course as a fact. It does not predict the prompt of one student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Many AI versions fail the same tests\".",
+      "inEvidence": "Beginners struggled, and one failure type was the most common.",
+      "severity": "none",
+      "explanation": "\"Many\" keeps the result frequent, not universal.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The AI versions fail because an empty list crashes them.",
+      "inEvidence": "Failure types counted across many student prompts.",
+      "severity": "none",
+      "explanation": "The setup itself states why the versions fail. The question does not infer it from the counted rates.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students in a first course with an unnamed AI model.",
+      "inEvidence": "Programming students with two named types of model.",
+      "severity": "none",
+      "explanation": "The question stays with students and does not extend the result to professionals or to all models.",
+      "suggestedFix": ""
+    }
+  ]
+}

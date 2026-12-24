@@ -1,0 +1,47 @@
+{
+  "questionKey": "8w0SmQfcPumE",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A developer and a non-coder describe their AI-built tools almost identically, so the manager gives both the same light review. What real difference between the two people does the manager overlook?",
+  "inferredObjective": "The player knows that similar self-assessments do not show similar skill in checking generated software, so the tool of a non-coder needs a deeper review.",
+  "givenInformation": [
+    "One builder is a professional developer and the other cannot code",
+    "Both vibe coded a tool for the company",
+    "Their descriptions of strengths and weaknesses are nearly the same",
+    "The manager plans the same short review for both because of this"
+  ],
+  "explanationOnly": [
+    "The study that compared how experts and novices describe vibe coded results",
+    "Novices cannot report the faults that they did not find"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Coding skill is the stated difference, and it decides who can detect a hidden fault. Similar words can hide faults that the non-coder never noticed, and a short review does not find them either.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Skill in code makes it easier to find faults in a generated tool", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A description covers only the weaknesses that the builder noticed", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The non-coder reports only what is visible in use. The developer can also inspect code, security and error cases, so the same words rest on different checks.", "assumptions": ["The developer uses the skill on the tool"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the one stated difference and it bears directly on how much review each tool needs.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A person who cannot code depends on the AI and trusts it more, so that tool had fewer checks.", "assumptions": ["Trust differs strongly between the two"], "contradictsScenario": false, "standing": "wrong", "reason": "Trust can go either way for both persons, and similar lists of weaknesses do not suggest a difference in it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A professional expects tests, security and maintainable code, and a non-coder is satisfied when the tool runs.", "assumptions": ["The standards were applied to a vibe coded tool"], "contradictsScenario": false, "standing": "wrong", "reason": "The nearly identical assessments suggest similar criteria, and a high standard helps only a person who can detect a violation.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A builder can hide faults from the manager, and equal words do not prove equal honesty.", "assumptions": ["One of the two conceals faults"], "contradictsScenario": false, "standing": "wrong", "reason": "Both describe weaknesses, and nothing connects coding skill with honesty.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "Which difference probably exists between the two and matters for the depth of the review", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"does this review plan most likely ignore\" does not say what makes one difference count more. A plan that treats both tools the same ignores every difference, so the player must supply the criterion, although answer A stays the best under each reasonable one.",
+      "recommendation": "Ask which difference is the best reason to review the two tools differently."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,27 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 43,
+      "questionKey": "VFco3RS2LCYc",
+      "setup": "Learners in a training build a small app with an AI coding tool and accept its changes freely. Each app passes the tests of the training. Next, the learners will maintain such apps at a site without AI tools. The trainer wants to skip a trial task without the AI.",
+      "question": "How do you judge the plan to skip the trial task?",
+      "correctAnswer": "It is risky, because many such builders fail when they change an app alone",
+      "wrongAnswers": [
+        "It is sound, because builders of a working app can usually make small changes",
+        "It is sound, because builders learn the code while they guide the AI",
+        "It is risky, because freely accepted code works less well than explained code"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-50",
+          "claim": "Builders who let the AI write freely produce code that works as well as scaffolded builders' code, but most of them cannot maintain it without the AI: 77 percent failed a maintenance task during an AI blackout, against 39 percent with an explanation gate",
+          "grade": "moderate",
+          "boundary": "A 2026 between-subjects experiment with 78 AI-native learners, Cursor on Claude 3.5 Sonnet, with a 2026 mixed-methods study finding non-technical users blocked at maintenance. Short tasks, not months of upkeep"
+        }
+      ]
+    }
+  ]
+}

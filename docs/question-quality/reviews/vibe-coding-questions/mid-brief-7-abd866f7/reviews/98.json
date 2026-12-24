@@ -1,0 +1,84 @@
+{
+  "questionKey": "sn9jh7NjR9Dt",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Equal test results lead a teacher to say that forced explanations gave no better understanding. What next step really measures that understanding?",
+  "inferredObjective": "The player knows that a working app does not measure the understanding of its builder, and that work without the AI does.",
+  "givenInformation": [
+    "Both groups build the same app with an AI coding tool.",
+    "Group 1 accepts changes freely, and group 2 must explain each change first.",
+    "Both finished apps pass the same tests.",
+    "The teacher concludes that the explanations did not help understanding."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "Without the tool, a learner must use personal knowledge of the app to change it, so a difference in understanding becomes visible.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The two groups had similar skills at the start.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Both groups get the same change to make.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A new feature is real follow-up work, and the AI tool is how these learners normally work.",
+      "assumptions": [
+        "Better understanding shows in the result even when the AI writes the code."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The AI can do the work for both groups, which repeats the flaw of the first comparison.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A change by hand needs knowledge of where things are and why, and the AI cannot hide a gap.",
+      "assumptions": [
+        "The learners can write enough code to make a small change."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only step that observes the learners' own use of their knowledge of the app.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The learners know best how well they understand their code, and a rating is quick.",
+      "assumptions": [
+        "Self-ratings are accurate."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Learners who accepted working code can feel sure without real understanding.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "An expert sees quality differences that the tests miss.",
+      "assumptions": [
+        "The quality of the code reflects what the learner understood."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The AI wrote the code, so a review judges the AI output and not the learner.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

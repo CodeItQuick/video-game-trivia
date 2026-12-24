@@ -1,0 +1,100 @@
+{
+  "questionKey": "Ueec2r1YSNqg",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Product teams of a company that vibe code apps.",
+      "inEvidence": "22 interviewed product team members and 85 surveyed users.",
+      "standing": "match",
+      "explanation": "The setup names \"product teams\", which is the group of the interviews.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The screens are finished in days and users like them. The way to production then takes months.",
+      "inEvidence": "Vibe coding serves early front-end prototypes, and the bottleneck comes after the minimum viable product.",
+      "standing": "match",
+      "explanation": "Quick, liked screens followed by a slow way to production is the stage after the first product that the claim describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The length of the way to production.",
+      "inEvidence": "The main bottleneck on the way from the minimum viable product to production.",
+      "standing": "match",
+      "explanation": "The studies did not measure months. A main bottleneck is the step that holds up the work, so it supports an expectation about a shorter or longer way.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Less integration with company systems gives a shorter way to production.",
+      "inEvidence": "Integration with backends, APIs and deployment pipelines holds teams up.",
+      "standing": "match",
+      "explanation": "The question reads the finding in the same direction: integration slows the work, so an app that needs little of it has less of the main obstacle.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The app works without the other systems of the company. Its own backend and its deployment are not mentioned.",
+      "inEvidence": "The bottleneck also includes deployment pipelines. Tools of 2025, models not named.",
+      "standing": "match",
+      "explanation": "The question asks for the best reason among four, and not for an app with no obstacles. The deployment work that remains does not make another option better supported.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"The best reason to expect a shorter way\".",
+      "inEvidence": "Moderate grade, from interviews and a survey.",
+      "standing": "match",
+      "explanation": "\"Reason to expect\" states an expectation and not a guarantee, which fits a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Interviews with 22 product team members in 2025, and a 2026 mixed-methods study of 85 surveyed users\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "An app without links to other company systems is expected to reach production sooner.",
+      "inEvidence": "Participants reported integration as the main bottleneck. No study compared apps with and without integration.",
+      "severity": "minor",
+      "explanation": "The question predicts the effect of a property from reports in interviews and a survey. The practical lesson stays the same as in the exact finding: integration is the part to plan for or to avoid.",
+      "suggestedFix": "Change the question to: \"Which property of your app removes the main bottleneck that product teams report on the way to production?\""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "An expectation for one planned app.",
+      "inEvidence": "A pattern across the participants of two studies.",
+      "severity": "none",
+      "explanation": "The question asks for the \"best reason to expect\", so it does not promise a result for this app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "A shorter way is something \"to expect\".",
+      "inEvidence": "Integration is the main bottleneck, not the only one.",
+      "severity": "none",
+      "explanation": "The words keep the result open, and they do not say that such an app always ships faster.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The setup reports months of delay for four apps and does not state why.",
+      "inEvidence": "Interviews and a survey, with no benchmark or corpus.",
+      "severity": "none",
+      "explanation": "The question asks about the next app, and it uses no benchmark difference to explain a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Product teams in a company with an unnamed AI tool.",
+      "inEvidence": "Product team members with tools of 2025.",
+      "severity": "none",
+      "explanation": "The group is the studied one, and the question does not extend the finding to all tools or all software.",
+      "suggestedFix": ""
+    }
+  ]
+}

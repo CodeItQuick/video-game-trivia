@@ -1,0 +1,66 @@
+{
+  "questionKey": "pS7QN+/bZKQo",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In 2025 an agent gets 20 plain-language feature requests for an existing shop system. How many features will it get right, and what work is thus left for the developers?",
+  "inferredObjective": "The player knows that agents of 2025 complete only a minority of feature requests in an existing code base when success means passed tests and no regression.",
+  "givenInformation": [
+    "The year is 2025",
+    "A strong coding agent gets 20 feature requests for an existing system",
+    "The requests are clear, in everyday words, and give no hints about the code",
+    "Each feature must pass its tests and break nothing"
+  ],
+  "explanationOnly": [
+    "The benchmark of feature requests in natural language and its success rate",
+    "Agents often miss changes that span several files"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Benchmarks of feature work from that year show that strong agents complete a clear minority of the requests in existing repositories. The developers must thus plan to build most features.",
+  "confidence": 0.75,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The features are large enough to need changes in several places of the code", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement of the typical size of the features, for example the number of files that each one changes" },
+    { "text": "The agent gets one attempt for each request, without feedback from a developer", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement that the agent works alone and has one attempt for each request" },
+    { "text": "Strong agents of 2025 fail most feature requests of this kind", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A failed feature usually needs new development and not a small correction", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The developers work with the agent and send it back until a feature passes", "answer": "D", "removedByText": false, "resolvedBy": "A statement that the agent has one attempt and works without help" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The agent writes correct new code but sometimes breaks old functions that it does not know.", "assumptions": ["Regressions are the only frequent failure"], "contradictsScenario": false, "standing": "wrong", "reason": "Agents also fail often on the new function itself, so repairs of old functions do not cover the remaining work.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Without hints about the code, the agent misses places that must change, and most features fail the strict condition.", "assumptions": ["The features are not trivial", "The agent has one unaided attempt"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the low success rates that feature benchmarks of 2025 report for a strict test of this kind.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A strong agent handles small and medium features from a clear text, and only large ones exceed it.", "assumptions": ["Most of the 20 features are small"], "contradictsScenario": false, "standing": "edge-case", "reason": "It is correct when most requests are small and local. The scenario does not give the size, and the measured rates for typical features are lower.", "resolvedBy": "The size of the features" },
+    { "answer": "D", "argument": "The usual experience of 2025 is code that is almost right and needs a short correction.", "assumptions": ["A failed feature is close to correct"], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds when a developer steers the agent through several rounds. In unaided attempts, many failures miss whole parts of the change.", "resolvedBy": "The number of attempts and the help from a developer" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The success rate of strong agents of 2025 on feature requests in existing systems", "isStated": false, "changesAnswer": true, "resolvedBy": "The size of the features and the number of unaided attempts, which select the rate that applies" },
+    { "word": "fits", "decidedBy": "The match between the planned time and the features that fail the stated condition", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["Time to repair old functions after a few features"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup does not say how large the \"20 feature requests\" are. With small local features, a strong agent delivers most of them and C fits. With changes across several files, B fits. The player must guess the size.",
+      "recommendation": "Add the typical size, for example that each feature needs changes in several files."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"A strong coding agent will get 20 feature requests\" does not say if the agent has one attempt or if developers send it corrections. With several supervised rounds, most features come close and D fits.",
+      "recommendation": "Say that the agent works alone and has one attempt for each request."
+    },
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Time to repair old functions after a few features\" reads first as a point in time. The intended meaning is that a few features break old functions.",
+      "recommendation": "Write \"Time to repair the old functions that a few features break, and to review the others\"."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "BUL4fVW/unHs",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in study 1, and several AI models with rewritten requests in study 2.",
+      "inEvidence": "100 tertiary students, and 164 HumanEval prompts rewritten for several models.",
+      "standing": "match",
+      "explanation": "Each study in the setup has the same subjects as its source in the boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Researchers rewrote the same requests in simple and in advanced English.",
+      "inEvidence": "A study \"that rewrote 164 HumanEval prompts at CEFR levels\".",
+      "standing": "match",
+      "explanation": "CEFR levels are steps of English proficiency, and simple against advanced is a plain form of them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The advanced versions gave more correct code.",
+      "inEvidence": "Prompts at a higher proficiency \"gave more correct code\".",
+      "standing": "match",
+      "explanation": "The measure is the correctness of the code in both texts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The language level of a request changes the code.",
+      "inEvidence": "The researchers changed the level of the prompts, and the correctness rose with it.",
+      "standing": "match",
+      "explanation": "The effect goes from the wording to the code, and study 1 is correctly left as a link only.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A conclusion that study 2 supports about \"a request\".",
+      "inEvidence": "164 HumanEval prompts and several models.",
+      "standing": "match",
+      "explanation": "The setup says \"programming requests\", and the answer gives no size of the effect and no advice for other work.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Study 2 \"supports\" the conclusion, with the same result for every model.",
+      "inEvidence": "Moderate grade, \"with every model tested\".",
+      "standing": "match",
+      "explanation": "The word \"every\" comes from the claim, and \"support\" is weaker than proof.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"CS achievement correlated at r = .39 and writing skill at r = .29\" is a correlation, and \"rewrote 164 HumanEval prompts at CEFR levels across several models\" is an assigned condition"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The language level \"affects\" the code.",
+      "inEvidence": "The rewritten prompts are a condition that the researchers assigned.",
+      "severity": "none",
+      "explanation": "The causal word rests on study 2 only, and that design supports a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The answer gives a general effect of the language level.",
+      "inEvidence": "A result over 164 prompts.",
+      "severity": "none",
+      "explanation": "The answer does not promise better code for one person or one request.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"gave more correct code with every model\"",
+      "inEvidence": "\"gave more correct code with every model tested\"",
+      "severity": "none",
+      "explanation": "The setup repeats the measured result and does not say that each advanced request succeeds.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question compares what two studies can show.",
+      "inEvidence": "Totals over a set of prompts.",
+      "severity": "none",
+      "explanation": "No single failed request is explained.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"students\" in study 1 and \"several AI models\" in study 2.",
+      "inEvidence": "Tertiary students and several models.",
+      "severity": "none",
+      "explanation": "The setup names both groups, and the question ties the conclusion to study 2.",
+      "suggestedFix": ""
+    }
+  ]
+}

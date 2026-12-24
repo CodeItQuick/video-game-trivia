@@ -1,0 +1,84 @@
+{
+  "questionKey": "8l3PrjZwD78p",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A lead sees few accessibility requests in the logs and claims that the assistant delivers accessible pages by default. Which observation shows that this claim is false?",
+  "inferredObjective": "The player can separate evidence about the output of the assistant from evidence about the people who prompt it.",
+  "givenInformation": [
+    "The developers have no accessibility training.",
+    "The logs of one month contain hardly any request for accessible code.",
+    "The lead claims that the pages are accessible without a request."
+  ],
+  "explanationOnly": [
+    "Untrained developers do not ask because they do not know what to ask for."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The claim is about the pages that the assistant makes by default. Pages from the assistant that nobody changed and that fail an audit are a direct counterexample.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The audited pages came from chats without an accessibility request.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "An accessibility audit is a valid measure of an accessible page.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Which result gives another reason for the low number of requests?",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The question asks for a contradiction of the conclusion, not for a reason for the few requests."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The pages are the direct output of the assistant, almost nobody asked for accessibility, and the pages fail. The default is therefore not accessible.",
+      "assumptions": ["Hardly any of these pages had an accessibility request."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only result that measures the thing that the lead claims.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "It shows that a request has an effect, so a request looks useful.",
+      "assumptions": ["The effect on a handwritten page says something about generated pages."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A repair of a page that a person wrote is compatible with accessible output by default.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The same low number in other untrained teams suggests that missing training, not good output, explains the silence.",
+      "assumptions": ["The other teams use an assistant with inaccessible output."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It weakens the reasoning of the lead at most. The pages can still be accessible.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Developers who do not know the rules cannot notice a fault, so their silence is no proof of good pages.",
+      "assumptions": ["The lead depends on the developers to notice faults."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It removes support from the conclusion, but it does not make the conclusion false.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

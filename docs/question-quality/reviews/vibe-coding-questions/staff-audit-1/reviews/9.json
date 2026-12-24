@@ -1,0 +1,134 @@
+{
+  "questionKey": "fOGYIu2FoZ7M",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In an experiment, an AI took the role of the person who tells the coding AI what to do. How did the results compare with groups that a person led?",
+  "inferredObjective": "The player knows that human direction matters in vibe coding, and that results decline when an AI directs another AI.",
+  "givenInformation": [
+    "The test was controlled.",
+    "An AI gave the high-level instructions in the tested groups."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "An AI that directs an AI has no outside view of the goal, so faults repeat over the rounds. I recall a study on human guidance in vibe coding that reports such a collapse.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The groups worked over many rounds, so that a decline could build up.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The number of rounds of instruction and code generation in the experiment."
+    },
+    {
+      "text": "Performance was a score of the similarity or quality of the result against a target.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The measure of performance in the experiment."
+    },
+    {
+      "text": "The AI instructor was not strong enough to replace a person.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The model that gave the instructions, and its date."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The AI gives one plan at the start, and the coding AI then follows it.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "A statement that the AI gave new instructions in each of many rounds."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Current models plan well and write clear instructions, so on a defined task they do as well as a person.",
+      "assumptions": [
+        "The task has a clear target and few rounds."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The setup does not give the task, the model or the number of rounds, so this result is as consistent with the given facts as a collapse.",
+      "resolvedBy": "The number of rounds and the measure of performance."
+    },
+    {
+      "answer": "B",
+      "argument": "An AI gives longer and more exact instructions than a typical person, and the coding AI follows them better.",
+      "assumptions": [
+        "The human instructors were inexperienced or brief."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs weak human instructors, and the setup does not describe them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "An AI answers at once, so the rounds go faster and the model that writes the code stays the same.",
+      "assumptions": [
+        "The experiment measured time.",
+        "The quality does not depend on the instructor."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The gain in time is credible, but the setup does not mention a time measure.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Without a person, each round moves further from the goal and nobody corrects the direction.",
+      "assumptions": [
+        "The process has many rounds."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the known drift of closed AI loops and with the study that I recall.",
+      "resolvedBy": "The number of rounds and the measure of performance."
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [
+    "controlled framework tested vibe coding groups"
+  ],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "'Matched human-led' and 'Performance collapsed' both fit the given facts. The setup gives no task, no model and no number of rounds, so an expert who has not read the study can choose the wrong one.",
+      "recommendation": "State that the AI instructor worked over many rounds without a person, and give the measure."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup does not say if 'gave the high-level instructions' happened once or in each round. The decline depends on repeated rounds.",
+      "recommendation": "Add the number of rounds."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'A controlled framework tested vibe coding groups' needs a second read. A framework does not test groups, and the members of a group are not named.",
+      "recommendation": "Write that an experiment compared groups led by a person with groups led by an AI."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "'What happened under AI-led instruction?' asks for the outcome of one study and not for a decision about who directs an agent.",
+      "recommendation": "Ask which role a team must keep for a person when agents work in a loop."
+    },
+    {
+      "part": "answer D",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "'Performance collapsed' is the only answer with its own subject, and the only one that answers 'What happened' as a full clause. The other three are fragments that report no loss.",
+      "recommendation": "Give all four answers one grammar and the same strength of claim."
+    }
+  ],
+  "verdict": "replace"
+}

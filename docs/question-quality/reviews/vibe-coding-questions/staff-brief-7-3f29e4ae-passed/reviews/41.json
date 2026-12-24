@@ -1,0 +1,36 @@
+{
+  "questionKey": "6q9akKN3w9aL",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Students send fewer repair messages because the model is now better at the task. The teacher credits the students. Which exercise shows if the students really find faults in AI code?",
+  "inferredObjective": "The player sees that a better tool, and not a better skill, can explain the change, and picks a condition where the skill is necessary again.",
+  "givenInformation": [
+    "Last year beginners returned wrong code to the model many times",
+    "This year a newer model solves the same task at the first request",
+    "The beginners now send few messages",
+    "The teacher claims that this year's students find the faults in AI code themselves"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The claim is about faults in AI code, so the exercise must produce AI code with faults. The present task no longer does that. A task that the newer model fails at first shows if the students locate the fault or only return the code.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The newer model gives correct code for the old task, so that task contains no faults to find", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The teacher can see how the students react to the wrong code, for example in their messages", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The statement is about the general programming skill of the students", "answer": "B", "removedByText": true, "resolvedBy": "The teacher speaks of faults in AI code" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It puts wrong AI code in front of the students again. Their next step then shows if they find the fault or ask the model for another fix.", "assumptions": ["The first result of the model contains a fault that students can find"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only exercise that contains the faulty AI code that the statement is about.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Without a model the students cannot lean on it, so their own skill becomes visible.", "assumptions": ["The skill to write code equals the skill to find faults in the code of a model"], "contradictsScenario": true, "standing": "wrong", "reason": "No AI code is present, so the exercise measures how students write code and not how they review it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A student who can explain each line understands the code, and that understanding is the base for finding faults.", "assumptions": ["An explanation of correct code proves the skill to find faults"], "contradictsScenario": true, "standing": "wrong", "reason": "The model solves this task at once, so the explained code has no fault that a student can find or miss.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A tight message limit stops the habit of endless repair requests and forces the students to look at the code.", "assumptions": ["The students need more than two messages for this task"], "contradictsScenario": true, "standing": "wrong", "reason": "The newer model needs one request for this task, so the limit changes nothing.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

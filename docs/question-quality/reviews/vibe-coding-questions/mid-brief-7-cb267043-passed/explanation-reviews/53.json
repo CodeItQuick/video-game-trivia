@@ -1,0 +1,15 @@
+{
+  "explanationKey": "xrh4KZdzOhio",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A full match uses the buttons and also tests the rules and the ending\" supports the full match as the test that finds the most.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the start script, the other browsers, the long wait, the buttons and the full match, and each one is on the screen.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says where generated games fail: \"Game rules and ending conditions were the hardest parts\". The full match is the test that reaches them.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The button test gets its own reason: \"A button can respond and still apply a wrong rule, and one press does not reach the end of a match\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The benchmark result is marked with \"In 2026 benchmarks\", and the text admits that \"The benchmarks did not compare these four tests\". So the ranking of the tests reads as the author's expectation.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year is present, and the last sentence says that the benchmarks do not rank the tests. The names of the benchmarks and the number of models do not change the choice.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns that a game that runs is not a finished game, and that a check must play it to its end.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the script that only starts the games and the rule that the customer accepts only a game that follows its specification.", "suggestedFix": "" }
+  ]
+}

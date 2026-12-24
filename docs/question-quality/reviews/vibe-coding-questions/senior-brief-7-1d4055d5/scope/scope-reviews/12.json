@@ -1,0 +1,100 @@
+{
+  "questionKey": "Q/7AwLA9MnAi",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students of one course who took an AI test.",
+      "inEvidence": "45 students with ChatGPT, 36 non-major students and 33 master's students.",
+      "standing": "match",
+      "explanation": "All three studies examined students, and the question selects among students.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A test with six sections gives a total score and a separate score for how models work. The task for the prompts is not named.",
+      "inEvidence": "Knowledge of AI technology was compared with overall AI literacy, on non-coding tasks with ChatGPT and in data analysis with an LLM.",
+      "standing": "match",
+      "explanation": "The section score and the total score are a concrete form of the two measures in the claim. The setup does not move the prompts to a field such as programming that the studies did not cover.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Who writes good prompts, with a clear task and the necessary context.",
+      "inEvidence": "'knowledge of AI technology predicted prompt quality'",
+      "standing": "match",
+      "explanation": "Both are about the quality of the prompt. The claim does not list the criteria for prompt quality, and the definition in the setup is an ordinary detail that does not move the measure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A higher score on how models work points to better prompts, and the total score is a weaker guide.",
+      "inEvidence": "Knowledge of the technology predicted prompt quality 'where overall AI literacy did not'.",
+      "standing": "match",
+      "explanation": "The correct answer and the wrong answer about the total score follow the contrast of the claim. The option on the number of tools fits 'General AI familiarity does not predict success'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A selection of five students from a course.",
+      "inEvidence": "'Three small studies', one of them a preprint of a randomized pilot.",
+      "standing": "match",
+      "explanation": "The small samples lower the confidence, but they do not favor another option in the list. The setup stays with students.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'five students who are likely to write good prompts'",
+      "inEvidence": "Grade moderate, and the claim speaks of prediction.",
+      "standing": "match",
+      "explanation": "'Likely' fits a predictor with moderate evidence.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "'a 2026 randomized pilot of 33 master's students' together with a study in which knowledge 'predicted prompt quality'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The section score is information for a selection.",
+      "inEvidence": "Knowledge of AI technology predicted prompt quality.",
+      "severity": "none",
+      "explanation": "The question uses the score as a predictor. It does not say that a lesson on models improves the prompts.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Five persons are selected from their own scores.",
+      "inEvidence": "A relation across small groups of students.",
+      "severity": "none",
+      "explanation": "The setup asks only for students who are 'likely' to do well, so no single student gets a certain result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'likely to write good prompts'",
+      "inEvidence": "'predicted prompt quality'",
+      "severity": "none",
+      "explanation": "The question keeps the result as a likelihood.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Nothing in the setup failed.",
+      "inEvidence": "The studies measured students and not a system on a task set.",
+      "severity": "none",
+      "explanation": "The question is a selection of people and gives no reason for a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students who prompt an AI model that is not named.",
+      "inEvidence": "Students with ChatGPT or an LLM in non-coding and data analysis tasks.",
+      "severity": "none",
+      "explanation": "The question does not extend the result to professionals or to an enterprise product.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "QGquMZB7Ks0+",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that a result against generated XML screens is not a result against the corrected handwritten screens. The question asks for the comparison that decides the plan, which is evidence-interpretation.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The plan replaces the screens of the \"live app\", and only one answer contains \"the present screens of the live app\". A person who knows only that a replacement must be compared with the present thing picks it, without knowledge of Compose or accessibility.",
+      "suggestedFix": "Put the present screens into a second answer, for example a comparison of the present screens with generated XML screens, so that the player must match both sides of the comparison to the plan."
+    }
+  ]
+}

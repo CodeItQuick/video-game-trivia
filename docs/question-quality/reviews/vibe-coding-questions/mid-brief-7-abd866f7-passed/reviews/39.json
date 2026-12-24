@@ -1,0 +1,95 @@
+{
+  "questionKey": "TF9V8EudAyze",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Code edits are followed by success more often than new prompts, and the teacher concludes that new prompts are bad. What makes that conclusion unsafe?",
+  "inferredObjective": "The player can see that a raw success rate misleads when each repair is applied to a different type of problem.",
+  "givenInformation": [
+    "Some wrong programs have a bug in the code, and others come from a misleading prompt.",
+    "Each student uses both repairs each week.",
+    "The next attempt succeeds more often after an edit than after a new prompt.",
+    "The teacher wants to forbid new prompts."
+  ],
+  "explanationOnly": [
+    "The name of the effect: confounding by indication, or selection.",
+    "A misleading prompt can be the harder fault to repair."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The setup names two sources of failure and two repairs. If students match the repair to the source, the two success rates come from different problems and do not rank the repairs.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Students tend to edit the code for a code bug and to write a new prompt for a misleading prompt.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Each student uses both repairs in each week.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "If edits collect in the later weeks, the students are more skilled when they edit, and the skill explains the success.",
+      "assumptions": [
+        "The share of edits grows strongly over the weeks."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup says that both repairs occur each week and mentions no change over time, so the player must invent the trend.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "An edit meets programs that are almost correct, and a new prompt meets programs that started from a wrong description. The rates compare the problems, not the repairs.",
+      "assumptions": [
+        "The students choose the repair that fits the fault."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It uses the two kinds of fault that the setup states, and it also shows why a ban does harm: some faults need a new prompt.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Longer programs fail more often, so a repair that is used on them looks worse.",
+      "assumptions": [
+        "The programs differ much in length, and the prompts go to the long ones."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is a possible hidden cause, but the setup says nothing about length.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Strong students succeed more with any repair. If they supply most of the edits, the edit takes credit for their skill.",
+      "assumptions": [
+        "The share of edits differs much between strong and weak students."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The use of both repairs by each student each week weakens this cause, and the setup does not mention strength. The stated difference between the faults is the better explanation.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The hidden difference that the facts of the setup support.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

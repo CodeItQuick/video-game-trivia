@@ -1,0 +1,372 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1798124959151",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-24T15:11:55.934Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 1,
+      "questionKey": "d5FYMD3G7phy",
+      "tags": [
+        "Whole-App Generation",
+        "Structural Constraints"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.8,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The tests also check that the company rules are followed",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the same kind of API tests checks the responses"
+        }
+      ],
+      "inferredObjective": "The player knows that structural and data-layer constraints lower the functional correctness of agent-written backends, mostly through data access faults.",
+      "answerableWithoutKnowledge": false,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 3,
+      "questionKey": "c1Y04k/sw3Ju",
+      "tags": [
+        "Whole-App Generation",
+        "Feature Requests"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.9,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player has a realistic expectation of agent success on feature work in large codebases and can tell a manager that a low rate is normal.",
+      "answerableWithoutKnowledge": false,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 5,
+      "questionKey": "PsWMiqWqxh7e",
+      "tags": [
+        "Checking Unread Code",
+        "Independent Review"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can reason that a passing test with a wrong expected value proves that the code gives that wrong value.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 10,
+      "questionKey": "ZS5AyhfdSOHZ",
+      "tags": [
+        "Builders & Skills",
+        "Programming Knowledge"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.9,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that computer science knowledge still helps when an AI writes the code, apart from general ability.",
+      "answerableWithoutKnowledge": false,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 42,
+      "questionKey": "6qnFZqqEqqvN",
+      "tags": [
+        "Iteration & Repair",
+        "Repeated Intent"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player does not blame the person, the app or the tool from one count, and knows that a high rate of repeated requests occurs in ordinary prompt-only sessions.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 43,
+      "questionKey": "y+Tyu3KjpO3E",
+      "tags": [
+        "Prototype to Production",
+        "Shipped Sites"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.93,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that basic accessibility faults are common to AI site builders, so a change of tool does not replace an accessibility check and a fix.",
+      "answerableWithoutKnowledge": false,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 45,
+      "questionKey": "+4bFGC6i44Dj",
+      "tags": [
+        "Prototype to Production",
+        "Maintenance Dependence"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The gap is only the first step from prototype to a live app.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the use lasts three years"
+        }
+      ],
+      "inferredObjective": "The player knows that a prototype in long-term use needs continuous engineering skill for maintenance, security and faults, and that better prompts, hosting or models do not supply it.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 47,
+      "questionKey": "6AZq++AC706i",
+      "tags": [
+        "Builders & Skills",
+        "Shared Vocabulary"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Which problem in general stays after the rule, even if it does not cause the wrong programs?",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The question asks for a cause of the wrong programs"
+        }
+      ],
+      "inferredObjective": "The player separates prompt length from prompt content, and sees that the workers lack the precise vocabulary that a tool needs.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 49,
+      "questionKey": "nIDsHiBLv4Fa",
+      "tags": [
+        "Builders & Skills",
+        "Prompt Edits"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.88,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that beginners struggle to turn a failed test into a better description, so the revision needs support as much as the first prompt.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "distractor-quality"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 61,
+      "questionKey": "gRUFG/M9Y1tT",
+      "tags": [
+        "Iteration & Repair",
+        "Reading a Prompt Log"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.93,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The changed requests are changes of the wanted feature, so the scope moves",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The request follows a try-out of the result, and the log names no new feature"
+        }
+      ],
+      "inferredObjective": "The player knows that a short loop of prompt, test and refinement is ordinary in vibe coding, and does not read it as a fault of the team or the model.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 62,
+      "questionKey": "CT8Qx9vtUqXE",
+      "tags": [
+        "Prototype to Production",
+        "Estimate From a Small Tool"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player sees that effort does not grow in proportion to the requirement count when a small tool becomes an integrated system.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 64,
+      "questionKey": "zMX5spiUKOLl",
+      "tags": [
+        "Prototype to Production",
+        "Cause of Failures"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player separates what a tool cannot do from what nobody asked it to do, and checks the prompts before a change of tool.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 65,
+      "questionKey": "KDkrlVmeAl9a",
+      "tags": [
+        "Builders & Skills",
+        "Reasons by Experience"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.9,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can match the motives for vibe coding to the skill level of the users: beginners seek learning and experiment, and non-programmers seek a result that they cannot build.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

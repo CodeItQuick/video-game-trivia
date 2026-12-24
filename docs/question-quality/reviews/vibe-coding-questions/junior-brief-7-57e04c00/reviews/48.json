@@ -1,0 +1,47 @@
+{
+  "questionKey": "Hm+TsGwUBTTR",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Women and men used AI at the same rate at a hackathon. The organizer concludes that the gap in technical building is gone. Which extra table puts that conclusion to the best test?",
+  "inferredObjective": "The player knows that an equal adoption rate does not show equal technical work, and looks at what the AI was used for.",
+  "givenInformation": [
+    "90 percent of the women and 90 percent of the men used generative AI.",
+    "The organizer claims that AI closed the gender gap in technical building at the event.",
+    "One more table that compares women and men is available."
+  ],
+  "explanationOnly": [
+    "Research on differences in the tasks that hackathon participants give to AI."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The claim is about technical building. Only the tasks show if both groups used AI for code or if one group used it for slides and text.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Hackathon work has technical tasks and other tasks, such as the pitch and the slides.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A gap in technical building existed at earlier events.", "kind": "missing", "changesAnswer": false, "resolvedBy": "A sentence that says who did the technical work at an earlier event." }
+  ],
+  "otherReadings": [
+    { "reading": "The gap is a gap in the amount of AI use.", "answer": "B", "removedByText": true, "resolvedBy": "The claim names \"technical building\", not AI use." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A code assistant and an image generator serve different work, so the tool choice hints at who built.", "assumptions": ["Each tool serves one kind of work."], "contradictsScenario": false, "standing": "wrong", "reason": "A general chat tool serves code and slides, so the tool is a weaker sign than the task itself.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A user of ten minutes and a user of ten hours both count in the 90 percent, so hours show the real use.", "assumptions": ["More hours mean more technical work."], "contradictsScenario": false, "standing": "wrong", "reason": "Equal hours can go to different work, so the table does not reach technical building.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The table shows directly if both groups used AI to build technical parts.", "assumptions": ["The tasks separate technical work from other work."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only table whose content is the kind of work, which is the subject of the claim.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Prompt counts show the intensity of use, which the adoption rate hides.", "assumptions": ["More prompts mean more building."], "contradictsScenario": false, "standing": "wrong", "reason": "A count does not tell what the prompts asked for.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How directly the table shows technical building by each group", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["technical building"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "The word \"closed\" implies an earlier gap, and the setup gives none. No table can show a change over time. The answer stays the same, because the claim also needs equal technical work now.",
+      "recommendation": "Add a short fact that men did most of the technical work at the last event."
+    }
+  ],
+  "verdict": "keep"
+}

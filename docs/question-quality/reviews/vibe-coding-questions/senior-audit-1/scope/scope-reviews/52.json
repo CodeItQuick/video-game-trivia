@@ -1,0 +1,100 @@
+{
+  "questionKey": "Rozq+z2nZFHU",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "16 frontier models in RAL-Bench in 2026.",
+      "inEvidence": "\"RAL-Bench with 16 frontier models in 2026\".",
+      "standing": "match",
+      "explanation": "The benchmark, the year and the number of models are identical.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The models generated whole applications, zero-shot.",
+      "inEvidence": "\"application-level generation\", \"zero-shot\".",
+      "standing": "match",
+      "explanation": "The setup states the zero-shot condition openly.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The functional score against a 45 percent mark.",
+      "inEvidence": "\"a 45 percent functional score\".",
+      "standing": "match",
+      "explanation": "The measure and the threshold are the ones in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "No model went above the mark.",
+      "inEvidence": "\"no model of 16 exceeded\" it.",
+      "standing": "match",
+      "explanation": "\"None of them\" and \"no model of 16\" say the same thing.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Names the benchmark, the year and the zero-shot setting.",
+      "inEvidence": "The boundary gives the same three limits for this result.",
+      "standing": "match",
+      "explanation": "A player can see that the score does not cover later models or work with several rounds of repair.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "An exact count from one benchmark.",
+      "inEvidence": "The same exact count, at moderate grade.",
+      "standing": "match",
+      "explanation": "The absolute word \"None\" is a count of the scored models and not a prediction.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"RAL-Bench with 16 frontier models in 2026, zero-shot, and Web-Bench in 2025 against a HumanEval Pass@1 of 99.4 percent\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Asks for a count of models.",
+      "inEvidence": "Gives a count of models.",
+      "severity": "none",
+      "explanation": "The question gives no reason for the low scores.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Each of the 16 models stayed at or below 45 percent.",
+      "inEvidence": "The claim says this of each scored model.",
+      "severity": "none",
+      "explanation": "The finding is a count that covers every model, so it is not an average applied to one case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"None of them\"",
+      "inEvidence": "\"no model of 16\"",
+      "severity": "none",
+      "explanation": "The evidence is already absolute for this set of models.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Reports the scores only.",
+      "inEvidence": "Scores on application-level tasks.",
+      "severity": "none",
+      "explanation": "The question does not use the scores to explain why one application failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Limited to the models that RAL-Bench scored.",
+      "inEvidence": "The same 16 models.",
+      "severity": "none",
+      "explanation": "The question does not speak of all models or of all ways to build an application.",
+      "suggestedFix": ""
+    }
+  ]
+}

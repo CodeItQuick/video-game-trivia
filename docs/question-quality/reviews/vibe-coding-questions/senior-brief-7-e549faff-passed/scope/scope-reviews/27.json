@@ -1,0 +1,100 @@
+{
+  "questionKey": "3xBwO961EKIz",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Pages from one chat model and one AI design tool",
+      "inEvidence": "Sites generated with ChatGPT and Claude, and with five AI design tools of 2025",
+      "standing": "match",
+      "explanation": "The setup keeps the two tool groups of the claim apart and uses one example of each.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The same pages are built with and without \"make this page accessible\" in the prompt",
+      "inEvidence": "Asking for accessibility in the prompt",
+      "standing": "match",
+      "explanation": "The added sentence in the prompt is the studied situation. A more detailed request was not studied, and the question treats the statement about it as unsupported, which is right.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of accessibility faults, and menus with no name for screen readers",
+      "inEvidence": "Violations of WCAG 2.1, semantic barriers and compliance",
+      "standing": "match",
+      "explanation": "Fault counts stand for violations, and a menu without a name is an example of a semantic barrier that persists.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Fewer faults with the chat model but some remain, and no change with the design tool",
+      "inEvidence": "Reduced violations but semantic barriers persisted, and no improved compliance across the design tools",
+      "standing": "match",
+      "explanation": "Both results of the setup go the same way as the two parts of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The conclusions are limited to what \"these pages allow\"",
+      "inEvidence": "Two evaluations of the chat models and design tools of 2025",
+      "standing": "match",
+      "explanation": "The question asks which conclusion goes too far, so the player learns to stay inside the observed result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The claim that a more detailed request removes the remaining faults is not supported",
+      "inEvidence": "Moderate grade: the request does not make a generated site accessible",
+      "standing": "match",
+      "explanation": "The question does not say that a detailed request fails. It says only that the pages do not show that it works.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Two 2025 evaluations against WCAG 2.1, of chat models and of AI design tools\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Pages with the request have fewer faults for the chat model",
+      "inEvidence": "With ChatGPT and Claude the request \"reduced violations\"",
+      "severity": "none",
+      "explanation": "The setup compares pages with and without the request, and the claim itself uses the word \"reduced\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The results of ten pages for each tool are given as observations",
+      "inEvidence": "Results across chat models and five design tools",
+      "severity": "none",
+      "explanation": "The question predicts nothing for a single page. It asks what the observed pages allow.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Some menus still have no name\"",
+      "inEvidence": "Semantic barriers persisted",
+      "severity": "none",
+      "explanation": "The word \"some\" does not turn the persistence of barriers into a rule for each page.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No reason is given for the faults that remain",
+      "inEvidence": "The evaluations measured violations and not their reasons",
+      "severity": "none",
+      "explanation": "The correct answer names an unsupported conclusion and does not explain a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One chat model and one design tool, with no statement about all tools",
+      "inEvidence": "ChatGPT, Claude and five design tools of 2025",
+      "severity": "none",
+      "explanation": "The question warns against a transfer from one tool to the other, which agrees with the split result of the claim.",
+      "suggestedFix": ""
+    }
+  ]
+}

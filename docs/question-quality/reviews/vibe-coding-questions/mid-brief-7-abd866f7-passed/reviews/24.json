@@ -1,0 +1,41 @@
+{
+  "questionKey": "FdIKcV5wf3fn",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A founder promises customers a repair within an hour because the last three faults went away after one prompt each. Do those three successes support the promise?",
+  "inferredObjective": "The player knows that a short run of successful AI repairs does not guarantee that the next repair works, so it does not support a firm deadline.",
+  "givenInformation": [
+    "The founder cannot program and repairs the app with prompts only",
+    "The last three faults each went away after one prompt",
+    "A new fault was reported today",
+    "The founder promises that the app works again in an hour"
+  ],
+  "explanationOnly": [
+    "How often a prompt-only repair fails or starts a loop of failed attempts",
+    "The founder has no fallback when a prompt misses, because the founder cannot read the code"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The result of an AI repair varies from fault to fault. Three successes do not bound the time for a new fault, and the founder has no other method when a prompt misses.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The new fault is not known to be similar to the three earlier faults", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "A prompt-only repair does not succeed reliably, and a miss can cost much more than an hour", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks if the three repairs make success probable, not if they support a firm promise", "answer": "B", "removedByText": true, "resolvedBy": "The question names the promise, and the quoted message is unconditional" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Simple faults are often found and repaired first, so later faults tend to be harder.", "assumptions": ["The order of the faults follows their difficulty"], "contradictsScenario": false, "standing": "wrong", "reason": "Customers report faults in the order in which they meet them. Nothing shows that the new fault is hard, so the claim is as unfounded as the promise.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Three repairs at the first attempt are real evidence that the tool handles this code base.", "assumptions": ["Success on three faults carries over to a different fault"], "contradictsScenario": false, "standing": "wrong", "reason": "Three cases are a small sample, and a tool can repair a local fault without a grasp of the full app.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Each fault is a new attempt with an uncertain result, so a streak gives no basis for a fixed hour.", "assumptions": ["AI repairs vary in their result"], "contradictsScenario": false, "standing": "defensible", "reason": "It claims only that a miss is possible, which is true and enough to defeat an unconditional promise.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Each repair removes a defect, so the app has fewer defects than before.", "assumptions": ["Repairs add no new defects or clutter"], "contradictsScenario": false, "standing": "wrong", "reason": "Repeated unreviewed AI edits often make code harder to change, and a new fault appeared after the three repairs.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "How good", "decidedBy": "How well three successes support an unconditional promise of one hour", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

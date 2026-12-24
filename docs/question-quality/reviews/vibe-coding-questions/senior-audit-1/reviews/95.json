@@ -1,0 +1,105 @@
+{
+  "questionKey": "BttKh5oXf8d4",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A teaching assistant built on an LLM received more than 2,500 questions in one semester. How many students sent them?",
+  "inferredObjective": "The player recalls the class size of one deployment, or estimates how often one student asks an AI assistant.",
+  "givenInformation": [
+    "The assistant logged more than 2,500 questions.",
+    "The period was one semester in 2023."
+  ],
+  "explanationOnly": [
+    "The year 2023"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "About 50 students gives about 50 questions each, or a few each week. That is the size of one class, and I recall an early deployment of this size.",
+  "confidence": 0.75,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The deployment was in one ordinary class and not in a large lecture course.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The type of the course or the number of questions for each student"
+    },
+    {
+      "text": "Each counted student asked at least one question.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The assistant served a large introductory course where most students asked only a few questions.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "The average number of questions for each student"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A university can offer one assistant to all its students, and many of them try it once.",
+      "assumptions": ["Some students share one question."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "About 2,500 questions cannot come from 5,000 students who each asked something.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Introductory programming courses often have hundreds of students, and five questions each is normal for optional help.",
+      "assumptions": ["The course was large and use was light."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Five questions for each student in a semester agrees with the facts and with known light use of optional tools.",
+      "resolvedBy": "The average number of questions for each student"
+    },
+    {
+      "answer": "C",
+      "argument": "Research deployments start in one class of about 50, and three or four questions each week is normal for students who need help.",
+      "assumptions": ["The deployment was in one class with regular use."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The rate for each student is realistic, and the class size is common.",
+      "resolvedBy": "The average number of questions for each student"
+    },
+    {
+      "answer": "D",
+      "argument": "A pilot can have a handful of very active students.",
+      "assumptions": ["Each student asked about 500 questions."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "About 500 questions from one student in one semester is not realistic.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "\"More than 2,500 student questions\" fits 50 students with 50 questions each and 500 students with 5 questions each. Both are normal for a programming course.",
+      "recommendation": "Replace the question. A rate for each student in the setup turns it into a division."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Simple arithmetic removes \"About 5,000\" and \"About 5\". Only \"About 500\" is a real alternative.",
+      "recommendation": "Use wrong answers that also give a realistic number of questions for each student."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The class size of one deployment is a fact to recall. No choice about an AI assistant depends on it.",
+      "recommendation": "Ask what the logged questions show about how students use the assistant."
+    }
+  ],
+  "verdict": "replace"
+}

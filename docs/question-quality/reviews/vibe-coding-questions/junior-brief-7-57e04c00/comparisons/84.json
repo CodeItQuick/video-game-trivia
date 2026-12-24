@@ -1,0 +1,13 @@
+{
+  "questionKey": "T3ftlYYF81I8",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective wants a change that removes the need to connect several views with a screen reader. The reviewer names the same problem, scattered output that a screen reader presents in sequence, and the same remedy, one combined text.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup lists the three places (\"a chat panel, edits several files and prints test results in a terminal\") and explains that a screen reader \"reads the screen aloud\". The answer that puts \"each edit with its reason and test result in one text\" repeats the three parts and joins them, so general reasoning finds it.",
+      "suggestedFix": "Replace a weak wrong answer, such as the sound for each changed view, with a plausible accessibility change that keeps the views separate, for example shortcuts that jump between them."
+    }
+  ]
+}

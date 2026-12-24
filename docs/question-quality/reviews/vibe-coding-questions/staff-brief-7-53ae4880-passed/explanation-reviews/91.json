@@ -1,0 +1,15 @@
+{
+  "explanationKey": "76JAGJlWzU+d",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A vote among accepted scripts can be a vote among wrong ones\" says the same as the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The seven rejected scripts, the other 73, the differences between runs and the larger count are all displayed. LAMMPS and its numbers are introduced as a 2026 study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "\"The parser reads the form of a script and not its science\" explains how wrong physics gets into the vote.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who wanted hundreds of scripts reads that more of the same kind \"add more votes with the same weakness\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The 91 percent and the 1 of 80 match the evidence, and the 1 of 80 is tied to the most complex prompt. The conclusion on voting starts with \"So\" and is not credited to the study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year, the eight models, the one simulator and the most complex prompt. The marked answer says only that votes \"can\" come from wrong scripts, so no further limit changes its use.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to expect that a script that runs can be scientifically wrong, and that neither parser acceptance nor a larger vote repairs this.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the complex simulation, the accepting parser and the proposed vote. The role of a parser is subject knowledge.", "suggestedFix": "" }
+  ]
+}

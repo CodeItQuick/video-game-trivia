@@ -1,0 +1,15 @@
+{
+  "explanationKey": "BLHVt5HSyzxK",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The date function is such a task: it stands alone, and its result is fixed\" ties the marked request to the exercises that improved.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the date function, the discount function, the checkout line and the warehouse button, which are the four displayed requests. The percentages come from cited studies.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the two properties that match the trial, a task that stands alone and a fixed result, after it says that the exercises were \"small and well specified\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The discount function is also one function, and the text separates it: it \"is small, but nobody defined \\\"fair\\\" or \\\"loyal\\\"\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The figures agree with the claim. For the other requests it says \"A new wording can still help there, but this evidence does not show it\", so the border of the evidence is visible.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives both years and both tools, says \"Researchers wrote the feedback\", and limits the result to small, well-specified exercises.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns when another wording has support, a separate task with a fixed result, and that a change can \"look small\" and still depend on the rest of an app.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The missing definitions are visible in the displayed discount request. That a checkout or an order button depends on its shop is general knowledge.", "suggestedFix": "" }
+  ]
+}

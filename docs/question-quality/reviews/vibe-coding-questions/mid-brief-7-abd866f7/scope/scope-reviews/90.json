@@ -1,0 +1,97 @@
+{
+  "questionKey": "7cZG+f5amoZ6",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Researchers who write analysis scripts with an AI tool.",
+      "inEvidence": "\"527 accounts from a 2025 survey of researchers who write code\".",
+      "standing": "match",
+      "explanation": "Both are researchers who code with AI.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One group only runs the scripts, the other also has a colleague review them, with equal trust in the tool and in their own skills.",
+      "inEvidence": "Researchers use different checks. Most run the output, and \"review by another person\" is rare.",
+      "standing": "match",
+      "explanation": "Both checks occur in the claim, and the setup holds constant the two factors that confidence tracks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How sure each researcher is that the script is correct.",
+      "inEvidence": "\"confidence in the check\".",
+      "standing": "match",
+      "explanation": "The rating is self-reported confidence after a check, which is close to the reported measure. The question does not speak of real correctness.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The ratings are the same \"because the type of check matters little\".",
+      "inEvidence": "Confidence \"tracks confidence in the tool and in oneself, not the strategy used\".",
+      "standing": "wider",
+      "explanation": "\"Tracks\" is an association in a survey. The \"because\" clause makes it a statement about the effect of the check.",
+      "suggestedFix": "Change the correct answer to \"Both rate about the same: confidence goes with trust in the tool and in oneself\"."
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"the same AI tool\", with no name or year.",
+      "inEvidence": "Tools of 2025, models not named.",
+      "standing": "match",
+      "explanation": "The unnamed tool does not change the answer, and the question stays with researchers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"How do you expect\" and \"about the same\".",
+      "inEvidence": "Moderate grade, from one survey and a literature review.",
+      "standing": "match",
+      "explanation": "The words ask for an expectation and an approximate result.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"527 accounts from a 2025 survey of researchers who write code, with a 2025 grey literature review\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Equal ratings \"because the type of check matters little\".",
+      "inEvidence": "A survey association between confidence in the check and confidence in the tool and in oneself.",
+      "severity": "minor",
+      "explanation": "The \"because\" is causal and the design is not. A player still learns the same practical point: a high confidence rating does not show which check was used.",
+      "suggestedFix": "Replace the \"because\" clause with \"confidence goes with trust in the tool and in oneself\"."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A comparison of two groups.",
+      "inEvidence": "A pattern across survey respondents.",
+      "severity": "none",
+      "explanation": "The answer is about group ratings, and not about one researcher.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "What the player expects.",
+      "inEvidence": "A tendency across the accounts.",
+      "severity": "none",
+      "explanation": "\"Expect\" and \"about\" keep the result a tendency.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No system failure is explained.",
+      "inEvidence": "No benchmark is part of the claim.",
+      "severity": "none",
+      "explanation": "The question compares self-ratings of people.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Researchers with one AI tool.",
+      "inEvidence": "Researchers who write code, with tools of 2025.",
+      "severity": "none",
+      "explanation": "The question keeps the group that was surveyed.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "0tsqHGQVCPrC",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "100 scripts that an AI model wrote to export customer data.",
+      "inEvidence": "450 scripts from Claude 3.5 Haiku, GPT-4o-mini and Gemini 2.5 Flash, plus generated web and mobile apps.",
+      "standing": "match",
+      "explanation": "Generated scripts are one of the studied artifacts. The export of customer data is a specific case of them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The model adds a rule to each script: \"Catch each error, continue with the next row, and print nothing.\" The question compares the count before and after the rule.",
+      "inEvidence": "The study counted scripts as generated: about 85 percent ran, and about 45 percent of those failed silently. No claim or boundary mentions a rule that hides errors, or a before-and-after comparison.",
+      "standing": "different",
+      "explanation": "The start state (15 stopped, 38 of 85 silently wrong) agrees with the study. The event that the question asks about, the added rule, is a situation that the evidence did not study. The answer follows from the logic of the setup and not from the finding.",
+      "suggestedFix": "Ask about the start state, for example what the 85 scripts that finished say about the correctness of the exports, or add a source that studied suppressed errors."
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of wrong exports that finish without a message.",
+      "inEvidence": "The share of scripts that ran and \"failed silently\".",
+      "standing": "match",
+      "explanation": "A wrong export with no message is a silent failure, which is the measure of the script study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Suppressed errors turn scripts that stopped into silent failures, so the number rises.",
+      "inEvidence": "The claim gives rates of silent failure. It gives no effect of error handling on those rates.",
+      "standing": "wider",
+      "explanation": "The evidence shows that silent failures are frequent. It does not say what raises or lowers them. The missing fact is a measured effect of suppressed errors.",
+      "suggestedFix": "Add a source for the effect of suppressed errors on silent failures, or ask about the rate and not about its change."
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup gives its own counts and names no model or year.",
+      "inEvidence": "Three named models in the script study, and small samples of apps in the other studies.",
+      "standing": "match",
+      "explanation": "The counts belong to an example. The answer does not depend on the rate of a specific model, so the missing limits do not mislead a player.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"It rises\" is stated without a reservation.",
+      "inEvidence": "Moderate grade, with descriptive rates only.",
+      "standing": "match",
+      "explanation": "The setup fixes the other code and the behavior on an error, so the certainty comes from the stated case. The question does not present it as a research result.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"13 of 14 systems scored lower on behavior than on visual match\" is a benchmark, and \"audited deliveries\" and \"23 failures across 4 apps\" are observations."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The added rule makes the number of silent failures rise, \"because scripts that stopped before now finish\".",
+      "inEvidence": "Rates of silent failure only, with no tested change.",
+      "severity": "minor",
+      "explanation": "The question predicts the effect of a change that no study tested. The effect follows from the described rule, so a player still learns the supported lesson: a script that finishes without a message can be wrong.",
+      "suggestedFix": "Ask what the finished scripts show about correctness, and leave out the added rule."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A count over 100 scripts.",
+      "inEvidence": "Rates over 450 scripts.",
+      "severity": "none",
+      "explanation": "The question speaks of a number in a group and makes no statement about one script.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The number rises in this set of scripts.",
+      "inEvidence": "About 45 percent of the scripts that ran failed silently.",
+      "severity": "none",
+      "explanation": "The setup keeps silent failures at a share of the scripts (38 of 100). It does not say that all scripts fail silently.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task gets a cause from a benchmark score.",
+      "inEvidence": "Benchmark scores of 14 systems and rates over scripts.",
+      "severity": "none",
+      "explanation": "The question asks for a change in a count, not for the reason that one system failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An AI model\" wrote the scripts.",
+      "inEvidence": "Scripts from three models of different vendors.",
+      "severity": "none",
+      "explanation": "The question describes one example set and does not claim its rates for all models.",
+      "suggestedFix": ""
+    }
+  ]
+}

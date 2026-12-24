@@ -1,0 +1,31 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798137679874",
+  "questions": [
+    {
+      "position": 81,
+      "questionKey": "5NKx1RypsjiT",
+      "setup": "An AI tool built an order system from prompts that describe its screens. One company uses it without problems. Your team now prepares the system for 40 companies on one database, with a connection to an accounting system. The AI tool still writes the code, and each change does what its prompt asks.",
+      "question": "Which weekly number follows the work that most likely remains before production?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The number of data access rules that your team stated and checked"
+        },
+        {
+          "label": "B",
+          "text": "The number of generated code changes that a second developer approved"
+        },
+        {
+          "label": "C",
+          "text": "The number of generated code lines that your automated tests cover"
+        },
+        {
+          "label": "D",
+          "text": "The number of planned user features that the AI tool completed"
+        }
+      ]
+    }
+  ]
+}

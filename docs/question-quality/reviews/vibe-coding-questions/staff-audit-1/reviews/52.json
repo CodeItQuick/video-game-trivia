@@ -1,0 +1,34 @@
+{
+  "questionKey": "SqmzywNApwA3",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A lead designs review steps on the belief that people who vibe code read and change the generated code. How frequently do such people really do that?",
+  "inferredObjective": "The player knows that vibe coders mostly judge the running result and seldom look at the code, so a gate that depends on their reading is weak.",
+  "givenInformation": ["A lead plans review gates", "The gates assume that vibe coders read and edit the generated code"],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "Vibe coding means that the person steers by prompts and by the behavior of the app, and largely leaves the code unread.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Vibe coders are people who accept generated code mostly without a look at it, not all developers who use AI.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "'Vibe coders' means every developer who works with an AI assistant, and professionals among them do inspect diffs", "answer": "A", "removedByText": false, "resolvedBy": "A short definition of the group, for example people who build by prompts alone" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Experienced developers who use an agent still scan diffs and fix lines by hand.", "assumptions": ["The group includes professionals who review as they go"], "contradictsScenario": false, "standing": "wrong", "reason": "A person who reads and edits the code very often is not vibe coding in the usual sense of the term.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A commit is a natural point to read the diff.", "assumptions": ["Vibe coders commit by hand and read the diff"], "contradictsScenario": false, "standing": "wrong", "reason": "Many of them let the tool commit or do not use version control, so no per-commit habit exists.", "resolvedBy": "" },
+    { "answer": "C", "argument": "They run the app, describe the fault in a new prompt and accept the next change. The code stays in the background.", "assumptions": ["The usual meaning of vibe coding applies"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the definition of the practice and explains why the lead's plan has a problem.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Even a casual builder opens a file at some point in a session, for example to change a text.", "assumptions": ["Each session has at least one manual edit"], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds for some mixed workflows only. Many sessions pass with prompts and previews alone.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["it"],
+  "answerShownByForm": "C",
+  "findings": [
+    { "part": "answers", "category": "guess-resistance", "severity": "major", "explanation": "'Very often', 'Each commit' and 'Each session' all say that review is regular. 'Only rarely' is the one answer in the other direction, and the word 'Only' marks it. The setup's 'assume' also signals that the belief is wrong, so a reader with no knowledge picks it.", "recommendation": "State the lead's plan without 'assume', drop 'Only', and give at least one more answer on the low side that is wrong for a clear reason." },
+    { "part": "setup", "category": "comprehension", "severity": "minor", "explanation": "'Vibe coders' has a narrow and a wide use. In the wide use, professionals who review diffs belong to the group.", "recommendation": "Add a few words that define the group, such as people who build mainly by prompts." },
+    { "part": "question", "category": "comprehension", "severity": "minor", "explanation": "'It' refers to a noun in the setup, so the question does not stand alone.", "recommendation": "Write 'the generated code' in place of 'it'." }
+  ],
+  "verdict": "reword"
+}

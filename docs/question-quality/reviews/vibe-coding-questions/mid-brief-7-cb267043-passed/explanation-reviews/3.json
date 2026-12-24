@@ -1,0 +1,15 @@
+{
+  "explanationKey": "yifj/H/sN94s",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "Models that tested more \"also had more apps that worked\", which is the reason that the marked answer gives for model A.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the habit of tests during a build, weak code, repeated mistakes and the specification, and all of them are in the displayed answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The correlation of 0.72 across 16 models is the ground for the use of the habit as a sign.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The strongest wrong answer picks the same model for a false reason. \"An app can pass the tests of its model and still miss the specification\" refutes that reason.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It says that \"the result is a link and shows no cause\", and it calls the habit \"a useful sign\" and \"not a proof\". This is no more than the evidence claims.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The correlational nature is the limit that matters here, and it is explicit. The benchmark, the year and the number of models are there too.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player can use self-tests to pick a first candidate, and must then \"test the apps of model A yourself\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The logs, the different test habits and the unchecked apps are in the setup, and the explanation adds no fact about model A or model B.", "suggestedFix": "" }
+  ]
+}

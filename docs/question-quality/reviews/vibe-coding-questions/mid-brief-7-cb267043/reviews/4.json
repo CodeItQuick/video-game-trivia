@@ -1,0 +1,123 @@
+{
+  "questionKey": "6PKFbLQIlRAb",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners work with an AI and can either prompt or edit by hand. When the tasks become harder, does the portion of hand edits go up or down, and are those edits mainly new code or small fixes?",
+  "inferredObjective": "The player can predict how beginners divide work between prompts and hand edits when the difficulty increases.",
+  "givenInformation": [
+    "The students are in a first programming course",
+    "Each step is a prompt or an edit by hand",
+    "The tasks become harder during the course",
+    "The recorded measure is the share of steps that are hand edits"
+  ],
+  "explanationOnly": [
+    "The study that recorded the steps",
+    "The measured shares for each task"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "On harder tasks the AI output is more often almost right, and prompts alone stop to help, so students step in by hand. Beginners change a line or a condition more readily than they write whole blocks. The direction of the share is close to a guess.",
+  "confidence": 0.55,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The AI model fails often enough on the harder tasks that students must correct its code by hand",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement of how often the AI solves the harder tasks from prompts alone"
+    },
+    {
+      "text": "The students gain enough skill during the course to repair code that is harder than before",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement that the students can read and correct the generated code by the later tasks"
+    },
+    {
+      "text": "Beginners who work with an AI use hand edits for small corrections more than for new blocks",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Harder tasks exceed the skill of beginners, so they depend more on prompts",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "A fact about what happens to prompts on the harder tasks, such as repeated prompts that leave a small error"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Students prompt more on hard tasks, and when they do edit, they add a part that the AI left out.",
+      "assumptions": [
+        "The AI omits whole parts and beginners can write them"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A beginner who avoids hand work on hard tasks is unlikely to write whole blocks when hand work occurs.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The students learn to program during the course, so they write more of the code themselves.",
+      "assumptions": [
+        "The skill of the students grows faster than the difficulty"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a growth in skill that a first course with an available AI does not suggest.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Beginners cannot follow the code of harder tasks, so they send another prompt. The few edits left are small fixes.",
+      "assumptions": [
+        "Prompts still lead to progress on the harder tasks"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Greater reliance on the AI by novices under difficulty is as well known as the need for manual correction, and the text does not choose between them.",
+      "resolvedBy": "How often prompts alone solve the harder tasks"
+    },
+    {
+      "answer": "D",
+      "argument": "The AI gets hard tasks nearly right, further prompts do not fix the last fault, and the student corrects a line.",
+      "assumptions": [
+        "The AI leaves small faults on harder tasks",
+        "The students can find those faults"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is consistent with the setup and with how people finish AI code, but nothing in the text excludes the opposite direction.",
+      "resolvedBy": "How often prompts alone solve the harder tasks"
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "Answers C and D are both defensible. \"The share falls\" follows if beginners lean on the AI when a task exceeds their skill. \"The share rises\" follows if the AI leaves faults that prompts do not remove. The setup supports both.",
+      "recommendation": "Add one fact to the setup that decides the direction, such as that repeated prompts on the harder tasks often leave the same small fault."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says only that \"the tasks become harder during the course\". It does not say how well the AI solves them or if the students can correct the code by then, and the direction of the share depends on both.",
+      "recommendation": "State how the AI performs on the harder tasks and that the students can read its code."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for a prediction of a recorded number, and no choice of the teacher depends on it in the text.",
+      "recommendation": "Connect the prediction to a decision, such as which skill the course must teach before the harder tasks."
+    }
+  ],
+  "verdict": "reword"
+}

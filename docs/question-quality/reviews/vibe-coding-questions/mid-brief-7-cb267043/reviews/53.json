@@ -1,0 +1,48 @@
+{
+  "questionKey": "te6YkPlktf8a",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "36 generated games start without an error. The customer wants games that obey their specifications. Which additional test will expose the largest number of games that are not really finished?",
+  "inferredObjective": "The player knows that code that runs is not code that behaves as specified, and that faults in the logic of generated programs are more common than crashes.",
+  "givenInformation": [
+    "An AI generated 40 games, each from a written specification.",
+    "A script only starts each game, and 36 show no error message.",
+    "The lead counts the 36 as finished.",
+    "The customer accepts a game only if it does what the specification says."
+  ],
+  "explanationOnly": [
+    "Four games failed at the start.",
+    "Benchmarks of generated games show a large gap between games that run and games that play correctly."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The start script never touched the rules. A complete play compares the behavior with the specification, and wrong rules, scores and end conditions are where generated games fail most without an error message.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Acceptance depends on the specification.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Generated programs more often break a rule silently than crash late or fail in another browser.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The specifications describe rules and an end of the game.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Some errors, such as a memory leak, appear only after a long time.", "assumptions": ["Late crashes are common in small games that nobody plays."], "contradictsScenario": false, "standing": "wrong", "reason": "An idle game runs little of its logic, and an error message is still not evidence about the specification.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A full play goes through moves, scores and the end of the game, so it exposes each deviation that the customer can reject.", "assumptions": ["The tester compares the play with the specification."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only test that measures what the customer accepts, and it also uses the controls along the way.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Dead buttons are a frequent fault of generated interfaces, and this test is quick.", "assumptions": ["Most faulty games have a control that does nothing."], "contradictsScenario": false, "standing": "wrong", "reason": "A button can respond and still apply a wrong rule. A full play finds most dead controls too, so it removes more games.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Browser games often break on a phone, where touch and screen size differ.", "assumptions": ["The specifications demand support for these devices."], "contradictsScenario": false, "standing": "wrong", "reason": "The setup names no such demand, and another start does not test the rules.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "the most", "decidedBy": "The number of games that each test shows to be in conflict with the acceptance condition of the customer.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"A full match\" and \"the winner\" assume that each game has opponents. The setup says only \"small browser games\", and a puzzle or an endless game has no winner.",
+      "recommendation": "Write \"Play each game to its end and check the rules and the result\"."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,50 @@
+{
+  "questionKey": "E1Orm1xLGed7",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners can repair a failed AI program through the prompt or through the code. One set of students mostly changed the code and often succeeded at once. Which prompt and program did they probably start from?",
+  "inferredObjective": "The player decides if a fault comes from the prompt or from the generated code, and connects a small fault in the code with a direct edit.",
+  "givenInformation": [
+    "Students can edit a prompt or the code",
+    "The task is to print the average of the positive numbers in a list",
+    "After a wrong result, one group mostly edited the code",
+    "Many of that group passed at the next attempt"
+  ],
+  "explanationOnly": [
+    "The study of prompt problems in a first programming course",
+    "The success rates of prompt edits and code edits in that study"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "In D the quoted prompt asks for the right numbers, and the code has a small loop error. A student has no reason to change the prompt, and a change of one loop limit repairs the program. In A, B and C the prompt itself asks for the wrong thing.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Students edit the part that contains the fault", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The prompt in D also asked for the average, although the quote shows only a part of it", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The group consists of students whose programs had the same kind of fault", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks only which program a beginner can repair with one short line of code", "answer": "B", "removedByText": true, "resolvedBy": "The setup offers a prompt box as well, and the quoted prompt of B lacks the word \"positive\", so the prompt is the natural place for that repair" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The wrong output is easy to see, and the student can write a loop in place of the single print.", "assumptions": ["Beginners can write the loop, the sum and the count themselves"], "contradictsScenario": false, "standing": "wrong", "reason": "The program needs a rewrite, and the prompt asked for the wrong thing. A corrected prompt is the easier way.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One condition such as \"if n > 0\" repairs the program, and a beginner knows how to write it.", "assumptions": ["Students prefer a condition in the code to one more word in the prompt"], "contradictsScenario": false, "standing": "wrong", "reason": "The program does what the prompt said. The word \"positive\" in the prompt is the simplest repair, so this case leads to prompt edits more than D does.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The sum is already right, so only a count and a division are missing.", "assumptions": ["Students add the count without the AI"], "contradictsScenario": false, "standing": "wrong", "reason": "The prompt never asked for an average, so the fault is in the prompt. The code edit also needs more than one change.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The request was right and the code left out one element, so the student corrects the loop limit and passes.", "assumptions": ["The rest of the prompt was correct"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only case where the code departs from the prompt, and the repair is one small edit.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The fit between the place of the fault and the fact that the group edited the code with quick success", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["one group mostly edited the code"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The words \"one group mostly edited the code\" need a second read. A group can be a team in the course or all students with the same kind of wrong program. The setup also does not say what the other students edited. Only the question \"Which wrong program did this group most likely have?\" shows that the wrong program defines the group.",
+      "recommendation": "Say that the students are grouped by the kind of their wrong program, and that this group mostly edited the code and not the prompt."
+    }
+  ],
+  "verdict": "reword"
+}

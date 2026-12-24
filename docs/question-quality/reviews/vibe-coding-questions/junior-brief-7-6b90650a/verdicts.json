@@ -1,0 +1,113 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 33,
+      "questionKey": "HOvwNRFZpkD7",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 38,
+      "questionKey": "NfbXr2xBM3iu",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 40,
+      "questionKey": "oPzvTjdKS0g2",
+      "score": 98,
+      "verdict": "keep",
+      "why": "The score is 98 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: minor: answers: \"Explain the goal again in clearer words\" and \"Describe the wanted result in more detail\" are almost the same advice, so a player can drop both together."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 50,
+      "questionKey": "0klChPSqCJjq",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 59,
+      "questionKey": "VKdxY/5su7Qp",
+      "score": 91,
+      "verdict": "reword",
+      "why": "The score is 91 of 100, and that gives keep. A critical defect overrides the score: research-misstated. The blind reviewer said keep.",
+      "critical": [
+        {
+          "kind": "research-misstated",
+          "reason": "The outcome is wider: For the prompt fault, the claim says only that it \"leads them to refine the prompt\". It does not say that this edit succeeds more. The question gives both edits as the right choice, so half of the answer rests on behavior and not on a measured benefit. Fix: Ask \"Which edit do learners usually make for each fault?\""
+        }
+      ],
+      "improvements": [
+        "Evidence alignment: major: outcome of the question against its evidence, 'wider': For the prompt fault, the claim says only that it \"leads them to refine the prompt\". It does not say that this edit succeeds more. The question gives both edits as the right choice, so half of the answer rests on behavior and not on a measured benefit."
+      ],
+      "notReviewed": [
+        "explanation"
+      ]
+    },
+    {
+      "position": 65,
+      "questionKey": "8Jv09RiSUobf",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 74,
+      "questionKey": "zNYo3qlnWrsJ",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: answer C: \"The published total\" refers to a total that the setup does not mention, so the player looks back for it."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 80,
+      "questionKey": "q/iLMgk+qAk7",
+      "score": 97,
+      "verdict": "keep",
+      "why": "The score is 97 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: minor: The question overstates the evidence a little (generalization): The result comes from one tool with one model, and the question names no tool. A player would take the same habit with the exact finding, and the population stays with learners."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 89,
+      "questionKey": "+fQXfAIWw9xV",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 96,
+      "questionKey": "4o0KZOcBhDPu",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "Y8xIj3e2VJem",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"New order rules in a live system are maintenance in production, so this task needs other evidence\" selects the marked task.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It covers the four displayed tasks: the new order rules, the page from a drawing, the new page design and the first version for a trial. The source counts belong to the research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It puts the task in a category, maintenance in production, and says that the evidence is weakest for production and limited on maintainability.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The redesign after user comments also looks like a later change. The text says that \"a new page design\" is user-interface work, where the evidence is strongest.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The strong and weak areas are reported as the state of the evidence. The classification of the four tasks follows as the author's own step, with \"so this task needs other evidence\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the date limit \"to October 2025\", the size of the second study, and the important limit that \"the studies do not give a failure rate\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to ask for other evidence before maintenance in production, and not to read little evidence as proof of failure.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The answer text itself says \"live system after a year of use\", and the setup gives the early 2026 date and the claim of the proposal. No new scenario fact appears.", "suggestedFix": "" }
+  ]
+}

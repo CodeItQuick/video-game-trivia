@@ -1,0 +1,49 @@
+{
+  "questionKey": "zfMvsve44bBO",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The same 160 programming tasks go to several models, one time in precise English and one time in the basic words of a learner. Which wording gives more correct programs, and is this so for each model?",
+  "inferredObjective": "The player knows that the language level of a prompt changes the correctness of generated code, also on strong models.",
+  "givenInformation": [
+    "There are 160 short programming tasks in two versions",
+    "The fluent version uses exact terms",
+    "The simple version asks for the same programs in the basic words of an English learner",
+    "Both versions run on several models",
+    "The strongest model fails many of the tasks"
+  ],
+  "explanationOnly": [
+    "The study that compared the language levels of prompts",
+    "The size of the difference on each model"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Exact terms tell the model which operation, type or edge case is necessary, and basic words lose some of this. The strongest model still fails many tasks, so no ceiling hides the loss on that model.",
+  "confidence": 0.67,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The simple wording leaves some requirements less exact than the fluent wording.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement that the basic words replace exact terms with vaguer ones, or that both versions hold each requirement in full." },
+    { "text": "The strongest model has room to lose correct programs, so no ceiling removes the difference.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Models learned from code and documents that use exact technical terms.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "\"The same programs\" means that both versions state each requirement in full, and only the vocabulary differs.", "answer": "A", "removedByText": false, "resolvedBy": "A statement of what the simple version loses when it has no exact terms." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Current models understand plain and imperfect English well. If both versions ask for the same program, the vocabulary has little effect on short tasks.", "assumptions": ["The simple version holds each requirement in full"], "contradictsScenario": false, "standing": "defensible", "reason": "The text says that both versions ask for the same programs and does not say that the simple one is less exact, so a person with experience of robust models can hold this answer.", "resolvedBy": "A statement that the basic words leave details less exact." },
+    { "answer": "B", "argument": "Strong models infer the intent from vague words, and weaker models need the exact terms.", "assumptions": ["The strongest model recovers all the lost meaning"], "contradictsScenario": true, "standing": "wrong", "reason": "The strongest model fails many of the tasks, so it has no spare ability that hides the effect of the wording.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An exact term is a compact specification. Without it, each model must guess more, and the hard tasks give each model room to fail.", "assumptions": ["The basic words lose some precision"], "contradictsScenario": false, "standing": "defensible", "reason": "The contrast between exact terms and basic words, together with the many failures of the strongest model, supports a difference on each model.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Simple sentences have less ambiguity and leave fewer points for the model to misread.", "assumptions": ["The fluent version is complicated and not only exact"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the fluent version uses exact terms, which decreases ambiguity.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "major",
+      "explanation": "The setup says that the simple version \"asks for the same programs\" in basic words. It does not say if the basic words lose precision. If each requirement stays complete, \"about equal on each of the models\" is a reasonable expectation for current models. If details become vague, the fluent version leads. The player must guess which case applies.",
+      "recommendation": "Add one fact about the loss, for example that the simple version describes an operation in general words where the fluent version names it."
+    }
+  ],
+  "verdict": "reword"
+}

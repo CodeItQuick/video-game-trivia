@@ -1,0 +1,100 @@
+{
+  "questionKey": "pYvVkZ4Rvr1e",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "AI models that rebuild web pages from screenshots.",
+      "inEvidence": "Models that turn 'a screenshot or mockup into a web page', from several vendors in 2024 and 2025.",
+      "standing": "match",
+      "explanation": "The systems and the task are the ones that were studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Model A rebuilt static parts such as texts and images. Model B rebuilt interactive parts such as menus and filters.",
+      "inEvidence": "Models 'generate interactive behavior worse than the static page'.",
+      "standing": "match",
+      "explanation": "The scenario uses the same division between static and interactive. The unequal test of two models is the flaw that the player must see.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of parts that look and work like the original.",
+      "inEvidence": "Omitted, distorted and misplaced elements, and the quality of interactive behavior.",
+      "standing": "match",
+      "explanation": "'Looks and works like the original' covers both the visual and the interactive results in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Interactive parts are harder than static parts.",
+      "inEvidence": "'interaction fails more than layout', and interactive behavior is generated 'worse than the static page'.",
+      "standing": "match",
+      "explanation": "The direction agrees. The claim also says that most failures are in the visual elements, but it still ranks interactive behavior below the static page, so it does not support the wrong answer that static parts are harder.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question gives no size for the difference in difficulty and leaves the choice open.",
+      "inEvidence": "Models of 2024 and benchmarks of fixed pages.",
+      "standing": "match",
+      "explanation": "The evidence gives no number that could correct B's score for difficulty, and the open choice respects that.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'The choice is open, because B had the harder parts'.",
+      "inEvidence": "Grade moderate, with several benchmarks in the boundary.",
+      "standing": "match",
+      "explanation": "The firm part is the ranking of the two kinds of parts, which the claim states directly. The conclusion about the models is withheld.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'Design2Code, 484 real web pages', 'Interaction2Code, 127 pages and 374 interactions' and 'FullFront', on which models are scored."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The comparison is open 'because B had the harder parts'.",
+      "inEvidence": "Models do worse on interactive behavior than on the static page.",
+      "severity": "none",
+      "explanation": "The 'because' gives the reason why the comparison is unfair. It does not say that the difficulty caused all of the gap of 40 parts.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Two sets of 200 parts, and no verdict on either model.",
+      "inEvidence": "Results across many pages and interactions.",
+      "severity": "none",
+      "explanation": "The question applies the difference to sets of parts and draws no certain result for A or B.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Interactive parts are 'the harder parts'.",
+      "inEvidence": "'interaction fails more'",
+      "severity": "none",
+      "explanation": "Harder means a lower success rate, and the scores in the setup show that many interactive parts still succeed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The lower score of B is not given a sure explanation.",
+      "inEvidence": "A difference measured across many tasks.",
+      "severity": "none",
+      "explanation": "The wrong answer that explains the low score of B by the harder parts is rejected, and the correct answer leaves the matter open.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Two unnamed models for web pages from screenshots.",
+      "inEvidence": "GPT-4V, GPT-4o, Gemini and Claude models, with later benchmarks in 2025.",
+      "severity": "none",
+      "explanation": "The finding covers several models and the same task, so its use for A and B is not an extension from one tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "questionKey": "mlOK7Ri+2hon",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The lead measures only the time until a blind programmer says that a task is done. Which problem with the AI assistant leaves the least trace in that time?",
+  "inferredObjective": "The player can see that a time-to-done measure shows friction but not undetected errors in the result.",
+  "givenInformation": [
+    "The colleague uses a screen reader, which reads the screen aloud.",
+    "The only record is the minutes until the colleague reports a task as done.",
+    "The minutes fall.",
+    "The lead sees no barrier."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "An invented function that sounds correct and stays in the code is not noticed before the report, so it adds no minutes. The other three barriers all use time before the report.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The clock stops when the colleague reports the task as done, not when the code is proved correct.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The invented functions are not noticed before the report.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Interruptions, searches and repeated requests cost time.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The total fell, so the time lost to interruptions or searches is hidden as well.", "answer": "B", "removedByText": true, "resolvedBy": "The question asks for the hardest barrier to see, and lost time is still part of the minutes while an unnoticed error is not." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The error is still in the code when the clock stops. It can even shorten the time, because nothing prompts a check.", "assumptions": ["The colleague does not notice the error"], "contradictsScenario": false, "standing": "defensible", "reason": "\"Stay in the code\" means that the cost falls after the last recorded minute.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Each interruption is short, and a total does not show its source.", "assumptions": ["The lost time is too small to notice"], "contradictsScenario": false, "standing": "wrong", "reason": "The colleague must listen again after each interruption, so the cost is inside the recorded time.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A sighted lead does not think of navigation effort, and the total hides it.", "assumptions": ["The question asks what the lead overlooks and not what the minutes contain"], "contradictsScenario": false, "standing": "wrong", "reason": "The search through panels happens before the report and adds minutes.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The number of attempts is not recorded, only the total.", "assumptions": ["Faster generation outweighs the extra attempts"], "contradictsScenario": false, "standing": "wrong", "reason": "Each new attempt takes recorded time, so it leaves more trace than an unnoticed error.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "hardest", "decidedBy": "How little the barrier adds to the recorded minutes", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

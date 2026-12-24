@@ -1,0 +1,15 @@
+{
+  "explanationKey": "KFjnWZhEMVTp",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"To keep an app online for a year is deployment and maintenance\" picks the marked wish, and the evidence says that this work depends on technical expertise.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The preview window, the chart, the new rule and the new style all appear in the setup or the answers. The survey, the hackathon and the educator report are given as sources.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It lists the work behind the wish: \"Somebody must host the app, update it and repair it when a service changes.\"", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who sees the scoring rule as program logic learns that it changes what the prototype does, and that the teacher \"can prompt for them and see the result\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The findings on prototypes and on deployment match the claim and are attached to the three sources. The comparison of the four wishes comes earlier and is not credited to a study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the three sources with their years and says that \"the evidence covers cloud tools of 2025 and 2026\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns what to expect: a person who cannot program can change a prototype with prompts, but needs technical help to run it over time.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the teacher cannot program and that the app runs in a preview window. What hosting requires is knowledge of the subject.", "suggestedFix": "" }
+  ]
+}

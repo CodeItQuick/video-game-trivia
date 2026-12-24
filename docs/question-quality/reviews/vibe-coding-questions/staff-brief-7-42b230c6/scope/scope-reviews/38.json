@@ -1,0 +1,100 @@
+{
+  "questionKey": "F1LvtUjkMnJe",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "14 AI coding systems that generate web apps, and teams that use these systems.",
+      "inEvidence": "VISTA, '14 coding systems in 2026', with web and mobile scores.",
+      "standing": "match",
+      "explanation": "The systems and the web apps are the studied ones. The teams are only the readers of the two scores of 'these systems'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each system generates web apps from page designs and a list of behaviors, and gets a look score and a behavior score.",
+      "inEvidence": "Generated web apps scored on visual match and on behavior.",
+      "standing": "match",
+      "explanation": "The company test repeats the studied comparison of two scores for each system. The form of the input is a scenario detail that the claim does not name.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of the design that matches, against the share of the listed behaviors that work.",
+      "inEvidence": "'13 of 14 systems scored lower on behavior than on visual match'.",
+      "standing": "match",
+      "explanation": "The two measures are the same pair. The team that 'expects too much' is a direct reading of a behavior score below the look score, and not a separate measure of human belief.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The look score is above the behavior score, so it gives an estimate of the behavior that is too high.",
+      "inEvidence": "Behavior is lower than visual match, and an app 'can look right and still fail in behavior'.",
+      "standing": "match",
+      "explanation": "The gap has the same sign in both, and the overestimate follows from that sign.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The player sees only the count of systems, without the size of the gap.",
+      "inEvidence": "The claim gives the count, and the boundary gives a best joint score but no size of the gap.",
+      "standing": "match",
+      "explanation": "The correct answer uses only the order of the two scores. It says nothing about how large the error is or how many behaviors need repair.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Usually expects too much'.",
+      "inEvidence": "13 of 14 systems, at a moderate grade.",
+      "standing": "match",
+      "explanation": "'Usually' agrees with 13 of 14 and keeps the one exception.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "'VISTA, 14 coding systems' with joint scores is a benchmark. 'FlowCheck, 23 failures across 4 apps' and 'audited deliveries' are analyses of artifacts"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The behavior score is below the look score, so an estimate from the look is too high.",
+      "inEvidence": "A measured difference between two scores of the same systems.",
+      "severity": "none",
+      "explanation": "The answer is an inference from an order of scores. It does not say that a good look causes weak behavior.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "'A team that judges the behavior by the look score usually expects too much.'",
+      "inEvidence": "A count across 14 systems.",
+      "severity": "none",
+      "explanation": "The sentence describes teams in general with 'usually', and gives no certain result for one team.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Usually'.",
+      "inEvidence": "13 of 14 systems.",
+      "severity": "none",
+      "explanation": "The word keeps the result frequent and not universal, and the setup shows the exact count.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No single app or failed task is explained.",
+      "inEvidence": "Scores of systems across a set of tasks.",
+      "severity": "none",
+      "explanation": "The question asks what a summary sentence supports, which stays at the level of the scores.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'Teams that use these systems'.",
+      "inEvidence": "14 coding systems in 2026.",
+      "severity": "none",
+      "explanation": "The words 'these systems' hold the conclusion to the tested set and do not extend it to all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

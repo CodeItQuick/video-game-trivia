@@ -1,0 +1,100 @@
+{
+  "questionKey": "lQbuMFLsdKor",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A florist who cannot program and who asks an AI model to build an app.",
+      "inEvidence": "\"People who cannot program\" who prompt a code model: 67 non-programmers and 10 low-code customers.",
+      "standing": "match",
+      "explanation": "The florist \"cannot program\", so she is one example of the studied group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "She types short wishes in a chat, and the model often builds something else.",
+      "inEvidence": "Non-programmers prompt a code model, and low-code customers edit an app through GPT-4 Turbo, in \"pre-agent chat tools\".",
+      "standing": "match",
+      "explanation": "The setup is \"a chat with an AI model\" about an app, which is the studied form of work.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The wrong results come from missing words for the parts and the functions of an app.",
+      "inEvidence": "They \"lack the shared vocabulary and technical understanding to say what they want in terms the model can act on\".",
+      "standing": "match",
+      "explanation": "An exercise to name parts and functions acts directly on the missing vocabulary. The question asks which exercise addresses the cause, and it does not state a measured learning effect.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Missing vocabulary leads to requests that the model builds wrongly.",
+      "inEvidence": "The lack of vocabulary and understanding is the barrier between the person and the model.",
+      "standing": "match",
+      "explanation": "Both go from the words of the person to the failure of the request. The setup supports this, because the same wishes in the words of the helper succeed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A chat with an AI model, with no agent named.",
+      "inEvidence": "\"Pre-agent chat tools\", with small study groups.",
+      "standing": "match",
+      "explanation": "The question stays with a chat, so the limit on agents does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"the most likely cause of the wrong results\"",
+      "inEvidence": "Grade moderate, from two studies that found the barrier.",
+      "standing": "match",
+      "explanation": "\"Most likely\" is a hedge that agrees with a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2024 controlled study of 67 non-programmers, and a 2024 user study of 10 low-code customers\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The vocabulary gap is the likely cause of the wrong results.",
+      "inEvidence": "The claim names the gap as the content of the barrier, in part from a controlled study.",
+      "severity": "none",
+      "explanation": "The claim itself explains the barrier with \"they lack the shared vocabulary\", and the question adds no stronger cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The likely cause for one florist.",
+      "inEvidence": "A finding about non-programmers as a group.",
+      "severity": "none",
+      "explanation": "The question asks for \"the most likely cause\", not for a certain one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The model \"often\" builds something else, and one cause is most likely.",
+      "inEvidence": "Non-programmers hit a communication barrier.",
+      "severity": "none",
+      "explanation": "Neither \"often\" nor \"most likely\" says that the barrier always occurs.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player finds the likely cause of the wrong results of the florist.",
+      "inEvidence": "The studies observed people who prompt, not a benchmark difference across tasks.",
+      "severity": "none",
+      "explanation": "The diagnosis rests on the described contrast between two people, and it is stated as likely.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI model in a chat and a user who is not a programmer.",
+      "inEvidence": "Non-programmers and low-code customers with chat tools.",
+      "severity": "none",
+      "explanation": "The question makes no statement about professionals, agents or all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "IVfZ+BeMl1kR",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'A person who reproduces the faults gives the count that the colleague needs' states the marked answer as the conclusion.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The numbers 90 and 20, the colleague, the severity, the agreement of both agents and the opened pages all come from the displayed text. The 85 percent is clearly from a study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that a report 'is not yet a bug' and that many reports can be false, so '90 reports can contain fewer real bugs than 20 reports'. This is why reproduction must come before the purchase argument.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Against the count of shared faults it gives two reasons: 'two models can make the same mistake', and the count 'leaves out the bugs that only one agent found'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The false positive rate is tied to 'a 2025 study'. The step to 90 and 20 reports starts with 'So' and uses 'can', so the player sees that it is a conclusion.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "'The rate comes from one agent, so measure your own two' stops the player from applying 85 percent to these agents. It does not say that the 120 websites were human-built academic sites, but the advice to count reproduced reports is the same for a generated app.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to reproduce the reports of each tool before a comparison of tools by the number of reports.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup supplies both counts, the different faults and the claim of the colleague. The explanation adds the possibility of false reports, which is subject knowledge.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "questionKey": "sn9jh7NjR9Dt",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two groups of learners who build with an AI coding tool.",
+      "inEvidence": "\"78 AI-native learners\" in a between-subjects experiment.",
+      "standing": "match",
+      "explanation": "Both have learners in two separate groups.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One group accepts changes freely, and the other explains each change first. Both apps pass the same tests.",
+      "inEvidence": "Free builders against builders with \"an explanation gate\", with code that \"works as well\".",
+      "standing": "match",
+      "explanation": "The two groups and the equal function of their code are those of the experiment.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A change without the AI tool tests whether learners \"understand their apps\".",
+      "inEvidence": "Failure on \"a maintenance task during an AI blackout\".",
+      "standing": "wider",
+      "explanation": "The step in the answer is the measured task. The conclusion that it tests is about understanding, and the claim speaks only of the ability to maintain the code. The missing fact is that success at maintenance shows understanding.",
+      "suggestedFix": "Change the conclusion of the teacher to \"The explanations did not help the learners to work on their apps later\"."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Equal test results do not settle whether the explanations helped.",
+      "inEvidence": "Equal function, but 77 percent against 39 percent failed the maintenance task.",
+      "standing": "match",
+      "explanation": "The experiment found a difference that the function of the code did not show.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One next step soon after the build.",
+      "inEvidence": "\"Short tasks, not months of upkeep\".",
+      "standing": "match",
+      "explanation": "The question asks for one change and says nothing about long upkeep.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"a fair test of this conclusion\".",
+      "inEvidence": "Moderate grade, from an experiment that used this type of test.",
+      "standing": "match",
+      "explanation": "The question proposes a test and does not predict its result.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "mixed", "basis": "\"A 2026 between-subjects experiment with 78 AI-native learners\" with \"a 2026 mixed-methods study\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A test of whether the explanations helped.",
+      "inEvidence": "A between-subjects experiment on the explanation gate.",
+      "severity": "none",
+      "explanation": "The question asks how to test an effect and does not assert one. The experiment can also support a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Both groups do the task.",
+      "inEvidence": "Failure rates for each group.",
+      "severity": "none",
+      "explanation": "The comparison stays at the level of the groups.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No result of the test is given.",
+      "inEvidence": "77 percent against 39 percent.",
+      "severity": "none",
+      "explanation": "The question does not turn the rates into a rule for each learner.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of a system is explained.",
+      "inEvidence": "An experiment with people.",
+      "severity": "none",
+      "explanation": "The question selects a test for learners.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Learners with \"an AI coding tool\".",
+      "inEvidence": "Learners with Cursor on Claude 3.5 Sonnet.",
+      "severity": "none",
+      "explanation": "The question keeps to learners. The choice of the test does not depend on the named tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

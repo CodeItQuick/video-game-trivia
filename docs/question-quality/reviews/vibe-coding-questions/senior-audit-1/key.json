@@ -1,0 +1,1550 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1798114347619",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "TYTf3WmqibjL",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Whole-App Generation",
+        "Structural Constraints"
+      ]
+    },
+    {
+      "position": 2,
+      "questionKey": "HJnKONRLiX1K",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Whole-App Generation",
+        "Starting Point"
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "QVm1zlr+cSk8",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Whole-App Generation",
+        "Feature Requests"
+      ]
+    },
+    {
+      "position": 4,
+      "questionKey": "T3SG2C8JG3sk",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Iteration & Repair",
+        "Dead Ends"
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "TeLg0BqG+kWV",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Checking Unread Code",
+        "Independent Review"
+      ]
+    },
+    {
+      "position": 6,
+      "questionKey": "VyCcwvSzYfMC",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Iteration & Repair",
+        "Debugging"
+      ]
+    },
+    {
+      "position": 7,
+      "questionKey": "e7HADYqmIfcr",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Builders & Skills",
+        "Practice Spectrum"
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "ZzmX5ejt7yWw",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Prototype to Production",
+        "Deployment"
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "qR1hthy6Lg/J",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Prototype to Production",
+        "Perceived Quality"
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "+sr8oMtyWCz7",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "Programming Knowledge"
+      ]
+    },
+    {
+      "position": 11,
+      "questionKey": "eOxiAYK2mlsJ",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "Professional Use"
+      ]
+    },
+    {
+      "position": 12,
+      "questionKey": "TxTzgCOlIdZu",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Builders & Skills",
+        "Model Knowledge"
+      ]
+    },
+    {
+      "position": 13,
+      "questionKey": "q9LmBET4IOTw",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "Teamwork"
+      ]
+    },
+    {
+      "position": 14,
+      "questionKey": "GNutzeAK0U9Z",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Whole-App Generation",
+        "Framework Popularity"
+      ]
+    },
+    {
+      "position": 15,
+      "questionKey": "oUFVbSpCzdGM",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Whole-App Generation",
+        "Model Tier"
+      ]
+    },
+    {
+      "position": 16,
+      "questionKey": "fCdgJOrCoqnI",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Whole-App Generation",
+        "Spreadsheet Models"
+      ]
+    },
+    {
+      "position": 17,
+      "questionKey": "lnfvSY2+SFRK",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Checking Unread Code",
+        "Delegated Checks"
+      ]
+    },
+    {
+      "position": 18,
+      "questionKey": "WeWI/okVTR91",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Checking Unread Code",
+        "Visible Steps"
+      ]
+    },
+    {
+      "position": 19,
+      "questionKey": "CUl5YqZX6Qor",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Checking Unread Code",
+        "Scientific Correctness"
+      ]
+    },
+    {
+      "position": 20,
+      "questionKey": "mdJuvEhjN2PA",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Checking Unread Code",
+        "Purpose-Built Evaluator"
+      ]
+    },
+    {
+      "position": 21,
+      "questionKey": "gfmDBJOGdy0x",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Iteration & Repair",
+        "Bug Source"
+      ]
+    },
+    {
+      "position": 22,
+      "questionKey": "HaYcZHqlmAih",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Iteration & Repair",
+        "Expert-Style Help"
+      ]
+    },
+    {
+      "position": 23,
+      "questionKey": "bkkU+MfwFoSl",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Iteration & Repair",
+        "Rewording"
+      ]
+    },
+    {
+      "position": 24,
+      "questionKey": "scNZ89kQV777",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Iteration & Repair",
+        "Hand Edits"
+      ]
+    },
+    {
+      "position": 25,
+      "questionKey": "52897AM+/zh3",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Prototype to Production",
+        "Maintenance Without AI"
+      ]
+    },
+    {
+      "position": 26,
+      "questionKey": "6VrkS7AM3dQ0",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Prototype to Production",
+        "Stated Constraints"
+      ]
+    },
+    {
+      "position": 27,
+      "questionKey": "ernj7bCTio+7",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Prototype to Production",
+        "Prompting for Access"
+      ]
+    },
+    {
+      "position": 28,
+      "questionKey": "YDUnKgOu7ufT",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Prototype to Production",
+        "Software Aging"
+      ]
+    },
+    {
+      "position": 29,
+      "questionKey": "lvCMzaEK1fI3",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "Technical Expertise"
+      ]
+    },
+    {
+      "position": 30,
+      "questionKey": "8yKk1diHyMHy",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "Reactive Use"
+      ]
+    },
+    {
+      "position": 31,
+      "questionKey": "AftVc8BQwc7o",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Builders & Skills",
+        "Project Context"
+      ]
+    },
+    {
+      "position": 32,
+      "questionKey": "8IRTQ8uTtgdU",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "AI as Evaluator"
+      ]
+    },
+    {
+      "position": 33,
+      "questionKey": "C5L4cP9Lbo/u",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Whole-App Generation",
+        "Saved Data"
+      ]
+    },
+    {
+      "position": 34,
+      "questionKey": "pyCsY8nbFuSx",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Whole-App Generation",
+        "Behavior Alone"
+      ]
+    },
+    {
+      "position": 35,
+      "questionKey": "FL+G+4Caldhz",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Whole-App Generation",
+        "Game Rules"
+      ]
+    },
+    {
+      "position": 36,
+      "questionKey": "g9TJAbG3ZB3N",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Checking Unread Code",
+        "Systematic Analysts"
+      ]
+    },
+    {
+      "position": 37,
+      "questionKey": "UcXQEFZ/UkJV",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Checking Unread Code",
+        "Visual Tests"
+      ]
+    },
+    {
+      "position": 38,
+      "questionKey": "XtoL6pCP05ZY",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Checking Unread Code",
+        "False Positives"
+      ]
+    },
+    {
+      "position": 39,
+      "questionKey": "pCKxw7Mn1OpH",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Checking Unread Code",
+        "Delegated Back"
+      ]
+    },
+    {
+      "position": 40,
+      "questionKey": "6eYUvpat0QOA",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Iteration & Repair",
+        "Gaps Between Turns"
+      ]
+    },
+    {
+      "position": 41,
+      "questionKey": "SjcNZeUwFt12",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Iteration & Repair",
+        "Fresh Sessions"
+      ]
+    },
+    {
+      "position": 42,
+      "questionKey": "hL8bBkSW9XCW",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Iteration & Repair",
+        "Repeated Intent"
+      ]
+    },
+    {
+      "position": 43,
+      "questionKey": "9ZKQ/uu1fwAe",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Prototype to Production",
+        "Shipped Sites"
+      ]
+    },
+    {
+      "position": 44,
+      "questionKey": "FpyrtOKdrO/g",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Prototype to Production",
+        "Service Readiness"
+      ]
+    },
+    {
+      "position": 45,
+      "questionKey": "2nTQw6EYQ/I8",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Prototype to Production",
+        "Maintenance Dependence"
+      ]
+    },
+    {
+      "position": 46,
+      "questionKey": "IQExipanti9X",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Prototype to Production",
+        "Concurrency"
+      ]
+    },
+    {
+      "position": 47,
+      "questionKey": "EaB3fmOF40Ps",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Builders & Skills",
+        "Tool Era"
+      ]
+    },
+    {
+      "position": 48,
+      "questionKey": "8LKWG+PPta3d",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "Programming Terms"
+      ]
+    },
+    {
+      "position": 49,
+      "questionKey": "FyS9EzD9p57t",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Builders & Skills",
+        "Describe Versus Write"
+      ]
+    },
+    {
+      "position": 50,
+      "questionKey": "hK0HhxP0GU97",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "Across Models"
+      ]
+    },
+    {
+      "position": 51,
+      "questionKey": "/GIAsMiHcft4",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Whole-App Generation",
+        "Resource Handling"
+      ]
+    },
+    {
+      "position": 52,
+      "questionKey": "Rozq+z2nZFHU",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Whole-App Generation",
+        "No Model Passed"
+      ]
+    },
+    {
+      "position": 53,
+      "questionKey": "aEgtFSGb4NUS",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Whole-App Generation",
+        "Domain Testing"
+      ]
+    },
+    {
+      "position": 54,
+      "questionKey": "a3DvJe6bP01K",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Checking Unread Code",
+        "Beginners Too"
+      ]
+    },
+    {
+      "position": 55,
+      "questionKey": "gj/rFIG860aP",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Checking Unread Code",
+        "Pasted Tasks"
+      ]
+    },
+    {
+      "position": 56,
+      "questionKey": "MGP9byn55d6u",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Checking Unread Code",
+        "Survey Population"
+      ]
+    },
+    {
+      "position": 57,
+      "questionKey": "0/TLfDyn8Skz",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Checking Unread Code",
+        "Earlier Methods"
+      ]
+    },
+    {
+      "position": 58,
+      "questionKey": "5rslhZU3qFKz",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Iteration & Repair",
+        "Course Decision"
+      ]
+    },
+    {
+      "position": 59,
+      "questionKey": "0rQ2SmEQk6UQ",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Iteration & Repair",
+        "Untested Models"
+      ]
+    },
+    {
+      "position": 60,
+      "questionKey": "O1WOrBUC/CH2",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Iteration & Repair",
+        "Coursework Scope"
+      ]
+    },
+    {
+      "position": 61,
+      "questionKey": "jRlWNijzMdwC",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Iteration & Repair",
+        "Revision Passes"
+      ]
+    },
+    {
+      "position": 62,
+      "questionKey": "eWzvfRtAbkdk",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Prototype to Production",
+        "Narrow Scope"
+      ]
+    },
+    {
+      "position": 63,
+      "questionKey": "oUIFB1rsmzjz",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Prototype to Production",
+        "Owner Changes"
+      ]
+    },
+    {
+      "position": 64,
+      "questionKey": "KGiE2pPOdrTR",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Prototype to Production",
+        "Cause of Failures"
+      ]
+    },
+    {
+      "position": 65,
+      "questionKey": "u7tAYDY3lsZK",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Builders & Skills",
+        "Main Motives"
+      ]
+    },
+    {
+      "position": 66,
+      "questionKey": "m+OlYlBksURg",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Builders & Skills",
+        "Human-Only Sessions"
+      ]
+    },
+    {
+      "position": 67,
+      "questionKey": "wtCA2HCTfNC9",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "Self-Reported Use"
+      ]
+    },
+    {
+      "position": 68,
+      "questionKey": "x9h4/ZsIHj3w",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "Interpreting Output"
+      ]
+    },
+    {
+      "position": 69,
+      "questionKey": "35YUBr44r7yF",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Whole-App Generation",
+        "Launch Plan"
+      ]
+    },
+    {
+      "position": 70,
+      "questionKey": "H5NIK6/kWdkN",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Whole-App Generation",
+        "Framework Conventions"
+      ]
+    },
+    {
+      "position": 71,
+      "questionKey": "8agLpYBZXD4p",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Whole-App Generation",
+        "Element Errors"
+      ]
+    },
+    {
+      "position": 72,
+      "questionKey": "C3iQCYxXVoCb",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Whole-App Generation",
+        "Self-Verification"
+      ]
+    },
+    {
+      "position": 73,
+      "questionKey": "JYWiutes/SGc",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Whole-App Generation",
+        "Data Layer"
+      ]
+    },
+    {
+      "position": 74,
+      "questionKey": "LknW0RgY7IlA",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Checking Unread Code",
+        "Code Ownership"
+      ]
+    },
+    {
+      "position": 75,
+      "questionKey": "snqrzI/U5roq",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Checking Unread Code",
+        "Violation Count"
+      ],
+      "intent": {
+        "learningObjective": "Choose a test that finds the accessibility faults of generated interfaces that a syntax checker cannot see.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a senior developer who uses generated code",
+        "requiredKnowledge": [
+          "blind people use a screen reader",
+          "what alt text is",
+          "a rule for code does not judge the meaning of a text"
+        ],
+        "essentialContext": [
+          "the goal is pages that blind people can use",
+          "the checker tests the code against rules and found few faults",
+          "the faults to find are texts that are present and do not help the user"
+        ],
+        "misconceptionTested": "a stricter automated checker finds what the first checker missed",
+        "evidenceClaimIds": [
+          "vibe_coding-73",
+          "vibe_coding-77"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A larger set of rules finds the faults that the first checker missed.",
+            "whyPlausible": "A larger set of rules does find more faults in the code.",
+            "whyIncorrect": "The alt text of the example is present and correct as code, so a rule for the code accepts it.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "An alt text that is unique describes its image.",
+            "whyPlausible": "A model that writes one general text for each image does repeat it, and the script finds the repetition.",
+            "whyIncorrect": "The script compares the texts with each other and not with the images. A text that occurs one time can still say nothing about its image.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A page that works with the keyboard works for blind people.",
+            "whyPlausible": "Many blind people use the keyboard, and this test does find links and buttons that they cannot reach.",
+            "whyIncorrect": "The tester sees the chart on the screen and does not hear or read its alt text.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 76,
+      "questionKey": "0P1PHbUdnhCL",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Checking Unread Code",
+        "Platform Gap"
+      ]
+    },
+    {
+      "position": 77,
+      "questionKey": "q4NIYlDNOaV8",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Iteration & Repair",
+        "Study Design"
+      ]
+    },
+    {
+      "position": 78,
+      "questionKey": "O72r9u9SOria",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Iteration & Repair",
+        "Skipped Step"
+      ]
+    },
+    {
+      "position": 79,
+      "questionKey": "LZnu2a6FVXJ9",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Iteration & Repair",
+        "Opening Turns"
+      ]
+    },
+    {
+      "position": 80,
+      "questionKey": "eBGQAJgZrMaz",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Prototype to Production",
+        "Limited Evidence"
+      ]
+    },
+    {
+      "position": 81,
+      "questionKey": "9svAMa6rk/OA",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Prototype to Production",
+        "Team Evidence"
+      ]
+    },
+    {
+      "position": 82,
+      "questionKey": "v9v/7b97tQUZ",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Prototype to Production",
+        "Screen Types"
+      ]
+    },
+    {
+      "position": 83,
+      "questionKey": "yl0rvmkuIByB",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "Survey Size"
+      ]
+    },
+    {
+      "position": 84,
+      "questionKey": "iBT8iVGOVqfa",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Builders & Skills",
+        "Continuum Ends"
+      ]
+    },
+    {
+      "position": 85,
+      "questionKey": "zPzivJ34spgg",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "Team Scope"
+      ]
+    },
+    {
+      "position": 86,
+      "questionKey": "5ItPaa0+fI2S",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Whole-App Generation",
+        "Spec Input"
+      ]
+    },
+    {
+      "position": 87,
+      "questionKey": "kYqh5wV7Ht/v",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Whole-App Generation",
+        "Domain Count"
+      ]
+    },
+    {
+      "position": 88,
+      "questionKey": "dncqiTC0gYB1",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Whole-App Generation",
+        "Task Sequences"
+      ]
+    },
+    {
+      "position": 89,
+      "questionKey": "Dd9533Wn90va",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Checking Unread Code",
+        "Warning Effect"
+      ]
+    },
+    {
+      "position": 90,
+      "questionKey": "aqtGNLUKdORx",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Checking Unread Code",
+        "Reporting Verdicts"
+      ]
+    },
+    {
+      "position": 91,
+      "questionKey": "TGsf/W80R1i6",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Checking Unread Code",
+        "Accuracy Gain"
+      ]
+    },
+    {
+      "position": 92,
+      "questionKey": "lRuiAmsc1/Wk",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Checking Unread Code",
+        "Group Sizes"
+      ]
+    },
+    {
+      "position": 93,
+      "questionKey": "hJQiY9R9PimV",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Iteration & Repair",
+        "Shifted Waits"
+      ]
+    },
+    {
+      "position": 94,
+      "questionKey": "Amy+5RdVYndb",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Iteration & Repair",
+        "Bug Origin"
+      ]
+    },
+    {
+      "position": 95,
+      "questionKey": "BttKh5oXf8d4",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Iteration & Repair",
+        "Student Count"
+      ]
+    },
+    {
+      "position": 96,
+      "questionKey": "MSc5ThRtR6qH",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Iteration & Repair",
+        "Loop Trigger"
+      ]
+    },
+    {
+      "position": 97,
+      "questionKey": "Klek2QjpmCkU",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Prototype to Production",
+        "Thin Evidence"
+      ]
+    },
+    {
+      "position": 98,
+      "questionKey": "GQTVSfvhPPxq",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Prototype to Production",
+        "Human Gap"
+      ]
+    },
+    {
+      "position": 99,
+      "questionKey": "rTux3IoOc3Jd",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Prototype to Production",
+        "Model Era"
+      ]
+    },
+    {
+      "position": 100,
+      "questionKey": "ZxZQa0ps3O1X",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Prototype to Production",
+        "Sample Sizes"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "questionKey": "F5VDbjJBW8RE",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A team in which a person and a chat model steer a coding model.",
+      "inEvidence": "737 participants in 20 vibe coding experiments with human-led, AI-led and hybrid instruction.",
+      "standing": "match",
+      "explanation": "The team is one case of people who build with a model through instructions, which is the group in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Over ten rounds the person rates and the chat model writes the next instruction.",
+      "inEvidence": "Vibe coding in which the AI gives the instructions, against hybrids in which humans instruct and the AI evaluates.",
+      "standing": "match",
+      "explanation": "The setup is the hybrid with the roles in the weaker order. The web page and the number of rounds are details of the example.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The quality of the page, which is worse than in round two.",
+      "inEvidence": "Performance, which AI-provided instructions often collapsed.",
+      "standing": "match",
+      "explanation": "A page that gets worse over the rounds is a direct example of collapsed performance.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The person must write the instructions and the model must rate the versions.",
+      "inEvidence": "Hybrids did best when humans gave the instructions and the AI evaluated.",
+      "standing": "match",
+      "explanation": "The correct answer is the same division of roles that the claim names as the best hybrid.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question names no specific model.",
+      "inEvidence": "The models are not named in the abstract.",
+      "standing": "match",
+      "explanation": "The missing model names do not change the answer, and the question makes no promise about a specific model.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "It asks for the change that addresses the 'most likely cause'.",
+      "inEvidence": "Moderate grade, with the word 'often' for the collapse.",
+      "standing": "match",
+      "explanation": "'Most likely' agrees with 'often' and with a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "experimental", "basis": "20 experiments with 737 participants" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The division of roles is the likely cause of the worse page.",
+      "inEvidence": "Experiments compared who instructs, and AI-provided instructions 'collapsed performance'.",
+      "severity": "none",
+      "explanation": "The design is experimental and the claim itself uses causal words.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team with one page.",
+      "inEvidence": "A result across many participants.",
+      "severity": "none",
+      "explanation": "The question asks only for the most likely cause in this team.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The most likely cause.",
+      "inEvidence": "AI-provided instructions often collapsed performance.",
+      "severity": "none",
+      "explanation": "The question does not say that AI instructions always fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "An explanation of one page that became worse.",
+      "inEvidence": "Controlled comparisons of instruction roles, not a benchmark or corpus difference.",
+      "severity": "none",
+      "explanation": "The diagnosis is stated as likely and the setup has the exact role order that was weaker.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A team with an unnamed chat model and coding model.",
+      "inEvidence": "Vibe coding in general, with models that are not named.",
+      "severity": "none",
+      "explanation": "The question makes no statement about all tools or about an enterprise product.",
+      "suggestedFix": ""
+    }
+  ]
+}

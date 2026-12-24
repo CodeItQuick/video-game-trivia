@@ -1,0 +1,100 @@
+{
+  "questionKey": "BZwyDSdh3Ab5",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a first programming course who ask an AI helper about faults.",
+      "inEvidence": "52 students with an LLM teaching assistant, and 20 introductory students with ChatGPT.",
+      "standing": "match",
+      "explanation": "Both groups are novices on course tasks, as in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The tool attaches the code, and the student types the rest of a debugging request.",
+      "inEvidence": "Debugging queries to a teaching assistant and prompts to ChatGPT.",
+      "standing": "match",
+      "explanation": "The attached code is a detail of the scenario. The answer is about the typed text on fault and goal, which the claim also describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The length of the request and what it says about the fault or the goal.",
+      "inEvidence": "Short requests, with \"no description of the problem or the intended behavior\" in many of them.",
+      "standing": "match",
+      "explanation": "Fault and goal in the answer are the problem and the intended behavior in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Short and vague requests are more common than long or precise ones.",
+      "inEvidence": "Novices \"mostly send short requests with little context\".",
+      "standing": "match",
+      "explanation": "The ranking in the answer is the ranking that \"mostly\" gives.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A helper for course programs.",
+      "inEvidence": "\"Students on course tasks, not builders of whole apps\", GPT-3.5 era and a 2025 lab study.",
+      "standing": "match",
+      "explanation": "The question stays on course tasks. The older queries have support from the 2025 study, so the age does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "This kind \"must be the most common\" in the test set.",
+      "inEvidence": "Moderate grade, \"mostly\" short requests with little context.",
+      "standing": "match",
+      "explanation": "\"Must\" is a design demand on the test set. The factual part is only \"most common\", which the claim supports.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"More than 2,500 queries from 52 students to an LLM teaching assistant over a 2023 semester\" and \"a 2025 lab study of 20 introductory students\", with no assigned conditions named"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause of the short requests is given.",
+      "inEvidence": "A description of what students typed.",
+      "severity": "none",
+      "explanation": "The question asks for the most common kind, which is a frequency.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The mix of requests in a test set for many students.",
+      "inEvidence": "The mix of queries from groups of students.",
+      "severity": "none",
+      "explanation": "The question uses a group pattern for a group of requests.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"the most common\" kind of request.",
+      "inEvidence": "\"mostly send short requests\".",
+      "severity": "none",
+      "explanation": "\"Most common\" leaves space for other kinds in the set, so a frequent result does not become a constant one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of the helper is explained.",
+      "inEvidence": "No benchmark is part of the claim.",
+      "severity": "none",
+      "explanation": "The question is about the choice of test requests.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A new AI helper for students in a first course.",
+      "inEvidence": "A teaching assistant tool and ChatGPT with students.",
+      "severity": "none",
+      "explanation": "The use is again student debugging help, and two different tools showed the pattern.",
+      "suggestedFix": ""
+    }
+  ]
+}

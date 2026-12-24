@@ -1,0 +1,13 @@
+{
+  "questionKey": "zMX5spiUKOLl",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate a missing request from a limit of the assistant, and the question asks for the fact that decides between the two. The player looks for the cause of the faults, so diagnosis fits, although the answers are observations and not causes.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind review says that the question is answerable without knowledge. The conclusion \"Copilot cannot write accessible code\" is a claim about ability, and general reasoning says to check first \"Whether the developers asked for accessible code\". The words \"no accessibility training\" also point to a request that nobody made.",
+      "suggestedFix": "Remove \"with no accessibility training\" from the first sentence, or replace one wrong answer with a check that also concerns the prompts, so that the player must know which fact separates a missing request from a limit of the tool."
+    }
+  ]
+}

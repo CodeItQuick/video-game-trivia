@@ -1,0 +1,35 @@
+{
+  "questionKey": "51wjYF03bqX8",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "What percentage did models with public weights reach when they built complete apps in one attempt?",
+  "inferredObjective": "The player recalls one benchmark figure. The useful idea behind it is that open-weight models are far from dependable for one-shot app builds.",
+  "givenInformation": ["ViBench ran in 2026.", "It tested open-weight and frontier models.", "The task was to build whole apps on the first try."],
+  "explanationOnly": ["The name ViBench", "The year 2026"],
+  "selectedAnswer": "D",
+  "selectedReason": "Whole-app builds in one attempt are hard, and open-weight models trail the frontier models, so the lowest range is the most plausible.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Open-weight models trail frontier models on long build tasks.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The score is the share of apps that work fully, and not the share of single tests or features that pass.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The definition of the score in the setup." }
+  ],
+  "otherReadings": [
+    { "reading": "The score counts the features or tests that pass, so partial work earns credit.", "answer": "A", "removedByText": false, "resolvedBy": "A statement that an app counts only when all of it works." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Open-weight models are competent coders, and an app with half of its features in order is a typical first draft.", "assumptions": ["The score gives partial credit."], "contradictsScenario": false, "standing": "defensible", "reason": "The setup does not define the score, and with partial credit this figure is realistic.", "resolvedBy": "What the percentage counts: fully working apps or passed checks." },
+    { "answer": "B", "argument": "Open-weight models come close to the frontier on popular code benchmarks, with scores in this range.", "assumptions": ["Results on small tasks carry over to whole apps."], "contradictsScenario": false, "standing": "wrong", "reason": "One-shot complete apps are much harder than the tasks in those benchmarks.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Simple apps from common templates are easy for any modern model.", "assumptions": ["The apps are trivial."], "contradictsScenario": false, "standing": "wrong", "reason": "A benchmark that separates frontier models does not give the weaker group a score near the maximum.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One defect in any part fails the app, and a model with less skill on long tasks almost always leaves one.", "assumptions": ["The score counts apps that work fully."], "contradictsScenario": false, "standing": "defensible", "reason": "It fits a strict pass rule and the known gap to the frontier models.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["score first time"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "setup", "category": "one-defensible-answer", "severity": "blocker", "explanation": "'score' has no definition. With partial credit for features, 'About 50 percent' is reasonable. With a strict rule for the whole app, 'Under 12 percent' is reasonable.", "recommendation": "Say in the setup what the score counts, for example the share of apps that passed every check." },
+    { "part": "question", "category": "practical-relevance", "severity": "minor", "explanation": "The question asks for one figure from one benchmark. No decision depends on the exact range.", "recommendation": "Ask how the open-weight models compare with the frontier models, or what a team must expect from a one-shot build." },
+    { "part": "question", "category": "comprehension", "severity": "major", "explanation": "'score first time' is an awkward phrase that needs a second read.", "recommendation": "Write 'What share of apps worked on the first try for the open-weight models?'" }
+  ],
+  "verdict": "reword"
+}

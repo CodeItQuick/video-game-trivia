@@ -1,0 +1,100 @@
+{
+  "questionKey": "7t15xu4u1Ro3",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Researchers in a lab who write analysis scripts with an AI tool",
+      "inEvidence": "527 accounts from a survey of researchers who write code",
+      "standing": "match",
+      "explanation": "The lab members are the kind of person who answered the survey.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "All check by running, and half of them also start to use automated tests",
+      "inEvidence": "Most people check by running, and automated tests are rare",
+      "standing": "match",
+      "explanation": "The two halves are the two strategies that the claim compares. The assignment by lot is an added detail, and the finding that confidence does not follow the strategy still applies to it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How sure the researchers are that their scripts are correct",
+      "inEvidence": "Confidence in the check",
+      "standing": "match",
+      "explanation": "Both concern felt confidence. The answer warns against its use as a measure of what the tests found, which the evidence did not measure either.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Confidence does not show how somebody checked",
+      "inEvidence": "Confidence tracks confidence in the tool and in oneself, \"not the strategy used\"",
+      "standing": "match",
+      "explanation": "The correct answer is a restatement of the last part of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Only the inference of the manager is criticized",
+      "inEvidence": "Self-reported accounts from one 2025 survey",
+      "standing": "match",
+      "explanation": "The question does not claim that the tests did find faults, so the lack of data on real faults does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"How sure authors feel does not show how they checked\"",
+      "inEvidence": "Moderate grade, stated as \"not the strategy used\"",
+      "standing": "match",
+      "explanation": "The sentence is a plain statement, but it denies a link that the claim also denies, and it is used only as a caution.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"527 accounts from a 2025 survey of researchers who write code, with a 2025 grey literature review\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Equal confidence after a trial by lot, with an answer about what confidence shows",
+      "inEvidence": "An absent association between confidence and strategy in a survey",
+      "severity": "none",
+      "explanation": "\"Does not show\" speaks of confidence as a sign. The question does not credit the survey with an effect of tests.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Two halves of a lab are compared as groups",
+      "inEvidence": "A pattern across 527 accounts",
+      "severity": "none",
+      "explanation": "No single researcher receives a certain result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Confidence is a poor sign of the check",
+      "inEvidence": "Confidence tracks trust in the tool and in oneself",
+      "severity": "none",
+      "explanation": "The answer denies that a conclusion follows and does not turn a frequent result into a constant one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The weak point is in the reasoning of a manager",
+      "inEvidence": "Survey accounts and a literature review",
+      "severity": "none",
+      "explanation": "No failed system or task is explained.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"Authors\" in a case about researchers",
+      "inEvidence": "Researchers who write code, with unnamed tools of 2025",
+      "severity": "none",
+      "explanation": "In the context of the setup, \"authors\" are the researchers who wrote the scripts, so the group stays the same.",
+      "suggestedFix": ""
+    }
+  ]
+}

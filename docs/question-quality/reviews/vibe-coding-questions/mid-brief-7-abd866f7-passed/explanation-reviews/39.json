@@ -1,0 +1,15 @@
+{
+  "explanationKey": "mhTrkz+9THby",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The first sentence, \"The two repairs did not meet the same faults\", states the same oversight as the marked answer, and the study points in the same direction.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the two repairs, the two kinds of faults and the plan to forbid new prompts, all displayed. \"Strong students, practice and long programs\" match the three other answers by content. The 2,636 sessions belong to the cited study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why the oversight matters: with different faults, the \"success rates do not show which repair is better\". The study then shows how the type of fault leads to the choice of repair.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It calls the suspicion about strong students reasonable, then gives the deciding difference: the setup \"names two kinds of faults\" but \"reports no difference between strong and weak students\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The result sits in sentences about \"A 2026 study\", with \"tended to\" as in the claim. The judgement on the success rates and the effect of the ban stand outside these sentences and are not presented as measured.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 917 introductory students and the \"course about prompts\". It omits that the bugs were injected, but that does not change the lesson about an unfair comparison.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns not to rank two methods by success rate when they handle different faults, and what a ban costs: \"students lose the repair that they chose for faults in the prompt\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives code bugs and misleading prompts as two sources of wrong programs, both repairs, the higher success after an edit and the planned ban. The link from fault to repair is the conclusion that the question asks for, with research as support.", "suggestedFix": "" }
+  ]
+}

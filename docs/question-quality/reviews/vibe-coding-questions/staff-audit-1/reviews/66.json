@@ -1,0 +1,92 @@
+{
+  "questionKey": "OxwjzI7n9n58",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A founder who cannot program wants to correct all faults through prompts. According to a case study from 2025, what does debugging need?",
+  "inferredObjective": "The player knows that debugging of generated code still needs an understanding of programming, so a prompt-only plan has a gap.",
+  "givenInformation": [
+    "The founder has no programming background.",
+    "The founder plans to fix every bug by prompting.",
+    "A 2025 case study looked at what debugging demanded."
+  ],
+  "explanationOnly": [
+    "The year and the type of the study"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "To describe a fault, find its cause and judge a proposed fix, a person needs concepts such as state, data flow and errors.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The case study looked at vibe coding or a similar use of generated code.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Some faults do not yield to repeated prompts from a person who does not understand the code.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Agents read the error, change the code and run it again, so a small app can be repaired through prompts.",
+      "assumptions": ["Every fault is one that the model can diagnose without help."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Models loop on faults that they misdiagnose, and then the person must supply the diagnosis.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A stronger model often solves a fault that defeated the earlier one.",
+      "assumptions": ["The limit is the model and not the description of the fault."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "An upgrade helps at times, but it does not tell the founder if a fix is correct.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Later tools can repair what current tools cannot.",
+      "assumptions": ["The founder can delay the app."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Time alone does not debug an app.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The person must understand enough to locate the fault and to reject a wrong fix.",
+      "assumptions": ["Some faults need human diagnosis."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "This matches common experience with generated code and shows the gap in the founder's plan.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The setup describes the plan of a founder, but 'What did a 2025 case study find' asks for the result of a study and leaves the founder behind.",
+      "recommendation": "Ask what the founder's plan lacks, and move the case study to the explanation."
+    },
+    {
+      "part": "answer C",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "'Waiting longer' is not an activity that debugging can demand. Two wrong answers, 'Prompting alone' and 'Upgrading models', still attract a person with some knowledge.",
+      "recommendation": "Replace it with a real tactic, such as a restart with a new chat session."
+    }
+  ],
+  "verdict": "keep"
+}

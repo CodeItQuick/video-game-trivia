@@ -1,0 +1,103 @@
+{
+  "questionKey": "ZVjFH3NXbr5+",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A vendor says that warned users without programming skill catch the serious errors of an AI analysis tool. What do you measure with 40 such users to find out if that is true?",
+  "inferredObjective": "The player designs a valid test of human oversight: it needs known errors and a detection rate, not a measure of activity or caution.",
+  "givenInformation": [
+    "The tool writes code that analyzes sales data.",
+    "The users cannot program.",
+    "A warning says that the AI often errs.",
+    "The vendor claims that users check each analysis and catch the serious errors.",
+    "You run a test with 40 users."
+  ],
+  "explanationOnly": [
+    "The detection rate that a study of such users found",
+    "The general effect of warnings on trust"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The claim is that errors are caught. A rate of caught errors needs a known set of errors, and planted errors supply it.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The planted errors are serious ones of the kind that the tool makes.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The claim to test is the result, that users catch errors, and not only that they check.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The claim to test is that the warning changes the behavior of the users.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The question limits the claim to \"these warned users\", so a comparison without the warning is not part of it."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The vendor says that users check each analysis, and opened code with requests for changes shows real checks.",
+      "assumptions": [
+        "A check of the code leads to the discovery of errors"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Activity does not show success. People who cannot program can open code and still see no error.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A rejected analysis is a visible result of a check, so many rejections suggest effective users.",
+      "assumptions": [
+        "The rejected analyses are the wrong ones"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Without knowledge of which analyses are wrong, the count mixes correct rejections with false alarms and hides missed errors.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "You know every planted error, so the reported share is the share that the users catch.",
+      "assumptions": [
+        "The planted errors resemble real serious errors"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It measures the claimed outcome against a known truth.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A control group is good practice and shows whether the warning has an effect.",
+      "assumptions": [
+        "The claim is about the effect of the warning"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "More rejections can be general distrust. The comparison does not show how many serious errors still pass.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "The vendor speaks of \"serious errors\", but the answer says only \"the errors that you planted\". An exact player can object that planted small errors do not test the claim.",
+      "recommendation": "Write \"How many of the serious errors that you planted are reported by the users\", or drop \"serious\" from the claim."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,284 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798137616150",
+  "questions": [
+    {
+      "position": 13,
+      "questionKey": "xufXZIm/yorJ",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "Words for Requests"
+      ],
+      "intent": {
+        "learningObjective": "Choose an exercise that addresses the missing vocabulary of a person who prompts a model and cannot program.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a junior developer who helps a person without programming knowledge",
+        "requiredKnowledge": [
+          "that the parts and functions of an app have common names",
+          "that a model builds from the words of the request"
+        ],
+        "essentialContext": [
+          "the florist cannot program",
+          "the wishes and the model are the same for both people",
+          "both people type one short sentence for each wish"
+        ],
+        "misconceptionTested": "a fixed prompt technique is what separates the requests of a developer from the requests of a person who cannot program",
+        "evidenceClaimIds": [
+          "vibe_coding-38"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The wishes fail because each one is too large for the model.",
+            "whyPlausible": "Small steps are common advice for work with an AI model.",
+            "whyIncorrect": "The model builds the same wishes correctly from one sentence of the developer, so their size is not the cause.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A person must read the generated code to get the correct result.",
+            "whyPlausible": "Developers read code to find out why a result is wrong.",
+            "whyIncorrect": "The difference starts in the request, before the model returns any code.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A request needs a fixed form before a model can understand it.",
+            "whyPlausible": "Many guides for prompts recommend a role, a task and a format.",
+            "whyIncorrect": "The developer gets correct results from one short sentence without this form.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 20,
+      "questionKey": "bgLim/6qX9ru",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Checking Unread Code",
+        "Before and After"
+      ],
+      "intent": {
+        "learningObjective": "Choose a view of concrete data that lets people judge a script that they cannot read.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a junior developer who builds a tool for people who cannot read code",
+        "requiredKnowledge": [
+          "that a script can end without an error and still give wrong data",
+          "that a model describes its script from its own understanding"
+        ],
+        "essentialContext": [
+          "the workers know their customers and cannot read code",
+          "the model does not notice the fault",
+          "the tool gets only one new view"
+        ],
+        "misconceptionTested": "an explanation in plain words is enough for a person to judge code that they cannot read",
+        "evidenceClaimIds": [
+          "vibe_coding-75"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A summary in plain words shows what the script really does.",
+            "whyPlausible": "The workers can read a summary, and they cannot read the code.",
+            "whyIncorrect": "The model writes the summary and does not notice the fault, so the summary can describe a correct step.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The number of changes shows if the changes are correct.",
+            "whyPlausible": "The number comes from the real run, and a very high number is a warning.",
+            "whyIncorrect": "A number does not show the new values, so a wrong value looks the same as a correct one.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A model knows when its own script is wrong.",
+            "whyPlausible": "A score is easy to read and looks like a measurement.",
+            "whyIncorrect": "The model does not notice the fault, so its score does not show the fault.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 38,
+      "questionKey": "1J4pAfWGqH4O",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Checking Unread Code",
+        "Silent Faults"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish a reaction to bad input that hides an incomplete result from reactions that show it.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a junior developer who builds a small tool with AI",
+        "requiredKnowledge": [
+          "that a program can handle an error and continue",
+          "that an error message tells the user about a problem"
+        ],
+        "essentialContext": [
+          "the tool cannot read some invoices",
+          "the team sees only what the tool shows at the end"
+        ],
+        "misconceptionTested": "a tool that continues after a problem is safer than a tool that stops",
+        "evidenceClaimIds": [
+          "vibe_coding-19"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A stop with an error is the worst result for the users of a tool.",
+            "whyPlausible": "The team gets no total, and a crash looks like poor work.",
+            "whyIncorrect": "The team sees the error and gets no total, so no wrong total looks correct.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A total that contains a false zero always misleads the team.",
+            "whyPlausible": "The zero is wrong, and it makes the total too low.",
+            "whyIncorrect": "The mark tells the team that the total has a problem.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A tool must not show a total when an invoice is missing from it.",
+            "whyPlausible": "The total is incomplete, and a person in a hurry reads the total first.",
+            "whyIncorrect": "The names of the unread scans show the team what the total leaves out.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 59,
+      "questionKey": "H+nu8ot22kGf",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Iteration & Repair",
+        "Record of Requests"
+      ],
+      "intent": {
+        "learningObjective": "Choose the record that holds the wishes of a person who built an app in a loop of requests.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a junior developer who hands over an app that was built from prompts",
+        "requiredKnowledge": [
+          "what a prompt is",
+          "that code shows the behavior and not who chose it"
+        ],
+        "essentialContext": [
+          "the builder used requests to an AI and wrote no code",
+          "the colleague wants to separate the wishes of the builder from the choices of the AI"
+        ],
+        "misconceptionTested": "the first prompt holds what the builder of a vibe-coded app wanted",
+        "evidenceClaimIds": [
+          "vibe_coding-33"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "One prompt at the start describes the whole app.",
+            "whyPlausible": "The first prompt is often the longest one, and it states the purpose of the app.",
+            "whyIncorrect": "Vibe coding is a loop with revisions, so later prompts hold wishes that the first one does not.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "An AI can read from the code what the builder wanted.",
+            "whyPlausible": "An AI writes a clear description of each function in a short time.",
+            "whyIncorrect": "The code shows what the app does, and not if a person asked for it.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The history of the code explains each decision.",
+            "whyPlausible": "Developers use the history of the code to understand an old project.",
+            "whyIncorrect": "The AI wrote each change, so a change alone does not show which part the builder asked for.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 65,
+      "questionKey": "xDEfIBvLEMst",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Builders & Skills",
+        "Team Check"
+      ],
+      "intent": {
+        "learningObjective": "Choose a question about the way a student team works to find teams that need help in an AI hackathon.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a junior developer who mentors student teams",
+        "requiredKnowledge": [
+          "that the parts of a product must work together",
+          "what a prompt is"
+        ],
+        "essentialContext": [
+          "all teams use the same AI tools",
+          "the teams with the most programming experience did not get the best results before"
+        ],
+        "misconceptionTested": "technical skill with code or AI decides which student teams succeed with generative AI",
+        "evidenceClaimIds": [
+          "vibe_coding-94"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A team without a person who can correct code is the team at risk.",
+            "whyPlausible": "Generated code has faults, and a person with programming skill can repair them.",
+            "whyIncorrect": "Success depended on structure and communication, and not on computational expertise.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The share of the work that the AI does decides the result of a team.",
+            "whyPlausible": "The AI writes code fast, so teams can seem to differ only in how they use it.",
+            "whyIncorrect": "The answer describes the use of the tool, and strong teamwork beat access to AI.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "One person with good prompts carries the team.",
+            "whyPlausible": "The product comes from prompts, so practice with prompts looks decisive.",
+            "whyIncorrect": "The answer names the skill of one person, and the way the team works decides more.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

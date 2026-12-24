@@ -1,0 +1,100 @@
+{
+  "questionKey": "bmP+jexq6jok",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Web pages that a chat model generates for a team.",
+      "inEvidence": "Sites generated with ChatGPT and Claude, and with five AI design tools.",
+      "standing": "match",
+      "explanation": "The setup names 'a chat model', which is one of the two evaluated types of tool.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The prompt asks for accessibility, and an audit against WCAG finds fewer faults, with screen reader faults left.",
+      "inEvidence": "Asking for accessibility in the prompt 'reduced violations but semantic barriers persisted', measured against WCAG 2.1.",
+      "standing": "match",
+      "explanation": "The request, the standard and the partial result are the same. What a screen reader announces for buttons and menus is an example of a semantic barrier.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The remedy for the remaining faults is a correction by hand, because the meaning of the announcements 'needs a human check'.",
+      "inEvidence": "The evaluations measured violations and barriers after a prompt. They did not measure a correction by hand or a human check.",
+      "standing": "wider",
+      "explanation": "The claim shows that the request leaves semantic barriers. It does not give the fact that the meaning of an announcement needs a human check, and this fact is the stated reason for the correct answer.",
+      "suggestedFix": "Change the correct answer to \"Correct the announcements by hand, because the request in the prompt often leaves such faults\"."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The request lowers the number of faults but does not remove the screen reader faults.",
+      "inEvidence": "Violations went down with chat models, and semantic barriers persisted.",
+      "standing": "match",
+      "explanation": "Both parts of the result go the same way.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A change to an AI design tool is a wrong answer.",
+      "inEvidence": "'across five AI design tools it did not improve compliance', with tools of 2025.",
+      "standing": "match",
+      "explanation": "The question keeps the difference between chat models and design tools, and the evidence rejects the option with the design tool.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The remaining faults are facts of one audit, and the action is a recommendation.",
+      "inEvidence": "Moderate grade from two evaluations.",
+      "standing": "match",
+      "explanation": "The question does not say that a prompt can never remove such faults. The unsupported reason is recorded under the outcome.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'Two 2025 evaluations against WCAG 2.1, of chat models and of AI design tools of that year'."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Fewer faults follow after the request is added to the prompts.",
+      "inEvidence": "With ChatGPT and Claude, the request 'reduced violations'.",
+      "severity": "none",
+      "explanation": "The setup reports a sequence that the claim states in causal words. The word 'because' in the answer gives a reason for an action, not an effect of the request.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team with an audit of its own page.",
+      "inEvidence": "Results across generated sites.",
+      "severity": "none",
+      "explanation": "The faults of this page come from its own audit and are not predicted from an average.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The faults that remain are found in this case.",
+      "inEvidence": "Semantic barriers persisted.",
+      "severity": "none",
+      "explanation": "The question does not say that the request always leaves these faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Asks for the next action, not for why the model left the faults.",
+      "inEvidence": "Evaluation of tools against WCAG 2.1.",
+      "severity": "none",
+      "explanation": "The correct answer gives no cause for the failure of the model.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'a chat model', without a name.",
+      "inEvidence": "ChatGPT and Claude in 2025.",
+      "severity": "none",
+      "explanation": "Two chat models were tested, and the question speaks of one model of that type.",
+      "suggestedFix": ""
+    }
+  ]
+}

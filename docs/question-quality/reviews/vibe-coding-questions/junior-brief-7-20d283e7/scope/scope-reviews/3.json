@@ -1,0 +1,100 @@
+{
+  "questionKey": "z4zK96cq5/oa",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Beginners who build web pages in a workshop.",
+      "inEvidence": "26 participants, called \"builders\", in a complex web task. Their experience is not stated.",
+      "standing": "match",
+      "explanation": "Workshop beginners are a specific case of people who build for the web with a chat tool. The claim names no experience level that excludes them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Work on web pages with an AI chat tool, with four useless replies in a row for one person.",
+      "inEvidence": "A complex web task with ChatGPT and \"persistent unhelpful responses\".",
+      "standing": "match",
+      "explanation": "Four useless replies in a row is a concrete form of \"persistent\". The person with one useless reply and then a useful one is the contrast to it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Who is most likely to give up on the tool.",
+      "inEvidence": "Abandonment of ChatGPT: 17 of 26 participants.",
+      "standing": "match",
+      "explanation": "To give up on the tool is the measured outcome, abandonment.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "More useless replies mean a higher chance to give up.",
+      "inEvidence": "Unhelpful responses \"raised the likelihood of abandonment by a factor of 11\".",
+      "standing": "match",
+      "explanation": "The direction is identical. The claim gives no support to slow replies or many errors as a stronger sign.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "An unnamed AI chat tool, with no date.",
+      "inEvidence": "One 2024 study with ChatGPT of that year.",
+      "standing": "match",
+      "explanation": "The limit does not change whom to help first. A newer tool can give fewer useless replies, but the question starts from a person who already got four.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The person \"most likely to give up\".",
+      "inEvidence": "A large increase in likelihood, with a moderate grade.",
+      "standing": "match",
+      "explanation": "The question ranks four people by likelihood and promises no result.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"17 of 26 participants abandoned ChatGPT in a complex web task\". The text reports what happened and names no assigned condition."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Useless replies mark the person who is most likely to give up.",
+      "inEvidence": "Unhelpful responses go with a much higher likelihood of abandonment.",
+      "severity": "none",
+      "explanation": "The question uses the replies as a sign to choose a person. It does not claim that help removes the risk.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One of four people is the most likely to give up.",
+      "inEvidence": "A likelihood across 26 participants.",
+      "severity": "none",
+      "explanation": "The setup asks for the most likely person, so no certain result is stated for that person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"most likely to give up\"",
+      "inEvidence": "Likelihood raised by a factor of 11.",
+      "severity": "none",
+      "explanation": "A higher likelihood stays a higher likelihood in the question.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question does not explain why a reply was useless.",
+      "inEvidence": "No benchmark is involved.",
+      "severity": "none",
+      "explanation": "The task is to choose a person, not to find the cause of a system failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The pattern holds for \"an AI chat tool\".",
+      "inEvidence": "ChatGPT of 2024 only.",
+      "severity": "minor",
+      "explanation": "The question drops the name and the year of the single tool that was studied. A helper who knows the exact finding still goes first to the person with four useless replies.",
+      "suggestedFix": "Replace \"an AI chat tool\" with \"ChatGPT\"."
+    }
+  ]
+}

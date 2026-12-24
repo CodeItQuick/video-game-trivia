@@ -1,0 +1,85 @@
+{
+  "questionKey": "D2eTAJmA0VpT",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A tool ran for weeks and did not crash, so its builder says that it works. What kind of defect can still be present and unseen?",
+  "inferredObjective": "The player can separate \"it does not crash\" from \"its output is correct\".",
+  "givenInformation": [
+    "The tool is deployed.",
+    "It ran for weeks without a crash.",
+    "The only evidence of the builder is the absence of crashes."
+  ],
+  "explanationOnly": [
+    "The tool was built with AI."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A wrong output does not stop the process, so uptime says nothing about it. The other three problems would show before or at the start of the run.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The builder did not check the outputs of the tool.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A tool that is deployed and runs has passed its build and its start.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "In an interpreted language, a syntax error in a file that loads late can stay hidden for weeks.",
+      "assumptions": ["Part of the code never loaded."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a lazily loaded file that the scenario does not suggest.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A process that never restarts does not show a fault in its start sequence.",
+      "assumptions": ["The environment changed after the first start."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The tool started, and the setup excludes a crash.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A tool can compute a wrong total each day and never raise an error.",
+      "assumptions": ["Nobody compared the output with a correct value."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the one class of defect that is fully compatible with weeks of clean uptime.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A later build can fail while the old version continues to run.",
+      "assumptions": ["Someone tried a new build."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The deployed version did build, and a failed build reports itself.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Syntax error messages\", \"Sudden startup crashes\" and \"Failed build steps\" are all loud failures that a deployed tool with no crash already passed. A person with some knowledge drops all three after the setup, so \"Silent wrong results\" has no competitor.",
+      "recommendation": "Replace at least two of them with faults that a builder can believe uptime would show, such as memory exhaustion or unhandled exceptions."
+    }
+  ],
+  "verdict": "reword"
+}

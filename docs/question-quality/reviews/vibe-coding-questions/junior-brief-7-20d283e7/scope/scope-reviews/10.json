@@ -1,0 +1,100 @@
+{
+  "questionKey": "zku4Ipi9qw0W",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "People who do not program, beside people who learn to program.",
+      "inEvidence": "Non-developers, novices and professionals.",
+      "standing": "match",
+      "explanation": "The two groups of the setup are the non-developers and the novices of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Visitors read a start page that offers learning, and decide whether to sign up.",
+      "inEvidence": "A survey and first-hand accounts of what draws people to vibe coding.",
+      "standing": "match",
+      "explanation": "The start page is an example in which the motive of novices is offered to both groups. The different motives of the groups are relevant to that choice.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "People who do not program want a product and not a lesson.",
+      "inEvidence": "Non-developers \"come for accessibility\". Speed and accessibility are the main motives.",
+      "standing": "different",
+      "explanation": "The motive that was found is accessibility, and the answer names the wish for a product. The claim does not say that non-developers want a finished product or that they reject learning. That is the missing fact.",
+      "suggestedFix": "Change the correct answer to \"They want easy access to building, not a lesson\"."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A page with the motive of learners attracts learners and few others.",
+      "inEvidence": "Learning draws novices, and another motive draws non-developers.",
+      "standing": "match",
+      "explanation": "The learning motive belongs to the same group in both texts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No source for the motives is named.",
+      "inEvidence": "One 2026 survey and a 2025 review of 518 first-hand accounts.",
+      "standing": "match",
+      "explanation": "The boundary names no limit that reverses the difference between the groups.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The wish for a product is \"the most likely reason\".",
+      "inEvidence": "Accessibility is the motive of this group, with a moderate grade.",
+      "standing": "wider",
+      "explanation": "The evidence does not make this reason the most likely one. A group that comes for accessibility can also stay away because a page about programming looks too difficult, which is a wrong answer. The success of those who sign up does not show what the others expect.",
+      "suggestedFix": "Replace the wrong answer \"They find the tool too difficult\" with one that accessibility does not support, for example \"They already know how to program\"."
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"The same 2026 survey as `-02`, with a 2025 grey literature review of 518 first-hand accounts\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The mismatch between the motive and the page is the reason for few sign-ups.",
+      "inEvidence": "Reported motives by experience group. No sign-ups and no page texts were measured.",
+      "severity": "minor",
+      "explanation": "The step from reported motives to the effect of a page text is not measured. A player who knows the exact finding would also write a different message for each group, so the practice stays the same.",
+      "suggestedFix": "Ask \"Which motive does the start page not address for people who do not program?\""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The reason is given for a group of visitors.",
+      "inEvidence": "A difference between groups.",
+      "severity": "none",
+      "explanation": "The question stays at the level of the group and says \"most likely\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"the most likely reason\"",
+      "inEvidence": "The main motive of a group.",
+      "severity": "none",
+      "explanation": "The question does not say that each visitor without programming skill stays away. The doubt about which reason is most likely is recorded under certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Low sign-ups on one page are explained.",
+      "inEvidence": "A survey and accounts, not a benchmark or a corpus of system results.",
+      "severity": "none",
+      "explanation": "No measured difference between systems is used to explain a failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One free AI tool and its visitors.",
+      "inEvidence": "Users of vibe coding in general.",
+      "severity": "none",
+      "explanation": "The question goes from a general finding to one case and not from one tool to all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

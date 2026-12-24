@@ -1,0 +1,43 @@
+{
+  "questionKey": "zCFlspW2rRaE",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "One group of vibe coders trusts the AI and does not look at the code. How did the remaining builders treat the code that the AI gave them?",
+  "inferredObjective": "The player knows that vibe coders differ: some inspect and change the generated code, and some do not.",
+  "givenInformation": [
+    "Some vibe coders rely on the AI almost entirely.",
+    "That group never inspects the code.",
+    "The facts come from qualitative studies of 2025."
+  ],
+  "explanationOnly": [
+    "The type and the year of the studies."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The question contrasts the other builders with people who never inspect the code. The opposite behavior is to inspect it and change it.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The other builders act differently from the group that never inspects the code.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The other builders still use the output of the AI.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A builder who does not trust the AI fully looks at its code and adjusts it to the project.", "assumptions": ["The builder keeps the generated code as a base."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the direct contrast with \"never inspect\" and it is common practice.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Some builders treat the output as a throwaway experiment.", "assumptions": ["The builders wanted only a sketch."], "contradictsScenario": false, "standing": "wrong", "reason": "A builder who discards all of the code has no product, so this cannot describe the other builders as a group.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Most vibe coders look only at the running app.", "assumptions": ["The other builders act like the first group."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup gives this behavior to the first group, and the question asks about the others.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An experienced developer can use the output as a prototype and write a clean version.", "assumptions": ["The developer sees no value in the generated code itself."], "contradictsScenario": false, "standing": "edge-case", "reason": "It happens after a prototype, but a complete rewrite removes the benefit of the AI for most builders.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Never opened it\" repeats the first group of the setup, so the words \"other builders\" exclude it. \"Deleted it unused\" makes the work pointless. Only \"Rewrote it entirely\" can attract a person with some knowledge.",
+      "recommendation": "Replace answers B and C with partial behavior that is credible, such as a look at the code only after an error, or a request to the AI to explain it."
+    }
+  ],
+  "verdict": "reword"
+}

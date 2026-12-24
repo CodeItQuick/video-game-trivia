@@ -1,0 +1,107 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798137583570",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-24T18:41:28.616Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 6,
+      "questionKey": "CazDfiTiGhIm",
+      "tags": [
+        "Prototype to Production",
+        "Long-Run Checks"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The cache is still not full after day one, so equal growth on both days is normal for it.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the size limit is small and that the traffic is constant for two days."
+        }
+      ],
+      "inferredObjective": "The player can tell the memory pattern of a bounded cache, which grows and then levels off, from the pattern of a leak, which continues to grow.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 11,
+      "questionKey": "xCGiWcKGjNdY",
+      "tags": [
+        "Builders & Skills",
+        "Code Versus Description"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks which explanation the handwritten functions support, not which one they contradict.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The words \"speak against\" say that the functions contradict the explanation."
+        }
+      ],
+      "inferredObjective": "The player can use evidence to rule out a cause: a person who handles an edge case in code knows of it, so its absence from a prompt is a problem of specification and not of knowledge.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 20,
+      "questionKey": "xXwMRbSo8lfv",
+      "tags": [
+        "Checking Unread Code",
+        "Evaluator Change"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks how correct the marks of the new evaluator are, so a human standard is necessary.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The question asks how much of the rise comes from the new evaluator, not how accurate it is."
+        }
+      ],
+      "inferredObjective": "The player can separate two confounded changes: hold the apps constant and change only the evaluator.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

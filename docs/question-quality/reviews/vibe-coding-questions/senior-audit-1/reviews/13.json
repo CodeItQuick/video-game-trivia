@@ -1,0 +1,36 @@
+{
+  "questionKey": "q9LmBET4IOTw",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Student teams used generative AI to build products for four weeks. Which factor separated the successful teams from the others?",
+  "inferredObjective": "The player knows that the organization of a team matters more than its coding skill when AI writes much of the code.",
+  "givenInformation": ["The teams are students.", "They used generative AI.", "The hackathon took four weeks.", "They built products."],
+  "explanationOnly": ["The length of four weeks."],
+  "selectedAnswer": "C",
+  "selectedReason": "All teams had AI, which narrows the gap in coding skill, so coordination and division of roles are the likely difference.",
+  "confidence": 0.68,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "All teams had similar access to AI.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Coding skill did not separate the teams.", "kind": "missing", "changesAnswer": true, "resolvedBy": "How teams with strong coders ranked against teams without them." },
+    { "text": "Success means a complete product or a judged rank, not code quality.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The measure of success in the hackathon." }
+  ],
+  "otherReadings": [
+    { "reading": "Success means a technically sound, working product, so the skill to correct AI output decides it.", "answer": "A", "removedByText": false, "resolvedBy": "The measure of success." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Generated code breaks as a product grows over four weeks. A team with coding expertise can debug and integrate it, and a team without it gets stuck.", "assumptions": ["Success depends on a working product."], "contradictsScenario": false, "standing": "defensible", "reason": "It is common experience that expertise raises the value of AI tools, and no given fact speaks against it.", "resolvedBy": "The measure of success, and how teams with strong coders performed." },
+    { "answer": "B", "argument": "A team with better models or more quota builds faster.", "assumptions": ["Access differed between teams."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the teams built with generative AI, so access does not separate them.", "resolvedBy": "" },
+    { "answer": "C", "argument": "When every team has AI, the scarce things are clear roles, decisions and integration of parallel work.", "assumptions": ["AI reduced the difference in coding skill."], "contradictsScenario": false, "standing": "defensible", "reason": "Coordination is a known bottleneck in multi-week team work, and the given facts allow it fully.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A larger prize motivates more effort.", "assumptions": ["Prizes differed between teams."], "contradictsScenario": false, "standing": "wrong", "reason": "All teams in one hackathon compete for the same prizes, so the prize cannot separate them.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["decided success"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "answers", "category": "one-defensible-answer", "severity": "blocker", "explanation": "\"Coding expertise\" and \"Team structure\" are both fully defensible. The setup gives no fact that separates them, and a senior developer has good reason to say that expertise decides who can repair generated code.", "recommendation": "Add one fact to the setup that removes answer A, for example that teams with strong coders finished at both the top and the bottom." },
+    { "part": "question", "category": "sufficient-information", "severity": "major", "explanation": "\"Success\" has no measure. A judged pitch, a finished product and sound code each favor a different factor.", "recommendation": "State how the hackathon measured success." },
+    { "part": "answer D", "category": "distractor-quality", "severity": "major", "explanation": "\"Prize money\" is the same for all teams, so nobody picks it. \"AI access\" is also shared by all teams in the setup, so only \"Coding expertise\" tempts a player.", "recommendation": "Replace answers B and D with factors that can differ between teams, such as the scope of the product idea or the time spent on prompts." }
+  ],
+  "verdict": "reword"
+}

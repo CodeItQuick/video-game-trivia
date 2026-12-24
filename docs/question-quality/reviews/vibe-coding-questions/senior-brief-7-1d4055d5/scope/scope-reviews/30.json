@@ -1,0 +1,20 @@
+{
+  "questionKey": "FVWFuxTbvj+6",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    { "aspect": "population", "inQuestion": "Two students, compared with students who succeed with a coding assistant", "inEvidence": "50 senior students, 52 eighth graders and 21 observed novices", "standing": "match", "explanation": "All the people in the scenario are students, as in the studies.", "suggestedFix": "" },
+    { "aspect": "conditions", "inQuestion": "The students build a small program with an AI coding assistant and send different types of prompts", "inEvidence": "Students at work with an AI coding assistant, with their patterns of use observed", "standing": "match", "explanation": "A quiz program is one case of student work with an assistant, and the prompts show the pattern of use.", "suggestedFix": "" },
+    { "aspect": "outcome", "inQuestion": "Prompts that aim to understand the code resemble the work of students who succeed", "inEvidence": "High computational-thinking students used the assistant to understand code, and struggling students used it reactively for answers", "standing": "match", "explanation": "Student A asks what a function does, and Student B asks for the correct code after a failure. The claim leads with planning, which the setup does not show, but it also lists use for understanding as a mark of the stronger students.", "suggestedFix": "" },
+    { "aspect": "direction", "inQuestion": "Use for understanding goes with success, and requests for answers do not", "inEvidence": "Understanding on the side of the strong students, reactive use on the side of the struggling students", "standing": "match", "explanation": "Each student in the scenario stands on the side that the claim gives.", "suggestedFix": "" },
+    { "aspect": "limits", "inQuestion": "Both programs work, and the number of prompts is not the reason", "inEvidence": "Small samples, models mostly not named, and reflection rare in a log study of 120 students", "standing": "match", "explanation": "The question does not say that Student A gets a better program or that such use is common, so the limits do not change the answer.", "suggestedFix": "" },
+    { "aspect": "certainty", "inQuestion": "Which student 'works more like' the students who succeed", "inEvidence": "Moderate grade, patterns that mark groups", "standing": "match", "explanation": "A comparison of similarity is a modest statement and fits a pattern that 'marks' a group.", "suggestedFix": "" }
+  ],
+  "design": { "kind": "observational", "basis": "'21 observed novices', 'a 2025 log study of 2,376 ChatGPT interactions', and a claim that describes what 'marks the students who succeed'" },
+  "overstatements": [
+    { "kind": "cause", "inQuestion": "'Because the prompts aim to understand the code'", "inEvidence": "Use for understanding is a pattern of the strong students", "severity": "none", "explanation": "'Because' explains the similarity of Student A to a group. It does not say that such prompts produce success.", "suggestedFix": "" },
+    { "kind": "individual", "inQuestion": "Student A resembles a group", "inEvidence": "Differences between groups of students", "severity": "none", "explanation": "The question does not predict that Student A will succeed or that Student B will fail.", "suggestedFix": "" },
+    { "kind": "likelihood", "inQuestion": "'Works more like the students who succeed'", "inEvidence": "Patterns that mark successful students", "severity": "none", "explanation": "The phrase compares two patterns and does not say that all successful students work in this way.", "suggestedFix": "" },
+    { "kind": "diagnosis", "inQuestion": "Both programs work", "inEvidence": "Patterns of assistant use", "severity": "none", "explanation": "The question gives no failed system to explain.", "suggestedFix": "" },
+    { "kind": "generalization", "inQuestion": "Students with an unnamed coding assistant", "inEvidence": "Students of several levels with assistants that are mostly not named", "severity": "none", "explanation": "The statement remains about students, and the evidence covers more than one age group and tool.", "suggestedFix": "" }
+  ]
+}

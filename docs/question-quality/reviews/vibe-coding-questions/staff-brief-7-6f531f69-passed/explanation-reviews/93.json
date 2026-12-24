@@ -1,0 +1,15 @@
+{
+  "explanationKey": "dSCoPCXFa8U3",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Only repeated runs of both prompts from the same start show how often each wording works\" describes ten runs of both first prompts on fresh copies.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The quick and the slow repair, the single run of Ada's prompt, the five other faults and the developer's judgement all appear in the displayed question.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that the difference \"can come from chance, with equally good prompts\", so a rate over repeated runs is necessary.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who wanted Ben to try Ada's prompt once reads that this \"is one more roll, so a success or a failure decides little\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The studies are credited only with the description as \"a roll of the dice\". The step to chance and repeated runs starts with \"So\" and is not reported as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year 2025 and says that the studies \"are small and qualitative, and they do not name the models\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns not to credit a wording after one success, and to compare prompts with several runs from the same start.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The same fault, the same app, the same tool and the different prompts are all in the setup. Variation between runs is knowledge of the subject.", "suggestedFix": "" }
+  ]
+}

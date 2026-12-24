@@ -1,0 +1,102 @@
+{
+  "questionKey": "V4+Fn3t6j3Zq",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People who cannot program get several SQL queries from a model and must choose the correct one. The question asks which aid made that choice possible.",
+  "inferredObjective": "The player knows that a person can check generated code by its behavior, through the results it returns, and does not have to read the code.",
+  "givenInformation": [
+    "The people are non-programmers.",
+    "A model wrote several candidate SQL programs.",
+    "The people had to pick the right one.",
+    "They could not read the programs."
+  ],
+  "explanationOnly": [
+    "The name of the study and its method for the choice of inputs",
+    "How accurate the non-programmers were"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Candidates that differ in meaning return different rows on the same data. A person who knows the wanted result can reject the wrong rows without knowledge of SQL.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The candidates ran on sample data and the people saw the results.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The people knew the subject of the data well enough to recognize a correct result.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for any help that a person can get, such as a plain-language explanation from the model.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The model wrote all the candidates, and the people must judge them, so the opinion of the model is not their own judgment."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A model can explain each query in plain language, and a person who cannot read SQL can compare the explanations with the request.",
+      "assumptions": [
+        "The explanations of the model are faithful to the queries."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The model produced the wrong candidates too, so its word is not independent evidence. Real results are.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Line count is visible to a person who cannot read code, and a very short query can miss a condition.",
+      "assumptions": [
+        "Length has a relation to correctness."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The length of a query says nothing about the rows it returns.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "SQL uses English words, so a person can guess parts of a query.",
+      "assumptions": [
+        "The people can read SQL a little."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question says that they could not read the programs.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The same data goes through each candidate, and the rows show which candidate does what was asked.",
+      "assumptions": [
+        "The candidates can run on example data."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that gives direct evidence of behavior and needs no skill in SQL.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only \"Asking the model\" is a wrong answer that a person with some knowledge can pick. \"Reading the code\" contradicts \"programs they could not read\", and \"Counting lines\" is plainly no test of correctness.",
+      "recommendation": "Replace \"Reading the code\" and \"Counting lines\" with checks that a non-programmer can really try, such as a confidence score from the model or an explanation of each query."
+    }
+  ],
+  "verdict": "reword"
+}

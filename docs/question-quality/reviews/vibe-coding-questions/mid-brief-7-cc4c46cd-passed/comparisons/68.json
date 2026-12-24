@@ -1,0 +1,13 @@
+{
+  "questionKey": "swe5hd+L2Xhe",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives trace parts that do not fit together to shared decisions that the members did not agree on. The blind version states it as a need before the build, and the written version as the cause after it, which is one concept. The four answers are causes of a symptom, so diagnosis fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. \"The parts store the same customer in two different ways\" almost says that the members did not agree, and \"Teams with the same AI tools and less programming experience delivered products that fit together\" removes two wrong answers by reading alone.",
+      "suggestedFix": "Replace the sentence about the two ways to store a customer with a symptom that the player must interpret, such as a customer saved in one part that the other part cannot find, while the tests of each part pass."
+    }
+  ]
+}

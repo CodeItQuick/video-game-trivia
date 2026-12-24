@@ -1,0 +1,39 @@
+{
+  "questionKey": "JnyjCz8uvuoL",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The teacher claims that beginners become better prompt writers during the course. Which two measurements must be compared to find out if that is true?",
+  "inferredObjective": "The player separates learning across tasks from repair of one prompt inside a task, and picks the measurement that shows learning.",
+  "givenInformation": [
+    "Beginners write prompts and a model writes the code.",
+    "After a failure they add details to the same prompt.",
+    "All tasks are equally hard.",
+    "In each task the final prompt is more precise than the first one.",
+    "The teacher claims that they learn to write better prompts."
+  ],
+  "explanationOnly": [
+    "A failed program gives feedback, so a prompt can improve inside a task without a lasting skill."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Learning must show in a new task before any feedback arrives. The first prompt is written without that feedback, and equal difficulty makes an early and a late task comparable.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The tasks have equal difficulty, so a change in success does not come from the task.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The success of a prompt means that the generated program works.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The claim is that the prompt becomes better during one task.", "answer": "D", "removedByText": true, "resolvedBy": "The teacher says that they learn, and the setup already states that each final prompt is more precise than the first." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The first prompt shows what a student can do without help from a failed run. Better first prompts later in the course are direct evidence of learning.", "assumptions": ["Tasks are equally hard"], "contradictsScenario": false, "standing": "defensible", "reason": "It compares the same skill at two times and leaves out the effect of feedback inside a task.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Students add details, so a longer final prompt late in the course can show that they learned to specify more.", "assumptions": ["Length measures quality"], "contradictsScenario": false, "standing": "wrong", "reason": "Length grows with each failed attempt, so a longer final prompt can mean more failures and not more skill.", "resolvedBy": "" },
+    { "answer": "C", "argument": "If strong students succeed more often, prompt quality is a real skill that the course can teach.", "assumptions": ["The difference between students comes from the course"], "contradictsScenario": false, "standing": "wrong", "reason": "It compares people and not times, so it says nothing about change during the course.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The gain from first to final prompt shows that students know how to improve a prompt after a failure.", "assumptions": ["Improvement inside a task is learning"], "contradictsScenario": false, "standing": "wrong", "reason": "The gain can come from the error feedback of that one task and can be the same in the first and last week.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,85 @@
+{
+  "questionKey": "E5YHAR/7QvPH",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A model now makes five versions of each app, and the first one that compiles ships without a look at it. Do users get more working apps than before?",
+  "inferredObjective": "The player knows that several attempts help only when the selection step can see the fault, and that a build does not see wrong behavior.",
+  "givenInformation": [
+    "Almost every generated app builds.",
+    "About half of the apps complete the described task.",
+    "The model writes five separate versions, and the first one that builds goes to users.",
+    "Nobody opens an app before the users do."
+  ],
+  "explanationOnly": [
+    "The apps are mobile apps."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The build accepts nearly everything, so version one ships in nearly every case. Its chance to complete the task is still about one half.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The build is the only filter before the users.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Each version has about the same quality as a single version from the old process.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The five versions are successive improvements, so later versions are better than the first.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup calls the versions separate."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "With a success rate of one half, five independent attempts almost always contain a working app.",
+      "assumptions": ["Something selects the working version from the five."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Users get the first version that builds and not the best one, so the extra attempts are almost never used.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A build is an automatic check, and it rejects broken versions before they ship.",
+      "assumptions": ["Many of the apps that fail the task also fail to build."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Almost all apps build while half fail the task. The build can thus remove only a very small part of the faulty versions.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The process stops at an early draft and ignores the later versions, which can be better.",
+      "assumptions": ["The model improves from version to version."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Separate versions have no order of quality, and the old process also shipped a first attempt. No cause for a decrease exists.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The selection rule cannot see the fault that matters, so the rate of about one half stays.",
+      "assumptions": ["The versions are of equal expected quality."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Both rates in the setup lead to this result, and the wording 'about as many' allows for the few versions that do not build.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

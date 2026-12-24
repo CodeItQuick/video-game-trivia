@@ -1,0 +1,100 @@
+{
+  "questionKey": "UYfD1Nbfp7aD",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a first programming course.",
+      "inEvidence": "'52 students' with an LLM teaching assistant and '20 introductory students with ChatGPT'.",
+      "standing": "match",
+      "explanation": "The scenario uses the introductory students that the boundary names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Students ask an AI chat about faults in their code, start with 'It does not work' and code, and get an answer that misses the problem.",
+      "inEvidence": "Novices 'ask an AI for debugging help' with short requests, many with 'no description of the problem or the intended behavior'.",
+      "standing": "match",
+      "explanation": "The first message is an example of the studied requests. The claim does not say how often an answer missed the problem, but 'rarely refined them' covers the later messages that the question asks about.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The amount of context in the next messages.",
+      "inEvidence": "Context in the queries, and how often students refined their prompts.",
+      "standing": "match",
+      "explanation": "A prompt that is not refined gains no new context, so the measured behavior is the one asked for.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The context stays about as small as before.",
+      "inEvidence": "Users 'wrote brief zero-shot prompts and rarely refined them'.",
+      "standing": "match",
+      "explanation": "Both say that there is little improvement after the first request, against the opinion of the designer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The scenario is a course and an AI chat.",
+      "inEvidence": "'Students on course tasks, not builders of whole apps', partly in the 'GPT-3.5 era'.",
+      "standing": "match",
+      "explanation": "The question respects the main limit, because it stays with course work. The age of the model concerns the first study, and the lab study is from 2025.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'What do you expect in the next messages of most of these students?'",
+      "inEvidence": "Grade moderate, with 'mostly' and 'rarely'.",
+      "standing": "match",
+      "explanation": "'Expect', 'most' and 'about as little' are as careful as the words of the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'More than 2,500 queries from 52 students to an LLM teaching assistant over a 2023 semester' and 'a 2025 lab study of 20 introductory students', both of which describe what students wrote."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The answer describes the next messages and gives no reason.",
+      "inEvidence": "A description of student queries.",
+      "severity": "none",
+      "explanation": "Neither the setup nor the answer says why students give little context.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "'most of these students'",
+      "inEvidence": "Patterns across students and queries.",
+      "severity": "none",
+      "explanation": "The question speaks of the majority and makes no prediction for one student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Most students are expected to give little context again.",
+      "inEvidence": "Students 'rarely refined' their prompts.",
+      "severity": "none",
+      "explanation": "The question asks what to expect, and the answer is the frequent behavior.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The first answer 'often misses the problem', without a stated reason.",
+      "inEvidence": "The claim measures queries and not the failures of a system.",
+      "severity": "none",
+      "explanation": "The question does not say why one AI answer was wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Course students with an AI chat.",
+      "inEvidence": "Course students with a teaching assistant and with ChatGPT.",
+      "severity": "none",
+      "explanation": "The scenario remains with the studied kind of user and tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

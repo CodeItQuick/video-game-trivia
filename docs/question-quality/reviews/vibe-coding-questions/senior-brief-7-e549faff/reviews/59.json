@@ -1,0 +1,47 @@
+{
+  "questionKey": "4jya46sJRMZt",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The number of fix requests goes together with pages that run. The teacher wants to use it as a mark for how well a page meets the assignment. Which open point must be settled first?",
+  "inferredObjective": "The player sees that a proxy was compared with one outcome, 'it runs', while the mark is about another outcome, 'it meets the assignment'.",
+  "givenInformation": [
+    "One LLM writes all the code.",
+    "Students with more fix requests more often end with a page that runs.",
+    "The mark must show how well each page meets the assignment.",
+    "The teacher wants the number of fix requests as the mark."
+  ],
+  "explanationOnly": [
+    "Students who know that requests are counted will send more of them.",
+    "A proxy for a mark needs a check against the real mark."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The known relation reaches only as far as pages that run. The mark is about the assignment, so the teacher must know if a page that runs also does what the assignment asks.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A page can run and still miss the assignment.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A substitute for a mark must agree with the mark and does not have to cause it.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The teacher must first prove that a relation between two numbers is causal.", "answer": "C", "removedByText": true, "resolvedBy": "The setup says that the number replaces a mark for the assignment. That is a use as a measure, not as a means to better pages." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The evidence is about pages that run, and the mark is about the assignment. This gap must close first.", "assumptions": ["Running and meeting the assignment are different"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that connects the number with the thing that the mark measures.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A mark must stay valid when the course changes its tool.", "assumptions": ["Other LLMs are used"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup has one LLM for all code, so other tools do not affect this mark.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A relation can come from a third cause such as effort, so the number is unsafe until the cause is known.", "assumptions": ["A measure must be a cause"], "contradictsScenario": false, "standing": "wrong", "reason": "Even a proven cause of pages that run says nothing about the assignment.", "resolvedBy": "" },
+    { "answer": "D", "argument": "If experience drives the number, the mark rewards prior experience and is unfair.", "assumptions": ["Fairness between students is the open point"], "contradictsScenario": false, "standing": "wrong", "reason": "The answer to it does not tell if the number reflects how well the page meets the assignment.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'Show the same link' stands in a question about web pages, where 'link' first means a hyperlink. The setup never uses the word for the relation between requests and pages that run.",
+      "recommendation": "Replace 'link' with 'relation' or 'pattern'."
+    }
+  ],
+  "verdict": "keep"
+}

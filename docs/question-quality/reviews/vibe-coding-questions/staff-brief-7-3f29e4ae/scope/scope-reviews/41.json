@@ -1,0 +1,100 @@
+{
+  "questionKey": "6q9akKN3w9aL",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Beginners in a class who use an AI model for a coding task.",
+      "inEvidence": "37 students with ChatGPT, 30 novices with GPT-4o, and engineering students with generated MATLAB code.",
+      "standing": "match",
+      "explanation": "The beginners of the setup are the novices of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Last year the model failed the task at first. This year it solves the task at once, so the correct exercise brings back a task that it does not solve.",
+      "inEvidence": "\"Novices given a task that the AI cannot solve outright\".",
+      "standing": "match",
+      "explanation": "The finding holds only when the model fails. The question makes the player see that this condition is absent this year, and the correct answer restores it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether the students find the faults themselves or send the code back.",
+      "inEvidence": "A loop of wrong code and requests to fix it, \"instead of diagnosing the fault\".",
+      "standing": "match",
+      "explanation": "The contrast between own diagnosis and repeated requests is what the studies saw.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A task beyond the model leads to the loop. Few messages on a solved task do not show diagnosis.",
+      "inEvidence": "An unsolved task comes before the loop.",
+      "standing": "match",
+      "explanation": "The setup keeps this order and does not reverse it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No statement about what the students learned over the year.",
+      "inEvidence": "Learning outcomes belong to another area.",
+      "standing": "match",
+      "explanation": "The exercise tests a present behavior. The teacher makes the claim about the students, and the question treats it as untested.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question asks for a test of a statement and does not predict its result.",
+      "inEvidence": "Moderate grade, three small studies.",
+      "standing": "match",
+      "explanation": "The result of the new exercise stays open, which fits the grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"37 students with ChatGPT in 2025 on a task it could not solve directly\" and \"novices ... who relied on repeated prompting\" describe observed behavior. No assigned comparison is named."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The number of messages fell in the year that the newer model solved the task.",
+      "inEvidence": "Novices enter the loop when the AI does not solve the task.",
+      "severity": "none",
+      "explanation": "The question states no cause for the change. It asks how to test the cause that the teacher suggests.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A statement about the students of a year as a group.",
+      "inEvidence": "Behavior of groups of novices.",
+      "severity": "none",
+      "explanation": "The answer promises no result for one student or for this class.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The beginners of last year sent wrong code back again and again.",
+      "inEvidence": "Novices \"fall into a loop\" on such tasks.",
+      "severity": "none",
+      "explanation": "The loop is an event of one class in the setup, and the question does not say that it always occurs.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The newer model solves the task, and no failure is explained.",
+      "inEvidence": "No benchmark is part of the claim.",
+      "severity": "none",
+      "explanation": "There is no measured difference between systems that the question uses as a reason.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Beginners in a class, with an unnamed model.",
+      "inEvidence": "Students with ChatGPT and GPT-4o, and with generated MATLAB code.",
+      "severity": "none",
+      "explanation": "The group is the studied one. The newer model is used only to set the condition, not to claim a result for it.",
+      "suggestedFix": ""
+    }
+  ]
+}

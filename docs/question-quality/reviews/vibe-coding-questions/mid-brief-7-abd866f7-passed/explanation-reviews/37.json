@@ -1,0 +1,15 @@
+{
+  "explanationKey": "cWvIYdf2epfW",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The study found no significant gap between people with more and less expertise\" supports a similar share for the two groups.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of explanations in steps, experts and sales staff, as the setup does. SQLucid and its percentages are presented as a study and not as the tool of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "\"these steps let a person check the logic without the query language\" gives the mechanism that closes the gap.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"It seems natural that experts stay far ahead, but these steps let a person check the logic\" answers the player who trusts the knowledge of the experts.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The percentages and the absent gap match the claim and belong to a named 2024 study. \"So test such a screen with your own staff\" is visibly advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"The result is for one prototype with models of that year\" gives the limit that matters before a team relies on the result.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to test a step view with the staff \"before you reserve each check for an expert\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup states the steps in everyday words, the correction of a step and the two groups. No scenario fact appears first in the explanation.", "suggestedFix": "" }
+  ]
+}

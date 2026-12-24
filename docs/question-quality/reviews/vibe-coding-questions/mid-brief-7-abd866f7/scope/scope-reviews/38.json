@@ -1,0 +1,100 @@
+{
+  "questionKey": "qyaF2mNiQ7RU",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A tool that was built with AI and turns customer emails into order rows.",
+      "inEvidence": "Deployed AI-built tools: a clinician-built app and a research catalog.",
+      "standing": "match",
+      "explanation": "The email tool is one more deployed AI-built tool. The catalog is also a tool that collects records.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Six weeks of nightly runs with new orders each day and no error alert.",
+      "inEvidence": "Tools that seemed healthy, such as an app that passed all 78 automated cases, still had defects.",
+      "standing": "match",
+      "explanation": "In both, the normal signals are good and nobody compared the content with its source.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Serious faults that a run without an error can hide, such as wrong or absent orders.",
+      "inEvidence": "'Plausible but incomplete or incorrect outputs, not crashes'.",
+      "standing": "match",
+      "explanation": "A comparison of emails with rows finds incomplete and incorrect outputs. The three other checks look only at runs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The absence of alerts does not show correct output.",
+      "inEvidence": "The most consequential defects are silent.",
+      "standing": "match",
+      "explanation": "The answer follows the claim: look at the output, not at crashes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The check is a small weekly sample.",
+      "inEvidence": "Two single-case reports. In one, an independent review found the wrong results.",
+      "standing": "match",
+      "explanation": "The cases do not give a rate or a sample size, and the question does not claim that ten emails find every fault. It asks only which check addresses this kind.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Faults that the six weeks 'can still hide'.",
+      "inEvidence": "Moderate grade from two cases.",
+      "standing": "match",
+      "explanation": "'Can' states that hidden faults are possible, which two cases are enough to show.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'Two 2026 single-case reports'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question matches a check to a kind of fault.",
+      "inEvidence": "Reports of silent defects.",
+      "severity": "none",
+      "explanation": "There is no statement about what makes the faults appear.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "This tool can have hidden faults.",
+      "inEvidence": "Two other tools had them.",
+      "severity": "none",
+      "explanation": "The question does not say that this tool has a fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No frequency is given for the hidden faults.",
+      "inEvidence": "No rate is available from two cases.",
+      "severity": "none",
+      "explanation": "The wording 'can still hide' avoids a rate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure occurred in the scenario.",
+      "inEvidence": "Case reports, not a benchmark.",
+      "severity": "none",
+      "explanation": "The question chooses a precaution and explains no failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A business tool for orders.",
+      "inEvidence": "A clinical app and a research catalog.",
+      "severity": "none",
+      "explanation": "The scenario uses the finding as a reason to look at outputs in one more AI-built tool. It makes no statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

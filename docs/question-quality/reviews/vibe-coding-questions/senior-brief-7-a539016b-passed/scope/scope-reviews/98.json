@@ -1,0 +1,100 @@
+{
+  "questionKey": "mf0uMIRDEben",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Product teams in a company that vibe code minimum viable products.",
+      "inEvidence": "Product teams that use vibe coding: interviews with 22 product team members and a study of 85 surveyed users.",
+      "standing": "match",
+      "explanation": "The question and the claim both name product teams that vibe code. The company is one example of that group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The MVPs take days, run with sample data on the servers of the AI tool, and few reach production.",
+      "inEvidence": "Teams use vibe coding for early front-end prototypes and rarely for production. The bottleneck comes after the minimum viable product.",
+      "standing": "match",
+      "explanation": "An MVP with sample data on the tool servers is an early prototype without backend integration. 'Few of them reach production' agrees with 'rarely for production'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The work that most often delays teams between an MVP and production.",
+      "inEvidence": "Integration with backends, APIs and deployment pipelines is 'the main bottleneck after the minimum viable product'.",
+      "standing": "match",
+      "explanation": "A main bottleneck after the MVP is the work that holds teams back at that step. The question asks which investment addresses that work, and does not claim a measured effect of a template.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Work on backend connections and the deployment pipeline delays the move from MVP to production.",
+      "inEvidence": "Integration with backends, APIs and deployment pipelines is the bottleneck after the MVP.",
+      "standing": "match",
+      "explanation": "Both say that integration work holds back the step to production.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names no year and no tool. It says that the player has no data about the cause of the delays.",
+      "inEvidence": "Interviews in 2025 and a 2026 study, with tools of 2025 and models not named.",
+      "standing": "match",
+      "explanation": "The missing year does not change the answer for this case, because the AI tool in the setup hosts only a prototype with sample data. The integration work is still open there.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question asks for the work that 'most often' delays product teams, when local data is absent.",
+      "inEvidence": "Moderate grade, from interviews and a mixed-methods study that name a 'main bottleneck'.",
+      "standing": "match",
+      "explanation": "'Most often' states a tendency and leaves room for other causes. That is in proportion to a moderate finding about the main bottleneck.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "Interviews with 22 product team members in 2025, and a 2026 mixed-methods study of 85 surveyed users"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Integration work delays teams, and a template addresses that work.",
+      "inEvidence": "Observational reports that integration is the main bottleneck after the MVP.",
+      "severity": "none",
+      "explanation": "The word 'bottleneck' in the claim already says that the work holds teams back. The question says that the template 'addresses the work', and it does not predict that more MVPs reach production.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The player selects an investment for one company from what most often delays product teams.",
+      "inEvidence": "A result across interviewed team members and surveyed users.",
+      "severity": "none",
+      "explanation": "The question asks about product teams in general with 'most often'. The setup says that the cause in this company is not known.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The work that 'most often' delays product teams.",
+      "inEvidence": "The 'main bottleneck' after the minimum viable product.",
+      "severity": "none",
+      "explanation": "'Most often' keeps the finding a frequent result and not a certain one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No single failure is explained. The setup says 'you have no data about the cause of the delays'.",
+      "inEvidence": "Interviews and a survey-based study, with no benchmark or corpus.",
+      "severity": "none",
+      "explanation": "The question uses no benchmark difference and gives no diagnosis of one failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Product teams that use an AI tool to vibe code MVPs in a company.",
+      "inEvidence": "Product team members and users of 2025 tools, with models not named.",
+      "severity": "none",
+      "explanation": "The question stays with product teams and vibe coding tools. The evidence is not limited to one tool, to one model or to students.",
+      "suggestedFix": ""
+    }
+  ]
+}

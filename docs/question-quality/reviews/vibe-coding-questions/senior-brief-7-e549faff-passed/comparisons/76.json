@@ -1,0 +1,13 @@
+{
+  "questionKey": "QBgGjjtOvk+m",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for a check of the stored data against a source outside the app, because the app can report success wrongly. The reviewer names the message and the log, and the author calls the same thing a silent failure. The answers are four steps for the team, so practical-application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The question asks for failures \"that the app itself does not report\", and only one answer adds \"because the message can be wrong\". The setup also names the \"paper receipts\", so general reasoning connects the two.",
+      "suggestedFix": "Remove the hint \"because the message can be wrong\" from the marked answer, and give a reason that does not repeat the point of the question."
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "questionKey": "zxQF7saZ9iz6",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Builders who work only with prompts and do not study code make cost calculators. Which single check will they really do, and will also reveal a total that is wrong but plausible?",
+  "inferredObjective": "The player knows that vibe coders judge the result and avoid the code, and picks a check of the output against an independent value.",
+  "givenInformation": [
+    "The calculators are built from prompts.",
+    "The builders have the habits that are common among vibe coders.",
+    "The builder does the step before each release.",
+    "The step must fit the habits and must find a wrong total that looks normal."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "A hand calculation gives an independent correct value, so a plausible wrong total becomes visible. It needs no look at the code, which vibe coders commonly skip.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Vibe coders commonly run the result and do not read the code.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The builder can calculate a sample total by hand.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "An AI that is asked about its own total often confirms a wrong one.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The habit that matters most is to give every task to the AI, so the step must be a prompt.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The step must also find a wrong total that looks normal, and the opinion of the AI is not a reliable check."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Use of the tool is what vibe coders already do, and a full day covers many inputs.",
+      "assumptions": ["The builder notices a wrong total during the use"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The total looks normal, so use without a reference value does not reveal it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "One more prompt fits the habits perfectly, and a model can find an error in a formula.",
+      "assumptions": ["The model checks the total independently and does not only confirm it"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The model that made the error can repeat it or agree with it, so the step does not find the wrong total reliably.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The error is in the formula, and a reader of the formula finds the cause directly.",
+      "assumptions": ["The builders read and understand code"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Vibe coders commonly do not read the generated code, so the step does not fit their habits.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The builder looks only at the output, as usual, and compares it with a value from another source. A difference shows the error even if the total looks plausible.",
+      "assumptions": ["The hand calculation is correct"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that meets both conditions: no code to read, and an independent reference value.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

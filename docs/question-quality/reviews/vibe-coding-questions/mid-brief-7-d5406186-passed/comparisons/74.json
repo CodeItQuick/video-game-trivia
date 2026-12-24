@@ -1,0 +1,13 @@
+{
+  "questionKey": "z+KS/py3pOi0",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both ask the player to choose a measure of domain correctness when valid syntax is not sufficient. The player picks a next measurement for a stated goal, so practical application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup asks for \"scientifically correct results\", and only \"forces and units that suit the simulated material\" speaks of science. The other answers speak of error messages, sections and equal output, so a match with the goal gives the answer.",
+      "suggestedFix": "Replace one wrong answer with a measure that also sounds scientific but does not show correct content, so that the goal alone does not select the key."
+    }
+  ]
+}

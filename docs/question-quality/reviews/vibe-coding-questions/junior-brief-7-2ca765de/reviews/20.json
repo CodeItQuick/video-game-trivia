@@ -1,0 +1,98 @@
+{
+  "questionKey": "bgLim/6qX9ru",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Users who know their customer data but not code receive generated cleanup scripts that can silently corrupt values. Which single addition to the tool lets these users see for themselves if a script did the right thing?",
+  "inferredObjective": "The player can choose a form of verification that matches the knowledge of the user: concrete data before and after, and not code, model statements or totals.",
+  "givenInformation": [
+    "Office workers get scripts that clean customer tables.",
+    "They know their customers well and cannot read code.",
+    "Some scripts finish and still change a value wrongly.",
+    "The model that wrote the script does not notice the fault.",
+    "You can add one view."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "Before and after values show the real effect of the script in data that the workers know. They need no code and no trust in the model.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The workers can recognize a wrong value of a customer when they see it.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A model that misses the fault also misses it in its own summary or score.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The example rows include rows that the script changed.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The view must cover the complete table and not only a sample, because a single wrong value can be outside the sample.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The workers must judge what the script does, and a number of changes does not show if a change is right."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Plain-language steps let a person without code knowledge follow the logic and object to a wrong rule.",
+      "assumptions": [
+        "The summary describes the real behavior, the fault included."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The model does not notice the fault, so its summary tells what the script was meant to do.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The workers compare real values of customers that they know. A wrong change is visible without code.",
+      "assumptions": [
+        "The rows show changes that the script made."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It shows the actual result and uses the one kind of knowledge that the workers have.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Counts come from the real run and cover the whole table. An unexpected number in a column is a warning.",
+      "assumptions": [
+        "The fault changes many more values than expected."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "A count reveals only a fault of unusual scale. It does not show if a changed value is right, and the setup speaks of a value changed wrongly.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A low score tells the workers which scripts need a closer look.",
+      "assumptions": [
+        "The confidence of the model follows the correctness of the script."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The model does not notice the fault, so its score can be high for a faulty script. The score also shows nothing about the table.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

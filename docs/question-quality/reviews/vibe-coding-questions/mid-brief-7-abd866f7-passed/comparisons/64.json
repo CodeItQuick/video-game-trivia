@@ -1,0 +1,7 @@
+{
+  "questionKey": "dwmhgaKBLMXq",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives predict that sites built with a model share accessibility faults across developers. The reviewer adds the mechanism, a model that repeats its faults for each user. \"Which result do you expect\" asks for a result under stated conditions, so prediction fits. Separate work and separate prompts make unrelated faults plausible, so the player needs the knowledge.",
+  "flags": []
+}

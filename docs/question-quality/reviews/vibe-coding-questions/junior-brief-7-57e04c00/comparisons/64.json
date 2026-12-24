@@ -1,0 +1,13 @@
+{
+  "questionKey": "28iJX85zmnfi",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to compare the separate faults and not the totals. The author stresses the added problems, and the reviewer states the wider point that an equal count hides corrected and new faults. The answers are actions, but the player picks the comparison that decides what a shown result supports, so evidence-interpretation also fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The colleague says that \"the request changed nothing\", and only one answer compares \"the two versions\". The other answers look at one version, a new request or the opinion of the model, so a player can choose without the knowledge that a correction can add faults.",
+      "suggestedFix": "Make one wrong answer a comparison of the two versions that misses the point, for example a comparison of the number of serious faults in each version."
+    }
+  ]
+}

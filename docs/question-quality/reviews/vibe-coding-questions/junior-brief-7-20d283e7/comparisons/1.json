@@ -1,0 +1,13 @@
+{
+  "questionKey": "16ESCuCubLU+",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to connect a link between computer science results and better software to the decision to keep programming basics. The reviewer states it as a match of evidence to a claim, which is the same task in wider words. The text tests it: the player picks the result that speaks against the plan.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The plan is to \"delete the lessons on programming basics\", and only one answer names a neighboring subject, \"better computer science results\". Writing, AI experience and general reasoning are plainly other subjects. A player can match the topic without knowledge of vibe coding or of evidence.",
+      "suggestedFix": "Replace one wrong answer with a result that also concerns programming knowledge but does not support the lessons, for example a result about the confidence of the students in their programming skill. The player must then judge what the result supports, and not only match the subject."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "D3Af+KVsfNxr",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that knowledge of how language models work is a better guide to good prompts than general AI knowledge. The reviewer also names frequent use, which is one of the wrong answers and a part of the same contrast. The player needs to know why a request needs context, which the author expects, and the study result is not necessary. The type conceptual-understanding fits the distinction between two kinds of knowledge.",
+  "flags": []
+}

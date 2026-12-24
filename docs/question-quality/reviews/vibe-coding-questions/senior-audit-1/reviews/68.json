@@ -1,0 +1,44 @@
+{
+  "questionKey": "x9h4/ZsIHj3w",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Developers with visual impairments did tasks with an AI coding assistant. The question asks for their second difficulty, after the difficulty of telling the assistant what they want.",
+  "inferredObjective": "The player knows that it is hard to review what an assistant produced when a person works with a screen reader or magnifier.",
+  "givenInformation": ["The participants are developers with visual impairments.", "They used an AI coding assistant in a task study.", "One difficulty was to convey intent."],
+  "explanationOnly": ["The year of the study."],
+  "selectedAnswer": "A",
+  "selectedReason": "Work with an assistant has two halves: the request and the result. A screen reader presents long generated code and scattered changes in a line, so the result is hard to understand.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The difficulties occurred during the tasks, not before them.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Assistive technology presents generated code in sequence, which makes review slow.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The participants must find what changed and judge it without a visual overview of the diff.", "assumptions": ["The assistant produced text or code that needs review."], "contradictsScenario": false, "standing": "defensible", "reason": "It occurs in each task with an assistant, and visual impairment makes it harder.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Screen reader users depend on the keyboard, and an assistant adds commands that can conflict with their existing ones.", "assumptions": ["The assistant was new to the participants."], "contradictsScenario": false, "standing": "edge-case", "reason": "It is a real problem during setup, but these developers are practiced keyboard users and the setup does not suggest a new tool.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Many tutorials are videos without a description, so useful guidance is scarce.", "assumptions": ["The participants had to teach themselves the tool."], "contradictsScenario": false, "standing": "wrong", "reason": "A task study observes work with the assistant, not a search for learning material.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Paid tools can be hard to obtain for an individual.", "assumptions": ["The participants paid for the tool."], "contradictsScenario": true, "standing": "wrong", "reason": "The participants already used the assistant in the study.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only \"Learning shortcuts\" can tempt a player. \"Finding tutorials\" is outside a task study, and \"Buying licenses\" is impossible for people who already use the assistant.",
+      "recommendation": "Replace C and D with difficulties that occur during a task, such as the switch between chat and editor or the wait for a response."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks what a study observed. It does not connect the difficulty to a choice that a team makes.",
+      "recommendation": "Ask which change to an assistant helps these developers most in review, and give the observed difficulty in the setup."
+    }
+  ],
+  "verdict": "reword"
+}

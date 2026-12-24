@@ -1,0 +1,53 @@
+{
+  "questionKey": "AAQbNw48Uidq",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "You do not understand the code of a generated cleaning script. Which thing about it helps you decide if it works?",
+  "inferredObjective": "The player judges generated code by its behavior on data when the code itself is not readable to them.",
+  "givenInformation": ["A model wrote the script.", "The script cleans data.", "You cannot read the script."],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "Outputs show what the script does to data, and a person can compare them with the expected clean rows. The other three describe the text of the script and not its effect.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The example outputs come from a real run of the script and not from the model's description.", "kind": "missing", "changesAnswer": false, "resolvedBy": "A statement that you ran the script on sample rows" },
+    { "text": "You know what clean data looks like for this data set.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "\"Cannot read\" means that you have no access to the file.", "answer": "B", "removedByText": false, "resolvedBy": "Words that say that you do not understand the code" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A clear name tells you the purpose of the script.", "assumptions": ["The name is accurate."], "contradictsScenario": false, "standing": "wrong", "reason": "A name states an intention and gives no evidence about the result.", "resolvedBy": "" },
+    { "answer": "B", "argument": "You put known messy rows in and look at what comes out, so you see faults without the code.", "assumptions": ["The outputs come from a run."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only item that shows behavior, and the check does not need code knowledge.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A very short script probably skips cases, and a very long one is probably too complex.", "assumptions": ["Length follows quality."], "contradictsScenario": false, "standing": "wrong", "reason": "Correct and incorrect scripts can have the same length.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Names such as duplicate_rows show which steps the script handles.", "assumptions": ["You can look at the code after all."], "contradictsScenario": true, "standing": "wrong", "reason": "You must read the script to see its variable names, and the setup says that you cannot.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["cannot read"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Its file name\" and \"Its line count\" say nothing about quality, and \"Its variable names\" needs the code that the player cannot read. No wrong answer attracts a person with some knowledge.",
+      "recommendation": "Use weak evidence that people do trust, such as the model's own summary of the script or a run that ends with no error message."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"You cannot read\" can mean that the code is not understandable to you or that you have no access to it.",
+      "recommendation": "Write \"You do not understand the code of the data-cleaning script\"."
+    },
+    {
+      "part": "answer B",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"Its example outputs\" does not say if the examples come from a run or from the model's text. Only a run is evidence.",
+      "recommendation": "Write \"Its outputs on sample rows\"."
+    }
+  ],
+  "verdict": "reword"
+}

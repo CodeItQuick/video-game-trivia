@@ -1,0 +1,13 @@
+{
+  "questionKey": "osECvn4S2Cc/",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask what a gap in only some tasks says about its possible causes. The reviewer states the general rule, and the written objective states the case. The setup shows the result and the player judges what it speaks against, so evidence interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer could answer without knowledge. The setup says that for brainstorming \"the gap was very small, or women used it more\", and \"less interest in the use of generative AI\" is the only answer that covers all tasks. The words \"code\" and \"technical roles\" mark the three others as specific to the technical tasks, so logic alone gives the answer.",
+      "suggestedFix": "Remove the word cues from the wrong answers, so that the player must know which causes act only on technical tasks. If the skill to test is the logic itself, say that in the written objective."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "bIeo7dv8n1Pa",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'Expect a lower pass rate' and 'Defects in the data layer were the leading cause' support both halves of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the company rules, the unchanged responses and the API tests that the setup shows. The 80 backends and 20 feature tasks are presented as a study, not as the trial of the player.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a cause: the agent must produce the same responses 'through more structure', and data-layer defects led the failures when requirements accumulated.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expects about 90 percent reads that 'The rules leave the required responses the same, but the agent must produce them through more structure'. This accepts the true half and corrects the conclusion.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The 27.28 points and the leading cause belong to 'A 2026 study' and match the evidence. The advice 'repeat the trial with the rules' stands apart as the view of the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 80 and 20 tasks and the eight frameworks, and it warns that 'The size of the drop in your company can differ'. The framework detail does not change the predicted direction.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to expect a drop when structure rules are added, and to 'repeat the trial with the rules' before trust in the old rate.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The layers, the database, the mapper and the response-only tests are all in the setup. The explanation adds only study results and general knowledge of API tests.", "suggestedFix": "" }
+  ]
+}

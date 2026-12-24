@@ -1,0 +1,100 @@
+{
+  "questionKey": "XWUpIEGE0vgJ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "40 students in one course who write prompts.",
+      "inEvidence": "Studies of 45, 36 and 33 students who used LLM tools.",
+      "standing": "match",
+      "explanation": "The course has the size and the type of people that the three studies had.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Students differ in what they know about language models, and the teacher compares this with their prompts.",
+      "inEvidence": "\"knowledge of AI technology predicted prompt quality\".",
+      "standing": "match",
+      "explanation": "The observation in the setup is a copy of the studied relation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The correct answer is about which test design shows an effect of lessons on prompts.",
+      "inEvidence": "The claim reports which knowledge predicted prompt quality and scores. It reports no lessons and no comparison of test designs.",
+      "standing": "wider",
+      "explanation": "The finding supports the setup, but the answer needs a fact that the claim does not give: a random split isolates the effect of the lessons, and a comparison of old and new prompts does not. The boundary mentions \"a 2026 randomized pilot\" but not what it assigned.",
+      "suggestedFix": "Add a claim about random assignment to the question, or ask what the result of the 40 students shows, with the answer that knowledge of the models goes together with better prompts."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Knowledge goes together with better prompts, and the effect of lessons is still open.",
+      "inEvidence": "Knowledge \"predicted\" prompt quality.",
+      "standing": "match",
+      "explanation": "The question treats the conclusion of the teacher as something to test, so it does not turn \"predicted\" into \"improves\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The teacher does not rely on the pattern alone.",
+      "inEvidence": "\"Three small studies\", one of them a preprint.",
+      "standing": "match",
+      "explanation": "The question teaches caution with a small study, which agrees with the boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The conclusion about lessons is uncertain until the test is done.",
+      "inEvidence": "Moderate grade for a predictive relation.",
+      "standing": "match",
+      "explanation": "The setup says that the teacher \"wants to test this conclusion first\", so the finding is not presented as proof.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"knowledge of AI technology predicted prompt quality\" is a correlation, and the boundary also names \"a 2026 randomized pilot of 33 master's students\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The teacher concludes that lessons improve prompts, and the question asks how to test it.",
+      "inEvidence": "A predictive relation between knowledge and prompt quality.",
+      "severity": "none",
+      "explanation": "The causal statement belongs to the teacher, and the correct answer treats it as not yet shown.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The test compares two halves of the course.",
+      "inEvidence": "Results across groups of students.",
+      "severity": "none",
+      "explanation": "Nothing is said about a single student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The question gives no expected result of the test.",
+      "inEvidence": "Knowledge predicted prompt quality in small studies.",
+      "severity": "none",
+      "explanation": "No higher chance is stated as a certain result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task of a system is part of the setup.",
+      "inEvidence": "Studies of students, not a benchmark.",
+      "severity": "none",
+      "explanation": "The question is about a test of lessons.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students in one course.",
+      "inEvidence": "Students in three studies.",
+      "severity": "none",
+      "explanation": "The finding stays with students and is not applied to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

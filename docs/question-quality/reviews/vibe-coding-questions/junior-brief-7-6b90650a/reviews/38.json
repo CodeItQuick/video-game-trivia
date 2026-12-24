@@ -1,0 +1,57 @@
+{
+  "questionKey": "NfbXr2xBM3iu",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Non-programmers do their usual check of an AI report that has five planted code errors and five planted errors that anyone can see in principle. How many of each kind do they probably catch?",
+  "inferredObjective": "The player knows that review by people without technical skill misses errors of both kinds, also the ones that need no technical skill.",
+  "givenInformation": [
+    "The staff cannot program.",
+    "The reports show figures and the code that calculated them.",
+    "The staff know that the AI often errs.",
+    "Five hidden errors need knowledge of code, and five need no technical knowledge.",
+    "The staff do their normal check."
+  ],
+  "explanationOnly": [
+    "Studies of people who check AI output find that they overlook errors that they have the knowledge to see.",
+    "A test with planted errors measures how much a review catches."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The staff cannot judge the code, and a routine check of plausible AI output also overlooks errors that need no technical skill. General awareness that the AI errs does not make the check systematic.",
+  "confidence": 0.72,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "People without programming knowledge miss errors in code.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The normal check is a quick look and not a step-by-step comparison with the source data.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A sentence that says what the staff do in their normal check." }
+  ],
+  "otherReadings": [
+    { "reading": "Errors that need no technical knowledge are easy to see, and the staff are warned, so they catch most of them.", "answer": "D", "removedByText": false, "resolvedBy": "A fact about how thorough the normal check is." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Reviewers of fluent AI output trust it and skim. They miss what they cannot read and also part of what they can read.", "assumptions": ["The normal check is not systematic."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with what is known about routine review, and it needs only several misses of each kind.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The visible code draws attention, so the staff concentrate on it.", "assumptions": ["The staff can judge code."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that they cannot program and that these errors need knowledge of code.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The staff expect errors, so they check with care and find most of them.", "assumptions": ["Care replaces knowledge of code."], "contradictsScenario": true, "standing": "wrong", "reason": "Five errors need knowledge that the staff do not have.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The staff miss what they cannot read. The other errors are in their own subject, and they know that the AI errs, so they find three or four of five.", "assumptions": ["The normal check covers the figures with care."], "contradictsScenario": false, "standing": "defensible", "reason": "No given fact says that the check of the figures is weak, and the split of the errors by knowledge supports this result.", "resolvedBy": "A fact about the normal check, for example that the staff read each report quickly and compare no figure with its source." }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "How often such staff find each kind of error, which depends on the thoroughness of the normal check.", "isStated": false, "changesAnswer": true, "resolvedBy": "A description of the normal check." }
+  ],
+  "secondReadWords": ["several code errors and several other errors"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "major",
+      "explanation": "\"The staff do their normal check\" does not say how thorough the check is. A careful check of the figures gives answer D, and a quick look gives answer A. The sentence \"The staff know that the AI often errs\" makes D stronger.",
+      "recommendation": "Add one fact about the normal check, for example that the staff read the report once and compare no figure with its source."
+    },
+    {
+      "part": "answers",
+      "category": "one-defensible-answer",
+      "severity": "major",
+      "explanation": "Answers A and D overlap. If the staff miss four code errors and two other errors, they \"miss several\" of both, and they also \"miss most code errors and find most other errors\".",
+      "recommendation": "Use one scale in all four answers, for example \"miss most\" and \"find most\", or give counts that do not overlap."
+    }
+  ],
+  "verdict": "reword"
+}

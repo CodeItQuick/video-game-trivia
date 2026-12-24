@@ -1,0 +1,13 @@
+{
+  "questionKey": "QD/IujdmB/tJ",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives name self-testing during a build as the sign that a model's apps are likely to work. The question asks the player to use that sign to select four models, which is a choice of an action under a limit of time, so the written type fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The goal is \"apps are likely to work\", and \"often runs its own work and checks the result\" is the only answer that mentions a check, so general sense about quality selects it.",
+      "suggestedFix": "Describe the key as a neutral log pattern with a visible cost, for example many runs of the app with many errors on the way, so that the log with few errors looks better to a player without the knowledge."
+    }
+  ]
+}

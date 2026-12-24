@@ -1,0 +1,38 @@
+{
+  "questionKey": "Vlhn2KIVSP46",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A colleague concludes from three failed attempts with one free model that no AI can build a 16-function app from one request. Which experiment puts that broad conclusion to the test?",
+  "inferredObjective": "The player sees that a claim about AI in general rests on one weak model, and varies the model while the request stays the same.",
+  "givenInformation": [
+    "The model is a free one",
+    "The app has 16 functions and the request describes each one",
+    "Three attempts gave two or three functions each",
+    "The claim is about AI in general, this app and one request"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The claim covers all AI, but the evidence covers one free model. The same request to a stronger model keeps the app and the single request fixed and can disprove the claim.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A paid model is usually more capable than a free one", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The request is already complete enough, because it describes each function", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The statement is only about this free model, so more attempts give better evidence", "answer": "A", "removedByText": true, "resolvedBy": "The quotation says \"AI\", not \"this model\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Three attempts are a small sample, and output varies, so ten more show if a full build ever occurs.", "assumptions": ["The claim is about this model only"], "contradictsScenario": true, "standing": "wrong", "reason": "Three attempts agree at two or three of 16, and more runs of one model say nothing about other AI.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Half the size shows where the limit of the model is.", "assumptions": ["The size limit is the matter in dispute"], "contradictsScenario": true, "standing": "wrong", "reason": "Eight functions are not this app, so neither result confirms or refutes the claim.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It changes only the model, and one full build is a counterexample to the claim.", "assumptions": ["The paid model is stronger"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only test that goes past the one model on which the general claim rests.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A poor prompt can cause the failure, so a richer request tests if the prompt is the limit.", "assumptions": ["The first request lacked necessary detail"], "contradictsScenario": false, "standing": "wrong", "reason": "The request already describes each function, and the result still covers one free model only.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "best", "decidedBy": "Which result can disprove the quoted claim about AI, this app and one request", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,86 @@
+{
+  "questionKey": "aqo+igsHa8Fw",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The rule releases the 140 pages on which the checker found nothing. An expert has time for 20 manual tests. Which pages must the expert test to learn if that release is safe?",
+  "inferredObjective": "The player can aim a small manual sample at the group where a missed fault does harm, and knows that a clean automated report does not prove accessibility.",
+  "givenInformation": [
+    "The checker reports faults on 60 of 200 pages and none on 140.",
+    "The rule releases pages without reports and repairs the others.",
+    "An expert can test 20 pages with a screen reader before the decision.",
+    "A screen reader reads pages aloud."
+  ],
+  "explanationOnly": [
+    "An AI model generated the pages."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The rule is unsafe only if released pages have faults that the checker missed. All released pages are in the group of 140, so each of the 20 tests there gives evidence on that risk, and a random choice permits an estimate for the group.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Safe means that the released pages have no serious accessibility faults.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "An automated checker can miss faults that a test with a screen reader finds.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "These are exactly the pages that go to users without a further look, so a missed fault does its harm here.",
+      "assumptions": ["The expert finds faults that the checker does not see."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "All 20 tests measure the rate of missed faults in the group that the rule releases.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The sample shows if the reports of the checker are correct, and so if the checker deserves trust.",
+      "assumptions": ["Correct reports imply that the checker misses few faults."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The rule repairs these pages before release. False alarms cost work but are no risk of the release, and correct alarms say nothing about missed faults.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The worst pages show the most serious problems, and the expert can learn the fault patterns of the model there.",
+      "assumptions": ["The worst pages represent the pages without reports."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The rule already holds these pages back, and the selection is not representative of the released ones.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A sample from all pages has no selection bias and tests both parts of the rule.",
+      "assumptions": ["The question is about the quality of all generated pages."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "On average six of the 20 tests go to pages that the rule does not release, so fewer tests address the risk.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most evidence",
+      "decidedBy": "The information that the tests give on faults in the pages that the rule releases.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

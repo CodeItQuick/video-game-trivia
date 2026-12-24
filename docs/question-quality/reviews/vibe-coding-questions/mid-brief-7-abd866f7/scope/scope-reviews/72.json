@@ -1,0 +1,100 @@
+{
+  "questionKey": "WSwglfwSXdWd",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "30 complete apps from coding agents, in Python, JavaScript or Java.",
+      "inEvidence": "\"300 artifacts from three coding agents across Python, JavaScript and Java\".",
+      "standing": "match",
+      "explanation": "The apps have the same origin and the same three languages as the studied artifacts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The IT team copies each project to a clean machine and follows its setup steps.",
+      "inEvidence": "The artifacts ran \"out of the box in a clean environment\".",
+      "standing": "match",
+      "explanation": "A clean machine with only the given setup steps is the studied situation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "If the apps start, and what the failures come from.",
+      "inEvidence": "68.3 percent ran, and half of the failures were \"missing dependencies and configuration\".",
+      "standing": "match",
+      "explanation": "\"Missing packages or settings\" is a plain form of missing dependencies and configuration.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Failures come often from the environment and not only from the code.",
+      "inEvidence": "Half of the failures were not faulty code.",
+      "standing": "match",
+      "explanation": "The answer gives the same source of failure as the claim and does not deny faulty code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The mix of the three languages is not given.",
+      "inEvidence": "Java ran at 44 percent, below the total of 68.3 percent.",
+      "standing": "match",
+      "explanation": "More Java apps only raise the number of failures, so \"Several fail\" stays correct for a mixed set.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What do you expect\", with \"several\" and \"a common cause\".",
+      "inEvidence": "Moderate grade from one study.",
+      "standing": "match",
+      "explanation": "The words are loose, and the measured rate gives about nine or ten failures in 30 apps.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"300 artifacts from three coding agents\", scored by the share that \"ran out of the box in a clean environment\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Missing packages or settings are a common cause of failed starts.",
+      "inEvidence": "Half of the failures \"were missing dependencies and configuration\".",
+      "severity": "none",
+      "explanation": "The study sorted the failures by their source, so the word \"cause\" agrees with the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "An expectation for a set of 30 apps.",
+      "inEvidence": "A rate over 300 artifacts.",
+      "severity": "none",
+      "explanation": "No single app is said to fail, and the set is large enough for \"several\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Several fail\" and \"a common cause\".",
+      "inEvidence": "About a third failed, and half of those had missing parts.",
+      "severity": "none",
+      "explanation": "Neither phrase is stronger than the measured shares.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The answer names a common cause for the group of failures.",
+      "inEvidence": "Shares of failure types across many artifacts.",
+      "severity": "none",
+      "explanation": "The question does not tell the player why one specific app failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"Coding agents\" in a company, not named.",
+      "inEvidence": "Three coding agents in one 2026 study.",
+      "severity": "none",
+      "explanation": "The study covers more than one agent, and the setup limits the case to the three studied languages.",
+      "suggestedFix": ""
+    }
+  ]
+}

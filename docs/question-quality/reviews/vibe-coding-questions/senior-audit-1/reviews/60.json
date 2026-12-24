@@ -1,0 +1,46 @@
+{
+  "questionKey": "O1WOrBUC/CH2",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners send an AI short debugging requests with little context. The question asks from which group of people this finding comes.",
+  "inferredObjective": "The player knows that the evidence on novice debugging requests comes from courses, so it does not automatically hold for other users.",
+  "givenInformation": ["The people are novices.", "They ask an AI for debugging help.", "Their requests are short and give little context."],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "Studies of novice programmers usually observe students in a course. Enterprise users and professional teams do not fit the word 'novices'.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The evidence was collected from students in a programming course.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The source of the requests, such as the logs of a course assistant" },
+    { "text": "Research on novice programmers mostly samples students.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Novices are people without programming experience who build complete applications with an AI.", "answer": "C", "removedByText": false, "resolvedBy": "Where the requests were collected" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "New staff in a company can also be novices with a tool.", "assumptions": ["The novices work in a company"], "contradictsScenario": false, "standing": "wrong", "reason": "The word 'enterprise' does not suggest beginners, and the setup gives no company context.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Course assistants log many debugging requests from beginners, which gives exactly this evidence.", "assumptions": ["The evidence comes from a course"], "contradictsScenario": false, "standing": "defensible", "reason": "Students are the usual meaning of novices in research on programming.", "resolvedBy": "" },
+    { "answer": "C", "argument": "People who build an application with prompts alone are often beginners and write 'it does not work, fix it'.", "assumptions": ["The evidence covers novices outside a course"], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds only when the sample was builders without training, which the setup does not suggest.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Professionals under pressure also paste an error with no context.", "assumptions": ["The behavior is the same for experts"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says novices, and professional teams are not novices.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["this evidence"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup states a general claim about 'novices' and gives no source. The question then asks about 'this evidence'. A player must guess that the novices were students and not beginners who build whole applications.",
+      "recommendation": "Say where the requests were collected, and ask for which group the finding is still unproven."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Enterprise users' and 'Professional teams' contradict 'novices' at once. Only 'Whole-app builders' is a credible wrong answer.",
+      "recommendation": "Replace these two with other groups of beginners, such as bootcamp graduates in a first job or self-taught hobbyists."
+    }
+  ],
+  "verdict": "reword"
+}

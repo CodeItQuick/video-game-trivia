@@ -1,0 +1,45 @@
+{
+  "questionKey": "8CDjpWtiC4DJ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "One developer types little but controls the design. The other types half and accepts the agent's structure. Which one resembles the usual practice of experienced professionals, and what makes the resemblance?",
+  "inferredObjective": "The player knows that experienced developers keep control of design decisions when they use agents, and that the share of typed code is not the measure of control.",
+  "givenInformation": [
+    "Both developers add the same feature with a coding agent.",
+    "Developer A types almost no code, chooses the data model first and rejects changes that do not fit it.",
+    "Developer B types half of the code and keeps the agent's structure for the rest because the tests pass."
+  ],
+  "explanationOnly": ["The survey or observation that shows how professionals work with agents."],
+  "selectedAnswer": "B",
+  "selectedReason": "Experienced developers plan the design, supervise the agent and reject output that does not fit. Developer A does this. Developer B gives the structure to the agent.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Most experienced professionals keep control of the design when they work with agents.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The share of hand-typed code does not separate professionals from others as well as design control does.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The comparison is about how much code professionals type by hand.", "answer": "D", "removedByText": true, "resolvedBy": "The setup contrasts who chooses the structure, and it says that Developer B keeps the agent's structure only because the tests pass." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Work with an agent means that the agent types, and Developer A does exactly that.", "assumptions": ["Delegated typing is the mark of professional practice"], "contradictsScenario": false, "standing": "wrong", "reason": "The person is right but the reason is not. A beginner also leaves the typing to the agent, so it does not mark experienced practice.", "resolvedBy": "" },
+    { "answer": "B", "argument": "She sets the data model before the agent starts and sends back what breaks it. That is supervision of the design.", "assumptions": ["Professionals keep the design decisions"], "contradictsScenario": false, "standing": "defensible", "reason": "It names the behavior that experienced developers keep for themselves, and the setup shows it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Automated tests are a professional habit, and they give an objective check of agent output.", "assumptions": ["Passed tests are enough to accept a structure"], "contradictsScenario": false, "standing": "wrong", "reason": "Tests check behavior. Professionals also review whether the structure fits, and Developer B skips that.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Many experienced developers do not trust agents with all code and still write a large part by hand.", "assumptions": ["The typed share matters more than control of the design"], "contradictsScenario": false, "standing": "wrong", "reason": "Hand-typed code does not offset the uncritical acceptance of the structure of the other half.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "more like most", "decidedBy": "The usual practice of experienced developers with agents, which is the knowledge under test.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"Who works more like most experienced professional developers\" asks what a population does. No decision of the player depends on it directly, although the scenario tests a useful idea.",
+      "recommendation": "Ask which habit of the two developers a team must copy, and keep the setup and the reasons."
+    }
+  ],
+  "verdict": "keep"
+}

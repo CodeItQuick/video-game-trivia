@@ -1,0 +1,15 @@
+{
+  "explanationKey": "DRhqHNcYEUh2",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"First count how many week-one users are still in the survey\" is the marked number in other words.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the weekly survey, the rising score and the three other displayed numbers. The 17 of 26 participants belong to a named study and are not mixed with the team's figures.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows how the score can rise without better replies: \"If the people with unhelpful replies stopped, the score rises and no reply is better.\"", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the prompts per user, it says that such numbers \"describe how people use the tool\" and \"do not show who left\". That is the reason why they do not test the claim.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The survey logic stands on its own before the research. The study sentence reports only the abandonment count and the factor of 11, as the claim does.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"This is one study with ChatGPT of that year, so the size of the effect in your team is unknown\" gives the full boundary and its consequence.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to check who still answers a survey before a higher score counts as an improvement.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the survey \"goes to the people who used ChatGPT that week\". The departure of unhappy users is stated as a possibility with \"if\", not as a new fact.", "suggestedFix": "" }
+  ]
+}

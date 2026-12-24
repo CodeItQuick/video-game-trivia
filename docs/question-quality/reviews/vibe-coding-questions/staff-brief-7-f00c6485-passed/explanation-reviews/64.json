@@ -1,0 +1,15 @@
+{
+  "explanationKey": "FoNYq4I+6Mfo",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Daily use on the wards turns a prototype into a product\" and \"The hackathon showed no such work\" both mark daily use as the plan that exceeds the result.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the nurses, the wards, the hackathon and \"the other three plans\", which the player sees. The survey and the 2025 hackathon are introduced as evidence, not as scenario facts.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that daily use needs somebody to \"deploy and maintain\" the product, and that the one-day event did not show this work.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A second version after comments is covered by \"each one asks only for more prototypes, and the nurses showed that they can build these\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The opening finding matches the claim, and \"The evidence is\" names its sources. The step from daily use to a product is applied to the wards and does not read as a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the 85 users, the 39 interviews, the hackathon, the single account and \"cloud tools of 2025 to 2026\", which is the full boundary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Plan technical help before a prototype goes into daily use\" tells the player what to do.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the nurses built prototypes in one day and that no plan includes a developer. The need for deployment and maintenance is subject knowledge.", "suggestedFix": "" }
+  ]
+}

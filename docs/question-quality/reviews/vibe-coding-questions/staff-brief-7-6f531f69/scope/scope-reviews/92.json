@@ -1,0 +1,97 @@
+{
+  "questionKey": "782pfnekizZr",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Bug reports of an AI testing agent about a generated web app.",
+      "inEvidence": "The 85 percent false positives come from \"120 human-built academic websites\". The 102 AI-generated apps gave a different result: poor detection of annotated bugs.",
+      "standing": "wider",
+      "explanation": "The answer needs the false positive rate, and that rate was not measured on generated apps. The setup says \"your generated web app\", so it carries the rate to another group of sites.",
+      "suggestedFix": "Change \"your generated web app\" to \"your web app\"."
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An agent based on a 2025 model files 40 reports, and a coding tool acts on each one unread.",
+      "inEvidence": "A 2025 agent-based tester filed bug reports on websites.",
+      "standing": "match",
+      "explanation": "The agent files reports by itself, as in the study. The unread handover is a scenario detail that keeps the false reports in the set.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Most code changes touch a part that worked correctly.",
+      "inEvidence": "85 percent of the bug reports were false positives.",
+      "standing": "match",
+      "explanation": "A false positive reports a fault where none exists. The setup says that the tool \"changes the code for each report\", so a change for a false report touches a part without that fault.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "False reports outnumber real ones.",
+      "inEvidence": "85 percent false positives.",
+      "standing": "match",
+      "explanation": "Both put the majority of the reports on the false side.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup dates the agent with \"based on a 2025 model\".",
+      "inEvidence": "\"a 2025 agent-based tester\"; the claim says \"not yet reliable\".",
+      "standing": "match",
+      "explanation": "The date in the setup stops a player from the use of the rate for later agents.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What do you expect from most of these 40 code changes?\"",
+      "inEvidence": "Moderate grade, with a rate of 85 percent.",
+      "standing": "match",
+      "explanation": "An expectation about \"most\" is weaker than the measured 85 percent and suits a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "\"A 2026 benchmark of 102 AI-generated web applications with mainstream vision-language models, and a 2025 agent-based tester on 120 human-built academic websites\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The code changes follow from the reports.",
+      "inEvidence": "A share of false reports.",
+      "severity": "none",
+      "explanation": "The link from report to change is a fact of the setup and not a causal claim about the research.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "An expectation for most of 40 reports on one app.",
+      "inEvidence": "A rate over 120 websites.",
+      "severity": "none",
+      "explanation": "The question asks what \"you expect\" and does not state a certain result for this app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"most of these 40 code changes\"",
+      "inEvidence": "85 percent of the reports were false.",
+      "severity": "none",
+      "explanation": "\"Most\" keeps the result a frequency and leaves room for real faults among the reports.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question predicts the value of the changes.",
+      "inEvidence": "Scores of testers across sites.",
+      "severity": "none",
+      "explanation": "The question does not ask why the agent failed on a report.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A generated web app, checked by an unnamed AI testing agent.",
+      "inEvidence": "One agent tester on human-built academic websites gave the false positive rate.",
+      "severity": "minor",
+      "explanation": "The rate moves from human-built academic sites to a generated app. The practical lesson stays the same, because the claim itself calls the handover of the check of a generated app \"not yet reliable\": read the reports before you act.",
+      "suggestedFix": "Remove \"generated\" from the setup."
+    }
+  ]
+}

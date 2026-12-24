@@ -1,0 +1,100 @@
+{
+  "questionKey": "NJS3Gj5BurDI",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two AI agents that build whole programs.",
+      "inEvidence": "\"2026 frontier agents built large whole systems\".",
+      "standing": "match",
+      "explanation": "Agents A and B stand for the best results of the two benchmarks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One set of programs built from published standards, and a different set rebuilt from behavior only.",
+      "inEvidence": "\"standards-driven tasks\" in SWE-AGI, and programs reimplemented \"from behavior alone\" in MirrorCode.",
+      "standing": "match",
+      "explanation": "The setup keeps the two sources of information and says that the sets of programs differ, as the two separate benchmarks do.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "19 of 22 programs, and 56 percent of the other set.",
+      "inEvidence": "\"solved 19 of 22\" and \"at 56 percent\".",
+      "standing": "match",
+      "explanation": "The numbers and the idea of completed programs agree. The strict tests are a plausible detail of the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The two scores do not yet show that a standard gives more success than behavior.",
+      "inEvidence": "Two results side by side, with no comparison of the two sources on the same programs.",
+      "standing": "match",
+      "explanation": "The colleague's direction is under test, and the correct answer does not assume it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A fair trial holds the agent and the programs constant.",
+      "inEvidence": "Two benchmarks with their own tasks and with large budgets.",
+      "standing": "match",
+      "explanation": "The question teaches that the results of different benchmarks do not isolate one factor. The large budgets do not change the choice of the trial.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The statement of the colleague needs a new trial.",
+      "inEvidence": "Grade moderate.",
+      "standing": "match",
+      "explanation": "The question predicts no result for the trial.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"solved 19 of 22 standards-driven tasks\" and \"SWE-AGI with gpt-5.3-codex and claude-opus-4.6, and MirrorCode\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The colleague says that the standard \"gives\" more success, and the question asks how to test it.",
+      "inEvidence": "Two separate scores without a controlled comparison.",
+      "severity": "none",
+      "explanation": "The causal sentence is the untested claim, and the correct answer supplies the control that it lacks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "No prediction for one agent or for one program.",
+      "inEvidence": "Scores over sets of tasks.",
+      "severity": "none",
+      "explanation": "The answer is a trial design, so no group result falls on one case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Scores appear as counts and percentages.",
+      "inEvidence": "The same count and the same percentage.",
+      "severity": "none",
+      "explanation": "Nothing says that a standard always leads to success.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question does not explain why a program of agent B failed.",
+      "inEvidence": "Scores without causes of failure.",
+      "severity": "none",
+      "explanation": "The correct answer avoids an explanation of the lower score.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The scores belong to agents A and B.",
+      "inEvidence": "The best agents of two 2026 benchmarks.",
+      "severity": "none",
+      "explanation": "The scores are not applied to other agents, and the rule for a fair trial does not rest on one tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

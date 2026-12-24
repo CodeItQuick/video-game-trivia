@@ -1,0 +1,15 @@
+{
+  "explanationKey": "HplnDLN9d0/Q",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A complete reading of 40 sessions tests the conclusion\" names the marked count as the good test.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The first messages, the second person, the last messages and the 40 sessions are all displayed. The 11,579 sessions and the 61 percent are presented as research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "Opening turns \"framed the task\" and debugging requests came in later turns, so only a complete reading reaches them.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the count of last messages it says that they \"leave out the repairs in the middle of a session\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Two sentences report dated findings, and \"So the first message is the wrong place to count repairs\" starts the conclusion. The figures agree with the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the tools and years of the sessions, and it says that the 61 percent comes from \"19 students on Replit\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to read whole sessions, and that more data from the first message gives only \"a more exact count of the same place\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that only the first message was sorted. The place of repairs in a session comes from research and not from a new fact about this team.", "suggestedFix": "" }
+  ]
+}

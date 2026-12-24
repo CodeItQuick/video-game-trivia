@@ -1,0 +1,57 @@
+{
+  "questionKey": "xrVvjpbHa2cJ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In ten rounds of page improvement, a person and an AI split two jobs: say what to change next, and score the result. Who must do which job so that the last page is best?",
+  "inferredObjective": "The player knows that human direction in each round matters more than human scoring, because instructions from an AI lose the goal over many rounds.",
+  "givenInformation": [
+    "One person and one AI model work together for ten rounds",
+    "Each round has an instruction job and a scoring job",
+    "The person can do only one job in each round",
+    "The aim is the best final page"
+  ],
+  "explanationOnly": [
+    "The experiment that compared human, AI and mixed roles in iterative vibe coding",
+    "Results get worse over the rounds when an AI writes the instructions"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The instruction steers what changes, so the person keeps the direction in all ten rounds. A score only judges what is already there, and an AI can do that well enough.",
+  "confidence": 0.75,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "AI instructions lose the goal over many rounds more than AI scores mislead", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The score does not steer the next instruction or select the final page in a decisive way", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement of what happens with the score in each round" },
+    { "text": "The final page is best when it matches what people want, not a technical measure", "kind": "missing", "changesAnswer": false, "resolvedBy": "A statement of who judges the final page and against what" }
+  ],
+  "otherReadings": [
+    { "reading": "The score decides which version survives and is the feedback for the next instruction, so the scorer controls the result", "answer": "C", "removedByText": false, "resolvedBy": "A statement of what the score is used for" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The first instruction sets the goal, and the AI can then work out the details at speed.", "assumptions": ["The AI keeps to the first goal for nine rounds"], "contradictsScenario": false, "standing": "wrong", "reason": "It uses the person once for direction, and the later rounds can move away from the goal.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The person sees the page and says what is wrong with it. This intent is the input that the AI does not have.", "assumptions": ["The AI scores are good enough"], "contradictsScenario": false, "standing": "defensible", "reason": "The instruction is the only job that directly determines the next change.", "resolvedBy": "A statement of what the score is used for" },
+    { "answer": "C", "argument": "AI models write detailed prompts well, but they judge visual quality poorly and praise their own work. Human scores select the good pages and correct the course.", "assumptions": ["The scores go back to the AI or select the page that continues"], "contradictsScenario": false, "standing": "defensible", "reason": "The text does not say what a score does. If it selects versions or steers the AI, human judgment in each round is a normal and sound practice.", "resolvedBy": "A statement that the score only records quality or only keeps or rejects a page, and that it tells the instruction writer nothing" },
+    { "answer": "D", "argument": "The exchange gives the person influence on both jobs and brings new ideas from both sides.", "assumptions": ["A mix is better than the best fixed role"], "contradictsScenario": false, "standing": "wrong", "reason": "If one job profits more from the person, the exchange gives that job away in half of the rounds.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "The quality of the final page, with no statement of who judges it or how the score affects it", "isStated": false, "changesAnswer": true, "resolvedBy": "What the score is used for, and who judges the final page" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "The setup says only \"score the new page\" and not what the score does. If the score selects the page that continues or guides the next instruction, a player who knows that AI models judge design poorly has a sound case for answer C. If it only records quality, answer B is best.",
+      "recommendation": "Add one sentence that says what the score does, for example that it only decides whether to keep the new page or the previous one and gives no advice for the next instruction."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"the best final page\" has no judge and no criterion, so the player must assume that human taste decides.",
+      "recommendation": "Say what the page is judged against, for example how near it comes to the page that the person wants."
+    }
+  ],
+  "verdict": "reword"
+}

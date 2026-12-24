@@ -1,0 +1,97 @@
+{
+  "questionKey": "oPzvTjdKS0g2",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a beginner programming course.",
+      "inEvidence": "120 beginning coders and more than 900 CS1 students.",
+      "standing": "match",
+      "explanation": "CS1 students are students of a beginner course.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A model writes small programs from student prompts, and a test fails.",
+      "inEvidence": "Students \"whose prompts failed\", with failing tests available to trace.",
+      "standing": "match",
+      "explanation": "The moment after a failed prompt is the moment that the claim describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A step that most beginners do not take without help.",
+      "inEvidence": "What novices did after a failure: they added detail or clarified intent.",
+      "standing": "match",
+      "explanation": "The question asks about behavior and not about how much the hint improves learning, which the claim does not measure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Tracing is the rare step. More detail, added cases and a clearer goal are the usual steps.",
+      "inEvidence": "Students \"clarified their intent instead of tracing the code or the failing tests\".",
+      "standing": "match",
+      "explanation": "The correct answer is the step that students left out, and the three wrong answers are forms of the steps that they took.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A course page with one hint. No model is named.",
+      "inEvidence": "A code model of 2023 and GPT-4o mini in 2026. The choice between edit and new prompt by bug source is in another claim.",
+      "standing": "match",
+      "explanation": "The question does not ask which repair is better for a type of bug, so it stays outside the excluded subject.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Most beginners do not take without help\".",
+      "inEvidence": "Moderate grade, stated as a general pattern of novices in two groups.",
+      "standing": "match",
+      "explanation": "\"Most\" leaves room for exceptions and agrees with the general form of the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"beginners kept extending a failing prompt\" and \"students whose prompts failed clarified their intent\": the claim reports the behavior of the students and names no assigned conditions" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The hint names a step that is missing.",
+      "inEvidence": "The students seldom took this step.",
+      "severity": "none",
+      "explanation": "The question does not say that the hint makes programs or students better. It asks only which hint fits the wish.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"Most beginners\".",
+      "inEvidence": "A pattern in groups of novices.",
+      "severity": "none",
+      "explanation": "The statement stays at the level of the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Most\", and not \"all\".",
+      "inEvidence": "Novices \"add detail to the request instead of\" reading the code.",
+      "severity": "none",
+      "explanation": "The question is no stronger than the claim about how frequent the behavior is.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The reason for the failed test is not asked.",
+      "inEvidence": "The claim is about reactions to a failure.",
+      "severity": "none",
+      "explanation": "No single failure receives an explanation from a general score.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Beginners in a course.",
+      "inEvidence": "Beginners with two different models, three years apart.",
+      "severity": "none",
+      "explanation": "The question keeps to students and does not extend the behavior to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

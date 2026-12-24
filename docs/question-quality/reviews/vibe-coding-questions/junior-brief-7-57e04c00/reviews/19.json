@@ -1,0 +1,45 @@
+{
+  "questionKey": "gre5Ro9XFwX5",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners accept AI solutions as soon as some output appears, and wrong results pass. Which rule makes them check that the output is right?",
+  "inferredObjective": "The player knows that output is not proof, and that a check needs an expected result from a source other than the solution.",
+  "givenInformation": [
+    "Beginners paste full exercises into an assistant",
+    "They run the solution once, see output and hand it in",
+    "Several solutions were wrong, and nobody noticed"
+  ],
+  "explanationOnly": [
+    "The habit to paste the full exercise is a second problem that the question does not ask about"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "With two expected results in hand, the beginner must compare the output with something that did not come from the assistant. That is the step that is absent now.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A beginner can calculate two small results by hand from the exercise text", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An assistant that misread the exercise can repeat the mistake in its own tests", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The rule must stop the habit to paste the full exercise", "answer": "B", "removedByText": true, "resolvedBy": "The question names the missing check of the results" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The beginner learns what is correct before the output can influence him, and sees a mismatch directly.", "assumptions": ["The exercise allows a calculation by hand"], "contradictsScenario": false, "standing": "defensible", "reason": "It adds the comparison with an independent result that the beginners skip.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Small parts are easier to understand, so an error is easier to see.", "assumptions": ["The beginner examines each part"], "contradictsScenario": false, "standing": "wrong", "reason": "It changes the input to the assistant. The beginner can still accept each part because it prints something.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An assistant that runs tests finds some faults, and the rule costs a beginner one sentence.", "assumptions": ["The assistant understood the exercise and really runs the tests"], "contradictsScenario": false, "standing": "wrong", "reason": "The same source judges its own work, and the beginner still compares nothing. A misread exercise gives tests that pass on wrong results.", "resolvedBy": "" },
+    { "answer": "D", "argument": "To explain each line makes the beginner read the code and can expose a wrong step.", "assumptions": ["The beginner understands enough to see the error"], "contradictsScenario": false, "standing": "wrong", "reason": "It improves the understanding of the code, but no result is compared with an expected value.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "minor",
+      "explanation": "'Which rule addresses the missing check' has no comparing word. 'Ask the assistant to test its solution' also adds some check, although a weaker one, so a strict reader can say that two rules address it.",
+      "recommendation": "Write 'best addresses', or say that the check by the beginners is missing."
+    }
+  ],
+  "verdict": "keep"
+}

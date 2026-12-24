@@ -1,0 +1,100 @@
+{
+  "questionKey": "P9SJoldGZ2JI",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "164 programming prompts and several models.",
+      "inEvidence": "'a 2025 study that rewrote 164 HumanEval prompts at CEFR levels across several models'.",
+      "standing": "match",
+      "explanation": "The year, the number of prompts and the use of several models agree.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The prompts were rewritten at several English proficiency levels and then run.",
+      "inEvidence": "Prompts rewritten at CEFR levels and run with every model tested.",
+      "standing": "match",
+      "explanation": "The setup is a direct description of the 2025 study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The most correct code.",
+      "inEvidence": "'gave more correct code'.",
+      "standing": "match",
+      "explanation": "Code correctness is the measure in both texts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Advanced English gave more correct code than intermediate or basic English.",
+      "inEvidence": "'prompts written at a higher English proficiency gave more correct code with every model tested'.",
+      "standing": "match",
+      "explanation": "Advanced is the highest of the offered levels, so the stated trend selects it. The claim gives no score for each level.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One 2025 study of rewritten programming prompts.",
+      "inEvidence": "HumanEval prompts in English. Prompts in other languages belong to another claim.",
+      "standing": "match",
+      "explanation": "The question stays with levels of English and with the prompts of that study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One level gave the most correct code in the study.",
+      "inEvidence": "Moderate grade, and the same trend with every model tested.",
+      "standing": "match",
+      "explanation": "The trend held for every model, so a plain past statement about the study is supported.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "'CS achievement correlated at r = .39' in a 'preregistered 2026 study of 100 tertiary students' is observational, and 'rewrote 164 HumanEval prompts at CEFR levels across several models' is a benchmark"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The level of English in the prompt gave more correct code.",
+      "inEvidence": "The researchers rewrote the same prompts at set levels, and the claim says the higher level 'gave more correct code'.",
+      "severity": "none",
+      "explanation": "The question rests on the rewritten prompts, where the level was varied on purpose, and not on the student correlations.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Compares levels over 164 prompts.",
+      "inEvidence": "A result over the same set of prompts.",
+      "severity": "none",
+      "explanation": "The question promises nothing about one prompt or one writer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Asks which level gave the most correct code.",
+      "inEvidence": "Higher proficiency gave more correct code.",
+      "severity": "none",
+      "explanation": "'Most' compares totals and does not say that advanced English always gives correct code.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Describes no failed program.",
+      "inEvidence": "A difference across benchmark prompts.",
+      "severity": "none",
+      "explanation": "The question does not use the proficiency trend to explain one wrong output.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Refers to several models in one 2025 study.",
+      "inEvidence": "The trend held 'with every model tested'.",
+      "severity": "none",
+      "explanation": "The past tense and the named study keep the answer with the models that were tested.",
+      "suggestedFix": ""
+    }
+  ]
+}

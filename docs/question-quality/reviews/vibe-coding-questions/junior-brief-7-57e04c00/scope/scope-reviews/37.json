@@ -1,0 +1,97 @@
+{
+  "questionKey": "vt6yoQqEpmRL",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI-generated shop page with descriptions that an AI model wrote.",
+      "inEvidence": "300 UIs from three commercial models, and ChatGPT and Claude output.",
+      "standing": "match",
+      "explanation": "A generated shop page is one example of an LLM-generated UI.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An automated checker passes the page after the model adds the image descriptions.",
+      "inEvidence": "A generated interface 'can pass automated accessibility checks' and still hold violations such as meaningless alt text.",
+      "standing": "match",
+      "explanation": "The state after the second run, a clean report on generated alt text, is the state in the claim. The repair step is an added detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The clean report shows only that the descriptions exist.",
+      "inEvidence": "Syntactic checkers cannot see semantic violations, such as meaningless alt text.",
+      "standing": "match",
+      "explanation": "If a checker cannot see that a text is meaningless, its pass supports presence and not meaning.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A pass does not show that the text matches the image or helps blind customers.",
+      "inEvidence": "An interface can pass and 'still fail screen reader users'.",
+      "standing": "match",
+      "explanation": "Both say that a pass is not proof of usable content, and the three wrong answers claim that proof.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "An automated checker that is not named.",
+      "inEvidence": "The limit applies to 'syntactic checkers', for models of 2025 to 2026.",
+      "standing": "match",
+      "explanation": "The setup describes a checker that finds images without a description, which is a syntactic check. The year of the model does not change what the checker sees.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The report shows that the descriptions 'exist in the code'.",
+      "inEvidence": "Moderate grade, with a firm statement that such checkers 'cannot see' the violations.",
+      "standing": "match",
+      "explanation": "The answer makes the smallest possible inference from the report and does not say that the descriptions are bad.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "A 2026 analysis of 300 LLM-generated UIs, and a 2025 evaluation of ChatGPT and Claude output in which expert review found barriers" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "'because the checker looks for them'",
+      "inEvidence": "Syntactic checkers cannot see semantic violations.",
+      "severity": "none",
+      "explanation": "The word 'because' explains what the tool inspects. It does not turn a correlation into a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The meaning of one report on one page.",
+      "inEvidence": "A property of the checkers, seen across 300 UIs.",
+      "severity": "none",
+      "explanation": "The question does not say that this page has a violation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The report shows existence only.",
+      "inEvidence": "An interface 'can' pass and still fail.",
+      "severity": "none",
+      "explanation": "The question leaves open if the descriptions are good, so it agrees with 'can'.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained.",
+      "inEvidence": "541 violations across the corpus.",
+      "severity": "none",
+      "explanation": "The corpus count is not used to explain this page.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One automated checker and one AI model.",
+      "inEvidence": "Three commercial models and syntactic checkers as a class.",
+      "severity": "none",
+      "explanation": "The claim covers the class of checker that the setup describes.",
+      "suggestedFix": ""
+    }
+  ]
+}

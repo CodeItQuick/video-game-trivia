@@ -1,0 +1,15 @@
+{
+  "explanationKey": "f7ibiA8ua8kN",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It calls the three other facts \"weaker warnings than members who work apart\", which supports the marked team.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "\"Other subjects, free tools or a first app\" are the displayed facts about the other teams. The 2025 hackathon and the 47 students are given as research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that success \"depended on team structure and communication\", and members who work apart are weak on exactly that.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose the first app sees that success did not depend on computational expertise, so little experience is a weaker warning.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Each finding has its year and its group. The ranking of the four teams starts with \"So\", and the last sentence says that one fact \"gives a risk and not a certain result\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"This evidence is about student teams, and not about solo builders or companies\" gives the limit that matters most, and the size of 47 students is stated.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A mentor learns what to do first: \"visit this team first and look at the others later\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "\"Communicate little\" is not in the answer word for word, but it is the plain sense of members who \"work apart until the end\". The answer does not need another fact.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "questionKey": "GJFhyFB+PrI9",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "When analysts did not read all the code of an AI-made analysis, what did they hold its output against to see if it was right?",
+  "inferredObjective": "The player knows that a comparison with figures that are already trusted is a way to check an analysis without a full code review.",
+  "givenInformation": ["An AI generated the data analysis.", "Analysts checked it.", "They did not read every line of the code.", "They compared the results with something."],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "A comparison can show that a result is right only when the other side is already known to be right. Known values are the only such item in the list.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The analysts had some trusted figures for the same data.", "kind": "missing", "changesAnswer": false, "resolvedBy": "A statement of which trusted figures the analysts had" },
+    { "text": "The purpose of the check was to find out if the results were correct.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A random baseline shows if a result is better than chance.", "assumptions": ["The analysis is a prediction task."], "contradictsScenario": false, "standing": "wrong", "reason": "A result that beats chance can still be incorrect, so this does not check the analysis.", "resolvedBy": "" },
+    { "answer": "B", "argument": "If the analysis reproduces totals that the team already trusts, its method is probably sound.", "assumptions": ["Trusted totals exist."], "contradictsScenario": false, "standing": "defensible", "reason": "It gives direct evidence about correctness and needs no full review of the code.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The logs show if the job ran to its end and how many rows it read.", "assumptions": ["The analysis ran on a server that writes logs."], "contradictsScenario": false, "standing": "wrong", "reason": "A log shows that the job ran and not that its figures are right.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A consistent look of the report shows care.", "assumptions": ["Layout quality follows analysis quality."], "contradictsScenario": false, "standing": "wrong", "reason": "The size of the text has no relation to the correctness of a number.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Font sizes\" is a joke, and \"Random guesses\" is not a check of correctness. Only \"Server logs\" can attract a person with some knowledge.",
+      "recommendation": "Replace both with checks that look useful but do not prove correctness, such as the summary that the model wrote or a second run of the same script."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"What did they compare the results with?\" asks what some analysts did. The decision that a player faces is what to compare with.",
+      "recommendation": "Ask which comparison gives evidence that the results are correct."
+    }
+  ],
+  "verdict": "reword"
+}

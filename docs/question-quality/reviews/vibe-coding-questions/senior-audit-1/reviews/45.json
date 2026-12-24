@@ -1,0 +1,31 @@
+{
+  "questionKey": "2nTQw6EYQ/I8",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "After people without a technical background made polished prototypes with AI, what was necessary to deploy and maintain the apps?",
+  "inferredObjective": "The player knows that a vibe-coded prototype still needs engineering skill to run in production.",
+  "givenInformation": ["The users were non-technical.", "They built high-fidelity prototypes by vibe coding.", "The apps then needed deployment and maintenance."],
+  "explanationOnly": ["The years 2025 and 2026.", "The prototypes were high-fidelity."],
+  "selectedAnswer": "D",
+  "selectedReason": "Deployment and maintenance need knowledge of hosting, secrets, data and faults, which a non-technical user does not have.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Deployment and maintenance need skills that a prompt for a prototype does not supply.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Another round of prototypes finds the gaps before a release.", "assumptions": ["The gaps are in the design."], "contradictsScenario": false, "standing": "wrong", "reason": "A prototype does not host, monitor or repair an app.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Builders now offer a publish step from the same chat, so the prompt style that made the app also releases it.", "assumptions": ["The platform hides the whole operation of the app."], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds for a simple app on a managed platform, and the setup does not describe one.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The users know the app and its purpose, so they can own it to the end.", "assumptions": ["The users have or gain the operational skill."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup calls the users non-technical, and the later steps are technical.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Someone must configure the environment, protect the data and diagnose faults.", "assumptions": ["The app goes beyond a demonstration."], "contradictsScenario": false, "standing": "defensible", "reason": "The setup says that the apps needed deployment and maintenance, which is engineering work.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "'More prototypes' does not deploy an app, and 'The users alone' conflicts with 'Non-technical users'. Only 'The same prompts' can attract a player with some knowledge.", "recommendation": "Replace answers A and C with supports that a team can believe in, such as a managed hosting platform or a larger model." },
+    { "part": "setup", "category": "guess-resistance", "severity": "minor", "explanation": "The contrast between 'Non-technical users' and the later steps leads straight to 'Technical expertise'. A reader without software knowledge finds it.", "recommendation": "Name the specific skill or task in the answers, so that the word 'technical' does not match the setup." }
+  ],
+  "verdict": "reword"
+}

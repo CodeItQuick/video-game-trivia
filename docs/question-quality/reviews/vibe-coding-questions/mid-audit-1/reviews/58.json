@@ -1,0 +1,111 @@
+{
+  "questionKey": "m749jnDJlzIY",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Someone audited finished web apps from vibe coding tools. The question asks what share of those apps had buttons or other controls that did nothing.",
+  "inferredObjective": "The player knows the approximate rate of dead controls in delivered apps, and thus how much to click through before acceptance.",
+  "givenInformation": [
+    "The audits took place in 2026.",
+    "The audits examined web apps that vibe coding systems delivered."
+  ],
+  "explanationOnly": [
+    "The year of the audits"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Dead buttons are a familiar defect of generated interfaces, so under 1 percent is too low. A rate near 90 percent is too high for systems that people pay for. Between the two middle values, 30 percent fits a common but not universal defect better.",
+  "confidence": 0.5,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The rate counts apps with at least one unresponsive control, not the share of all controls.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The unit of the count, such as 'What share of the apps had at least one control that did nothing?'"
+    },
+    {
+      "text": "The audited systems and apps are of a type that gives a rate near 30 percent.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The name of the audit, the systems that it covered and the complexity of the apps."
+    },
+    {
+      "text": "Generated interfaces often contain controls without a working handler.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The rate is the share of individual controls that did not respond.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "The words 'at least one unresponsive control' for each app."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Modern tools run the app in a preview before delivery, so a dead button is caught early.",
+      "assumptions": ["The systems click every control before delivery."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Builders regularly see placeholder buttons in generated apps, and the systems do not test each control.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The model draws the full interface from the prompt and wires only a part of it. A substantial minority of apps then has a control without behavior.",
+      "assumptions": ["The count is for each app.", "The apps have moderate complexity."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the value that best fits a frequent defect that does not hit most deliveries.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The systems of 2026 are better than earlier ones, so a dead control is an exception that hits one app in ten.",
+      "assumptions": ["The audited apps are small, or the count is for each control."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Nothing in the text and no general knowledge separates one in ten from three in ten.",
+      "resolvedBy": "The name and the scope of the audit, and the unit of the count."
+    },
+    {
+      "answer": "D",
+      "argument": "A strict audit of large apps finds at least one dead link or button in nearly every app.",
+      "assumptions": ["The apps have many controls, and one failure counts."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs large apps and a strict count, and the setup mentions neither.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["deliveries"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "'About 30 percent' and 'About 10 percent' are both reasonable for a person who works with these tools. Only recall of the unnamed audit separates them.",
+      "recommendation": "Replace 'About 10 percent' with a value that practice rules out, or ask for the order of magnitude with clearly separate ranges."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'Audits examined web apps' does not say which systems or what size of app. The rate depends on both.",
+      "recommendation": "Add the scope of the audits, such as the type of system and of app."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'How often did the deliveries have unresponsive controls' can mean the share of apps with one dead control or the share of controls that are dead. The word 'deliveries' for apps also needs a second read.",
+      "recommendation": "Ask 'What share of the apps had at least one control that did nothing?'"
+    }
+  ],
+  "verdict": "reword"
+}

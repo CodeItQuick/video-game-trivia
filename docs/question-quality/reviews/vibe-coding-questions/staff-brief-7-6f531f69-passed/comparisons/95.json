@@ -1,0 +1,13 @@
+{
+  "questionKey": "1CCWcQKQ+uNF",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to recognize prompts that restate the task and leave the evidence of the failed test unused. The text shows the prompts as symptoms and the answers are habits behind them, so it is a diagnosis of that concept.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup quotes each prompt and names \"the test that has two spaces between two words\". A reader who compares the prompts sees that they repeat the task and never mention the spaces, which is almost the text of \"explains the task again and does not examine the failure\".",
+      "suggestedFix": "Keep the setup and make the answers the next step or the missing information that would end the series, so that the player must know what a failed test gives to a prompt."
+    }
+  ]
+}

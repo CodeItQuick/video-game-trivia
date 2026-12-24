@@ -1,0 +1,13 @@
+{
+  "questionKey": "zwC6D9dOg+jP",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate a learner who judges their own plan from learners who leave that judgement to the assistant. The player shows where the idea of reflection applies, so conceptual understanding fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup says that the mentor looks for \"reflection on the learner's own work\", and only one message names a fault in that work: \"because my plan forgot the delivery cost\". The other three are commands to the assistant (\"Find the cause\", \"Write a better plan\", \"Compare your code with my plan\"). A player who knows nothing about work with an assistant can match the words.",
+      "suggestedFix": "Let one wrong message also name a cause, but a cause in the code of the assistant and not in the learner's plan, so that \"because\" and \"my plan\" do not identify the answer alone."
+    }
+  ]
+}

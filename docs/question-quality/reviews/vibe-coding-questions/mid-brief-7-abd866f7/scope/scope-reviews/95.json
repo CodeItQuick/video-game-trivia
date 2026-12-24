@@ -1,0 +1,97 @@
+{
+  "questionKey": "OvQu83dbQ+Pg",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One builder with a coding agent and a half-built app.",
+      "inEvidence": "899 developers in Cursor and GitHub Copilot, and one developer with a 108,000-line build.",
+      "standing": "match",
+      "explanation": "The scenario is one developer who builds with an agent across sessions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A long chat, then a new session \"to refresh the context\", with no notes in the repository.",
+      "inEvidence": "Developers \"start new sessions to refresh context\", and coherence was lost \"until project knowledge was written down\".",
+      "standing": "match",
+      "explanation": "A new session without written knowledge is the state in which the build of the report lost coherence.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The new session lacks the design that was discussed and dropped.",
+      "inEvidence": "Agents \"lost coherence across sessions\" while project knowledge was not written down.",
+      "standing": "match",
+      "explanation": "The setup says that the agent can read the code and that no notes exist. The dropped design is the item that was only discussed, so it is the unwritten knowledge of the claim. The claim does not list types of lost knowledge, but the setup supplies that step.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Knowledge that is not written down does not reach the next session.",
+      "inEvidence": "Coherence returned when the knowledge was written down.",
+      "standing": "match",
+      "explanation": "Both connect the missing written record with the loss across sessions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One change of session in one app.",
+      "inEvidence": "The loss across sessions comes from the experience report of one developer. Drift in one conversation is out of scope.",
+      "standing": "match",
+      "explanation": "The question is about a new session and not about drift in the old chat. The single source does not change which item is unwritten.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"most likely to lack\".",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question ranks the four items by probability and does not promise a loss.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"11,579 Cursor and GitHub Copilot sessions from 899 developers\" and \"a 2026 experience report of 283 sessions\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "It asks what the session lacks, and it states no effect of notes on quality.",
+      "inEvidence": "An experience report that links written knowledge with coherence.",
+      "severity": "none",
+      "explanation": "No causal words are in the question or the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The most likely gap in one session.",
+      "inEvidence": "Experience across 283 sessions of one build.",
+      "severity": "none",
+      "explanation": "\"Most likely\" keeps the result a probability for this session.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"most likely to lack\".",
+      "inEvidence": "Loss of coherence in one build.",
+      "severity": "none",
+      "explanation": "The question does not say that each new session loses such knowledge.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The session has not failed at a task.",
+      "inEvidence": "No benchmark is used.",
+      "severity": "none",
+      "explanation": "The question looks forward to a gap and does not explain an error.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"A coding agent\" that can read the repository.",
+      "inEvidence": "Cursor and Copilot sessions, and the agents of one build.",
+      "severity": "none",
+      "explanation": "The answer follows from the absence of notes in the setup, and not from a feature of one tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

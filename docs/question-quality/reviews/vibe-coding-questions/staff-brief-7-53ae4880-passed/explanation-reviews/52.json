@@ -1,0 +1,15 @@
+{
+  "explanationKey": "KCO7Qum5dNqR",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"People who build from prompts mostly verify by running the app\" is the marked answer in general form.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the tick, the form, the last change, the risky parts and written tests, which the player all sees.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the usual behavior of this group: they run the app, often skip quality assurance and \"rarely analyze or edit the code\". The setup says that these builders work like that group.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"To read the last change or the risky parts is a habit of code review, and it is rare in this way of work\" answers the player who expected a look at the change.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The review and the two smaller studies are named as sources. \"So the tick most likely means\" marks the step from them to this company, and the advice on the form is not given as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year, the 101 practitioner sources, the students and the hackathon, so the player can see who was observed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"If you need a code review, name it in the form\" tells the player how to repair a vague sign-off.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The needed facts, prompt-built tools, typical builders and a form without a method, are all in the setup.", "suggestedFix": "" }
+  ]
+}

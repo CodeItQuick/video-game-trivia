@@ -1,0 +1,97 @@
+{
+  "questionKey": "kXwBFbMelCtc",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI agent that builds whole programs of 8,000 and 3,000 lines.",
+      "inEvidence": "2026 frontier agents that build systems of 1,000 to 10,000 lines.",
+      "standing": "match",
+      "explanation": "The agent and the sizes of the programs fit the studied systems.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The failure occurs when the agent builds from the notes of two meetings.",
+      "inEvidence": "Agents built systems 'given a precise authoritative specification', or reimplemented programs from their behavior.",
+      "standing": "different",
+      "explanation": "The file format job fits the claim, but the question is about the booking tool. Incomplete meeting notes are the opposite of a precise authoritative specification, and the claim reports no result for them.",
+      "suggestedFix": "Name also a claim that studied agents with incomplete or vague requirements, or ask only what the result with the published standard supports."
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The agent applies invented business rules, which gives wrong prices and deadlines.",
+      "inEvidence": "The share of tasks solved: 19 of 22 standards-driven tasks, and 56 percent for programs from behavior alone.",
+      "standing": "different",
+      "explanation": "The claim measures solved tasks. It does not report what agents do with a gap in the input. The missing fact is that agents fill gaps in requirements with their own rules.",
+      "suggestedFix": "Add a claim that measured how agents treat missing requirements, and keep the answer as it is."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Gaps in the input lead to wrong behavior of the program.",
+      "inEvidence": "A precise specification goes together with a high rate of solved tasks.",
+      "standing": "wider",
+      "explanation": "The question turns the finding around: success with a precise input becomes failure with an imprecise one. That is a plausible inference, but the claim compares no precise input with an imprecise input for the same type of task.",
+      "suggestedFix": "Support the reverse direction with a claim that compares complete and incomplete specifications."
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The agent finishes both jobs well before the time limit.",
+      "inEvidence": "Large budgets, up to 19 days for one attempt. How to write the specification belongs to another subject.",
+      "standing": "match",
+      "explanation": "The setup removes the budget as a reason, and the size of the first program removes scale as a reason. The omitted budget does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Which cause fits the wrong bookings best?'",
+      "inEvidence": "Moderate grade, for tasks with precise specifications.",
+      "standing": "match",
+      "explanation": "The question asks for the best fit and not for a proven cause. The problem is the situation that the evidence covers, not the strength of the words.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "'SWE-AGI with gpt-5.3-codex and claude-opus-4.6, and MirrorCode', scored as '19 of 22 standards-driven tasks'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Gaps in the notes are the cause of the wrong bookings.",
+      "inEvidence": "A benchmark score for tasks with a precise specification.",
+      "severity": "none",
+      "explanation": "The claim contains no association between gaps and wrong rules that the question turns into a cause. The missing support is recorded under the conditions, the outcome and the diagnosis.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The best explanation for one booking tool.",
+      "inEvidence": "Rates across benchmark tasks.",
+      "severity": "none",
+      "explanation": "The question asks which cause fits best. It does not state that the solved rate holds for this one tool.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "One agent filled gaps in one job.",
+      "inEvidence": "No frequency of such behavior is given.",
+      "severity": "none",
+      "explanation": "The question does not say that agents always or often do this, so no frequency is raised to a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The booking tool failed because the agent filled gaps in the notes with its own rules.",
+      "inEvidence": "Scores on tasks with a precise specification, and on programs that were rebuilt from behavior.",
+      "severity": "material",
+      "explanation": "The correct answer explains one failure with a mechanism that the benchmarks did not measure. The evidence weakens the answer about program size, but it does not make the answer about gaps the most likely one.",
+      "suggestedFix": "Rest the diagnosis on a claim about incomplete requirements, or change the question to what the success with the published standard does not show about the booking tool."
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One unnamed AI agent.",
+      "inEvidence": "Two named frontier models in 2026.",
+      "severity": "none",
+      "explanation": "The setup describes one agent that does as well as the studied ones on a standard, and it does not speak of all agents.",
+      "suggestedFix": ""
+    }
+  ]
+}

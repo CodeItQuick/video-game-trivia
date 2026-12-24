@@ -1,0 +1,100 @@
+{
+  "questionKey": "5HA3gwXS69Ft",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two builders who make apps with an AI coding tool.",
+      "inEvidence": "Builders in 7 live-streamed vibe coding sessions.",
+      "standing": "match",
+      "explanation": "Ana and Ben are examples of builders in a vibe coding session.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A session of two hours with a log of 40 or 60 prompts.",
+      "inEvidence": "Sessions with 254 prompts in total.",
+      "standing": "match",
+      "explanation": "254 prompts over 7 sessions is about 36 per session, so logs of this size are the studied kind of material.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Prompts with a new goal, separate from prompts that repeat a goal.",
+      "inEvidence": "The share of prompts that \"repeated an earlier intent\".",
+      "standing": "match",
+      "explanation": "A goal that no earlier prompt had is the complement of a repeated intent. The study classified prompts in the same way.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "More prompts do not show more requested features, because prompts can repeat a goal.",
+      "inEvidence": "\"for some participants nearly 40 percent of prompts repeated an earlier intent\".",
+      "standing": "match",
+      "explanation": "Repetition separates the number of prompts from the number of goals, which is the doubt that the question tests.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The player counts new goals in both logs.",
+      "inEvidence": "Small sample, with tools that the streamers chose in 2025.",
+      "standing": "match",
+      "explanation": "The question gives no rate and asks for a count in the actual logs, so the sample size does not affect the use of the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The colleague's conclusion needs a test.",
+      "inEvidence": "Moderate grade, and high repetition only \"for some participants\".",
+      "standing": "match",
+      "explanation": "The question leaves open whether the colleague is right. It does not say that Ana repeated her prompts.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"One 2025 grounded-theory study of 7 live-streamed sessions and 254 prompts\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No reason is given for the 20 extra prompts.",
+      "inEvidence": "A description of how prompts repeat.",
+      "severity": "none",
+      "explanation": "The player selects what to count, and no effect of one thing on another is stated.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The logs of two persons.",
+      "inEvidence": "A share of repeated prompts for some participants.",
+      "severity": "none",
+      "explanation": "The share is not projected on Ana or Ben. Their own logs decide.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Repeated prompts are possible, and the count shows if they occur.",
+      "inEvidence": "Repetition was high for some participants.",
+      "severity": "none",
+      "explanation": "The question states no frequency, so it cannot turn \"some\" into \"all\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Nothing failed in the setup.",
+      "inEvidence": "Observations from streamed sessions.",
+      "severity": "none",
+      "explanation": "A conclusion of a colleague is tested, and no system error is explained.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI coding tool.",
+      "inEvidence": "Tools that the streamers chose in 2025.",
+      "severity": "none",
+      "explanation": "The method to count new goals does not assume that the rate of repetition is equal in all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

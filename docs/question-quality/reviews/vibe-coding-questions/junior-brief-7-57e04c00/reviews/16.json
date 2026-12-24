@@ -1,0 +1,54 @@
+{
+  "questionKey": "RhvBQtfJhJZo",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A short play test covered only the start of an AI-written card game. How do you spend ten more minutes so that you probably find a place where the game breaks its specification?",
+  "inferredObjective": "The player directs test time to behavior that no test reached yet, here the end of the game with its scoring and winner.",
+  "givenInformation": [
+    "An AI model wrote a two-player card game from a written specification",
+    "Five minutes of play stopped in the middle of the first game",
+    "The deal and each move worked",
+    "Ten minutes remain to look for differences from the specification"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The end of the game was never run. The last moves, the score and the winner are rules that the first session did not reach, so an unseen difference is most probable there.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "You can load a game in a state near its end", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement that the game can load a saved position" },
+    { "text": "The model does not find the differences reliably when it compares the code with each rule", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement that the model already did such a comparison and reported no difference, or a question that is limited to play tests" },
+    { "text": "The specification has rules for the end of the game", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Any method counts, also a review of the code against the specification", "answer": "B", "removedByText": false, "resolvedBy": "A limit to what you observe in the running game" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Other cards can trigger special rules that the first deal did not reach.", "assumptions": ["The faults depend on rare cards in the first half"], "contradictsScenario": false, "standing": "edge-case", "reason": "It repeats the part that already worked and leaves the whole second half without a test.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The specification is written, so the model can go through every rule in a few minutes. This covers the first half, the end and the rare cases, and current models often find omissions in such a second pass.", "assumptions": ["The model reports real differences in a separate comparison"], "contradictsScenario": false, "standing": "defensible", "reason": "It covers more rules than one played ending in the same time. The text gives no fact that makes the comparison unreliable.", "resolvedBy": "A fact that this comparison was done already, or a question that asks for a play test only" },
+    { "answer": "C", "argument": "Browsers differ, and a layout fault can appear in one of them.", "assumptions": ["The specification names browsers"], "contradictsScenario": false, "standing": "wrong", "reason": "To start the game repeats the deal, which worked, and tests no further rule.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Nobody saw the last moves, the score or the winner. This start point reaches them in minutes.", "assumptions": ["The game can load a late position"], "contradictsScenario": false, "standing": "defensible", "reason": "It runs the largest part that was not tested, and you observe the result yourself.", "resolvedBy": "A statement that a late position can be loaded, and a limit that excludes the review by the model" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The chance to find a difference from the specification in ten minutes", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "'Ask the model to compare its code with each rule' covers every written rule in a few minutes, also the rules for the end of the game. Models often find omissions in such a pass. The question asks only what is 'most likely to find a difference', so an experienced player can defend this answer against the played ending.",
+      "recommendation": "Say in the setup that the model already compared its code with each rule and reported no difference, or limit the question to play tests and replace answer B with one."
+    },
+    {
+      "part": "answer D",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'Load a game near its last moves' needs a way to load a position. The setup does not mention one. Without it, the ten minutes can go to the construction of that position.",
+      "recommendation": "Add to the setup that the game can load a saved position."
+    }
+  ],
+  "verdict": "reword"
+}

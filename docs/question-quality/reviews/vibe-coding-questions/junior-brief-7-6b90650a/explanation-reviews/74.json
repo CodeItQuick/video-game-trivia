@@ -1,0 +1,15 @@
+{
+  "explanationKey": "QDV7/+jte+nE",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It identifies the intermediate table as \"the list of sales with the added regions\" and says that a sale without a region is visible there. The marked count uses that table.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The added regions, the printed totals, the published total, the line of code and the two files are all in the setup or in the answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It defines the term (\"exists only between the input and the result\") and then applies the definition to this script.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who looked for empty cells in the files reads \"the two files are the input\", and the definition puts an intermediate table after the input.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The classification of the checks comes first and is not credited to a study. The studies are then limited to what people did, and \"do not measure how many faults the habits find\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"Two small qualitative studies of 2024\" gives the size, the kind and the year. The exact counts of 22 and 8 people do not change the use of the check.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns where to look in a script that joins two files, and that rows without a match show there. The comparison with a known total is named as a second good habit.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the script adds a region to each customer and then prints totals. The list between these two steps follows from that description.", "suggestedFix": "" }
+  ]
+}

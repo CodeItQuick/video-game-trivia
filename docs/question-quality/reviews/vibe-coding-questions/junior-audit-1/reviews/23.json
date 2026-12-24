@@ -1,0 +1,53 @@
+{
+  "questionKey": "D1D88NnJLTAp",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Students returned ChatGPT's faulty code to it again and again with a request for a fix, on a task beyond the tool. What happened to most of them?",
+  "inferredObjective": "The player recognizes that repeated 'fix it' prompts with no new information do not converge, so a person must change the approach.",
+  "givenInformation": ["ChatGPT could not solve the task outright", "Students repeatedly pasted its wrong code back", "Each time they asked for a fix"],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The model gets no new information from its own wrong code, so it trades one error for another and the student stays in the cycle.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The students added no diagnosis of their own to the requests.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "'Endless loops' means a conversation that goes in circles, not a loop in the code.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "'Endless loops' is a bug in the generated code, a loop that never ends, so the answer looks like a trick and the player picks a result of the work instead.", "answer": "C", "removedByText": false, "resolvedBy": "Words in answer D that name the conversation, such as repeated failed fixes" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Each round is a chance to restructure the code, and later versions can be tidier.", "assumptions": ["The model restructures the code when it is asked for a fix"], "contradictsScenario": false, "standing": "wrong", "reason": "A request for a fix patches the code and gives no reason for a better design.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A frustrated student can pay for a stronger model.", "assumptions": ["Most students had access to a better model and switched"], "contradictsScenario": false, "standing": "wrong", "reason": "It is a purchase and not a result of the habit, and nothing suggests that most students did it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "'Could not solve outright' leaves room for success after some rounds, and models do repair some errors on a second try.", "assumptions": ["Feedback of the wrong code alone is enough to correct it"], "contradictsScenario": false, "standing": "edge-case", "reason": "It works for small errors. For a task beyond the model, the same wrong code adds no information.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The same input and a vague request produce a new variant of the same failure, so the student pastes again.", "assumptions": ["Students did not step out to diagnose the fault"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the described habit and from how models respond to feedback with no diagnosis.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["could not solve outright", "Endless loops"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only 'Working solution' is a wrong answer that a player with some knowledge can pick. 'Model upgrade' is not a place that a habit of pasting code leads to, and 'Cleaner design' has no link with a request to fix wrong code.",
+      "recommendation": "Replace 'Model upgrade' and 'Cleaner design' with results that a hopeful student expects, such as slow but steady progress."
+    },
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'Endless loops' is also the name of a common code bug. In a question about wrong code, a player can take it as a loop that never ends in the program.",
+      "recommendation": "Name the conversation in the answer, for example 'Repeated failed fixes'."
+    },
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "'Kept pasting its wrong code back' already describes a loop, so a careful reader with no software knowledge picks 'Endless loops' from the setup.",
+      "recommendation": "Describe the habit without the repetition, for example that students returned the wrong code with only a request for a fix."
+    }
+  ],
+  "verdict": "reword"
+}

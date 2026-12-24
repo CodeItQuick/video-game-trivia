@@ -1,0 +1,15 @@
+{
+  "explanationKey": "oGeo5doYcRVj",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"People can judge a program that they cannot read if they see its behavior on concrete data\" supports the rows with values before and after.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses \"The chosen rows\", \"A summary and a score\" and \"A number of changed values\", which are the four displayed views. The SQL and data script studies are presented as research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "\"The chosen rows use what the workers know about their customers\" says why concrete values suit people who cannot read code.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The summary is rejected with a cause: it comes \"from the model, which does not notice the fault\", so it repeats the blind spot.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The two results are marked with \"In a 2022 study\" and \"In a 2025 study\", and the sentences about the workers and their customers stand apart as reasoning. The 75 percent figure agrees with the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the years, the SQL programs, the 18 users and the 75 percent accuracy, and it warns that \"The rows do not show each fault\". The name of the old model changes nothing for the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to show example data with real values to users who cannot read code, and to expect that some faults stay outside the chosen rows.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The knowledge of customers, the inability to read code and the model that misses the fault are all stated in the setup before the explanation uses them.", "suggestedFix": "" }
+  ]
+}

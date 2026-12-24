@@ -1,0 +1,84 @@
+{
+  "questionKey": "aqtGNLUKdORx",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A team claims that its generated app works, and the only proof is one automated evaluator. What detail does a reader need to interpret that claim?",
+  "inferredObjective": "The player knows that a pass depends on the evaluator, so the claim has no clear meaning unless the report names it.",
+  "givenInformation": [
+    "The team reports that its generated web app works.",
+    "One automated evaluator made that judgment."
+  ],
+  "explanationOnly": [
+    "How much automated evaluators disagree about the same app."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The claim rests fully on one evaluator, and evaluators differ in what they check and how strict they are. A reader cannot weigh or repeat the result without its identity.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Different automated evaluators can give different verdicts on the same app.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The purpose of the report is to support the claim that the app works.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The prompt affects the generated app, so prompt details help another team to repeat the work.",
+      "assumptions": ["The report must allow others to generate the app again."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The length of a prompt does not say what it asked, and it says nothing about whether the app works.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The verdict is only as good as its judge, so the reader must know the judge.",
+      "assumptions": ["Evaluators differ."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only listed fact that changes how far a reader can trust the claim.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A manager who reads the report wants to know if the approach is affordable.",
+      "assumptions": ["The report supports a purchase decision."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The claim is that the app works, and price does not support or weaken it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Build time shows the productivity gain, which is often the reason to generate an app.",
+      "assumptions": ["The report is about speed."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Speed is not part of the claim in the scenario.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Prompt length', 'Model price' and 'Build time' have no link to the claim that the app 'works'. The correct answer also repeats the word 'evaluator' from the setup, so a player matches the word and needs no knowledge.",
+      "recommendation": "Use wrong answers about evidence, such as the model that wrote the app, the number of generated tests or the test coverage, and make sure that the setup makes each one less necessary than the evaluator."
+    }
+  ],
+  "verdict": "reword"
+}

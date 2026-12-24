@@ -1,0 +1,100 @@
+{
+  "questionKey": "0Jl6fKy14iUk",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A 2025 benchmark for website generation put Bolt.diy first. The question asks for the name of the language model behind Bolt.diy in that winning run.",
+  "inferredObjective": "The player remembers one configuration detail of one benchmark result.",
+  "givenInformation": [
+    "The benchmark is WebGen-Bench, from 2025.",
+    "Bolt.diy gave the best results.",
+    "The task was to build websites from scratch."
+  ],
+  "explanationOnly": [
+    "The task of the benchmark",
+    "The name of the benchmark"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "DeepSeek-R1 is the only strong model of 2025 in the set, and I recall it as the engine of the best Bolt.diy result in WebGen-Bench.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The question refers to the best run of Bolt.diy, because the tool can use many models.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "DeepSeek-R1 was a leading model in early 2025, and the other three were older or much smaller.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "StarCoder2 is a model made for code, and a code task favors a code model.",
+      "assumptions": ["Specialization outweighs general capability."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It is a code completion model of 2024 and is weak at agent tasks that build a full site.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Bolt.diy is open and supports local models, and Mistral-7B runs on modest hardware.",
+      "assumptions": ["The benchmark used a small local model."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A model of seven billion parameters does not lead a benchmark of complete websites in 2025.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "It was a new, strong and open reasoning model at the time, and Bolt.diy supports it.",
+      "assumptions": ["The benchmark included current models of early 2025."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is by far the most capable of the four for the task and fits the date.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "GPT-3.5 was widely available and cheap, and many tools had it as a default.",
+      "assumptions": ["The authors used an old default model."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It was obsolete in 2025, and newer models were available to the authors.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["Bolt.diy"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "'Which model was Bolt.diy running on?' asks for one configuration detail of one past benchmark. Models change in months, so no decision at work depends on this name.",
+      "recommendation": "Test what the result means for a team, such as how low the best score was or how much the model matters to the tool."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'StarCoder2', 'Mistral-7B' and 'GPT-3.5' are older or much smaller models. A person who follows the field removes all three from the year 2025 alone.",
+      "recommendation": "Use other frontier models of early 2025 that the benchmark tested."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The text does not say that Bolt.diy is an agent framework that can use different models. A player who does not know it can think that it is a model.",
+      "recommendation": "Add a short description, such as 'the open-source app builder Bolt.diy'."
+    }
+  ],
+  "verdict": "replace"
+}

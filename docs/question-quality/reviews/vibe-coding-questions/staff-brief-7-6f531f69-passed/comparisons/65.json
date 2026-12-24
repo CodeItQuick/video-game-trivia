@@ -1,0 +1,7 @@
+{
+  "questionKey": "Z1qMSZUii7hs",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives connect programming experience with the content of a repair request, and both expect more context about the code. The question asks how one request differs under stated conditions, which is a prediction. The player must know that code context helps a repair and that style rules do not, so no number or term decides the answer.",
+  "flags": []
+}

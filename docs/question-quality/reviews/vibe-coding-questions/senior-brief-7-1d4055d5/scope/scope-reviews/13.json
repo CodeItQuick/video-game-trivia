@@ -1,0 +1,100 @@
+{
+  "questionKey": "ri1FvrbY8vSG",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Student teams that build a product with generative AI.",
+      "inEvidence": "Teams in a student hackathon, 47 students in team experiments and ten design teams of 40 students.",
+      "standing": "match",
+      "explanation": "The setup has student teams and no solo builders, as the boundary requires with 'Teams, not solo builders'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Four weeks of work with generative AI, then a score from judges. Each team has some members who can program.",
+      "inEvidence": "'A four-week student hackathon in 2025', plus team experiments and design teams.",
+      "standing": "match",
+      "explanation": "The duration, the teams and the competition are those of the hackathon. Members who can program are a detail that agrees with a finding about technical expertise.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The factor that decides how well the products of the teams score.",
+      "inEvidence": "'hackathon success depended on team structure and communication'",
+      "standing": "match",
+      "explanation": "Roles are a form of team structure and regular talks are a form of communication. The score of the judges stands for hackathon success. The claim does not give the criteria of the hackathon, but the setup does not contradict them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Teamwork ranks above code skill, a stronger model and prompt skill.",
+      "inEvidence": "Teamwork decides the result 'more than technical expertise or access to AI'.",
+      "standing": "match",
+      "explanation": "The options on code repair and on a stronger model are the two factors that the claim ranks lower. The option on prompts is a technical skill, and nothing in the claim ranks it above teamwork.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The use of one hour before a student competition.",
+      "inEvidence": "Students only, small groups, models mostly not named, teams only.",
+      "standing": "match",
+      "explanation": "The setup stays inside each of these limits. The evidence does not test a one-hour session, but the setup asks for the factor to spend the hour on and does not promise an effect of the hour.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One factor 'decides most between such teams'.",
+      "inEvidence": "Grade moderate: 'how the team works decides the result more than technical expertise or access to AI'.",
+      "standing": "match",
+      "explanation": "'Decides most' has the strength of the claim, and 'such teams' keeps it to teams like those in the studies.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "'A four-week student hackathon' and 'ten design teams' next to a study 'with team experiments of 47 students'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Teamwork is 'the factor that decides most between such teams'.",
+      "inEvidence": "The claim says that teamwork 'decides the result more', and part of the support is from team experiments.",
+      "severity": "none",
+      "explanation": "The causal word is the word of the claim, and part of the design is experimental. The question does not say how much the hour improves the product.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The same use of the hour for each team, chosen from a factor across teams.",
+      "inEvidence": "A comparison between teams.",
+      "severity": "none",
+      "explanation": "The setup asks what decides 'between such teams', which is the level of the finding. No single team gets a promised score.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The factor that decides 'most'.",
+      "inEvidence": "The factor that decides 'more than' the others.",
+      "severity": "none",
+      "explanation": "The question ranks the factors and does not say that good teamwork always wins.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The hour is before the start, so no result exists yet.",
+      "inEvidence": "Results of teams and not of systems on a benchmark.",
+      "severity": "none",
+      "explanation": "The question explains no failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Student teams in a four-week event.",
+      "inEvidence": "Student teams, one of the studies a four-week hackathon.",
+      "severity": "none",
+      "explanation": "The finding about students is applied to students and not to professional teams.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "questionKey": "/hxLngFha0gy",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A web app that an AI tool generated.",
+      "inEvidence": "Generated web apps: 14 coding systems in VISTA and 4 apps from 3 vibe coding systems in FlowCheck.",
+      "standing": "match",
+      "explanation": "\"An AI tool generated your web app\" is one case of the \"generated web app\" in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "All pages look right, users work in the app, and the server log shows no exception and no failed request.",
+      "inEvidence": "An app \"can look right and still fail in behavior\", and every app in a four-app study held a silent failure.",
+      "standing": "match",
+      "explanation": "The empty log is a concrete form of a silent failure, and \"all pages look right\" repeats the visual condition of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A sort button that calls no code is a fault that the log does not show.",
+      "inEvidence": "Unresponsive controls in audited deliveries, and silent failures.",
+      "standing": "match",
+      "explanation": "A button that calls no code is an unresponsive control. That it leaves no server record follows from the log that the setup defines.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A correct look and an empty log can hide a dead control.",
+      "inEvidence": "Most systems scored lower on behavior than on visual match.",
+      "standing": "match",
+      "explanation": "Both say that appearance is ahead of behavior.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No rate and no named system appear.",
+      "inEvidence": "Small samples from 2026: 4 apps and 23 failures in FlowCheck, 14 systems in VISTA.",
+      "standing": "match",
+      "explanation": "The answer depends on the existence of silent dead controls and not on their rate, so the sample sizes do not change it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which fault leaves this log empty\" asks which of four faults fits.",
+      "inEvidence": "Moderate grade. The claim says that an app \"can\" look right and still fail.",
+      "standing": "match",
+      "explanation": "The question does not say that the app has this fault. It only asks which fault the log cannot show.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "mixed", "basis": "\"14 coding systems in 2026 with a best joint score of 0.553 on web\" is a benchmark, and \"23 failures across 4 apps\" and \"audited deliveries\" are observations" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A button without code produces no log record.",
+      "inEvidence": "Unresponsive controls and silent failures occur in generated apps.",
+      "severity": "none",
+      "explanation": "The link from the button to the empty log follows from the definition of the log, not from a correlation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One app, with four candidate faults.",
+      "inEvidence": "Rates across systems and deliveries.",
+      "severity": "none",
+      "explanation": "The question does not predict that this app holds the fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No frequency is stated.",
+      "inEvidence": "Unresponsive controls 90.1 percent of the time in audited deliveries.",
+      "severity": "none",
+      "explanation": "The wording \"which fault leaves this log empty\" makes no statement about how often the fault occurs.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Which fault is invisible to the log.",
+      "inEvidence": "Benchmark scores on behavior and visual match.",
+      "severity": "none",
+      "explanation": "No benchmark gap is used to explain a failure of this app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI tool and one web app.",
+      "inEvidence": "Several systems, including 14 in one benchmark.",
+      "severity": "none",
+      "explanation": "The evidence covers many systems, and the question makes no statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

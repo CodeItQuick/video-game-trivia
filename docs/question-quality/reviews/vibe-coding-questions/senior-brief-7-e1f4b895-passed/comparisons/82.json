@@ -1,0 +1,7 @@
+{
+  "questionKey": "nh21MyAoNuJx",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the decision to scan generated native screens, with the reason that accessibility faults are not limited to the web. The reviewer adds that a toolkit or a prompt does not replace the scan, which the wrong answers cover. The answers are actions with reasons, so practical-application fits. A player needs some knowledge of Compose and of generated screens to reject the claims about them.",
+  "flags": []
+}

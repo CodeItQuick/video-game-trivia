@@ -1,0 +1,15 @@
+{
+  "explanationKey": "3eDIcGxkRxWp",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A new session starts without the text of the old chats\" is the same cause as the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The long session, the learning from other users and the size of the app are all displayed answers, and \"the first change of a new session\" matches the setup. The 108,000-line build is named as a report.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: old chat text does not carry over and the agreement was not in the project, \"so the agent did not receive it\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It grants that \"a long session can lose early details\" and then shows why that does not apply: \"this was the first change of a new session\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The diagnosis stands as the author's reasoning, and \"In a 2026 report of one 108,000-line build\" opens the finding. Both findings say no more than the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"A 2026 report of one 108,000-line build\" shows the year and that it is a single case. The number of chat sessions would not change what a player does.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to expect no memory between sessions, and that coherence came back when \"the project knowledge was written down\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "\"The agreement was never written into the project\" follows from \"The repository holds only code\", and the new session is in the setup too.", "suggestedFix": "" }
+  ]
+}

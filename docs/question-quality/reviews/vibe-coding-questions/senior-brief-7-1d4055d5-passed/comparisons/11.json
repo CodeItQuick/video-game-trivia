@@ -1,0 +1,7 @@
+{
+  "questionKey": "hBYp2krlDHze",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Each objective rests on the control that experienced developers keep over the design before an agent writes code. The author states it as the choice of a default and the reviewer as the knowledge behind that choice. The answers are actions of the agent under a stated goal, so practical-application fits.",
+  "flags": []
+}

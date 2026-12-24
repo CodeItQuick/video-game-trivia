@@ -1,0 +1,100 @@
+{
+  "questionKey": "l5FPUnsvA7qa",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A builder who makes an app with an AI tool.",
+      "inEvidence": "19 students on Replit, and 11,579 Cursor and GitHub Copilot sessions.",
+      "standing": "match",
+      "explanation": "One unnamed builder is an example of the people in these sessions, which include IDE users as well as students.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A full session that starts with a first version and continues with more requests.",
+      "inEvidence": "Sessions in which modification and debugging continued \"once the opening turns had framed the task\".",
+      "standing": "match",
+      "explanation": "The faster first version is an added detail. The work after the opening, which the setup leaves unchanged, is the work that was studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The duration of a session, and the main reason that it does not become half as long.",
+      "inEvidence": "The share of prompts: \"61 percent of students' prompts on Replit were debugging requests\".",
+      "standing": "wider",
+      "explanation": "The claim counts prompts and gives no time. To name repair as the main part of the remaining time, the player needs the fact that repair requests also take most of the session time, and the claim does not give it.",
+      "suggestedFix": "Ask about requests and not time: the builder now expects to send half as many requests in each session, and the question asks why the count most likely stays higher."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Repair work after the first version keeps the session long.",
+      "inEvidence": "Most prompts are repair, not new features, and they persist after the opening.",
+      "standing": "match",
+      "explanation": "Both put the larger part of the work after the first version and call it repair.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No limit on the tool or the session type is given.",
+      "inEvidence": "The 61 percent comes from 19 students, the IDE sessions show persistence of \"modification and debugging\", and the models have no name.",
+      "standing": "match",
+      "explanation": "The question quotes no percentage, so the small sample behind the 61 percent does not mislead the player.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Most likely takes longer\" and \"the main reason\".",
+      "inEvidence": "Moderate grade, with two sources that agree.",
+      "standing": "match",
+      "explanation": "\"Most likely\" is a hedge that suits a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"19 students thinking aloud on Replit in 2025, and 11,579 Cursor and GitHub Copilot sessions\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Repair requests are the main reason that the session takes longer than expected.",
+      "inEvidence": "A count of prompt types in observed sessions, with no measure of time.",
+      "severity": "minor",
+      "explanation": "The words \"main reason\" give a cause for duration that the prompt share does not measure. The player still learns the exact practical point: a faster first version leaves the many repair requests in place.",
+      "suggestedFix": "Replace the duration of the session with the number of requests in the session."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "What most likely holds for this builder's session.",
+      "inEvidence": "Shares across many prompts and sessions.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely reason, and does not state the group result as certain for this builder.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The session \"most likely\" takes longer.",
+      "inEvidence": "Repair is the majority of prompts, not all of them.",
+      "severity": "none",
+      "explanation": "\"Many requests to repair\" and \"most likely\" leave room for sessions with little repair.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question explains a wrong expectation about time.",
+      "inEvidence": "Usage logs and think-aloud sessions, not a score of systems.",
+      "severity": "none",
+      "explanation": "No failure of one system on one task is explained from a corpus difference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI tool and a builder of unknown experience.",
+      "inEvidence": "Students on Replit, plus a large set of Cursor and GitHub Copilot sessions.",
+      "severity": "none",
+      "explanation": "The evidence covers three tools and more than students, so a general builder is a fair example.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "QP3/DyjEvboe",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A team that prepares an order system for production, where an AI tool wrote the code from prompts.",
+      "inEvidence": "Vibe-coded software that moves toward production, from one full-stack team on two systems and from product team interviews.",
+      "standing": "match",
+      "explanation": "The system 'built from prompts that describe its screens' is one case of 'vibe-coded software', and a software team does the work in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The system works for one company. The team now prepares it for 40 companies on one database, with a connection to an accounting system.",
+      "inEvidence": "The move 'toward production', where the generator leaves out constraints 'such as tenant isolation, background processing and integration'.",
+      "standing": "match",
+      "explanation": "40 companies on one database is a case of tenant isolation, and the accounting connection is a case of integration. The prompts describe only screens, so the constraints are absent as in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of data separation and transfer rules that passed checks is the number that tells most about how close the system is to production.",
+      "inEvidence": "The effort moves 'from writing code to stating and auditing constraints the generator leaves out'.",
+      "standing": "wider",
+      "explanation": "The claim reports where the effort goes. It does not report a progress number, and it does not compare numbers as signs of readiness. The step from 'most of the remaining work is here' to 'this share tells you most' is an inference. The claim also names the work to state the constraints, and a share of known rules does not show rules that nobody stated.",
+      "suggestedFix": "Ask which weekly number follows the work that most likely remains before production, and not which number tells most about how close the system is."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Progress depends on checked constraints, and not on completed features or generated code.",
+      "inEvidence": "The effort moves away from 'writing code' and toward 'stating and auditing constraints'.",
+      "standing": "match",
+      "explanation": "The correct answer follows the audit of constraints, and the wrong answers follow features and code. That is the same direction as the shift in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question gives no limit. The answer names data separation, which is near to access control.",
+      "inEvidence": "Small samples, two systems, and 'access control as a vulnerability belongs to `security`'.",
+      "standing": "match",
+      "explanation": "The question treats data separation as a constraint to check before production, and not as a vulnerability finding. The small samples do not change which option fits this multi-company case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One of four numbers 'tells you most' about the state of this system.",
+      "inEvidence": "Grade moderate, from an experience report and interviews with small samples.",
+      "standing": "match",
+      "explanation": "The question asks for the best of four options and gives no size of an effect and no guarantee. A moderate finding supports that relative choice. The gap about what the number measures is recorded under the outcome.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'A 2026 experience report from one full-stack team on two systems, and the 2025 product team interviews'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The number shows how close the system is to production.",
+      "inEvidence": "An observed move of effort in an experience report and interviews.",
+      "severity": "none",
+      "explanation": "'Tells you most about' describes a sign of progress. The question does not say that a higher share causes a better result, and it predicts no effect of a change.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The best number for one team and one system.",
+      "inEvidence": "A pattern from one team on two systems and from interviews.",
+      "severity": "none",
+      "explanation": "The question asks which number informs the team most, and it states no certain result for this team. The setup itself gives the two constraints that the claim names.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The checked rules are the most useful sign among four options.",
+      "inEvidence": "The effort moves to the statement and the audit of constraints.",
+      "severity": "none",
+      "explanation": "The question does not say that the shift always occurs, and it does not say that a high share guarantees readiness. 'Most' is a comparison between the options.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is described. The system runs 'without problems' for one company.",
+      "inEvidence": "No benchmark or corpus comparison is in the claim.",
+      "severity": "none",
+      "explanation": "The question chooses a progress number and does not explain why a system failed a task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One order system that an unnamed AI tool built, prepared for 40 companies.",
+      "inEvidence": "Two systems of one full-stack team, and interviews with product teams.",
+      "severity": "none",
+      "explanation": "The scenario stays with a software team that takes generated software to production. It does not extend the result to all tools or to another type of user.",
+      "suggestedFix": ""
+    }
+  ]
+}

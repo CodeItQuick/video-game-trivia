@@ -1,0 +1,93 @@
+{
+  "questionKey": "ExBQQDFaonh4",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "You have one short automatic check for each generated board game. From which position does that check start, so that it exposes the games that do not follow their written rules?",
+  "inferredObjective": "The player can choose a test state that reaches the rarely run end rules of a program within a few steps.",
+  "givenInformation": [
+    "The games are for two players and come from written rules.",
+    "One check is available for each game.",
+    "The check loads a situation, makes a few moves and compares the result with the rules.",
+    "The goal is to find games that break their rules."
+  ],
+  "explanationOnly": [
+    "A quick manual try of a game covers the opening and rarely reaches the end."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A few moves from this position run a normal move and also the win or draw rule. From the other positions, a few moves do not reach the end rules, so a fault there stays hidden.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The rules for a win or a draw are a frequent place for faults, and ordinary play does not reveal them early.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The check makes only a few moves and cannot play to the end from an early position.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The check must cover as many interactions between pieces as possible.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The check makes only a few moves, so many pieces on the board do not mean that many rules run."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "One move triggers the result of the game, and the next move shows whether the game really stops.",
+      "assumptions": ["End rules are at least as prone to faults as move rules."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It covers a move and the end rules in the few steps that the check has.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Each game has a start, and a fault in the setup or the turn order affects every match.",
+      "assumptions": ["Faults in the opening are common."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The opening is the part that anybody sees at once, and a few moves from it run only simple rules.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "With many pieces in play, moves can meet blocks and captures, which are complex rules.",
+      "assumptions": ["The few moves of the check happen to run those complex rules."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "This works for a game with many capture rules and a simple end. The setup does not suggest such a game, and the check never reaches a win or a draw.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "An extreme size exposes fixed limits and slow code.",
+      "assumptions": ["The written rules allow a larger board."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A size outside the written rules tests load and not whether the game follows its rules.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["just before the first move of each player"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The words \"just before the first move of each player\" name one moment for two different moves, because the players move in turn. The player reads the phrase again to see that it means the start position.",
+      "recommendation": "Write \"just before the first move\"."
+    }
+  ],
+  "verdict": "keep"
+}

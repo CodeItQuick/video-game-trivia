@@ -1,0 +1,100 @@
+{
+  "questionKey": "FdIKcV5wf3fn",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A founder who cannot program and who repairs a vibe-coded app",
+      "inEvidence": "Builders of vibe-coded apps, with a case of a non-programmer who built a 3D simulator with Cursor",
+      "standing": "match",
+      "explanation": "The founder is one example of a builder who fixes \"a vibe-coded app by prompting alone\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Repair with prompts only, after three repairs that each took one prompt",
+      "inEvidence": "Fixing a vibe-coded app by prompting alone",
+      "standing": "match",
+      "explanation": "\"With prompts only\" is the studied situation. The three quick repairs are a detail that agrees with a process of chance.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether the next repair prompt works",
+      "inEvidence": "The result of a repair by prompt is \"a roll of the dice\"",
+      "standing": "match",
+      "explanation": "Both are about how predictable the success of a repair prompt is.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Earlier successes do not make the next success safe",
+      "inEvidence": "Each repair is a roll of the dice",
+      "standing": "match",
+      "explanation": "An unpredictable result gives no ground for a promise of one hour, so the answer \"Weak\" follows.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No tool, model or date is named",
+      "inEvidence": "Studies of 2025, 8 hours of sessions in one of them, models not named",
+      "standing": "match",
+      "explanation": "The missing limits do not change the advice to distrust three successes as a basis for a promise.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The next prompt \"can miss\"",
+      "inEvidence": "Moderate grade, qualitative studies",
+      "standing": "match",
+      "explanation": "\"Can miss\" states a possibility and gives no rate, which fits qualitative evidence.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"grounded-theory study\", \"framework analysis of 8 hours of sessions\" and \"case of a non-programmer\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The promise is weak because the next prompt can miss",
+      "inEvidence": "Repair by prompt is unpredictable",
+      "severity": "none",
+      "explanation": "The word \"because\" gives the reason for a judgment, not the cause of an effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The next prompt of this founder can miss",
+      "inEvidence": "Repair by prompt is a roll of the dice",
+      "severity": "none",
+      "explanation": "The question does not say that this repair will fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"can miss\"",
+      "inEvidence": "\"a roll of the dice\"",
+      "severity": "none",
+      "explanation": "The answer keeps the chance as a chance.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained",
+      "inEvidence": "No benchmark or corpus difference is involved",
+      "severity": "none",
+      "explanation": "The question judges a promise about a later repair and names no cause of a fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An AI tool without a name, used by a founder without programming skill",
+      "inEvidence": "Three sources about vibe coding, one of them with Cursor",
+      "severity": "none",
+      "explanation": "The claim is about vibe-coded apps in general, and the question stays with one such app.",
+      "suggestedFix": ""
+    }
+  ]
+}

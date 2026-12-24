@@ -1,0 +1,7 @@
+{
+  "questionKey": "KQ27O8Hwz/R3",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate independent evidence for a rewrite from tests and explanations that come from its author. The question asks for a difference between kinds of checks, so conceptual understanding fits. The words \"without the judgement of the assistant\" remove two answers, but the player must still know that a type checker and a linter do not examine the discount amounts.",
+  "flags": []
+}

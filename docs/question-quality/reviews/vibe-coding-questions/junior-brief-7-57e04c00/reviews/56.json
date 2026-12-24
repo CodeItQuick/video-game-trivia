@@ -1,0 +1,36 @@
+{
+  "questionKey": "VkJp9U0IOo7K",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An AI agent grades app steps and passes 95 percent. Against what must you compare its grades to learn if the grades are right?",
+  "inferredObjective": "The player validates an automated judge against an independent human reference, and does not confuse consistency or agreement between machines with correctness.",
+  "givenInformation": [
+    "The evaluator is an AI agent that clicks through each app",
+    "It gives each step \"works\" or \"fails\"",
+    "It passes 95 percent of the steps",
+    "The check comes before the team relies on the number"
+  ],
+  "explanationOnly": ["The exact figure of 95 percent"],
+  "selectedAnswer": "B",
+  "selectedReason": "Correctness needs a trusted reference. Experts who use the same apps supply one, while the other comparisons show stability, spread or shared opinion.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The experts judge the same steps of the same apps", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Expert judgment is nearer to the truth than a second automated evaluator", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A new set of apps shows if the 95 percent is a property of these apps only.", "assumptions": ["A similar rate on other apps means correct verdicts"], "contradictsScenario": false, "standing": "wrong", "reason": "Both sets carry the same unverified judge, so an error of the judge appears in both.", "resolvedBy": "" },
+    { "answer": "B", "argument": "People who know the apps can see if a step truly works, and each disagreement exposes a wrong verdict.", "assumptions": ["The experts look at the same steps"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only comparison with a reference that does not depend on an automated judge.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A second tool is independent and cheap, and disagreement marks steps to examine.", "assumptions": ["The second evaluator is itself reliable"], "contradictsScenario": false, "standing": "wrong", "reason": "Nobody validated the second evaluator, and both can share the same blind spots.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An evaluator that changes its verdict between runs is not to be trusted.", "assumptions": ["Stable verdicts are correct verdicts"], "contradictsScenario": false, "standing": "wrong", "reason": "A second run measures repeatability. A judge can repeat the same error.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How well the comparison shows if the verdicts are correct", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

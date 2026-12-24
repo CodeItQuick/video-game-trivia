@@ -1,0 +1,102 @@
+{
+  "questionKey": "griW/O1pKpQD",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Colleagues will run an app that an agent generated. Which check must you do first, according to evidence from 2026?",
+  "inferredObjective": "The player knows that generated projects often miss dependencies or setup steps, and that a run in a fresh environment shows this.",
+  "givenInformation": [
+    "A coding agent generated a complete app.",
+    "Colleagues will run it on their own machines.",
+    "Some evidence from 2026 supports one check."
+  ],
+  "explanationOnly": [
+    "The year of the evidence"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The risk is that the app depends on something that only your machine has. A run on a clean machine exposes undeclared dependencies before colleagues meet them.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The colleagues install and start the app from the source, and do not use a hosted copy.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The 2026 evidence is about generated projects that fail to run in a fresh environment.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A better prompt can make the agent list its dependencies and setup steps.",
+      "assumptions": ["You already know what the first prompt missed"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It is not a check. It changes the input and shows nothing about the app that exists.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "It reproduces the exact situation of the colleagues and finds missing packages, settings and files.",
+      "assumptions": ["A fresh machine or container is available"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only option that tests whether the app runs away from your own machine.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Screenshots show quickly if the generated interface looks complete.",
+      "assumptions": ["The main risk is visual"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A screenshot from your machine says nothing about startup on another one.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Formatted code is easier for colleagues to read and maintain.",
+      "assumptions": ["Colleagues will edit the code"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The scenario is about a run, and format does not affect that.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "first",
+      "decidedBy": "The check that addresses the main risk when others run the app",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "the 2026 evidence"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup says 'on their own machines', and only 'Clean-machine run' concerns another machine. 'Prompt rewording' and 'Code formatting' visibly leave the problem unsolved, so at most one wrong answer attracts a player.",
+      "recommendation": "Use checks that seem to cover the risk but do not, such as a green test suite on your own machine or a review of the dependency file."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'The 2026 evidence' refers to a source that the setup never introduces. The player reads the setup again to find it.",
+      "recommendation": "Remove the reference, or state in the setup what was found."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,45 @@
+{
+  "questionKey": "NJS3Gj5BurDI",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two results differ in agent, in programs and in the kind of source. Which experiment isolates the effect of a written standard against observed behavior?",
+  "inferredObjective": "The player can find the confounded variables in a comparison of agents and design a trial that changes only one of them.",
+  "givenInformation": [
+    "Agent A built 19 of 22 programs from published standards.",
+    "Agent B rebuilt 56 percent of a different set of programs from behavior only.",
+    "Strict tests scored both agents.",
+    "The colleague claims that the written standard causes more success."
+  ],
+  "explanationOnly": [
+    "The names of the two published experiments",
+    "The kinds of programs in each set"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "It keeps the agent and the programs constant and changes only the source. A difference in the scores then comes from the source.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The two sets of programs can differ in difficulty.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The agent starts each build without knowledge of the other build.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "If agent B scores high with the standards, then the source and not the agent explains its earlier 56 percent.", "assumptions": ["The two sets of programs are equally difficult."], "contradictsScenario": false, "standing": "wrong", "reason": "The programs change together with the source, so easier programs explain a higher score equally well.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One agent and one set of programs leave the source as the only variable.", "assumptions": ["Each program has a standard and a behavior that the agent can observe."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only trial that removes both confounders, the agent and the set of programs.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Twenty-two programs are a small sample, and more programs make the success with standards more certain.", "assumptions": ["The weak point is the sample size."], "contradictsScenario": false, "standing": "wrong", "reason": "It has no condition with behavior only, so it compares nothing.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One agent for both sets removes the largest difference, the skill of the agent.", "assumptions": ["The two sets of programs are equally difficult."], "contradictsScenario": false, "standing": "wrong", "reason": "The set of programs still changes with the source, so the difficulty of the programs stays a rival cause.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["both earlier sets of programs from their earlier sources"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The words 'both earlier sets of programs from their earlier sources' need a second read. The setup never uses the word 'source', so the player must work out that it means the standards for one set and the behavior for the other set. This answer is the strongest wrong one, so its meaning must be clear.",
+      "recommendation": "Name the sources in answer D: the first set from standards and the second set from behavior."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,37 @@
+{
+  "questionKey": "TDFN8BZCkVLH",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "On a benchmark where models build a whole repository in one attempt, how far apart were the pass rates of 13 frontier models?",
+  "inferredObjective": "The player knows that frontier models differ greatly on whole-repository work, so the choice of model matters there.",
+  "givenInformation": ["The benchmark is E2E-SWE.", "It measures first-try pass rates on whole repositories.", "It covers 13 frontier models."],
+  "explanationOnly": ["The name E2E-SWE.", "The year 2026."],
+  "selectedAnswer": "A",
+  "selectedReason": "Long tasks compound small differences in reliability, so models that look close on short tasks separate widely on a whole repository.",
+  "confidence": 0.87,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The spread is the distance between the best and the worst model.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The benchmark is not so hard that all the models score near zero.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The top pass rate, or a statement that the best model passed most tasks." }
+  ],
+  "otherReadings": [
+    { "reading": "Whole-repository work on the first try is so hard that all the models score low, so the scores stay close.", "answer": "B", "removedByText": false, "resolvedBy": "The pass rate of the best model." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Errors accumulate over a long build, so a small gain in step reliability gives a large gain in complete passes.", "assumptions": ["At least one model passes more than half of the tasks."], "contradictsScenario": false, "standing": "defensible", "reason": "A field of 13 models on a long task usually separates widely.", "resolvedBy": "" },
+    { "answer": "B", "argument": "All 13 are frontier models, and leaders on public coding benchmarks often sit within ten points of each other.", "assumptions": ["The task has a floor effect, or the models are near equals."], "contradictsScenario": false, "standing": "edge-case", "reason": "Close scores are typical of short, saturated benchmarks, and the setup describes a long one.", "resolvedBy": "" },
+    { "answer": "C", "argument": "If nearly no model completes a repository, each score is close to zero.", "assumptions": ["Every model fails nearly every task."], "contradictsScenario": false, "standing": "wrong", "reason": "Sampling noise alone moves 13 models by more than one point.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Vendors train on similar data, so capability converges.", "assumptions": ["Convergence holds on long tasks for 13 models."], "contradictsScenario": false, "standing": "wrong", "reason": "Thirteen models from different vendors and sizes do not agree to two points on a hard benchmark.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "How wide", "decidedBy": "The gap in percentage points between the highest and the lowest pass rate.", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["whole-repository first-try pass rates"],
+  "answerShownByForm": "A",
+  "findings": [
+    { "part": "setup", "category": "sufficient-information", "severity": "major", "explanation": "The setup does not say how hard the benchmark is. If the best model passes few tasks, a spread of \"Over 50 points\" is impossible and \"About 10 points\" is the better answer.", "recommendation": "Add the pass rate of the best model to the setup, or say that the best model passed most tasks." },
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "\"Under 1 point\" and \"Within 2 points\" are not credible for 13 models on a hard benchmark. Only \"About 10 points\" competes.", "recommendation": "Replace the two near-zero answers with separate, credible gaps, such as about 20 and about 30 points." },
+    { "part": "answers", "category": "guess-resistance", "severity": "major", "explanation": "\"Under 1 point\" lies inside \"Within 2 points\", so the first cannot be the only correct answer. Three answers say that the gap is small, and \"Over 50 points\" stands apart.", "recommendation": "Use values that do not overlap and that are spread evenly." }
+  ],
+  "verdict": "reword"
+}

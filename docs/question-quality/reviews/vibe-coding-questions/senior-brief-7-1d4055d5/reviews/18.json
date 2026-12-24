@@ -1,0 +1,43 @@
+{
+  "questionKey": "y3/+Ff4/GPbH",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Only the display of the generated analysis code changed, and users now report twice as many real errors. Why did the number of reports rise?",
+  "inferredObjective": "The player separates the rate of errors from the rate of detection, and sees that a view with intermediate results lets users find more of the errors that were always there.",
+  "givenInformation": [
+    "Before May the tool showed finished code in a chat reply",
+    "Since May it shows the same code as operations, each with an intermediate table",
+    "The model, the data and the weekly questions did not change",
+    "Users report twice as many wrong analyses",
+    "An analyst confirms the reports"
+  ],
+  "explanationOnly": [
+    "The study that compared step views with a plain chat view",
+    "The names of the interface designs in that study"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The code, model, data and questions are constant, so the number of wrong analyses has no cause to rise. The tables let business users see where a result goes wrong, so more of the errors get reported.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The new display changes only the presentation and not the code", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Business users find it hard to judge plain code", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The number of users did not double in May", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The new view changed how the analysis is computed", "answer": "B", "removedByText": true, "resolvedBy": "The setup says that the tool shows \"the same code\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Business users see many more tables now and can take a half-finished table for the answer.", "assumptions": ["Many of the new reports are false alarms"], "contradictsScenario": true, "standing": "wrong", "reason": "The analyst confirmed the reports, so they are not misunderstandings.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The doubling starts with the split, and more steps give more places for an error.", "assumptions": ["The split changes what is executed"], "contradictsScenario": true, "standing": "wrong", "reason": "The operations are a view of the same code, so they compute the same results.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A demand for a new output format can lower the quality of what a model writes.", "assumptions": ["The model now writes different code"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup keeps both the model and the code the same.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An intermediate table shows a wrong filter or join to a person who cannot read the code.", "assumptions": ["Errors existed before May and stayed unseen"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains a rise in confirmed reports while each cause of errors stays constant.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "twice as many", "decidedBy": "The number of user reports before and after May", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

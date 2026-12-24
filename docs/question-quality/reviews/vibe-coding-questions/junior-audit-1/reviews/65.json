@@ -1,0 +1,106 @@
+{
+  "questionKey": "LD0iKIginSRM",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "How many experiments showed that vibe coding groups with human instructions did better than groups with AI instructions?",
+  "inferredObjective": "The player recalls the number of experiments in one research project.",
+  "givenInformation": [
+    "The result dates from 2026.",
+    "Groups with human instructions did better than groups with AI instructions."
+  ],
+  "explanationOnly": [
+    "The year",
+    "The number of experiments, which shows how strong the evidence is"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Experiments with human groups are expensive, so hundreds are unlikely. The words \"across\" and \"pattern\" show more than one, which leaves about twenty.",
+  "confidence": 0.78,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "All the experiments belong to one research project.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The name or the size of the study."
+    },
+    {
+      "text": "An experiment means a separate study design, not one session or one trial of a group.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A definition of one experiment in the setup."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Each run of one group counts as an experiment.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "A definition of what counts as one experiment."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "One research team can run about twenty controlled experiments with people, and the result is then a real pattern.",
+      "assumptions": ["One project reported all the experiments."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only number that fits both the plural \"experiments\" and the cost of work with human participants.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "An online platform can run a very large number of short automatic sessions.",
+      "assumptions": ["Each session counts as an experiment."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "More than a thousand experiments with human instructors is far above what one project can do.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "With many small groups on a crowd platform, about two hundred runs are possible.",
+      "assumptions": ["Each group run counts as an experiment."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs an unusual count of runs as experiments.",
+      "resolvedBy": "A definition of one experiment."
+    },
+    {
+      "answer": "D",
+      "argument": "Many papers report a single experiment, and the setup gives one result.",
+      "assumptions": ["The word \"experiments\" in the question is only a general form."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question speaks of a pattern across experiments, which excludes one.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["that pattern"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The text does not name the study or say what one experiment is. A person who knows vibe coding well cannot know if the count was twenty or two hundred.",
+      "recommendation": "Move the count into the setup, and do not ask for it."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"Across how many experiments\" asks for a number to recall. No choice at work depends on twenty or two hundred, and the useful result is already given in the setup.",
+      "recommendation": "Ask who must give the instructions when a group builds with AI, and use the count only in the explanation."
+    },
+    {
+      "part": "answer D",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"One experiment\" conflicts with \"Across how many experiments did that pattern appear\", so the grammar of the question removes it.",
+      "recommendation": "Replace it with a small plural number."
+    }
+  ],
+  "verdict": "replace"
+}

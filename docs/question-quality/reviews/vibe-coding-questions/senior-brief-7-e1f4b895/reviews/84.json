@@ -1,0 +1,103 @@
+{
+  "questionKey": "U5Rywoskyvia",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two agents give equal speed, equal understanding and equal fault detection, but one pauses after the plan and after each change. Which need of experienced developers explains why they like the one that pauses?",
+  "inferredObjective": "The player separates the wish to steer the design during the work from the wishes to understand and to verify, and uses the controlled facts to rule the last two out.",
+  "givenInformation": [
+    "The developers are experienced, and both agents are new to them.",
+    "Agent A stops after its plan and after each change.",
+    "Agent B delivers the finished feature with all code and an explanation.",
+    "The total time is equal.",
+    "The developers explain the code of both equally well and find equally many faults.",
+    "Most developers choose agent A."
+  ],
+  "explanationOnly": [
+    "The study of how professional developers supervise agents"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The one remaining difference is when the developer can intervene. Stops after the plan and after each change let the developer direct the design before the feature is complete.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Understanding and fault detection do not differ between the agents.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A stop of the agent is an opportunity to change its direction.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for a wish that developers feel, even when the agent does not serve it better.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The question asks what explains the choice of agent A, and the review results show no gain in understanding."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A developer can use the pause to type a critical part personally.",
+      "assumptions": [
+        "The developers replace agent work with manual code during the stops"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup describes stops between changes that the agent makes. Nothing says that the developers write code themselves.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "With agent A the developer can correct the plan and each step, while agent B shows its design decisions only when they are complete.",
+      "assumptions": [
+        "The developers use the stops to give direction"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only wish that the difference between the agents serves, because the other outcomes are equal.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Small steps are easier to follow than one large delivery, and professionals answer for what they ship.",
+      "assumptions": [
+        "Agent A gives a better understanding"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The developers explain the code of both agents equally well, so agent B meets this wish too.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A check after each change is a natural way to verify code before a merge.",
+      "assumptions": [
+        "Agent A gives better verification"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The developers review the work of both agents and find equally many faults, so verification does not separate them.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "The wish that agent A serves and agent B does not, under the equal results in the setup",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

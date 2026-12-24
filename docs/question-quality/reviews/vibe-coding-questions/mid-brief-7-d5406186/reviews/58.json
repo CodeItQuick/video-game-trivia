@@ -1,0 +1,79 @@
+{
+  "questionKey": "QwZEfgD2TaMZ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Nine of ten AI-made pages look like their designs, and the functions are untested. Is the share of functions that work lower than, equal to or higher than that visual rate?",
+  "inferredObjective": "The player knows that visual fidelity of an AI-made app is a poor and usually optimistic sign of working behavior.",
+  "givenInformation": [
+    "The year is 2026.",
+    "The system had page designs and a list of behaviors as input.",
+    "Nine of ten pages match their design.",
+    "The listed behaviors are untested.",
+    "The manager wants an estimate of how many work."
+  ],
+  "explanationOnly": [
+    "The benchmark that scored appearance and function separately, and its figures"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Appearance is the easier target for these systems, and a visual match gives no evidence about logic, so the functional rate is normally lower.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "AI-made web apps in 2026 score lower on function than on appearance.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The comparison with the design covers only the look of a page.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A button can look perfect and do nothing. The visual rate is therefore a ceiling in practice, and an untested list deserves a lower number.",
+      "assumptions": ["Function lags appearance"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It separates the two measures and gives the direction that people see in such apps.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A page that follows its design closely shows careful generation, and care in one place suggests care in the controls.",
+      "assumptions": ["Visual match and working controls go together"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The match says nothing about events, data or state behind the controls.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Language models learn from code and text, so written behaviors suit them better than the exact position of elements.",
+      "assumptions": ["Written logic is easier than layout from a design"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "End-to-end behavior needs several parts to work together, and full apps fail there more often than in layout.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The one measured rate for this system is the best available base rate for its other output.",
+      "assumptions": ["The system is equally good at both tasks"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "One author does not make two different tasks equally hard.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

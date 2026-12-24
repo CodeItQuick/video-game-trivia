@@ -1,0 +1,99 @@
+{
+  "questionKey": "aJBRCAf4+nfX",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Novices extended a failing prompt again and again. What would have given them correct code more often?",
+  "inferredObjective": "The player knows when to abandon a failing prompt and start again, and does not patch it without end.",
+  "givenInformation": [
+    "The coders were beginners.",
+    "Their prompt produced wrong code.",
+    "They kept adding to that prompt.",
+    "They could also write a fresh prompt."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "Additions leave the wrong framing in place, and the setup shows that they did not help. A new prompt removes the wrong framing.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The original prompt had a faulty framing that additions did not repair.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The additions of the beginners did not lead to correct code.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The prompt lacked necessary information, so the beginners had to add better details.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup says that they already kept adding to the prompt, and the question asks for a better approach than that."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Model output varies, so a second run of the same prompt can succeed.",
+      "assumptions": ["The failure was random."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It helps only when the prompt is good and the run was unlucky. The setup shows repeated failure.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Vague prompts fail because information is absent, so more detail is the usual advice.",
+      "assumptions": ["The earlier additions did not contain the necessary detail."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It is the approach that the beginners already used without success.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A restart drops contradictory additions and lets the coder state the task again in a clear form.",
+      "assumptions": ["The coder writes the new prompt with a changed approach."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the clear alternative to the failing behavior, and practice with models supports it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The error message gives the model exact evidence of the fault.",
+      "assumptions": ["The wrong code produced an error message."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup says wrong code, not code that crashes. Wrong results often come without a message, and a pasted message is one more addition.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "better",
+      "decidedBy": "How often the approach leads to correct code, against the additions of the beginners.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "'Writing a fresh prompt was another option' names the answer 'Fresh prompt' in the same words, and no other answer appears as an option. A reader without knowledge of models picks it from the text.",
+      "recommendation": "Delete the sentence. The question stays clear without it."
+    }
+  ],
+  "verdict": "keep"
+}

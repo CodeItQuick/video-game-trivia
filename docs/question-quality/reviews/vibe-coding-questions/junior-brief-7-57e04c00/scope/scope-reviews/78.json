@@ -1,0 +1,100 @@
+{
+  "questionKey": "/e2Kz9ExeVSj",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One builder who makes an app with a coding agent.",
+      "inEvidence": "899 developers in Cursor and GitHub Copilot sessions, and one developer with 283 agent sessions.",
+      "standing": "match",
+      "explanation": "The single builder with an agent is very near to the developer of the experience report.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A new session each morning for three weeks, with only code in the repository.",
+      "inEvidence": "\"agents lost coherence across sessions until project knowledge was written down\", over 70 days.",
+      "standing": "match",
+      "explanation": "Many sessions and no written project knowledge are the state in which the loss occurred. \"The first change of the day\" excludes drift inside one conversation, which the boundary leaves out.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The agent ignores an error format from an earlier session.",
+      "inEvidence": "Agents \"lost coherence across sessions\".",
+      "standing": "match",
+      "explanation": "A change that breaks an earlier agreement is an example of lost coherence between sessions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The agreement exists only in an old chat, so the agent does not follow it.",
+      "inEvidence": "The loss continued \"until project knowledge was written down\", and new sessions \"refresh context\".",
+      "standing": "match",
+      "explanation": "Both connect the missing written knowledge with the loss in a later session.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No size of the app is given.",
+      "inEvidence": "A build of 108,000 lines by one developer, part-time.",
+      "standing": "match",
+      "explanation": "The app in the question can be smaller, but the claim ties the loss to the change of session, and the setup states that change.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What is the most likely reason\"",
+      "inEvidence": "Moderate grade, from session logs and one experience report.",
+      "standing": "match",
+      "explanation": "The question asks for a probable reason, which is suitable for a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"11,579 Cursor and GitHub Copilot sessions from 899 developers\" and \"a 2026 experience report of 283 sessions\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Names the unseen old chat as the most likely reason.",
+      "inEvidence": "An observed loss across sessions that ended when knowledge was written down.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely reason, and the setup itself excludes a written record. It does not state a proven cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One project, with a \"most likely\" reason.",
+      "inEvidence": "One long build and a group of session logs.",
+      "severity": "none",
+      "explanation": "The question does not give the group result as sure for this project.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "One change ignores the format.",
+      "inEvidence": "Coherence was lost across sessions.",
+      "severity": "none",
+      "explanation": "The question does not say that each new session ignores each agreement.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Explains one failure of an agent from the facts of its sessions.",
+      "inEvidence": "Session logs and an experience report, with no score across tasks.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely reason, and the evidence makes this reason the most likely one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"a coding agent\", with no product named.",
+      "inEvidence": "Cursor, GitHub Copilot and the agents of one build.",
+      "severity": "none",
+      "explanation": "The setup describes one agent whose repository holds no agreements, and it does not speak of all agents.",
+      "suggestedFix": ""
+    }
+  ]
+}

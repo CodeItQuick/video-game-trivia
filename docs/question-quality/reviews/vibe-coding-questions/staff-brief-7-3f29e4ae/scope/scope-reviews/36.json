@@ -1,0 +1,100 @@
+{
+  "questionKey": "3i9rV0PuX4yF",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Authors of code changes who use an AI chat in the editor.",
+      "inEvidence": "899 developers with Cursor and GitHub Copilot sessions in public repositories.",
+      "standing": "match",
+      "explanation": "Both concern developers who write code in an IDE chat. The setup does not name another kind of developer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Most changes come from the chat, and the rules expect the author to check the behavior.",
+      "inEvidence": "'Real IDE chat sessions' in which developers delegate validation.",
+      "standing": "match",
+      "explanation": "The review rules are scenario details. The part that the finding covers, the work of the author in the chat, is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The check of the behavior goes to the AI, and no person does it.",
+      "inEvidence": "Developers delegate 'validation to the AI rather than checking code and outputs themselves'.",
+      "standing": "match",
+      "explanation": "A check of behavior is validation. The setup says that the reviewer judges only design and that no other check exists, so the gap follows.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The author gives the check to the AI.",
+      "inEvidence": "The developer delegates checks to the AI.",
+      "standing": "match",
+      "explanation": "The task moves from the person to the AI in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A possible gap in one process.",
+      "inEvidence": "Sessions that developers committed to public repositories, from two tools.",
+      "standing": "match",
+      "explanation": "The selected sessions limit how frequent the behavior is, but the question gives no frequency.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Which gap 'can' the use of the chat open.",
+      "inEvidence": "Grade moderate, from 11,579 sessions and a grey literature review.",
+      "standing": "match",
+      "explanation": "'Can' states a risk, and the observed sessions show that the behavior occurs.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'11,579 Cursor and GitHub Copilot sessions from 899 developers committed to public repositories', with a 'grey literature review'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The use of the chat can open a gap, 'because the author asks the AI'.",
+      "inEvidence": "Logs in which developers asked the AI to validate and did not check themselves.",
+      "severity": "none",
+      "explanation": "The 'because' names the observed delegation itself, and the process in the setup explains why no other person checks. 'Can' keeps it a possibility.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A possible gap in one process.",
+      "inEvidence": "A pattern across 899 developers.",
+      "severity": "none",
+      "explanation": "The question does not say that these authors stopped their checks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The gap 'can' open.",
+      "inEvidence": "Developers delegate validation in real sessions.",
+      "severity": "none",
+      "explanation": "No statement says that authors always delegate the check.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task is part of the setup.",
+      "inEvidence": "Session logs, not benchmark scores.",
+      "severity": "none",
+      "explanation": "The question looks for a risk in a process and not for the reason of a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An AI chat inside the editor.",
+      "inEvidence": "Two tools of this type, Cursor and GitHub Copilot.",
+      "severity": "none",
+      "explanation": "The question stays with chat in an editor, and it states only a possibility.",
+      "suggestedFix": ""
+    }
+  ]
+}

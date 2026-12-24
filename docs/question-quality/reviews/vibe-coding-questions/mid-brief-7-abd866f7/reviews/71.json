@@ -1,0 +1,55 @@
+{
+  "questionKey": "z///lYfFoC4T",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two prompts for the same API gave backends with different pass rates. Which feature of the weaker prompt is the best reason for its lower rate?",
+  "inferredObjective": "The player knows that each structural demand in a request gives a model more to satisfy, so the behavior of the generated backend can suffer.",
+  "givenInformation": [
+    "Both teams use the same mid-tier model",
+    "Both backends implement the same API",
+    "The same tests check the responses of both",
+    "Request A gives 90 percent and request B gives 60 percent"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The tests see only responses. Prescribed layers, database and data library add demands and places for faults without any gain in the tests, while a free choice lets the model use its simplest familiar form.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "More structural demands lower the functional success of a mid-tier model", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Both requests describe the behavior of the API in the same detail, and request A leaves the structure open", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement of what the two requests have in common" },
+    { "text": "\"Fixes\" means \"prescribes\" and not \"repairs\"", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Request A is the detailed one, and request B is vague, so the model had to guess more", "answer": "C", "removedByText": false, "resolvedBy": "State that both requests contain the same API description" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The model must satisfy the architecture and the behavior together. Layers and a data library bring mapping and query faults that reach the responses.", "assumptions": ["Both requests describe the API equally well"], "contradictsScenario": false, "standing": "defensible", "reason": "It adds work that the tests do not reward, which fits a lower pass rate for a mid-tier model.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One large file is hard to keep consistent, so the model makes mistakes in later edits.", "assumptions": ["The backend is large"], "contradictsScenario": false, "standing": "wrong", "reason": "One file hurts maintenance, but the tests check responses, and a simple structure is easier for the model.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Clear requests give better output. A model that must choose the structure can choose badly.", "assumptions": ["Request A does specify the structure", "The structure choice affects the responses"], "contradictsScenario": false, "standing": "edge-case", "reason": "The usual advice to be specific supports it, but it concerns the behavior. An open structure lets the model use patterns that it handles well.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A minimal framework gives less built-in validation, so the model must write more itself.", "assumptions": ["The tests check much validation"], "contradictsScenario": false, "standing": "wrong", "reason": "Models know Flask well, and its few conventions leave few places for faults.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "Which property most plausibly lowers the share of correct responses", "isStated": true, "changesAnswer": false, "resolvedBy": "" },
+    { "word": "lower", "decidedBy": "The pass rates of 90 and 60 percent", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["It fixes the code layers", "data library"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says nothing about the content of \"request A\" and \"request B\". A player who assumes that the weaker request was the vaguer one picks C, and no given fact stops this.",
+      "recommendation": "Add that both requests contain the same full description of the API."
+    },
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"It fixes the code layers\" reads first as \"it repairs the code layers\". With that meaning the answer cannot explain a lower pass rate, so a player can drop it. \"Data library\" is also an unclear term for a library that gives access to the database.",
+      "recommendation": "Replace \"fixes\" with \"prescribes\", and name the library type, for example \"ORM\"."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "8a+YVsgDhdBn",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"only a slight advantage for English\" and \"a switch of language is a weak plan\" fit an expectation of no clear change.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats the displayed switch to English, the short functions and the bilingual developers. \"The two reasons for a clear decrease\" identifies answers by their content and not by a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that the language cost, large in 2024, was slight for three current models on short functions, which is the situation of the setup.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who relied on mostly English training text reads that this reason \"sound[s] correct\" but fits \"the older models better\", with the drop from at least 13 percent to a slight gap as support.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Both results carry a year and the models that were measured, and they agree with the evidence. \"So a switch of language is a weak plan\" is marked as the conclusion.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says that the benchmarks \"measured functions and not whole apps\" and that \"some open-source models still lost much more\", which are the limits that can reverse the advice.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns not to expect fewer failures from a language rule with a leading commercial model, and to be more careful with open-source models.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The equal language skill, the leading commercial model and the short functions are given in the setup before the explanation uses them.", "suggestedFix": "" }
+  ]
+}

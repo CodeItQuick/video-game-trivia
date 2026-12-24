@@ -1,0 +1,36 @@
+{
+  "questionKey": "gfmDBJOGdy0x",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "When generated code ran but did the wrong thing, what did the students in this study usually do next?",
+  "inferredObjective": "The player knows that students match the repair to the source of the bug: they change code for a behavior bug and change the prompt for a prompt bug.",
+  "givenInformation": ["Bugs were injected into generated code.", "Some bugs ran but misbehaved.", "Other bugs came from a misleading prompt."],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The setup contrasts two bug types. A prompt change fits the misleading-prompt type, so a direct code edit is the natural pair for code that runs and misbehaves.",
+  "confidence": 0.62,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The students used a different repair for each of the two bug types.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement that the response differed between the two bug types." },
+    { "text": "The students were able and allowed to edit the generated code by hand.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement that students had both an editor and the prompt box." }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for the default habit of students who work with an AI tool, not for a contrast with the prompt bugs.", "answer": "C", "removedByText": false, "resolvedBy": "Words in the question that contrast the runnable bug with the misleading-prompt bug." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Novices who are stuck on a silent logic error often turn to a classmate.", "assumptions": ["Students worked where peers could help."], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup mentions no peers and studies the student with the generated code.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A learner who does not understand generated code can discard it and generate it again.", "assumptions": ["Regeneration cost less than diagnosis."], "contradictsScenario": false, "standing": "edge-case", "reason": "Code that runs is close to correct, so a full restart is an uncommon first response.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Students who generate code with a model usually describe the wrong behavior to the model and ask again. This is the common habit in AI-assisted work.", "assumptions": ["Students kept to the prompt for both bug types."], "contradictsScenario": false, "standing": "defensible", "reason": "No given fact says that students left the prompt for this bug type, and the behavior is common in practice.", "resolvedBy": "A statement that the two bug types drew different responses." },
+    { "answer": "D", "argument": "Running code gives output to inspect, so the student can locate the faulty line and change it. The prompt was not the cause.", "assumptions": ["Students matched the repair to the cause."], "contradictsScenario": false, "standing": "defensible", "reason": "The contrast in the setup separates code faults from prompt faults, and an edit is the direct repair for a code fault.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["runnable bug"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "question", "category": "one-defensible-answer", "severity": "blocker", "explanation": "\"How did students respond to a runnable bug?\" permits both \"Refined the prompt\" and \"Edited the code\". A person who works with AI tools sees both responses often, and the text does not say that the response depended on the bug type.", "recommendation": "Ask how the response to a runnable bug differed from the response to a misleading-prompt bug." },
+    { "part": "setup", "category": "sufficient-information", "severity": "major", "explanation": "The setup does not say that students were able to edit the code by hand. If they had only a prompt box, the answer changes to C.", "recommendation": "Add that students had the code editor and the prompt available." },
+    { "part": "question", "category": "comprehension", "severity": "minor", "explanation": "\"Runnable bug\" is an unusual term. The reader must return to \"ran but misbehaved\" to decode it.", "recommendation": "Write \"a bug that ran but misbehaved\" in the question." },
+    { "part": "question", "category": "practical-relevance", "severity": "minor", "explanation": "The question asks what one group of students did, not which repair works, so no decision at work depends on it.", "recommendation": "Ask which repair fits a bug whose prompt was correct." }
+  ],
+  "verdict": "reword"
+}

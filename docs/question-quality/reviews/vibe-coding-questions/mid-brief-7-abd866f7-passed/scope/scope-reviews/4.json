@@ -1,0 +1,100 @@
+{
+  "questionKey": "ysnk/aS+NnP/",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a first programming course who solve tasks with an AI model.",
+      "inEvidence": "355 introductory students in 2025.",
+      "standing": "match",
+      "explanation": "'A first programming course' is the same group as 'introductory students'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "On harder tasks the students send fewer prompts and edit by hand more often, late in the task.",
+      "inEvidence": "Builders move from prompting to manual editing as tasks get harder, and the edits are last-mile repairs.",
+      "standing": "match",
+      "explanation": "The setup repeats the shift with task difficulty. 'The last minutes of a task' is a concrete form of 'last-mile'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The typical hand edit corrects one wrong line in generated code.",
+      "inEvidence": "Most of the edits are short last-mile repairs, often a single line.",
+      "standing": "match",
+      "explanation": "Both speak of the size and the kind of the manual edit. The answer names a repair of a single line.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Harder tasks go with more hand edits, and these edits are small.",
+      "inEvidence": "Manual editing rises as tasks get harder, and most edits are short.",
+      "standing": "match",
+      "explanation": "The direction is the same for both parts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question stays with students in a first course.",
+      "inEvidence": "The interactions come from introductory students only.",
+      "standing": "match",
+      "explanation": "The main limit, the student group, is visible in the setup and in 'these students'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks which exercise is 'closest to' the edits.",
+      "inEvidence": "Moderate grade, with 'most' and 'often a single line'.",
+      "standing": "match",
+      "explanation": "'Closest to' asks for the best fit and does not say that each edit is one line.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'13,305 interactions from 355 introductory students' and 'a 2025 framework analysis'. No assigned condition is named."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Describes how students work on harder tasks.",
+      "inEvidence": "An observed shift from prompts to edits as tasks get harder.",
+      "severity": "none",
+      "explanation": "The setup reports the pattern, and the answer describes an edit. Neither claims an effect of a change.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Speaks of the edits of the student group.",
+      "inEvidence": "A pattern across 355 students.",
+      "severity": "none",
+      "explanation": "No single student is judged.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The exercise is the closest match to the edits.",
+      "inEvidence": "Most edits are short, and they are often one line.",
+      "severity": "none",
+      "explanation": "'Closest' selects the most typical edit and leaves room for others.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Gives no reason for the failure of one system on one task.",
+      "inEvidence": "Interaction data, not a benchmark of systems.",
+      "severity": "none",
+      "explanation": "The question asks for an exercise and not for the cause of a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Limited to students in a first programming course.",
+      "inEvidence": "Introductory students.",
+      "severity": "none",
+      "explanation": "The question does not extend the result to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "EDRA1lwsLbQQ",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate effort that the time to the commit already contains from a fault that stays in the code after it. The question text asks for exactly this: a problem \"that the measured time does not already include\". The answers show where a time metric stops, which fits conceptual understanding.",
+  "flags": []
+}

@@ -1,0 +1,46 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 9,
+      "questionKey": "5Mp0xauxd6/L",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to use the group with instructions from people as a comparison and to eliminate a cause that the two groups share. The question \"Which cause of the decline in group 2 do the pages of group 1 rule out?\" tests exactly that. The blind objective is only more general. The answers are causes, so diagnosis fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says that \"the same coding model\" works in both groups and that \"All group 1 pages improve until round eight\". Three answers depend on the writer model, which group 1 does not have, so general elimination gives the key without knowledge of AI coding.",
+          "suggestedFix": "Keep the question if the skill to use a comparison group is the target, because the written required knowledge is itself a general rule of reasoning. Otherwise, replace one wrong answer that names the writer model with a cause in the shared coding model that group 1 does not exclude, so that the names in the answers do not show the key."
+        }
+      ]
+    },
+    {
+      "position": 17,
+      "questionKey": "V8KnqQp9QlAF",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to weigh a test in the team's own framework against a general coding benchmark and to keep the earlier decision. The blind objective adds when an evaluation goes out of date, which is a wider statement of the same decision. The answers are actions, so practical application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup contrasts \"its specialized robot control framework\" with \"general coding\" and then says \"Neither the models nor your work changed since March\". That sentence removes the reason for a repeat, and the key states the principle itself: \"general tasks do not settle the order in your framework\".",
+          "suggestedFix": "Remove the reason from the key, or give it a reason that does not state the principle, so that the player must supply the knowledge that a benchmark measures only the kind of tasks that it contains."
+        }
+      ]
+    },
+    {
+      "position": 38,
+      "questionKey": "F1LvtUjkMnJe",
+      "sameConcept": true,
+      "reason": "Both objectives ask what a comparison of two scores within each system supports. The written one names the supported conclusion, and the blind one names the unsupported claims about levels, rankings and causes, which are also in the written required knowledge. The setup shows a result and the answers are conclusions, so evidence interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup defines both scores and quotes \"the behavior score is lower than the look score\". The key \"judges the behavior by the look score usually expects too much\" follows from that sentence by logic, and it is the only answer that uses the same two scores and nothing else.",
+          "suggestedFix": "Keep the question if careful reading of a result is the target, because the written objective asks for that skill and not for a fact about AI coding. Otherwise, reword one wrong answer so that it also compares the look score with the behavior score but claims a level, so that the match of words does not show the key."
+        }
+      ]
+    }
+  ]
+}

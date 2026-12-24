@@ -1,0 +1,108 @@
+{
+  "questionKey": "ICNF4O++pTPz",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Researchers told a survey how they verify AI-written code. Which factor rose and fell together with their confidence in that verification?",
+  "inferredObjective": "The player knows that confidence in a check can come from trust in the AI tool and not from the strength of the check.",
+  "givenInformation": [
+    "The survey is from 2025 and had 527 participants.",
+    "The participants were researchers who write code with AI.",
+    "The survey asked how they check the output of the AI."
+  ],
+  "explanationOnly": [
+    "The number of participants",
+    "The strength of the correlation",
+    "The methods of verification that the researchers use"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Confidence is a feeling, and a person who trusts a tool usually also feels sure about its checked output. A survey can measure both feelings, and researchers often do not write many tests.",
+  "confidence": 0.68,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The survey found a relation with trust and not a stronger relation with tests or peer review.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The correlations that the survey reported for each factor"
+    },
+    {
+      "text": "Self-reported confidence often does not follow the quality of a check.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "\"Track\" asks what the confidence is properly based on, so the best evidence of correct code is the answer.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "Words that ask for the factor that the survey found to correlate with confidence"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Peer review is the normal quality check in science, so a researcher feels sure after a colleague reads the code.",
+      "assumptions": ["The researchers often have their code reviewed."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Review of research code by a colleague is not common, and the setup does not mention it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "People who trust the tool expect correct output, so a light check already makes them confident.",
+      "assumptions": ["The survey measured trust in the tools."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Two attitudes of the same person usually correlate, and this effect is known as overreliance.",
+      "resolvedBy": "The survey's correlation between trust and confidence"
+    },
+    {
+      "answer": "C",
+      "argument": "Long output is harder to read, so confidence falls when the output grows.",
+      "assumptions": ["The survey recorded the length of the output."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The effect is possible, but it needs a measure of length that a survey about habits does not usually have.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The survey asked how people check the code, and more tests give more evidence, so confidence increases with them.",
+      "assumptions": ["The researchers write tests and base their confidence on them."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the rational basis for confidence in a check, and the text does not say that the survey found otherwise.",
+      "resolvedBy": "The survey's result for tests"
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["confidence in the check", "track"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "The text supports \"Trust in tools\" and \"Number of tests\". Only the unreported correlation separates them, and a skilled developer has a good reason to select the tests.",
+      "recommendation": "Give the survey result in the setup, and ask what a team must do because of it."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"What did their confidence in the check track?\" puts the verb \"track\" at the end, after \"check\", and a player reads it twice. It can also mean what the confidence must depend on.",
+      "recommendation": "Write \"Which factor rose together with their confidence that they had checked the code well?\""
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The player must recall a correlation from one survey. The useful lesson, that confidence is not evidence of a good check, is not tested.",
+      "recommendation": "Test how to judge a check when the reviewer trusts the tool."
+    }
+  ],
+  "verdict": "replace"
+}

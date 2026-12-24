@@ -1,0 +1,15 @@
+{
+  "explanationKey": "cPrdj51bkKlV",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It describes the exchange as \"the person writes each instruction and the chat model scores each version\" and reports that mixed groups did best in that arrangement.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The roles match the setup, and \"more scores, a second model or a larger model\" matches the three displayed alternatives without letters.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It isolates the cause: the coding model does what it is told, \"so the weak part is the instructions, and an AI writes them\". The exchange changes that part.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the larger model, it says that the change will \"leave the instructions with a model\", which is the suspected cause.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The results are in the past tense and tied to the 20 experiments, with \"often\" kept from the claim. The advice to keep the instructions is a separate last sentence in the imperative.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the 20 experiments, the 737 participants and the year, and warns that the models are not named, \"so a newer model can differ\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"When you share the work with an AI, keep the instructions for yourself first\" tells the player how to divide the work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says who scores, who writes the instructions and that the coding model follows them correctly. The explanation uses only these facts of the case.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "cTDgtlbxJ/qV",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to choose the comparison that isolates a cause from other differences between students. The blind review names random assignment, which is the marked form of that comparison. The setup shows a result and asks which comparison decides its cause, so evidence-interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. \"Students drawn by lot\" is the only answer with a random draw, so a player who knows general research method picks it without any knowledge of work with an LLM.",
+      "suggestedFix": "Give a second answer a controlled form with a flaw, for example students who volunteer to request fixes against students without this instruction, so that the player must see what separates the effect."
+    }
+  ]
+}

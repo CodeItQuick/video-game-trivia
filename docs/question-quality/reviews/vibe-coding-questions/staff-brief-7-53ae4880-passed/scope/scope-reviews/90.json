@@ -1,0 +1,100 @@
+{
+  "questionKey": "aqo+igsHa8Fw",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "200 web pages that an AI model generated.",
+      "inEvidence": "300 LLM-generated UIs from three commercial models, and ChatGPT and Claude output.",
+      "standing": "match",
+      "explanation": "Generated web pages are an example of generated interfaces.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An automated checker reports nothing on 140 pages, and an expert can test pages with a screen reader.",
+      "inEvidence": "An interface can pass automated checks and still fail screen reader users. Expert review found barriers that persisted.",
+      "standing": "match",
+      "explanation": "The pages without reports are the interfaces that \"pass automated accessibility checks\", and the expert test is the kind of review that found the remaining barriers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether pages without reports are safe to release for users of a screen reader.",
+      "inEvidence": "541 semantic violations \"that syntactic checkers cannot see\".",
+      "standing": "match",
+      "explanation": "Both concern faults that stay after a clean automated check.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A clean report does not settle the matter, so the clean pages need the expert test.",
+      "inEvidence": "A pass in the automated check can occur together with a failure for screen reader users.",
+      "standing": "match",
+      "explanation": "The rule releases only the 140 pages, and the claim places the unseen risk exactly there.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No rate of hidden faults is stated for the 140 pages.",
+      "inEvidence": "Models of 2025 to 2026. The claim gives a count of violations and not the share of clean pages with faults.",
+      "standing": "match",
+      "explanation": "The question asks how to measure the unknown share, so it does not need the number that the claim leaves out.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The sample gives \"the most evidence on whether the release rule is safe\".",
+      "inEvidence": "Moderate grade, with the wording \"can pass\" and \"still fail\".",
+      "standing": "match",
+      "explanation": "The question leaves open if the rule is safe. It states no result in advance.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2026 analysis of 300 LLM-generated UIs, and a 2025 evaluation of ChatGPT and Claude output in which expert review found semantic structure barriers\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The choice of a sample for a test.",
+      "inEvidence": "An analysis that counted violations in generated interfaces.",
+      "severity": "none",
+      "explanation": "The question and the answer contain no statement about a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A random sample decides about the group of 140 pages.",
+      "inEvidence": "Results across 300 interfaces.",
+      "severity": "none",
+      "explanation": "The question says nothing certain about one page. It asks for a test of the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The safety of the rule is an open question.",
+      "inEvidence": "A generated interface \"can\" pass and still fail.",
+      "severity": "none",
+      "explanation": "The setup does not say that clean pages always or usually have faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No fault on a page is explained.",
+      "inEvidence": "Violations across a corpus of interfaces.",
+      "severity": "none",
+      "explanation": "The corpus result only shows where to look, and not why one page failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One unnamed AI model and one unnamed checker.",
+      "inEvidence": "Three commercial models, and a limit of syntactic checkers as a type.",
+      "severity": "none",
+      "explanation": "The evidence covers several models and a class of checkers, and the expert test measures the own pages of the team.",
+      "suggestedFix": ""
+    }
+  ]
+}

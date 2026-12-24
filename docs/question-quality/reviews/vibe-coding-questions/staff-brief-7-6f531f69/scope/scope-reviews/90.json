@@ -1,0 +1,100 @@
+{
+  "questionKey": "VsKfANxAfCkP",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI-generated shop, an automated checker and a screen reader.",
+      "inEvidence": "300 LLM-generated UIs, syntactic checkers and screen reader users.",
+      "standing": "match",
+      "explanation": "The shop is one generated interface of the studied type.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The checker reported no faults, and an expert then found four.",
+      "inEvidence": "An interface \"can pass automated accessibility checks and still fail screen reader users\", and expert review found barriers.",
+      "standing": "match",
+      "explanation": "The clean report and the later expert review are the same sequence as in the evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A photo without a description is a fault that a rule checker reports, so its absence from the report suggests a skipped part.",
+      "inEvidence": "Semantic violations, \"such as meaningless alt text, that syntactic checkers cannot see\".",
+      "standing": "wider",
+      "explanation": "The claim says what the checkers miss. It does not say what they find. The missing fact is that a syntactic checker reports an image with no description, and the correct answer depends on that fact. The claim supports only that the three wrong answers are invisible to the checker.",
+      "suggestedFix": "Name a claim that says that automated checkers report a missing image description, or ask which fault the checker cannot see and make the useless chart description the answer."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Faults of meaning escape the checker, and a fault in the code does not.",
+      "inEvidence": "Syntactic checkers do not see semantic violations.",
+      "standing": "match",
+      "explanation": "The question puts the faults of meaning on the same side as the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One shop and one checker that \"tests the code of web pages against rules\".",
+      "inEvidence": "Models of 2025 to 2026 and syntactic checkers.",
+      "standing": "match",
+      "explanation": "The setup defines the checker as a rule checker, so the player does not apply the result to another type of check.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The fault \"suggests\" that the checker skipped a part.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "\"Suggests\" presents the skipped part as an indication and not as proof.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2026 analysis of 300 LLM-generated UIs, and a 2025 evaluation of ChatGPT and Claude output in which expert review found semantic structure barriers\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A skipped part is a possible reason for the missing report.",
+      "inEvidence": "A count of violations that the checkers cannot see.",
+      "severity": "none",
+      "explanation": "The question does not turn a correlation into a cause. The reason follows from how a rule checker works, and the outcome check covers the missing support for that.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The faults of one shop are given as facts.",
+      "inEvidence": "541 violations over 300 interfaces.",
+      "severity": "none",
+      "explanation": "The setup does not derive the faults of the shop from the average of the study.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "A clean report did not exclude faults in this shop.",
+      "inEvidence": "An interface \"can pass\" and still fail users.",
+      "severity": "none",
+      "explanation": "The question shows one case and does not say that each clean report hides faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The type of one fault indicates what the checker did.",
+      "inEvidence": "A difference between semantic violations and what syntactic checkers see.",
+      "severity": "none",
+      "explanation": "The diagnosis uses the type of the fault and the word \"suggests\". It does not use a rate over many interfaces.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A checker that tests code against rules.",
+      "inEvidence": "Syntactic checkers as a class, and output from commercial models.",
+      "severity": "none",
+      "explanation": "The checker in the setup belongs to the class that the claim names, and nothing is said about all generated shops.",
+      "suggestedFix": ""
+    }
+  ]
+}

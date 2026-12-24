@@ -1,0 +1,100 @@
+{
+  "questionKey": "924Hnpowz8Dz",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Vibe coding work as 47 peer-reviewed and practitioner sources describe it.",
+      "inEvidence": "\"A multivocal review of 47 sources to October 2025\" and two qualitative studies.",
+      "standing": "match",
+      "explanation": "The setup names the same review with the same number of sources.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "How vibe coding \"actually proceeds\".",
+      "inEvidence": "\"Vibe coding in practice\".",
+      "standing": "match",
+      "explanation": "Both speak of the work as people do it, not of a recommended method.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The shape of the work.",
+      "inEvidence": "\"An iterative loop of generation, evaluation and revision\".",
+      "standing": "match",
+      "explanation": "The claim describes the shape of the process, and the answer uses its words.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A loop, with \"One-shot prompt\" as a wrong answer.",
+      "inEvidence": "A loop, \"not a single prompt\".",
+      "standing": "match",
+      "explanation": "The claim supports the loop and rejects the one-shot option directly.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup ties the description to one review.",
+      "inEvidence": "Sources up to October 2025 and recorded sessions from 2025.",
+      "standing": "match",
+      "explanation": "The date limit is absent from the setup, but it does not change the answer or how a player uses it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The review \"described\" the work as a loop.",
+      "inEvidence": "Moderate grade, from a review and qualitative studies.",
+      "standing": "match",
+      "explanation": "The verb \"described\" fits descriptive evidence and claims no measured rate.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A multivocal review of 47 sources\" and \"two 2025 qualitative studies of recorded sessions\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The work has the shape of a loop.",
+      "inEvidence": "A description of the process.",
+      "severity": "none",
+      "explanation": "No effect and no cause is stated.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Vibe coding in general, as a review describes it.",
+      "inEvidence": "Vibe coding in practice across sources.",
+      "severity": "none",
+      "explanation": "The question predicts nothing for one builder or one project.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"What shape does the work take?\" with one typical shape as the answer.",
+      "inEvidence": "The claim itself says that vibe coding in practice \"is\" a loop.",
+      "severity": "none",
+      "explanation": "The question is no more absolute than the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task appears.",
+      "inEvidence": "The research is about a process, not about failures.",
+      "severity": "none",
+      "explanation": "The question explains no failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Vibe coding as the reviewed sources show it.",
+      "inEvidence": "47 sources and two studies, with no restriction to one tool or one group.",
+      "severity": "none",
+      "explanation": "The evidence covers many sources, and the setup names the review as the basis.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "OjS0THWn5UB4",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"To move a button is customization\" names the marked task, and the study shows that completion falls in that kind of work.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It refers to \"the two wizard tasks\" and \"the phone task\" by content, and both are displayed. The twelve novices with Wix ADI are clearly a study and not the owners of the trial.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says what makes the task hard: the owner \"must turn a wish into a change of a finished site, and no wizard guides the step\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose the shop with more products learns that the wizard tasks \"repeat the guided part, which the owners already completed\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The fall to 67 and 33 percent is given to the 2025 study and matches the claim. The judgment of the four tasks comes first and does not cite the study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"The study is small and covers one product\" comes with the number of novices, the product and the year.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to include a change of the finished site in a trial, and to run it on \"the generator that you want to choose\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the owners run their sites alone and that they completed the start wizard. That a later edit has no such guide is knowledge of these tools.", "suggestedFix": "" }
+  ]
+}

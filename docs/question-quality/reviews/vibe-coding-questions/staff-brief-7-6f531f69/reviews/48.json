@@ -1,0 +1,44 @@
+{
+  "questionKey": "BwHDhtnaaiPD",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two non-CS students build the same web app with ChatGPT. One has practice with ChatGPT and good writing, the other has some programming knowledge. Who probably succeeds, and why?",
+  "inferredObjective": "The player knows that some programming knowledge helps more with AI-assisted building than chat practice or good prose does.",
+  "givenInformation": [
+    "Neither student studies computer science.",
+    "Both build the same small web app with ChatGPT in the same time.",
+    "Student A uses ChatGPT daily and writes very clear texts.",
+    "Student B seldom uses ChatGPT, writes average texts and knows some programming."
+  ],
+  "explanationOnly": ["The study that compared student backgrounds with success on the app."],
+  "selectedAnswer": "C",
+  "selectedReason": "A working web app needs requests that name the right parts, and it needs a person who can describe an error. Some programming knowledge gives both, and general writing skill or chat habit does not.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Some programming knowledge helps more on a small web app than daily chat use and clear prose together.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The daily ChatGPT use of Student A is general use and not the building of apps.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The model sees only the text, so a clear description of the app gives a better first result.", "assumptions": ["Clear prose contains the technical detail that the app needs"], "contradictsScenario": false, "standing": "wrong", "reason": "Clear prose does not supply the concepts, such as state, storage or an error message, that a useful software request needs.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A daily user knows how to refine a request and how to recover from a poor reply.", "assumptions": ["Skill from general chat transfers to software work"], "contradictsScenario": false, "standing": "wrong", "reason": "General use does not teach what to ask when code fails, and knowledge of code does.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Student B can split the app into parts, name them, and tell ChatGPT what broke.", "assumptions": ["Some programming is enough to form such requests"], "contradictsScenario": false, "standing": "defensible", "reason": "Domain knowledge decides the content of the request, which matters more here than its style.", "resolvedBy": "" },
+    { "answer": "D", "argument": "ChatGPT can plan and write a small app alone, so the background of the user matters little.", "assumptions": ["The model finishes the app without useful guidance"], "contradictsScenario": false, "standing": "wrong", "reason": "Users still must run, connect and correct the parts, and there the two students differ.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "more likely", "decidedBy": "The outcome: a finished working app in the same time.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"ChatGPT divides the work for both of them\" is vague. It can mean that ChatGPT splits the app into tasks or that it shares the work with the student. Neither meaning changes the answer.",
+      "recommendation": "Say \"because ChatGPT plans the steps for both of them\"."
+    }
+  ],
+  "verdict": "keep"
+}

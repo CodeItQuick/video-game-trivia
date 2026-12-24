@@ -1,0 +1,15 @@
+{
+  "explanationKey": "EYLAWh0IFvNe",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Most of the requests that the model failed on were clear enough to build from\" weakens the idea that the staff leave necessary facts out. The numbers support \"most\": about 29 percent failed for the model and about 11 percent for the developers.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the same requests, the developers, the platform and the staff of the setup. The exact 71.47 and 88.99 percent agree with the rounded numbers that the player sees.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the comparison as the reason: the developers \"got the same requests and failed on only about 11 percent of them\", so missing facts cannot cause most of the failures.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A misread request is a fault of the reader. The explanation says that the other three \"are about the model, and the developers do not share its weaknesses, so their result does not weaken them\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The argument and the advice \"Look first at the model\" come before the study and are not credited to it. The study part starts with \"The numbers come from one 2025 study\" and reports only the two rates in the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names one study, the year 2025, GPT-4o, the function-as-a-service platform and users with \"no technical background\". The rate of the other app platform changes nothing for this answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to look first at the model and its knowledge of the platform \"before you ask the staff for longer requests\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the same requests, the same platform and both success rates, which are all that the answer needs. The model name and the platform type are study details.", "suggestedFix": "" }
+  ]
+}

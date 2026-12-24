@@ -1,0 +1,86 @@
+{
+  "questionKey": "n8caJuUAkHX6",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A testing agent gave 40 reports, of which six were real bugs that are now repaired. The colleague infers from the large number of reports that few bugs remain. Is that inference valid, and why?",
+  "inferredObjective": "The player separates the share of correct reports from the share of real bugs found, and knows that many false alarms do not show thorough detection.",
+  "givenInformation": [
+    "The agent used every feature of the app and filed 40 reports.",
+    "Six reports are real bugs, and 34 describe correct behavior.",
+    "The six bugs are repaired, and the repairs work.",
+    "The colleague concludes that few bugs remain because the agent reported everything suspicious."
+  ],
+  "explanationOnly": [
+    "The user tried the steps of each report."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The reports show how often the agent is right when it reports. They do not show how many real bugs it did not notice. An agent that misjudges correct behavior can also misjudge faulty behavior.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Many false reports and many missed bugs can occur together in one testing agent.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The use of a feature does not exercise all its states and inputs.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The agent went through all features and found only six real bugs, which is a low number for a generated app.",
+      "assumptions": ["The agent finds most bugs in a feature that it uses."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Six is the number of bugs found, not the number that exists. The detection rate of the agent is not known.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "An agent that spends its effort on false alarms has less effort for the rest of the app.",
+      "assumptions": ["Large parts of the app were not used."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that the agent used every feature. False reports also do not measure coverage.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The 34 false reports show poor judgment of correct behavior, and poor judgment can go in both directions.",
+      "assumptions": ["Nobody measured how many real bugs the agent missed."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It rejects the inference for the correct reason: the false reports give no assurance about missed bugs.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A detector with a low threshold gives more false alarms and misses fewer real cases.",
+      "assumptions": ["The false reports come from a low threshold and not from poor judgment."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The trade-off applies when one detector changes its threshold. It says nothing about the misses of an agent whose basic ability is not known.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Only answer C has a qualifier: the agent \"can overlook many real bugs\". The other three make firm claims: \"are a sign of\", \"show that\" and \"overlooks few\". A player who looks for the most careful statement picks C without the setup.",
+      "recommendation": "Give the reasons one level of certainty, for example a firm reason in C that false reports do not tell how many real bugs the agent overlooked."
+    }
+  ],
+  "verdict": "reword"
+}

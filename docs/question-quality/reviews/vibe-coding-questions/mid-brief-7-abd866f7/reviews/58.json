@@ -1,0 +1,132 @@
+{
+  "questionKey": "ZYLTr/+hnJYy",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Five AI systems build an app from the same designs and behavior list. Each app gets a score for visual match and a score for working behaviors. Which score is usually the higher one?",
+  "inferredObjective": "The question appears to test if the player knows whether AI coding systems are better at the look of a page or at its function.",
+  "givenInformation": [
+    "Five AI coding systems receive the same page designs and the same list of behaviors.",
+    "Each system makes one web app.",
+    "One score from 0 to 100 says how closely the pages match the designs.",
+    "The other score from 0 to 100 says how many of the listed behaviors work."
+  ],
+  "explanationOnly": [
+    "The benchmark that produced the pattern and its scores.",
+    "The names of the five systems."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The common experience is that a generated app looks finished while some of its functions do not work, so the design score is the higher one.",
+  "confidence": 0.55,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The design score is lenient, so that a page with the right general look gets a high score.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The scoring method for the match with the designs: a general judgment of the look, or a strict comparison of each element."
+    },
+    {
+      "text": "The listed behaviors are hard enough that many of them fail.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The type of the behaviors, for example simple links and forms, or login, stored data and several connected steps."
+    },
+    {
+      "text": "Generated apps often look complete before their functions work.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The design score is a strict comparison of position, size, color and text for each element, and the behaviors are ordinary ones.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "A statement of how the match is scored and how difficult the behaviors are."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The five systems have different strengths, so some favor the look and others favor the function.",
+      "assumptions": [
+        "The differences between the systems are larger than the common tendency of the task."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "All five get the same inputs and the same scoring, so a common direction is more probable than an even split.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Current agents run and repair their code until a behavior works, but they compare images poorly. Small errors of space, size and color remain on each page and lower a strict design score.",
+      "assumptions": [
+        "The match with the designs is scored strictly.",
+        "The behaviors are ordinary web functions."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The words \"how closely its pages match the designs\" permit a strict score, and weak visual accuracy of agents is well known. Under that scoring this answer is the best one.",
+      "resolvedBy": "The scoring method for the designs and the difficulty of the listed behaviors."
+    },
+    {
+      "answer": "C",
+      "argument": "A design is a direct picture of the target, but a behavior needs correct logic, state and data. Generated apps often look finished and fail when a person uses them.",
+      "assumptions": [
+        "The design score rewards a good general match.",
+        "Several behaviors need connected logic."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the common experience with generated apps, but the text does not exclude the scoring that reverses the order.",
+      "resolvedBy": "The scoring method for the designs and the difficulty of the listed behaviors."
+    },
+    {
+      "answer": "D",
+      "argument": "A strong system does both parts well and a weak one does both badly, so the scores move together.",
+      "assumptions": [
+        "The two scales are equally strict."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Scores that move together need not be equal, and two different measures seldom give the same level.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "higher",
+      "decidedBy": "The level of two scores that come from different measures. The text does not say how strict each measure is.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "How the match with the designs is scored, and which kinds of behaviors are in the list."
+    },
+    {
+      "word": "most apps",
+      "decidedBy": "At least three of the five apps.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "Answers B and C are both defensible. With a lenient score for \"how closely its pages match the designs\", apps look right and fail in use, which gives C. With a strict score for each element and ordinary behaviors, agents make the functions work and miss the visual details, which gives B.",
+      "recommendation": "Add the facts that fix one direction: how the design match is scored and what kind of behaviors the list contains."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The question compares two scores \"from 0 to 100\" as if they had one scale. One is a degree of similarity and the other is a share of working behaviors. The level of each depends on a strictness that the setup does not give, so a player who knows the subject can choose the wrong direction.",
+      "recommendation": "State the measure of each score in a few words, for example a comparison of each page element with the design, and a test of each behavior in the running app."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,101 @@
+{
+  "questionKey": "1pL128nLRYgQ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Studies on small exercises found that new wording fixes most failed requests. For what size or kind of work does that result hold as evidence?",
+  "inferredObjective": "The player limits a research result to the conditions that the studies tested, and does not extend it to whole applications.",
+  "givenInformation": [
+    "New wording recovered most failures.",
+    "The studies used small exercises.",
+    "The studies are from 2022 and 2023.",
+    "A teammate expects the same result for whole apps."
+  ],
+  "explanationOnly": [
+    "The years of the studies."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The studies measured small exercises only, so they give no evidence about larger work.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The evidence comes from small exercises.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Whole apps have failure causes that small exercises do not have, such as dependencies between files.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A web task is made of small functions, so a method that repairs small functions helps there too.",
+      "assumptions": ["Failures in web tasks are failures of single functions."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The studies did not test web tasks, and integration failures do not occur in small exercises.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The model reads a request the same way at each size, so clearer wording always helps.",
+      "assumptions": ["Size does not change the cause of failure."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "This is the teammate's leap, and the stated scope of the studies does not support it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Production teams also send requests again with better wording and often succeed.",
+      "assumptions": ["Daily experience counts as part of 'that evidence'."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question asks about the studies, and these did not look at production systems.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A result holds for the conditions that were tested until someone tests others.",
+      "assumptions": ["The studies had no larger tasks."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It repeats the exact scope that the setup gives.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "How far",
+      "decidedBy": "The type of task that the studies tested.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup says 'on small exercises' and answer D says 'Small exercises only'. The other three each name larger work that the setup excludes, so a person who reads the setup does not pick 'Any size app' or 'Production systems'.",
+      "recommendation": "Make the answers next steps for the team, for example a trial of the method on one real feature, so that more than one looks reasonable before the player applies the scope."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The player only matches the words of the setup. The useful part, what to tell the teammate or what to do for a whole app, is not asked.",
+      "recommendation": "Ask what the teammate must do before the team relies on new wording for whole apps."
+    }
+  ],
+  "verdict": "reword"
+}

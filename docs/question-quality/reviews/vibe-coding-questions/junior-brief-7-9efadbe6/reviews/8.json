@@ -1,0 +1,104 @@
+{
+  "questionKey": "Aej1bOkJB0L0",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An owner without programming skill has an app that runs only on a laptop, and it must serve customers for two years. How do you divide ten paid developer days?",
+  "inferredObjective": "The player knows that deployment and maintenance are the parts of a prompt-built app where a non-programmer most needs a developer.",
+  "givenInformation": [
+    "The owner cannot program and built the app from prompts.",
+    "The app works on the laptop of the owner.",
+    "Customers must be able to use it for two years.",
+    "The budget is ten developer days.",
+    "The owner does all other work with prompts."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "Customers cannot reach an app on a laptop, so somebody must put it online. In two years something will break that the owner cannot diagnose, so a reserve for repairs covers the second need.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "An app that runs on a laptop is not yet available to customers.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "An app that runs for two years needs repairs that a person who cannot program does not reliably make with prompts.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The developer days can be used at different times.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "Answer B itself offers days for later repairs, and the setup sets no date for the ten days."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The owner can put the app online with prompts, so the developer must make the code sound first.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The two years of use need help after the release, and answer C spends all days before it."
+    },
+    {
+      "reading": "The owner does the other work with prompts, so better prompts give value for the full two years.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the owner cannot program, so the owner cannot judge a difficult repair."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The app goes live, and professional features make it more useful to customers.",
+      "assumptions": [
+        "The app lacks features that customers need."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup names no missing feature, and features are the work that prompts do best. Nothing is left for a failure.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "It buys the two things that the owner cannot do safely: the move to a server and the repair of failures over two years.",
+      "assumptions": [
+        "The developer is available later."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It meets both stated needs, access for customers and two years of use.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Generated code is often untidy and untested, and sound code fails less in two years.",
+      "assumptions": [
+        "The owner puts the app online without help."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The app stays on the laptop when the developer leaves, and no paid help remains for a later failure.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The app goes live, and the owner becomes better at the method that the owner uses for all other work.",
+      "assumptions": [
+        "Better prompts are enough to repair a live app."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A person who cannot read the code cannot check a repair on a live system with customer bookings. A developer in reserve covers that risk directly.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

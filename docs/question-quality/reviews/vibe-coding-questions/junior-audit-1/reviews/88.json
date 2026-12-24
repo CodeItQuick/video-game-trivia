@@ -1,0 +1,36 @@
+{
+  "questionKey": "H8dOpATFnu0Y",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An AI wrote a mobile app that compiles cleanly. What is the next thing that a developer has to verify?",
+  "inferredObjective": "The player knows that a clean build does not prove that the app does its job.",
+  "givenInformation": ["A model generated the mobile app.", "The app builds with no errors."],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "A build proves only that the code compiles. A developer still has to see that a user can complete the intended tasks in the app.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A successful build says nothing about the behavior of the app at run time.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "\"Task completion\" means that the app performs the tasks that the user asked for.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "\"Task completion\" means that the model finished its generation run.", "answer": "B", "removedByText": false, "resolvedBy": "Words in the answer that name the user or the app, such as \"whether user tasks work\"." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Generated apps often compile while buttons do nothing or flows stop halfway, so behavior is the next risk.", "assumptions": ["The phrase refers to tasks in the app"], "contradictsScenario": false, "standing": "defensible", "reason": "It covers the largest risk that a clean build leaves open.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A build with no errors can still log warnings about deprecated or unsafe calls.", "assumptions": ["Warnings are present and serious"], "contradictsScenario": false, "standing": "wrong", "reason": "The build already passed, and warnings matter less than an app that does not work.", "resolvedBy": "" },
+    { "answer": "C", "argument": "App stores and mobile users care about download size.", "assumptions": ["The app is close to release"], "contradictsScenario": false, "standing": "edge-case", "reason": "Size matters near release, after the app is known to work.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A store submission fails without a proper icon.", "assumptions": ["Submission is the next step"], "contradictsScenario": false, "standing": "wrong", "reason": "An icon is a release detail and says nothing about whether the app works.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "next", "decidedBy": "The size of the risk that remains after a clean build", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["Task completion"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "answer A", "category": "comprehension", "severity": "major", "explanation": "\"Task completion\" does not say whose task it is. It can mean that the model finished its run, or that a user can finish a task in the app.", "recommendation": "Name the behavior of the app, for example \"Whether user tasks work\", and match the length of the other answers." },
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "\"App icon\" and \"File size\" leave the open risk untouched in a plain way. Only \"Build logs\" attracts a person with some knowledge, and \"builds without a single error\" weakens it.", "recommendation": "Replace \"App icon\" and \"File size\" with checks that look sufficient but are not, such as type checks or lint results." }
+  ],
+  "verdict": "reword"
+}

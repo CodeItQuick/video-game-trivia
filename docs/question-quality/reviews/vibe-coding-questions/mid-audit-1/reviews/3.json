@@ -1,0 +1,117 @@
+{
+  "questionKey": "NPabbtS+XLE7",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Researchers logged the actions of 16 models during whole-app generation. The question asks which action went together most strongly with an app that worked.",
+  "inferredObjective": "The player knows that a model that tests its own work during generation gives better results.",
+  "givenInformation": [
+    "The benchmark recorded what the models did.",
+    "The models generated whole web apps.",
+    "The set had 16 frontier models."
+  ],
+  "explanationOnly": [
+    "The count of 16 models."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A model that runs its app and checks the result finds defects and can repair them before it stops. The other answers describe inputs or size and give no feedback.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The models had tools that let them run and test the app.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Feedback from execution lets a model correct its own errors.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The behavior is something that the user or the test setup did, such as the size of the prompt.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the benchmark recorded what the models did."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Execution shows a defect that a read of the code does not show, so a model that tests during the build delivers more working flows.",
+      "assumptions": [
+        "The models could run the app."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is an action of the model, and it has a direct mechanism that leads to a working app.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A more detailed prompt removes ambiguity, and less ambiguity gives a more correct app.",
+      "assumptions": [
+        "The prompts differed between the runs."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The benchmark gives the prompt. It is not something that the model did while it generated the app.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A whole app fills a small context window, so a model with more room keeps the design in view.",
+      "assumptions": [
+        "Context size counts as a behavior."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The size of the context window is a property of a model and not an action that the benchmark recorded.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "More files show a modular design and a more complete implementation of the specification.",
+      "assumptions": [
+        "The file count follows completeness."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "File count is a matter of structure. An app with many files can fail at the first click.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "The strength of the relation between a recorded behavior and a working app.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "Self-run tests"
+  ],
+  "answerShownByForm": "A",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The question asks for a behavior of the model. \"Longer prompts\" is an input from the benchmark, and \"Bigger context\" is a property of the model. Only \"More files\" stays as a possible wrong choice.",
+      "recommendation": "Replace answers B and C with actions that a model takes, such as a written plan before the code, or more time on code generation."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "\"Self-run tests\" is the only answer that names an action. The others are a comparative adjective plus a noun (\"Longer\", \"Bigger\", \"More\"), so the form separates A from the set.",
+      "recommendation": "Write each answer as an action of the model, in one grammar."
+    }
+  ],
+  "verdict": "reword"
+}

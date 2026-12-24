@@ -1,0 +1,45 @@
+{
+  "questionKey": "zwC6D9dOg+jP",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Four learners get a wrong total from a program that follows their own plan. The question asks whose follow-up message shows that the learner examined their own plan.",
+  "inferredObjective": "The player can tell a learner who finds the fault in their own plan from one who hands the diagnosis to the assistant.",
+  "givenInformation": [
+    "Each learner wrote a plan before the request.",
+    "The correct total is 12, and each program shows 10.",
+    "The mentor looks for reflection on the learner's own work."
+  ],
+  "explanationOnly": [
+    "Research on novices links reflection on their own prompts and plans to better results with assistants."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The learner explains the wrong total with a gap in their own plan and says which step must change. The other three leave the diagnosis to the assistant.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The learner's own work is the plan, because the assistant wrote the code.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The missing delivery cost is the true cause of the difference of 2.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The learner uses the plan as the standard and asks for a check against it.", "assumptions": ["A comparison with the plan counts as reflection on it."], "contradictsScenario": false, "standing": "wrong", "reason": "The message treats the plan as correct and asks the assistant to do the comparison.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The learner knows the expected value and states the exact gap.", "assumptions": ["Attention to the output is reflection."], "contradictsScenario": false, "standing": "wrong", "reason": "It speaks about the output and the code only, not about what the learner wrote.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The learner admits that the plan was not good enough and wants a new one.", "assumptions": ["Doubt about the plan is enough, without a reason."], "contradictsScenario": false, "standing": "wrong", "reason": "It names no fault in the plan and gives the new plan to the assistant.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The learner looked back at the plan, found what it left out and connected this to the result.", "assumptions": ["Reflection means that the learner judges their own work."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only message with a self-made diagnosis of the plan.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How clearly the message judges the learner's own work, which the setup names as the target of the mentor.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The setup asks for 'reflection on the learner's own work', and only answer D gives a cause, with 'my plan forgot'. A careful reader without software knowledge matches the two phrases and finds the answer.",
+      "recommendation": "Give one wrong answer a cause too, for example one that blames the code of the assistant for the wrong total."
+    }
+  ],
+  "verdict": "keep"
+}

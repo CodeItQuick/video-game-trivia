@@ -1,0 +1,99 @@
+{
+  "questionKey": "Im5BczkbKIZO",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The code agrees with the written request. Which behavior that the owner does not want is still possible, because the request does not exclude it?",
+  "inferredObjective": "The player knows that a check against a request cannot find a gap in the request, and can find the case that the request leaves open.",
+  "givenInformation": [
+    "The request gives members 10 percent off orders above 50 euros.",
+    "The AI compared the code with the request and found no difference.",
+    "The report is correct.",
+    "The owner does not read the code and leaves the checks to the AI."
+  ],
+  "explanationOnly": [
+    "The owner builds from prompts."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The request does not say if the delivery fee counts toward the 50 euros. Code that includes the fee agrees with the request and can still be against the wish of the owner. The other three behaviors conflict with the request.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The code agrees with the request in each point that the request decides.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "\"Members get\" means that guests do not get the discount.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A shop owner can want the limit to apply to the goods without delivery.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The request does not say \"only members\", so a discount for guests is also open.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The request names members as the group that gets the discount. In normal use this is a condition, as \"above 50 euros\" is."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The sentence says what members get and says nothing about guests, so a literal comparison can miss a discount for all visitors.",
+      "assumptions": [
+        "The word \"Members\" is not a condition."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A discount for a guest ignores the group that the request names, so a correct report shows it as a difference.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The term \"orders above 50 euros\" does not define the amount. A total with delivery is a valid interpretation, and the check cannot object to it.",
+      "assumptions": [
+        "The owner wants to count the goods only."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only behavior that agrees with each word of the request.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A calculation error is a usual fault, and an AI that checks its own work can miss it.",
+      "assumptions": [
+        "The report missed the wrong amount."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Ten percent of 80 euros is 8 euros, so this is a difference, and the report is correct.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Limit values cause many faults, and people often do not think about the exact limit.",
+      "assumptions": [
+        "\"Above 50\" can include 50."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "\"Above 50\" excludes 50, so the correct report excludes this behavior.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

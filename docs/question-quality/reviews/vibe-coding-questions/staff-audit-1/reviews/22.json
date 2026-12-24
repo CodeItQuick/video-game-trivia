@@ -1,0 +1,59 @@
+{
+  "questionKey": "+TVsKQXsXKWw",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Traces of real coding agent sessions recorded pauses. What was the cause of the long pauses?",
+  "inferredObjective": "The player knows which part of an agent session holds the long gaps, which matters for cache lifetime and latency work.",
+  "givenInformation": [
+    "The data is from production traces of coding agents in 2026.",
+    "The traces measured where the long waits fell in each session."
+  ],
+  "explanationOnly": ["The year 2026, which the question repeats."],
+  "selectedAnswer": "B",
+  "selectedReason": "From the side of the serving system, a person who reads, thinks or leaves makes gaps of minutes or hours. Model and tool steps normally take seconds to minutes.",
+  "confidence": 0.55,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A wait is any gap in the session, and not only the time that the user waits for the agent.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A definition of \"wait\" that says who or what waits." },
+    { "text": "The traces include the time between an agent reply and the next user message.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement of what the traces logged." },
+    { "text": "A person returns to a session after longer gaps than a tool or model step takes.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The wait is the time that the developer spends until the agent finishes.", "answer": "D", "removedByText": false, "resolvedBy": "Say that the gaps are measured from the side of the agent or server." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Each step calls a remote model, so round trips add up over a long session.", "assumptions": ["The connection is slow."], "contradictsScenario": false, "standing": "wrong", "reason": "A round trip takes milliseconds, and generation or a human pause takes far longer.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The agent stops after its reply, and the next message can come much later. These are the longest gaps in a trace.", "assumptions": ["Gaps between user turns count as waits."], "contradictsScenario": false, "standing": "defensible", "reason": "When all gaps count, human pauses have the longest tail.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A package install or container setup can block the agent for minutes.", "assumptions": ["Sessions often install tools."], "contradictsScenario": false, "standing": "edge-case", "reason": "Installs occur in a few sessions or at the start, and the setup does not suggest a fresh environment each time.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A developer waits while the model reasons and writes many tokens, and this occurs at each step.", "assumptions": ["A wait is time that the user spends before the agent is done."], "contradictsScenario": false, "standing": "defensible", "reason": "Under the everyday meaning of \"wait\" in a tool, user idle time is not a wait, and generation is the main cost.", "resolvedBy": "The setup must say whose wait the traces measured." }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "long", "decidedBy": "The length of a single gap or the total time per category. The text does not say which.", "isStated": false, "changesAnswer": true, "resolvedBy": "A threshold for a long wait, and the statement that single gaps are counted and not totals." }
+  ],
+  "secondReadWords": ["long waits", "sit"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "\"Long waits\" does not say who waits. If the agent waits, \"User idling\" is right. If the developer waits, \"Model generation\" is right. An expert can choose either.",
+      "recommendation": "Add that the traces measured the gaps in which the agent or server had no work, or name the party that waits."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Where the long waits fell\" gives no threshold and does not say if single gaps or total time count. Many short generation steps can exceed a few human pauses in total.",
+      "recommendation": "State the measure, for example single gaps longer than a given number of minutes."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for a past measurement (\"in 2026\") and names no decision, such as a cache lifetime, that depends on it.",
+      "recommendation": "Add the decision that the team must make with the traces."
+    }
+  ],
+  "verdict": "reword"
+}

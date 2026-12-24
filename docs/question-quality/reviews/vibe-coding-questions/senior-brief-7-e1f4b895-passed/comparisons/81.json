@@ -1,0 +1,13 @@
+{
+  "questionKey": "XltlKutKjM0A",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that faster generation of screens does not shorten the integration work after the minimum viable product. The question gives a change and asks for its result, so prediction fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup names the work of the next phase, \"each app must work with the existing backends, APIs and deployment pipeline of the company\", and says that the new version \"changes nothing else\". The marked answer names the same work as \"the connection to company systems\".",
+      "suggestedFix": "Remove the sentence that starts with \"Next, each app must work with\", and say only that the apps then go to production in the company. The player must then know which work slows that phase."
+    }
+  ]
+}

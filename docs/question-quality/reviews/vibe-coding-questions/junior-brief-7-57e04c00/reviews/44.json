@@ -1,0 +1,39 @@
+{
+  "questionKey": "KaVvDfZqeZIp",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A prompt sentence reduced accessibility faults with a chat model. The team moves it to another tool. Which check tells the team that the sentence has the same effect there?",
+  "inferredObjective": "The player knows that a prompt effect does not transfer between tools without proof, and that the proof needs a baseline from the same tool.",
+  "givenInformation": [
+    "The sentence \"make this page accessible\" went into the prompts for a chat model.",
+    "An audit then found fewer accessibility faults in those pages.",
+    "The team now puts the same sentence in the prompts for an AI design tool.",
+    "The team wants to know if the sentence reduces faults in the design tool too."
+  ],
+  "explanationOnly": [
+    "How large the reduction was with the chat model.",
+    "Which accessibility rules the audit used."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A reduction is a difference between two states. Only the audit with and without the sentence, in the same tool, isolates the effect of the sentence.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The two sets of screens come from comparable requests.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The team has no earlier audit of the design tool without the sentence.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks if the screens from the design tool are accessible enough now.", "answer": "D", "removedByText": true, "resolvedBy": "The question says \"reduces faults\", which asks for a change and not for a level." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The tool can list the rules that it applies, and a list with accessibility rules suggests that the sentence had an effect.", "assumptions": ["The tool describes its own output correctly."], "contradictsScenario": false, "standing": "wrong", "reason": "A statement of an AI tool about its output is not a measure of faults in the screens.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The chat model pages are the known success, so a similar fault count suggests a similar effect.", "assumptions": ["Both tools have the same fault count without the sentence."], "contradictsScenario": false, "standing": "wrong", "reason": "The comparison mixes the difference between the tools with the effect of the sentence.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The tool stays the same and only the sentence changes, so a lower fault count belongs to the sentence.", "assumptions": ["The requests are comparable in both sets."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only check that has a baseline from the same tool.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An audit of the new screens gives real fault counts, and the team used an audit before.", "assumptions": ["The team already knows the fault count without the sentence."], "contradictsScenario": false, "standing": "wrong", "reason": "One count without a baseline cannot show a reduction, and the setup gives no baseline for this tool.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

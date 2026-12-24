@@ -1,0 +1,9 @@
+{
+  "questionKey": "clWR9CeFUWmO",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both statements ask for the project whose scope fits a builder with little coding experience and an AI tool. The inferred objective is wider, because it adds low harm and no link to other systems to the narrow job. The player assigns a project under a two-day limit, so practical application fits.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The setup shows a success with an app that \"counts medical supplies\", and \"A tracker that shows which wheelchairs need repair\" is the only similar item. The others carry visible risk: patient records, advice about medicines and the payroll system. Similarity and general caution give the answer.", "suggestedFix": "Replace the medicine or patient record answer with a harmless project that looks small but has several jobs, so that the narrow scope decides and not the risk." }
+  ]
+}

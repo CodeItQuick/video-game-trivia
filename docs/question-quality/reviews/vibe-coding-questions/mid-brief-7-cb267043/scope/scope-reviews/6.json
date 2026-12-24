@@ -1,0 +1,100 @@
+{
+  "questionKey": "rXPyAB2RdH9l",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two apps from two AI app builders.",
+      "inEvidence": "\"AI app builder platforms\", six of them in three domains.",
+      "standing": "match",
+      "explanation": "The repair apps are examples of the output of such platforms.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "App X has polished screens, app Y has plain ones, and each app shows a test report in its list.",
+      "inEvidence": "\"Polished user interfaces over absent or broken backends\".",
+      "standing": "wider",
+      "explanation": "The finding covers app X. It does not cover an app with plain screens, but the answer says \"Neither one\" and gives good screens as the reason for both. The claim also does not say that a screen showed entered data without a working backend.",
+      "suggestedFix": "Give both apps polished screens in the setup, and replace the wrong answer about neglected screens."
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether the backend works.",
+      "inEvidence": "Backends that are absent or broken, and engineering quality below 60 percent.",
+      "standing": "match",
+      "explanation": "The state of the backend is the subject of both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Good screens can stand in front of a broken backend.",
+      "inEvidence": "Platforms produce polished interfaces \"over absent or broken backends\".",
+      "standing": "match",
+      "explanation": "Both say that the quality of the screens does not show the quality of the backend.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question gives no rate and no comparison of platforms.",
+      "inEvidence": "\"The authors call it descriptive of the sample\".",
+      "standing": "match",
+      "explanation": "The answer says only that such a case is possible, and a descriptive sample is enough for that.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Neither one is shown to work\" and \"can hide\".",
+      "inEvidence": "Grade moderate, 18 evaluation cells.",
+      "standing": "match",
+      "explanation": "The answer withholds a conclusion and does not say that a backend is broken.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Six platforms, three domains and 18 evaluation cells in 2026\", with platforms scored on engineering quality"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "\"Because good screens can hide a broken one\".",
+      "inEvidence": "Polished interfaces occurred together with broken backends.",
+      "severity": "none",
+      "explanation": "The reason explains why the test is weak proof. It does not say that good screens cause a bad backend.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The backends of two apps are not shown to work.",
+      "inEvidence": "A result over a sample of platforms.",
+      "severity": "none",
+      "explanation": "The answer leaves the state of each backend open and predicts nothing for either app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Good screens \"can\" hide a broken backend.",
+      "inEvidence": "Platforms in the sample did produce this result.",
+      "severity": "none",
+      "explanation": "\"Can\" states a possibility that the sample shows.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Both test reports appeared, so nothing failed.",
+      "inEvidence": "Quality scores over 18 cells.",
+      "severity": "none",
+      "explanation": "The scores are not used to explain a failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Two unnamed AI app builders.",
+      "inEvidence": "Six platforms, descriptive of the sample.",
+      "severity": "none",
+      "explanation": "The question tells the player only that the screens are not proof. It does not say that all builders make broken backends.",
+      "suggestedFix": ""
+    }
+  ]
+}

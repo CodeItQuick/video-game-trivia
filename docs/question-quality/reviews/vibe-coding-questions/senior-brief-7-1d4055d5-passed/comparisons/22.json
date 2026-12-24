@@ -1,0 +1,13 @@
+{
+  "questionKey": "MMOXReHkJZVP",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to choose the expert style of explanation when correct and clear explanations do not speed up repairs. The reviewer adds the reason that liked is not the same as helpful, which is a wider statement of the same choice.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup says that the explanations \"are correct\" and \"clear\", which removes the larger model and the simpler words. The answer about what \"feels the most helpful\" shows its own weakness, so the expert style remains by elimination.",
+      "suggestedFix": "Replace one wrong answer that the setup rules out with a change that the setup leaves open, such as a longer explanation that also teaches the concept behind the error."
+    }
+  ]
+}

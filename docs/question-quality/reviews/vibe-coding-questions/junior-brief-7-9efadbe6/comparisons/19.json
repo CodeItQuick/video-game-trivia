@@ -1,0 +1,13 @@
+{
+  "questionKey": "kP1UOjcOMVy+",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives rest on a comparison between the AI solution and a result that does not come from the assistant. The reviewer adds that the result is decided before the run, which the key also says. The mentor chooses a rule, so practical-application fits, and the 2024 study is only background.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The goal is \"to notice when a solution is wrong\", and \"Work out two expected results before you run the solution\" is the only answer in which the beginner compares the output with something. General reasoning about how to check work gives it.",
+      "suggestedFix": "Change one wrong answer to a check that also produces a comparison but takes its expected results from the assistant, so that the player must see why the source must be independent."
+    }
+  ]
+}

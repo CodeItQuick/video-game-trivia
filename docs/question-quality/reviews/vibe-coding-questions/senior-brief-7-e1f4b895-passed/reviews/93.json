@@ -1,0 +1,84 @@
+{
+  "questionKey": "MSNJRjzkNHuY",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The server drops the cached conversation 20 seconds after an agent turn ends. Does the next developer message usually come in time, and what follows for the cost?",
+  "inferredObjective": "The player knows the rhythm of work with a coding agent and uses it to judge a cache lifetime.",
+  "givenInformation": [
+    "A turn covers the developer message, all tool calls and the last reply",
+    "The copy lives for 20 seconds after the turn ends",
+    "A later message makes the server process the whole conversation again, at a cost"
+  ],
+  "explanationOnly": [
+    "The year 2026"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "After a turn, a developer reads the changes, runs the program or does other work. That usually takes longer than 20 seconds, so the copy is gone when the next message arrives.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Developers usually need more than 20 seconds between the end of a turn and their next message",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The 20 seconds start when the turn ends, not during tool calls",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The timer also runs during slow tool calls inside a turn",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup defines the turn with all tool calls and starts the 20 seconds after it"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Agent output needs review and a test run, and developers switch tasks while the agent works. The next prompt rarely comes within 20 seconds.",
+      "assumptions": ["Developers review the result before they answer"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with normal agent sessions and with the definition of the timer.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Long turns contain slow builds and tests, and a short cache lifetime can end during such a step.",
+      "assumptions": ["The timer runs inside a turn"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup keeps the copy for 20 seconds after the turn, so the work of the agent does not end it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "An agent works for minutes per turn with many model calls, so one repeated read per message is a small part of the bill.",
+      "assumptions": ["Calls inside a turn dominate the cost", "The conversation is short when a new message arrives"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The time inside turns does not decide the cost. Each late message pays for the whole conversation, which grows through the session.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Some developers watch the agent and type 'continue' or a short correction at once.",
+      "assumptions": ["Short approvals are the main type of message"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Quick replies occur, but a typical developer first reads or tests the finished work.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

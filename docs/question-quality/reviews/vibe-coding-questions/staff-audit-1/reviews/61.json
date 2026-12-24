@@ -1,0 +1,115 @@
+{
+  "questionKey": "AiAKRG9zpOZx",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A team says that the move of vibe-coded software to production made them spend effort on constraints that nobody wrote down. What type of evidence is that claim?",
+  "inferredObjective": "The player recognizes that the experience of one team is weak evidence and does not generalize it.",
+  "givenInformation": [
+    "A team reports the finding.",
+    "The finding is about vibe-coded software on its way to production.",
+    "Effort moved to the statement of constraints that were left out."
+  ],
+  "explanationOnly": [
+    "The content of the finding, the shift of effort to constraints, does not affect the answer."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The setup says 'A team reports', and a report from one team is a single-team report.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The team reports its own experience and not a study that it ran on other people.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement that the team describes its own project."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The team is a research team that publishes the result of a survey or an experiment.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "Say that one development team describes its own project."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Research teams also report findings, and a shift of effort is a typical survey result.",
+      "assumptions": ["The team is a research team that surveyed many developers."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup mentions no respondents, so the reader must add the survey.",
+      "resolvedBy": "Say that the team describes its own project."
+    },
+    {
+      "answer": "B",
+      "argument": "A tool vendor can have a team that measures where effort goes.",
+      "assumptions": ["The team works for a vendor and ran a benchmark."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Nothing in the setup is a vendor or a scored task set, and a benchmark does not measure a shift of team effort.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The source of the claim is one team, so the claim has the strength of one experience report.",
+      "assumptions": ["The team describes its own work."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The words 'A team reports' describe this type of evidence directly.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A comparison of effort before and after can come from an experiment.",
+      "assumptions": ["Work was assigned at random to conditions."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup gives no groups and no assignment.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "How strong",
+      "decidedBy": "The type of the source of the evidence, which only the answers reveal.",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": ["shifted effort to stating left-out constraints"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup starts with 'A team reports' and the answer is 'Single-team report'. No survey, vendor or trial appears in the setup, so a reader who read it has no reason to pick another answer.",
+      "recommendation": "Ask what the team's report lets a reader conclude, with wrong answers that generalize too far or reject the report completely."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "'A team' can be a development team or a research team. A research team can report a survey.",
+      "recommendation": "Write 'One development team reports about its own project'."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'How strong' asks for a degree, but the answers are types of source.",
+      "recommendation": "Ask what kind of evidence it is, or give answers that state a degree."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'shifted effort to stating left-out constraints' needs a second read. The reader does not see at once who left out what.",
+      "recommendation": "Write that the team spent more of its time to write down requirements that the prompts did not mention."
+    }
+  ],
+  "verdict": "reword"
+}

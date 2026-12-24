@@ -1,0 +1,75 @@
+{
+  "questionKey": "5Mp0xauxd6/L",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Pages steered by human instructions kept improving for all eight rounds, and many pages steered by an AI writer got worse after round four. The coding model was the same. Which explanation of the decline cannot be right, given what happened to the human-steered pages?",
+  "inferredObjective": "The player can use a comparison group to eliminate a cause: a component that both groups share cannot explain, by itself, a decline that only one group shows.",
+  "givenInformation": [
+    "Both groups work for eight rounds toward the same pictures.",
+    "The same coding model follows one new instruction in each round in both groups.",
+    "People write the instructions in group 1, and a writer model writes them in group 2.",
+    "All group 1 pages improve until round eight.",
+    "Many group 2 pages get worse after round four."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The coding model also worked through eight rounds in group 1, and no page there declined. A coding model that damages each page after several rounds would also damage the group 1 pages. The other three causes need the writer model, which group 1 does not have.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The coding model is the same in both groups.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Group 1 went through enough rounds for damage from repeated changes to show.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The writer model takes no part in group 1.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the most probable cause of the decline, not for the cause that is eliminated.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The question says \"rule out\"."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The coding model followed instructions well for eight rounds in group 1, so it seems able to follow instructions in general.",
+      "assumptions": ["Success with instructions from people carries over to the style of the writer model."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Group 1 contains only instructions from people. It gives no evidence about how the coding model handles the style of the writer model, so this cause stays possible.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Each round has one instruction in both groups, so the amount of change per round looks equal.",
+      "assumptions": ["One instruction always holds the same number of changes."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "One instruction can ask for many changes, and the group 1 pages show nothing about the size of the instructions of the writer model.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Both groups match the same pictures over the same number of rounds, and group 1 did not lose the target.",
+      "assumptions": ["The writer model keeps the target in view as well as people do."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Group 1 has no writer model, so its pages cannot exclude a failure of that model. The late start of the decline even agrees with this cause.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The coding model is common to both groups. If repeated changes by it damaged each page, group 1 would also decline, and all its pages improved.",
+      "assumptions": ["The coding model and the number of rounds are the same in both groups."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only cause that predicts a decline in group 1, and the setup says that no such decline occurred.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

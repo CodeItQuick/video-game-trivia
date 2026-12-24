@@ -1,0 +1,18 @@
+{
+  "questionKey": "PV7JC5oWC71P",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives concern the two errors of an AI testing agent, the false alarm and the missed bug, and their effect on a release rule. The question asks where trust in the agent stops, so conceptual understanding is one of the types that fit.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. General caution about any automatic check gives \"Both the delay and the release\", without the required knowledge of how well these agents work.",
+      "suggestedFix": "Ask for a consequence that depends on the performance of the agent, such as what the builder can conclude from a week with many bug reports."
+    },
+    {
+      "kind": "reading",
+      "explanation": "The setup ends with \"This rule can make two mistakes: delay a version that works, or release a version with a bug\". The answer \"Both\" repeats that sentence, and the written objective asks the player to distinguish the same two failures.",
+      "suggestedFix": "Delete the last sentence of the setup, so that the player must find the two mistakes from the rule."
+    }
+  ]
+}

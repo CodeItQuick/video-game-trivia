@@ -1,0 +1,15 @@
+{
+  "explanationKey": "w7VfqvRswDTc",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The stronger students \"used the assistant to understand code\", and student A \"asks how the code behaves\". Both the student and the reason match the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the 30 and eight prompts and the content of both sample prompts. \"Student A\" and \"student B\" are names from the setup and not answer letters.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the purpose of the prompts to the pattern of students with high computational thinking, against the reactive use of struggling students.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the right student for the number of prompts reads that \"30 requests for finished code show the same habit as eight\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study result has its own two sentences, the reading of the two students follows, and the last sentence denies a causal claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names 52 eighth graders and the year, and it says that the study shows a link and \"not that the habit causes the success\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to judge the use of an assistant by what the prompts ask for, and that a low number of prompts only \"looks efficient\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That student B waits for a failure and asks for the answer comes from the displayed prompt \"It fails again. Give me the correct code.\"", "suggestedFix": "" }
+  ]
+}

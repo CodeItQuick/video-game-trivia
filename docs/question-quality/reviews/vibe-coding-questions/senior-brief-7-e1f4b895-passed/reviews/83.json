@@ -1,0 +1,103 @@
+{
+  "questionKey": "eK1AMv3B2Pq+",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A low self-rating triggers a developer review. Given what surveys say about how non-coders and professionals rate their vibe coded work, which group will receive more of these reviews, and why?",
+  "inferredObjective": "The player knows that people without coding skill tend to rate generated software more favorably than professionals do, and sees that a filter on self-ratings then sends reviews to the wrong group.",
+  "givenInformation": [
+    "There are fifty non-coders and fifty professional developers.",
+    "Both groups vibe code small tools of the same kind.",
+    "Each builder rates the quality of their own tool.",
+    "Only tools with a low rating get a review.",
+    "The manager wants the reviews to reach builders who need help with faults."
+  ],
+  "explanationOnly": [
+    "The name and the figures of the survey",
+    "The consequence that non-coders with faulty tools get no review"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Developers with experience see weaknesses in generated code and trust it less, while non-coders judge mainly by whether the tool appears to work. Lower self-ratings from the professionals trigger more reviews for them.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Professionals give lower quality ratings to their own generated tools than non-coders do.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The same rating limit triggers a review in both groups.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks how the reviews must be divided to serve the goal of the manager.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The question asks what the survey evidence leads you to expect, not what the manager wants."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The tools are small and of the same kind, and everybody uses a similar AI, so builders in both groups can be equally content with the result.",
+      "assumptions": [
+        "Coding experience has no effect on the self-rating"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Experience changes what a builder can see in the code, and surveys report more skepticism from experienced developers.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Professionals know what good code looks like and find defects that a non-coder cannot see, so they give the lower ratings that trigger a review.",
+      "assumptions": [
+        "Strictness has a larger effect on the rating than the real quality of the tool"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the known pattern that trust in generated code falls with experience, and the rule in the setup turns low ratings into reviews.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Non-coders cannot repair faults, so their tools contain more of them, and they meet these faults when they use the tool.",
+      "assumptions": [
+        "Non-coders recognize a fault and lower their rating for it"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Non-coders tend to test little and to miss quiet faults, so more faults do not lead to more low ratings.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "People without skill know that they cannot judge the code, so they can be careful and give a low rating.",
+      "assumptions": [
+        "Missing skill lowers the trust of the builder in the product"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The reported pattern is the reverse: less experience goes together with more trust in AI output.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"The manager wants the reviews to reach the builders who need help with faults\" is not used by the question, which asks only for the expected division.",
+      "recommendation": "Delete the sentence, or move the point about the missed goal to the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

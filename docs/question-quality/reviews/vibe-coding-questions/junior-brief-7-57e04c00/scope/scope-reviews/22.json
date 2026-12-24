@@ -1,0 +1,100 @@
+{
+  "questionKey": "CgIBaiRMQX8V",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Beginners in a course who ask an AI helper about their Python programs.",
+      "inEvidence": "52 students with an LLM teaching assistant over a semester, and 20 introductory students with ChatGPT.",
+      "standing": "match",
+      "explanation": "Students on course tasks with an AI helper are the studied group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The help request contains the code and the last error message, and many students add no words.",
+      "inEvidence": "\"short requests with little context\", many with \"no description of the problem or the intended behavior\"",
+      "standing": "match",
+      "explanation": "A request with no words of the student is a case of a request with no description. The automatic code and error message are details of the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The helper lacks the information that it needs for a fault with no error message.",
+      "inEvidence": "What the queries of the students leave out, which includes the intended behavior.",
+      "standing": "match",
+      "explanation": "For a price that is rounded down, the missing item is the intended behavior, which is the item that the claim names. The other three faults stop the program, so the error message of the setup describes them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Missing intent makes a question to the student necessary.",
+      "inEvidence": "Queries without \"the intended behavior\".",
+      "standing": "match",
+      "explanation": "The step from missing information to a question follows from the scenario. The question does not say that a study measured better help after such a question.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A course with small programs.",
+      "inEvidence": "\"Students on course tasks, not builders of whole apps\", GPT-3.5 era.",
+      "standing": "match",
+      "explanation": "The scenario stays with course tasks. The age of the model does not change which fault leaves the intent unknown.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Many students add no words\" and \"most need to ask\".",
+      "inEvidence": "Moderate grade, \"many debugging queries gave no description\".",
+      "standing": "match",
+      "explanation": "The word \"many\" is the same as in the claim, and the question compares four faults.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"More than 2,500 queries from 52 students to an LLM teaching assistant over a 2023 semester\", \"a 2025 lab study of 20 introductory students with ChatGPT\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No effect of short requests is stated.",
+      "inEvidence": "A description of the content of student queries.",
+      "severity": "none",
+      "explanation": "The question asks what the helper lacks and does not say that short requests lead to worse results.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"the student\" in one request, after a setup about many students.",
+      "inEvidence": "A frequent pattern in the queries.",
+      "severity": "none",
+      "explanation": "The answer depends on the type of fault and not on a habit that is given to one student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Many students add no words of their own.\"",
+      "inEvidence": "\"mostly send short requests\", \"many debugging queries gave no description\"",
+      "severity": "none",
+      "explanation": "The setup keeps \"many\" and does not say that all students do this.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Four faults in student programs, with no failure of the AI helper.",
+      "inEvidence": "Query logs and a lab study, not scores of systems.",
+      "severity": "none",
+      "explanation": "The question does not explain a failed task with a difference across tasks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An AI helper of a course for beginners.",
+      "inEvidence": "An LLM teaching assistant and ChatGPT, with students.",
+      "severity": "none",
+      "explanation": "The question stays in a course and applies nothing to professionals or to other products.",
+      "suggestedFix": ""
+    }
+  ]
+}

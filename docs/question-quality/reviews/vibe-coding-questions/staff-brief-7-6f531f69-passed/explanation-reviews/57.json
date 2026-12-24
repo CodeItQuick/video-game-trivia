@@ -1,0 +1,15 @@
+{
+  "explanationKey": "WriyzMKZCOV2",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"If one fault takes many prompts, a few features with a fault can fill most of the log\" supports the pattern of long series about the same fault.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 60 repair prompts, late repairs, short prompts and layout faults are all displayed. The 61 percent is attributed to a 2025 study and is not mixed with the 60 of the log.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the error in the conclusion: \"The 60 prompts count requests, and not faults\", and then shows how a series makes the two counts differ.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"A layout fault is also a fault of the feature\" tells the player why the layout pattern leaves the conclusion in place.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Both findings carry their source and match the evidence. The advice to plan prompts for repair comes after \"So\", which marks it as a conclusion of the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the small group of 19 students, the tool Replit and the year 2025, and it names the tools behind the 11,579 sessions. The missing model names do not change how the player reads a log.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It ends with two actions: plan many prompts for repair, and do not read their share as the share of features with a fault.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the 60 and 40 split and the conclusion of the colleague. The series about one fault is the content of the marked answer and is treated as a condition with \"If\".", "suggestedFix": "" }
+  ]
+}

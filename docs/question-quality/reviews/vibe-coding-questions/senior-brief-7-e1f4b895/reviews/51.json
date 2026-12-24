@@ -1,0 +1,47 @@
+{
+  "questionKey": "fKtHerzVIa0W",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A service is healthy after each start, blocks on the database after three days of constant traffic, and recovers with a restart. Which bug produces this pattern?",
+  "inferredObjective": "The player can diagnose a slow connection leak from its time pattern and separate it from load, lock and query faults.",
+  "givenInformation": [
+    "Feature tests pass",
+    "The service works well for about three days",
+    "Then new requests wait for the database until they time out",
+    "A restart gives three more good days",
+    "Traffic is the same each day"
+  ],
+  "explanationOnly": [
+    "Generated code often misses the release of a connection on an error path",
+    "Short feature tests do not run long enough to empty a pool"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Something in the process builds up and a restart clears it. Leaked connections empty the pool slowly, and then new requests wait for a free connection.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The service uses a limited pool of database connections", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A restart of the service closes its open connections", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The leaking type of request is rare enough to need three days to empty the pool", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Opposite lock order makes requests block each other in the database, and a restart drops the locks.", "assumptions": ["The database does not detect the deadlock"], "contradictsScenario": true, "standing": "wrong", "reason": "Deadlocks occur at random moments and databases end them, so they do not give three good days after each restart.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The order table grows each day, so an unindexed query becomes slower until requests time out.", "assumptions": ["A restart makes the table scan fast again"], "contradictsScenario": true, "standing": "wrong", "reason": "The rows stay after a restart, so the restart does not give three more good days.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Each such request takes one connection out of use, the pool empties at a steady rate, and a restart fills it again.", "assumptions": ["The pool has a fixed limit"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the delay, the waiting requests, the effect of the restart and the constant traffic.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Requests that wait for the database until a timeout are the usual sign of a pool that is too small.", "assumptions": ["The load reaches the limit only after three days"], "contradictsScenario": true, "standing": "wrong", "reason": "With equal traffic each day, a small pool fails at the first peak and not after three days.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"keeps its connection after it ends\" does not say which connection. A player can think for a moment of the network connection of the client, although the setup points to the database.",
+      "recommendation": "Write \"database connection\" in answer C."
+    }
+  ],
+  "verdict": "keep"
+}

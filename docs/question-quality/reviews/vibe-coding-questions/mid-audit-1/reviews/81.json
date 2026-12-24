@@ -1,0 +1,92 @@
+{
+  "questionKey": "MNJAMU1biOLK",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Someone wants to ask for accessibility in each prompt and then do no accessibility tests. Does the evidence from 2025 support that?",
+  "inferredObjective": "The player knows that a prompt instruction does not replace verification of accessibility.",
+  "givenInformation": [
+    "Every prompt will include a request for accessibility.",
+    "The builder will skip accessibility testing.",
+    "The evidence is from 2025."
+  ],
+  "explanationOnly": [
+    "The names of the 2025 studies and the size of the improvement from the prompt."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A request for accessibility improves some generated markup, but models still leave defects in contrast, focus order and labels, so someone must test the result.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Generated interfaces keep accessibility defects after an explicit request.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "'Tools fix it' means that automatic tools remove the need for the builder to test.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Repeated corrections after a test can introduce new defects in generated code.",
+      "assumptions": ["Corrections after tests cause more harm than they remove."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A test only reports defects. It does not make the page less accessible.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Automatic checkers and overlays find and repair many common accessibility defects.",
+      "assumptions": ["The builder uses such tools.", "The tools cover all important defects."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Automatic tools find only a part of the defects, and the plan includes no tool.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The prompt helps but gives no guarantee, so the output needs a check with a keyboard, a screen reader and a scanner.",
+      "assumptions": ["Defects remain after the request."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with what accessibility practitioners see in generated interfaces, and it answers the plan directly.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Models know the accessibility guidelines, and an explicit request makes them apply the guidelines.",
+      "assumptions": ["The model applies each guideline correctly in each output."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Model output is not consistent, and some defects appear only in the running page.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["Tools fix it"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'Tools fix it' names no tool and gives 'it' no referent. The plan in the setup includes no tool.",
+      "recommendation": "Write 'Automatic checkers are enough'."
+    },
+    {
+      "part": "answer A",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "'Testing harms results' is not believable, because a test does not change the page. Two other wrong answers remain usable.",
+      "recommendation": "Replace it with a believable error, such as a claim that the request has no effect at all."
+    }
+  ],
+  "verdict": "keep"
+}

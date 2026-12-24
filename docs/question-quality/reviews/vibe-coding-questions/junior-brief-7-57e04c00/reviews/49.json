@@ -1,0 +1,56 @@
+{
+  "questionKey": "rDr48ZEBn8Db",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "You can ask learners only one question before a training. Which one predicts best who already writes good prompts, if you trust some small studies of students?",
+  "inferredObjective": "The player knows that an understanding of how a language model works goes with better prompts, more than general awareness of AI does.",
+  "givenInformation": [
+    "The training is about tools that use a large language model.",
+    "The quiz has one question.",
+    "The quiz must show which learners most likely write good prompts already.",
+    "Small studies of students are the guide."
+  ],
+  "explanationOnly": [
+    "The size of the studies and the strength of the relation that they found."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The question about two different answers tests how a model produces text. That knowledge is closest to the skill of a prompt writer. The others test awareness of uses, products or disclosure.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The studies found that knowledge of how a model works goes with better prompts, more than knowledge of what AI can do.", "kind": "missing", "changesAnswer": true, "resolvedBy": "One sentence in the setup that states what the student studies measured and found." },
+    { "text": "The variation between answers comes from the way that a language model generates text.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The best predictor is a realistic view of the tasks that a chatbot can do, because a good prompt starts from a suitable task.", "answer": "A", "removedByText": false, "resolvedBy": "The finding of the studies about which kind of AI knowledge goes with prompt quality." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A person who knows what a chatbot can do had practice with it, and practice at work gives better prompts.", "assumptions": ["The studies link knowledge of capabilities to prompt quality."], "contradictsScenario": false, "standing": "edge-case", "reason": "A person can list tasks from the news with no prompt practice. It becomes correct only if the unnamed studies found this link.", "resolvedBy": "The finding of the student studies." },
+    { "answer": "B", "argument": "A learner who can explain the variation understands sampling and vague context, and uses that to write precise prompts.", "assumptions": ["Knowledge of how the model works goes with prompt quality."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only question about how a prompt becomes an answer, which is the subject nearest to the skill.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Recognition of AI in products is a common part of tests of AI literacy.", "assumptions": ["General AI literacy predicts prompt skill."], "contradictsScenario": false, "standing": "wrong", "reason": "Many everyday products with AI take no prompt, so the knowledge is far from the skill.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A learner who thinks about disclosure uses AI for real texts and has experience.", "assumptions": ["Ethical awareness comes from frequent use."], "contradictsScenario": false, "standing": "wrong", "reason": "Disclosure is a rule of policy and does not show how the person writes a prompt.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The relation between a kind of AI knowledge and prompt quality in the studies", "isStated": false, "changesAnswer": true, "resolvedBy": "The finding of the student studies, stated in the setup." },
+    { "word": "best", "decidedBy": "How well the quiz question predicts good prompts", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["Take small studies of students as your guide"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Take small studies of students as your guide\" makes unnamed studies the criterion, but the setup does not say what they measured or found. A player who does not know them must guess if knowledge of how a model works (B) or of what it can do (A) goes with good prompts.",
+      "recommendation": "Replace the sentence with the finding, for example that students who understood how the model works wrote better prompts. Let the player match an answer to it."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The sentence \"Take small studies of students as your guide\" reads at first as an instruction to run or to find studies.",
+      "recommendation": "State the finding as a fact in place of the instruction."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,123 @@
+{
+  "questionKey": "kGTBl3aIUzyU",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Models generated mobile apps. Compare how often the app compiled with how often the app did what the task asked.",
+  "inferredObjective": "The player knows that an app that builds is often an app that does not work, so a green build is weak evidence.",
+  "givenInformation": [
+    "LLMs built mobile apps in benchmarks from 2025 and 2026.",
+    "The benchmarks recorded build success.",
+    "The benchmarks recorded task completion."
+  ],
+  "explanationOnly": [
+    "The years of the benchmarks"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "An app must build before it can complete a task, so completion cannot be higher over the same apps. Compilers catch type and syntax faults only, and the behavior of generated apps fails much more often.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "An app that does not build cannot complete a task.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Both rates count the same set of apps.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement that both rates are over all generated apps."
+    },
+    {
+      "text": "Generated code compiles much more often than it behaves correctly.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "'Task completion' is the share of sessions in which the LLM finished its work and delivered an app, whether or not it builds.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A definition of task completion, such as 'the app did what the user asked'."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "If the difficult part is the mobile toolchain, an app that builds also works, and the two rates meet.",
+      "assumptions": [
+        "Almost all faults show at build time."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Faults in state, navigation and permissions pass the build and show at run time.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "If completion gives partial credit for features and the build is pass or fail, completion can be a little higher.",
+      "assumptions": [
+        "Credit for features does not need a build."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The check of a feature needs an app that runs, and that needs a build.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The build is only the first gate. The behavior must also be correct, and models fail there often.",
+      "assumptions": [
+        "Task completion measures the behavior of the app."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer below build success, and the order of the two gates forces a lower rate.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Mobile builds fail for reasons of signing and dependencies, while the written code can cover the request.",
+      "assumptions": [
+        "Completion is judged from the source code and not from a running app."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "People judge a mobile app when it runs. An app that does not build completes no task.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "compare",
+      "decidedBy": "The rate of completed tasks against the rate of successful builds",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "task completion"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "An app must build before it completes a task, so 'Slightly higher' and 'Far higher' are impossible to a person with some knowledge. Only 'Equal rates' remains as a usable wrong answer, and 'Far lower' is the only answer in the possible direction.",
+      "recommendation": "Replace one of the 'higher' answers with 'Slightly lower'."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'task completion' can mean that the app does what the user asked, or that the LLM finished its job. The second meaning allows a rate above build success.",
+      "recommendation": "Define it in the setup: 'how often the app did what the task asked'."
+    }
+  ],
+  "verdict": "reword"
+}

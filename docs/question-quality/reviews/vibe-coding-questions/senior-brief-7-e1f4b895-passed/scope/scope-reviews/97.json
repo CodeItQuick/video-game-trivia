@@ -1,0 +1,100 @@
+{
+  "questionKey": "uB78uVJdI0K+",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Four company projects: a data job, a prototype, a screen layout and a demo.",
+      "inEvidence": "Types of use: prototypes, user-interface work, production, data-intensive and safety-critical use.",
+      "standing": "match",
+      "explanation": "The nightly merge of data from 900 shops is production and data-intensive. The other three are prototype or interface work.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "People describe the software to a model and accept its code with little review, in early 2026.",
+      "inEvidence": "\"The evidence for vibe coding\", from sources to October 2025 and a 2026 study.",
+      "standing": "match",
+      "explanation": "The setup describes vibe coding and sits at the date of the evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How much support the published studies give.",
+      "inEvidence": "\"Describes where evidence exists, not a measured failure rate\".",
+      "standing": "match",
+      "explanation": "The question asks for the support from studies. It does not ask which project will fail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The data job has the least support, and prototypes and screens have more.",
+      "inEvidence": "Strongest for prototypes and interface work, weakest for production and data-intensive use.",
+      "standing": "match",
+      "explanation": "The order is the same. The ambulance option is \"a first demo\" and the hospital option is a screen layout, so the claim puts them on the stronger side.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The words \"least support\" keep the answer on the state of the evidence.",
+      "inEvidence": "The review maps evidence and gives no failure rate.",
+      "standing": "match",
+      "explanation": "The main limit of the boundary is part of the question itself.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "A ranking of support among four projects.",
+      "inEvidence": "Moderate grade, 47 reviewed sources and a mixed-methods study.",
+      "standing": "match",
+      "explanation": "A relative ranking is what the claim gives with \"strongest\" and \"weakest\".",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A multivocal review of 28 peer-reviewed and 19 grey sources\" and \"a 2026 mixed-methods study of 85 surveyed users and 39 interviews\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No effect of vibe coding on a project is stated.",
+      "inEvidence": "A map of the evidence.",
+      "severity": "none",
+      "explanation": "\"Give the least support\" describes the studies, not a cause of success or failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The support of the studies for one project of a given type.",
+      "inEvidence": "The strength of evidence for each type of use.",
+      "severity": "none",
+      "explanation": "The question sorts each project into a type and makes no promise about its result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No rate of success or failure appears.",
+      "inEvidence": "\"not a measured failure rate\".",
+      "severity": "none",
+      "explanation": "The question does not turn thin evidence into a sure failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "None of the projects has failed.",
+      "inEvidence": "No benchmark result.",
+      "severity": "none",
+      "explanation": "The projects are plans, so there is no failure to explain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Vibe coding in a company, with no tool named.",
+      "inEvidence": "A review across many sources, and surveyed and interviewed users.",
+      "severity": "none",
+      "explanation": "The claim is about vibe coding as a practice and does not rest on one tool or on students.",
+      "suggestedFix": ""
+    }
+  ]
+}

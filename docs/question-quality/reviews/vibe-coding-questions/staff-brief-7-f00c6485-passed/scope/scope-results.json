@@ -1,0 +1,86 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 51,
+      "questionKey": "AojnoJ8Uy0mP",
+      "claimIds": [
+        "vibe_coding-65"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'One 2026 study of 300 artifacts from three coding agents': the researchers ran the artifacts in a clean environment and counted the results and the failure types. No assigned comparison is named."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 64,
+      "questionKey": "eWyDnPZuet1S",
+      "claimIds": [
+        "vibe_coding-10"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'A 2026 survey of 85 users with 39 interviews, a 2025 hackathon, and a 2026 first-person account from a health educator'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 92,
+      "questionKey": "+Ebq4QiVp0SY",
+      "claimIds": [
+        "vibe_coding-76"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "'A 2026 benchmark of 102 AI-generated web applications' is a benchmark. 'A 2025 agent-based tester on 120 human-built academic websites' is a field measurement of the reports of one tool."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "The false reports of agent testers apply to 'an agent of this type' on a generated app.",
+          "inEvidence": "The 85 percent comes from one 2025 tester on human-built academic websites, and the boundary does not say that this tester is a vision-language model.",
+          "severity": "minor",
+          "explanation": "The reproduction half carries a result of one tool on another type of site to this agent. A player who learns the exact finding also reproduces reports from an unmeasured agent before a repair, so the action is the same.",
+          "suggestedFix": "Change the question to 'Which plan for the 40 reports and the other 18 screens fits the test results of similar agents?'"
+        }
+      ]
+    },
+    {
+      "position": 100,
+      "questionKey": "dbvsFAyC+uds",
+      "claimIds": [
+        "vibe_coding-103"
+      ],
+      "design": {
+        "kind": "unknown",
+        "basis": "'One 2026 paper with four studies of seven mobile UI types, with ChatGPT, Sabiá and GitHub Copilot'. The words do not say if the researchers assigned the layout method or how they compared the screens."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "'Models generate more accessible screens with it' speaks of models in general, and the setup names no model.",
+          "inEvidence": "Three tools in one paper: ChatGPT, Sabiá and GitHub Copilot.",
+          "severity": "minor",
+          "explanation": "The present tense extends the result of three tools to all models. A player who knows the exact result still picks Compose when accessibility is the only criterion, so the decision does not change.",
+          "suggestedFix": "Change the correct answer to 'Jetpack Compose, because tested models generated more accessible screens with it'"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "zqSfn/v9NDTN",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Sessions with a coding agent in open-source projects, and the developers behind those sessions.",
+      "inEvidence": "\"One 2026 dataset of almost 18,000 open-source sessions\", \"Open-source developers only\".",
+      "standing": "match",
+      "explanation": "The setup names the open-source sessions. The step from sessions to developers is the lead's claim, and the question treats it as untested.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Sessions in which committed code is attributed to the agent or to the person.",
+      "inEvidence": "\"Real coding agent use\", with the share of committed code for each session.",
+      "standing": "match",
+      "explanation": "The setup describes the same dataset and the same unit, the session.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of committed code that the agent wrote in a session: virtually all in 41 percent, none in 25 percent.",
+      "inEvidence": "\"in 41 percent of sessions the agent wrote virtually all committed code, and in 25 percent the human wrote all of it\".",
+      "standing": "match",
+      "explanation": "Both numbers and the measure are the same. The answer asks for the same measure, grouped by developer, which the claim does not report.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Two extremes of sessions do not show two groups of developers.",
+      "inEvidence": "The use is \"bimodal\" across sessions.",
+      "standing": "match",
+      "explanation": "The question keeps the bimodal pattern at the session level and does not reverse it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The session data alone cannot support a claim about types of developers.",
+      "inEvidence": "The percentages count sessions. The boundary gives no result for each developer.",
+      "standing": "match",
+      "explanation": "The question teaches this limit directly. The high share of Claude Code sessions does not change which data the lead needs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The two camps are a claim that needs a test.",
+      "inEvidence": "Grade moderate, one dataset.",
+      "standing": "match",
+      "explanation": "The question asks for \"extra data\" to \"test the claim\" and does not say that the camps exist or do not exist.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Real coding agent use\" and \"One 2026 dataset of almost 18,000 open-source sessions\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause is stated for the two kinds of sessions.",
+      "inEvidence": "A distribution of sessions, without a cause.",
+      "severity": "none",
+      "explanation": "The question asks only which data tests a description.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The lead turns session shares into types of developers, and the answer asks for data on each developer.",
+      "inEvidence": "Shares of sessions, not of developers.",
+      "severity": "none",
+      "explanation": "The step from the group of sessions to a person is the error that the question exposes.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The setup gives 41 and 25 percent of the sessions.",
+      "inEvidence": "The same percentages.",
+      "severity": "none",
+      "explanation": "The shares stay shares, and no result becomes a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No single failure is explained.",
+      "inEvidence": "No failure of a system is measured.",
+      "severity": "none",
+      "explanation": "The question has no faulty case to diagnose.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The finding stays with \"A dataset\" of \"open-source projects\".",
+      "inEvidence": "Open-source developers only, about 85 percent Claude Code.",
+      "severity": "none",
+      "explanation": "The setup does not extend the shares to enterprise work or to all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

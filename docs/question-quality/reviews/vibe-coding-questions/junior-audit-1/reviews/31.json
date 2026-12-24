@@ -1,0 +1,108 @@
+{
+  "questionKey": "P9SJoldGZ2JI",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The same programming prompts were written in simpler and in more proficient English. Which proficiency level led the models to produce correct code most often?",
+  "inferredObjective": "The player knows that the language proficiency of a prompt affects the correctness of generated code, and that more proficient wording helps.",
+  "givenInformation": [
+    "The same prompts were rewritten at several levels of English proficiency.",
+    "The prompts ran on several models.",
+    "The measure is the correctness of the code."
+  ],
+  "explanationOnly": [
+    "The study is from 2025.",
+    "There were 164 prompts."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Proficient English uses more precise terms and sentence structure, and it is closer to the technical text that models learn from. This leaves less ambiguity in the task.",
+  "confidence": 0.77,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Models respond to the precision of the wording, and the effect is large enough to separate the levels.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The rewrites kept the same task and the same requirements.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "'Any level' means that the levels performed equally, so the question asks if proficiency matters at all.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The question asks which level gave the most correct code, so it says that one level came first."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Intermediate English is plain and direct, and much technical documentation uses it. Complex sentences can hide the requirement.",
+      "assumptions": ["Advanced wording adds complexity and no precision."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs advanced rewrites that are ornate. The setup speaks of proficiency, which normally brings precision.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Advanced wording states conditions and relations exactly, so the model has less to guess.",
+      "assumptions": ["Precision of wording affects the generated code."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the general experience that precise prompts give more correct code, and it names one level as the question requires.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Short words and short sentences leave little room for a misreading.",
+      "assumptions": ["Basic vocabulary can still express every requirement exactly."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Basic vocabulary loses technical terms and exact conditions, which code tasks need.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Current models understand poor English well, so the level makes no real difference.",
+      "assumptions": ["The differences between levels were noise."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question says that one level gave the most correct code, and a tie does not fit that.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most correct",
+      "decidedBy": "The share of generated programs that are correct at each level.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "'Which level of English gave the most correct code?' asks for the result of one study. The decision at work, how to word a prompt, stays implicit.",
+      "recommendation": "Ask which wording of a prompt a developer must choose, and keep the study for the explanation."
+    },
+    {
+      "part": "answer D",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "'Any level' does not name a level as the other three answers do, and it does not say that the levels tied.",
+      "recommendation": "Write 'All levels equally'."
+    }
+  ],
+  "verdict": "keep"
+}

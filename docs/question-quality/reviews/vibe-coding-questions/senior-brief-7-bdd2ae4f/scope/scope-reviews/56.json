@@ -1,0 +1,100 @@
+{
+  "questionKey": "UHJ49mnxorP/",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Researchers in a survey who use an AI tool to write code.",
+      "inEvidence": "527 accounts from a 2025 survey of researchers who write code.",
+      "standing": "match",
+      "explanation": "The setup names the surveyed group itself, \"A survey asked researchers\", and does not extend it to other developers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The researchers report how they check code that an AI tool writes.",
+      "inEvidence": "People who code with AI report how they check its output.",
+      "standing": "match",
+      "explanation": "The setup retells the survey and adds no other situation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The way of checking, and how sure the authors are of their check.",
+      "inEvidence": "The checking strategy used, and the confidence in the check.",
+      "standing": "match",
+      "explanation": "Both measures are the same. The keyed conclusion links trust in the tool to the choice of a weaker check, and the claim reports no such link, so it does go further than the results.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "More trust in the tool and in oneself goes with a surer feeling about the check. The way of checking has no link with that feeling.",
+      "inEvidence": "\"confidence in the check tracks confidence in the tool and in oneself, not the strategy used\".",
+      "standing": "match",
+      "explanation": "The setup gives the same positive link and the same absence of a link.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question stays with \"these survey results\".",
+      "inEvidence": "Tools of 2025, models not named, self-reported accounts of researchers.",
+      "standing": "match",
+      "explanation": "The player judges conclusions from one survey, so the missing year and model names do not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The setup reports results, and the question asks which conclusion exceeds them.",
+      "inEvidence": "Moderate grade, survey accounts.",
+      "standing": "match",
+      "explanation": "The words \"most\" and \"few\" agree with \"mostly\" and \"rare\". The question teaches restraint about the results.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"527 accounts from a 2025 survey of researchers who write code, with a 2025 grey literature review\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Trust goes together with a surer feeling. The conclusion that trust leads to weaker checks is marked as too far.",
+      "inEvidence": "A survey association between the two kinds of confidence.",
+      "severity": "none",
+      "explanation": "The setup says \"are also more sure\", which is an association, and the key rejects an unsupported step.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Statements about authors as a group.",
+      "inEvidence": "Group results from 527 accounts.",
+      "severity": "none",
+      "explanation": "No single author receives a prediction.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Most of them\" and \"few\".",
+      "inEvidence": "\"mostly\" and \"rare\".",
+      "severity": "none",
+      "explanation": "The frequency words keep the exceptions visible.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of a system is explained.",
+      "inEvidence": "A survey, with no benchmark difference.",
+      "severity": "none",
+      "explanation": "The question is only about how to read survey results.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The results belong to the researchers in the survey.",
+      "inEvidence": "Researchers who write code, with tools of 2025.",
+      "severity": "none",
+      "explanation": "The setup names the group and does not apply the results to professional developers.",
+      "suggestedFix": ""
+    }
+  ]
+}

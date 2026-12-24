@@ -1,0 +1,59 @@
+{
+  "questionKey": "lHRQMDymvPpb",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Five AI tools made interfaces twice, one time with a request for accessibility and one time without it. How much more accessible were the results after the request?",
+  "inferredObjective": "The player knows that a request for accessibility in the prompt does not make a generated interface accessible, so a person must still test it.",
+  "givenInformation": [
+    "Five AI design tools generated user interfaces in 2025.",
+    "Each condition was tested: with and without an explicit request for accessibility."
+  ],
+  "explanationOnly": [
+    "The year 2025.",
+    "The number of tools."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Design tools repeat common patterns with weak contrast and missing labels, and a general request for accessibility does not add a check. A comparison of this kind is also most notable when the request does little.",
+  "confidence": 0.78,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The request was a general one and did not list concrete criteria.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The words of the request, such as \"make it accessible\" or a list of WCAG criteria." },
+    { "text": "Compliance means conformance to an accessibility standard such as WCAG.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The request gave detailed accessibility criteria that a tool can follow.", "answer": "C", "removedByText": false, "resolvedBy": "A statement that the request was one general sentence." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The tools know the standard, so a clear request makes them apply it.", "assumptions": ["The tools apply every criterion correctly."], "contradictsScenario": false, "standing": "wrong", "reason": "A person who tests generated interfaces knows that one prompt does not give full conformance.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A request makes the tool add labels and better contrast, which removes many of the common violations.", "assumptions": ["The common violations are the simple ones."], "contradictsScenario": false, "standing": "edge-case", "reason": "It is possible with a detailed request, but the text gives no sign of an exact half.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Models respond to explicit instructions, and developers often see better markup after they ask for accessibility.", "assumptions": ["The request named concrete criteria."], "contradictsScenario": false, "standing": "edge-case", "reason": "It depends on a detailed request, and the text says only \"explicit\".", "resolvedBy": "" },
+    { "answer": "D", "argument": "The tools design for appearance and do not test their output, so a general request changes little.", "assumptions": ["The request was general."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the known weakness of generated interfaces, although the text does not describe the request.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["their compliance"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"An explicit request for accessibility\" does not say if the request was one general sentence or a list of criteria. A player who saw a detailed request work well can choose \"Major improvement\".",
+      "recommendation": "Say what the request was, for example that the prompt only asked for an accessible design."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Their compliance\" names no standard, and \"their\" can point to the tools or to the interfaces. The setup does not use the word compliance before.",
+      "recommendation": "Write \"the interfaces' compliance with accessibility guidelines\"."
+    },
+    {
+      "part": "answers",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "\"Halved violations\" is one case of \"Major improvement\", so the two answers overlap. One counts violations and the others rate compliance.",
+      "recommendation": "Replace \"Halved violations\" with a different outcome, such as lower compliance."
+    }
+  ],
+  "verdict": "reword"
+}

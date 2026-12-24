@@ -1,0 +1,13 @@
+{
+  "questionKey": "pmnyRVIN7KVB",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate success on precise standards from work on input that leaves rules out. The reviewer speaks of the condition that differs, and the author speaks of what stays untested, which is the same task. The player finds where the earlier success stops, so conceptual-understanding fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup covers the three wrong answers with \"1,000 to 10,000 lines\", \"worked alone\" and \"for days on each program\". A player can remove them by matching the words, and the only input that changes is \"meeting notes\".",
+      "suggestedFix": "Replace one wrong answer with a need that the setup does not plainly cover, so that the player must know what a precise standard gives an agent."
+    }
+  ]
+}

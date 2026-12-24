@@ -1,0 +1,95 @@
+{
+  "questionKey": "001VbVM0vvvR",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A tool shifts each week toward the explanation style with more likes, while the course wants quick repairs. How can that rule hurt the course most?",
+  "inferredObjective": "The player recognizes that a rule which optimizes a stand-in measure (likes) can remove the option that is better for the real goal (repair speed).",
+  "givenInformation": [
+    "The tool has two styles of error explanation.",
+    "One style is the normal style of the model, and one copies explanations by experts.",
+    "The style with more likes is shown more each week.",
+    "The goal of the course is faster repairs."
+  ],
+  "explanationOnly": [
+    "A measure of preference and a measure of performance can disagree.",
+    "The course can log the repair time for each style and use that number in the rule."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The rule never looks at repair time. If the less popular style is the one that speeds repairs, the rule pushes it out and works against the goal.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Likes and repair speed can point to different styles.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The rule uses likes only.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "With a tie, the tool gets no signal and the course never settles on one style.",
+      "assumptions": ["Likes stay equal for many weeks"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A tie leaves both styles in use, so nothing gets worse for repair speed.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The rule rewards what people enjoy. The better teaching style can lose that vote and vanish.",
+      "assumptions": ["Popularity can differ from effect on speed"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the one outcome that directly damages the stated goal through the way the rule works.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Experts write for other experts, so a win of that style can leave beginners with text that is too hard.",
+      "assumptions": ["The normal style is simpler", "Simple text gives faster repairs", "Beginners like the harder style more"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is one special case of the general risk, and the setup does not say that the expert style is harder to read.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Feedback that comes late slows the adaptation of the tool.",
+      "assumptions": ["A short delay matters for a weekly change"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The rule runs once a week, so a like that arrives minutes after a repair is still in time.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "main",
+      "decidedBy": "The harm to the goal of faster repairs, which the question names with \"for this goal\".",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "Only answer B repeats the goal words \"faster repairs\" from the setup, and the question points to \"this goal\". A reader can match the words without thought about the rule.",
+      "recommendation": "Name an effect on repair speed in one more answer, for example in answer C."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,43 @@
+{
+  "questionKey": "/hJSDVkAzmRU",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "You plan to build an order system with AI and maintain it for five years. Which one of four reports on similar systems shows most about what can go wrong in that time?",
+  "inferredObjective": "The player values evidence about maintenance over time above a larger sample that stops at release.",
+  "givenInformation": [
+    "The order system will be vibe coded, run and extended for five years",
+    "The reports are about other vibe-coded order systems",
+    "There is time for one report"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "The risk of the plan lies in years of operation and change. Only this report follows systems after release, so its small number of systems matters less.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The main risk of a five-year plan is in operation and extension, not in the first build", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A record of changes shows the effort and the faults of those changes", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Thirty cases are the broadest base and show common faults of vibe-coded order systems.", "assumptions": ["Faults of prototypes predict faults of long-lived systems"], "contradictsScenario": true, "standing": "wrong", "reason": "One-week prototypes were neither run nor extended for long, so they do not show the risk of the plan.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Two years of recorded changes show whether extension becomes slower or breaks things.", "assumptions": ["Three systems are enough to see typical problems"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only evidence about the phase in which the risk of the plan lies.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Code quality predicts maintenance cost, and ten systems are more than three.", "assumptions": ["A scan on one day predicts later change effort"], "contradictsScenario": false, "standing": "wrong", "reason": "A scan is an indirect sign on one day. A record of real changes shows the maintenance itself.", "resolvedBy": "" },
+    { "answer": "D", "argument": "User tests show that the systems do what an order system must do.", "assumptions": ["Correct behavior at release predicts the later years"], "contradictsScenario": true, "standing": "wrong", "reason": "The test ended before the release and tells nothing about operation or extension.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most", "decidedBy": "How much the report shows about years of operation and extension", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup says \"run it and extend it for five years\", and only B covers time after release (\"each change over two years\"). A says \"prototypes in one week\" and D says \"before the release\", so a person with some knowledge drops both at once. Only C, through code quality, is a real alternative.",
+      "recommendation": "Give A or D evidence from operation that misses the extension of the system, for example systems that ran for two years without changes."
+    }
+  ],
+  "verdict": "reword"
+}

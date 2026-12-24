@@ -1,0 +1,37 @@
+{
+  "questionKey": "7Jk3vzcNLWCu",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A manager compares two generated queries with a hand-made correct list for ten orders. One query disagrees and one agrees. What can the manager conclude about each query?",
+  "inferredObjective": "The player knows that one failed example proves a query wrong, while a passed small sample does not prove a query correct.",
+  "givenInformation": [
+    "The manager cannot read SQL",
+    "Queries A and B must list the orders with a late payment",
+    "The manager wrote the correct list for ten real orders by hand",
+    "Query A returns a different list for these orders",
+    "Query B returns the same list as the manager"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "The hand-made list is stated to be correct, so a different result is a counterexample to query A. Ten matching orders do not cover every case, such as a partial payment or an order without a payment, so query B is only not yet disproved.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The list of the manager is correct for the ten orders", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Ten orders do not contain every kind of order that the query meets", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The difference comes from a mistake in the hand-made list, so query A is not ruled out", "answer": "A", "removedByText": true, "resolvedBy": "The setup calls the list of the manager the correct list" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Ten orders are a tiny sample, and a careful person draws no conclusion from a tiny sample.", "assumptions": ["A small sample cannot disprove a query"], "contradictsScenario": true, "standing": "wrong", "reason": "One wrong result on a known case is enough to disprove query A. The sample size limits only the conclusion about query B.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Query A fails on a case with a known result. Query B passes a few cases, and other orders can still expose an error.", "assumptions": ["The hand-made list is correct"], "contradictsScenario": false, "standing": "defensible", "reason": "It separates a disproof from a partial confirmation, and both parts follow from the given results.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Query B matched an independent list made from real orders, so the manager can use it now.", "assumptions": ["The ten orders represent every kind of order"], "contradictsScenario": false, "standing": "wrong", "reason": "Nothing says that the ten orders cover the unusual cases, so a match on them does not remove the need for more checks.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A person who cannot read the query cannot judge its logic, so the check has no authority.", "assumptions": ["A judgment on a query needs a reading of its text"], "contradictsScenario": true, "standing": "wrong", "reason": "The manager compares output with known results, and that comparison needs no SQL knowledge.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

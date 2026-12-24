@@ -1,0 +1,7 @@
+{
+  "questionKey": "AfuLMf0jlNLt",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective finds the model tier behind a large gap between two tools with the same request. The reviewer names the capability of the underlying model as the cause of a large and stable gap, which is the same concept in wider words. The player goes from a symptom back to a cause, so diagnosis fits. The repeated counts exclude luck, but the choice among the other causes needs knowledge of what moves such results.",
+  "flags": []
+}

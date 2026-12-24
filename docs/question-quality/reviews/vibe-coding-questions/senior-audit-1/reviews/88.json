@@ -1,0 +1,94 @@
+{
+  "questionKey": "dncqiTC0gYB1",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Web-Bench gave a model 50 web projects. How was the work inside one project divided?",
+  "inferredObjective": "The player knows that Web-Bench makes each task build on earlier tasks, as real projects do.",
+  "givenInformation": [
+    "Web-Bench tested Claude 3.7 Sonnet in 2025.",
+    "It has 50 web projects."
+  ],
+  "explanationOnly": [
+    "The name of the model.",
+    "The number of projects.",
+    "The year."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Web-Bench gives each project a chain of tasks, and each task depends on the code of the tasks before it.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "A Web-Bench project is a chain of dependent tasks and not one request.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Many tests of vibe coding ask for a full app in one prompt, so one large task for each project is a natural design.",
+      "assumptions": ["The benchmark measures one-shot generation."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Web-Bench is built to test dependent steps, and one large task does not do that.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A web project grows feature by feature, and a chain of tasks shows if early errors break later work.",
+      "assumptions": ["The benchmark copies the normal growth of a project."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the published design of the benchmark.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Agents can work in parallel on front end and back end, and a benchmark can test that.",
+      "assumptions": ["Several agents took part."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup names one model, and a team is not a structure of a project.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Older coding benchmarks used unrelated short puzzles.",
+      "assumptions": ["A project is a set of unrelated items."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Random puzzles do not form a web project.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Random puzzles' contradicts 'web projects', and 'Parallel teams' does not fit a test of one model. Only 'Single large task' attracts a person with some knowledge.",
+      "recommendation": "Replace C and D with real benchmark designs, such as 'Independent tasks' and 'Bug fixes in finished code'."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "'How was each Web-Bench project structured?' asks for the design of one benchmark. A person who builds web apps with a model but never read about Web-Bench can only guess between A and B, and no decision at work depends on it.",
+      "recommendation": "State the chain of dependent tasks in the setup and ask what it does to the result, such as the effect of an early error on later tasks."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "'Claude 3.7 Sonnet' and '50' do not help the player to find the structure of a project.",
+      "recommendation": "Move the model name and the count to the explanation."
+    }
+  ],
+  "verdict": "reword"
+}

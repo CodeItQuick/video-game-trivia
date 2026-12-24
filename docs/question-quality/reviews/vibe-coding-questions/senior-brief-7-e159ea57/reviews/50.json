@@ -1,0 +1,37 @@
+{
+  "questionKey": "w4drUtkKY9Or",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The same 160 programming tasks are phrased once in fluent English and once in learner English. How do the counts of correct programs compare across several models?",
+  "inferredObjective": "The player predicts that the language level of a prompt affects code correctness, also when the requested program is the same.",
+  "givenInformation": ["160 small tasks in two language versions", "Both versions ask for the same programs", "Several models run both versions", "The measure is the number of correct programs"],
+  "explanationOnly": ["The exact number of tasks"],
+  "selectedAnswer": "B",
+  "selectedReason": "Models learn mostly from fluent technical text, and precise words leave less to guess. I expect a lead for the fluent version on the tested models, but its size on strong models is uncertain.",
+  "confidence": 0.62,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The tested models are of a strength at which the wording still matters.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The generation or strength of the tested models" },
+    { "text": "The simple version loses precision, not only difficult words.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement of what the simple version contains, such as vague words or language errors" },
+    { "text": "Models respond better to text that resembles their technical training data.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Simple English is plain and correct English with the same details, so the two versions carry equal information.", "answer": "A", "removedByText": false, "resolvedBy": "Say if the simple version has vague words or language errors" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The requested programs are identical, and models handle varied phrasing well.", "assumptions": ["No detail gets lost in the simple version"], "contradictsScenario": false, "standing": "edge-case", "reason": "Exactly equal counts need equal precision and a very robust model, and equal tasks alone do not give that.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Fluent prompts use exact terms, and that advantage applies to each model that learned from such text.", "assumptions": ["No tested model is strong enough to solve nearly all tasks in both versions"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the known sensitivity of code models to wording, if the tested models still have room for errors.", "resolvedBy": "The strength of the tested models and the nature of the simple version" },
+    { "answer": "C", "argument": "Short plain sentences have less ambiguity than long complex ones.", "assumptions": ["Simple words keep all technical precision"], "contradictsScenario": false, "standing": "wrong", "reason": "Learner English lacks exact terms, so it is less precise. It is not the same as good plain writing.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Strong models recover the intent from imperfect text and solve small tasks almost always, so only weak models show a gap.", "assumptions": ["The set has models of clearly different strength"], "contradictsScenario": false, "standing": "defensible", "reason": "Small tasks are near the ceiling for strong models, and tolerance to imperfect input grows with strength. No given fact rules this out.", "resolvedBy": "The strength of the tested models and the nature of the simple version" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "more", "decidedBy": "The count of correct programs for each version", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "answers", "category": "one-defensible-answer", "severity": "blocker", "explanation": "B says that the fluent version wins 'on each of the models', and D says that it wins 'only on weak models'. The setup says only 'several AI models' and 'small programming tasks'. Strong models solve almost all small tasks in either version, so a player who knows them can defend D.", "recommendation": "State the kind of models in the setup, for example that each one still fails a clear share of the tasks, and limit answer B to that set." },
+    { "part": "setup", "category": "sufficient-information", "severity": "major", "explanation": "'The simple English of a language learner' does not say if this version has errors or vague words, or only common words with all details. Answer D speaks of 'errors' that the setup never mentions. The player must guess how much precision is lost.", "recommendation": "Add one short sentence on the simple version, for example that it uses basic words in place of exact terms." }
+  ],
+  "verdict": "reword"
+}

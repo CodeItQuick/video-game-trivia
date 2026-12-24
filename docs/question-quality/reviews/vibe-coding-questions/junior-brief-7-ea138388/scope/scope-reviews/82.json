@@ -1,0 +1,100 @@
+{
+  "questionKey": "nuX/t4cPg3LF",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A public site that a colleague made with an AI website builder.",
+      "inEvidence": "Sites built with ChatGPT, UIs from AI design tools, three generative website builders and LLM-built sites of professional developers.",
+      "standing": "match",
+      "explanation": "The boundary names \"three generative website builders\", so a builder site is a direct case of the studied artifacts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The site is generated, some colors are changed by hand, and nobody checked accessibility.",
+      "inEvidence": "Websites built from prompts \"ship with accessibility failures\".",
+      "standing": "match",
+      "explanation": "The site is public without an accessibility check, which is the shipped state in the claim. The manual color change is a detail that leaves the generated parts as they were.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "An accessibility check finds faults in generated parts, for example for screen reader users.",
+      "inEvidence": "Accessibility violations, with \"contrast, target size and screen reader problems\".",
+      "standing": "match",
+      "explanation": "Both sides are about faults that an accessibility check finds, and the claim names screen reader problems.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The generated parts contain faults although the links and forms work.",
+      "inEvidence": "Sites built from prompts mostly have failures.",
+      "standing": "match",
+      "explanation": "The answer expects faults, and the claim reports that most of the sites had them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No tool, model or year is named.",
+      "inEvidence": "GPT-3.5 in 2024, design tools in 2025, builders in 2024 and developer sites in 2026.",
+      "standing": "match",
+      "explanation": "The boundary covers several tools and years up to 2026 with \"consistent structural failures\", so the missing detail does not send a player outside the evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which result do you expect\" asks for the probable result.",
+      "inEvidence": "Moderate grade, \"mostly\" and 84 percent in one of the studies.",
+      "standing": "match",
+      "explanation": "An expectation agrees with a result that holds for most sites, and the reason in the answer says only that buttons \"can\" fail users.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"84 percent of ChatGPT-built sites from 88 developers had violations\" and \"three generative website builders tested with a screen reader\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The faults are in generated parts, and working buttons can still fail screen reader users.",
+      "inEvidence": "The studies found the failures in the generated sites.",
+      "severity": "none",
+      "explanation": "The \"because\" explains why a function test does not show the faults. It does not say that AI causes more faults than another method.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The expected result for one site.",
+      "inEvidence": "A high rate over many sites.",
+      "severity": "none",
+      "explanation": "The question asks what to expect, and the rate makes faults the most likely result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Which result do you expect\".",
+      "inEvidence": "Sites \"mostly\" ship with failures.",
+      "severity": "none",
+      "explanation": "An expectation is not a statement that each site always fails.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "A prediction about a check that did not occur yet.",
+      "inEvidence": "Failure rates over groups of sites.",
+      "severity": "none",
+      "explanation": "The question does not explain why one system failed one task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI website builder.",
+      "inEvidence": "Three website builders, five design tools and ChatGPT, with students not named and professional developers included.",
+      "severity": "none",
+      "explanation": "The evidence covers more than one tool of the same type as the one in the setup.",
+      "suggestedFix": ""
+    }
+  ]
+}

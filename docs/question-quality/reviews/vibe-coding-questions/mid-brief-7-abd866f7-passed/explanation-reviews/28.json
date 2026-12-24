@@ -1,0 +1,15 @@
+{
+  "explanationKey": "qAG47FNlB3rX",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The educator can build the prototype and learn from it, and the team then builds and runs the product\" is the marked division of work.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the 500 patients, the two years, the written description, the launch and the advice, which all appear in the question.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It places the border: non-technical users can build realistic prototypes, and deployment and maintenance need technical expertise.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The launch by the educator is refused because deployment \"stayed dependent on technical expertise\" and a launch for 500 patients is \"more than is realistic\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The two findings match the claim, and \"So a written description\" begins the application to this project.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the years, the survey size and the word \"throw-away\", which limits what the prototype is good for.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns where to hand over a project: after the prototype and before the launch.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The aim to give as much work as is realistic, the patient accounts and the period of use are in the setup.", "suggestedFix": "" }
+  ]
+}

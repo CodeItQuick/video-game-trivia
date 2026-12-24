@@ -1,0 +1,100 @@
+{
+  "questionKey": "fTCpsRS2IBqy",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Sales staff who cannot read SQL choose among four queries by the result of each on a small selected table. How often do they choose the right query?",
+  "inferredObjective": "The player knows that people without code skills can select a correct program from its output on well-chosen examples, although not perfectly.",
+  "givenInformation": [
+    "An AI writes four different queries for each request, and one is right.",
+    "The staff requested the reports and cannot read SQL.",
+    "They see each query's result on a small example table chosen for this check.",
+    "They pick the result that fits the request."
+  ],
+  "explanationOnly": [
+    "The study that compared picks of non-programmers with labels of database experts, and its accuracy figures"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Results on a selected small table make differences between queries visible to people who know the request, but ambiguity and slips leave some wrong picks.",
+  "confidence": 0.77,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The example table gives different results for the right query and the wrong ones.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A person can judge an output without the ability to read the code.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The staff make enough errors on this table that \"nearly all\" is too optimistic.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A fact about the difficulty, for example that some requests are ambiguous or that some wrong results look almost right"
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A wrong filter or sum shows up as a wrong row or number on a small table, so the staff reject most wrong queries. Unclear requests and careless picks still cause errors.",
+      "assumptions": ["The table separates the queries", "Some errors remain"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It credits the visible results and does not claim near-perfect picks.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The staff wrote the request, the table is small enough to calculate by hand, it was chosen to separate the queries, and one of the four is always right. A near-perfect rate follows.",
+      "assumptions": ["The requests are clear", "The staff work out the expected result with care"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Each given fact makes the task easy, and no given fact is a source of error. The text does not separate \"most\" from \"nearly all\".",
+      "resolvedBy": "A stated source of remaining errors, or a rate in this answer that is clearly out of reach"
+    },
+    {
+      "answer": "C",
+      "argument": "Two different queries can give the same or similar results on a few rows, so a person who cannot read the logic must guess.",
+      "assumptions": ["The table does not separate the queries"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The table was chosen for this check, and a judgment of the output does not need the logic.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A plain-word explanation tells the staff what each query counts, which a bare table can hide.",
+      "assumptions": ["Results alone are not enough to choose"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "An explanation can help, but the results already show which output fits the request, so \"only if\" is too strong.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "How good",
+      "decidedBy": "The share of requests for which the staff pick the right query",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "one-defensible-answer",
+      "severity": "major",
+      "explanation": "\"Right for most requests\" and \"Right for nearly all requests\" differ only in degree, and both can be true at the same time. The setup gives a small table \"chosen for this check\", one right query and staff who know their request, but no source of error. A player who knows that the method works must guess the rate.",
+      "recommendation": "Add one fact to the setup that leaves some errors, for example that some requests can be read in two ways, or change answer B to a claim that the setup clearly rules out."
+    }
+  ],
+  "verdict": "reword"
+}

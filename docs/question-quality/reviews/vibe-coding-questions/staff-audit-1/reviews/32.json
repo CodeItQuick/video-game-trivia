@@ -1,0 +1,36 @@
+{
+  "questionKey": "gpjvL9O8sTqR",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In experiments with student teams, did the quality of teamwork or the access to generative AI have the larger effect on what the teams achieved?",
+  "inferredObjective": "The player knows that generative AI does not replace good collaboration in a team.",
+  "givenInformation": ["The teams were student teams.", "Teams differed in teamwork strength.", "Teams differed in access to generative AI."],
+  "explanationOnly": ["The year 2026."],
+  "selectedAnswer": "D",
+  "selectedReason": "Coordination decides if a team integrates its work, and AI speeds up individual tasks but does not repair poor coordination.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The results are the quality of the team's final work, not the speed or the amount of output.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The outcome measure of the experiments." },
+    { "text": "The task needed the members to depend on each other.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The type of task that the teams did." },
+    { "text": "Coordination limits a team more than individual production speed does.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Results are speed or volume of output on a task that the AI does well.", "answer": "C", "removedByText": false, "resolvedBy": "The named outcome and the task." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "AI and teamwork can help in different ways and give effects of a similar size.", "assumptions": ["The two effects happen to be equal."], "contradictsScenario": false, "standing": "edge-case", "reason": "Two unrelated factors seldom have effects of one size, and nothing in the text suggests it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Individual skill can dominate, so neither factor moves the outcome.", "assumptions": ["Skill differences hide both effects."], "contradictsScenario": false, "standing": "wrong", "reason": "Teamwork quality has a well-known effect on team outcomes.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Students lack expertise, and a model supplies it at once, so access lifts the output of each team.", "assumptions": ["The task is one that a model does well and that needs little coordination."], "contradictsScenario": false, "standing": "edge-case", "reason": "It depends on a short, separable task, which the text does not suggest for a team experiment.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Teams that share information and divide work well also use any tool better, so teamwork sets the ceiling.", "assumptions": ["The outcome is the quality of joint work."], "contradictsScenario": false, "standing": "defensible", "reason": "In joint work, coordination losses are the usual limit, and a tool for individuals does not remove them.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "mattered more", "decidedBy": "The size of the effect on the teams' results, and the results have no definition.", "isStated": false, "changesAnswer": true, "resolvedBy": "The outcome that the experiments measured, such as the quality of the final work." }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "question", "category": "sufficient-information", "severity": "major", "explanation": "\"The teams' results\" names no outcome and the setup names no task. If the results are speed or volume, \"AI access\" becomes a good answer.", "recommendation": "Name the task and the measured outcome in the setup, such as the quality of the teams' final project." }
+  ],
+  "verdict": "reword"
+}

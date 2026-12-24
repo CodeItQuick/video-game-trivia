@@ -1,0 +1,100 @@
+{
+  "questionKey": "Qczz8owrIni9",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "First-year programming students.",
+      "inEvidence": "120 beginning coders and more than 900 CS1 students.",
+      "standing": "match",
+      "explanation": "CS1 students and beginning coders are students at the start of programming, as in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Students describe programs that they can write themselves, and an AI model writes the code.",
+      "inEvidence": "Working prompts \"for problems at their own skill level\", with a code model of 2023 and with GPT-4o mini.",
+      "standing": "match",
+      "explanation": "\"such programs\" in the setup are programs within the skill of the students, which is the studied level of difficulty.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether the descriptions are complete enough, with missing key details as the fault.",
+      "inEvidence": "\"the most common failure of more than 900 CS1 students was leaving out key details\".",
+      "standing": "match",
+      "explanation": "The reason in the correct answer is the failure that the course study counted.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The skill to write a program does not give the skill to describe it.",
+      "inEvidence": "\"Beginners cannot reliably describe in words a program that they could write\".",
+      "standing": "match",
+      "explanation": "The teacher states the opposite of the claim, and the correct answer rejects his reason.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The judgment is only about programming students, and vocabulary is a wrong answer.",
+      "inEvidence": "\"Programming students, not non-programmers, whose vocabulary barrier is `-38`\".",
+      "standing": "match",
+      "explanation": "The question respects the separation in the boundary. The age of the models does not change what a student leaves out of a text.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Students \"often\" leave key details out.",
+      "inEvidence": "Moderate grade, \"cannot reliably describe\", and the most common failure in a large course.",
+      "standing": "match",
+      "explanation": "\"Often\" does not say that each student fails. It agrees with a skill that is not reliable.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2024 controlled study with a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The teacher's reason fails because students often omit details.",
+      "inEvidence": "The omission was the most common failure in the prompts.",
+      "severity": "none",
+      "explanation": "The word \"because\" gives the ground for a judgment about an argument. It does not claim a new effect, and it does not claim that practice repairs the fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"students often leave key details out\".",
+      "inEvidence": "Results across 120 coders and more than 900 students.",
+      "severity": "none",
+      "explanation": "The statement is about students as a group. One counterexample group is sufficient against the teacher's \"Whoever\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The omission happens \"often\".",
+      "inEvidence": "The omission is the most common failure.",
+      "severity": "none",
+      "explanation": "The answer keeps a frequency word and does not write \"always\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The test did not take place yet, and no failed prompt is explained.",
+      "inEvidence": "Counts of failures in student prompts.",
+      "severity": "none",
+      "explanation": "The question judges a general reason and not the cause of one bad result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "First-year students and an unnamed AI model.",
+      "inEvidence": "Beginning programming students with two different models.",
+      "severity": "none",
+      "explanation": "The group is the same, and the fault is in the text of the student and not in one tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

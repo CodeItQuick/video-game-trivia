@@ -1,0 +1,100 @@
+{
+  "questionKey": "SjcNZeUwFt12",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Developers in thousands of real IDE chat sessions.",
+      "inEvidence": "\"11,579 Cursor and GitHub Copilot sessions from 899 developers\".",
+      "standing": "match",
+      "explanation": "\"Thousands\" is a correct short form of 11,579, and the sessions are real IDE chats in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Projects grew, and developers managed what the model could remember.",
+      "inEvidence": "\"As a project grows, builders manage the model's context on purpose\".",
+      "standing": "match",
+      "explanation": "The setup restates the situation of the claim in plain words.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The habit that refreshed the context.",
+      "inEvidence": "Developers \"start new sessions to refresh context\".",
+      "standing": "match",
+      "explanation": "The question asks for an observed habit, and the claim reports that habit with that purpose.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A new session serves to refresh the context.",
+      "inEvidence": "New sessions \"to refresh context\".",
+      "standing": "match",
+      "explanation": "The means and the purpose have the same order in both texts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question does not mention persistent plan files or loss of coherence across sessions.",
+      "inEvidence": "Developers also \"keep plans in persistent files\", and one build lost coherence until knowledge was written down.",
+      "standing": "match",
+      "explanation": "The question asks only which habit refreshes the context. It does not say that a new session is enough to keep project knowledge.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Developers used this habit.",
+      "inEvidence": "Developers do this, at moderate grade.",
+      "standing": "match",
+      "explanation": "The question states that the habit occurred. It gives no rate and no benefit.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"11,579 Cursor and GitHub Copilot sessions from 899 developers\" and \"a 2026 experience report of 283 sessions\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Developers used new sessions with the aim of a fresh context.",
+      "inEvidence": "The claim gives the same aim.",
+      "severity": "none",
+      "explanation": "The question states a purpose of the developers and not a measured effect on the quality of the work.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A habit of the developers in the sessions.",
+      "inEvidence": "A habit seen across 899 developers.",
+      "severity": "none",
+      "explanation": "No single developer is said to have the habit.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Which habit did they use\"",
+      "inEvidence": "Developers \"start new sessions\", without a rate.",
+      "severity": "none",
+      "explanation": "The question does not say that all developers do it, or that they do it each time.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No model failure needs an explanation.",
+      "inEvidence": "Session logs that show behavior.",
+      "severity": "none",
+      "explanation": "The answer names a practice and not the reason for a failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Developers in the IDE chat sessions that were studied.",
+      "inEvidence": "Developers who used two IDE tools.",
+      "severity": "none",
+      "explanation": "The past tense and \"they\" keep the answer with the observed sessions.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "swe5hd+L2Xhe",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Student teams that build a product with generative AI.",
+      "inEvidence": "Student teams in a hackathon, in team experiments and in design teams.",
+      "standing": "match",
+      "explanation": "The setup names students in teams, which is the group that the boundary describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A four-week student hackathon in which each member builds one part with AI.",
+      "inEvidence": "\"A four-week student hackathon in 2025\" with teams that build with generative AI.",
+      "standing": "match",
+      "explanation": "The event is the studied one. The split into parts and the two customer formats are details of one example.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The parts of the product do not fit together.",
+      "inEvidence": "Hackathon success, and the result of the team in experiments.",
+      "standing": "match",
+      "explanation": "The claim does not measure the fit between parts as such. A product with parts that do not fit is a concrete case of a poor team result, and the finding still points to teamwork as the factor.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Missing agreement between members leads to a poor result, while skill and tools do not explain it.",
+      "inEvidence": "Success depended on team structure and communication, not on computational expertise, and teamwork beat AI access.",
+      "standing": "match",
+      "explanation": "Missing agreement on shared decisions is a lack of communication. The setup also excludes skill and tools, as the claim does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The case stays with a student team in a short event.",
+      "inEvidence": "Students only, teams and not solo builders, models mostly not named.",
+      "standing": "match",
+      "explanation": "The setup keeps the student and team limits visible, so the player does not learn a rule for solo builders or companies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"The most likely cause\" of the poor fit.",
+      "inEvidence": "Moderate grade, with small student samples.",
+      "standing": "match",
+      "explanation": "\"Most likely\" leaves room for another cause, which fits a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A four-week student hackathon in 2025, a 2026 multi-institution study with team experiments of 47 students, and ten design teams of 40 students\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Missing agreement is the most likely cause of the poor fit.",
+      "inEvidence": "How the team works \"decides the result\", from a hackathon and from team experiments.",
+      "severity": "none",
+      "explanation": "The claim uses causal words and rests partly on team experiments. The setup itself shows members who work apart and two formats for one customer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team has a poor fit between its parts.",
+      "inEvidence": "Results across hackathon teams and student groups.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely cause, and the answer is the one that the evidence makes most likely.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"What is the most likely cause\".",
+      "inEvidence": "Teamwork decides the result more than expertise or access to AI.",
+      "severity": "none",
+      "explanation": "The question keeps the comparison of likelihood, and it does not say that teams without agreement always fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "A cause is named for the problem of one team.",
+      "inEvidence": "A comparison of factors across teams.",
+      "severity": "none",
+      "explanation": "The wording \"most likely\" and the facts of the setup support the diagnosis. It does not rest on a general difference alone.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A student hackathon team with generative AI.",
+      "inEvidence": "Student teams in 2025 and 2026.",
+      "severity": "none",
+      "explanation": "The question does not move the student finding to professional teams or to enterprise products.",
+      "suggestedFix": ""
+    }
+  ]
+}

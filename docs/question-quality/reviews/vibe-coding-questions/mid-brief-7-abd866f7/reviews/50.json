@@ -1,0 +1,86 @@
+{
+  "questionKey": "jbjqC+izK27s",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Blind programmers became faster with an AI assistant, and a manager wants to stop paying for accessibility support of their tools. What do you recommend, and for what reason?",
+  "inferredObjective": "The player knows that a gain in speed does not prove accessibility, and that an AI assistant brings interface elements that a screen reader user can find hard to handle.",
+  "givenInformation": [
+    "Blind programmers at the company use a screen reader.",
+    "After a month with an AI code assistant they finish tasks faster.",
+    "A manager wants to end the accessibility support for their coding tools."
+  ],
+  "explanationOnly": [
+    "Examples of new barriers: suggestions that appear without an announcement, many interruptions, and hard moves between the chat and the editor.",
+    "The study that observed blind programmers with an assistant."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Speed and access are different measures. An assistant adds suggestions, panels and changes that a screen reader can announce badly, so the support stays necessary while the time gain is real.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "AI assistants add interface elements that can be hard to use with a screen reader.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Generated code is ordinary text that a screen reader can read.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Generated suggestions often appear as pale inline text, and a screen reader can miss them, so the support is necessary.",
+      "assumptions": [
+        "The way that a suggestion appears is the same thing as the code itself."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The reason is false as written. Code is text whatever its origin, and the programmers already work with it faster.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A spoken explanation of a long file saves a blind programmer much line by line reading.",
+      "assumptions": [
+        "The assistant itself, the editor and the debugger are all accessible without support."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "An explanation of code does not make menus, a debugger or the assistant panel usable with a screen reader.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "If serious barriers remained, the programmers could not have become faster.",
+      "assumptions": [
+        "Speed measures the absence of barriers."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A person can save time on typing and still lose time to barriers. The gain also came while the support existed.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The assistant is a new tool with its own interface, so it brings its own accessibility work, and the time gain does not remove that.",
+      "assumptions": [
+        "The assistant changes how the programmers use the editor."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the measured gain and gives a true reason to continue the support.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

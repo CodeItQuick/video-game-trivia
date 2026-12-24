@@ -1,0 +1,78 @@
+{
+  "questionKey": "BUL4fVW/unHs",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "One study correlates the writing skill of students with their programs. The other changes only the English level of fixed requests and sees better code. What does the second one show that the first one cannot?",
+  "inferredObjective": "The player can say what a controlled change of one variable proves, and where that proof ends.",
+  "givenInformation": [
+    "Study 1 is a link between the writing skill of students and the quality of their programs.",
+    "Study 2 rewrote the same requests in simple and in advanced English.",
+    "Each version went to several AI models.",
+    "The advanced versions gave more correct code with every model."
+  ],
+  "explanationOnly": [
+    "The use of several models shows that the effect does not belong to one model."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Study 2 holds the request constant and changes the English level only. The difference in the code therefore comes from the language level, which study 1 cannot separate from other traits of the students.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The two versions of a request have the same content.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A controlled change supports a causal conclusion, and a link between traits does not.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Advanced wording is often more exact, so good writers probably pass on more information.",
+      "assumptions": ["The advanced versions contained more facts."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Study 2 used the same requests in both versions and had no writers to compare.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The researchers controlled the wording, and the correctness of the code followed it with every model.",
+      "assumptions": [],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It states the manipulated variable and the measured result, and no more.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Two studies in a row point to language, so language looks like the dominant factor.",
+      "assumptions": ["One of the studies measured programming knowledge."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Neither study in the setup compares writing with programming knowledge.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "If better English gives better code, then training in English pays off for students.",
+      "assumptions": ["A course raises the language level of real requests enough to change the result."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Study 2 tested rewritten requests. It tested no course and no students.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

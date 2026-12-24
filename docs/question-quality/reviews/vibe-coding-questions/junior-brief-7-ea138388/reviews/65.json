@@ -1,0 +1,58 @@
+{
+  "questionKey": "BrR4peAteByh",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In a loop, a person only scores and a chat model decides what to do next. The page gets worse over ten rounds. Which change to the loop removes the probable cause?",
+  "inferredObjective": "The player knows that iterated work drifts when a model gives the direction, and that a person must direct while a model can evaluate.",
+  "givenInformation": [
+    "A person scores each version.",
+    "A chat model reads all earlier versions and scores, and writes the next instruction.",
+    "The coding model follows each instruction correctly.",
+    "The page after round ten is worse than in round two."
+  ],
+  "explanationOnly": [
+    "The product is a web page."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The coding step is ruled out, so the direction is the suspect. Answer A is the only one that gives the direction to the person. Experience with such loops shows that model-written directions drift.",
+  "confidence": 0.72,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The instructions, and not the thin information in the scores, cause the decline.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement of what the scores told the chat model, and of what was wrong with the instructions." },
+    { "text": "A stronger or a second chat model has the same drift.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "After the exchange, the person writes the instructions and the chat model scores.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The chat model steers badly because a bare score does not say what is wrong with the page.", "answer": "B", "removedByText": false, "resolvedBy": "A fact that the scores already named the weak points of each version." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The coder is correct, so the direction failed. A person knows the intent of the page and must write the instructions, while a model can do the scoring.", "assumptions": ["The model that directs is the cause of the drift."], "contradictsScenario": false, "standing": "defensible", "reason": "It removes the model from the role that sets the direction, which is the step that the setup leaves under suspicion.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The chat model sees only versions and scores. A single number does not tell it what to correct, so more scored points give it a usable signal.", "assumptions": ["The present score is coarse."], "contradictsScenario": false, "standing": "defensible", "reason": "The setup does not say what a score contains. Poor feedback explains the decline as well as poor direction does, and it is a smaller change.", "resolvedBy": "State that the person already scores many detailed points and that the instructions ignored or misread them." },
+    { "answer": "C", "argument": "A review step catches a bad instruction before the coding model executes it.", "assumptions": ["The second model knows the intent better than the first."], "contradictsScenario": false, "standing": "wrong", "reason": "The second model has the same information and the same lack of human intent, so the direction stays with a model.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A more capable model draws better conclusions from a long history of versions and scores.", "assumptions": ["Model capability is the limit."], "contradictsScenario": false, "standing": "wrong", "reason": "Nothing in the setup points to capability, and the larger model still directs without the intent of the person.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "Evidence in the setup about which step of the loop failed.", "isStated": false, "changesAnswer": true, "resolvedBy": "A fact that clears the scores, as the setup already clears the coding model." }
+  ],
+  "secondReadWords": [
+    "exchange their two jobs"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "The setup clears the coding model ('follows it correctly') but does not clear the scores. A player who knows feedback loops can argue that 'a person scores the new version' gives the chat model too little to act on, which makes answer B as good as answer A. 'Most likely cause' then has no evidence that decides it.",
+      "recommendation": "Add one fact that clears the scores, for example that the scores were detailed and named the weak points of each version, while the instructions moved away from what the person wanted."
+    },
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'Exchange their two jobs' sends the player back to the setup to find who does what after the change.",
+      "recommendation": "Name the result: the person writes each instruction, and the chat model scores."
+    }
+  ],
+  "verdict": "reword"
+}

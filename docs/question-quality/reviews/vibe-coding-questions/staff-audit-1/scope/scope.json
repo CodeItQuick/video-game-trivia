@@ -1,0 +1,207 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "b8j2Ctu0NiB/",
+      "setup": "In a 2026 benchmark, Claude Opus 4.6 built a fully correct web app on its first try in 46 percent of the tasks. Your team must deliver 20 similar apps with this model. A colleague wants to write about half of them by hand, because the model fails on them.",
+      "question": "Which fact do you need most to judge this plan?",
+      "correctAnswer": "How much repair the other generated apps need",
+      "wrongAnswers": [
+        "How often a different model builds a fully correct app",
+        "How long the model takes to generate one app",
+        "How many tasks the benchmark gave to the model"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-13",
+          "claim": "Building a whole working application from a specification remains unreliable for frontier models: the best of 16 reached 61.8 percent of held-out workflows, Claude Opus 4.6 built a fully correct app first time in 46 percent of tasks, and project-level acceptance ran from 27.38 to 55 percent",
+          "grade": "strong",
+          "boundary": "Four independent 2026 benchmarks: Vibe Code Bench with 16 frontier models, ViBench with Opus 4.6 and GPT-5.2 leading, ProjDevBench with six agents, and RepoZero"
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "H0kXMGv7TX+/",
+      "setup": "An AI app builder made a booking app for you. In a demo, one person booked a place, and the booking was still there the next day. A 2026 study scored the apps of six such platforms. The screens were polished, but no platform scored above 60 percent on engineering quality. Many customers will book on the first day.",
+      "question": "Which test is most likely to find a serious fault that the demo missed?",
+      "correctAnswer": "Book the last free place from two accounts at once",
+      "wrongAnswers": [
+        "Book a place on a phone with a small screen",
+        "Open each screen in a second browser",
+        "Book a place as a new customer without help"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-12",
+          "claim": "AI app builder platforms produce polished user interfaces over absent or broken backends, and none scored above 60 percent on engineering quality",
+          "grade": "moderate",
+          "boundary": "Six platforms, three domains and 18 evaluation cells in 2026, with concurrency handling as low as 6 percent. The authors call it descriptive of the sample. The same study's security scores belong to `security`"
+        }
+      ]
+    },
+    {
+      "position": 15,
+      "questionKey": "RbflxhBSRMPG",
+      "setup": "You choose between two models that will generate whole internal apps from a description. Model A solves 99 percent of the tasks in a benchmark of single functions, and model B solves 96 percent. In 2026, the benchmark RAL-Bench tested 16 other models on whole applications. No model got a functional score above 45 percent.",
+      "question": "Which trial helps you most to choose between the two models?",
+      "correctAnswer": "Both models build two of your past apps from a description",
+      "wrongAnswers": [
+        "Both models solve a harder set of single functions",
+        "Both models write the functions of a past app one at a time",
+        "Both models find the faults in the code of a past app"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-43",
+          "claim": "Near-saturated function-level scores do not carry over to whole applications: no model of 16 exceeded a 45 percent functional score on application-level generation",
+          "grade": "moderate",
+          "boundary": "RAL-Bench with 16 frontier models in 2026, zero-shot, and Web-Bench in 2025 against a HumanEval Pass@1 of 99.4 percent"
+        }
+      ]
+    },
+    {
+      "position": 23,
+      "questionKey": "clkJUVZSFv1H",
+      "setup": "One developer built a 108,000-line project with agents over 70 days. Coherence across sessions kept breaking down.",
+      "question": "What restored the agents' coherence?",
+      "correctAnswer": "Persistent notes",
+      "wrongAnswers": [
+        "Bigger models",
+        "Longer prompts",
+        "Fewer sessions"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-86",
+          "claim": "As a project grows, builders manage the model's context on purpose: developers in real IDE chat sessions start new sessions to refresh context and keep plans in persistent files, and in one 108,000-line build agents lost coherence across sessions until project knowledge was written down",
+          "grade": "moderate",
+          "boundary": "11,579 Cursor and GitHub Copilot sessions from 899 developers, 2025 to 2026, and a 2026 experience report of 283 sessions over 70 days of part-time work by one developer. How to write the plan file belongs to `agent_specs`, and drift within one conversation belongs to `prompting`"
+        }
+      ]
+    },
+    {
+      "position": 24,
+      "questionKey": "qGnkYgzoUKHp",
+      "setup": "A 2025 study of seven vibe coding sessions found that builders waited for the model for more than 20 percent of the time. Your team measures its own sessions and finds 24 percent. A vendor offers a model that answers in half the time, and promises sessions of half the length. The rest of the work does not change.",
+      "question": "How much shorter do you expect a session to become?",
+      "correctAnswer": "About 12 percent shorter",
+      "wrongAnswers": [
+        "About 50 percent shorter",
+        "About 24 percent shorter",
+        "About 38 percent shorter"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-07",
+          "claim": "Much of a vibe coding session is waiting and repetition: builders spent over 20 percent of session time waiting for the model, and for some participants nearly 40 percent of prompts repeated an earlier intent",
+          "grade": "moderate",
+          "boundary": "One 2025 grounded-theory study of 7 live-streamed sessions and 254 prompts. Small sample, and the tools are those streamers chose in 2025"
+        }
+      ]
+    },
+    {
+      "position": 58,
+      "questionKey": "kaRXJ14yfoqM",
+      "setup": "In 2025, 355 introductory students switched between prompting an AI and editing code by hand.",
+      "question": "What role did most of their manual edits play?",
+      "correctAnswer": "Last-mile repairs",
+      "wrongAnswers": [
+        "Full rewrites",
+        "New features",
+        "Style cleanup"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-24",
+          "claim": "Builders move from prompting to manual editing as tasks get harder, and most of those edits are short last-mile repairs, often a single line",
+          "grade": "moderate",
+          "boundary": "13,305 interactions from 355 introductory students in 2025, and a 2025 framework analysis naming the decision of when to edit by hand as a core vibe coding skill"
+        }
+      ]
+    },
+    {
+      "position": 66,
+      "questionKey": "OxwjzI7n9n58",
+      "setup": "A founder with no programming background plans to vibe code an app and fix every bug by prompting.",
+      "question": "What did a 2025 case study find debugging demanded?",
+      "correctAnswer": "Programming concepts",
+      "wrongAnswers": [
+        "Prompting alone",
+        "Upgrading models",
+        "Waiting longer"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-04",
+          "claim": "Programming knowledge still predicts vibe coding success: both writing skill and computer-science achievement predicted performance, and CS achievement stayed significant after controlling for general cognitive skills",
+          "grade": "moderate",
+          "boundary": "A preregistered 2026 study of 100 tertiary students in a vibe coding environment that mirrors commercial tools. A 2025 case study found that debugging demanded a foundation in programming concepts"
+        }
+      ]
+    },
+    {
+      "position": 72,
+      "questionKey": "McR17a1LhGNb",
+      "setup": "In 2024, Design2Code judges asked whether pages GPT-4V generated from screenshots could replace the originals.",
+      "question": "How often did they judge the pages fit?",
+      "correctAnswer": "About 50 percent",
+      "wrongAnswers": [
+        "About 95 percent",
+        "About 20 percent",
+        "About 5 percent"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-96",
+          "claim": "Turning a screenshot or mockup into a web page fails mostly on the visual elements themselves, and interaction fails more than layout: models omit, distort and misplace elements, and generate interactive behavior worse than the static page",
+          "grade": "moderate",
+          "boundary": "Design2Code, 484 real web pages with GPT-4V, GPT-4o, Gemini and Claude models of 2024, where judges found GPT-4V pages fit to replace the original in 49 percent of cases. A 2024 study of GPT-4o element omission, distortion and misarrangement. Interaction2Code, 127 pages and 374 interactions in 2025. FullFront, the whole front-end workflow in 2025"
+        }
+      ]
+    },
+    {
+      "position": 74,
+      "questionKey": "8uS6zkuvDC8L",
+      "setup": "A 2025 survey asked 527 research coders how they check the code that AI writes for them.",
+      "question": "What was their most common check?",
+      "correctAnswer": "Running it",
+      "wrongAnswers": [
+        "Peer review",
+        "Writing tests",
+        "Formal proofs"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-53",
+          "claim": "People who code with AI mostly check its output by running it: automated tests and review by another person are rare, and confidence in the check tracks confidence in the tool and in oneself, not the strategy used",
+          "grade": "moderate",
+          "boundary": "527 accounts from a 2025 survey of researchers who write code, with a 2025 grey literature review of skipped testing. Tools of 2025, models not named"
+        }
+      ]
+    },
+    {
+      "position": 76,
+      "questionKey": "YFlYKs6tmhAF",
+      "setup": "Evidence says fixing a vibe-coded app by prompting alone is a roll of the dice.",
+      "question": "Which kind of evidence supports that finding?",
+      "correctAnswer": "Qualitative session studies",
+      "wrongAnswers": [
+        "Large controlled trials",
+        "Production telemetry",
+        "Benchmark leaderboards"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-23",
+          "claim": "Fixing a vibe-coded app by prompting alone is a roll of the dice, and debugging pulls the builder back into programming concepts and manual practice",
+          "grade": "moderate",
+          "boundary": "A 2025 grounded-theory study, a 2025 framework analysis of 8 hours of sessions, and a 2025 case of a non-programmer building a 3D simulator with Cursor. Models not named"
+        }
+      ]
+    }
+  ]
+}

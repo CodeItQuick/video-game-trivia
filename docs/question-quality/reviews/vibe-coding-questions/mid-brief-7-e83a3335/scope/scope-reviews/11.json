@@ -1,0 +1,100 @@
+{
+  "questionKey": "7wiMSTNFKgRE",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Office staff without programming experience in a company.",
+      "inEvidence": "50 learners, 36 non-major students, and the participants of a 2023 experiment.",
+      "standing": "wider",
+      "explanation": "The absence of programming knowledge agrees, but the boundary names learners and students and no employees. The question uses the finding to select staff.",
+      "suggestedFix": "Make the applicants students without programming experience who apply for a course on building tools."
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The persons build small tools with an AI chat model.",
+      "inEvidence": "Development of software with ChatGPT.",
+      "standing": "match",
+      "explanation": "ChatGPT is an AI chat model, and a small tool is an example of the software that a learner builds with it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Success at building a tool, predicted from an exercise that lists each small step of a process.",
+      "inEvidence": "\"The ability to break a task into parts predicts success when building with an LLM\".",
+      "standing": "match",
+      "explanation": "The list of small steps is a direct example of a task in parts, and success at building is the measured result. The studies used a computational thinking score, and the exercise is a practical form of that ability.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A better division into steps points to more success.",
+      "inEvidence": "The ability \"predicts success\".",
+      "standing": "match",
+      "explanation": "The question uses the ability as a predictor, in the same direction as the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "None of the applicants can program, and the other exercises show communication, AI use and product judgment.",
+      "inEvidence": "Technical expertise, \"not AI familiarity or communication skill\", predicted success in one study.",
+      "standing": "match",
+      "explanation": "Technical expertise does not separate these applicants, because all of them lack programming experience. The boundary also speaks against the exercises with the email and the AI chat.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which exercise tells you the most about who will succeed\".",
+      "inEvidence": "Grade moderate, with small studies and one that its authors call limited.",
+      "standing": "match",
+      "explanation": "The question compares four exercises and does not say that the best one identifies each successful person.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2023 experiment with ChatGPT\", \"a 2024 quasi-experiment with 50 learners\" and \"a 2025 study of 36 non-major students\" in which expertise \"predicted success\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The exercise \"tells you\" who will succeed.",
+      "inEvidence": "A score that \"predicted\" who could develop software.",
+      "severity": "none",
+      "explanation": "The question uses a predictor and does not say that practice with steps produces success.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The selection of five persons from twenty.",
+      "inEvidence": "A prediction across small groups.",
+      "severity": "none",
+      "explanation": "\"Tells you the most\" is a comparison of information. It gives no certain result for one applicant.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The best of four predictors of success.",
+      "inEvidence": "The ability predicts success, grade moderate.",
+      "severity": "none",
+      "explanation": "The question does not say that a person with a good list always succeeds.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question explains no failure of a system.",
+      "inEvidence": "Studies of people who build with ChatGPT.",
+      "severity": "none",
+      "explanation": "The question selects people and uses no benchmark or corpus score.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Office staff and any AI chat model.",
+      "inEvidence": "Learners and students, with ChatGPT of 2023 and 2024 in two of the studies.",
+      "severity": "minor",
+      "explanation": "The result moves from students and one product to staff and all chat models. A player who knows the exact groups would still prefer the step list to the other three exercises.",
+      "suggestedFix": "Use students as the applicants, or say in the question that the evidence comes from studies of learners."
+    }
+  ]
+}

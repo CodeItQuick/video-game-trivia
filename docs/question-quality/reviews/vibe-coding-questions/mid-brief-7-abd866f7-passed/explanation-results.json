@@ -1,0 +1,321 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "results": [
+    {
+      "position": 24,
+      "questionKey": "FdIKcV5wf3fn",
+      "explanationKey": "My84UkQml65B",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "e",
+      "failures": [
+        {
+          "check": "separates-inference",
+          "reason": "\"Repeated rounds of AI repairs do not reliably improve code\" is a general statement of fact between the study results and the advice. The evidence covers the uncertain result of a prompt and the return to manual work, and it says nothing about code quality after repeated rounds.",
+          "suggestedFix": "Limit the clause to the scenario, for example that three faults that went away do not show that the code is in a better state."
+        }
+      ]
+    },
+    {
+      "position": 35,
+      "questionKey": "m57alUXSFMs2",
+      "explanationKey": "NvCBJjzOKDwV",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "b",
+      "failures": [
+        {
+          "check": "separates-inference",
+          "reason": "\"But an easy check is still a step that most beginners omit\" reads as a result of the two studies. The evidence says that novices rarely verify, and it does not report a case where the check was easy. That step is the conclusion of the author.",
+          "suggestedFix": "Mark the sentence as a conclusion, for example with \"So we expect that most beginners also omit an easy check\"."
+        }
+      ]
+    },
+    {
+      "position": 39,
+      "questionKey": "TF9V8EudAyze",
+      "explanationKey": "i4KKZxMIutUU",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "a",
+      "failures": [
+        {
+          "check": "answers-distractor",
+          "reason": "The reply to the suspicion about strong students is \"But each student used both repairs each week\". This does not exclude it: strong students can use both and still use the edit more often. The player who picked that answer gets no valid reason.",
+          "suggestedFix": "Say that the setup names two kinds of faults but reports no difference between strong and weak students. Or let the setup say that each student used the two repairs equally often."
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "questionKey": "ysnk/aS+NnP/",
+      "explanationKey": "DYY3KC+fbkmZ",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 15,
+      "questionKey": "CNuzZit5j4Eq",
+      "explanationKey": "yyOhs+9XL4pv",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 18,
+      "questionKey": "YyO+/UwGi3aB",
+      "explanationKey": "CjnBOAV6UdsP",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 23,
+      "questionKey": "Jy3XjzMHfu+1",
+      "explanationKey": "/3WZJcX9meMk",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 24,
+      "questionKey": "FdIKcV5wf3fn",
+      "explanationKey": "cpUhoZ0xsLE0",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 26,
+      "questionKey": "fdKK3cK7N7Wx",
+      "explanationKey": "4673ujUDzikv",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 27,
+      "questionKey": "2shC02y2rIIN",
+      "explanationKey": "E0tnYWXJ6r4g",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 28,
+      "questionKey": "MBrLOquev8pM",
+      "explanationKey": "qAG47FNlB3rX",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 29,
+      "questionKey": "T18jTFlkfuPe",
+      "explanationKey": "1B2JAs8dTw1g",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 30,
+      "questionKey": "4IwtauD8BrlL",
+      "explanationKey": "njhWqUXz62zM",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 31,
+      "questionKey": "DeOKoHiO+P7O",
+      "explanationKey": "b3WDPxrLEzG0",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 35,
+      "questionKey": "m57alUXSFMs2",
+      "explanationKey": "9eYqye8nSf1T",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 37,
+      "questionKey": "tO0iD5i+kI22",
+      "explanationKey": "cWvIYdf2epfW",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 38,
+      "questionKey": "qyaF2mNiQ7RU",
+      "explanationKey": "lehKgnZeEG9H",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 39,
+      "questionKey": "TF9V8EudAyze",
+      "explanationKey": "mhTrkz+9THby",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 42,
+      "questionKey": "+dlYnr0MbuFE",
+      "explanationKey": "igmIvbLXC86w",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 50,
+      "questionKey": "jbjqC+izK27s",
+      "explanationKey": "XD+Mvvqay0Vy",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 57,
+      "questionKey": "PV7JC5oWC71P",
+      "explanationKey": "dcMCym92fuSX",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 64,
+      "questionKey": "dwmhgaKBLMXq",
+      "explanationKey": "uSf91kTfCaDS",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 65,
+      "questionKey": "mFKzq0QnC471",
+      "explanationKey": "2zPYYTrj//zp",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 69,
+      "questionKey": "U6k5RKlv/vFa",
+      "explanationKey": "NBYRPZ3Rdpy+",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 73,
+      "questionKey": "pNWANTIU0ASN",
+      "explanationKey": "TLvra6/EfUro",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 76,
+      "questionKey": "5HA3gwXS69Ft",
+      "explanationKey": "GEZqrlmlRMNK",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 77,
+      "questionKey": "6ZgQ3WrzzeI4",
+      "explanationKey": "5NUtN5gf3HKz",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 85,
+      "questionKey": "Qczz8owrIni9",
+      "explanationKey": "7Lj76edK5/CL",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 94,
+      "questionKey": "/lI7aTplr+8l",
+      "explanationKey": "6UZBa64varuJ",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 95,
+      "questionKey": "OvQu83dbQ+Pg",
+      "explanationKey": "4DyBzkmM8d8C",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 97,
+      "questionKey": "9fGUeW029N7i",
+      "explanationKey": "Pm04/SLDNIYN",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 99,
+      "questionKey": "oTj6HuHrj6Bo",
+      "explanationKey": "tgtUWegsv0k+",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 100,
+      "questionKey": "nJPP1PtyzaDs",
+      "explanationKey": "jXyElpPloUL8",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    }
+  ]
+}

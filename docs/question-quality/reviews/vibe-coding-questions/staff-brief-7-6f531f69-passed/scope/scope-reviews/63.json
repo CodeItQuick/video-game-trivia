@@ -1,0 +1,100 @@
+{
+  "questionKey": "H717HRqUeQCK",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "People who vibe code and who report on their own apps.",
+      "inEvidence": "\"Vibe coders themselves\", in practitioner accounts and a review of 47 sources.",
+      "standing": "match",
+      "explanation": "\"First-hand accounts from people who vibe code\" is the same kind of source as the practitioner accounts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Builders judge their result after a fast build.",
+      "inEvidence": "Builders who were motivated by speed judge what they built.",
+      "standing": "match",
+      "explanation": "In both, the builder looks back at an app that was made fast.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Accounts hold opinions about reliability, and a statement about failures needs failure counts of both kinds of app.",
+      "inEvidence": "\"Self-report, not measurement\".",
+      "standing": "match",
+      "explanation": "The correct answer asks for the measurement and the comparison group that the boundary says are absent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Most accounts say fast, but unreliable and hard to change.",
+      "inEvidence": "\"fast but flawed\", with \"reliability and maintainability concerns\".",
+      "standing": "match",
+      "explanation": "The three judgments in the setup agree with the claim one by one.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The conclusion of the manager is not yet tested by the accounts.",
+      "inEvidence": "Grey literature and self-report to October 2025.",
+      "standing": "match",
+      "explanation": "The question makes the main limit of the evidence its lesson.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "It leaves open if vibe-coded apps fail more often.",
+      "inEvidence": "Moderate grade for what builders report.",
+      "standing": "match",
+      "explanation": "\"Which extra data tests the conclusion\" does not accept or reject the conclusion.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Practitioner accounts from 2025 in a grey literature review, and a multivocal review of 47 sources\" and \"Self-report, not measurement\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The manager compares failure rates, and the question asks for a test.",
+      "inEvidence": "Reported concerns without a comparison.",
+      "severity": "none",
+      "explanation": "The question does not say that vibe coding causes failures.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Statements about 500 accounts and about kinds of app.",
+      "inEvidence": "Most vibe coders in the reviewed sources.",
+      "severity": "none",
+      "explanation": "No single app or builder gets a verdict.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Most of them say\" that the app was unreliable.",
+      "inEvidence": "\"mostly judge the result fast but flawed\".",
+      "severity": "none",
+      "explanation": "\"Most\" keeps the frequency of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of an app is explained.",
+      "inEvidence": "A review of accounts.",
+      "severity": "none",
+      "explanation": "The question is about the data for a comparison.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The step from accounts to all vibe-coded apps is made by the manager, and the question asks for its test.",
+      "inEvidence": "Self-reports of practitioners.",
+      "severity": "none",
+      "explanation": "The question treats the wide statement as unproven.",
+      "suggestedFix": ""
+    }
+  ]
+}

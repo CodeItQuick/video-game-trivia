@@ -1,0 +1,13 @@
+{
+  "questionKey": "2YDPutX6yVQi",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives lead to a forecast for a popular framework with many conventions, and both make the conventions the deciding factor. The blind one describes the method, and the written one describes the result.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind review says that no knowledge is necessary. The passes of 28, 25 and 15 separate popularity from conventions, so a comparison of the numbers gives 'It is too high, because models fail more in frameworks with many conventions'. The expected knowledge, 'what a web framework is', is also too weak to decide an answer.",
+      "suggestedFix": "Remove framework C and its 15 passes, and describe D as a framework with many conventions. The player must then know the effect of conventions on generated code. Name that effect in the required knowledge."
+    }
+  ]
+}

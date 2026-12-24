@@ -1,0 +1,100 @@
+{
+  "questionKey": "SrgvG8zp2c2G",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A beginner who reads a short function.",
+      "inEvidence": "Beginning programmers: 32 CS1 students.",
+      "standing": "match",
+      "explanation": "A CS1 student is a beginner, and the question makes no claim about experienced developers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The beginner explains code from an AI tool. The same code from a classmate is an extra comparison.",
+      "inEvidence": "Students explained what LLM-generated code does. The boundary names no comparison with code from people.",
+      "standing": "match",
+      "explanation": "The mistake occurs in the studied situation: a beginner reads AI code that the beginner did not write. The classmate episode is a scenario detail that rules out a lack of skill, and the finding still applies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The beginner says the wrong thing about what the function does.",
+      "inEvidence": "Comprehension: students understood the code in 32.5 percent of task instances.",
+      "standing": "match",
+      "explanation": "A wrong statement of what a function returns is a failure of comprehension.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Less careful checks of AI code lead to the mistake.",
+      "inEvidence": "Automation bias is among the causes of poor comprehension.",
+      "standing": "match",
+      "explanation": "The answer describes automation bias in plain words, and the claim lists it as a cause of the misunderstanding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One small function and one beginner.",
+      "inEvidence": "160 task instances with 32 students, and only code that the reader did not write.",
+      "standing": "match",
+      "explanation": "The function comes from the AI tool and not from the beginner, so the question respects the limit on whose code is read.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"the most likely cause\"",
+      "inEvidence": "Automation bias is one of several causes.",
+      "standing": "match",
+      "explanation": "The claim does not rank the causes. The setup does it for this case: the beginner saw the same fault in the same lines from a classmate, so the other three options do not fit.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"understood what LLM-generated code does in only 32.5 percent of task instances\" and \"32 CS1 students on 160 task instances\". No assigned condition is named."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Less careful checks caused the mistake.",
+      "inEvidence": "\"with automation bias among the causes\"",
+      "severity": "none",
+      "explanation": "The claim itself names automation bias as a cause, so the question adds no causal step of its own.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The cause for one beginner.",
+      "inEvidence": "A cause found across 32 students.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely cause and gives the comparison that makes this cause fit the person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"most likely\"",
+      "inEvidence": "Failure in most task instances, for several reasons.",
+      "severity": "none",
+      "explanation": "The question does not say that beginners always misread AI code.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The error of a person is explained.",
+      "inEvidence": "A study of people, not a benchmark of systems.",
+      "severity": "none",
+      "explanation": "The 32.5 percent figure is not used to explain the mistake. The explanation rests on the contrast between the two readings.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"The beginner\" and \"an AI tool\".",
+      "inEvidence": "CS1 students and LLM-generated code.",
+      "severity": "none",
+      "explanation": "The question keeps to a beginner and does not extend the result to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

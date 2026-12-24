@@ -1,0 +1,100 @@
+{
+  "questionKey": "E1Orm1xLGed7",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a first programming course.",
+      "inEvidence": "917 introductory students.",
+      "standing": "match",
+      "explanation": "The question names the same type of learner as the study and does not move to professionals.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Students write prompts, an AI model writes the code, and they can change the prompt or the code after a wrong result.",
+      "inEvidence": "A \"prompt-centered course with injected bugs\", where learners edited the code or refined the prompt.",
+      "standing": "match",
+      "explanation": "The prompt box and the code editor give the two reactions that the study compared. The task with the average is one example.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The group mostly edited the code, and many passed at the next attempt.",
+      "inEvidence": "Learners \"edit the code directly and succeed more often next attempt\".",
+      "standing": "match",
+      "explanation": "Both the reaction and the success at the next attempt are the measures of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "From the direct edits, the player goes back to a bug in the code under a correct prompt.",
+      "inEvidence": "A runnable bug goes with code edits, and a fault from the prompt goes with prompt changes.",
+      "standing": "match",
+      "explanation": "The question reads the link backward, but it asks only what is \"most likely\". Of the options, only the program that skips the last number has a fault that the prompt did not cause.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The scenario stays in a course where prompts are the main work.",
+      "inEvidence": "One 2026 course, with models that are not named.",
+      "standing": "match",
+      "explanation": "The setup repeats the course situation, and the unnamed model does not affect the choice between the options.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which wrong program did this group most likely have?\"",
+      "inEvidence": "Moderate grade, and learners \"tend to\" edit the code.",
+      "standing": "match",
+      "explanation": "\"Most likely\" and \"mostly\" keep the tendency of the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"Injected bugs\" are a condition that the researchers set, and the \"2,636 sessions\" also contain wrong programs that the students' own prompts caused"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The type of fault goes together with the reaction of the students.",
+      "inEvidence": "Prompt faults \"lead\" learners to refine the prompt, and learners who meet a runnable bug tend to edit the code.",
+      "severity": "none",
+      "explanation": "The question asks for a likely match between behavior and fault, and the claim uses words that are at least as strong.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One group of students had a certain type of fault.",
+      "inEvidence": "Tendencies over 917 students.",
+      "severity": "none",
+      "explanation": "The question is about a group and uses \"most likely\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The group \"mostly\" edited the code, and \"many\" passed.",
+      "inEvidence": "Learners \"tend to\" edit and succeed \"more often\".",
+      "severity": "none",
+      "explanation": "The quantity words agree with a tendency and leave room for other reactions.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player selects the wrong program that best fits the behavior.",
+      "inEvidence": "Session data about reactions to two types of fault.",
+      "severity": "none",
+      "explanation": "The answer is what the evidence makes most likely, and it does not explain why the model made the error.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students in an introductory course.",
+      "inEvidence": "Introductory students in one course.",
+      "severity": "none",
+      "explanation": "The result for students is used only for students.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "7Jk3vzcNLWCu",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to separate a failed check, which rules a query out, from a passed check on a small sample, which leaves the query open. The text tests this with query A and query B. The written type fits, because the player says what a check on known data does and does not show; evidence-interpretation also fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says that the manager writes \"the correct list\" and that query A \"returns a different list\", so general logic gives \"Query A is wrong\". Caution about ten orders then gives \"query B needs a check on other orders\".",
+      "suggestedFix": "Name in the setup what the ten orders contain, such as only orders with one payment, and let the answers name the kind of order on which query B can still be wrong. The player then needs the knowledge that a query can be right for some rows and wrong for others."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "d5FYMD3G7phy",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that structural rules lower the share of behavior tests that an agent-built backend passes. The reviewer adds the data access cause, which the marked answer also contains. The question gives a start rate and a change and asks for the new rate, so prediction fits. The player needs to know how agents handle a mapper and what an API test can see.",
+  "flags": []
+}

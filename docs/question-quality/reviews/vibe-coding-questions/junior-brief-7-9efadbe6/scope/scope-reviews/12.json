@@ -1,0 +1,100 @@
+{
+  "questionKey": "HmHYc+39g5J/",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A student who can write the program without help.",
+      "inEvidence": "120 beginning coders and more than 900 CS1 students, 'programming students, not non-programmers'.",
+      "standing": "match",
+      "explanation": "The student is a programming student, as the boundary requires.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The student asks an AI model in one sentence for a program that the student already wrote.",
+      "inEvidence": "Students write prompts 'for problems at their own skill level', for 'a program that they could write'.",
+      "standing": "match",
+      "explanation": "The student's own program passes every test, which shows that the problem is at the student's level.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The prompt leaves out a rule, and the generated program fails a test.",
+      "inEvidence": "'The most common failure ... was leaving out key details' in prompts.",
+      "standing": "match",
+      "explanation": "The rule for equal names is a key detail, and the quoted prompt shows that it is absent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The missing detail in the prompt leads to the wrong program.",
+      "inEvidence": "Missing details are a failure of the prompts that beginners write.",
+      "standing": "match",
+      "explanation": "Both go from an incomplete description to a prompt that does not work.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Offers inexact programming terms as a wrong answer, and names no model.",
+      "inEvidence": "The vocabulary barrier belongs to non-programmers. The models were a code model of 2023 and GPT-4o mini.",
+      "standing": "match",
+      "explanation": "The question keeps the vocabulary barrier away from the student, as the boundary does. The missing rule is visible in the prompt, so the model version does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'The most likely reason'.",
+      "inEvidence": "Moderate grade, 'the most common failure'.",
+      "standing": "match",
+      "explanation": "The most common failure is a fair basis for the most likely reason, and the case details point to it also.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "'A 2024 controlled study with a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The missing rule is the likely reason for the failed test.",
+      "inEvidence": "Missing details are named as a failure of the prompts.",
+      "severity": "none",
+      "explanation": "The failed case, 'Ana' and 'ana', is exactly the point that the prompt leaves open, so the reason rests on the case and on the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Explains the prompt of one student.",
+      "inEvidence": "The most common failure across more than 900 students.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely reason, which is how a frequent result applies to one person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Most likely'.",
+      "inEvidence": "'Most common'.",
+      "severity": "none",
+      "explanation": "The two expressions have equal strength.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Asks why one AI version failed one test.",
+      "inEvidence": "A frequency of prompt failures across students and problems.",
+      "severity": "none",
+      "explanation": "The setup shows the prompt and the failed case, and the question asks only for the most likely reason.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'An AI model', used by a student.",
+      "inEvidence": "Students with two models.",
+      "severity": "none",
+      "explanation": "The question stays with students. The lesson is about what the prompt omits and not about the ability of all models.",
+      "suggestedFix": ""
+    }
+  ]
+}

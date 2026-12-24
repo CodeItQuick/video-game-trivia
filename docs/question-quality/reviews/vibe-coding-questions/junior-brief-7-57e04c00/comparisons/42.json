@@ -1,0 +1,7 @@
+{
+  "questionKey": "Xgl8a+HsssRs",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives predict that beginners mostly make small local corrections to generated code. The question asks for the most frequent manual change under stated conditions, which is a prediction. It does not need a remembered number, and the design of the editor depends on the answer, so it is not research trivia.",
+  "flags": []
+}

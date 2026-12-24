@@ -1,0 +1,47 @@
+{
+  "questionKey": "hTViTu6PWKP2",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A fresh clone on the same laptop starts with the written steps. Which reason for a failure on the customer's new laptop does that successful test not reveal?",
+  "inferredObjective": "The player knows that a fresh clone isolates the project files but not the software that is installed on the machine.",
+  "givenInformation": [
+    "The agent built the app on your laptop and installed what it needed.",
+    "You cloned the project into a new folder on the same laptop.",
+    "You followed the written start steps and the app started.",
+    "The customer uses a new laptop."
+  ],
+  "explanationOnly": [
+    "A container or a clean virtual machine removes the shared machine state."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A database server that the agent installed lives on the laptop, not in the folder. The clone still finds it, so the app starts and the missing line in the steps stays invisible.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The test ran on the laptop on which the agent installed software.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A database server is installed for the machine and is available from every folder.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The start command in answer B starts the app itself, not a background service that already runs on the laptop.", "kind": "missing", "changesAnswer": true, "resolvedBy": "Words in answer B that say what the command starts." }
+  ],
+  "otherReadings": [
+    { "reading": "The omitted start command of answer B starts a service, such as the database, that still runs on the laptop from the agent's session.", "answer": "B", "removedByText": false, "resolvedBy": "Answer B must say that the command starts the app itself." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A syntax error can depend on the runtime version, so an older runtime on the new laptop can reject code that your laptop accepts.", "assumptions": ["The customer has a different runtime version"], "contradictsScenario": false, "standing": "edge-case", "reason": "An ordinary syntax error stops the start on your laptop too, and the app started. Only a version difference that the text does not suggest saves this answer.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The agent can have started a background service with a command that it never wrote down. The service still runs, so your test passes and the customer's start fails.", "assumptions": ["The command belongs to a service and not to the app", "The service still runs during the test"], "contradictsScenario": false, "standing": "edge-case", "reason": "The plain reading is the command that starts the app, and following the steps exposes that omission. The service reading makes the answer correct, and the text does not exclude it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The agent can forget to commit a file, and the customer then lacks it.", "assumptions": ["The new folder somehow contains the file"], "contradictsScenario": true, "standing": "wrong", "reason": "A clone holds only committed files, so the start in the new folder shows that the start file is there.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The agent installed the server on this laptop. The clone uses it silently, and nobody sees that the steps do not mention it.", "assumptions": ["The app needs the server at the start"], "contradictsScenario": false, "standing": "defensible", "reason": "The machine is the one thing that the test did not change, and the server is part of the machine.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["A start command that the written steps leave out"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "one-defensible-answer",
+      "severity": "major",
+      "explanation": "\"A start command that the written steps leave out\" does not say what the command starts. If it starts a background service that still runs on your laptop, the test hides the omission in the same way as in answer D, and answer B is also correct.",
+      "recommendation": "Say in answer B that the command starts the app itself."
+    }
+  ],
+  "verdict": "reword"
+}

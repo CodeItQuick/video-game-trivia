@@ -1,0 +1,101 @@
+{
+  "questionKey": "nuX/t4cPg3LF",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A site from an AI builder works when a person clicks through it, but nobody tested it for people with disabilities. What will an accessibility check probably show?",
+  "inferredObjective": "The player knows that a functional click test does not show accessibility, and that generated markup often has accessibility faults.",
+  "givenInformation": [
+    "An AI website builder made the public site.",
+    "The colleague changed some colors by hand.",
+    "Each link and each form works when the colleague uses it.",
+    "Nobody checked the site for use by people with disabilities."
+  ],
+  "explanationOnly": [
+    "The site is public."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Generated pages often have missing labels, wrong heading order or clickable elements without a role. A mouse test does not find these faults, so a control can work and still be unusable with a screen reader.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Output of AI website builders usually contains accessibility faults.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The click test used a mouse and a normal browser, not assistive technology.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The manual color changes are the only untested part, so only they can have faults.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup says that nobody checked if people with disabilities can use the site, which covers the generated parts too."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Low contrast is a very common accessibility fault, and a manual color change can break a palette that the builder selected with care.",
+      "assumptions": [
+        "The builder tested its generated parts for accessibility."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The word \"alone\" needs a tested remainder. The setup says that nobody checked the site, and builders commonly produce faults outside the colors.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A button that reacts to a click can have no name or role for a screen reader. The click test cannot show this, and generated markup often has the fault.",
+      "assumptions": [
+        "Generated markup often has accessibility faults."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that separates working controls from accessible controls, and it agrees with common audit results.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "All links and forms operate, so the main structure of the page is sound.",
+      "assumptions": [
+        "A control that works in a browser also works with assistive technology."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A function test with a mouse does not measure labels, contrast, focus order or keyboard use.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Builders advertise standard HTML output, and standard elements have built-in accessibility.",
+      "assumptions": [
+        "The builder follows the accessibility standards in full."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Nothing in the setup supports this claim, and valid markup can still have missing alternative text or labels. The manual colors are also outside the control of the builder.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "Only answer B names people with a disability (\"screen reader users\"), and the setup ends with \"Nobody checked if people with disabilities can use the site\". A reader without software knowledge can match the two.",
+      "recommendation": "Name an accessibility subject in one wrong answer also, for example contrast for people with low vision in answer A."
+    }
+  ],
+  "verdict": "keep"
+}

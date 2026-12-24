@@ -1,0 +1,100 @@
+{
+  "questionKey": "tO0iD5i+kI22",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Database experts and sales staff without database knowledge.",
+      "inEvidence": "Users of different expertise, with 'no significant gap by expertise'.",
+      "standing": "match",
+      "explanation": "The question compares two levels of database expertise, which is the comparison in the claim. The job in sales is a detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The tool explains each query as steps in everyday words, and a user can open and correct each step.",
+      "inEvidence": "Interactive step-by-step explanations in SQLucid, and editable step explanations in a 2023 study.",
+      "standing": "match",
+      "explanation": "The setup describes the same kind of interactive explanation, and it limits the result to 'this tool'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of wrong queries that each group finds.",
+      "inEvidence": "The accuracy of users with generated queries, described as 'how many errors non-experts catch'.",
+      "standing": "match",
+      "explanation": "The claim itself reads its accuracy as errors caught.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The groups come out about equal, because both can examine the steps.",
+      "inEvidence": "The way a query is shown decides how many errors users catch, with no significant gap by expertise.",
+      "standing": "match",
+      "explanation": "Both give the explanation in steps as the thing that matters, and neither gives an advantage to a group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One tool with the features of the studied prototype.",
+      "inEvidence": "Research prototypes with text-to-SQL models of 2024, and small studies.",
+      "standing": "match",
+      "explanation": "The features that carry the result are all in the setup, so a player does not learn that expertise never matters for other tools.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'How will the two groups most likely compare', with 'a similar share'.",
+      "inEvidence": "'No significant gap by expertise', at a moderate grade.",
+      "standing": "match",
+      "explanation": "No significant gap is not proof of equality. 'Most likely' and 'similar' keep the answer below such a proof.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "'accuracy rose from 48 to 85 percent, against 56 and 67 percent for two earlier correction methods' in 'a 2024 user study': the researchers compared set conditions"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The shares are similar 'because both can examine the steps'.",
+      "inEvidence": "The comparison of methods supports that the way a query is shown decides the errors caught.",
+      "severity": "none",
+      "explanation": "The reason in the answer is the condition that the user study varied, and the claim uses the word 'decides'.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A comparison of two groups.",
+      "inEvidence": "A comparison by expertise.",
+      "severity": "none",
+      "explanation": "The question asks about groups and what is most likely, not about one user.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "A similar share is the most likely result.",
+      "inEvidence": "No significant gap in the study.",
+      "severity": "none",
+      "explanation": "The question asks for an expectation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question does not ask why a query is wrong.",
+      "inEvidence": "Accuracy of users across queries.",
+      "severity": "none",
+      "explanation": "No single failure of a system is explained.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Staff of a company use a tool with interactive steps.",
+      "inEvidence": "Users of the research prototype SQLucid.",
+      "severity": "none",
+      "explanation": "The scenario copies the features of the prototype and speaks only of 'this tool', so the result does not spread to every query tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

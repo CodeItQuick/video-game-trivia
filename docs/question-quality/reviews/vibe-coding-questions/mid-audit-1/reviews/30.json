@@ -1,0 +1,95 @@
+{
+  "questionKey": "9XuZWgmdWg6c",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Experienced developers work with coding agents. The question asks where their experience comes into that work.",
+  "inferredObjective": "The player knows that experts keep control of an agent: they plan, direct and check its work, and do not hand over the decisions.",
+  "givenInformation": [
+    "The developers are experienced.",
+    "They use coding agents in their work.",
+    "They were observed and surveyed in 2025."
+  ],
+  "explanationOnly": [
+    "The year",
+    "The method of observation and survey"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Knowledge of design and quality lets a developer set the plan, limit the task and correct the output of an agent. This is direction of the agent.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Steering includes the plan, the constraints and the check of the output.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "An expert recognizes low-risk changes and can accept them without a full review.",
+      "assumptions": [
+        "Most changes of the agent are low-risk."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Experience makes a developer more careful with generated code in production, and review is where that experience has value.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "An expert knows the right terms and can state a precise task in less time.",
+      "assumptions": [
+        "Prompt speed limits the work."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Speed of writing is a side effect. The quality of the direction decides the result.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The developer decides what the agent does, in which order and within which limits, and corrects it when it drifts.",
+      "assumptions": [
+        "The developers stay responsible for the code."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the use of agents that needs experience in software design and quality.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "An expert knows which tasks an agent does badly and keeps those tasks away from it.",
+      "assumptions": [
+        "The answer means some tasks and not agents in general."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that these developers use agents in their work.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Avoiding agents\" contradicts \"use coding agents in their work\", and \"Skipping reviews\" is an obvious bad practice that nobody calls a use of expertise. Only \"Writing prompts faster\" is a believable wrong choice.",
+      "recommendation": "Replace A and D with believable uses of expertise, such as a rewrite of the output by hand or the choice of the best model for each task."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"Were observed and surveyed in 2025\" describes the research method, and no answer depends on it.",
+      "recommendation": "Move the method and the year to the explanation, and give a concrete task that the developers hand to an agent."
+    }
+  ],
+  "verdict": "reword"
+}

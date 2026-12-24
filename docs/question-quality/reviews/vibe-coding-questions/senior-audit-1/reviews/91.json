@@ -1,0 +1,122 @@
+{
+  "questionKey": "TGsf/W80R1i6",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "By how many percentage points did the accuracy of non-experts improve when they checked generated database queries with the step-by-step explanations of SQLucid?",
+  "inferredObjective": "The player recalls the size of the accuracy gain that one 2024 study reported for one tool.",
+  "givenInformation": [
+    "The year is 2024.",
+    "Non-experts checked generated database queries.",
+    "The tool SQLucid gave interactive step-by-step explanations.",
+    "Accuracy rose."
+  ],
+  "explanationOnly": [
+    "The tool name SQLucid",
+    "The year 2024"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A paper that reports a tool as a success usually shows a clear gain, so 2 points is too small. A gain of 90 points needs a baseline near zero. Between 10 and 40, I pick 40 because non-experts start low on SQL.",
+  "confidence": 0.65,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The comparison is with an interface that gives non-experts little help, so the baseline accuracy is low.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The baseline condition and its accuracy"
+    },
+    {
+      "text": "Accuracy means the share of query tasks that the participants completed correctly.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The definition of the accuracy measure in the study"
+    },
+    {
+      "text": "Non-experts have difficulty with raw SQL.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The gain is measured against a strong existing tool that already explains queries.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "The name or the type of the baseline tool"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Non-experts cannot read SQL at all, so an explanation takes them from almost no correct checks to almost all.",
+      "assumptions": ["The baseline accuracy is below 10 percent."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A baseline near zero is not realistic, because participants can also check the result rows of a query.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Most explanation tools give moderate gains, and participants can already judge many queries from their output.",
+      "assumptions": ["The baseline is a capable interface."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The text gives no baseline, and a gain of 10 points agrees with every stated fact.",
+      "resolvedBy": "The baseline condition and its accuracy"
+    },
+    {
+      "answer": "C",
+      "argument": "Non-experts cannot check SQL without help, so step-by-step explanations remove the main obstacle and the gain is large.",
+      "assumptions": ["The baseline gives little help."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "A large gain from a low start agrees with the stated facts and with the known difficulty of SQL for non-experts.",
+      "resolvedBy": "The baseline condition and its accuracy"
+    },
+    {
+      "answer": "D",
+      "argument": "People often trust generated output and skip explanations, so the measured change can be very small.",
+      "assumptions": ["Participants ignored most of the explanations."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The question says that accuracy rose, and a small study cannot show a change of 2 points reliably.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "rise",
+      "decidedBy": "The accuracy with SQLucid compared with the accuracy in a baseline condition",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The baseline condition of the study"
+    }
+  ],
+  "secondReadWords": ["their accuracy"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "A gain of 10 points and a gain of 40 points both agree with the setup. A person who knows SQL tools well cannot separate them without the paper.",
+      "recommendation": "Replace the question with one about what step-by-step explanations let a non-expert check in a generated query."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "\"How far did their accuracy rise\" gives no baseline and does not define accuracy. The size of the gain depends on both.",
+      "recommendation": "If the number stays, state the baseline interface, its accuracy and the measure."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for one reported number. No decision at work changes between 10 and 40 points.",
+      "recommendation": "Ask for the decision that the result supports, and move the number to the explanation."
+    }
+  ],
+  "verdict": "replace"
+}

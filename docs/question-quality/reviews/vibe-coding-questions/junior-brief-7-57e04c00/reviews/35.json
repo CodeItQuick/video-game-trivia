@@ -1,0 +1,93 @@
+{
+  "questionKey": "FZxFr9bMHUzI",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A model rebuilt a static page from a screenshot. With one check available, which check catches the faults that occur most in such generated pages?",
+  "inferredObjective": "The player knows that screenshot-to-code output mostly fails by missing or misplaced visual elements, and picks a visual comparison over a text, syntax or self-review check.",
+  "givenInformation": [
+    "An AI model turns a screenshot of a web page into code.",
+    "The page is static and has no buttons or forms.",
+    "There is time for one check."
+  ],
+  "explanationOnly": [
+    "Measurements of screenshot-to-code models that show missing elements and wrong layout as the frequent faults."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Models that copy a screenshot tend to omit elements or place them wrongly, while the text is mostly right and the HTML mostly renders. An element by element comparison finds these faults.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Missing or misplaced elements are more frequent than wrong text or invalid HTML in generated pages.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The page has no interactive behavior to test.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The page exists to give information, so wrong or missing text does the most harm, and text is quick to compare.",
+      "assumptions": ["Text faults are the most frequent faults."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Current models copy text well. A text check also overlooks absent images, wrong positions and wrong sizes, and the question asks for frequency and not harm.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The screenshot is the specification. A walk through each visible element finds what the model left out or put in the wrong place, and it includes the text.",
+      "assumptions": ["Omitted and misplaced elements are the frequent faults."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It covers the frequent fault type and also the content that answer A covers.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A validator is fast and objective, and generated markup can hold unclosed or wrongly nested tags.",
+      "assumptions": ["Markup errors are the frequent faults."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A page can be valid HTML and still lack half of the design. The validator never sees the screenshot.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The model can review its own output quickly and sometimes names a real omission.",
+      "assumptions": ["The model recognizes what it missed."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A model that overlooked an element often overlooks it again, and the request is about code errors and not about the match with the picture.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "most common",
+      "decidedBy": "The frequency of each fault type in pages generated from screenshots.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "\"Each visible element\" includes \"the text on the page\", so answer B contains answer A. A reader without knowledge of the frequent faults can choose B because it covers more.",
+      "recommendation": "Narrow B to the fault type, for example the presence and position of the page elements, so that it does not include the text check."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,107 @@
+{
+  "questionKey": "lRuiAmsc1/Wk",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "How many participants did each of four studies about visible steps in AI data analysis have?",
+  "inferredObjective": "The player knows that this evidence comes from small laboratory studies.",
+  "givenInformation": [
+    "There were four studies between 2023 and 2025.",
+    "Visible steps made errors in AI data analysis easier to find.",
+    "Each study had a group of one approximate size."
+  ],
+  "explanationOnly": [
+    "The dates 2023 to 2025",
+    "The number of studies"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Studies of a new interface for data analysis are usually supervised laboratory sessions with 10 to 25 people. The other sizes are typical of surveys or online experiments.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The four studies are supervised user studies of a tool, not surveys or online experiments.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The type of the studies"
+    },
+    {
+      "text": "Laboratory studies of interfaces usually have a few dozen participants or fewer.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The studies are online experiments with recruited crowd workers.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "A statement that the participants worked in observed sessions"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "An online experiment with several conditions needs hundreds of people to show a difference in the errors found.",
+      "assumptions": ["All four studies were large online experiments."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Four separate studies of this type with about 500 people each are not usual for data analysis tools.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Crowd platforms make a sample of 200 cheap, and error detection is easy to score online.",
+      "assumptions": ["The tasks needed no supervision and no analysis skill."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Data analysis tasks with a prototype usually need skilled participants and a session leader, so the groups stay small.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A vendor can log the behavior of thousands of users of a released product.",
+      "assumptions": ["The studies used product telemetry."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Telemetry does not show if a person found an error in an analysis, so a study of this result needs observed tasks.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Researchers who test a prototype watch each participant for an hour or more, so they recruit about 10 to 25 people.",
+      "assumptions": ["The studies were laboratory sessions."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "This size is the norm for studies of new analysis interfaces, and no stated fact points to a larger sample.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["each study's group", "visible steps"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says \"Four studies\" and does not say what type they were. An online experiment makes \"About 200\" a normal size.",
+      "recommendation": "State that the participants used a prototype in observed sessions."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for a sample size to recall. The useful skill is to decide how much trust small studies deserve, and the question does not ask for it.",
+      "recommendation": "Give the group sizes in the setup and ask what a team can conclude from the four studies."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Visible steps\" does not say whose steps they are or where they are visible.",
+      "recommendation": "Write that the AI tool showed each step of its analysis."
+    }
+  ],
+  "verdict": "replace"
+}

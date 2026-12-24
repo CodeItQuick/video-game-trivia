@@ -1,0 +1,7 @@
+{
+  "questionKey": "F5VDbjJBW8RE",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives put the person in charge of the instructions and let the model evaluate when an iterative build becomes worse. The reviewer states it as the person who holds the direction, which is a wider form of the same decision. The answers are changes to the process, so practical application fits.",
+  "flags": []
+}

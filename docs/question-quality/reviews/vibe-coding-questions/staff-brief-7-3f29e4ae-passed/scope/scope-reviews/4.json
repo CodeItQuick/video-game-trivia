@@ -1,0 +1,100 @@
+{
+  "questionKey": "QD/IujdmB/tJ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Twelve AI models that each built the same web apps.",
+      "inEvidence": "16 frontier models of 2026 in Vibe Code Bench.",
+      "standing": "match",
+      "explanation": "Both compare a set of models that generate applications. The question does not say \"frontier\", but nothing in the setup points to another type of model.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The models had the same specifications, and the build logs show what each model did.",
+      "inEvidence": "Self-testing \"during generation\" was compared across models on one benchmark.",
+      "standing": "match",
+      "explanation": "The same task for each model and behavior during the build are the conditions of the correlation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Models \"whose apps are likely to work\".",
+      "inEvidence": "End-to-end accuracy, described as \"whether a generated application works\".",
+      "standing": "match",
+      "explanation": "The question uses the measured outcome in plain words.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "More self-checks point to apps that work.",
+      "inEvidence": "A positive Pearson correlation of 0.72.",
+      "standing": "match",
+      "explanation": "More self-testing goes with higher accuracy in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The pattern is used only to select models for a test.",
+      "inEvidence": "\"Correlational\", from one benchmark, with a second source that points the same way.",
+      "standing": "match",
+      "explanation": "A selection needs a predictor and not a cause, so the correlational limit does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The selected apps are \"likely\" to work, and the team still tests them.",
+      "inEvidence": "Moderate grade and a strong but imperfect correlation.",
+      "standing": "match",
+      "explanation": "\"Likely\" fits a correlation of 0.72.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Vibe Code Bench, 16 frontier models of 2026. Correlational.\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The log pattern is a sign for the selection of models.",
+      "inEvidence": "A correlation between self-testing and accuracy.",
+      "severity": "none",
+      "explanation": "The question does not say that self-tests make the apps work, and it does not change the behavior of a model.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Four models are selected as likely to give apps that work.",
+      "inEvidence": "A relation across 16 models.",
+      "severity": "none",
+      "explanation": "The question asks for a likely result over a set of models, which is how the correlation applies.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Likely to work\".",
+      "inEvidence": "Self-testing \"predicts\" accuracy, with a correlation of 0.72.",
+      "severity": "none",
+      "explanation": "The likelihood stays a likelihood in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No app has a known failure.",
+      "inEvidence": "Differences between models over a benchmark.",
+      "severity": "none",
+      "explanation": "The question makes a forecast before the tests and explains no failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A comparison of twelve models that build web apps.",
+      "inEvidence": "A comparison of 16 models that build applications.",
+      "severity": "none",
+      "explanation": "The finding covers many models, and the question applies it to a similar comparison.",
+      "suggestedFix": ""
+    }
+  ]
+}

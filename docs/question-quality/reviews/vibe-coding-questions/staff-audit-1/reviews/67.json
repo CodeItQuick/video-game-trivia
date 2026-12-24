@@ -1,0 +1,102 @@
+{
+  "questionKey": "YNcnaoUOuM3X",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In 2024 a group of 67 non-programmers tried to make a code model produce what they wanted. Which research method was that?",
+  "inferredObjective": "The player recalls the method of one study, or infers a method from a short description.",
+  "givenInformation": [
+    "The year is 2024.",
+    "There were 67 participants.",
+    "The participants could not program.",
+    "They tried to get a code model to build what they wanted."
+  ],
+  "explanationOnly": [
+    "The year",
+    "The exact count of participants"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A small, selected group that performs a task fits a study in a controlled setting better than a survey, a benchmark or logs.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The researchers set the tasks and the conditions, and did not only observe normal use.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement of who chose the tasks and where the participants worked."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The researchers collected the prompts of 67 people who used a model for their own purposes.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "Say that the researchers assigned the same tasks to all participants."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The participants were counted, screened for a lack of programming skill and given something to do.",
+      "assumptions": ["The researchers fixed the tasks and the conditions."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It fits a small screened group with a task better than the other methods do.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Sixty-seven respondents can describe their attempts in a questionnaire.",
+      "assumptions": ["The attempts were reported and not observed."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup says that the people tried the task. It does not say that they answered questions about it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The attempts can be scored as success or failure, as in a benchmark.",
+      "assumptions": ["The people only supplied inputs for a model score."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A benchmark runs a model on fixed tasks and has no human participants.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The words 'what they wanted' suggest that the people had their own goals, so the data can be their recorded prompts.",
+      "assumptions": ["The researchers only analyzed records of use."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "A log study rarely knows that each user cannot program.",
+      "resolvedBy": "A statement of who chose the tasks."
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "A",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The text says that people 'tried to get a code model to build what they wanted'. It gives no assigned task, no condition and no comparison, so the word 'controlled' has no support.",
+      "recommendation": "State that the researchers gave every participant the same tasks under the same conditions."
+    },
+    {
+      "part": "answer A",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The question asks 'What kind of study was it?' and only 'Controlled study' contains the word 'study'.",
+      "recommendation": "Remove the word 'study' from the answer or use it in all four."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for the method label of one past study. It does not ask what the method lets a team conclude.",
+      "recommendation": "Ask about the lesson from the participants' difficulties, and put the method in the explanation."
+    }
+  ],
+  "verdict": "replace"
+}

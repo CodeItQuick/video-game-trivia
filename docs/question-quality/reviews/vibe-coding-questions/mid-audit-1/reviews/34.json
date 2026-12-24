@@ -1,0 +1,92 @@
+{
+  "questionKey": "E1Dfraqo+Nh5",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Agent-generated apps often did not start on a fresh machine. Which cause accounts for roughly half of these failures?",
+  "inferredObjective": "The player knows what to check first when a generated app does not run outside the environment where it was made.",
+  "givenInformation": [
+    "Coding agents generated the apps.",
+    "The apps failed to run in a clean environment.",
+    "One cause accounts for about half of the failures."
+  ],
+  "explanationOnly": [
+    "The year 2026"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A clean environment removes packages that were installed but not declared, so an undeclared dependency is the typical cause of a failure that appears there.",
+  "confidence": 0.55,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The study counted undeclared dependencies as the largest failure class, and not defects in the generated code.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The study and its table of failure causes."
+    },
+    {
+      "text": "A clean environment holds only what the project declares.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The failures include each app that did not run, also the apps whose code was defective in every environment.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "A statement that the apps did run in the environment of the agent, or the failure classes of the study."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Agents install packages during a session and forget to record them. The app then runs there and fails on a fresh machine.",
+      "assumptions": ["The apps ran before the move to the clean environment."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only listed cause that a clean environment itself exposes.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "As I recall, a study of dependency gaps in agent-generated projects put about half of the failures on bugs in the code, and a much smaller part on dependencies.",
+      "assumptions": ["The question uses that study, and \"faulty logic\" is its class of code bugs."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup points to the environment and not to the code. The answer becomes the best one if the source counts all code defects.",
+      "resolvedBy": "The failure classes and shares of the study."
+    },
+    {
+      "answer": "C",
+      "argument": "A small test container can run out of time during a build.",
+      "assumptions": ["The test had strict time limits."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Slow hardware delays an app and seldom stops it from a start.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A generated file that does not parse stops the app at once.",
+      "assumptions": ["The agent never ran its own code."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Current models seldom write code that does not parse, and such an error is not tied to a clean environment.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "\"Failed to run in a clean environment\" does not say whether the apps ran elsewhere first, and no source is named for \"about half\". Practice points to \"Unlisted dependencies\". I recall a study of such projects that put about half of the failures on code bugs, which points to \"Faulty logic\". A player who knows that study can answer differently from a player who reasons from practice.",
+      "recommendation": "Check the failure shares in the source. Then state in the setup whether the apps ran in the environment of the agent, and make the marked answer use the failure class of the source."
+    }
+  ],
+  "verdict": "escalate"
+}

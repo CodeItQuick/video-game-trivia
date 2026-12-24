@@ -1,0 +1,100 @@
+{
+  "questionKey": "2GjS7A953l2g",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two new AI models that built whole web apps.",
+      "inEvidence": "\"16 frontier models of 2026\" that generated applications.",
+      "standing": "match",
+      "explanation": "The question compares models, and the correlation is also across models.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Model A often runs and tests its app during the build, and model B seldom does.",
+      "inEvidence": "\"Self-testing during generation\".",
+      "standing": "match",
+      "explanation": "Tests that the model runs \"during a build\" are self-tests during generation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which model has apps that are more likely to work.",
+      "inEvidence": "\"Whether a generated application works\", measured as end-to-end accuracy.",
+      "standing": "match",
+      "explanation": "Working apps are the measured result in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "More tests go with more working apps.",
+      "inEvidence": "A positive Pearson correlation of 0.72.",
+      "standing": "match",
+      "explanation": "The two rise together in the answer and in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The self-tests serve as a sign for a first choice, before anybody checked the apps.",
+      "inEvidence": "The boundary says \"Correlational\".",
+      "standing": "match",
+      "explanation": "A correlation is enough to pick a model to try first. The question does not tell the player to add tests to improve a model.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"More likely to work\" and \"try first\".",
+      "inEvidence": "Grade moderate, correlation 0.72.",
+      "standing": "match",
+      "explanation": "The words describe a better chance and a provisional choice, which a moderate grade supports.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Vibe Code Bench, 16 frontier models of 2026. Correlational.\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "\"More tests in the build go with more working apps\".",
+      "inEvidence": "A correlation, without a proven cause.",
+      "severity": "none",
+      "explanation": "\"Go with\" states an association. The \"because\" gives the reason for the choice of the player, not the reason that the apps work.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A choice between two specific models.",
+      "inEvidence": "A trend across 16 models.",
+      "severity": "none",
+      "explanation": "The setup asks for the model that is \"more likely\" to give working apps, so the trend is not stated as certain for the pair.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Model A has the better chance.",
+      "inEvidence": "A strong but imperfect correlation of 0.72.",
+      "severity": "none",
+      "explanation": "The question speaks of likelihood and does not promise that the apps of model A work.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No app failed in the setup.",
+      "inEvidence": "Accuracy of models across benchmark tasks.",
+      "severity": "none",
+      "explanation": "The question selects a model and does not explain a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Two new models that build web apps.",
+      "inEvidence": "16 frontier models in one benchmark, with support from RepoZero for the value of self-verification.",
+      "severity": "none",
+      "explanation": "The finding is a pattern over many models, and the question applies it to two models of the same kind.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "oKwDpyFE/KLT",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective compares the agreement of the workers with \"the result of the model without them\", and the blind objective calls this the correct baseline. The text tests it: the app runs the first query, and the key is how often the experts pick that query. The player names the comparison that a shown result needs, so evidence-interpretation fits. The player must work out the baseline from the present behavior of the app, and the study number is not necessary.",
+  "flags": []
+}

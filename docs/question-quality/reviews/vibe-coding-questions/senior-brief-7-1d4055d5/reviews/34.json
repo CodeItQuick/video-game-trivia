@@ -1,0 +1,93 @@
+{
+  "questionKey": "e8KJh5Ucmvx6",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An agent works for days with no answers to its questions, and strict tests of the full behavior follow. Which of four jobs, each with a different source and size, is it best prepared to pass?",
+  "inferredObjective": "The player knows that a complete and exact specification matters more than a small code size for unattended agent work.",
+  "givenInformation": [
+    "The agent is strong and has several days.",
+    "Nobody answers its questions.",
+    "Strict tests check the complete behavior that users need.",
+    "Each job has a size and one source of requirements."
+  ],
+  "explanationOnly": [
+    "Strong agents rebuilt large programs when an exact specification or test suite existed."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "An official standard states the complete behavior in writing, so the agent does not need answers. The other sources leave behavior open, and 8,000 lines fit in several days of work.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The standard describes the behavior that the tests check.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A strong agent of 2026 can write 8,000 lines in several days.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The best basis is the job with the least code, because fewer lines give fewer errors.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the tests cover the complete behavior and that nobody answers questions, so the source decides."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The standard answers each question about the format in advance, and the tests can come from the same text.",
+      "assumptions": ["The size is within reach of the agent."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only job with a complete written source of the behavior.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Chat tools are familiar to a model, and screenshots show the result that users expect.",
+      "assumptions": ["Common knowledge of chat tools fills the gaps."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Screenshots do not show behavior such as delivery, errors or order of messages, so strict tests find gaps.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "This is the smallest program, so the agent has time to check each line many times.",
+      "assumptions": ["Size is the main risk."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "One page of wishes leaves most rules open, and nobody answers the questions of the agent.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The accountant is an expert and explains the real needs in the talk.",
+      "assumptions": ["The talk covers each rule and each special case."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A talk is loose and incomplete, and it often leaves out the special cases that a strict test checks.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "How completely the source describes the behavior that the tests check",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

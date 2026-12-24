@@ -1,0 +1,7 @@
+{
+  "questionKey": "sCE3VVXVgmyN",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for a trial that matches the real work in its repository and its requests. The reviewer's \"does not give the agent hints\" is the same condition as the author's \"same kind of request\". The player chooses one trial for a stated goal and one day, so practical application fits.",
+  "flags": []
+}

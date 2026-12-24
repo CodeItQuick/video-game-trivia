@@ -1,0 +1,2407 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798114346161",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "oXunzy9fij3R",
+      "setup": "A preregistered study tested 100 students on vibe coding, which means building software from prompts without editing the code.",
+      "question": "Which skill predicted their vibe coding performance?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "AI familiarity"
+        },
+        {
+          "label": "B",
+          "text": "Game experience"
+        },
+        {
+          "label": "C",
+          "text": "Keyboard speed"
+        },
+        {
+          "label": "D",
+          "text": "CS achievement"
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "questionKey": "jVodOr18FqCr",
+      "setup": "Practitioners who vibe code describe how they check that what the AI built actually works.",
+      "question": "How do most of them check it?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Writing unit tests"
+        },
+        {
+          "label": "B",
+          "text": "Running the app"
+        },
+        {
+          "label": "C",
+          "text": "Formal code review"
+        },
+        {
+          "label": "D",
+          "text": "Reading every line"
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "SRBr3UAFFXek",
+      "setup": "In a 2024 study, 26 participants used ChatGPT on a complex web development task.",
+      "question": "How many of them gave up on the assistant?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "All of them"
+        },
+        {
+          "label": "B",
+          "text": "Two in three"
+        },
+        {
+          "label": "C",
+          "text": "One in ten"
+        },
+        {
+          "label": "D",
+          "text": "None of them"
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "questionKey": "poL2dNpNPuW8",
+      "setup": "A review of 47 academic and practitioner sources mapped where vibe coding has been shown to work.",
+      "question": "Where is the evidence for vibe coding strongest?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Data pipelines"
+        },
+        {
+          "label": "B",
+          "text": "UI prototypes"
+        },
+        {
+          "label": "C",
+          "text": "Safety-critical code"
+        },
+        {
+          "label": "D",
+          "text": "Production backends"
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "om6JXW7A7nwc",
+      "setup": "A team used a coding agent to build a public research-software catalog, then hardened it for release.",
+      "question": "What were the most consequential problems they found?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Crashes on load"
+        },
+        {
+          "label": "B",
+          "text": "Slow page loads"
+        },
+        {
+          "label": "C",
+          "text": "Build errors"
+        },
+        {
+          "label": "D",
+          "text": "Plausible wrong output"
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "questionKey": "gBC35BGtlC+l",
+      "setup": "CS1 students, in their first programming course, read LLM-generated functions and said what each one does.",
+      "question": "How often did they understand the code correctly?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Almost always"
+        },
+        {
+          "label": "B",
+          "text": "Three in four"
+        },
+        {
+          "label": "C",
+          "text": "One in three"
+        },
+        {
+          "label": "D",
+          "text": "Almost never"
+        }
+      ]
+    },
+    {
+      "position": 7,
+      "questionKey": "f+/7zgVi5oul",
+      "setup": "Researchers measured live-streamed vibe coding sessions, prompt by prompt.",
+      "question": "What did they find about the prompts?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Prompts got shorter"
+        },
+        {
+          "label": "B",
+          "text": "Many repeated intents"
+        },
+        {
+          "label": "C",
+          "text": "Prompts grew clearer"
+        },
+        {
+          "label": "D",
+          "text": "Each retry converged"
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "/O8HSTi5p5z/",
+      "setup": "A survey and interviews followed technical and non-technical users who built products with vibe coding tools.",
+      "question": "Where did non-technical users consistently get stuck?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "First prototype"
+        },
+        {
+          "label": "B",
+          "text": "Live operation"
+        },
+        {
+          "label": "C",
+          "text": "Tool choice"
+        },
+        {
+          "label": "D",
+          "text": "Prompt writing"
+        }
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "k0c5kLl+zcCc",
+      "setup": "In 2026, a domain expert with little coding experience used vibe coding to build an omics analysis platform.",
+      "question": "How long did the build take?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Under 10 minutes"
+        },
+        {
+          "label": "B",
+          "text": "About a week"
+        },
+        {
+          "label": "C",
+          "text": "About a day"
+        },
+        {
+          "label": "D",
+          "text": "About a month"
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "Apo6HNLGJPlZ",
+      "setup": "A survey of 162 vibe coders compared non-coders, novices and professional developers.",
+      "question": "What most motivated the non-coders?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Accessibility"
+        },
+        {
+          "label": "B",
+          "text": "Code quality"
+        },
+        {
+          "label": "C",
+          "text": "Learning"
+        },
+        {
+          "label": "D",
+          "text": "Deadlines"
+        }
+      ]
+    },
+    {
+      "position": 11,
+      "questionKey": "YxmdKsloYKR6",
+      "setup": "People who had never programmed tried to get a code model to build what they wanted, using plain chat prompts.",
+      "question": "What blocked these non-programmers most often?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Feature overload"
+        },
+        {
+          "label": "B",
+          "text": "Missing vocabulary"
+        },
+        {
+          "label": "C",
+          "text": "Typing speed"
+        },
+        {
+          "label": "D",
+          "text": "Slow responses"
+        }
+      ]
+    },
+    {
+      "position": 12,
+      "questionKey": "yh6mju335y6i",
+      "setup": "Beginning coders had to write prompts that made a code model solve problems at their own skill level.",
+      "question": "How did the beginners manage those prompts?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Mostly struggled"
+        },
+        {
+          "label": "B",
+          "text": "Better than experts"
+        },
+        {
+          "label": "C",
+          "text": "Easily, first try"
+        },
+        {
+          "label": "D",
+          "text": "Refused the task"
+        }
+      ]
+    },
+    {
+      "position": 13,
+      "questionKey": "2QJ1oS3q3aqr",
+      "setup": "A 2026 survey asked non-developers, novices and professional developers why they vibe code.",
+      "question": "Where do the professionals mostly vibe code?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "School assignments"
+        },
+        {
+          "label": "B",
+          "text": "Hobby projects"
+        },
+        {
+          "label": "C",
+          "text": "Work contexts"
+        },
+        {
+          "label": "D",
+          "text": "Game jams"
+        }
+      ]
+    },
+    {
+      "position": 14,
+      "questionKey": "cemKoyZ+DMWo",
+      "setup": "Blind and low-vision programmers used AI code assistants in several 2025 studies.",
+      "question": "What did the assistants bring these programmers?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Only new barriers"
+        },
+        {
+          "label": "B",
+          "text": "Complete equal access"
+        },
+        {
+          "label": "C",
+          "text": "Gains and barriers"
+        },
+        {
+          "label": "D",
+          "text": "Little real change"
+        }
+      ]
+    },
+    {
+      "position": 15,
+      "questionKey": "QX/DW9Q0wwv7",
+      "setup": "Agents were asked to build a full website, with tests for the frontend, the backend and the database.",
+      "question": "Which part did the agents tend to build?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Backend only"
+        },
+        {
+          "label": "B",
+          "text": "Frontend only"
+        },
+        {
+          "label": "C",
+          "text": "Database only"
+        },
+        {
+          "label": "D",
+          "text": "Full stack"
+        }
+      ]
+    },
+    {
+      "position": 16,
+      "questionKey": "eHk1BrYZp0oS",
+      "setup": "A 2026 benchmark asked 14 LLMs to generate games from written specifications, and then ran each project.",
+      "question": "Which did the generated games manage more often?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Running at all"
+        },
+        {
+          "label": "B",
+          "text": "Matching the spec"
+        },
+        {
+          "label": "C",
+          "text": "Neither one"
+        },
+        {
+          "label": "D",
+          "text": "Both equally"
+        }
+      ]
+    },
+    {
+      "position": 17,
+      "questionKey": "R3Fp3WT4dQd/",
+      "setup": "Three coding agents each generated complete apps, and researchers tried to run all 300 in a clean environment.",
+      "question": "What share of the apps ran out of the box?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Almost none"
+        },
+        {
+          "label": "B",
+          "text": "Almost all"
+        },
+        {
+          "label": "C",
+          "text": "About one tenth"
+        },
+        {
+          "label": "D",
+          "text": "About two thirds"
+        }
+      ]
+    },
+    {
+      "position": 18,
+      "questionKey": "cP7CuqoaBZUr",
+      "setup": "In 2026, six coding agents built whole projects from requirements, and a benchmark checked each project.",
+      "question": "Which part did the projects most often get right?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Basic functionality"
+        },
+        {
+          "label": "B",
+          "text": "Data layer"
+        },
+        {
+          "label": "C",
+          "text": "System design"
+        },
+        {
+          "label": "D",
+          "text": "Resource management"
+        }
+      ]
+    },
+    {
+      "position": 19,
+      "questionKey": "jjskzEPvOXK0",
+      "setup": "In 2024, 15 first-year programming students had ChatGPT available while they solved course tasks.",
+      "question": "What did they often do with the whole task?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Asked a classmate"
+        },
+        {
+          "label": "B",
+          "text": "Wrote it themselves"
+        },
+        {
+          "label": "C",
+          "text": "Skipped it"
+        },
+        {
+          "label": "D",
+          "text": "Pasted it in"
+        }
+      ]
+    },
+    {
+      "position": 20,
+      "questionKey": "ICNF4O++pTPz",
+      "setup": "A 2025 survey asked 527 researchers who write code with AI how they check its output.",
+      "question": "What did their confidence in the check track?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Review by peers"
+        },
+        {
+          "label": "B",
+          "text": "Trust in tools"
+        },
+        {
+          "label": "C",
+          "text": "Length of output"
+        },
+        {
+          "label": "D",
+          "text": "Number of tests"
+        }
+      ]
+    },
+    {
+      "position": 21,
+      "questionKey": "f9t3zKeMRzR4",
+      "setup": "A 2026 benchmark scored 14 coding systems on how generated web apps looked and on how they behaved.",
+      "question": "Which score was lower for almost every system?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "App behavior"
+        },
+        {
+          "label": "B",
+          "text": "Neither, equal"
+        },
+        {
+          "label": "C",
+          "text": "Load time"
+        },
+        {
+          "label": "D",
+          "text": "Visual match"
+        }
+      ]
+    },
+    {
+      "position": 22,
+      "questionKey": "My7YKhrb+OO9",
+      "setup": "An AI teaching assistant logged more than 2,500 student questions over one semester, many of them about debugging.",
+      "question": "How much context did the typical debugging request carry?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Detailed design notes"
+        },
+        {
+          "label": "B",
+          "text": "Very little"
+        },
+        {
+          "label": "C",
+          "text": "Complete test cases"
+        },
+        {
+          "label": "D",
+          "text": "Full reproduction steps"
+        }
+      ]
+    },
+    {
+      "position": 23,
+      "questionKey": "D1D88NnJLTAp",
+      "setup": "Students had a task that ChatGPT could not solve outright. They kept pasting its wrong code back and asking for a fix.",
+      "question": "Where did that habit lead most of them?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Cleaner design"
+        },
+        {
+          "label": "B",
+          "text": "Model upgrade"
+        },
+        {
+          "label": "C",
+          "text": "Working solution"
+        },
+        {
+          "label": "D",
+          "text": "Endless loops"
+        }
+      ]
+    },
+    {
+      "position": 24,
+      "questionKey": "5iHIm1q5YXoV",
+      "setup": "On Replit, an online coding platform, 19 students thought aloud while they vibe coded.",
+      "question": "What were most of their prompts for?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Fixing bugs"
+        },
+        {
+          "label": "B",
+          "text": "Styling changes"
+        },
+        {
+          "label": "C",
+          "text": "New features"
+        },
+        {
+          "label": "D",
+          "text": "Writing docs"
+        }
+      ]
+    },
+    {
+      "position": 25,
+      "questionKey": "4VpaIS2Jvq3t",
+      "setup": "Studies of recorded sessions found that vibe coding runs as a loop rather than one prompt.",
+      "question": "Which steps make up each pass of that loop?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Design, code, deploy"
+        },
+        {
+          "label": "B",
+          "text": "Plan, document, ship"
+        },
+        {
+          "label": "C",
+          "text": "Prompt once, publish"
+        },
+        {
+          "label": "D",
+          "text": "Generate, evaluate, revise"
+        }
+      ]
+    },
+    {
+      "position": 26,
+      "questionKey": "4rQLZFclI47v",
+      "setup": "In 2024, 88 developers each built a website by prompting ChatGPT. The sites were then checked for accessibility.",
+      "question": "What share of the sites had violations?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About a quarter"
+        },
+        {
+          "label": "B",
+          "text": "Most of them"
+        },
+        {
+          "label": "C",
+          "text": "Almost none"
+        },
+        {
+          "label": "D",
+          "text": "About half"
+        }
+      ]
+    },
+    {
+      "position": 27,
+      "questionKey": "qkJQibmfppMU",
+      "setup": "Product team members described where they use vibe coding in their work.",
+      "question": "Where do product teams mostly use vibe coding?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Data migrations"
+        },
+        {
+          "label": "B",
+          "text": "Deployment pipelines"
+        },
+        {
+          "label": "C",
+          "text": "Production backends"
+        },
+        {
+          "label": "D",
+          "text": "Early prototypes"
+        }
+      ]
+    },
+    {
+      "position": 28,
+      "questionKey": "yPJDyvIbDXOD",
+      "setup": "Vibe coders who build for speed were asked what worries them about the apps they made.",
+      "question": "Which concerns did they report most?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Reliability, maintainability"
+        },
+        {
+          "label": "B",
+          "text": "Feature count"
+        },
+        {
+          "label": "C",
+          "text": "Visual design"
+        },
+        {
+          "label": "D",
+          "text": "Build speed"
+        }
+      ]
+    },
+    {
+      "position": 29,
+      "questionKey": "6AQTOtPOdQPQ",
+      "setup": "A 2026 dataset of open-source coding agent sessions recorded how much of the committed code the agent wrote.",
+      "question": "How often did the agent write nearly all of it?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 40 percent"
+        },
+        {
+          "label": "B",
+          "text": "About 5 percent"
+        },
+        {
+          "label": "C",
+          "text": "About 90 percent"
+        },
+        {
+          "label": "D",
+          "text": "Under 1 percent"
+        }
+      ]
+    },
+    {
+      "position": 30,
+      "questionKey": "6j0tzT0t3m/n",
+      "setup": "In 2024, nine code models received the same programming requests in English and in Chinese.",
+      "question": "How did the Chinese requests change first-try success?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Raised it"
+        },
+        {
+          "label": "B",
+          "text": "Lowered it"
+        },
+        {
+          "label": "C",
+          "text": "Left it alone"
+        },
+        {
+          "label": "D",
+          "text": "Doubled it"
+        }
+      ]
+    },
+    {
+      "position": 31,
+      "questionKey": "P9SJoldGZ2JI",
+      "setup": "A 2025 study rewrote 164 programming prompts at several levels of English proficiency and ran them on several models.",
+      "question": "Which level of English gave the most correct code?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Intermediate English"
+        },
+        {
+          "label": "B",
+          "text": "Advanced English"
+        },
+        {
+          "label": "C",
+          "text": "Basic English"
+        },
+        {
+          "label": "D",
+          "text": "Any level"
+        }
+      ]
+    },
+    {
+      "position": 32,
+      "questionKey": "R4LePStP5oKQ",
+      "setup": "In 2025, Claude 3.7 Sonnet worked through 50 web projects, each a sequence of 20 development tasks.",
+      "question": "How often did it solve a task first time?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 90 percent"
+        },
+        {
+          "label": "B",
+          "text": "Under 2 percent"
+        },
+        {
+          "label": "C",
+          "text": "About 60 percent"
+        },
+        {
+          "label": "D",
+          "text": "About 25 percent"
+        }
+      ]
+    },
+    {
+      "position": 33,
+      "questionKey": "mEdPiecLlKCS",
+      "setup": "You plan to have a model generate a backend, and you can still choose the web framework.",
+      "question": "Which choice gives the generated backend the best odds?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Brand-new one"
+        },
+        {
+          "label": "B",
+          "text": "Popular minimal one"
+        },
+        {
+          "label": "C",
+          "text": "Rarely used one"
+        },
+        {
+          "label": "D",
+          "text": "Convention-heavy one"
+        }
+      ]
+    },
+    {
+      "position": 34,
+      "questionKey": "beSzcRX4tZcH",
+      "setup": "In 2026, KOCO-BENCH tested coding agents on project tasks in specialized domains. Claude Code was the best agent.",
+      "question": "How did Claude Code score on those tasks?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 95 percent"
+        },
+        {
+          "label": "B",
+          "text": "About a third"
+        },
+        {
+          "label": "C",
+          "text": "Under 1 percent"
+        },
+        {
+          "label": "D",
+          "text": "About 75 percent"
+        }
+      ]
+    },
+    {
+      "position": 35,
+      "questionKey": "mRPFo8S80Yfb",
+      "setup": "In 2024, models such as GPT-4o turned screenshots of web pages into code. Researchers compared each result with the original.",
+      "question": "What went wrong most often in the generated pages?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Server errors"
+        },
+        {
+          "label": "B",
+          "text": "Slow loading"
+        },
+        {
+          "label": "C",
+          "text": "Misplaced elements"
+        },
+        {
+          "label": "D",
+          "text": "Broken links"
+        }
+      ]
+    },
+    {
+      "position": 36,
+      "questionKey": "eGhm0HLjczPN",
+      "setup": "You must check an AI-generated spreadsheet analysis, and you cannot read the code behind it.",
+      "question": "Which presentation should you ask the tool for?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Single final number"
+        },
+        {
+          "label": "B",
+          "text": "Longer chat reply"
+        },
+        {
+          "label": "C",
+          "text": "Raw code dump"
+        },
+        {
+          "label": "D",
+          "text": "Step-by-step trace"
+        }
+      ]
+    },
+    {
+      "position": 37,
+      "questionKey": "ZN+VJgFEdcrm",
+      "setup": "A 2026 analysis of 300 generated user interfaces found violations that automated syntax checkers cannot see.",
+      "question": "Which example of such a violation did it give?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Duplicate element IDs"
+        },
+        {
+          "label": "B",
+          "text": "Meaningless alt text"
+        },
+        {
+          "label": "C",
+          "text": "Missing closing tags"
+        },
+        {
+          "label": "D",
+          "text": "Invalid color codes"
+        }
+      ]
+    },
+    {
+      "position": 38,
+      "questionKey": "X1kK16E+Vchf",
+      "setup": "Business users were warned that AI errs, and still missed critical flaws in AI-generated analyses.",
+      "question": "What did spotting many of those flaws require?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Being warned first"
+        },
+        {
+          "label": "B",
+          "text": "Advanced programming skill"
+        },
+        {
+          "label": "C",
+          "text": "Statistics training"
+        },
+        {
+          "label": "D",
+          "text": "Little technical knowledge"
+        }
+      ]
+    },
+    {
+      "position": 39,
+      "questionKey": "NwYzCOj1AfZn",
+      "setup": "Students built a frontend using only LLM-written code. Those who asked it to fix errors more often ended with runnable code.",
+      "question": "How did prior knowledge change that link?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Reversed it"
+        },
+        {
+          "label": "B",
+          "text": "Erased it"
+        },
+        {
+          "label": "C",
+          "text": "Changed nothing"
+        },
+        {
+          "label": "D",
+          "text": "Doubled it"
+        }
+      ]
+    },
+    {
+      "position": 40,
+      "questionKey": "aJBRCAf4+nfX",
+      "setup": "Beginning coders kept adding to a prompt that produced wrong code. Writing a fresh prompt was another option.",
+      "question": "Which approach would often have worked better?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Same prompt"
+        },
+        {
+          "label": "B",
+          "text": "More detail"
+        },
+        {
+          "label": "C",
+          "text": "Fresh prompt"
+        },
+        {
+          "label": "D",
+          "text": "Pasted error"
+        }
+      ]
+    },
+    {
+      "position": 41,
+      "questionKey": "uiKS8/kzRo5i",
+      "setup": "Builders tried to fix broken vibe-coded apps, and prompting alone did not get them there.",
+      "question": "What did the fixing pull them back into?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Visual design"
+        },
+        {
+          "label": "B",
+          "text": "Market research"
+        },
+        {
+          "label": "C",
+          "text": "Manual programming"
+        },
+        {
+          "label": "D",
+          "text": "Team meetings"
+        }
+      ]
+    },
+    {
+      "position": 42,
+      "questionKey": "uVpYOchBHbN1",
+      "setup": "In 2025, 355 introductory students mixed prompting an AI with editing code by hand.",
+      "question": "How large was a typical manual edit?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A new module"
+        },
+        {
+          "label": "B",
+          "text": "A whole file"
+        },
+        {
+          "label": "C",
+          "text": "A full rewrite"
+        },
+        {
+          "label": "D",
+          "text": "A single line"
+        }
+      ]
+    },
+    {
+      "position": 43,
+      "questionKey": "ug5fA2lipGwj",
+      "setup": "Twelve novices used Wix ADI, an AI full-site generator, on onboarding tasks and then on customization tasks.",
+      "question": "How many completed the later customization task?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About two thirds"
+        },
+        {
+          "label": "B",
+          "text": "None of them"
+        },
+        {
+          "label": "C",
+          "text": "About a third"
+        },
+        {
+          "label": "D",
+          "text": "Nearly all"
+        }
+      ]
+    },
+    {
+      "position": 44,
+      "questionKey": "lHRQMDymvPpb",
+      "setup": "In 2025, five AI design tools generated user interfaces, with and without an explicit request for accessibility.",
+      "question": "How did the request change their compliance?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Full compliance"
+        },
+        {
+          "label": "B",
+          "text": "Halved violations"
+        },
+        {
+          "label": "C",
+          "text": "Major improvement"
+        },
+        {
+          "label": "D",
+          "text": "Negligible gain"
+        }
+      ]
+    },
+    {
+      "position": 45,
+      "questionKey": "AQpKQhfrJ4cc",
+      "setup": "GitHub Copilot suggested manual accessibility steps, such as replacing placeholder alt text, to developers without accessibility training.",
+      "question": "What did those developers usually do with the steps?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Asked for more"
+        },
+        {
+          "label": "B",
+          "text": "Skipped them"
+        },
+        {
+          "label": "C",
+          "text": "Completed them all"
+        },
+        {
+          "label": "D",
+          "text": "Automated them"
+        }
+      ]
+    },
+    {
+      "position": 46,
+      "questionKey": "MNEgK30NZYMU",
+      "setup": "Non-technical users sent real requests to a platform where GPT-4o built and deployed the code. Human developers handled the same requests.",
+      "question": "How did GPT-4o compare with the humans?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Far ahead"
+        },
+        {
+          "label": "B",
+          "text": "Clearly behind"
+        },
+        {
+          "label": "C",
+          "text": "Dead even"
+        },
+        {
+          "label": "D",
+          "text": "Slightly ahead"
+        }
+      ]
+    },
+    {
+      "position": 47,
+      "questionKey": "zCFlspW2rRaE",
+      "setup": "Qualitative studies of 2025 found that some vibe coders rely on the AI almost entirely and never inspect its code.",
+      "question": "What did the other builders do with the code?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Read and adapted"
+        },
+        {
+          "label": "B",
+          "text": "Deleted it unused"
+        },
+        {
+          "label": "C",
+          "text": "Never opened it"
+        },
+        {
+          "label": "D",
+          "text": "Rewrote it entirely"
+        }
+      ]
+    },
+    {
+      "position": 48,
+      "questionKey": "vcxTvinE4XSH",
+      "setup": "At a large 2025 hackathon, women used generative AI less than men for coding, prototyping and API integration.",
+      "question": "For which use was the gap smallest or reversed?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Idea brainstorming"
+        },
+        {
+          "label": "B",
+          "text": "Writing code"
+        },
+        {
+          "label": "C",
+          "text": "API integration"
+        },
+        {
+          "label": "D",
+          "text": "Building prototypes"
+        }
+      ]
+    },
+    {
+      "position": 49,
+      "questionKey": "TSnicLwhhR21",
+      "setup": "Studies from 2024 to 2026 compared students who understood how language models work with students who did not.",
+      "question": "How did the students with the best understanding use them?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Most randomly"
+        },
+        {
+          "label": "B",
+          "text": "Most hastily"
+        },
+        {
+          "label": "C",
+          "text": "Most casually"
+        },
+        {
+          "label": "D",
+          "text": "Most deliberately"
+        }
+      ]
+    },
+    {
+      "position": 50,
+      "questionKey": "L/YaKqfem0+f",
+      "setup": "In a four-week 2025 hackathon, team structure decided which student teams succeeded with generative AI.",
+      "question": "Which other team factor mattered for success?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Clear communication"
+        },
+        {
+          "label": "B",
+          "text": "AI access"
+        },
+        {
+          "label": "C",
+          "text": "Prize money"
+        },
+        {
+          "label": "D",
+          "text": "Laptop speed"
+        }
+      ]
+    },
+    {
+      "position": 51,
+      "questionKey": "Yn6dekC2OVS4",
+      "setup": "Four independent 2026 benchmarks asked frontier models to build whole working applications from specifications.",
+      "question": "What did they find about whole-app reliability?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Near perfect"
+        },
+        {
+          "label": "B",
+          "text": "Already solved"
+        },
+        {
+          "label": "C",
+          "text": "Always fails"
+        },
+        {
+          "label": "D",
+          "text": "Still unreliable"
+        }
+      ]
+    },
+    {
+      "position": 52,
+      "questionKey": "miBeOI38qN0Q",
+      "setup": "A 2026 benchmark linked self-testing during generation with whether 16 frontier models built working web apps.",
+      "question": "What kind of link did the benchmark measure?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Strong correlation"
+        },
+        {
+          "label": "B",
+          "text": "Weak correlation"
+        },
+        {
+          "label": "C",
+          "text": "Proven cause"
+        },
+        {
+          "label": "D",
+          "text": "Unrelated measures"
+        }
+      ]
+    },
+    {
+      "position": 53,
+      "questionKey": "YvgzqwK7fcUG",
+      "setup": "In 2026, ViBench had nine models keep extending apps that they themselves had generated earlier.",
+      "question": "How did complete failure rates move in that setting?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Fell slightly"
+        },
+        {
+          "label": "B",
+          "text": "Held steady"
+        },
+        {
+          "label": "C",
+          "text": "Fell sharply"
+        },
+        {
+          "label": "D",
+          "text": "Rose sharply"
+        }
+      ]
+    },
+    {
+      "position": 54,
+      "questionKey": "51wjYF03bqX8",
+      "setup": "In 2026, ViBench tested open-weight models and frontier models on building whole apps on the first try.",
+      "question": "How did the open-weight models score first time?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 50 percent"
+        },
+        {
+          "label": "B",
+          "text": "About 75 percent"
+        },
+        {
+          "label": "C",
+          "text": "Over 90 percent"
+        },
+        {
+          "label": "D",
+          "text": "Under 12 percent"
+        }
+      ]
+    },
+    {
+      "position": 55,
+      "questionKey": "ufLj6jjDAOvu",
+      "setup": "In 2025, AppForge had 12 LLMs build 101 Android apps and tested whether each app worked.",
+      "question": "What share did the best model get right?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 20 percent"
+        },
+        {
+          "label": "B",
+          "text": "About 60 percent"
+        },
+        {
+          "label": "C",
+          "text": "Under 1 percent"
+        },
+        {
+          "label": "D",
+          "text": "About 90 percent"
+        }
+      ]
+    },
+    {
+      "position": 56,
+      "questionKey": "W5IxiesswvoV",
+      "setup": "Two 2026 benchmarks judged whether generated web apps work, using several different evaluators on the same apps.",
+      "question": "What did the verdict of working depend on?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Page count"
+        },
+        {
+          "label": "B",
+          "text": "File size"
+        },
+        {
+          "label": "C",
+          "text": "Evaluator choice"
+        },
+        {
+          "label": "D",
+          "text": "Color theme"
+        }
+      ]
+    },
+    {
+      "position": 57,
+      "questionKey": "LL0F44fY0dWP",
+      "setup": "Developers chatted with Cursor and GitHub Copilot inside their editors and committed those sessions to public repositories.",
+      "question": "Who did they rely on to understand the code?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "AI assistant"
+        },
+        {
+          "label": "B",
+          "text": "Code comments"
+        },
+        {
+          "label": "C",
+          "text": "Official docs"
+        },
+        {
+          "label": "D",
+          "text": "Teammates"
+        }
+      ]
+    },
+    {
+      "position": 58,
+      "questionKey": "O0aP6ciEgBI3",
+      "setup": "In 2026, eight LLMs wrote input scripts for LAMMPS, a molecular dynamics simulator.",
+      "question": "How often did the scripts pass the simulator parser?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 50 percent"
+        },
+        {
+          "label": "B",
+          "text": "About 10 percent"
+        },
+        {
+          "label": "C",
+          "text": "About 90 percent"
+        },
+        {
+          "label": "D",
+          "text": "Under 1 percent"
+        }
+      ]
+    },
+    {
+      "position": 59,
+      "questionKey": "20V2B0lmubqA",
+      "setup": "Introductory students met runnable bugs in generated code, and many of them edited the code directly.",
+      "question": "How did editing directly affect their next attempt?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Made no difference"
+        },
+        {
+          "label": "B",
+          "text": "Crashed the app"
+        },
+        {
+          "label": "C",
+          "text": "Failed more often"
+        },
+        {
+          "label": "D",
+          "text": "Succeeded more often"
+        }
+      ]
+    },
+    {
+      "position": 60,
+      "questionKey": "3DEVxeCCYUBf",
+      "setup": "In 2026, traces of GitHub Copilot, Claude Code and Codex timed every agent turn in real sessions.",
+      "question": "How fast did the agent turns usually complete?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "After a week"
+        },
+        {
+          "label": "B",
+          "text": "After several days"
+        },
+        {
+          "label": "C",
+          "text": "After many hours"
+        },
+        {
+          "label": "D",
+          "text": "Fairly quickly"
+        }
+      ]
+    },
+    {
+      "position": 61,
+      "questionKey": "+hosHvzir8Q2",
+      "setup": "On small exercises in 2022 and 2023, reworded requests recovered most first-attempt failures of Copilot and ChatGPT.",
+      "question": "Who wrote the rewording and feedback in these studies?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Novice students"
+        },
+        {
+          "label": "B",
+          "text": "The researchers"
+        },
+        {
+          "label": "C",
+          "text": "The model itself"
+        },
+        {
+          "label": "D",
+          "text": "Course tutors"
+        }
+      ]
+    },
+    {
+      "position": 62,
+      "questionKey": "wSDxFVGJXhC+",
+      "setup": "Generated service apps passed all their functional tests in 2025 and 2026 studies, and then ran for two days.",
+      "question": "What problem did those functional tests miss?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Missing pages"
+        },
+        {
+          "label": "B",
+          "text": "Syntax errors"
+        },
+        {
+          "label": "C",
+          "text": "Broken builds"
+        },
+        {
+          "label": "D",
+          "text": "Memory growth"
+        }
+      ]
+    },
+    {
+      "position": 63,
+      "questionKey": "mWlCaxyeP0ix",
+      "setup": "FDE-Bench in 2026 scored how often models resolved real deployment tasks for containers and clusters.",
+      "question": "How many deployment tasks did the models resolve?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Every one"
+        },
+        {
+          "label": "B",
+          "text": "Over half"
+        },
+        {
+          "label": "C",
+          "text": "About 5 percent"
+        },
+        {
+          "label": "D",
+          "text": "Almost none"
+        }
+      ]
+    },
+    {
+      "position": 64,
+      "questionKey": "k+LbBCbtiLes",
+      "setup": "In 2026, researchers asked ChatGPT, Sabiá and GitHub Copilot to make generated Android screens accessible.",
+      "question": "What did those explicit requests often do?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Removed screens"
+        },
+        {
+          "label": "B",
+          "text": "Added problems"
+        },
+        {
+          "label": "C",
+          "text": "Fixed everything"
+        },
+        {
+          "label": "D",
+          "text": "Changed nothing"
+        }
+      ]
+    },
+    {
+      "position": 65,
+      "questionKey": "LD0iKIginSRM",
+      "setup": "In 2026, vibe coding groups did better when humans, not an AI, gave the instructions.",
+      "question": "Across how many experiments did that pattern appear?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About twenty"
+        },
+        {
+          "label": "B",
+          "text": "Over a thousand"
+        },
+        {
+          "label": "C",
+          "text": "About two hundred"
+        },
+        {
+          "label": "D",
+          "text": "One experiment"
+        }
+      ]
+    },
+    {
+      "position": 66,
+      "questionKey": "JnlfwICRfx9r",
+      "setup": "In 2025, researchers watched experienced professional developers use coding agents in their daily work.",
+      "question": "Who led the design work in those sessions?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The agents"
+        },
+        {
+          "label": "B",
+          "text": "Project managers"
+        },
+        {
+          "label": "C",
+          "text": "Outside consultants"
+        },
+        {
+          "label": "D",
+          "text": "The developers"
+        }
+      ]
+    },
+    {
+      "position": 67,
+      "questionKey": "nluwQ7vG4KXt",
+      "setup": "A learner with no programming background wants to build software with ChatGPT.",
+      "question": "Which skill is most worth practicing first?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Task breakdown"
+        },
+        {
+          "label": "B",
+          "text": "Typing faster"
+        },
+        {
+          "label": "C",
+          "text": "Memorizing shortcuts"
+        },
+        {
+          "label": "D",
+          "text": "Longer prompts"
+        }
+      ]
+    },
+    {
+      "position": 68,
+      "questionKey": "RkxvwaCfIUSB",
+      "setup": "In a 2025 study of 50 senior students, the high-resilience ones planned more before prompting an AI coding assistant.",
+      "question": "In what kind of loop did they work?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Rushed sprint"
+        },
+        {
+          "label": "B",
+          "text": "Random guessing"
+        },
+        {
+          "label": "C",
+          "text": "Copy-paste loop"
+        },
+        {
+          "label": "D",
+          "text": "Reflective cycle"
+        }
+      ]
+    },
+    {
+      "position": 69,
+      "questionKey": "96tcU1ANDRu/",
+      "setup": "In 2026, ViBench found that some existing code made building an app easier for a model.",
+      "question": "What kind of existing code helped the model?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Any old code"
+        },
+        {
+          "label": "B",
+          "text": "Its own output"
+        },
+        {
+          "label": "C",
+          "text": "Stable reference code"
+        },
+        {
+          "label": "D",
+          "text": "Random snippets"
+        }
+      ]
+    },
+    {
+      "position": 70,
+      "questionKey": "DB6QMaP4LG7P",
+      "setup": "In 2025, FeatBench measured how well coding agents added features to real repositories.",
+      "question": "What did each agent receive as its request?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Code skeleton"
+        },
+        {
+          "label": "B",
+          "text": "Plain-language request"
+        },
+        {
+          "label": "C",
+          "text": "UI mockup"
+        },
+        {
+          "label": "D",
+          "text": "Failing test file"
+        }
+      ]
+    },
+    {
+      "position": 71,
+      "questionKey": "cAXOKHUliP8S",
+      "setup": "In 2025, Claude 3.7 Sonnet generated board games for the Boardwalk benchmark.",
+      "question": "About what share of the games had no errors?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 55 percent"
+        },
+        {
+          "label": "B",
+          "text": "About 5 percent"
+        },
+        {
+          "label": "C",
+          "text": "About 95 percent"
+        },
+        {
+          "label": "D",
+          "text": "About 25 percent"
+        }
+      ]
+    },
+    {
+      "position": 72,
+      "questionKey": "EeOSg0gUIfQ0",
+      "setup": "In 2026, eight LLMs built OpenHarmony mobile apps, and nearly every app built without errors.",
+      "question": "About what share of the apps completed their task?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 90 percent"
+        },
+        {
+          "label": "B",
+          "text": "About 50 percent"
+        },
+        {
+          "label": "C",
+          "text": "About 99 percent"
+        },
+        {
+          "label": "D",
+          "text": "About 5 percent"
+        }
+      ]
+    },
+    {
+      "position": 73,
+      "questionKey": "IfMA8JkB1QSA",
+      "setup": "In 2025 and 2026, researchers studied 11,579 IDE chat sessions from 899 Cursor and GitHub Copilot users.",
+      "question": "Where did those chat sessions come from?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Public repositories"
+        },
+        {
+          "label": "B",
+          "text": "Private emails"
+        },
+        {
+          "label": "C",
+          "text": "Help-desk tickets"
+        },
+        {
+          "label": "D",
+          "text": "Classroom recordings"
+        }
+      ]
+    },
+    {
+      "position": 74,
+      "questionKey": "GJFhyFB+PrI9",
+      "setup": "Analysts checked an AI-generated data analysis without reading every line of its code.",
+      "question": "What did they compare the results with?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Random guesses"
+        },
+        {
+          "label": "B",
+          "text": "Known values"
+        },
+        {
+          "label": "C",
+          "text": "Server logs"
+        },
+        {
+          "label": "D",
+          "text": "Font sizes"
+        }
+      ]
+    },
+    {
+      "position": 75,
+      "questionKey": "AAQbNw48Uidq",
+      "setup": "You cannot read the data-cleaning script that a model wrote for you.",
+      "question": "What lets you judge the script without reading it?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Its file name"
+        },
+        {
+          "label": "B",
+          "text": "Its example outputs"
+        },
+        {
+          "label": "C",
+          "text": "Its line count"
+        },
+        {
+          "label": "D",
+          "text": "Its variable names"
+        }
+      ]
+    },
+    {
+      "position": 76,
+      "questionKey": "brIb/8G48z93",
+      "setup": "In 2026, mainstream models that read screenshots tried to find bugs in 102 AI-generated web apps.",
+      "question": "What kind of models were they?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Weather models"
+        },
+        {
+          "label": "B",
+          "text": "Chess engines"
+        },
+        {
+          "label": "C",
+          "text": "Vision-language models"
+        },
+        {
+          "label": "D",
+          "text": "Speech models"
+        }
+      ]
+    },
+    {
+      "position": 77,
+      "questionKey": "2VZW08X7jA6J",
+      "setup": "Novices read plain-language explanations of their errors from GPT-4 in a 2024 study.",
+      "question": "How did the explanations make the errors feel?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "More confusing"
+        },
+        {
+          "label": "B",
+          "text": "Less confusing"
+        },
+        {
+          "label": "C",
+          "text": "More hidden"
+        },
+        {
+          "label": "D",
+          "text": "Less familiar"
+        }
+      ]
+    },
+    {
+      "position": 78,
+      "questionKey": "q1ZTzDnjCph6",
+      "setup": "In a 2026 experience report, one developer built a large project with coding agents over 283 sessions.",
+      "question": "About how many lines of code did it reach?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 10 million"
+        },
+        {
+          "label": "B",
+          "text": "About 100"
+        },
+        {
+          "label": "C",
+          "text": "About 1,000"
+        },
+        {
+          "label": "D",
+          "text": "About 100,000"
+        }
+      ]
+    },
+    {
+      "position": 79,
+      "questionKey": "qotJf+3O5+cW",
+      "setup": "In 2023, ChatGPT tried 184 bioinformatics exercises, and researchers gave feedback after each failed attempt.",
+      "question": "About what share did it solve within seven attempts?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 50 percent"
+        },
+        {
+          "label": "B",
+          "text": "Over 95 percent"
+        },
+        {
+          "label": "C",
+          "text": "About 75 percent"
+        },
+        {
+          "label": "D",
+          "text": "About 25 percent"
+        }
+      ]
+    },
+    {
+      "position": 80,
+      "questionKey": "PHuG5j2ri1KK",
+      "setup": "In 2026, learners who let the AI write freely mostly failed a maintenance task during an AI blackout.",
+      "question": "How long was the maintenance work in that study?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Whole years"
+        },
+        {
+          "label": "B",
+          "text": "Full semesters"
+        },
+        {
+          "label": "C",
+          "text": "Short tasks"
+        },
+        {
+          "label": "D",
+          "text": "Months of upkeep"
+        }
+      ]
+    },
+    {
+      "position": 81,
+      "questionKey": "8IwcVR+y9yGG",
+      "setup": "A full-stack team took two vibe-coded systems toward production in 2026.",
+      "question": "Which job did the generator leave for the team?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Button colors"
+        },
+        {
+          "label": "B",
+          "text": "Font sizes"
+        },
+        {
+          "label": "C",
+          "text": "Background processing"
+        },
+        {
+          "label": "D",
+          "text": "Page titles"
+        }
+      ]
+    },
+    {
+      "position": 82,
+      "questionKey": "7nSGHEdygLfz",
+      "setup": "In 2025, five AI design tools generated 50 user interfaces that were then tested for accessibility.",
+      "question": "Which problems did the generated designs show?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Contrast, target size"
+        },
+        {
+          "label": "B",
+          "text": "Spelling mistakes"
+        },
+        {
+          "label": "C",
+          "text": "Slow page loads"
+        },
+        {
+          "label": "D",
+          "text": "Broken payments"
+        }
+      ]
+    },
+    {
+      "position": 83,
+      "questionKey": "VoLtkyrADSCL",
+      "setup": "In 2026, a controlled framework compared vibe coding groups led by human instructions with groups led by AI instructions.",
+      "question": "About how many participants took part overall?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 7,000"
+        },
+        {
+          "label": "B",
+          "text": "About 70,000"
+        },
+        {
+          "label": "C",
+          "text": "About 700"
+        },
+        {
+          "label": "D",
+          "text": "About 70"
+        }
+      ]
+    },
+    {
+      "position": 84,
+      "questionKey": "aG8alTKbd+qx",
+      "setup": "Blind and low-vision programmers used AI code assistants in 2025 studies, including two weeks with GitHub Copilot.",
+      "question": "Which gain did the assistants give these programmers?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "More speed"
+        },
+        {
+          "label": "B",
+          "text": "Lower prices"
+        },
+        {
+          "label": "C",
+          "text": "Larger fonts"
+        },
+        {
+          "label": "D",
+          "text": "Louder audio"
+        }
+      ]
+    },
+    {
+      "position": 85,
+      "questionKey": "KRLHK+addKoO",
+      "setup": "A 2026 classroom study found that strong computational thinkers in grade eight leaned on an AI helper differently.",
+      "question": "What purpose did those strong thinkers give the helper?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Avoiding plans"
+        },
+        {
+          "label": "B",
+          "text": "Copying answers"
+        },
+        {
+          "label": "C",
+          "text": "Understanding code"
+        },
+        {
+          "label": "D",
+          "text": "Skipping tests"
+        }
+      ]
+    },
+    {
+      "position": 86,
+      "questionKey": "wdAkB2fE1Zbk",
+      "setup": "In 2026, ViBench had nine models keep extending web apps that each model had generated earlier.",
+      "question": "How many of the nine models got worse?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "One of nine"
+        },
+        {
+          "label": "B",
+          "text": "None of them"
+        },
+        {
+          "label": "C",
+          "text": "Seven of nine"
+        },
+        {
+          "label": "D",
+          "text": "Two of nine"
+        }
+      ]
+    },
+    {
+      "position": 87,
+      "questionKey": "NF/i6krhFqH6",
+      "setup": "In 2026, coding agents asked to build full websites tended to generate the frontend only.",
+      "question": "Which other tools showed the same pattern?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Compiler suites"
+        },
+        {
+          "label": "B",
+          "text": "App builders"
+        },
+        {
+          "label": "C",
+          "text": "Spreadsheet tools"
+        },
+        {
+          "label": "D",
+          "text": "Code linters"
+        }
+      ]
+    },
+    {
+      "position": 88,
+      "questionKey": "H8dOpATFnu0Y",
+      "setup": "A model generated your mobile app, and it builds without a single error.",
+      "question": "What must you still check next?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Task completion"
+        },
+        {
+          "label": "B",
+          "text": "Build logs"
+        },
+        {
+          "label": "C",
+          "text": "File size"
+        },
+        {
+          "label": "D",
+          "text": "App icon"
+        }
+      ]
+    },
+    {
+      "position": 89,
+      "questionKey": "/jga2C9doKdU",
+      "setup": "Vibe coders in 2025 practitioner accounts described the quality assurance step on their projects.",
+      "question": "What usually happened to that step?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Fully automated"
+        },
+        {
+          "label": "B",
+          "text": "Done twice over"
+        },
+        {
+          "label": "C",
+          "text": "Done by experts"
+        },
+        {
+          "label": "D",
+          "text": "Often skipped"
+        }
+      ]
+    },
+    {
+      "position": 90,
+      "questionKey": "Rta8Tw7owNEw",
+      "setup": "In 2025 and 2026, developers committed thousands of Cursor and GitHub Copilot chat sessions to public repositories.",
+      "question": "About how many developers wrote those sessions?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 90"
+        },
+        {
+          "label": "B",
+          "text": "About 900"
+        },
+        {
+          "label": "C",
+          "text": "About 90,000"
+        },
+        {
+          "label": "D",
+          "text": "About 9"
+        }
+      ]
+    },
+    {
+      "position": 91,
+      "questionKey": "zPVsm87K9MUT",
+      "setup": "In 2022, non-programmers judged candidate SQL programs by comparing their outputs on inputs they chose.",
+      "question": "Which model wrote the candidate programs?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "PolyCoder"
+        },
+        {
+          "label": "B",
+          "text": "Codex"
+        },
+        {
+          "label": "C",
+          "text": "AlphaCode"
+        },
+        {
+          "label": "D",
+          "text": "CodeBERT"
+        }
+      ]
+    },
+    {
+      "position": 92,
+      "questionKey": "++PM3TbrVVyE",
+      "setup": "In 2026, researchers examined four web apps from three vibe coding systems for failures.",
+      "question": "How many of the apps held a silent failure?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Every app"
+        },
+        {
+          "label": "B",
+          "text": "One app"
+        },
+        {
+          "label": "C",
+          "text": "No app"
+        },
+        {
+          "label": "D",
+          "text": "Two apps"
+        }
+      ]
+    },
+    {
+      "position": 93,
+      "questionKey": "F9pz7HmILvMc",
+      "setup": "In 2024, a participant on a complex web task kept getting unhelpful replies from ChatGPT.",
+      "question": "What did such participants often do?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Solved it quickly"
+        },
+        {
+          "label": "B",
+          "text": "Finished faster"
+        },
+        {
+          "label": "C",
+          "text": "Got there eventually"
+        },
+        {
+          "label": "D",
+          "text": "Gave up"
+        }
+      ]
+    },
+    {
+      "position": 94,
+      "questionKey": "8zmYS4GwVjah",
+      "setup": "In 2024, novices fixed six buggy programs with either compiler messages or GPT-4 explanations.",
+      "question": "In how many tasks were the GPT-4 explanations faster?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Five tasks"
+        },
+        {
+          "label": "B",
+          "text": "All six"
+        },
+        {
+          "label": "C",
+          "text": "Three tasks"
+        },
+        {
+          "label": "D",
+          "text": "One task"
+        }
+      ]
+    },
+    {
+      "position": 95,
+      "questionKey": "u/z4Nfc7ye24",
+      "setup": "In 2024, CS1 students fixed bugs with error explanations, and one set beat GPT-4 for repair speed.",
+      "question": "Who wrote the explanations that beat GPT-4?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The model itself"
+        },
+        {
+          "label": "B",
+          "text": "Fellow students"
+        },
+        {
+          "label": "C",
+          "text": "The compiler"
+        },
+        {
+          "label": "D",
+          "text": "Human experts"
+        }
+      ]
+    },
+    {
+      "position": 96,
+      "questionKey": "Zm/CsYZrq3G2",
+      "setup": "In a 2025 study, students built a frontend with an LLM and asked it to fix errors.",
+      "question": "How much of the code could students write themselves?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Most of it"
+        },
+        {
+          "label": "B",
+          "text": "None of it"
+        },
+        {
+          "label": "C",
+          "text": "All of it"
+        },
+        {
+          "label": "D",
+          "text": "Half of it"
+        }
+      ]
+    },
+    {
+      "position": 97,
+      "questionKey": "yCHYWn325E7p",
+      "setup": "In 2025 and 2026, non-technical users built throw-away prototypes by vibe coding.",
+      "question": "How polished could those prototypes be?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "High fidelity"
+        },
+        {
+          "label": "B",
+          "text": "Text only"
+        },
+        {
+          "label": "C",
+          "text": "Paper sketches"
+        },
+        {
+          "label": "D",
+          "text": "Barely working"
+        }
+      ]
+    },
+    {
+      "position": 98,
+      "questionKey": "XyYc3MxU07xL",
+      "setup": "An AI app builder gave a founder a polished multi-role app that works in the demo.",
+      "question": "What must the founder check before launch?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Logo design"
+        },
+        {
+          "label": "B",
+          "text": "Demo is enough"
+        },
+        {
+          "label": "C",
+          "text": "Backend behavior"
+        },
+        {
+          "label": "D",
+          "text": "Page layout"
+        }
+      ]
+    },
+    {
+      "position": 99,
+      "questionKey": "26SuteomwC7l",
+      "setup": "Product team members in 2025 described which part of a product they build by vibe coding.",
+      "question": "Which part do they mostly vibe code?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Billing system"
+        },
+        {
+          "label": "B",
+          "text": "Release pipeline"
+        },
+        {
+          "label": "C",
+          "text": "Front end"
+        },
+        {
+          "label": "D",
+          "text": "Database layer"
+        }
+      ]
+    },
+    {
+      "position": 100,
+      "questionKey": "njkqrpGFT4cL",
+      "setup": "In 2025, twelve novices used Wix ADI, an AI full-site generator, starting with its onboarding tasks.",
+      "question": "How did the novices do at onboarding?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Never started"
+        },
+        {
+          "label": "B",
+          "text": "Skipped it"
+        },
+        {
+          "label": "C",
+          "text": "Mostly failed"
+        },
+        {
+          "label": "D",
+          "text": "Mostly finished"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "questionKey": "lYXvxHDiaVTs",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A survey covered three groups with different coding experience, and all of them vibe code. The question asks on which point the groups were furthest apart.",
+  "inferredObjective": "The player knows that the skill to check generated code, and not the access to tools, separates professionals from people who do not code.",
+  "givenInformation": [
+    "The survey had three groups: non-coders, novices and professional developers.",
+    "All the groups vibe code.",
+    "The groups differed on some points."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The groups are defined by coding experience, and a person needs that experience to read, test and debug generated code. The same tools are open to everyone.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "A person needs coding knowledge to verify generated code.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The survey asked about verification, and not only about opinions and tools.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The topics that the survey measured."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The largest difference is in what the respondents reported, because a survey collects opinions and choices.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "The points that the survey compared, or a question about the skill that separates the groups."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A survey measures views. Professionals worry about maintenance and security, and non-coders are content when the app runs, so their views on quality are far apart.",
+      "assumptions": [
+        "The survey compared opinions and not skills."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It fits the method that the setup names, and professionals and beginners do judge quality in different ways. No given fact puts it below verification.",
+      "resolvedBy": "The list of topics in the survey, with the size of the difference for each one."
+    },
+    {
+      "answer": "B",
+      "argument": "All the groups prompt an AI for code, so the activity is the same for everyone.",
+      "assumptions": [
+        "Experience has no effect on vibe coding."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question asks what differed most, so it already says that something differed.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A professional reads the code, writes tests and finds the cause of a fault. A non-coder can only run the app and look at it.",
+      "assumptions": [
+        "The survey covered how people check the output."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It follows directly from the experience that defines the three groups.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Non-coders use hosted app builders, and professionals use assistants inside an editor or a terminal.",
+      "assumptions": [
+        "Tool choice follows experience closely."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Tool choice does differ, but many tools are shared by all groups, and the difference is a result of the difference in skill.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "The size of the difference between the groups, on topics that the text does not list.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "What the survey measured for each topic, or a criterion such as the effect on the safety of the shipped app."
+    }
+  ],
+  "secondReadWords": [
+    "Ability to verify"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "\"What differed most\" has no measure. A survey collects views, so \"Views on quality\" is as sound as \"Ability to verify\" for a player who knows the subject.",
+      "recommendation": "Ask for the skill that experience adds, such as \"What can the professionals do that the non-coders cannot?\""
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says that the survey \"compared\" the groups, but not on which topics. The answer depends on whether the survey asked about checks of the code.",
+      "recommendation": "Add the topics, for example how each group chose tools, judged quality and checked the output."
+    },
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Ability to verify\" has no object. The player must add \"the generated code\".",
+      "recommendation": "Write \"Ability to check the code\"."
+    },
+    {
+      "part": "answer B",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"Nothing at all\" contradicts the words \"differed most\" in the question, so a player drops it at once.",
+      "recommendation": "Replace it with a real point of difference, such as how often they use AI."
+    }
+  ],
+  "verdict": "reword"
+}

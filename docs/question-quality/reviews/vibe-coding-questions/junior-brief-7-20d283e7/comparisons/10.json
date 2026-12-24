@@ -1,0 +1,18 @@
+{
+  "questionKey": "zku4Ipi9qw0W",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives explain the few sign-ups by a page that offers learning to visitors who want a finished app. The question asks for that cause.",
+  "flags": [
+    {
+      "kind": "reading",
+      "explanation": "One phrase of the setup contradicts each wrong answer directly: \"visit the page equally often\" removes \"They do not hear about the tool\", \"free\" removes \"They want a tool that costs less\", and \"soon finish an app\" removes \"They find the tool too difficult\". A careful reader finds the key by elimination.",
+      "suggestedFix": "Replace the answer about cost, which the word \"free\" makes impossible, with a cause that fits some of the symptoms, so that the player must compare the motives of the two groups."
+    },
+    {
+      "kind": "no-knowledge",
+      "explanation": "The page says \"Learn programming by experiment\", and the key says \"a product and not a lesson\". The word \"lesson\" repeats the offer of the page, so everyday reasoning connects the two without experience of products or sign-ups.",
+      "suggestedFix": "Write the key without the echo of the page text, for example as a mismatch between the page and the goal of the visitor, and give the wrong answers the same link to the page."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "7DlV2rIeHWti",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"If the models that test often also write better first code, their apps can be better without any effect of the tests\" is the marked answer as another cause.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the 16 models, the colleague and each displayed discovery by content. The 0.72 is a research finding and is not presented as a fact of the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows how better first code produces better apps with no contribution from the tests, which is what a separate cause must do.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The repair answer is attractive because it names a mechanism. The text says that repairs \"are the way in which tests help, so they support the colleague\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The correlation is attributed to Vibe Code Bench, and the alternative cause is marked as hypothetical: \"The benchmark did not show that this is so\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the \"16 frontier models of 2026\" and says that \"A correlation does not show the cause\", which is the limit that matters here.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to search for a fact that explains both sides of a link before a causal claim is accepted: \"it is the kind of fact to look for\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already states the link between frequent tests and working apps and the colleague's conclusion. The answer needs no other scenario fact.", "suggestedFix": "" }
+  ]
+}

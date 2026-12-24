@@ -1,0 +1,97 @@
+{
+  "questionKey": "eK1AMv3B2Pq+",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Fifty non-coders and fifty professional developers who vibe code small tools in a company.",
+      "inEvidence": "Non-coders, novices and professional developers in a survey of 162 vibe coders.",
+      "standing": "match",
+      "explanation": "Both groups in the setup are groups that the claim names, and both vibe code. The company is only a detail of the example.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each builder rates the quality of their own vibe-coded tool, and a low rating triggers a review.",
+      "inEvidence": "Vibe coders report in a survey how they perceive the quality of vibe-coded software.",
+      "standing": "match",
+      "explanation": "A self-given quality rating is a case of the perception that the survey asked about. The review rule is an invented consequence that does not change the rating itself.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The division of the reviews, which follows only from the ratings of the builders.",
+      "inEvidence": "Perceived quality is similar across the groups.",
+      "standing": "match",
+      "explanation": "The setup says that only tools with a low rating get a review. Thus the number of reviews is a direct function of perceived quality, and not of real quality.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The groups rate alike, so the reviews divide about equally.",
+      "inEvidence": "The groups 'perceive the quality of vibe-coded software similarly'.",
+      "standing": "match",
+      "explanation": "No difference between the groups in the claim becomes no difference in the answer. The wrong answers all state a difference that the claim does not support.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The manager wants the reviews to reach the builders who need help with faults.",
+      "inEvidence": "The capacity to evaluate, debug and verify differs with experience, although the perception does not.",
+      "standing": "match",
+      "explanation": "The question keeps the two parts of the claim apart. The goal of the manager points at the difference in capacity, and the answer speaks only of the ratings.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'does survey evidence on vibe coders lead you to expect' and 'About the same'.",
+      "inEvidence": "Moderate grade, from one survey and a think-aloud study.",
+      "standing": "match",
+      "explanation": "The question names its source as survey evidence, asks for an expectation and uses 'about'. That fits a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'A 2026 survey of 162 vibe coders, and a 2025 think-aloud study'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The reviews are about equal 'because they rate quality alike'.",
+      "inEvidence": "A survey shows similar perception of quality.",
+      "severity": "none",
+      "explanation": "The 'because' links the ratings to the reviews, and the rule in the setup makes that link. It does not claim a cause for the similar perception.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "An expected division between two groups of fifty builders.",
+      "inEvidence": "A result about groups of vibe coders.",
+      "severity": "none",
+      "explanation": "The answer is about groups, and the question asks what to expect. It says nothing about one builder.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'lead you to expect' and 'About the same'.",
+      "inEvidence": "Similar perception, moderate grade.",
+      "severity": "none",
+      "explanation": "The words state an expectation and an approximate result, not a certain equality.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of a system is explained.",
+      "inEvidence": "No benchmark or corpus is involved.",
+      "severity": "none",
+      "explanation": "The question predicts a division of reviews and does not explain why one tool failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Non-coders and professional developers in a company.",
+      "inEvidence": "The survey covers vibe coders of both kinds. The students belong to the part about capacity.",
+      "severity": "none",
+      "explanation": "The answer rests on the survey result, which includes professionals. It does not carry the student result over to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

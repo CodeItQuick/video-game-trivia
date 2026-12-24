@@ -1,0 +1,13 @@
+{
+  "questionKey": "4IwtauD8BrlL",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives read the corrections of an experienced developer as control of the design and not as poor use of the agent. The question goes from observed behavior back to its reason, so diagnosis fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup lists a rejected plan, \"another data structure\" and \"a smaller change\", and the key says \"She keeps the design decisions\". The key names the category of the listed acts. The year of daily use and the passed tests also remove the other three answers, so the text alone is sufficient.",
+      "suggestedFix": "Describe the interruptions with less obvious design content, or remove one of the facts that exclude the other answers, so that the player must know how experienced developers work with agents."
+    }
+  ]
+}

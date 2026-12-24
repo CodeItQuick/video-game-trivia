@@ -1,0 +1,39 @@
+{
+  "questionKey": "jR6E5So1kz9Z",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An invoice app made from a one-line prompt now serves four companies from one database, and every search returns everybody's invoices. What is the probable cause?",
+  "inferredObjective": "The player can trace a missing tenant separation to a requirement that the prompt never stated, and can exclude data and session faults from the symptoms.",
+  "givenInformation": [
+    "The full prompt asks only for login, invoice creation and invoice search.",
+    "One company used the app without problems.",
+    "Four companies now share the app and its database.",
+    "Each search shows the invoices of all four companies.",
+    "Each invoice names the correct company."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The prompt never mentions companies or who can see what, so the search has no company filter. The correct company names and the fact that every search is mixed exclude the data and session causes.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The quoted prompt is the whole instruction that the tool received.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An AI tool does not reliably add tenant separation that nobody asked for.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The cause is a fault in the running system, such as bad records or sessions, and not a gap in the prompt.", "answer": "C", "removedByText": true, "resolvedBy": "Each search shows all four companies, which one wrong session does not produce." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "If records carry the wrong company, a correct filter still returns foreign invoices.", "assumptions": ["Some records have a wrong company"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that each invoice names the correct company.", "resolvedBy": "" },
+    { "answer": "B", "argument": "AI tools do drop instructions, and a user can think that \"log in\" implies private data.", "assumptions": ["The prompt contains a rule about separation"], "contradictsScenario": true, "standing": "wrong", "reason": "Login, creation and search all exist. The quoted prompt has no separation instruction to ignore.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Session mix-ups in shared apps do show a user the data of another company.", "assumptions": ["The search filters by the company of the session"], "contradictsScenario": true, "standing": "wrong", "reason": "A wrong session shows one other company to some users. Here every search shows all four.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The app was specified for users, not for several companies. With one company the gap was invisible, and with four it shows in each search.", "assumptions": ["The tool built only what the prompt asked"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits every symptom: correct records, a fault in all searches, and no fault with one company.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The fit with the symptoms: all searches affected, correct company names, no fault with one company", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

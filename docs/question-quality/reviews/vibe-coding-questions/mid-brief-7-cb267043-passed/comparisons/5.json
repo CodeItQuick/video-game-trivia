@@ -1,0 +1,13 @@
+{
+  "questionKey": "7DPf08iIzJ0T",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives are about the limit of warned business staff as the check for flaws outside the code. The written one states it as a choice and the reviewer states it as knowledge, but the player rejects the same proposal in both. An answer to a colleague is an action, so practical application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer could answer without knowledge. \"No serious flaw must reach the management\" makes any single check look unsafe, and \"the staff can miss serious flaws outside the code too\" is the only answer that names a missed flaw. A careful person picks it without a view on how well warned staff check.",
+      "suggestedFix": "Replace the absolute goal with a limit that makes the proposal attractive, such as time for only one extra check, and ask where that check goes."
+    }
+  ]
+}

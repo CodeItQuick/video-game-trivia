@@ -1,0 +1,133 @@
+{
+  "questionKey": "9AVT7LOwPaG3",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In a set of experiments, either people or an AI told the code generator what to do. The question asks which division of roles gave the best results.",
+  "inferredObjective": "The player knows that a person must keep the direction of the work, while the AI takes other parts of it.",
+  "givenInformation": [
+    "There were 20 experiments with 737 participants.",
+    "Groups did vibe coding.",
+    "The instructions came from humans or from an AI."
+  ],
+  "explanationOnly": [
+    "The count of 20 experiments.",
+    "The count of 737 participants."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "People hold the goal and correct the direction over many rounds. An AI that instructs another AI drifts from the goal. A mix with a human in the lead keeps the direction and uses the speed of the AI.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Human direction keeps repeated vibe coding on target better than AI direction does.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Performance means how well the result matches the goal, and not speed or cost.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The measure of the experiments, such as the similarity of the result to a target."
+    },
+    {
+      "text": "In a human-led hybrid the person gives the instructions and the AI does another part, such as the evaluation.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A definition of \"hybrid\" in the setup."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Best means the most output in the least time.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "The criterion for performance in the question."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The person sets and corrects the direction, and the AI adds capacity, so the group gets both strengths.",
+      "assumptions": [
+        "The measure is the quality of the result."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Clear human direction is known to matter in repeated prompt work, and the hybrid keeps it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A complete AI loop has no delay and no misunderstanding between a person and a tool.",
+      "assumptions": [
+        "The measure is speed or cost."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is best only for speed. For quality, a loop without a person has nobody who corrects a wrong direction.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "An AI writes more detailed instructions than a person, and the person still catches errors at the end.",
+      "assumptions": [
+        "Detail in an instruction is worth more than intent."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A later human check repairs less than a correct direction from the start.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Models follow the phrasing of other models well, so AI instructions give more exact code.",
+      "assumptions": [
+        "The instructing AI knows the goal as well as a person does."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The AI gives long instructions that move away from the goal over the rounds.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "A performance measure that the text does not name.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The measure, such as the quality of the result against the goal."
+    }
+  ],
+  "secondReadWords": [
+    "Human-led hybrid",
+    "AI-led hybrid",
+    "AI-led instructions"
+  ],
+  "answerShownByForm": "A",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Performed best\" has no criterion. For the quality of the result, a human lead wins. For speed or cost, \"AI does everything\" is a reasonable choice.",
+      "recommendation": "Name the measure, such as \"gave the result closest to the goal\"."
+    },
+    {
+      "part": "answers",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The setup knows only \"humans or AI giving the instructions\", and then two answers use \"hybrid\" with no definition. A player also cannot separate \"AI-led hybrid\", \"AI-led instructions\" and \"AI does everything\" on a first read.",
+      "recommendation": "Say in each answer who instructs and who evaluates, such as \"Humans instruct, AI evaluates\"."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Three answers put the AI in the lead, and only \"Human-led hybrid\" puts a person there. The odd one out is visible without the question.",
+      "recommendation": "Add an answer where humans do all the roles, in place of one of the AI-led answers."
+    }
+  ],
+  "verdict": "reword"
+}

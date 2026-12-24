@@ -1,0 +1,100 @@
+{
+  "questionKey": "yuGI9U24hbcC",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An app made with an AI app builder, a platform that makes a whole app from prompts.",
+      "inEvidence": "AI app builder platforms: six platforms in three domains.",
+      "standing": "match",
+      "explanation": "The tenant app is one example of an app from the type of platform that was studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The app comes from prompts, and the screens look finished before the first use.",
+      "inEvidence": "Platforms produce polished user interfaces over absent or broken backends.",
+      "standing": "match",
+      "explanation": "'The screens look finished' is the polished interface of the claim. The two days and the specialist are scenario details.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The weak part is the server side that handles the reports.",
+      "inEvidence": "Absent or broken backends, and no platform above 60 percent on engineering quality.",
+      "standing": "match",
+      "explanation": "How the server handles the reports is backend work, which is the part that the claim finds weak.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The interface is good and the backend is weak.",
+      "inEvidence": "Polished interfaces over absent or broken backends.",
+      "standing": "match",
+      "explanation": "The contrast between the two parts goes the same way.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Makes no statement about security or about a pass rate.",
+      "inEvidence": "Security scores belong to another area, and the study covers 18 evaluation cells in 2026.",
+      "standing": "match",
+      "explanation": "The answer stays with backend work and does not use the excluded security scores. The sample size is judged under certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Calls it 'the usual weakness of apps from such platforms'.",
+      "inEvidence": "Moderate grade, six platforms, and 'The authors call it descriptive of the sample'.",
+      "standing": "wider",
+      "explanation": "'Usual' for 'such platforms' presents the result as a known trait of the whole class. The authors limit it to the platforms that they tested.",
+      "suggestedFix": "Ask: 'Which specialist fits the weakness that a 2026 test of six such platforms found?'"
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'none scored above 60 percent on engineering quality' and 'Six platforms, three domains and 18 evaluation cells'."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Says which part is usually weak.",
+      "inEvidence": "Scores that show weak backends.",
+      "severity": "none",
+      "explanation": "The question gives no reason for the weakness.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Selects a specialist for one app from the usual weakness of the class.",
+      "inEvidence": "A pattern across six platforms.",
+      "severity": "none",
+      "explanation": "The choice rests on what is usual. The question does not say that this app has a broken backend.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Usual weakness'.",
+      "inEvidence": "The claim states the pattern for the platforms without an exception.",
+      "severity": "none",
+      "explanation": "'Usual' speaks of a frequent result and not of a certain one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The specialist checks the backend. No failure is explained.",
+      "inEvidence": "Scores across 18 evaluation cells.",
+      "severity": "none",
+      "explanation": "No failure occurred in the scenario, so the benchmark is not used to explain one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Applies the weakness to all 'such platforms'.",
+      "inEvidence": "Six platforms in 2026, descriptive of the sample.",
+      "severity": "minor",
+      "explanation": "The step from six platforms to the class is larger than the authors allow. A player with the exact finding would still have the backend checked first.",
+      "suggestedFix": "Ask: 'Which specialist fits the weakness that a 2026 test of six such platforms found?'"
+    }
+  ]
+}

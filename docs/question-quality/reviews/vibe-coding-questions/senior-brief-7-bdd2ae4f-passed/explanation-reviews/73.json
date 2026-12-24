@@ -1,0 +1,15 @@
+{
+  "explanationKey": "OY8pmJlzHS1C",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It singles out the booking service: \"One call of each function with a small set of data shows little of this.\" The other three projects are described as mostly covered by the test.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed test, the booking service, and the \"Thirty rules, charts or input checks\" of the other answers. It names no letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the cause: the service \"stores seats that many customers change\", so it depends on the data layer, which one call for each function hardly exercises.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player drawn to the 30 fee rules reads that they \"look like more work, but each one is a basic function, and the test called each of them\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The pattern of failures is credited to ProjDevBench and the data-layer cause to a 2026 study of backends. The step to a booking service follows as an argument about that service, and no study is said to have tested one.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the benchmark, the year and the \"six agents\", and it limits the second result to \"generated backends\". It also says that the test \"does not prove that these three projects are free of faults\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns what to expect from a passed basic test: it covers rules and checks, and it says little about a project that lives on shared stored data.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup states the one call for each function and the small set of data. That many customers change the seats of a booking service is common knowledge of such a system, not a hidden scenario fact.", "suggestedFix": "" }
+  ]
+}

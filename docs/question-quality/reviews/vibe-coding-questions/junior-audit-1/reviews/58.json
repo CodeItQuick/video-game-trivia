@@ -1,0 +1,35 @@
+{
+  "questionKey": "O0aP6ciEgBI3",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "What percentage of the LAMMPS input scripts from eight LLMs had syntax that the simulator accepted?",
+  "inferredObjective": "The player recalls one pass rate. The probable idea behind it is that a script that parses can still describe the wrong simulation, but the question does not ask for that.",
+  "givenInformation": ["Eight LLMs wrote input scripts in 2026.", "LAMMPS is a molecular dynamics simulator.", "The measure is how often the scripts pass the parser."],
+  "explanationOnly": ["The year 2026", "The count of eight LLMs"],
+  "selectedAnswer": "C",
+  "selectedReason": "LLMs usually produce correct syntax for a tool with much public documentation, and a parser checks only syntax. A high rate also gives the useful contrast with scripts that parse but are physically wrong.",
+  "confidence": 0.55,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "LAMMPS has enough public examples for models to learn its syntax.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The models were strong general models, and the scripts were of ordinary complexity.", "kind": "missing", "changesAnswer": true, "resolvedBy": "Which models wrote the scripts and how complex the requested simulations were." },
+    { "text": "The rate is for the first attempt, with no feedback from the parser.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The number of attempts and whether the models saw parser errors." }
+  ],
+  "otherReadings": [
+    { "reading": "LAMMPS is a niche language, so the study shows that LLMs fail even at its syntax.", "answer": "B", "removedByText": false, "resolvedBy": "A fact about the kind of errors that the study found, syntax errors or errors of physics." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The average of strong and weak models on a specialist command language can easily land at one half.", "assumptions": ["The eight models differ widely in skill."], "contradictsScenario": false, "standing": "defensible", "reason": "No given fact and no general knowledge of the work makes this rate less reasonable than a high rate.", "resolvedBy": "The model names, the task complexity and the number of attempts." },
+    { "answer": "B", "argument": "LAMMPS commands depend on order and on exact style names, and one invented command stops the parser.", "assumptions": ["Most scripts contain at least one invented command."], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs weak models or very complex tasks, and the scenario suggests neither.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Public manuals and example scripts teach the syntax well. The hard part is the physics, which a parser does not check.", "assumptions": ["The models are current general models."], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the usual pattern that syntax is the easiest part for an LLM.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A specialist format with little training data can defeat each model.", "assumptions": ["The models know almost nothing about LAMMPS."], "contradictsScenario": false, "standing": "wrong", "reason": "LAMMPS is widely used and openly documented, so nearly total failure is not credible.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["simulator parser"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "answers", "category": "one-defensible-answer", "severity": "blocker", "explanation": "'About 50 percent' and 'About 90 percent' are both reasonable rates. The text gives no model names, task complexity or attempt count, so an expert guesses.", "recommendation": "Move the rate into the setup, and ask what a parser pass does not prove about a script." },
+    { "part": "question", "category": "practical-relevance", "severity": "major", "explanation": "'How often did the scripts pass' asks for one figure about a specialist simulator. No choice in ordinary software work depends on it, and only a reader of the study knows it.", "recommendation": "Test the lesson, that correct syntax is not correct behavior, instead of the figure." }
+  ],
+  "verdict": "replace"
+}

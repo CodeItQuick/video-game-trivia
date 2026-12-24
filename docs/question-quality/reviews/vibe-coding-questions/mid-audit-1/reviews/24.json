@@ -1,0 +1,94 @@
+{
+  "questionKey": "z59TnX+tozIG",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Builders repaired a broken app with prompts and nothing else. The question asks which description they gave of that experience.",
+  "inferredObjective": "The player recognizes that repair by prompt alone has an unpredictable result.",
+  "givenInformation": [
+    "Vibe coding sessions were recorded.",
+    "The builders had a broken app.",
+    "They tried to fix it only with prompts."
+  ],
+  "explanationOnly": [
+    "The fact that the evidence is recorded sessions"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The same repair prompt can fix the fault, do nothing or break another part. Builders who cannot see the cause experience that as chance.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Model output varies from one attempt to the next.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A builder with a lot of practice can learn which prompts repair which faults.",
+      "assumptions": [
+        "The faults are simple and repeat."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Generated repairs vary, and \"fully\" leaves no room for any surprise.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "An enthusiast can say that enough prompts always fix the app in the end.",
+      "assumptions": [
+        "Attempts are free and without limit."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that the builders were \"trying\" to fix the app, which does not fit a guarantee.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Each prompt is another throw, and the builder does not know if it helps before the app runs again.",
+      "assumptions": [
+        "The builders did not diagnose the cause."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that matches the variable outcome of blind repair.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Iteration is the normal way to better software, so each round can bring the app nearer to a working state.",
+      "assumptions": [
+        "A repair does not break other parts."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Repairs by prompt often bring regressions, so progress is not steady.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only \"Steady improvement\" can attract a person with some knowledge. \"Fully predictable\" and \"Guaranteed success\" are claims that nobody makes about the repair of a broken app.",
+      "recommendation": "Replace the two extreme answers with moderate and believable experiences, such as \"slow but reliable\" or \"good for small faults only\"."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Three answers are abstract and positive, two of them with the absolute words \"Fully\" and \"Guaranteed\". \"Dice rolls\" is the only metaphor and the only negative one, so it stands out with the question covered.",
+      "recommendation": "Give all four answers the same form, either four metaphors or four plain descriptions, with no absolute words."
+    }
+  ],
+  "verdict": "reword"
+}

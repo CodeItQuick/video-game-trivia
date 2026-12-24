@@ -1,0 +1,15 @@
+{
+  "explanationKey": "k9hITbKKBfsI",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The same students and equally difficult programs by the teacher show if the author makes a difference\" supports the measurement with the programs of the teacher.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats the displayed measurements: experienced developers, another AI model and the opinion of the students. The 32.5 percent belongs to the study and fits the \"one third\" of the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says what is missing without a comparison: \"Beginners can also fail with code that a person wrote.\"", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The choice of experienced developers is refused with a reason: they \"change the reader and not the code\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study is credited with the share and with automation bias, both in the evidence. \"This share alone does not show\" separates the reading of the author from the result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 32 students of a first course and the 160 task instances, so the population and the small size are visible.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to compare the same readers on human code of equal difficulty before blaming the style of AI code.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The one third, the claim about style and the equal difficulty of the added programs are in the setup. Nothing about the scenario appears first in the explanation.", "suggestedFix": "" }
+  ]
+}

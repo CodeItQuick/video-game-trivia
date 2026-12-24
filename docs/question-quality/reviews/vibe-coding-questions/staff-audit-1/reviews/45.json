@@ -1,0 +1,100 @@
+{
+  "questionKey": "9+x46sfyb3pq",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "AI-generated services used more and more memory in a two-day load test. How did services that people wrote behave in the same test?",
+  "inferredObjective": "The player knows that memory growth in long runs is not special to generated code, so that code from both sources needs a long load test.",
+  "givenInformation": [
+    "Generated service apps grew memory under 48-hour loads.",
+    "A 2026 study ran human-written versions the same way."
+  ],
+  "explanationOnly": [
+    "The year of the study."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Services that people write also leak memory or keep unbounded caches in long runs, so a similar pattern is plausible. The text does not give the result, so this is a judgment and not a conclusion.",
+  "confidence": 0.75,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The human-written versions in this study also grew in memory.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The measured memory trend of the human-written versions."
+    },
+    {
+      "text": "'Aging' means the slow loss of resources or performance in a process that runs for a long time.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The human-written versions are the healthy baseline that shows the generated apps to be at fault.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "A sentence that gives the memory trend of the human-written versions."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Experienced authors close connections and release buffers earlier, so memory returns sooner.",
+      "assumptions": ["The study measured the time to release memory."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup describes total growth and mentions no measure of cleanup speed.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A mature service has been through production load, its leaks were repaired, and its memory stays level after the warm-up.",
+      "assumptions": ["The human-written versions were mature and well maintained."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Many human-written services hold steady for two days. Nothing in the text says that these did not, so an expert cannot remove this answer.",
+      "resolvedBy": "The statement that the human-written versions also grew in memory during the 48 hours."
+    },
+    {
+      "answer": "C",
+      "argument": "A service with a configuration error can stop as soon as the load starts.",
+      "assumptions": ["The human-written versions were not able to take the load."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A version that stops at once gives no 48-hour comparison, so a study does not use it as one.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Leaks come from frameworks, caches and pools that both kinds of code use, so both kinds grow.",
+      "assumptions": ["Both kinds share the same stack or the same mistakes."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Growth in long runs is a well-known problem of services that people write, and the shared test conditions make a shared pattern plausible.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [
+    "aging patterns"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "'What did the human-written versions show?' asks for a measurement that the text withholds. Both 'Flat memory use' and 'Same aging patterns' occur in real services that people write. A person who knows memory leaks well can pick either one.",
+      "recommendation": "Put the result in the setup, that the human-written versions also grew in memory, and ask what the team must conclude or do about its load tests."
+    },
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'aging patterns' is a research term that the setup does not use. The setup speaks of memory that grows, so the player must connect the two terms.",
+      "recommendation": "Write 'Similar memory growth'."
+    }
+  ],
+  "verdict": "reword"
+}

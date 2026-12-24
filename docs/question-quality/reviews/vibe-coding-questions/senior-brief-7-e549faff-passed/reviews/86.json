@@ -1,0 +1,46 @@
+{
+  "questionKey": "pmnyRVIN7KVB",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An agent did well on programs with a published standard as input. What does a tool built from meeting notes demand that this success gives no evidence about?",
+  "inferredObjective": "The player finds the condition that differs between a successful trial and a new use: a precise specification against incomplete notes.",
+  "givenInformation": [
+    "The earlier programs had 1,000 to 10,000 lines",
+    "The agent worked alone, for days on each program",
+    "The input was published technical standards",
+    "Most programs passed strict tests",
+    "The booking tool has 5,000 lines and starts from meeting notes",
+    "The way of working stays the same"
+  ],
+  "explanationOnly": ["A published standard often comes with a conformance test suite"],
+  "selectedAnswer": "D",
+  "selectedReason": "Size, duration and lack of help are the same in both cases. The input is the difference: a standard states its rules, and meeting notes leave many of them out.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Meeting notes leave business rules undecided", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Published technical standards define behavior almost completely", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which quality did the strict tests of the earlier programs not measure", "answer": "B", "removedByText": true, "resolvedBy": "The question asks what the earlier programs tested, not what their test suites measured, and those programs had the same size" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Passing tests at the end does not show how the errors were repaired.", "assumptions": ["Someone helped the agent"], "contradictsScenario": true, "standing": "wrong", "reason": "The agent worked alone, so each repair happened without a developer.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Tests check behavior. A program can pass them with an inconsistent design, so design was not measured.", "assumptions": ["\"Test\" means that a test suite measured the quality"], "contradictsScenario": false, "standing": "edge-case", "reason": "The earlier programs reached 10,000 lines, so they did exercise this need. It is also no difference between the two jobs, while the input is.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A booking tool can need long work, and agents can lose track.", "assumptions": ["The earlier runs were short"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the agent worked for days on each program.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Notes do not say what happens with a double booking or a late cancellation, and no standard ever left such a choice to the agent.", "assumptions": ["Notes are less complete than a standard"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only need that comes from the changed input.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Did the earlier programs not test\" uses \"test\" for \"put to the proof\", directly after \"passed strict tests\", where it means a test suite. A reader who mixes the two senses gives B some support, because test suites do not measure design.",
+      "recommendation": "Replace the verb, for example with \"Which need of the booking tool was absent from the earlier programs?\""
+    }
+  ],
+  "verdict": "keep"
+}

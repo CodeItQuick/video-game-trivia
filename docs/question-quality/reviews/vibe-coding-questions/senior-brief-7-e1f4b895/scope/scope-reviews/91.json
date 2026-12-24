@@ -1,0 +1,97 @@
+{
+  "questionKey": "pFvRmtWO6Iok",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Sales staff without SQL knowledge who check generated database queries.",
+      "inEvidence": "Non-experts who find and correct errors in text-to-SQL queries, with no significant gap by expertise.",
+      "standing": "match",
+      "explanation": "Staff without SQL knowledge are an example of the non-experts in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The staff used the explanations for a year, and then they judge the bare SQL text in pull requests.",
+      "inEvidence": "User studies that compare interactive step-by-step explanations with other ways to handle errors.",
+      "standing": "wider",
+      "explanation": "The claim compares displays. It does not report how people do without the explanations after long use. The year of practice makes a learning effect possible, and the first wrong answer states that effect. The missing fact is that practice with the explanations does not carry over to plain SQL.",
+      "suggestedFix": "Remove the year of practice: let other sales staff who never used the tool approve the queries, and give as the reason that the pull request has no step-by-step explanation."
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of wrong queries that the staff miss.",
+      "inEvidence": "'how many errors non-experts catch', measured as accuracy.",
+      "standing": "match",
+      "explanation": "Missed wrong queries are the counterpart of the errors that people catch.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Without the explanations, the staff miss more wrong queries.",
+      "inEvidence": "With the explanations, accuracy rose from 48 to 85 percent.",
+      "standing": "match",
+      "explanation": "Better detection with the explanations and worse detection without them are the same difference, read from the other side.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A tool in daily use at a company.",
+      "inEvidence": "Research prototypes, small studies and models of 2024.",
+      "standing": "match",
+      "explanation": "The tool in the setup has the same features as the prototypes, and the setup states its good result as a fact. The age of the models does not change what a reader sees in plain SQL.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Which result do you expect from these approvals'.",
+      "inEvidence": "Moderate grade, with a large difference between the displays.",
+      "standing": "match",
+      "explanation": "The question asks for an expectation and gives no size for the effect.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "experimental", "basis": "'accuracy rose from 48 to 85 percent, against 56 and 67 percent for two earlier correction methods' in 'a 2024 user study', which is a comparison of set conditions" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The staff miss more 'because they relied on the explanations'.",
+      "inEvidence": "The way a query is shown 'decides how many errors non-experts catch', from a comparison of methods.",
+      "severity": "none",
+      "explanation": "The comparison of displays supports a causal reading of the explanations. The open point is the transfer after a year of practice, and the conditions record it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "An expected result for a group of sales staff.",
+      "inEvidence": "Accuracy across the participants of user studies.",
+      "severity": "none",
+      "explanation": "The question asks what to expect of a group and assigns no result to one person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'The staff miss more of the wrong queries' as the expected result.",
+      "inEvidence": "A higher accuracy with explanations.",
+      "severity": "none",
+      "explanation": "The question asks for an expectation, and 'more' does not say that the staff miss all or most of the queries.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task of a system is explained.",
+      "inEvidence": "The studies measure people and not systems.",
+      "severity": "none",
+      "explanation": "The question predicts how people check queries, and it does not say why the AI wrote a wrong query.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One tool with step explanations that a user can open and correct.",
+      "inEvidence": "Research prototypes with interactive or editable step explanations.",
+      "severity": "none",
+      "explanation": "The question describes a tool of the studied type and does not extend the result to all query tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "questionKey": "H6qeSS5VUhpZ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People without web experience first let a wizard generate a site and then change it by hand in two tasks, the second of which is larger. How does the completion rate move from task to task?",
+  "inferredObjective": "The player knows that an AI site generator makes the start easy for beginners, but that the manual customization afterwards stays difficult and stops many of them.",
+  "givenInformation": [
+    "The tool generates whole websites, like Wix ADI",
+    "The testers have no web experience and get no help",
+    "A start wizard makes the site in task 1",
+    "The testers customize the site by hand in an editor in tasks 2 and 3",
+    "Task 3 asks for more changes than task 2"
+  ],
+  "explanationOnly": [
+    "The completion rates that a usability study measured",
+    "The parts of the editor that confuse beginners"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The wizard does the work in task 1. The editor needs skills that the testers do not have, and task 3 asks for more of this work without help, so completion falls at each step.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The wizard asks only simple questions, so a beginner can finish it.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Practice in task 2 does not make up for the larger amount of work in task 3.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Task 3 is larger than task 2.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The testers learn the editor in task 2 and then do better in task 3.", "answer": "D", "removedByText": true, "resolvedBy": "The setup says that task 3 asks for more changes and that the testers get no help." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "These products are sold to beginners, and their editors use drag and drop, so most people can complete small edits too.", "assumptions": ["The editor is as easy as the wizard"], "contradictsScenario": false, "standing": "wrong", "reason": "A full site editor has many panels and concepts, and testers without experience or help fail there more often than in a guided wizard.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The first contact with a new tool is confusing, and the testers improve with practice.", "assumptions": ["The wizard is harder than manual editing"], "contradictsScenario": true, "standing": "wrong", "reason": "The wizard makes the site for the tester, so it is the easiest step.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The automatic step carries the beginner, and the manual steps remove that support while the amount of work grows.", "assumptions": ["Manual edits are hard for a beginner"], "contradictsScenario": false, "standing": "defensible", "reason": "Each fact of the setup points to more difficulty from one task to the next.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Task 2 is the first contact with the editor, so the testers pay the learning cost there and profit in task 3.", "assumptions": ["Learning is stronger than the extra work of task 3"], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs quick learning without help, and the setup stresses more work and no help.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "A careful reader without software knowledge gets the order from the text: a wizard does task 1, tasks 2 and 3 are \"by hand\" with \"no help\", and task 3 \"asks for more changes than task 2\".",
+      "recommendation": "Accept this as a reasoning question, or describe the content of tasks 2 and 3 and let the player judge which one is harder."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "C9+NU3PeDVs0",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says 'In both cases, most students changed the part with the fault', which is the marked answer. The study sentences keep the same direction: a bug in the code leads to code edits, and a fault from the prompt leads to a refined prompt.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The correct prompt of program 1, the obeyed prompt of program 2, the random order and the 'equally simple code' are all in the setup. Practice, harder code and trust are the three displayed wrong answers, and no answer is named by a letter or a position. The 2,636 sessions belong to the cited study, not to the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It locates each fault from the setup: 'Program 1 has a fault in the code, because its prompt is correct' and 'Program 2 follows its prompt and is still wrong, so its prompt has the fault'. It then matches each repair to that location.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Trust is the strongest wrong answer, because the AI obeyed the prompt of program 2. The explanation admits that this is possible, then rejects it: 'nothing in the course shows trust, and the place of the fault already explains both repairs'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding starts with 'A 2026 study of 2,636 sessions' and keeps the word 'tended' from the evidence. The advice 'Before you repair a wrong program, compare it with its prompt' comes later as an instruction to the player, and it is not attributed to the study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the sample, the population ('917 introductory students') and the setting ('a course about prompts'). It omits that the bugs were injected and that the models are not named, but neither limit changes how a player uses the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last two sentences give an action for work: compare the wrong program with its prompt, 'Then change the part that has the fault'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that both programs are wrong, that the prompt of program 1 is correct and that program 2 does exactly what its prompt says. The fault in the prompt of program 2 is a deduction from those facts, not a new fact.", "suggestedFix": "" }
+  ]
+}

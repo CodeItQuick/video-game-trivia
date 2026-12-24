@@ -1,0 +1,100 @@
+{
+  "questionKey": "NFyPD20zdVH9",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A small arcade game that a coding agent made.",
+      "inEvidence": "3,330 generated projects from 14 LLMs, and 97 games across 11 genres with coding agents.",
+      "standing": "match",
+      "explanation": "An arcade game from an agent is one case of the generated games. The claim does not list the genres, but it states the weak part for generated games in general.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The game comes from a written description, starts, and shows no error.",
+      "inEvidence": "\"A generated game that runs is often not the game that was asked for\".",
+      "standing": "match",
+      "explanation": "The setup is the exact situation of a project that executes while its specification is unchecked.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The check looks at whether the player can win or lose.",
+      "inEvidence": "\"Game rules and ending conditions are the hardest parts\".",
+      "standing": "match",
+      "explanation": "A win or a loss is the ending condition of a game.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A game that runs can still be weak at its end.",
+      "inEvidence": "Execution \"runs well ahead of\" agreement with the specification.",
+      "standing": "match",
+      "explanation": "Both say that a successful start is the easier part.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One short check before a demonstration, not a full test.",
+      "inEvidence": "Three benchmarks of 2025 and 2026, one of them with board games.",
+      "standing": "match",
+      "explanation": "The question does not say that the check is sufficient, and no limit in the boundary favors another option.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The check \"targets a known weak part\".",
+      "inEvidence": "Moderate grade, \"hardest parts\".",
+      "standing": "match",
+      "explanation": "\"Known weak part\" reports the finding and does not predict that this game is broken.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Spec2Game, 14 LLMs and 3,330 generated projects in 2026. GameXpert-Bench, 97 games across 11 genres\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question names a weak part and no cause of it.",
+      "inEvidence": "Scores for parts of generated games.",
+      "severity": "none",
+      "explanation": "The answer is a place to look and not an explanation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The check is advised for this one game.",
+      "inEvidence": "Results over many games.",
+      "severity": "none",
+      "explanation": "A pattern across games is a good reason to check one game, and the question does not claim that this game has the defect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"A known weak part of generated games\".",
+      "inEvidence": "\"Often not the game that was asked for\".",
+      "severity": "none",
+      "explanation": "\"Weak part\" means a higher risk and not a failure in every game.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure occurred before the check.",
+      "inEvidence": "Differences across many projects.",
+      "severity": "none",
+      "explanation": "The benchmark guides a test and is not used to explain a defect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"Generated games\" as a class.",
+      "inEvidence": "14 LLMs, several coding agents and 11 genres.",
+      "severity": "none",
+      "explanation": "The evidence covers many models and genres, so the general phrase does not rest on one tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

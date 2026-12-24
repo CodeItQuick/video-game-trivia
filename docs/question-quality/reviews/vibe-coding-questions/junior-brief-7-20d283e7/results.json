@@ -1,0 +1,308 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798115088682",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-24T12:27:19.760Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 1,
+      "questionKey": "16ESCuCubLU+",
+      "tags": [
+        "Builders & Skills",
+        "Programming Knowledge"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.92,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can match evidence to a claim: only a link between computer science knowledge and better output speaks for lessons on programming basics.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 2,
+      "questionKey": "y0tAour74mEQ",
+      "tags": [
+        "Checking Unread Code",
+        "Quality Assurance"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.98,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that a manual walk through the pages shows visible failures and hides security faults in storage.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 3,
+      "questionKey": "z4zK96cq5/oa",
+      "tags": [
+        "Iteration & Repair",
+        "Dead Ends"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.96,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that a run of unhelpful replies predicts that a person quits better than the number of errors or the wait does.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "distractor-quality"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 5,
+      "questionKey": "/uC85iePiZnu",
+      "tags": [
+        "Checking Unread Code",
+        "Silent Failures"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can recognize a silent failure: code that drops bad input without a report ends cleanly and loses data.",
+      "answerableWithoutKnowledge": false,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 6,
+      "questionKey": "SrgvG8zp2c2G",
+      "tags": [
+        "Checking Unread Code",
+        "Comprehension"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can isolate the one thing that differs between two cases and see that trust in AI output lowers scrutiny.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 7,
+      "questionKey": "1g7RcpRbwJXq",
+      "tags": [
+        "Iteration & Repair",
+        "Re-prompting"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.93,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can find a repeated request by its meaning, also when it is a complaint in other words.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "sufficient-information"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 8,
+      "questionKey": "jGjToK9ha1Oq",
+      "tags": [
+        "Prototype to Production",
+        "Deployment"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.98,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that deployment and maintenance are the parts where a non-programmer with an AI tool needs an expert.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 9,
+      "questionKey": "/tKBOBawkzYv",
+      "tags": [
+        "Prototype to Production",
+        "Domain Experts"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.98,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can see that success with a small tool does not carry over to a large, critical system.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "brevity",
+        "distractor-quality"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 10,
+      "questionKey": "zku4Ipi9qw0W",
+      "tags": [
+        "Builders & Skills",
+        "Motivation"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.93,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The visitors do not already expect the tool to be too hard when they read the slogan.",
+          "resolvedBy": "A statement of what the visitors expect of the difficulty, or an answer D that speaks of actual use"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The visitors do not already expect the tool to be too hard when they read the slogan.",
+          "resolvedBy": "A statement of what the visitors expect of the difficulty, or an answer D that speaks of actual use"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "\"Find the tool too difficult\" means that visitors expect difficulty from the words \"Learn programming\", before they try the tool.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "An answer D that says that they tried the tool, or a fact that the visitors expect it to be easy"
+        }
+      ],
+      "inferredObjective": "The player can see that a message about learning misses visitors who only want a finished app.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 11,
+      "questionKey": "w2kJzuYSTmqL",
+      "tags": [
+        "Builders & Skills",
+        "Prompt Vocabulary"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can tell a gap in vocabulary from a gap in intent, in the tool or in the code.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

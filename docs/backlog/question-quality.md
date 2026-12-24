@@ -3357,16 +3357,98 @@ that is about 304 agents and 28 million tokens. One run takes one file.
 - The topic coverage and the tier coverage of the bank do not change
 - The ticket records the counts and the agents, and compares the bank with its baseline
 
-### QUIZ-1304 · Fix the other three files of the vibe-coding bank
-**Type:** Feature | **Priority:** P2
+### QUIZ-1304 · Fix the other questions of the vibe-coding bank
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-24. All 400 questions of `domain/src/vibe-coding-questions/` had a blind review. 360 questions are
+new and passed the blind, evidence, explanation and objective reviews. 40 were good and did not change. For 11
+questions, three drafts on the old claim failed, so each one got a different claim: junior 13, 20, 38, 59 and 65, mid 6, 11,
+20 and 43, senior 98, and staff 81. The work used 301 agents and about 24 million tokens. The positions and the first tags
+did not change. The key claims changed for these 11 questions only. `docs/question-quality/author-brief.md` holds the brief for the next bank.
 **Depends on:** QUIZ-1250
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
 order of the ranking of QUIZ-1249.
 
 **Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
 
-**Size:** 47 questions with a defect: `junior.ts` 9, `senior.ts` 19, `staff.ts` 19. At the cost of the pilot,
-that is about 230 agents and 21 million tokens. One run takes one file.
+**Audit:** on 2026-12-24 a blind review read the 387 questions that the pilot did not change. The scripts had
+flagged 53. The review found a blocker in 84 questions and a major defect in 269 more. It found 34 with no such
+defect, and gave the verdict keep to 31. The reviews are in the `*-audit-1` folders of
+`docs/question-quality/reviews/vibe-coding-questions/`.
+
+| File | Reviewed | Blocker | Major | Smaller or none |
+|---|---|---|---|---|
+| `junior.ts` | 100 | 27 | 65 | 8 |
+| `mid.ts` | 87 | 19 | 60 | 8 |
+| `senior.ts` | 100 | 18 | 74 | 8 |
+| `staff.ts` | 100 | 20 | 70 | 10 |
+
+The most frequent defects are weak wrong answers (183 questions), facts missing from the setup (162) and a key
+that a person can guess (96). The 400 questions share 95 claims, and most claims have four or five questions.
+
+**Limits of the audit:** each question had one blind reviewer. An evidence review then read the 34 questions
+with no large defect, and 7 of them said more than their claim. So 360 questions need new words, and 40 stay.
+
+**Result for `junior.ts`, 2026-12-24:** 89 of the 100 questions are new and passed the blind, evidence, explanation
+and objective reviews. Six questions were good and did not change: 4, 26, 30, 31, 45 and 57. For 13, 20, 38, 59 and 65,
+three drafts failed, so the original questions are back. They still have the defects of the audit.
+
+- **Cost:** 74 agents and 5.7 million tokens, with the evidence review of the 34 good questions included. One
+  accepted question costs about 64,000 tokens.
+- **Most frequent reason for a failed draft:** the key says more than the claim.
+- **Not measured:** the difficulty. The flag `answerableWithoutKnowledge` of the blind review does not separate easy
+  questions from hard ones, so its counts say nothing about it.
+- **Guesses by form:** `guess-keys.mjs` proves no pattern in the new file. Its strongest strategy gets 31 percent
+  of 58 choices, and chance gives 25 percent.
+
+**Result for `mid.ts`, 2026-12-24:** 77 of the 100 questions are new and passed the same four reviews. Nineteen questions
+did not change. For 6, 11, 20 and 43, three drafts failed, so the original questions are back. They still have the
+defects of the audit.
+
+- **Difficulty rule:** the user chose a rule that grows with the tier. In `mid.ts`, about half of the questions need
+  knowledge of the finding. In `senior.ts` and `staff.ts`, most questions need it. No review measures this.
+- **Cost:** 62 agents and 5.2 million tokens. One accepted question costs about 67,500 tokens.
+- **Rounds:** five. The last round passed 7 of 7 drafts, after its brief asked for the simplest question that the claim
+  supports and for no rate or degree.
+- **Most frequent reasons for a failed draft:** the setup lacks the fact that decides between two answers, and the key
+  says more than the claim.
+- **Guesses by form:** the longest answer is the key in 35 percent of the choices. It was 52 percent before. In
+  `senior.ts` and `staff.ts`, which did not change at that time, it was 43 and 46 percent.
+
+**Result for `senior.ts`, 2026-12-24:** 92 of the 100 questions are new and passed the same four reviews. Seven questions
+did not change. For 98, three drafts failed, so the original question is back. It still has the defects of the audit.
+
+- **Cost:** 72 agents and 5.8 million tokens. One accepted question costs about 64,000 tokens.
+- **Rounds:** five. The first three rounds drafted new questions and revised failed ones at the same time.
+- **Two reviewers, one wrong answer:** for 83, two blind reviewers chose the same wrong answer with confidence and kept
+  the question. The survey result contradicts what most experts expect. The new draft gives the result in the setup and
+  asks what it shows.
+- **Most frequent reasons for a failed draft:** the setup lacks the fact that decides between two answers, and a
+  sentence needs a second read.
+- **Guesses by form:** the longest answer is the key in 17 percent of the choices. It was 43 percent before, and chance
+  gives 25 percent. In `staff.ts`, which did not change at that time, it was 46 percent.
+
+**Result for `staff.ts`, 2026-12-24:** 91 of the 100 questions are new and passed the same four reviews. Eight questions
+did not change. For 81, three drafts failed, so the original question is back. It still has the defects of the audit.
+
+- **Cost:** 68 agents and 5.4 million tokens. One accepted question costs about 59,000 tokens.
+- **First drafts:** 62 of 92 passed the blind review and the evidence review. The author brief had the causes of the
+  earlier files.
+- **Most frequent reasons for a failed draft:** a sentence needs a second read, and the key says more than the claim.
+- **Guesses by form:** the longest answer is the key in 28 percent of the choices. It was 46 percent before.
+
+**Comparison with the baseline:** in the whole bank, the longest answer is the key in 26 percent of the choices, and
+chance gives 25 percent. `guess-keys.mjs` proves no pattern. The questions without an `intent` went from 395 to 23, and the
+warnings of QQ005, QQ007, QQ009 and QQ010 went from 67 to 2.
+
+**The last 11 questions, 2026-12-24:** the results for each file above describe the bank before this step. The user asked for
+other claims. Each author got two claims of the same category for a position, and chose the one that gave the better question.
+
+- **Result:** all 11 passed the four reviews, ten in two drafts or fewer and staff 81 in three.
+- **Cost:** 25 agents and about 1.5 million tokens.
+- **What it shows:** a different claim helped where three more drafts on the old claim did not.
+
+**Limits:** the 40 unchanged questions had no explanation review. No review measures the difficulty, so the answers of
+players must show it.
 
 **Acceptance Criteria:**
 - Each file goes through `docs/question-quality/remediation.md`
@@ -3808,7 +3890,7 @@ had only tertiary students, so a player can apply its result to children.
 | QUIZ-1301 | Fix the ai-workflow bank | E103 Existing Question Bank Remediation | P2 | No |
 | QUIZ-1302 | Fix the agentic-coding bank | E103 Existing Question Bank Remediation | P2 | No |
 | QUIZ-1303 | Fix the ai-security bank | E103 Existing Question Bank Remediation | P2 | No |
-| QUIZ-1304 | Fix the other three files of the vibe-coding bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1304 | Fix the other questions of the vibe-coding bank | E103 Existing Question Bank Remediation | P2 | Yes |
 | QUIZ-1305 | Fix the agent-specs bank | E103 Existing Question Bank Remediation | P2 | No |
 | QUIZ-1306 | Fix the dev bank | E103 Existing Question Bank Remediation | P2 | No |
 | QUIZ-1307 | Fix the databases bank | E103 Existing Question Bank Remediation | P2 | No |

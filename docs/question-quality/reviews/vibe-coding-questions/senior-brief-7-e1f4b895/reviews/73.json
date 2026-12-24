@@ -1,0 +1,105 @@
+{
+  "questionKey": "TjZLHAYl1out",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An agent built a shop and all feature tests with valid and invalid input pass. One developer can read one part before the launch. Which part is the typical weak place of agent-built projects?",
+  "inferredObjective": "The player knows that agent-built projects tend to fail in resource and transaction handling, which input tests per feature do not exercise.",
+  "givenInformation": [
+    "An agent built the shop from the requirements",
+    "Each feature has tests with valid and invalid input, and all pass",
+    "The discount rules are unusual",
+    "The database code uses a common library",
+    "One developer has one day for one part"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "Tests of features with valid and invalid input cover the rules and the forms. They do not show a missing transaction, a leaked connection or a fault under parallel orders, and agents are weak at such resource handling.",
+  "confidence": 0.66,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The tests of the discount rules check the correct meaning of the rules, limits and exceptions included",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "Who wrote the tests, and if they cover the limits and exceptions of the discounts"
+    },
+    {
+      "text": "The tests do not cover parallel use, failures in the middle of an order, or open connections",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement that the tests run one request at a time"
+    },
+    {
+      "text": "The words \"known to fail\" refer to evidence that puts resource handling above business rules",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The kind of failure that the evidence counted"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The weak place is unusual business logic, which the agent can misread in the code and in its own tests",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "A statement that the owner of the rules wrote or approved the discount tests"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Unusual rules are rare in training data. If the agent misread a requirement, its own tests repeat the mistake and pass, and each wrong discount costs money.",
+      "assumptions": ["The agent wrote the tests", "The tests do not settle the meaning of the rules"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The setup calls the rules unusual and does not say who wrote the tests, so an experienced reviewer has a sound reason to start here.",
+      "resolvedBy": "The author of the discount tests and their coverage of limits and exceptions"
+    },
+    {
+      "answer": "B",
+      "argument": "Layout faults are visible to every customer, and tests of input do not see them.",
+      "assumptions": ["A layout fault is as costly as a wrong order"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A person sees a layout fault by a look at the page, so a day of code reading is a poor use for it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Transactions and connections fail under load or in the middle of an operation. Input tests stay green, and a common library does not place the transaction limits for you.",
+      "assumptions": ["The tests send one input at a time", "The discount tests are sound"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the part whose typical faults the described tests cannot show, and agents are often weak at resource handling.",
+      "resolvedBy": "A statement that the tests cover the discount rules correctly and do not run requests in parallel"
+    },
+    {
+      "answer": "D",
+      "argument": "Missing input checks are a well-known fault in generated code and a security risk.",
+      "assumptions": ["The tests with invalid input are weak"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that tests with invalid input exist for each feature and pass, so this part has the most direct evidence.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["to look where agent-built projects are known to fail"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "A and C are both defensible. \"The discount rules are unusual\" points an expert to rules that the agent can misread, and the text does not say who wrote the tests. If the agent wrote them, \"all tests pass\" says little about the discounts. The setup also does not say that the tests leave out parallel orders, which is the reason for C.",
+      "recommendation": "State that the shop owner wrote the discount tests with their limits and exceptions, and that each test sends one request at a time."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The words \"where agent-built projects are known to fail\" refer to evidence that the text does not describe. Different sources name business logic, input checks or resource handling, so the player must guess which source the author used. The words \"to look where\" also need a second read.",
+      "recommendation": "Ask for the part where the passing tests leave the most serious faults unseen, and remove the words \"known to fail\"."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,64 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 13,
+      "questionKey": "lQbuMFLsdKor",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: answer A: \"the functions of an app\" can mean the things that an app does or the functions in its code. A software person can first think of code functions, which do not suit a florist. The answer stays the best one with either meaning."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 20,
+      "questionKey": "y45umecvDXyo",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: answer A: In \"Rows chosen to test the script with values before and after\", the phrase \"with values before and after\" first attaches to \"test the script\" and not to \"Rows\". The meaning is recoverable and the choice of answer does not change."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 38,
+      "questionKey": "7B6xvamVUsHz",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 59,
+      "questionKey": "TDiAHGxm2WDM",
+      "score": 99,
+      "verdict": "keep",
+      "why": "The score is 99 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Resistance to guesses: minor: question: \"all that you asked the AI for\" is almost a definition of the complete set of prompts. \"asked\" points to the two prompt answers, and \"all\" removes the answer with only the first prompt. The player does not need to work out why code changes fail to show intent."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 65,
+      "questionKey": "/uYCI0aFHNjY",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    }
+  ]
+}

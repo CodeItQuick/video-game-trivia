@@ -1,0 +1,103 @@
+{
+  "questionKey": "ZlPyQ/9UE2rH",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners rated AI explanations as much clearer than compiler messages, but repairs took the same time. Which belief of the course is false according to these results?",
+  "inferredObjective": "The player can separate perceived clarity from measured performance, and can see that a better rating did not give a faster repair.",
+  "givenInformation": [
+    "The course wants beginners to repair errors faster.",
+    "100 beginners used both types of help for different errors.",
+    "The clarity scores were 5 of 10 for compiler messages and 9 of 10 for AI explanations.",
+    "A repair took about 12 minutes with either type."
+  ],
+  "explanationOnly": [
+    "The number of beginners in the trial."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Clarity increased from 5 to 9 and the repair time stayed at 12 minutes. This contradicts the belief that more clarity gives faster repairs.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The plan of the course is to give beginners AI explanations in place of compiler messages.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement in the setup of what the course plans to do."
+    },
+    {
+      "text": "The errors in the two groups had similar difficulty.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement that the errors were similar or were assigned at random."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The trial measured clarity and time. One changed a lot and the other did not change, so the assumed link is absent.",
+      "assumptions": [
+        "The two sets of errors are comparable."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only assumption that joins the two measured quantities, and the results are against it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Equal times can mean that the beginners did not read the explanations, so the text had no effect.",
+      "assumptions": [
+        "Equal times show that the text was not read."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The trial did not measure reading, and the beginners scored the clarity of the explanations, which suggests that they read them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A score of 5 is in the middle, and repairs with compiler messages were not slower, so the messages are perhaps not hard.",
+      "assumptions": [
+        "A score of 5 of 10 means that a message is easy to understand."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The low score relative to 9 supports this assumption more than it contradicts it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "If the explanations were clear but did not help, some of them were possibly wrong.",
+      "assumptions": [
+        "Wrong content caused the equal times."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The trial gives no data about correctness, so it cannot contradict this assumption.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [
+    "the plan of the course"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The question refers to \"the plan of the course\", but the setup gives only a goal: \"A course wants beginners to repair errors faster.\" It never says that the course will use AI explanations. The player reads the setup again to find a plan and must infer it.",
+      "recommendation": "State the plan in the first sentence, for example that the course plans to replace compiler messages with AI explanations so that beginners repair errors faster."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "The beginners used compiler messages \"for some errors\" and AI explanations \"for others\". The text does not say that the errors were equally difficult, so harder errors in one group can hide a time difference.",
+      "recommendation": "Add that the two sets of errors were of similar difficulty."
+    }
+  ],
+  "verdict": "reword"
+}

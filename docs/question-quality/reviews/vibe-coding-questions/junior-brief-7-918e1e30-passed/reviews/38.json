@@ -1,0 +1,40 @@
+{
+  "questionKey": "7B6xvamVUsHz",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An invoice tool meets a scan that it cannot read. Of four behaviors, which one does the most damage to a budget that a sales team bases on the displayed total?",
+  "inferredObjective": "The player recognizes that a silent skip, which gives a plausible but incomplete result, is worse than a visible failure or a result with a warning.",
+  "givenInformation": [
+    "The tool adds up the invoices of a month.",
+    "The sales team plans its budget with the total.",
+    "The team sees only what the tool shows at the end.",
+    "The tool cannot read some scanned invoices.",
+    "The AI proposes four reactions to an unreadable scan."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The tool skips the invoice and shows a total that is too low, and nothing on the screen tells the team. Each other proposal makes the problem visible.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The sales team learns about a problem only from the final output of the tool.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Proposal C shows the total and nothing about the skipped scan, as its text describes all that the tool does.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A wrong number that looks right does more harm to a plan than a missing number or a number with a warning.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The most harmful reaction is the one that leaves the team without any total.", "answer": "B", "removedByText": true, "resolvedBy": "The question asks about harm for the budget, and an error prevents a budget on a false number." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The total is still incomplete, and a busy team can copy the number and ignore the list of names.", "assumptions": ["The team ignores the names on the screen."], "contradictsScenario": false, "standing": "wrong", "reason": "The team sees which invoices are absent and can add them, so the harm is smaller than with a silent gap.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One bad scan blocks the full month, so the team has no figure to plan with.", "assumptions": ["A delay costs more than a plan on a false total."], "contradictsScenario": false, "standing": "wrong", "reason": "The failure is visible and someone can repair the scan. No false figure enters the budget.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The run looks successful, the total is too low, and the team has no sign that an invoice is absent.", "assumptions": ["The output has no message about the skipped scan."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only proposal in which the team plans with a wrong figure and cannot know it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Zero is a false amount, and the tool puts it into the sum on purpose.", "assumptions": ["The team ignores the warning about the low total."], "contradictsScenario": false, "standing": "wrong", "reason": "The sum is the same as with a skipped scan, but the warning tells the team not to trust it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most harmful", "decidedBy": "The effect on the budget that the sales team bases on the displayed output.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "LvRyxdJ+0r4w",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "100 students in a 2026 study, and similar students in the next test.",
+      "inEvidence": "\"The preregistered 2026 study of 100 tertiary students\".",
+      "standing": "match",
+      "explanation": "The setup describes the sample correctly, and the colleague and the answer stay with \"such students\" and \"similar students\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The students built software through prompts to an AI model.",
+      "inEvidence": "Vibe coding performance of the students.",
+      "standing": "match",
+      "explanation": "Software built through prompts is a plain description of vibe coding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Performance, with a correlation of .39 for computer science results and .29 for writing results.",
+      "inEvidence": "\"CS achievement correlated at r = .39 and writing skill at r = .29\".",
+      "standing": "match",
+      "explanation": "The two numbers and the two measures are those of the claim. The effect of a course appears only as the untested conclusion of the colleague.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The correlations do not yet show which course improves performance, so a test with a lot is necessary.",
+      "inEvidence": "The skills \"predict\" performance and \"correlated\" with it.",
+      "standing": "match",
+      "explanation": "The question treats the finding as an association and asks for the test that a causal conclusion needs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The next test uses similar students.",
+      "inEvidence": "One study of 100 tertiary students for the two correlations.",
+      "standing": "match",
+      "explanation": "The question does not extend the result to professionals, and it teaches the main limit, which is that no course was assigned.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The numbers are reported as results, and the conclusion of the colleague is open.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question asks what \"tests\" the conclusion. It does not say that the conclusion is true or false.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"CS achievement correlated at r = .39\" in a study of 100 students, and \"a 2025 study that rewrote 164 HumanEval prompts at CEFR levels across several models\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Only the colleague states a causal effect, and the question asks how to test it.",
+      "inEvidence": "Correlations between school results and performance.",
+      "severity": "none",
+      "explanation": "The correct answer corrects the step from correlation to cause and does not make it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Results of groups of students.",
+      "inEvidence": "Correlations in one group of 100 students.",
+      "severity": "none",
+      "explanation": "The question predicts nothing for one student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The correlations are given as numbers.",
+      "inEvidence": "The same numbers, .39 and .29.",
+      "severity": "none",
+      "explanation": "No tendency becomes a certainty, because the strength of each relation is visible.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task is part of the question.",
+      "inEvidence": "A correlation study and a study of rewritten prompts.",
+      "severity": "none",
+      "explanation": "The question is about the design of a study and not about the failure of a system.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The conclusion and its test cover \"such students\".",
+      "inEvidence": "Tertiary students.",
+      "severity": "none",
+      "explanation": "The words \"such\" and \"similar\" hold the question inside the student group.",
+      "suggestedFix": ""
+    }
+  ]
+}

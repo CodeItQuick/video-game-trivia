@@ -1,0 +1,97 @@
+{
+  "questionKey": "V5hUc26FxMJP",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students who will vibe code web apps with an AI app builder.",
+      "inEvidence": "19 students on Replit, plus Cursor and GitHub Copilot sessions.",
+      "standing": "match",
+      "explanation": "Students with an app builder are the group behind the 61 percent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Normal use of the builder after a demo in which each feature worked.",
+      "inEvidence": "Prompts during vibe coding sessions.",
+      "standing": "match",
+      "explanation": "The question predicts the prompts of the later student sessions, and those are what the study counted. The demo is only the contrast.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The kind of prompt that students send most.",
+      "inEvidence": "\"61 percent of students' prompts on Replit were debugging requests\"",
+      "standing": "match",
+      "explanation": "Both concern the share of prompt kinds, and the repair of a failed feature is a debugging request.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Repair prompts come more often than prompts for new features.",
+      "inEvidence": "\"Most prompting in a vibe coding session is repair, not new features\"",
+      "standing": "match",
+      "explanation": "The order of repair over new features is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The prediction covers students only and gives no percentage.",
+      "inEvidence": "A small group of 19 students on one platform; models not named.",
+      "standing": "match",
+      "explanation": "The question keeps to students and to a rank of prompt kinds, so the small sample does not change the choice of the demo.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"will probably send most\"",
+      "inEvidence": "Moderate grade, 61 percent.",
+      "standing": "match",
+      "explanation": "\"Probably\" suits a majority from a small study that a larger set of sessions supports.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"19 students thinking aloud on Replit in 2025, and 11,579 Cursor and GitHub Copilot sessions\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause for the repair prompts is stated.",
+      "inEvidence": "Counts of prompt kinds.",
+      "severity": "none",
+      "explanation": "The question asks only which kind is most frequent.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A prediction for a group of students.",
+      "inEvidence": "A share over the prompts of 19 students.",
+      "severity": "none",
+      "explanation": "The prediction is about the students together and has the word \"probably\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"probably send most\"",
+      "inEvidence": "61 percent of the prompts.",
+      "severity": "none",
+      "explanation": "The question states the largest share as probable and not as the only kind of prompt.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No system failure is explained.",
+      "inEvidence": "Session data and no benchmark.",
+      "severity": "none",
+      "explanation": "The failing feature in the answer is a demo request, not a case to diagnose.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students with an app builder that is not named.",
+      "inEvidence": "Students on Replit, with similar patterns in Cursor and Copilot sessions.",
+      "severity": "none",
+      "explanation": "The group is the same, and evidence from three tools supports the step to another builder.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "UcXQEFZ/UkJV",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "18 users in 2025.",
+      "inEvidence": "\"a 2025 study of 18 users\".",
+      "standing": "match",
+      "explanation": "The year and the number of users are the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Users checked LLM data-wrangling scripts, and some saw visual tests generated from the constraints in the prompt.",
+      "inEvidence": "\"tests generated from prompt constraints and shown visually\" for \"LLM data-wrangling scripts\".",
+      "standing": "match",
+      "explanation": "The task and the aid are the studied ones. The boundary does not say that only some users saw the tests, so the source must confirm the word \"Some\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Issue detection.",
+      "inEvidence": "\"detection of issues\" in the scripts.",
+      "standing": "match",
+      "explanation": "The question asks about the exact measure that the boundary names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The visual tests improved detection.",
+      "inEvidence": "The tests \"improved detection of issues\".",
+      "standing": "match",
+      "explanation": "The correct answer uses the same verb as the boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup states the small sample, the year and the type of script.",
+      "inEvidence": "One study of 18 users on data-wrangling scripts.",
+      "standing": "match",
+      "explanation": "The player sees each limit that the boundary gives for this study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Improved it\", as the result of one small study.",
+      "inEvidence": "\"improved\", at moderate grade.",
+      "standing": "match",
+      "explanation": "The words \"those visual tests\" keep the statement on the study, and no size of effect is added.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "unknown",
+    "basis": "\"a 2025 study of 18 users in which tests ... improved detection\" does not say if the researchers assigned the conditions"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The visual tests improved issue detection.",
+      "inEvidence": "The boundary itself says that the tests \"improved detection\". It does not state the design.",
+      "severity": "none",
+      "explanation": "The causal verb comes from the evidence, and the question reports the finding of the study.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A result of the study as a whole.",
+      "inEvidence": "A result over 18 users.",
+      "severity": "none",
+      "explanation": "The question does not promise the improvement to one user.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "What the tests did in this study.",
+      "inEvidence": "Detection improved in this study.",
+      "severity": "none",
+      "explanation": "The past tense \"did\" does not say that such tests always help.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No system failure is explained.",
+      "inEvidence": "A user study result.",
+      "severity": "none",
+      "explanation": "The question uses no difference between benchmarks to explain a case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Only the 18 users and their data-wrangling scripts.",
+      "inEvidence": "The same users and scripts.",
+      "severity": "none",
+      "explanation": "\"those visual tests\" does not extend the result to other code or other people.",
+      "suggestedFix": ""
+    }
+  ]
+}

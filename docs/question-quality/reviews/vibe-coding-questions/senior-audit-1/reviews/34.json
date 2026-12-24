@@ -1,0 +1,56 @@
+{
+  "questionKey": "pyCsY8nbFuSx",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In a benchmark where agents rebuild programs that they can only run and observe, what fraction did the top agent complete?",
+  "inferredObjective": "The player remembers one benchmark score. At most, the player has a sense of how well agents rebuild software without its source.",
+  "givenInformation": ["The task is to reimplement programs from behavior", "The agents do not see the source", "The agents are frontier agents of 2026"],
+  "explanationOnly": ["The benchmark name MirrorCode"],
+  "selectedAnswer": "C",
+  "selectedReason": "Strong agents can rebuild small and medium programs when they can compare outputs, and they fail on the largest ones. A middle score agrees with that. This is an estimate, not a fact that I can derive.",
+  "confidence": 0.55,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "'That work' is counted as the share of target programs that were fully solved.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The unit of the score: programs, tests passed or lines" },
+    { "text": "The program set has both small programs and very large ones.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The size range of the target programs" },
+    { "text": "The score belongs to one release of the benchmark and one best model.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The date of the result and the model name" }
+  ],
+  "otherReadings": [
+    { "reading": "The share of behavior tests passed across all programs, with partial credit.", "answer": "B", "removedByText": false, "resolvedBy": "The unit of the score" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Complete programs without source are long tasks, and one missed behavior fails the whole task.", "assumptions": ["Only a full match counts", "Most programs are large"], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds for a set of mostly large programs, which the text does not suggest.", "resolvedBy": "The scoring rule and the program sizes" },
+    { "answer": "B", "argument": "A runnable original is a perfect oracle, so an agent can repeat until the outputs match.", "assumptions": ["The budget is large", "Partial credit counts"], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds with partial credit or small programs. The text states neither.", "resolvedBy": "The scoring rule and the program sizes" },
+    { "answer": "C", "argument": "The agents finish the smaller programs and fail on the larger ones.", "assumptions": ["The sizes are mixed", "A program is the unit"], "contradictsScenario": false, "standing": "edge-case", "reason": "It is the most plausible estimate, but no given fact and no working knowledge makes it better than A or B.", "resolvedBy": "The published score with its unit" },
+    { "answer": "D", "argument": "Unseen source removes the main input that agents use in a repository.", "assumptions": ["Agents cannot learn from behavior alone"], "contradictsScenario": false, "standing": "wrong", "reason": "Agents of 2026 rebuild at least small command-line programs from observed output.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "best", "decidedBy": "The highest score on the benchmark", "isStated": false, "changesAnswer": false, "resolvedBy": "The benchmark ranking" }
+  ],
+  "secondReadWords": ["that work"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "No answer is defensible from the text. 'About a tenth', 'About half' and 'Nearly all' each hold for some mix of program sizes, and a person who knows agents well cannot tell which mix applies.",
+      "recommendation": "Ask what made the agents fail or succeed, which a player can reason about, and move the score to the explanation."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "'How much of that work' does not say if the unit is programs, tests or code. The unit can change the answer.",
+      "recommendation": "Name the unit, for example 'what share of the programs'."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for one score of one benchmark. The score goes out of date with the next model, and no decision at work follows from it.",
+      "recommendation": "Ask which kind of program to give to an agent for such a rewrite."
+    }
+  ],
+  "verdict": "replace"
+}

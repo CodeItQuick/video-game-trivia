@@ -1,0 +1,37 @@
+{
+  "questionKey": "6sbVWvXvJS3z",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A team judges three tools on one generated app each. Which ability that daily work needs does this one-round trial not show?",
+  "inferredObjective": "The player sees that a one-shot comparison does not measure how well a tool changes an app over later rounds of feedback.",
+  "givenInformation": [
+    "Three tools get the same short description.",
+    "Each tool returns one app.",
+    "The team tries the apps and picks the tool with the best one.",
+    "The purpose is daily vibe coding."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The trial stops when the team tries the apps. No tool gets feedback or a second request, but daily vibe coding consists mostly of such changes.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The team sends no request after it tries the apps.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Daily vibe coding needs repeated changes to an app.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A short description leaves details open, so the trial shows how a tool fills gaps.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "\"Short\" does not mean \"unclear\", so the trial never shows how a tool handles unclear text.", "answer": "A", "removedByText": true, "resolvedBy": "The word \"short\" tells a careful reader that details are absent and that each tool must choose them." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The description can be short and still precise. Then the trial says little about a vague request, which is common in daily work.", "assumptions": ["The short description leaves nothing open."], "contradictsScenario": false, "standing": "edge-case", "reason": "A short description of a whole app nearly always leaves gaps, and the apps show how each tool filled them.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The team picks the best app, and it did not say that it counts the edits that an app needs.", "assumptions": ["The team does not notice if an app fails to run."], "contradictsScenario": true, "standing": "wrong", "reason": "The team tries each returned app, so it sees directly if the app runs.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A short description possibly asks for one feature only, so the trial does not show work on several features.", "assumptions": ["The description names one feature."], "contradictsScenario": false, "standing": "edge-case", "reason": "A complete app usually has several features, and the setup gives no sign of an app with one feature.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Each tool acts one time. The reaction to feedback on an existing app is never observed.", "assumptions": ["Daily work continues after the first version."], "contradictsScenario": false, "standing": "defensible", "reason": "The procedure in the setup has no step after the trial of the apps, and daily work depends on that step.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

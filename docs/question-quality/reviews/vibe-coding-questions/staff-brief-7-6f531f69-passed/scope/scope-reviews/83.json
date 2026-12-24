@@ -1,0 +1,100 @@
+{
+  "questionKey": "lViQr/1taTg2",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "\"100 students\"",
+      "inEvidence": "\"100 tertiary students\"",
+      "standing": "match",
+      "explanation": "The question reports the sample of the study and keeps its statements to \"these students\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The students built software with prompts, and an AI wrote the code.",
+      "inEvidence": "A vibe coding environment that mirrors commercial tools.",
+      "standing": "match",
+      "explanation": "The setup defines vibe coding in the same sense as the studied environment.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Writing skill and computer science grades went with vibe coding results.",
+      "inEvidence": "Writing skill and computer science achievement predicted vibe coding performance.",
+      "standing": "match",
+      "explanation": "\"Grades\" is a plain word for achievement, and \"results\" is a plain word for performance.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Higher skills go with better results, and the effect of a course goes further than the study.",
+      "inEvidence": "Both skills \"predicted performance\". No course was given to the students.",
+      "standing": "match",
+      "explanation": "The correct answer marks exactly the step from prediction to cause that the claim does not take.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The link with the grades stayed for students with equal general cognitive skills.",
+      "inEvidence": "\"CS achievement stayed significant after controlling for general cognitive skills\"",
+      "standing": "match",
+      "explanation": "The setup states the statistical control in plain words, and it does not present it as proof of a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The skills \"help to predict\" the results.",
+      "inEvidence": "Moderate grade, one preregistered study and one case study.",
+      "standing": "match",
+      "explanation": "The question teaches caution about the study and uses the word \"predict\" for what the study supports.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"both writing skill and computer-science achievement predicted performance\", in \"a preregistered 2026 study of 100 tertiary students\", with a 2025 case study"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The causal statement about a course is the one that \"goes further than the study\".",
+      "inEvidence": "A prediction from measured skills.",
+      "severity": "none",
+      "explanation": "The question rejects the causal reading, so it does not overstate it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Grades \"help to predict who gets better results\".",
+      "inEvidence": "Achievement predicted performance across the group.",
+      "severity": "none",
+      "explanation": "\"Help to predict\" leaves room for students who do not follow the pattern.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The skills \"went with better results\".",
+      "inEvidence": "A significant association.",
+      "severity": "none",
+      "explanation": "The past tense reports the result of the study and does not promise it for each student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of a system or a student is explained.",
+      "inEvidence": "A study of people and their skills.",
+      "severity": "none",
+      "explanation": "The question is about the reach of a conclusion, not about one failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"the study of these students\"",
+      "inEvidence": "Tertiary students in one environment.",
+      "severity": "none",
+      "explanation": "The question names students throughout and does not carry the result to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

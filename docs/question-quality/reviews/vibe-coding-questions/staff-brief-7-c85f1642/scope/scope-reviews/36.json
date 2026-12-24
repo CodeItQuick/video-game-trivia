@@ -1,0 +1,97 @@
+{
+  "questionKey": "Ms60EbFKflDI",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Developers of a team who write most changes in an AI chat inside the editor.",
+      "inEvidence": "899 developers in Cursor and GitHub Copilot sessions committed to public repositories.",
+      "standing": "match",
+      "explanation": "Authors who use an AI chat in the editor are an example of the \"developers in real IDE chat sessions\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The author must check the behavior and now works in the AI chat. The reviewer judges only the design.",
+      "inEvidence": "Real IDE chat sessions in which developers give validation to the AI.",
+      "standing": "match",
+      "explanation": "The use of the chat is the studied situation. The rule for the reviewer is a detail of the case that shows the consequence of the delegation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether a person checks the behavior of the change.",
+      "inEvidence": "Delegation of \"validation to the AI rather than checking code and outputs themselves\".",
+      "standing": "match",
+      "explanation": "A check of behavior is a check of outputs, which is part of the measured delegation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The author lets the AI confirm the behavior, so the human check disappears.",
+      "inEvidence": "Developers delegate validation instead of checking for themselves.",
+      "standing": "match",
+      "explanation": "The words \"rather than checking\" support that delegation replaces the check of the person.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The gap is possible in a team that has a review process.",
+      "inEvidence": "Sessions from public repositories in 2025 to 2026. The boundary gives no result for teams with formal review.",
+      "standing": "match",
+      "explanation": "The question asks only which gap \"can\" open. The missing limit does not change the answer or how a player uses it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which gap can the use of the AI chat open\".",
+      "inEvidence": "Moderate grade, without a rate of delegation in the claim.",
+      "standing": "match",
+      "explanation": "\"Can\" presents a possibility, which moderate evidence of the behavior supports.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"11,579 Cursor and GitHub Copilot sessions from 899 developers\" and \"a 2025 grey literature review\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The use of the AI chat can open a gap in the checks.",
+      "inEvidence": "Observed sessions in which developers delegate validation to the AI.",
+      "severity": "none",
+      "explanation": "Delegation to the chat is the observed behavior itself, and it needs the chat. The question says \"can\" and predicts no size or rate of an effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A possible gap in the process of one team.",
+      "inEvidence": "Behavior across many sessions.",
+      "severity": "none",
+      "explanation": "The question asks what can happen and does not state that this team stops its checks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The author lets the AI confirm the behavior, as a possible event.",
+      "inEvidence": "Developers delegate validation in real sessions.",
+      "severity": "none",
+      "explanation": "\"Can\" in the question governs the answer, so the answer is not a statement of what always happens.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained.",
+      "inEvidence": "A corpus of chat sessions.",
+      "severity": "none",
+      "explanation": "The question looks for a weak point in a process and not for the cause of a failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An AI chat inside the editor, with no product named.",
+      "inEvidence": "Two products, Cursor and GitHub Copilot, with 899 developers.",
+      "severity": "none",
+      "explanation": "The studied tools are of the named type, and the question claims only a possibility for a team.",
+      "suggestedFix": ""
+    }
+  ]
+}

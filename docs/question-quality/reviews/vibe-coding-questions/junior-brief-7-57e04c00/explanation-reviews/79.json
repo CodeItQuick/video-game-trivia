@@ -1,0 +1,15 @@
+{
+  "explanationKey": "5wr7oCSiWnHN",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So first give your model similar feedback\" asks for exactly the number in the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The two shares, the feedback, the larger programs, the repeated test and the size of the set are all displayed. The 75.5 and 97.3 percent belong to a named 2023 study, so they are not confused with the 75 and 95 percent of the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that the shares \"come from different conditions, so the gap can come from the feedback and not from the model\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A repeated test shows \"how stable a share is, but the two conditions stay different\", which tells the player why it does not repair the comparison.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is marked with \"In a 2023 study\", and the advice follows with \"So\". \"The gap can come from the feedback\" is a possibility and not a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year, ChatGPT, the 184 bioinformatics exercises and \"feedback from the researchers\", and it says that the study does not cover larger programs.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to make the feedback conditions equal before a vendor score is compared with an own score.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says \"at the first attempt\" and \"with feedback from its engineers after each failure\", which is the full basis of the answer.", "suggestedFix": "" }
+  ]
+}

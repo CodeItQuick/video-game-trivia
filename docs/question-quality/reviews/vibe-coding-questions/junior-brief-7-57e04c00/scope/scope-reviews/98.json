@@ -1,0 +1,97 @@
+{
+  "questionKey": "KvDzmWHu3js1",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An order app from an AI app builder.",
+      "inEvidence": "Output of six AI app builder platforms in three domains.",
+      "standing": "match",
+      "explanation": "The app is one product of the type of platform that was scored.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Polished screens, a good demo on one laptop, and separate data on each phone after the launch.",
+      "inEvidence": "\"Polished user interfaces over absent or broken backends\".",
+      "standing": "match",
+      "explanation": "The setup shows the polished interface and then the symptom of an absent backend. The launch and the phones are details of the case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The app has no server and keeps orders in the browser.",
+      "inEvidence": "Absent or broken backends, and low scores on engineering quality.",
+      "standing": "match",
+      "explanation": "\"Has no server\" is the \"absent\" backend of the claim. The storage in the browser follows from the symptom that each phone shows only its own orders.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A missing backend leads to orders that other people cannot see.",
+      "inEvidence": "The interface is polished, and the backend is absent or broken.",
+      "standing": "match",
+      "explanation": "The fault is behind the interface in both texts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A wrong answer names loss of orders when several people save at once.",
+      "inEvidence": "Concurrency handling was as low as 6 percent, and the authors call the result descriptive of the sample.",
+      "standing": "match",
+      "explanation": "The low concurrency score makes that wrong answer a known weakness, but it does not fit the setup. Each person sees all the orders from their own phone and none from the others, which a collision between savers does not explain.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What is the most likely cause\".",
+      "inEvidence": "Moderate grade, 18 evaluation cells.",
+      "standing": "match",
+      "explanation": "The question asks for the best fit among four causes and does not claim proof.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "\"none scored above 60 percent on engineering quality\" and \"Six platforms, three domains and 18 evaluation cells in 2026\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The missing server is the likely cause of the missing orders.",
+      "inEvidence": "Platforms produce interfaces over absent or broken backends.",
+      "severity": "none",
+      "explanation": "The cause is read from the symptoms in the setup, and the claim supplies only that the fault is typical.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One order app.",
+      "inEvidence": "Scores across six platforms.",
+      "severity": "none",
+      "explanation": "\"Most likely\" keeps the step from the sample to this app a probability.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The most likely of four causes.",
+      "inEvidence": "Absent or broken backends in the sample.",
+      "severity": "none",
+      "explanation": "The question does not say that each app from a builder lacks a server.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Why the orders of other people are not visible.",
+      "inEvidence": "Benchmark scores that the authors call descriptive of the sample.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely cause, and the pattern of one phone and one data set selects the answer, not a benchmark score alone.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One unnamed AI app builder.",
+      "inEvidence": "Six platforms, with no platform above 60 percent.",
+      "severity": "none",
+      "explanation": "The finding covers several builders, and the question makes no statement about all of them.",
+      "suggestedFix": ""
+    }
+  ]
+}

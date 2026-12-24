@@ -1,0 +1,108 @@
+{
+  "questionKey": "bWjYtkYdVL1z",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A team inherits an order app that an AI app builder generated in full, and must make it ready for 200 internal users. Before the team reads the code, where must the plan expect most of the work: the screens, the server part, the link between them, or the tests?",
+  "inferredObjective": "The player knows that AI app builders usually produce usable screens and a weak server part, and plans the takeover effort around access control, data integrity and other server work.",
+  "givenInformation": [
+    "An AI app builder generated both the screens and the server part.",
+    "The server part stores the orders and controls access.",
+    "The team takes over the app and prepares it for 200 staff and managers.",
+    "The team writes the plan before it sees the code."
+  ],
+  "explanationOnly": [
+    "The person who made the app is a customer.",
+    "The exact number of users is 200."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Generated screens are visible, so the maker sees and corrects their faults during prompting. Faults in access rules, validation, data storage and concurrent use stay hidden in a demo. Those faults sit in the server part, and they matter when 200 people with two different roles use the app.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "AI app builders usually generate screens of better quality than server code.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The team has no evidence about this particular code, so the plan uses the usual pattern.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Staff and managers need different access rights, and the server must enforce them.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks what the team found in this app, so a player looks for evidence about the real state of the code.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the team writes the plan before it sees the code, and the question asks for an assumption."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Generated apps often have screens that call endpoints with the wrong fields or without error handling, so the integration can take much effort.",
+      "assumptions": [
+        "The screens and the server part are each sound alone, and only their contract is broken."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "One builder generated both parts together, so the basic link usually works in the demo. The weak access rules and data handling are inside the server part, and small repairs do not cover them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "200 staff and managers use the screens each day, and a generated interface can lack accessibility, consistent layout and good error messages.",
+      "assumptions": [
+        "The generated server part is already near production quality."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Screens are the part that these builders do best and that the maker checks by eye. The server part holds the order data and the access control, where hidden faults are common and costly.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The usual pattern of a generated app is a polished interface over a server part with weak authorization, validation and data design. A plan without code knowledge must put its effort there.",
+      "assumptions": [
+        "This app follows the usual pattern of AI app builders."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with known experience of generated apps, and it puts the effort where the setup puts the orders and the access control.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Generated apps often arrive with few or no tests, and a team needs tests before it can change unknown code safely.",
+      "assumptions": [
+        "The production code is almost ready, so only its verification is absent."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Missing tests are likely, but the answer also claims that the server part needs only small repairs. New tests of access and data rules usually expose larger server work.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "first",
+      "decidedBy": "The order in time: the plan that the team writes before it sees the code.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

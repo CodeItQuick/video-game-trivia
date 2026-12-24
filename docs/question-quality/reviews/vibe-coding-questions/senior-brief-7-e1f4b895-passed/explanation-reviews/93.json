@@ -1,0 +1,15 @@
+{
+  "explanationKey": "buYEa2Qyxsio",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A copy that lives for 20 seconds is therefore usually gone when the next message arrives\" states the same effect as the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 20 seconds, the copy, the turn and the next message are the terms of the setup. The Copilot traces and the 2025 chat sessions appear as research context and not as parts of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: the gaps between turns are idle periods that \"last minutes\", which is longer than the life of the copy.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who thinks that session time passes inside turns reads that \"agent turns complete quickly\" and that long waits inside turns fit \"streamed chat sessions of 2025\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The gaps of minutes are tied to named traces and sessions. The step to the 20-second copy is marked with \"therefore\", so the player sees that it is a deduction.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year 2026, the products and both sample sizes are named, and the contrast with 2025 chat sessions tells the player where the pattern does not hold.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to expect idle gaps of minutes between agent turns, and thus that a lifetime of seconds for a cached conversation is too short.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "\"the 20 seconds begin after the turn\" repeats \"After each turn, the server keeps the conversation\" from the setup. The length of the idle gaps is knowledge of the subject.", "suggestedFix": "" }
+  ]
+}

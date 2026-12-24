@@ -1,0 +1,100 @@
+{
+  "questionKey": "eWyDnPZuet1S",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Twelve nurses who cannot program.",
+      "inEvidence": "'Non-technical users', from a survey of 85 users, a hackathon and an account from a health educator.",
+      "standing": "match",
+      "explanation": "Nurses without programming skill are non-technical users, and one of the sources also comes from health work.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A one-day hackathon with prompts in a cloud AI tool, invented patient data and no developer. The plans continue with the same tool and no developer.",
+      "inEvidence": "'A 2025 hackathon' and 'Cloud development environments of 2025 to 2026'.",
+      "standing": "match",
+      "explanation": "The event and the type of tool are those of the boundary. The absence of a developer is the exact condition that makes the technical dependence relevant.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The nurses can build realistic prototypes, but the result does not support daily use on the wards.",
+      "inEvidence": "Users 'can build high-fidelity throw-away prototypes', but 'deployment and long-term maintenance stay dependent on technical expertise'.",
+      "standing": "match",
+      "explanation": "To keep a prototype in daily use is deployment plus maintenance. The three other plans only make more prototypes, which the finding supports.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The step from prototype to daily use is the one that goes too far.",
+      "inEvidence": "The prototype is within reach of the user, and the deployment is not without technical expertise.",
+      "standing": "match",
+      "explanation": "The question puts the line between prototype and deployment at the same place as the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The answer respects the limit that the prototypes are for trial and not for lasting use.",
+      "inEvidence": "The prototypes are 'throw-away', and the tools are cloud environments of 2025 to 2026.",
+      "standing": "match",
+      "explanation": "The throw-away limit is what the question tests, and the setup names a cloud tool.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "A plan 'goes further than the result of the hackathon supports'.",
+      "inEvidence": "Moderate grade from a survey with interviews, a hackathon and one personal account.",
+      "standing": "match",
+      "explanation": "The question judges what a result supports. It does not say that the daily use will fail, so it stays within a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'A 2026 survey of 85 users with 39 interviews, a 2025 hackathon, and a 2026 first-person account from a health educator'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause is stated. The question asks which plan the result does not support.",
+      "inEvidence": "Reports from users about what they could do and where they needed expertise.",
+      "severity": "none",
+      "explanation": "The words 'goes further than the result of the hackathon supports' speak about the reach of evidence, not about an effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One hospital and twelve nurses.",
+      "inEvidence": "A general pattern among non-technical users.",
+      "severity": "none",
+      "explanation": "The question does not predict that these nurses will fail. It says only that their hackathon does not show that they can run a tool in daily use.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Daily use is a plan beyond the support of the result.",
+      "inEvidence": "Deployment and maintenance 'stay dependent on technical expertise'.",
+      "severity": "none",
+      "explanation": "No frequency or certain outcome appears in the question or the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of a system is explained.",
+      "inEvidence": "No benchmark is part of the evidence.",
+      "severity": "none",
+      "explanation": "The scenario contains no failed task to diagnose.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The finding is applied to nurses with a cloud AI tool in a hospital.",
+      "inEvidence": "Non-technical users of cloud development environments, with a health educator among the sources.",
+      "severity": "none",
+      "explanation": "The case is inside the studied group and tool type. For the hospital setting, the answer advises less reliance on the prototype, not more.",
+      "suggestedFix": ""
+    }
+  ]
+}

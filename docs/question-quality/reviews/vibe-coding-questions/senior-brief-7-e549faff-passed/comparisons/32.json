@@ -1,0 +1,18 @@
+{
+  "questionKey": "RJoUMkOsOa+u",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to interpret one comparison of three divisions of work. The blind objective is narrower, because it also names the result for each job of the model.",
+  "flags": [
+    {
+      "kind": "reading",
+      "explanation": "The key 'An AI model can lead if people score each page' restates team 3, where 'the AI model writes the instructions and people score', and the setup says that 'team 3 ends farthest from it'. A careful reader matches the two sentences.",
+      "suggestedFix": "Ask for something that follows from the results and is not one of the three teams, such as which division of work to use for the next page under a stated limit."
+    },
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind review says that no knowledge is necessary. The jobs and the order of the teams are all in the setup, and the expected knowledge, 'how a coding model works from instructions in rounds', decides no answer.",
+      "suggestedFix": "Remove the final order of one team from the setup, so that the player needs knowledge of instructions and scores to judge the opinions."
+    }
+  ]
+}

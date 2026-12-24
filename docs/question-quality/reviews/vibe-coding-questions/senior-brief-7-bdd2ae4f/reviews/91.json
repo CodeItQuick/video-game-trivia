@@ -1,0 +1,39 @@
+{
+  "questionKey": "B6ArzFpLN0De",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People found more query errors while they had a step-by-step description. The manager says that they learned a skill and can lose the description. Which test result is needed to back that claim?",
+  "inferredObjective": "The player separates performance with an aid from learning that remains after the aid is gone, and names the test that shows the second.",
+  "givenInformation": [
+    "The two groups are similar and do not know SQL.",
+    "The first group had SQL text and result, and found about half of the errors.",
+    "The second group had the steps too, and found most errors.",
+    "The manager wants the second group to work without the steps next month."
+  ],
+  "explanationOnly": [
+    "The study behind the step-by-step view",
+    "The name for a test without the aid, such as a transfer test"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The plan is that the second group works without the steps. SQL text and result are exactly what remains when the steps go away. A score near most errors in that condition supports the plan, and a score near half refutes it.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Without the steps, the second group sees the SQL text and the result.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The result in C is measured after the group worked with the steps.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The result in C is a score from before the group saw the steps, so it shows no learning.", "answer": "C", "removedByText": true, "resolvedBy": "The plan concerns next month, and the similar first group already gives the level without the steps." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An expert score shows the highest level that is possible, so the manager can judge how good the second group is.", "assumptions": ["The question is how close the group is to experts"], "contradictsScenario": true, "standing": "wrong", "reason": "Experts with the steps say nothing about sales staff without the steps.", "resolvedBy": "" },
+    { "answer": "B", "argument": "If the first group also improves with the steps, the difference comes from the steps and not from the people.", "assumptions": ["The doubt is about the cause of the higher score"], "contradictsScenario": true, "standing": "wrong", "reason": "The groups are already similar. This result confirms that the aid helps, but it does not show that the skill stays without it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It tests the same people under the exact condition of the plan.", "assumptions": ["The test happens after the work with the steps"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only result that removes the aid from the group that the plan concerns.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A score that rises with practice is evidence that the group learns, and learning is the claim of the manager.", "assumptions": ["Progress with the aid carries over to work without it"], "contradictsScenario": true, "standing": "wrong", "reason": "The steps are still present, so the score cannot show if the group depends on them.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

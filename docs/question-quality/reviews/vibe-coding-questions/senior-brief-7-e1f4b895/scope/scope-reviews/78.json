@@ -1,0 +1,100 @@
+{
+  "questionKey": "V4cCZEzKFM7V",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Beginners who ask an AI model for programs on a course page.",
+      "inEvidence": "120 beginning coders and more than 900 CS1 students.",
+      "standing": "match",
+      "explanation": "Both are novices who prompt a model for code in a learning setting.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The programs fail their tests, and each new prompt extends the earlier one.",
+      "inEvidence": "\"When a generated program is wrong\", beginners \"kept extending a failing prompt\".",
+      "standing": "match",
+      "explanation": "The failing program and the extended prompt are the studied situation. The button is the scenario form of a fresh start.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The behavior of beginners after a failure, and the better result of a fresh prompt.",
+      "inEvidence": "Novices add detail \"instead of starting over\", \"even when a fresh one would have worked better\".",
+      "standing": "match",
+      "explanation": "The reason in the correct answer is almost the wording of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Rare use of a fresh start does not show that it is not needed.",
+      "inEvidence": "Beginners avoid the fresh prompt in cases where it is the better choice.",
+      "standing": "match",
+      "explanation": "The evidence separates use from need, and that contradicts the inference of the manager.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The answer covers beginners and only the cases in which a fresh prompt is better.",
+      "inEvidence": "The fresh-prompt result comes with a 2023 model, and prompting \"did not improve during the study\".",
+      "standing": "match",
+      "explanation": "The word \"even when\" keeps the condition. The age of the model does not change the advice to keep an option, and the 2026 students also added intent instead of reading the code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "A plain statement that beginners extend prompts even when a fresh one works better.",
+      "inEvidence": "Moderate grade, two studies with the same pattern.",
+      "standing": "match",
+      "explanation": "The statement has the same strength as the claim and does not say that a fresh prompt is always better.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Beginners kept extending a failing prompt\" and \"students whose prompts failed clarified their intent\" describe recorded behavior. No assigned condition is named."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The \"because\" gives a reason to disagree with the manager.",
+      "inEvidence": "Observed behavior of beginners after failures.",
+      "severity": "none",
+      "explanation": "The reason restates the observed pattern. The answer does not say that the button raises success.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Beginners as a group on a course page.",
+      "inEvidence": "Groups of 120 and more than 900 novices.",
+      "severity": "none",
+      "explanation": "The decision is about a page for many beginners and not about one person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Beginners \"almost never\" click, and they extend prompts.",
+      "inEvidence": "Beginners \"kept extending\" a failing prompt.",
+      "severity": "none",
+      "explanation": "\"Almost never\" is data of the scenario, and the answer has no \"always\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question does not say why one program fails.",
+      "inEvidence": "Patterns of prompt changes after failure.",
+      "severity": "none",
+      "explanation": "The subject is a page design decision.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Beginners with an unnamed model.",
+      "inEvidence": "Beginners with a 2023 code model and with GPT-4o mini.",
+      "severity": "none",
+      "explanation": "The group stays novices, and the answer makes no statement about professionals or all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

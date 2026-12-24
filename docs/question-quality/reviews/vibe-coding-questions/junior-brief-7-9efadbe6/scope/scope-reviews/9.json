@@ -1,0 +1,100 @@
+{
+  "questionKey": "clWR9CeFUWmO",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A clinician, then a nurse, both with little coding experience.",
+      "inEvidence": "'Domain experts with little or no coding experience'.",
+      "standing": "match",
+      "explanation": "A nurse is a domain expert in a hospital, with the same level of coding experience.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Two days, the same AI tool and a tracker for wheelchairs that need repair.",
+      "inEvidence": "A clinical inventory app in about 13 hours, with a narrow scope.",
+      "standing": "match",
+      "explanation": "The tracker is a single-purpose tool close to an inventory app, and two working days are near 13 hours.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "'A similar success', which is an app that meets its requirements in a short time.",
+      "inEvidence": "Working single-purpose tools built quickly, one 'meeting all eight requirements'.",
+      "standing": "match",
+      "explanation": "The success in the setup is the reported result: requirements met and hours spent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A narrow tool is the project most like the one that succeeded.",
+      "inEvidence": "The successes were 'single-purpose tools' with 'narrow scope'.",
+      "standing": "match",
+      "explanation": "The choice moves toward the kind of project that has evidence. The claim does not say that wider projects fail, and the question does not say so either.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup states as a plain fact that the app met its requirements, and it gives the nurse a tool for hospital use with no word on upkeep.",
+      "inEvidence": "'Case reports written by the builders', 'self-evaluated' and 'silent on long-term upkeep'.",
+      "standing": "wider",
+      "explanation": "A player does not learn that the builder judged the success, or that nothing is known about the time after the build. A repair tracker is useful only in continued use, so the player can apply the result where the evidence stops.",
+      "suggestedFix": "Write 'The clinician reported that the app met its eight requirements after about 13 hours', and ask 'Which project do you give to the nurse as a first trial?'"
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks which project to give and does not promise the result.",
+      "inEvidence": "Moderate grade, from a small number of case reports.",
+      "standing": "match",
+      "explanation": "The question compares four projects, and the evidence favors the narrow one. The missing self-evaluation is recorded under the limits.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'2026 case reports written by the builders' and 'self-evaluated'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Selects a project that resembles the earlier success.",
+      "inEvidence": "Reports of what was built, with no comparison of project types.",
+      "severity": "none",
+      "explanation": "The question does not say that the narrow scope caused the success.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One nurse gets a project on the basis of one clinician's result.",
+      "inEvidence": "Single cases that show what is possible.",
+      "severity": "none",
+      "explanation": "The hospital 'wants' a similar success. The question does not state that this nurse will have it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The choice of the project with the best chance.",
+      "inEvidence": "Domain experts 'can build' such tools.",
+      "severity": "none",
+      "explanation": "No word in the question turns 'can' into 'always'.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained.",
+      "inEvidence": "Case reports, not a benchmark.",
+      "severity": "none",
+      "explanation": "The question is about the choice of a future project.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The same AI tool, a similar builder and a similar tool in a hospital.",
+      "inEvidence": "Case reports by domain experts, one with Claude Code on Claude Sonnet 4.6.",
+      "severity": "none",
+      "explanation": "The setup keeps 'the same AI tool' and the same kind of builder, so it does not extend the finding to all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

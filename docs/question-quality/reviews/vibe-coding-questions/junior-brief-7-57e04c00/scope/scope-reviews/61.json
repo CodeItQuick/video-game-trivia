@@ -1,0 +1,100 @@
+{
+  "questionKey": "qmSgyx1rhCfy",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Researchers reworded the requests, and a tutor expects the same from first-year students",
+      "inEvidence": "\"the researchers, not novices, writing the feedback\"",
+      "standing": "match",
+      "explanation": "The question is built on this difference between the two groups and warns against the step from one to the other.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Small programming exercises that failed at first and got a reworded request",
+      "inEvidence": "Small, well-specified exercises with a first-attempt failure, then rewording or feedback",
+      "standing": "match",
+      "explanation": "The setup retells the procedure of the studies for CS1-size exercises.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The assistant then solved most of the exercises",
+      "inEvidence": "60 percent of the remaining CS1 problems, and a rise from 75.5 to 97.3 percent of the bioinformatics exercises",
+      "standing": "match",
+      "explanation": "\"Most\" agrees with both numbers, and solved exercises are the measure in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The knowledge of the people who reword makes the result less transferable to students",
+      "inEvidence": "The gain was seen with researchers, and the boundary excludes novices",
+      "standing": "match",
+      "explanation": "The answer lowers the expectation for novices, which is how the boundary limits the result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The author of the feedback is the weak point, while the exercise size stays the same",
+      "inEvidence": "The gain holds for small exercises, and researchers wrote the feedback",
+      "standing": "match",
+      "explanation": "The question teaches the main limit. The tutor uses the same exercises, so the limit on size is not the problem, and the wrong answer about company programs is weaker.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Which fact \"weakens the expectation\" most",
+      "inEvidence": "Moderate grade, with no measurement of novices",
+      "standing": "match",
+      "explanation": "To weaken an expectation is not to say that students fail. That fits a group that was not tested.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Copilot solved about half of 166 CS1 problems\" and \"ChatGPT went from 75.5 to 97.3 percent of 184 bioinformatics exercises\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The knowledge of the researchers possibly explains part of the gain",
+      "inEvidence": "Researchers wrote the feedback, and no comparison with novices exists",
+      "severity": "none",
+      "explanation": "The answer names a fact that casts doubt. It does not say that this knowledge produced the gain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The expectation of one tutor for a group of students",
+      "inEvidence": "Rates over sets of exercises",
+      "severity": "none",
+      "explanation": "No student gets a predicted result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The assistant solved \"most\" of the exercises",
+      "inEvidence": "Recovery of most first-attempt failures",
+      "severity": "none",
+      "explanation": "The setup keeps the rate as \"most\" and does not say \"all\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The reason for a first failure is not asked",
+      "inEvidence": "Success rates before and after the rewording",
+      "severity": "none",
+      "explanation": "The question judges an expectation and not one failed exercise.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The tutor generalizes to students, and the correct answer opposes it",
+      "inEvidence": "Two assistants, with researchers as the writers",
+      "severity": "none",
+      "explanation": "The generalization is the error that the player must find, so the question does not teach it.",
+      "suggestedFix": ""
+    }
+  ]
+}

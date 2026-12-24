@@ -1,0 +1,100 @@
+{
+  "questionKey": "ulhE7n96P5nt",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Android screens that an AI assistant generated, half in Jetpack Compose and half with older layout methods.",
+      "inEvidence": "Generated native Android screens in Jetpack Compose and in \"other layout methods\".",
+      "standing": "match",
+      "explanation": "The artifacts and the two toolkit groups are the same. \"Older\" is a detail of the setup for the other methods.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Nobody checked the accessibility of the generated screens, and the scanner can do half of them now.",
+      "inEvidence": "Accessibility issues counted in generated screens of seven mobile UI types.",
+      "standing": "match",
+      "explanation": "Unchecked generated screens are what the studies examined. The scan capacity only creates the choice.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Where a scan finds the most accessibility faults.",
+      "inEvidence": "702 accessibility issues, with Compose screens more accessible than the others.",
+      "standing": "match",
+      "explanation": "Both concern accessibility faults per kind of toolkit.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Older screens first, because Compose screens have fewer faults but not zero.",
+      "inEvidence": "Compose was more accessible, and generated screens \"carry accessibility faults too\".",
+      "standing": "match",
+      "explanation": "The order of the scan follows the direction of the finding, and the answer keeps the Compose screens in the plan.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No request for accessibility appears in the setup.",
+      "inEvidence": "One paper, three AI tools, and explicit accessibility requests often added problems.",
+      "standing": "match",
+      "explanation": "The limit about explicit requests concerns another choice and does not change the scan order.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "A plan to find the most faults early, with \"both can have faults\".",
+      "inEvidence": "Moderate grade, one paper with four studies.",
+      "standing": "match",
+      "explanation": "The answer sets a priority and still scans everything, so it stays correct if the difference is small in this app.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"across 702 issues in four studies\" and \"four studies of seven mobile UI types\": the text describes a count of issues in generated screens and names no assigned conditions."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "\"because both can have faults\" gives the reason for a complete scan.",
+      "inEvidence": "The toolkit \"matters\", and Compose screens were more accessible.",
+      "severity": "none",
+      "explanation": "The scan order needs only the association between toolkit and faults. The option that says that Compose makes screens accessible is a wrong answer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A scan order for one app.",
+      "inEvidence": "A difference across many screens.",
+      "severity": "none",
+      "explanation": "The question asks for the best plan under a limit, and the answer does not promise the result for this app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Both kinds \"can have faults\".",
+      "inEvidence": "Faults in both kinds, fewer in Compose.",
+      "severity": "none",
+      "explanation": "\"Can\" states a possibility and not a constant result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained.",
+      "inEvidence": "Issue counts across studies.",
+      "severity": "none",
+      "explanation": "The question sets an order of checks and names no cause of a specific fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An AI assistant that the setup does not name.",
+      "inEvidence": "ChatGPT, Sabiá and GitHub Copilot.",
+      "severity": "none",
+      "explanation": "The studies used three tools, and the question describes one Android app. It does not extend the finding to other platforms.",
+      "suggestedFix": ""
+    }
+  ]
+}

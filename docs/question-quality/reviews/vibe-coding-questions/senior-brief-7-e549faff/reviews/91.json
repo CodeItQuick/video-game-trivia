@@ -1,0 +1,36 @@
+{
+  "questionKey": "CpS9rc1D92ne",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Sales staff found most wrong queries with a step-by-step view, and a similar group without it found half. How many will the first-mentioned staff find when the step view is gone?",
+  "inferredObjective": "The player attributes a review result to the view that the reviewers had, and does not carry it over to a place without that view.",
+  "givenInformation": [
+    "The two groups are similar and have no SQL knowledge",
+    "Both checked the same queries for one hour",
+    "Question, SQL text and result alone led to about half of the wrong queries",
+    "Added steps that can be opened and corrected led to most of them",
+    "A pull request shows question, SQL text and result",
+    "The pull requests hold similar queries"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "The pull request shows exactly what group one saw. The groups are similar, so group two falls back to about the result of group one.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The groups are similar, so the view explains the difference", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "One hour with the steps does not teach a person to find faults in SQL text", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The group saw the SQL text next to an explanation for an hour, and that is a form of training.", "assumptions": ["The skill stays after one hour and works without the steps"], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup shows no learning effect, and people do not learn to read a query language in one hour. A small gain does not reach \"most\".", "resolvedBy": "" },
+    { "answer": "B", "argument": "Group one is the control group for the conditions of a pull request, and it found about half.", "assumptions": ["No strong learning effect"], "contradictsScenario": false, "standing": "defensible", "reason": "The measured result for this exact view and for similar people is about half.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Staff who cannot read SQL cannot judge SQL in a pull request.", "assumptions": ["The SQL text is the only useful information"], "contradictsScenario": true, "standing": "wrong", "reason": "Group one had no SQL knowledge either and still found about half, with the question and the result in view.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Domain knowledge lets sales staff notice a result that cannot be right.", "assumptions": ["Domain knowledge is enough to find most faults"], "contradictsScenario": true, "standing": "wrong", "reason": "Group one had the same domain knowledge and the same result in view, and it found only half.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

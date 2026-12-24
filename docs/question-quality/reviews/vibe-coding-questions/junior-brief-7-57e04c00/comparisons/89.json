@@ -1,0 +1,7 @@
+{
+  "questionKey": "CX2RjFJSO/JJ",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective separates a fault that the AI can compare with the request from a choice that the request left open. The reviewer states the same limit of a self-check. The question asks where the check stops, which is conceptual understanding, and the player must know that the AI has only the request and the code to compare.",
+  "flags": []
+}

@@ -1,0 +1,53 @@
+{
+  "questionKey": "MGP9byn55d6u",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A survey found that people who code with AI mostly check the result when they run it. The question asks which population the survey covered.",
+  "inferredObjective": "The player recalls the sample of a survey, or sees that its result holds for one population only.",
+  "givenInformation": ["The survey has 527 accounts.", "The people in it code with AI.", "They mostly check the code by running it."],
+  "explanationOnly": ["The year 2025", "The number 527"],
+  "selectedAnswer": "A",
+  "selectedReason": "Researchers who write code often have no formal test practice and judge a script by its output. Auditors and testers have stricter methods, and a survey of 527 is large for hackathon teams.",
+  "confidence": 0.72,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The survey sampled people who code for research.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The population that the survey sampled" },
+    { "text": "Auditors and testers use checks beyond a plain run.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The setup already names the population, 'people who code with AI', and the question asks which listed group behaves most like that.", "answer": "D", "removedByText": false, "resolvedBy": "A fact about who answered the survey" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Scientists write code as a means to a result, so a run that gives a plausible output is their usual check.", "assumptions": ["The survey sampled researchers"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the weak checking habit and a survey of this size better than the other groups.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Auditors now use AI for scripts and can run them as a quick check.", "assumptions": ["The survey covered their own scripts and not their audits"], "contradictsScenario": false, "standing": "wrong", "reason": "Auditors inspect code as their work, so a run is not their main check.", "resolvedBy": "" },
+    { "answer": "C", "argument": "To run the code is a form of dynamic test, which is what testers do.", "assumptions": ["A run counts as a professional test"], "contradictsScenario": false, "standing": "wrong", "reason": "Testers design cases and expected results, which is more than a run.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Hackathon teams have hours to finish, so they run the demo and go on.", "assumptions": ["The survey was held at hackathons"], "contradictsScenario": false, "standing": "defensible", "reason": "Each given fact fits these teams as well, and nothing in the setup excludes them.", "resolvedBy": "The population that the survey sampled" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["527 accounts", "mostly check it by running it"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "The setup describes the sample only as 'people who code with AI'. 'Research coders' and 'Hackathon teams' both fit that and the habit of a plain run. To name the sample gives the answer away, so the question works only as recall.",
+      "recommendation": "Name the sample in the setup and ask to which other group the result does not carry over."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "'Whose checking habits does that survey describe?' asks for the sample of an unnamed survey. A person who knows how to verify AI code gets no benefit from that knowledge here.",
+      "recommendation": "Ask what a plain run fails to catch, or what a team must add to it."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'527 accounts' can mean user accounts or written reports of experience.",
+      "recommendation": "Write '527 people' or '527 written reports', whichever is true."
+    }
+  ],
+  "verdict": "replace"
+}

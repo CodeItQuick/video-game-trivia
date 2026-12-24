@@ -1,0 +1,34 @@
+{
+  "questionKey": "rPckzB9MU0he",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Which research method produced the finding that people check AI data analyses against known values and through intermediate tables?",
+  "inferredObjective": "The player recalls, or infers from the detail of the behavior, that the evidence came from observation and interviews.",
+  "givenInformation": ["People checked data analyses that an AI generated.", "They compared results with known values.", "They inspected intermediate tables."],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "Fine-grained descriptions of how people verify an analysis usually come from think-aloud sessions and interviews, which are qualitative.",
+  "confidence": 0.87,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The habits come from a particular set of studies that used interviews or observation.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The name or the method of the studies" },
+    { "text": "Rich descriptions of work habits normally come from qualitative research.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which method can find such habits at all, not which method did.", "answer": "A", "removedByText": true, "resolvedBy": "The word \"found\" asks about the studies that were done" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A survey can list verification methods and ask analysts which ones they use, and many papers on AI use are surveys.", "assumptions": ["The researchers already knew the list of habits."], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds only if the source was a survey, and the setup gives no counts or shares that suggest one.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A notebook tool can log each time a user opens an intermediate table.", "assumptions": ["The tool logs table views and the purpose of each comparison."], "contradictsScenario": false, "standing": "wrong", "reason": "Telemetry does not show that a user compared a result with a value that the user already knew.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A trial could compare groups with and without a check aid and note what each group did.", "assumptions": ["The habits were outcomes of an experiment."], "contradictsScenario": false, "standing": "wrong", "reason": "A trial measures the effect of a treatment, and the setup describes habits with no treatment.", "resolvedBy": "" },
+    { "answer": "D", "argument": "To learn that people compare output with known values, a researcher watches them or asks them to explain their steps.", "assumptions": ["The studies used observation or interviews."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the method that fits descriptive findings about how people reason through a check.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "question", "category": "sufficient-information", "severity": "major", "explanation": "\"What kind of studies found these checking habits?\" depends on sources that the text does not identify. A survey can report the same two habits, so a player must guess the source.", "recommendation": "Add how the researchers collected the data, for example that they watched a few analysts work, or stop asking for the method." },
+    { "part": "question", "category": "practical-relevance", "severity": "major", "explanation": "The useful content, which is how to check an AI analysis, is given away in the setup. The question then asks for the research method, and no decision about an analysis depends on it.", "recommendation": "Ask which check catches a given error in an analysis, and move the research method to the explanation." }
+  ],
+  "verdict": "replace"
+}

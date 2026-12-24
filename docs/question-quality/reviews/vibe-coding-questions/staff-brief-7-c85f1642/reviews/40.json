@@ -1,0 +1,102 @@
+{
+  "questionKey": "/ufDvv6HBSeM",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A randomized trial measured repair speed and asked for a preference. Which of four statements does this evidence not support?",
+  "inferredObjective": "The player can separate what a trial measured from a plausible story about why the participants answered as they did.",
+  "givenInformation": [
+    "Each student used both styles, in random order and on random bugs.",
+    "All explanations were correct.",
+    "Repairs were faster with the expert style.",
+    "Most students said afterwards that they preferred the normal style."
+  ],
+  "explanationOnly": [
+    "The students were in a first programming course.",
+    "The way in which the expert style was made."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The students stated a preference and not a belief about their speed. They can prefer a style because it is friendlier or longer. The other three statements follow from the measured speed, the random assignment and the correct content.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The trial did not ask the students which style they thought was faster.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Random order and random bugs permit a causal conclusion about the style.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the broadest conclusion that the trial still supports.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The words 'goes further than this trial' ask for a conclusion outside the evidence."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "One trial with beginners is too little for a statement about preference and speed.",
+      "assumptions": ["The statement is meant for all students."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The statement is in the past tense and about these students. Most of them preferred the slower style, so it is a direct result.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The trial has no data on what the students believed about their speed.",
+      "assumptions": ["A preference can have other reasons than speed."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It adds a motive that nobody measured, so it is the only statement outside the evidence.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "It makes a causal claim, and other differences between the bugs can explain the speed.",
+      "assumptions": ["The assignment of bugs was not balanced."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Random order, random bugs and the same students in both conditions support the causal claim.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The trial had no incorrect explanations, so it seems to say nothing about the role of correct content.",
+      "assumptions": ["A statement about correct content needs a condition with wrong content."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Content was correct in both styles and the speed still differed. Something other than correct content thus had an effect.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "further",
+      "decidedBy": "What the trial measured: the repair speed and the stated preference.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'The expert style copies expert explanations' can mean that the model imitates how experts explain, or that it reuses their text. The answer is the same in both cases.",
+      "recommendation": "Replace 'copies expert explanations' with 'imitates how experts explain'."
+    }
+  ],
+  "verdict": "keep"
+}

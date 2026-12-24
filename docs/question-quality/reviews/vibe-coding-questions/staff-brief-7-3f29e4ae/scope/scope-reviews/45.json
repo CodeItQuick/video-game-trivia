@@ -1,0 +1,100 @@
+{
+  "questionKey": "LFe1UZDqbWcD",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One generated service and one service that a developer wrote, from the same specification.",
+      "inEvidence": "Generated service applications on BaxBench backend scenarios, and human-written implementations in the 2026 study.",
+      "standing": "match",
+      "explanation": "Both kinds of service are in the evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Both services pass the functional tests and then run under constant load for two days.",
+      "inEvidence": "Applications that pass their functional tests, in \"48- to 50-hour runs\" under sustained load.",
+      "standing": "match",
+      "explanation": "Two days of constant load is the studied run length and load type. The month between restarts only shows why the growth matters.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Steady growth of memory use that functional tests do not show.",
+      "inEvidence": "\"Memory grew steadily in most application and environment combinations\".",
+      "standing": "match",
+      "explanation": "The measure is the same, and the correct answer does not add crashes or lost requests.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The growth is in both services, so a rule for generated services only leaves a gap.",
+      "inEvidence": "\"The same aging patterns in human-written implementations\".",
+      "standing": "match",
+      "explanation": "The answer does not say that generated code ages worse, which the boundary also rejects.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The conclusion is about what functional tests miss, in both services.",
+      "inEvidence": "\"The finding is that functional tests miss it, not that generated code ages worse\".",
+      "standing": "match",
+      "explanation": "The most important limit of the boundary is the correct answer itself.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which conclusion about the release rule does this comparison support?\"",
+      "inEvidence": "Moderate grade, two studies from one group.",
+      "standing": "match",
+      "explanation": "The question limits the conclusion to the described comparison and uses the word \"support\".",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"Degrade under sustained load: in 48- to 50-hour runs ... in most application and environment combinations\": the researchers set the load, the applications and the environments."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The rule has a gap \"because functional tests miss the growth in both\".",
+      "inEvidence": "Applications that passed functional tests still showed growth under load.",
+      "severity": "none",
+      "explanation": "The word \"because\" gives the reason for a judgment about the rule. It does not name a cause of the memory growth.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Two specific services with observed growth.",
+      "inEvidence": "Growth in most combinations.",
+      "severity": "none",
+      "explanation": "The setup gives the growth as a measured fact for these services. It is not predicted from the average.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Both services in the example grow in memory use.",
+      "inEvidence": "\"Most application and environment combinations\".",
+      "severity": "none",
+      "explanation": "The question does not say that each service shows the growth, only that the test can be necessary for both kinds.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No reason for the memory growth of a service is given.",
+      "inEvidence": "Aging patterns across scenarios.",
+      "severity": "none",
+      "explanation": "The question judges a release rule and does not trace the fault in either service.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A release rule of one company for generated and human-written services.",
+      "inEvidence": "Bolt and other LLM platforms on backend scenarios, with human-written implementations.",
+      "severity": "none",
+      "explanation": "The conclusion rests on the company's own comparison of two backend services, and the evidence covers more than one platform.",
+      "suggestedFix": ""
+    }
+  ]
+}

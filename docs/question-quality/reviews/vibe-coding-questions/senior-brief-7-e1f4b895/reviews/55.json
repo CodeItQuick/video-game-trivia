@@ -1,0 +1,36 @@
+{
+  "questionKey": "kdMWi3KLxTHY",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Students hand in code from an AI assistant. Which logged action proves that a student checked that the code gives the correct result?",
+  "inferredObjective": "The player knows that verification compares the output with an expected value from an independent source, and that a clean run or an AI opinion is not enough.",
+  "givenInformation": [
+    "Beginners often paste a whole exercise into an AI assistant and hand in the code",
+    "The course records what each student does before the code is handed in",
+    "The teacher looks for students who verified the result of the code"
+  ],
+  "explanationOnly": [
+    "A study of how beginners use assistants and how few verify the output",
+    "A test needs an expected value that does not come from the code itself"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The student had an expected value of their own and compared the output with it. The other records contain no independent check of the result.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "To verify a result means to compare it with an independently known correct value", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Code can end without an error and still give a wrong result", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The student compared what the code does with what the exercise asks, so there was a real check of the intent.", "assumptions": ["The explanation describes the real behavior of the code"], "contradictsScenario": false, "standing": "wrong", "reason": "The explanation comes from the same assistant and can describe the intended behavior, while no result was seen.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A case that was solved by hand gives an expected value, and the output agreed with it.", "assumptions": ["The hand calculation is correct"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only record that compares a real output with a value that does not come from the AI.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The student executed the code and saw that it works, which many beginners do not do.", "assumptions": ["No error means a correct result"], "contradictsScenario": false, "standing": "wrong", "reason": "A run without an error shows that the code executes and not that its output is correct.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A separate review step can find faults that the first answer contained.", "assumptions": ["The assistant finds its own faults"], "contradictsScenario": false, "standing": "wrong", "reason": "The assistant checks its own work, and the student compares no result.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

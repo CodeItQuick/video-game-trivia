@@ -1,0 +1,7 @@
+{
+  "questionKey": "DeOKoHiO+P7O",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the most usual fault in beginner prompts, and both place it in people who already know the program. The reviewer names the fault, omitted details, which is the marked answer. The question asks for an expected fault under stated conditions, so prediction fits. The choice of a lesson depends on the answer.",
+  "flags": []
+}

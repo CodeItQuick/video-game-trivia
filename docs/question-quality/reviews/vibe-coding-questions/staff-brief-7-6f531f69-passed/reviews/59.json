@@ -1,0 +1,39 @@
+{
+  "questionKey": "QlLOnPF/CfVF",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "One group stopped early with six bad replies each, the other went on and had eight. Which additional figure lets you compare those two averages fairly?",
+  "inferredObjective": "The player turns a raw count into a rate when two groups had different exposure.",
+  "givenInformation": [
+    "12 developers gave up ChatGPT early and 14 used it to the end.",
+    "The averages are six and eight unhelpful replies per person.",
+    "A colleague concludes that unhelpful replies do not make people give up."
+  ],
+  "explanationOnly": [
+    "The number of 26 developers and the complexity of the web app.",
+    "People who stop early have less time to collect bad replies."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The group that stayed had more time to receive replies. The total number of replies gives the share of unhelpful ones, and shares can be compared.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The developers who gave up early received fewer replies in total.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Comparable means that the two groups of people are alike in skill.", "answer": "B", "removedByText": true, "resolvedBy": "The question asks to make the six and the eight comparable, and not the groups." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Finished features show how much work each group did, so bad replies per feature is a possible rate.", "assumptions": ["Work done stands for exposure to replies"], "contradictsScenario": false, "standing": "wrong", "reason": "Developers who left ChatGPT finished features without it, so features do not measure how many replies they got.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Experience can decide who gives up and who gets poor replies, so it is a confounder worth a check.", "assumptions": ["The question is about the cause of quitting"], "contradictsScenario": false, "standing": "wrong", "reason": "It describes the people and does not correct for the different time of use behind the two counts.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A long unhelpful reply costs more time, so six long ones can hurt more than eight short ones.", "assumptions": ["Harm grows with length"], "contradictsScenario": false, "standing": "wrong", "reason": "It weighs each bad reply but leaves the unequal opportunity to get one.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Six out of ten and eight out of eighty are very different experiences. The denominator is the missing number.", "assumptions": ["Quitters had fewer replies"], "contradictsScenario": false, "standing": "defensible", "reason": "It gives the exact base of both counts.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "comparable", "decidedBy": "An equal base for the two counts of unhelpful replies", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

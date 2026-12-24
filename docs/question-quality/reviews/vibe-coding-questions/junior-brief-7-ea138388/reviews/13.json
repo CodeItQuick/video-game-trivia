@@ -1,0 +1,42 @@
+{
+  "questionKey": "X1LNmWisMT+B",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A team built a novice mode in an AI coding tool and wants evidence that its users gain programming skill. Which of four numbers is the best evidence of that?",
+  "inferredObjective": "The player can tell a measure of learning (skill that remains without the aid) from measures of satisfaction, retention and output.",
+  "givenInformation": ["Novices named learning and experimentation as reasons to build from prompts", "The team adds a novice mode to its AI coding tool", "The team wants to know if the mode serves the first reason, which is learning"],
+  "explanationOnly": ["That the reasons come from a survey", "That experimentation is the second reason"],
+  "selectedAnswer": "D",
+  "selectedReason": "Learning is a skill that the person keeps when the aid is gone. Only D observes the novice at work on code without the mode. The others observe opinion, habit or a product that the AI can make alone.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The mode can produce an app while the novice learns nothing", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "To change code later without the mode needs some programming skill", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The first reason is learning", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The team wants to know if novices are satisfied that the mode serves their reason", "answer": "A", "removedByText": true, "resolvedBy": "The question asks if novices learn to program, not if they are satisfied." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Learning was the novices' own reason, so the novices can judge if the mode meets it.", "assumptions": ["Self-reports of learning are accurate"], "contradictsScenario": false, "standing": "wrong", "reason": "People often feel that they learned when they cannot do the task alone. An opinion is weaker evidence than an observed skill.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Learning needs repeated practice, and weekly return shows practice.", "assumptions": ["Time in the mode turns into skill"], "contradictsScenario": false, "standing": "wrong", "reason": "Return can equally show dependence on the mode or pleasure in experiments.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A finished app is a concrete result, and people learn from complete projects.", "assumptions": ["The novice, not the AI, did the work that needs skill"], "contradictsScenario": false, "standing": "wrong", "reason": "The tool writes the code from prompts, so a finished app does not separate the skill of the novice from that of the tool.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It looks at transfer: the novice works on code after the support is removed.", "assumptions": ["A change of code reflects some understanding"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only measure that observes programming by the novice without the mode.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How directly the measure gives evidence that novices learned to program", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["the first reason"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"later change code without the mode\" does not say that the change works. A novice can also change code with another AI tool. D stays the best of the four, but the measure is loose.",
+      "recommendation": "Say that the novices later make a working change to code without AI help."
+    }
+  ],
+  "verdict": "keep"
+}

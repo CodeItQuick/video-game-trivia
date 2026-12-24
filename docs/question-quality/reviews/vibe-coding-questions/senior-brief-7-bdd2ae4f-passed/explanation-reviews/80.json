@@ -1,0 +1,15 @@
+{
+  "explanationKey": "h9IOssGpXXUX",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that second-year changes \"are about maintenance, so your own measurement adds something there\", which supports the marked measurement.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the displayed second-year changes and of \"prototypes and screens\", which are the subjects of the other three answers. The 47 sources are a research fact.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects two facts: \"evidence on maintainability remains limited\", and later changes are maintenance work. Together they show why this question is still open.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose the build time from a finished design learns that it is a measurement about screens, \"which the studies already cover best\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The state of the evidence is credited to the review and the 2026 study. The text then blocks an overreach: the sources \"do not show that later changes to vibe-coded software are expensive\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the end date of the review, \"October 2025\", and the main limit: \"The sources describe where evidence exists.\" The sample sizes of the 2026 study do not change the choice.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to spend an own measurement on maintenance, where published evidence is thin, and not on prototype speed.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The date, the vibe-coded order system, the use of published studies and the single paid measurement are all in the setup. The explanation adds only what the research covers.", "suggestedFix": "" }
+  ]
+}

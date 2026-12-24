@@ -1,0 +1,85 @@
+{
+  "questionKey": "wSDxFVGJXhC+",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "AI-generated services passed every functional test. After two days of continuous operation, which defect appeared that the tests did not show?",
+  "inferredObjective": "The player knows that functional tests do not show defects that need a long run, such as a memory leak.",
+  "givenInformation": [
+    "The service apps were generated.",
+    "They passed all their functional tests.",
+    "They then ran for two days."
+  ],
+  "explanationOnly": [
+    "The years of the studies"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A slow leak shows only after long operation, and short functional tests check outputs, not resource use. The two-day run points to this type of defect.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The two-day run is what showed the problem.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Functional tests are short and do not measure memory over time.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A test suite checks only what its author wrote, so an absent page without a test stays unnoticed.",
+      "assumptions": ["The suite did not cover all required pages."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "An absent page is visible at once and does not need two days of operation. A service app also does not necessarily have pages.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "In an interpreted language, a file that no test loads can hold a syntax error.",
+      "assumptions": ["Some file was never loaded by the tests."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "An app that passes all tests and runs for two days parses correctly in the parts that matter.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Tests can pass on a developer build while the production build fails.",
+      "assumptions": ["The tested build and the deployed build differ."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The apps ran for two days, so they were built.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A leak adds a little memory on each request. It has no effect in a short test and becomes visible over days.",
+      "assumptions": ["The studies watched resource use during the run."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only listed defect that depends on the duration of the run.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Syntax errors\" and \"Broken builds\" are impossible for apps that passed all tests and ran for two days. Only \"Missing pages\" remains as a weak alternative, so a person with some knowledge has fewer than two wrong answers to consider.",
+      "recommendation": "Replace B and C with defects that a running app can have but that a two-day run is not needed to show, for example a wrong error message or a slow first request."
+    }
+  ],
+  "verdict": "reword"
+}

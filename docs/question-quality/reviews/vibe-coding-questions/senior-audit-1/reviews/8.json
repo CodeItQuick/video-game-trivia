@@ -1,0 +1,100 @@
+{
+  "questionKey": "ZzmX5ejt7yWw",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Non-technical people described what they wanted, and GPT-4o wrote and deployed it on a platform that hid the servers. What percentage of the descriptions ended as an app that works?",
+  "inferredObjective": "The player recalls the success rate of one no-code platform, or estimates how reliable GPT-4o was without a developer in the loop.",
+  "givenInformation": [
+    "The requests were real and came from non-technical users.",
+    "GPT-4o built and deployed the code.",
+    "The platform hid the servers from the user."
+  ],
+  "explanationOnly": [
+    "The name of the platform and the exact rate.",
+    "The use of functions as a service to hide the servers."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "I recall a study of GPT-4o with a serverless platform that reported a success rate a little above 70 percent. The value also fits small apps with no developer to repair failures.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The requests were for small applications, such as home automation or simple tools.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement of the type and size of the requested apps."
+    },
+    {
+      "text": "A working app is one that deploys and does what the user asked, not one that only starts.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The test that the study used to call an app working."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Working means that the code deployed and ran without an error.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "The definition of a working app in the study."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "If the platform handles all infrastructure and the requests are tiny, almost every deployment can succeed.",
+      "assumptions": ["Working means only that the deployment succeeds."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Vague requests from non-technical people and one model with no expert repair do not give near-perfect results.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "GPT-4o writes small programs well, and hidden servers remove deployment faults, but unclear requests still cause a clear minority of failures.",
+      "assumptions": ["The apps are small and are judged by function."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It matches the result that I recall and the known strength of the model on small tasks.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Complete applications from vague text are difficult, and end-to-end benchmarks for full web apps show low scores for models of that period.",
+      "assumptions": ["The requests were for complete multi-part apps."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It fits large apps. A platform for non-technical users suggests smaller ones, but the setup does not say so.",
+      "resolvedBy": "The size of the requested apps."
+    },
+    {
+      "answer": "D",
+      "argument": "With infrastructure out of the way, the model has only a short function to write, which it does reliably.",
+      "assumptions": ["A run without errors counts as success."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a loose definition of working that the setup does not give.",
+      "resolvedBy": "The definition of a working app."
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["servers hidden from the user"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup does not give the size of the requested apps, and 'working apps' has no definition. A player who imagines complete web apps moves toward 15 percent. A player who counts each error-free deployment moves toward 90 percent.",
+      "recommendation": "State the kind of app and the check that counted as working."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "'What share of requests became working apps?' asks for the published percentage of one platform with one older model. No choice at work depends on 70 instead of 90.",
+      "recommendation": "Ask what a team must plan for when a real part of the requests fails, or what hidden servers did and did not solve."
+    }
+  ],
+  "verdict": "replace"
+}

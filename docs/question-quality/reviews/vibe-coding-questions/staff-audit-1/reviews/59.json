@@ -1,0 +1,33 @@
+{
+  "questionKey": "HGVmTvcMKIM7",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A study reports that bad ChatGPT answers multiplied the odds of giving up a web task by 11. What is the reason to be careful before this result is applied to other people and tasks?",
+  "inferredObjective": "The player can recognize that a large effect from one small sample does not generalize safely.",
+  "givenInformation": ["Unhelpful ChatGPT responses raised the odds of abandonment", "The factor was 11", "The task was a complex web task"],
+  "explanationOnly": ["The product name ChatGPT"],
+  "selectedAnswer": "D",
+  "selectedReason": "One small study gives an uncertain estimate and covers few kinds of people and tasks. Replications and many trials make a finding stronger, so they are not limits.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The finding comes from one study with few participants.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The number of studies and participants" },
+    { "text": "The data does not come from the vendor of the tool.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The source of the data" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "If the replications disagree with each other, they show where the effect stops.", "assumptions": ["Replications exist and conflict"], "contradictsScenario": false, "standing": "wrong", "reason": "Many replications normally extend the reach of a finding, and the text reports none.", "resolvedBy": "" },
+    { "answer": "B", "argument": "With thousands of trials, a trivial effect can become significant.", "assumptions": ["The concern is significance and not size"], "contradictsScenario": true, "standing": "wrong", "reason": "A factor of 11 is not a trivial effect, and more trials make the estimate more exact.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Data from the maker of a tool can be selected and does not transfer to other tools.", "assumptions": ["The vendor supplied the data"], "contradictsScenario": false, "standing": "edge-case", "reason": "It is a real limit in general, but a vendor seldom publishes a result this bad for its own product.", "resolvedBy": "The source of the data" },
+    { "answer": "D", "argument": "An odds ratio this large is typical of a small sample with a wide interval, and one task set does not represent all work.", "assumptions": ["The sample was small and nobody repeated the study"], "contradictsScenario": false, "standing": "defensible", "reason": "It is a true limit on generalization, and the extreme ratio makes it more plausible than a vendor source.", "resolvedBy": "The sample size and the number of studies" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["how far that finding reaches"],
+  "answerShownByForm": "D",
+  "findings": [
+    { "part": "setup", "category": "sufficient-information", "severity": "major", "explanation": "The setup gives the factor of 11 but says nothing about the sample, the number of studies or the source of the data. The player must guess that the study was small and that 'Vendor data' is false.", "recommendation": "Add the number of participants and say that independent researchers ran the study." },
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "'Many replications' and 'Thousands of trials' are strengths, so they cannot answer 'What limits'. Only 'Vendor data' remains as a tempting wrong answer, and a reader finds the marked answer by elimination.", "recommendation": "Replace answers A and B with real limits of other studies, such as self-reported outcomes or no control group, that the setup rules out." },
+    { "part": "question", "category": "comprehension", "severity": "minor", "explanation": "'How far that finding reaches' is a figure of speech for generalization, and it can also mean the size of the effect.", "recommendation": "Ask why a team must not apply the finding to all its users." }
+  ],
+  "verdict": "reword"
+}

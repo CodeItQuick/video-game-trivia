@@ -1,0 +1,108 @@
+{
+  "questionKey": "xLMFg7xsZgAP",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Agents built backends in eight web frameworks and passed fewer checks as the number of structural constraints grew. What caused most of the failures?",
+  "inferredObjective": "The player knows that the database and persistence code is where agent-built backends break most often, and so where to review first.",
+  "givenInformation": [
+    "Agents built backends",
+    "The backends failed more checks as structural rules accumulated",
+    "The study covered eight web frameworks"
+  ],
+  "explanationOnly": [
+    "The year 2026",
+    "The number of frameworks"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Queries, schemas and ORM use are the difficult part of a backend, and architecture rules act directly on them. The other options do not belong to generated backend code that fails a check.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Backend checks exercise stored data, so wrong queries and ORM errors make them fail.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The checks ran in a controlled environment, so the network was not a factor.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks why failures increased, which is the accumulation of rules and not a type of defect.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup already names the accumulation of rules, and the answers list only types of fault"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Rules about layers, repositories and an ORM force the agent to rewrite persistence code, where a wrong query or mapping breaks the behavior.",
+      "assumptions": ["The rules include the database or the ORM"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only fault that sits in backend code and that structural rules make more probable.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Agents install packages and call services, so a connection loss can fail a run.",
+      "assumptions": ["The test environment was unstable"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "An outage does not grow with the number of structural rules.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Style can mean code style, and more rules give more style violations.",
+      "assumptions": ["The checks include a linter"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Styling normally refers to the user interface, which a backend does not have.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Agents often forget logs, and a structural rule can demand them.",
+      "assumptions": ["The checks verify log output"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Absent logs rarely change an API response, so they do not lead the causes of failed checks.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "leading",
+      "decidedBy": "The share of failures that each cause explains",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": "The words 'the largest share of failures'"
+    }
+  ],
+  "secondReadWords": ["structural rules piled up"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup says 'backends', so 'Styling defects' drops out at once. 'Network outages' cannot increase with structural rules. Only 'Logging gaps' remains as a plausible wrong answer.",
+      "recommendation": "Use other backend faults, such as routing errors, authentication errors or input validation errors."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'as structural rules piled up' does not say what a structural rule is or who set it. A player reads it twice to find that the prompt required an architecture, a database or an ORM.",
+      "recommendation": "Add one example, such as 'as the prompt added architecture rules, for example a required ORM'."
+    }
+  ],
+  "verdict": "reword"
+}

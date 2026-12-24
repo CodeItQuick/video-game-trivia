@@ -1,0 +1,15 @@
+{
+  "explanationKey": "4DyBzkmM8d8C",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A design that you discussed and dropped left no code. It exists only in the old chat\" supports the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The error format, the date library, the login rule and the dropped design are the four displayed items.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: the agent reads the repository, and a rejected idea has no trace there.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The player who chose the login rule learns that the code shows its \"last version\", so the two changes do not hide the present rule.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The habits of developers and the loss of coherence are attributed to their sources. The advice to write the dropped options in a file starts with \"So\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the years of the chat sessions and says that the coherence result comes from \"a report on one 108,000-line build\", so the player sees a single case.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives a clear action: write the plan and the dropped options in a file before a new session.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the repository holds the code and tests with no notes, and that the agent can read it. The dropped design is described in its own answer.", "suggestedFix": "" }
+  ]
+}

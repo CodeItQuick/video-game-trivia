@@ -1,0 +1,100 @@
+{
+  "questionKey": "WvB0nWj8AwkV",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Four colleagues who built apps from prompts and call it vibe coding.",
+      "inEvidence": "Builders in sessions, videos, interviews and forum posts of 2025.",
+      "standing": "match",
+      "explanation": "The colleagues are examples of builders who describe their own practice.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Builders differ in the closest contact that they had with the generated code.",
+      "inEvidence": "Some rely on the AI 'almost entirely without inspecting code, while others read and adapt what it generates'.",
+      "standing": "match",
+      "explanation": "Contact with the code is the dimension on which the claim places the builders.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which practice belongs to the wider sense and not to the strict one.",
+      "inEvidence": "Vibe coding is 'a spectrum of practice, not one practice'.",
+      "standing": "match",
+      "explanation": "Cem corrects the generated files, which is to 'read and adapt'. The three others work with messages, summaries or screens and do not inspect code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The wider sense includes builders who inspect the code.",
+      "inEvidence": "The spectrum includes both those who do not inspect and those who read and adapt.",
+      "standing": "match",
+      "explanation": "The question extends the term toward more contact with the code, as the claim does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No tool or model is named, and no share of builders is given.",
+      "inEvidence": "Three qualitative studies, with models that are not named in the abstracts.",
+      "standing": "match",
+      "explanation": "Qualitative studies can show that the practices exist, and the question needs no more than that.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'In practice, more builders use the term' than the strict definition covers.",
+      "inEvidence": "Moderate grade for a spectrum that goes past builders who do not inspect code.",
+      "standing": "match",
+      "explanation": "The setup gives the strict definition as a premise, and the answer follows from it and from the spectrum in the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'Three qualitative studies of 2025 sessions, videos, interviews and forum posts'."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A classification of four practices.",
+      "inEvidence": "A description of practices.",
+      "severity": "none",
+      "explanation": "Neither the setup nor the answer states an effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Cem is classified from what he says that he did.",
+      "inEvidence": "Types of practice across builders.",
+      "severity": "none",
+      "explanation": "The class follows from his own action and not from an average or a rate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'more builders use the term'.",
+      "inEvidence": "'some builders' and 'others'.",
+      "severity": "none",
+      "explanation": "The question says that the group is larger than the strict definition and gives no frequency for a practice.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No system fails in the scenario.",
+      "inEvidence": "Qualitative data about builders.",
+      "severity": "none",
+      "explanation": "There is no failure to explain and no benchmark to misuse.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Builders in general, with colleagues as examples.",
+      "inEvidence": "Builders seen in sessions, videos, interviews and forums.",
+      "severity": "none",
+      "explanation": "The evidence comes from several sources, and the question only needs the practice to exist among builders.",
+      "suggestedFix": ""
+    }
+  ]
+}

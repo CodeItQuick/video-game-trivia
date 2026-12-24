@@ -1,0 +1,32 @@
+{
+  "questionKey": "52897AM+/zh3",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "One group of learners used Cursor with no limits. When the AI was then taken away, how well did that group do?",
+  "inferredObjective": "The player knows that unrestricted AI use can give finished work without the understanding needed to continue alone.",
+  "givenInformation": ["Learners built with Cursor.", "One group used the AI freely.", "The other group had to explain each change before it was accepted."],
+  "explanationOnly": ["The name of the tool."],
+  "selectedAnswer": "B",
+  "selectedReason": "Learners who accept code without an explanation build little understanding of it, so they have difficulty when they must maintain it alone. The design of the study, with a forced explanation as the contrast, points to that cost.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The task without the AI needed an understanding of the code that the learners had built.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A description of the task, such as the repair or extension of their own project without the AI." },
+    { "text": "The learners were too inexperienced to recover the missing understanding on the spot.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Both groups saw the same generated code, and an explanation can be shallow, so the later results can match.", "assumptions": ["The explanation step added no learning."], "contradictsScenario": false, "standing": "wrong", "reason": "Self-explanation is a known aid to learning, so equal results are less likely than a gap.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The free group delegated the thought as well as the typing. Without the assistant, the group had code that it did not understand.", "assumptions": ["The later task depends on that understanding."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the known effect of passive acceptance on novices, and it fits the contrast between the groups.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Learners who depend on the assistant can give up before they start.", "assumptions": ["The task was optional."], "contradictsScenario": false, "standing": "wrong", "reason": "A question about how the group fared implies that a result was measured.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Free practice covers more ground, and learners absorb patterns from the many examples that they accept.", "assumptions": ["Exposure alone is enough to learn."], "contradictsScenario": false, "standing": "wrong", "reason": "Exposure without active thought gives weak transfer for beginners.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["gated", "wrote freely with AI", "fare"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "setup", "category": "sufficient-information", "severity": "major", "explanation": "The question says \"without the AI\", but the text never says that a task without the AI took place or what it was. A small new exercise and the maintenance of the generated project lead to different expected results.", "recommendation": "Add one sentence, for example that both groups then had to change their own project without the AI." },
+    { "part": "answer A", "category": "comprehension", "severity": "major", "explanation": "\"Same as gated\" uses a label that the setup never defines. The setup says only \"others had to explain each change\".", "recommendation": "Write \"Same as the other group\"." }
+  ],
+  "verdict": "reword"
+}

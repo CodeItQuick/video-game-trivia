@@ -1,0 +1,100 @@
+{
+  "questionKey": "6j0tzT0t3m/n",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Nine code models in 2024.",
+      "inEvidence": "'nine code models in 2024'.",
+      "standing": "match",
+      "explanation": "The number, the kind of model and the year are identical.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The same programming requests, once in English and once in Chinese.",
+      "inEvidence": "Chinese instructions compared with English on function-level benchmarks.",
+      "standing": "match",
+      "explanation": "The setup describes the language comparison that the claim reports. 'Programming requests' is a general name for function-level tasks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "First-try success.",
+      "inEvidence": "pass@1.",
+      "standing": "match",
+      "explanation": "'First-try success' is a plain-language form of pass@1.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Chinese requests lowered success.",
+      "inEvidence": "'Chinese instructions cut pass@1 by at least 13 percent across nine code models'.",
+      "standing": "match",
+      "explanation": "'Lowered it' and 'cut' go the same way.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The result is dated to 2024 and tied to nine code models.",
+      "inEvidence": "The cost shrinks with current commercial models, which showed 'only a slight English advantage'.",
+      "standing": "match",
+      "explanation": "The setup does not mention the later, smaller gap. It does fix the year and the models, and the past tense asks only about that test, so the statement does not reach current models.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "A plain past result with no size.",
+      "inEvidence": "A drop of at least 13 percent across all nine models, moderate grade.",
+      "standing": "match",
+      "explanation": "'At least' across the nine models supports a plain statement that success went down.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'Function-level benchmarks: nine code models in 2024, three reasoning models on HumanEval-XL in 2026, and a 2026 Verilog benchmark'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The Chinese requests changed the success rate.",
+      "inEvidence": "'Chinese instructions cut pass@1' on a benchmark that varied the language.",
+      "severity": "none",
+      "explanation": "The language is the varied input and the claim itself uses the causal verb 'cut'.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Reports success across nine models.",
+      "inEvidence": "A result across the same nine models.",
+      "severity": "none",
+      "explanation": "No single request or developer is given a certain result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Success was lower with Chinese requests.",
+      "inEvidence": "A lower pass@1 rate.",
+      "severity": "none",
+      "explanation": "The question states a lower rate and does not say that Chinese requests always fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Asks for the overall change in success.",
+      "inEvidence": "A difference across benchmark tasks.",
+      "severity": "none",
+      "explanation": "The benchmark difference stays a benchmark difference and explains no single failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Names nine code models and the year 2024.",
+      "inEvidence": "Later commercial models stayed near parity.",
+      "severity": "none",
+      "explanation": "The question does not apply the drop to all models or to all languages.",
+      "suggestedFix": ""
+    }
+  ]
+}

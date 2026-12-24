@@ -1,0 +1,15 @@
+{
+  "explanationKey": "GTv3y3FsOduR",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The question asks for the proposal to reject, and \"its total leaves out the scan and nobody sees it\" names the silent continuation as the harmful one.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The error, the scan that counts as zero with a warning, and the names of the unread scans are all displayed answers. The case reports are introduced as research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: the tool \"looks reliable\" while the total is incomplete, so the team has no signal to doubt it.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It grants that a zero \"also makes the total too low\", then gives the deciding difference: \"the warning tells the team about it\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is tied to \"Two case reports of 2026\", and the comparison of the four reactions is argued from the invoices and not from the reports.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"The two reports each describe one case, so they do not show how often this happens\" states the limit that matters most. The details of each case do not change the choice.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to refuse a tool that skips bad input without a message, and to accept an error, a warning or a list of what is missing.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That nobody sees the gap follows from the setup, where the team \"sees only what the tool shows at the end\". No new fact about the tool appears.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "questionKey": "cI0AydcRI1OH",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A team needs a model that can build a complete application. On what kind of evidence does it base the choice?",
+  "inferredObjective": "The player matches the benchmark to the task: results on whole applications count, and scores on single functions do not transfer.",
+  "givenInformation": [
+    "The team must pick a model.",
+    "The task is the generation of a whole application.",
+    "The year is 2026."
+  ],
+  "explanationOnly": [
+    "The year",
+    "The names of application-level benchmarks and their scores"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Evidence must measure the task at hand. HumanEval tests short isolated functions, and current models score near its ceiling, so it does not separate them on whole applications.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Scores on small functions do not predict results on whole applications.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The task is a whole application.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Larger models usually have more capability and handle long tasks better.", "assumptions": ["Size predicts capability across vendors"], "contradictsScenario": false, "standing": "wrong", "reason": "Vendors often do not publish size, and smaller recent models beat older large ones.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A test that asks for a complete application exercises integration, state and user flows, which is the work of the team.", "assumptions": ["Such results exist for the candidates"], "contradictsScenario": false, "standing": "defensible", "reason": "It measures the task that the setup describes.", "resolvedBy": "" },
+    { "answer": "C", "argument": "HumanEval is widely reported, so the team can compare almost all models on one scale.", "assumptions": ["Function-level skill carries over to applications"], "contradictsScenario": false, "standing": "wrong", "reason": "The scores are saturated, and the tasks are single functions.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Newer models are generally better at agent work, so the date is a cheap signal.", "assumptions": ["Each new release improves on this task"], "contradictsScenario": false, "standing": "wrong", "reason": "A date measures no result, and new small models can be weaker.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only \"HumanEval scores\" is evidence that a person with some knowledge can pick. \"Model size\" and \"Release date\" are properties of a model and not evidence of a result.",
+      "recommendation": "Replace answers A and D with other real measures, such as autocomplete acceptance rate or competitive programming rank."
+    },
+    {
+      "part": "answer B",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "\"App-level results\" repeats the words \"whole application\" from the setup, so a reader can match the words without knowledge of benchmarks.",
+      "recommendation": "Describe the measure instead, for example \"End-to-end user flow tests\"."
+    }
+  ],
+  "verdict": "reword"
+}

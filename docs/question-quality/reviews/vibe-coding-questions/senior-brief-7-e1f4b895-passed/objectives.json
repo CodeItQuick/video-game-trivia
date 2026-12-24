@@ -1,0 +1,1360 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "questions": [
+    {
+      "position": 4,
+      "questionKey": "0/WVoFCTDkux",
+      "setup": "In a trial, developers build a complex web app with ChatGPT. Many of them give up ChatGPT before the end, most often after several unhelpful replies. The new developers got more unhelpful replies, and they also gave up more often. A colleague says: \"Only the lack of experience made people give up.\"",
+      "question": "Which two groups do you compare to test if the unhelpful replies matter too?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "New developers with many unhelpful replies, and experienced developers with few"
+        },
+        {
+          "label": "B",
+          "text": "All developers with many unhelpful replies, and all developers with few"
+        },
+        {
+          "label": "C",
+          "text": "New developers and experienced developers, each with many unhelpful replies"
+        },
+        {
+          "label": "D",
+          "text": "New developers with many unhelpful replies, and new developers with few"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the comparison that separates unhelpful replies from experience as a reason to give up an AI tool.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "that a fair comparison changes one factor and keeps the other factor equal"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can separate two confounded causes: hold experience constant and vary only the unhelpful replies.",
+        "selectedReason": "Both groups are new developers, so experience is the same and only the number of unhelpful replies differs. A difference in the rate of giving up then cannot come from experience.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 7,
+      "questionKey": "WvB0nWj8AwkV",
+      "setup": "A strict definition of vibe coding covers only builders who never inspect the generated code. In practice, more builders use the term. Four colleagues each built an app from prompts and say: \"I vibe coded it.\" Each one also describes the closest contact that they had with the code.",
+      "question": "Which colleague vibe codes in the wider sense, but not in the strict sense?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Ben, who reads the summary of each change before he accepts it"
+        },
+        {
+          "label": "B",
+          "text": "Ana, who sends each error message from the screen back to the AI"
+        },
+        {
+          "label": "C",
+          "text": "Dana, who tests each new screen and describes the faults to the AI"
+        },
+        {
+          "label": "D",
+          "text": "Cem, who corrects a wrong calculation in the generated files by hand"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a vibe coder who adapts the generated code from vibe coders who only work around it.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "what a builder sees in an error message, a change summary and a running app"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can apply the strict definition of vibe coding and tell contact with the code from contact with its output, its errors or a summary.",
+        "selectedReason": "Cem opens the generated files and changes a calculation, so he must inspect code. The closest contact of the other three is a summary, an error message or a screen, and none of these is the code.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 12,
+      "questionKey": "D3Af+KVsfNxr",
+      "setup": "Forty students took an AI test with six sections. One section asks how language models work, such as what a model can know in a chat. The other five ask about AI products, companies, risks, laws and history. You need five students who are likely to give a chatbot a clear task and the necessary context.",
+      "question": "Which information about the students do you use to select the five?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The number of AI tools that they use each week"
+        },
+        {
+          "label": "B",
+          "text": "The total score of all six sections of the test"
+        },
+        {
+          "label": "C",
+          "text": "The score in the section on AI products"
+        },
+        {
+          "label": "D",
+          "text": "The score in the section on language models"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish knowledge of how language models work from general AI literacy as a guide to who writes good prompts.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "what a chatbot is",
+          "why a request to a language model needs context"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that an understanding of how language models work, such as the limits of what a model knows in a chat, predicts good prompts better than general AI knowledge or frequent use.",
+        "selectedReason": "A person who knows that the model sees only what is in the chat also knows that the context must be in the prompt. The other sections test facts that do not affect how a person writes a request.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 13,
+      "questionKey": "5TmUjOL1zfp0",
+      "setup": "Twelve student teams built products with the same AI model in four weeks. Teams with more programming skill did not get higher scores. Teams with clear roles and regular meetings did. For the next event, a colleague wants to give all teams a stronger model, so that the weak teams come closer to the strong teams.",
+      "question": "How do you judge the plan to close the gap between the teams?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It fits the result, because AI replaces the skill that weak teams lack"
+        },
+        {
+          "label": "B",
+          "text": "It misses the result, because skilled teams gain more from strong models"
+        },
+        {
+          "label": "C",
+          "text": "It misses the result, because the gap goes with the way the teams work"
+        },
+        {
+          "label": "D",
+          "text": "It fits the result, because weak teams gain more from strong models"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret scores that go with teamwork as a reason to doubt that a stronger model closes the gap between teams.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a role in a team is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can match a remedy to the factor that the evidence links to the gap, which is team process and not the model or the skill.",
+        "selectedReason": "The scores differed with roles and meetings while the model was equal for all. A new model for all teams leaves that difference in place.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 18,
+      "questionKey": "y3/+Ff4/GPbH",
+      "setup": "A prototype of an AI tool analyzes sales data for a small group of test users. It showed its finished code in a chat reply. Since May, it shows the same code as a list of operations, each with its intermediate table. The model, the data and the weekly questions are the same. Since May, the test users report twice as many wrong analyses, and an analyst confirms that the reports are correct.",
+      "question": "What do you tell a manager who asks why the reports doubled in May?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The users probably mistake intermediate tables for final results"
+        },
+        {
+          "label": "B",
+          "text": "The users probably notice errors that they did not see before"
+        },
+        {
+          "label": "C",
+          "text": "The split into operations probably adds errors to the analyses"
+        },
+        {
+          "label": "D",
+          "text": "The model probably writes weaker code for the new display"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a rise in correct error reports after a change to visible steps as better detection, and not as worse analyses.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "the difference between the code and the display of the code"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can tell a rise in detected errors from a rise in errors, and knows that visible intermediate steps help users find faults.",
+        "selectedReason": "Nothing that produces the analyses changed, so the number of errors is probably the same. The intermediate tables let users see where an analysis goes wrong, so they report more of the errors.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 21,
+      "questionKey": "vpj61wfYgUjm",
+      "setup": "In a first programming course, students write prompts, and an AI model writes the code. The task is to print the average of the positive numbers in a list. The teacher groups the students by their wrong program. In group 1, most students then edited the code and not the prompt, and many passed.",
+      "question": "Which wrong program did the students of group 1 most likely have?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The prompt said \"the numbers\", and the program averages negative numbers too"
+        },
+        {
+          "label": "B",
+          "text": "The prompt said \"add the positive numbers\", and the program prints the sum"
+        },
+        {
+          "label": "C",
+          "text": "The prompt said \"the first positive number\", and the program prints only that number"
+        },
+        {
+          "label": "D",
+          "text": "The prompt said \"each positive number\", and the program skips the last one"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a fault in the code, and not in the prompt, from the edits that beginners made.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "what a prompt is",
+          "what a loop over a list does"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can tell a fault that comes from the prompt from a small fault that the model made in spite of a correct prompt, and knows that a direct edit suits the second one.",
+        "selectedReason": "The words \"each positive number\" ask for the right thing, so the prompt has no fault to correct. The program has one small boundary fault, which a short edit removes. In the other three cases the prompt itself asks for the wrong thing.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 24,
+      "questionKey": "eWfY3srdMEX7",
+      "setup": "A first programming course teaches students to build programs with an AI model. The teacher removes points for each edit by hand, because \"a good prompt needs no edit\". On harder tasks, many students send prompts that state each requirement. They then change one or two lines by hand, and the tests pass.",
+      "question": "How do you explain these edits to the teacher?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "They distrust the model and edit its code, which is an old habit"
+        },
+        {
+          "label": "B",
+          "text": "They describe hard tasks badly, which is a weakness in their prompts"
+        },
+        {
+          "label": "C",
+          "text": "They choose when to edit, which is a skill in work with AI"
+        },
+        {
+          "label": "D",
+          "text": "They replace the model, which shows that the tasks are too hard for it"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret short edits by hand after good prompts as a decision that belongs to work with an AI model.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a prompt is",
+          "what a test of a program shows"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a small direct edit after a complete prompt is a sound choice in work with an AI model and not a failure of the prompt.",
+        "selectedReason": "The prompts are complete, the edits are small and they succeed. The students let the model do most of the work and step in where a direct change is cheaper than one more prompt.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 29,
+      "questionKey": "lBgUOdvJycQs",
+      "setup": "Students from outside computer science will each build a small web app with ChatGPT. The teacher can coach only half of them. In earlier courses, the students who failed described their app clearly, but they did not know what to request next. The teacher wants to find such students with one short entry task.",
+      "question": "Which entry task fits the goal of the teacher?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Write a complete description of a recipe app and its users"
+        },
+        {
+          "label": "B",
+          "text": "Name five tasks that ChatGPT does well and five that it does badly"
+        },
+        {
+          "label": "C",
+          "text": "Divide the work on a recipe app into small ordered parts"
+        },
+        {
+          "label": "D",
+          "text": "Show three earlier ChatGPT chats that gave a useful result"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose an entry task that shows which beginners are likely to need help when they build an app with ChatGPT.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "how a person builds an app with requests to ChatGPT"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can recognize that the missing skill is the division of a project into ordered steps, and can choose a task that measures that skill directly.",
+        "selectedReason": "To know what to request next, a student must divide the work into parts and put them in order. This task asks for exactly that, so students with the weakness do badly on it.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 33,
+      "questionKey": "YxApeOxxrU0/",
+      "setup": "An AI agent built an online shop from one request. You place a test order on your laptop. The animations are smooth, and the last page thanks you for the order. Nobody read the code. The owner asks if the shop really stores orders on a server.",
+      "question": "Which observation answers the question of the owner with yes?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The payment form rejects a card number with one wrong digit"
+        },
+        {
+          "label": "B",
+          "text": "The cart still shows your products after you reload the page"
+        },
+        {
+          "label": "C",
+          "text": "The last page shows a different number for each new order"
+        },
+        {
+          "label": "D",
+          "text": "The owner opens your order in the shop on another computer"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish an observation that proves stored orders from behavior that the pages of a shop can produce alone.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "the difference between the frontend and the server of a web app",
+          "what a browser can store and calculate"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can tell evidence of server-side storage from behavior that a browser alone can produce.",
+        "selectedReason": "An order that was placed on one computer and appears on another one must have left the first browser. The other three observations are possible with code in the browser only.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 44,
+      "questionKey": "6o+X9UbJO+S6",
+      "setup": "In 2025, your team let the leading AI models of that year write 153 cloud templates, the files that create servers and networks. About 25 percent worked at the first attempt. In 2026, the team let the new leading models do 136 Docker and Kubernetes tasks. About 65 percent worked at the first attempt. A colleague says: \"In one year, the leading models became more than twice as good at deployment files.\"",
+      "question": "Which objection shows that the two tests do not support the statement of the colleague?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A third of the later tasks failed, so the models are still unreliable"
+        },
+        {
+          "label": "B",
+          "text": "The models were not the same, so no single model shows progress"
+        },
+        {
+          "label": "C",
+          "text": "The second test had fewer tasks, so chance can explain the difference"
+        },
+        {
+          "label": "D",
+          "text": "The kinds of files were not the same, so the difficulty can differ"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret success rates from two different kinds of deployment tasks as no measure of the progress of AI models.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "that a success rate depends on the tasks of the test",
+          "that a difference of 40 points is not chance with more than 100 tasks"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player sees that success rates from different task types are not comparable as a measure of progress.",
+        "selectedReason": "The models and the kind of task both changed, so the higher rate can come from easier tasks. That breaks the inference of the colleague directly.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 50,
+      "questionKey": "eGFEfUoDl8j8",
+      "setup": "You compare two AI models for code. Two teams describe the same 1,000 programming tasks in their own words. One team writes fluent English and tests model A. The other team still learns English and tests model B. The same hidden tests check each program. Model A solves 700 tasks, and model B solves 600.",
+      "question": "What do you conclude from the 700 and the 600 solved tasks?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Model A is better, because the tasks and the tests were the same"
+        },
+        {
+          "label": "B",
+          "text": "Model B is better, because it worked with the weaker English"
+        },
+        {
+          "label": "C",
+          "text": "The better model is unknown, because the English of the prompts differed"
+        },
+        {
+          "label": "D",
+          "text": "The better model is unknown, because each task ran only one time"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret a comparison of two AI models as undecided when the English level of their prompts differs.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "that a model gets the task only through the prompt",
+          "that a large number of tasks reduces the influence of chance"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player recognizes that prompt quality is a confounder when each model gets prompts from a different group.",
+        "selectedReason": "The model and the prompt writers change together, so the gap of 100 tasks can come from either one.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 51,
+      "questionKey": "fKtHerzVIa0W",
+      "setup": "An AI agent built a complete order service, and all its feature tests pass. In production, the service works well for about three days. Then new requests wait for the database until they time out. A restart helps for three more days. The traffic is the same each day.",
+      "question": "Which fault in the generated service fits all of these observations?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Two types of request lock the same rows in opposite order"
+        },
+        {
+          "label": "B",
+          "text": "A query without an index reads more rows each day"
+        },
+        {
+          "label": "C",
+          "text": "A type of request keeps its connection after it ends"
+        },
+        {
+          "label": "D",
+          "text": "The connection pool is too small for the daily traffic"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a resource leak in a generated service that passed its feature tests.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "what a database connection pool is",
+          "what a restart does and does not reset"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can diagnose a slow connection leak from its time pattern and separate it from load, lock and query faults.",
+        "selectedReason": "Something in the process builds up and a restart clears it. Leaked connections empty the pool slowly, and then new requests wait for a free connection.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 53,
+      "questionKey": "wxbgrILxqCVj",
+      "setup": "AI model A leads the public benchmarks of general coding. Four teams each compare A with the same rival models on 100 tasks in their own specialized framework. The project tests score each task. Model A leads in two teams and loses in two. A colleague says: \"The two lost trials must contain a mistake.\"",
+      "question": "How do you judge the claim about the two lost trials?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It is plausible, because a general leader also leads in specialized frameworks"
+        },
+        {
+          "label": "B",
+          "text": "It is plausible, because project tasks give less exact scores than benchmarks"
+        },
+        {
+          "label": "C",
+          "text": "It is weak, because a general lead does not reliably reach specialized frameworks"
+        },
+        {
+          "label": "D",
+          "text": "It is weak, because the rival models had special training for these frameworks"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret lost trials of a general benchmark leader in specialized frameworks.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a coding benchmark measures"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a rank on general coding benchmarks does not transfer reliably to a specialized framework, and trusts a local trial.",
+        "selectedReason": "Model ranks change between domains, so a loss in a specialized framework is a normal result and no sign of a mistake.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 57,
+      "questionKey": "9mi9FYohx+f0",
+      "setup": "An AI model writes database queries. A new screen then explains each finished query in simple steps that a user can open. With this screen, staff who do not know SQL catch many more wrong queries. Your team now adds the same explanations to reports that run at night and that nobody reads before they are sent.",
+      "question": "What happens to the share of wrong queries in the reports that are sent?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It stays the same, because the steps help a reader to find errors"
+        },
+        {
+          "label": "B",
+          "text": "It stays the same, because the steps help only with short queries"
+        },
+        {
+          "label": "C",
+          "text": "It falls, because the model reasons better when it explains its steps"
+        },
+        {
+          "label": "D",
+          "text": "It falls, because an explanation in steps exposes the wrong queries"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict the effect of query explanations in a process that no person checks.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what a database query is",
+          "that a language model writes its text in order"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player sees that an explanation of AI output is an aid to a human check, and that it removes no errors when no human checks.",
+        "selectedReason": "The explanation is added after the query is finished, so it does not change the query. The benefit came from a reader who caught errors, and the nightly flow has no reader before the send.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 60,
+      "questionKey": "UYfD1Nbfp7aD",
+      "setup": "Students in a first programming course ask an AI chat for help with faults in their code. A typical first message is \"It does not work\", with some code. The first answer often misses the problem. A designer says: \"That is fine. The students correct this in the next messages.\"",
+      "question": "What do you expect in the next messages of most of these students?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "They describe the behavior that they want from the code"
+        },
+        {
+          "label": "B",
+          "text": "They divide the problem into smaller and more exact questions"
+        },
+        {
+          "label": "C",
+          "text": "They describe what they tried and what happened then"
+        },
+        {
+          "label": "D",
+          "text": "They give about as little context as they gave before"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that beginners in a course rarely refine a brief debugging request after a poor answer.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what context a debugging request needs"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that novices do not repair a vague prompt by themselves, so the tool must ask for the missing context.",
+        "selectedReason": "Novices do not know which facts a helper needs. A missed answer does not teach them that, so their follow-ups stay short and vague.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 68,
+      "questionKey": "50/pg6DoMjJC",
+      "setup": "Blind and sighted programmers with equal experience use the same AI code assistant for the same work. It sometimes invents functions that do not exist. The blind programmers use a screen reader, which reads the screen aloud. They work faster with the assistant, but they struggle to interpret its output across the editor, the chat and the terminal.",
+      "question": "Which group do you expect to be more at risk from the invented functions?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Neither group to a degree that matters"
+        },
+        {
+          "label": "B",
+          "text": "The blind programmers more than the sighted ones"
+        },
+        {
+          "label": "C",
+          "text": "Both groups to the same degree"
+        },
+        {
+          "label": "D",
+          "text": "The sighted programmers more than the blind ones"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that blind programmers are more exposed to hallucinations of a code assistant than sighted colleagues.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "that a person must check the output of an assistant"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player sees that the harm of a hallucination depends on the cost of verification, and that a tool which is hard to check puts screen reader users at more risk.",
+        "selectedReason": "Both groups receive the same invented functions, but the defense is to compare chat, code and terminal output. The setup says that this is the step where the blind programmers struggle.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 71,
+      "questionKey": "pYvVkZ4Rvr1e",
+      "setup": "You need one AI model that rebuilds web pages from screenshots, with static and interactive parts. Model A rebuilt 200 static parts, such as texts and images, and 160 were correct. Model B rebuilt 200 interactive parts, such as menus and filters, and 120 were correct. A correct part looks and works like the original.",
+      "question": "What do these two results say about the choice between model A and model B?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Choose A, because exact static parts are harder than standard menus"
+        },
+        {
+          "label": "B",
+          "text": "Choose B, because its lower score comes from the harder parts"
+        },
+        {
+          "label": "C",
+          "text": "The choice is open, because 200 parts are too few to compare"
+        },
+        {
+          "label": "D",
+          "text": "The choice is open, because B had the harder parts"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret two scores of screenshot-to-code models that come from static and from interactive parts.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "the difference between static and interactive parts of a web page",
+          "that two scores compare models only on tasks of equal difficulty"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player refuses to rank two models whose scores come from tasks of different difficulty.",
+        "selectedReason": "Each model was tested on a different kind of part, and interactive parts need behavior as well as appearance. The gap of 40 can come from the task and not from the model.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 72,
+      "questionKey": "BmuC1ItUS0TE",
+      "setup": "A benchmark compared 16 AI models that built web apps. Models that tested their apps more often during the build also built more apps that work. Your coding agent uses one model. It ran 40 tests while it built app A, and 10 while it built app B. A colleague expects that app A works better.",
+      "question": "Why does the benchmark not support the forecast of your colleague?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It compares different models, and one model built both of your apps"
+        },
+        {
+          "label": "B",
+          "text": "It counts tests during a build, and tests after a build predict success"
+        },
+        {
+          "label": "C",
+          "text": "It shows a link without a cause, and a forecast needs a cause"
+        },
+        {
+          "label": "D",
+          "text": "An agent repeats its errors in its tests, so their number means little"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a link between models from a link between two builds of the same model.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "what a correlation is",
+          "that a coding agent can run tests while it builds an app"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a pattern between models does not transfer to separate runs of one model.",
+        "selectedReason": "The benchmark relation is between models. The forecast is about two runs of one model, where the count can differ because one app is larger or had more trouble.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 74,
+      "questionKey": "08cDS0pbzC/x",
+      "setup": "Students in a first programming course read short programs that an AI model wrote. They explained correctly what a program does in about one third of the attempts. A colleague says: \"The style of AI code confuses beginners.\" You can add one measurement, with programs of the same difficulty.",
+      "question": "Which added measurement tests the claim about the style of AI code?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "How often the students explain programs from another AI model correctly"
+        },
+        {
+          "label": "B",
+          "text": "How often experienced developers explain these AI programs correctly"
+        },
+        {
+          "label": "C",
+          "text": "How often the students explain programs by their teacher correctly"
+        },
+        {
+          "label": "D",
+          "text": "How often the students describe the style of these programs as confusing"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the comparison that shows if beginners understand AI code worse than code by a person.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "that a claim about one kind of code needs a comparison with another kind"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player sees that a claim about a cause needs a baseline: the same students on human-written code of equal difficulty.",
+        "selectedReason": "Only this measurement keeps the readers and the difficulty equal and changes the origin of the code from AI to human. If the rate is also about one third, the AI style is not the cause.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 77,
+      "questionKey": "rs3exzdZXXZy",
+      "setup": "A course tool explained errors to beginners in two styles. Each beginner used both styles, and half of them started with each style. Each debugging task appeared equally often with each style. The beginners repaired programs faster with the style that copies experts. The teacher now wants to replace the debugging lessons with this tool.",
+      "question": "Which question about the plan of the teacher does this trial leave open?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Did the beginners learn to repair errors without the tool?"
+        },
+        {
+          "label": "B",
+          "text": "Did practice in the first half favor the expert style?"
+        },
+        {
+          "label": "C",
+          "text": "Did the stronger beginners use the expert style more often?"
+        },
+        {
+          "label": "D",
+          "text": "Did the easier tasks have the expert style more often?"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish faster repairs with a tool from a skill that remains without the tool.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "why a trial gives each person both versions in a different order"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player separates speed with a tool from learning, and recognizes which confounds a counterbalanced design already controls.",
+        "selectedReason": "Lessons exist so that beginners can debug alone. The trial measured speed while the tool helped, so it does not show what they can do without it. The design already balances order, person and task.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 78,
+      "questionKey": "V4cCZEzKFM7V",
+      "setup": "A course page lets beginners ask an AI model for programs. Each new prompt extends the earlier one, until the beginner clicks \"Start over\". Many programs still fail their tests, but the beginners almost never click the button. A manager says: \"They do not need a fresh start, so we remove the button.\"",
+      "question": "How do you answer the manager about the button?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Disagree, because beginners extend prompts even when a fresh one works better"
+        },
+        {
+          "label": "B",
+          "text": "Agree, because a fresh prompt loses the detail that the model needs"
+        },
+        {
+          "label": "C",
+          "text": "Agree, because beginners can add the missing detail to the old prompt"
+        },
+        {
+          "label": "D",
+          "text": "Disagree, because beginners learn to start over after more practice with prompts"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret a rarely used \"Start over\" button as a habit of beginners and not as a lack of need.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "that a prompt can grow over several messages"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that low use of a feature is not low need, and that a fresh prompt often beats further additions to a failing one.",
+        "selectedReason": "The failures show that the extended prompts do not work well. A wrong start stays in the context and steers later output, and beginners do not notice that a reset helps. Low use thus shows a habit, not a lack of need.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 79,
+      "questionKey": "TFo2+2qSgdTv",
+      "setup": "A team records 200 sessions of its developers with an AI chat in the code editor. A colleague sorts the first message of each session. Most of these messages describe a task, and few ask for a repair. The colleague concludes: \"Our developers rarely use the chat to repair code.\"",
+      "question": "Which new count tests the conclusion about repairs best?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The first messages of 2,000 sessions, sorted by the same colleague"
+        },
+        {
+          "label": "B",
+          "text": "The first messages of the 200 sessions, sorted by a second person"
+        },
+        {
+          "label": "C",
+          "text": "The last messages of the 200 sessions, sorted by the same colleague"
+        },
+        {
+          "label": "D",
+          "text": "All messages of 40 sessions, sorted by the same colleague"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a count over complete sessions to test a conclusion that rests on first messages only.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a chat session with an AI coding tool looks like"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player spots that the opening message is a biased sample point, because repair requests come later in a session, and prefers full coverage over a larger or double-checked sample.",
+        "selectedReason": "Repair requests usually follow generated code, so they come after the first message. Only a count of all messages finds them wherever they are, and 40 sessions are enough to see if they are rare.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 81,
+      "questionKey": "XltlKutKjM0A",
+      "setup": "A product team vibe codes the screens of its apps with sample data, up to the minimum viable product. Next, each app must work with the existing backends, APIs and deployment pipeline of the company. A new version of the tool generates the same screens in half the time. It changes nothing else. The manager expects that the time from the minimum viable product to production also halves.",
+      "question": "What do you expect for the time from the minimum viable product to production?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It halves, because the screens are most of the code in these apps"
+        },
+        {
+          "label": "B",
+          "text": "It stays about the same, because the connection to company systems is the slow part"
+        },
+        {
+          "label": "C",
+          "text": "It stays about the same, because the code review of the generated screens is the slow part"
+        },
+        {
+          "label": "D",
+          "text": "It grows, because faster generation leaves more faults in the screens"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that faster screen generation does not shorten the phase that integration slows down.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what a minimum viable product is",
+          "what backends, APIs and deployment pipelines are"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that faster generation of the front part does not shorten the integration work that follows it.",
+        "selectedReason": "The saving falls before the minimum viable product. The stage in question consists of the connection to company systems, and the tool does not change that work.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 82,
+      "questionKey": "nh21MyAoNuJx",
+      "setup": "A team generated web pages with an AI model, and a scan found accessibility faults. The same model now generates the screens of a native Android app. The screens use Jetpack Compose, a newer layout toolkit for Android. The team discusses whether it needs an accessibility scan for the app.",
+      "question": "What do you decide about the accessibility scan for the Android app?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Run it, because generated native screens have accessibility faults too"
+        },
+        {
+          "label": "B",
+          "text": "Run it, because Compose screens have more faults than older layouts"
+        },
+        {
+          "label": "C",
+          "text": "Skip it, because Compose components handle accessibility themselves"
+        },
+        {
+          "label": "D",
+          "text": "Skip it, because a request in each prompt prevents the faults"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose to scan generated native Android screens for accessibility faults, for a reason that the evidence supports.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what an accessibility scan does",
+          "what a native Android app is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that accessibility faults of generated interfaces are not limited to the web, and that neither a modern toolkit nor a prompt replaces a check.",
+        "selectedReason": "The same model leaves out labels, contrast and touch target sizes on native screens too. Compose gives some defaults, but the developer must still supply content descriptions and semantics for custom elements.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 83,
+      "questionKey": "eK1AMv3B2Pq+",
+      "setup": "Fifty non-coders and fifty professional developers in a company vibe code small tools of the same kind. Each builder rates the quality of their own tool. A developer reviews only the tools with a low rating. The manager wants the reviews to reach the builders who need help with faults.",
+      "question": "Which division of the reviews does survey evidence on vibe coders lead you to expect?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About the same for both groups, because they rate quality alike"
+        },
+        {
+          "label": "B",
+          "text": "More for the professionals, because they judge generated code more strictly"
+        },
+        {
+          "label": "C",
+          "text": "More for the non-coders, because they notice more faults in use"
+        },
+        {
+          "label": "D",
+          "text": "More for the non-coders, because they trust their own tools less"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that a review rule based on quality ratings does not separate non-coders from professional developers.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what vibe coding is",
+          "what a code review is for"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that people without coding skill tend to rate generated software more favorably than professionals do, and sees that a filter on self-ratings then sends reviews to the wrong group.",
+        "selectedReason": "Developers with experience see weaknesses in generated code and trust it less, while non-coders judge mainly by whether the tool appears to work. Lower self-ratings from the professionals trigger more reviews for them.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 84,
+      "questionKey": "U5Rywoskyvia",
+      "setup": "Experienced professional developers try two coding agents that are new to them, for one month each. They use both for features of their product. Agent A stops after its plan and after each change. Agent B works without a stop, and then delivers the finished feature with all its code and an explanation. Both need the same total time. In the reviews, the developers explain the code of both agents equally well and find equally many faults. Most of them choose agent A.",
+      "question": "Which wish of the developers best explains their choice of agent A?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "They want to write the important parts of the product by hand"
+        },
+        {
+          "label": "B",
+          "text": "They want to decide the design while the feature takes shape"
+        },
+        {
+          "label": "C",
+          "text": "They want to understand the code that they are responsible for"
+        },
+        {
+          "label": "D",
+          "text": "They want to verify the code before it goes into the product"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose the wish to control the design as the reason why experienced developers choose an agent that stops.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "how a coding agent works on a feature",
+          "what a code review is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player separates the wish to steer the design during the work from the wishes to understand and to verify, and uses the controlled facts to rule the last two out.",
+        "selectedReason": "The one remaining difference is when the developer can intervene. Stops after the plan and after each change let the developer direct the design before the feature is complete.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 85,
+      "questionKey": "UKf2j8EKncE7",
+      "setup": "At a student hackathon, 20 teams built products with the same AI model. Teams with more programmers did not score higher. Teams with clear roles and regular talks did. The organizer concludes: \"Next year, a team with no programmer has the same chance.\"",
+      "question": "Which fact from this year tests the conclusion of the organizer most directly?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The number of programmers in the team with the fewest"
+        },
+        {
+          "label": "B",
+          "text": "The number of programmers in the team that won"
+        },
+        {
+          "label": "C",
+          "text": "The share of the code that the AI model wrote"
+        },
+        {
+          "label": "D",
+          "text": "The score of the team with the most programmers"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret a result about teams with programmers as limited to the range of teams that took part.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "how a hackathon team works",
+          "what an AI model can do for a programmer"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player recognizes an extrapolation outside the observed range: a missing trend among teams with programmers says nothing about teams with none.",
+        "selectedReason": "The claim is about a team with zero programmers. The minimum shows whether such a team took part. If every team had at least one, the result does not reach the claim.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 88,
+      "questionKey": "rXUmtQP9ZvJF",
+      "setup": "An AI agent built 100 web shops from scratch, each in one run. Each shop has its own set of functional tests. Over all shops together, the agent passed 28 percent of the test cases. For you, a shop works when it passes all its tests. A colleague says: \"The chance of a shop that works is 28 percent. We generate five versions of our shop, and probably one of them works.\"",
+      "question": "Which reply corrects the error in the calculation of your colleague?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Many failed tests show only small faults, so more than 28 of the 100 shops work."
+        },
+        {
+          "label": "B",
+          "text": "The 28 percent counts test cases, so it is not the share of the shops that work."
+        },
+        {
+          "label": "C",
+          "text": "The shops differ from each other, so the chance needs a sample of more than 100 shops."
+        },
+        {
+          "label": "D",
+          "text": "The chance for each shop is 28 percent, so five versions are too few for one that works."
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a share of passed test cases from the chance that one generated site works completely.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "that one app has many functional test cases"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player reads a benchmark number with its correct unit and does not confuse the pass rate of test cases with the success rate of whole applications.",
+        "selectedReason": "The number has test cases as its unit. A shop needs all its tests, so 28 percent of passed cases can go together with zero working shops, and the start value of the calculation is wrong.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 89,
+      "questionKey": "ZVjFH3NXbr5+",
+      "setup": "An AI tool writes code that analyzes sales data. Its users cannot program. A warning tells them that the AI often errs. The vendor says: \"Our users know the risk and check each analysis, so they catch the serious errors.\" You run a test with 40 users.",
+      "question": "Which measurement tests the claim of the vendor about these warned users?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "How many of the users open the code and ask for changes"
+        },
+        {
+          "label": "B",
+          "text": "How many of the analyses the users reject after their check"
+        },
+        {
+          "label": "C",
+          "text": "How many of the errors that you planted the users report"
+        },
+        {
+          "label": "D",
+          "text": "How many more analyses users reject with the warning than without it"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a measurement that separates found errors from caution in users who were warned about AI errors.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "how to test whether a check finds errors"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player designs a valid test of human oversight: it needs known errors and a detection rate, not a measure of activity or caution.",
+        "selectedReason": "The claim is that errors are caught. A rate of caught errors needs a known set of errors, and planted errors supply it.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 90,
+      "questionKey": "XbYZjABd7ZJh",
+      "setup": "A vendor generates a web app for a customer. The contract says that the customer pays when 90 percent of the listed test steps work. Each step names its exact expected result. Each side lets its own AI agent click through the same app and mark each step as \"works\" or \"fails\". Both agents use a leading model. The agent of the vendor passes 93 percent of the steps, and the agent of the customer passes 64 percent. Repeated runs give almost the same two numbers.",
+      "question": "Which change to the next contract addresses the cause of this dispute?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A longer list of test steps, so that each single mark counts less"
+        },
+        {
+          "label": "B",
+          "text": "A newer and stronger model for the agent on each of the two sides"
+        },
+        {
+          "label": "C",
+          "text": "A lower limit for the payment, to allow for wrong marks of the agents"
+        },
+        {
+          "label": "D",
+          "text": "One agent for both sides, with its marks compared to human marks first"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a contract rule that fixes who judges a generated app, and not only how much of it must work.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "how an AI agent can test a web app",
+          "that a repeated result is not only chance"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player sees that an AI judge is a measuring instrument with a systematic bias, and that a contract needs one agreed instrument that was calibrated against humans.",
+        "selectedReason": "The stable gap on one app comes from the difference between the two agents as judges. One shared agent removes the gap, and a comparison with human marks shows whether its marks are correct.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 92,
+      "questionKey": "zmuOAtX9VcPX",
+      "setup": "An AI tool writes data analyses for business users. Your test compared two displays: each step with its result, and the raw code in a chat reply. Users found clearly more errors with the steps. Today a developer reviews each analysis after the users. A colleague wants to add the steps and stop this review. The condition is that no more wrong analyses reach the managers than today.",
+      "question": "Which missing fact do you need before you can accept the proposal to stop the review?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "How many correct analyses the users reject by mistake with the steps"
+        },
+        {
+          "label": "B",
+          "text": "How many more errors the users find with the steps than with raw code"
+        },
+        {
+          "label": "C",
+          "text": "Which part of the step display causes the gain that the users have"
+        },
+        {
+          "label": "D",
+          "text": "How many wrong analyses the users accept by mistake with the steps"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a gain over raw code from proof that a check with visible steps can replace a review.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "that a comparison of two versions does not show how good the better version is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player separates a relative gain in error detection from the residual errors that pass, and links the acceptance condition to the residual errors.",
+        "selectedReason": "Without the developer, each wrong analysis that a user accepts goes to the managers. The condition limits exactly that number, and the test result gives only a relative gain.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 93,
+      "questionKey": "MSNJRjzkNHuY",
+      "setup": "It is 2026. Developers use a coding agent on your platform. A turn runs from the message of a developer to the end of the last agent reply, with all tool calls. After each turn, the server keeps the conversation in fast memory for 20 seconds. Then it deletes this copy. If the next message comes later, the server must process the whole conversation again, which costs money.",
+      "question": "Which effect of the 20-second limit do you expect in a typical session?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Most messages miss the copy, because developers stay idle for longer between two turns."
+        },
+        {
+          "label": "B",
+          "text": "The limit hurts mainly long turns, because the copy disappears while the agent works."
+        },
+        {
+          "label": "C",
+          "text": "The limit changes the cost little, because most of the session time passes inside turns."
+        },
+        {
+          "label": "D",
+          "text": "Most messages find the copy, because developers answer a finished turn within seconds."
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict the effect of a short memory limit from the long idle periods of users between agent turns.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "how a time limit on a cached copy works",
+          "where the long waits in a session with a coding agent are"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows the rhythm of work with a coding agent and uses it to judge a cache lifetime.",
+        "selectedReason": "After a turn, a developer reads the changes, runs the program or does other work. That usually takes longer than 20 seconds, so the copy is gone when the next message arrives.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 94,
+      "questionKey": "PC1hTUkCWPcT",
+      "setup": "Students in a first programming course write prompts, and an AI model writes the programs. After a wrong program, a student edits the code or writes a new prompt. Last week, 30 percent of these repairs were code edits. This week, 60 percent were code edits. The teacher says: \"The students now trust their own coding skill.\" But the teacher also changed the exercises between the two weeks.",
+      "question": "Which change of the exercises also explains the rise in code edits?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "More exercises had a task text that led the students to a misleading prompt."
+        },
+        {
+          "label": "B",
+          "text": "More exercises returned a program that runs, with a bug that the teacher planted."
+        },
+        {
+          "label": "C",
+          "text": "More exercises were hard, so the first prompt of a student often left out a rule."
+        },
+        {
+          "label": "D",
+          "text": "More exercises were easy, so the first program of a student was often correct."
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a rise in code edits as a possible result of the kind of fault, and not only of the confidence of the students.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "the difference between a bug in the code and a fault of the prompt"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player finds a confounder: the type of fault decides whether a code edit or a new prompt is the natural repair.",
+        "selectedReason": "A program that runs and has one planted bug invites a local code fix. The prompt is not the cause of the fault, so a new prompt is the less natural repair.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 95,
+      "questionKey": "BZwyDSdh3Ab5",
+      "setup": "You build an AI helper that finds faults in the programs of students in a first programming course. The tool adds the code to each request, and the student types the rest. Teachers wrote your test requests. You now replace them with requests like those that the students will type.",
+      "question": "Which kind of request must be the most common in the new test set?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A short request that names the input and the wrong output"
+        },
+        {
+          "label": "B",
+          "text": "A long request that mixes the fault with unrelated details"
+        },
+        {
+          "label": "C",
+          "text": "A long request that explains the goal in the wrong terms"
+        },
+        {
+          "label": "D",
+          "text": "A short request that says little about fault or goal"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose test requests for an AI debugging helper that match how beginners typically ask.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "that a test set must resemble the real input",
+          "how beginners write debugging requests to an AI"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that beginners ask for help in short, vague words, and builds an evaluation set from that and not from expert requests.",
+        "selectedReason": "Beginners often type only 'it does not work' or 'fix this'. They lack the words and the habit for a good fault report, and the attached code lowers their effort more.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 96,
+      "questionKey": "GoWHf+QuwP3c",
+      "setup": "Beginners get a task that ChatGPT cannot solve directly. Each student sends about 20 messages to ChatGPT, and each reply contains a new version of the code. The teacher sees the number of messages and says: \"The students diagnosed many faults on their own.\"",
+      "question": "Which content of the student messages supports the statement of the teacher?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The messages quote the wrong output of each new version"
+        },
+        {
+          "label": "B",
+          "text": "The messages say which line fails and for what reason"
+        },
+        {
+          "label": "C",
+          "text": "The code in the last message solves the complete task"
+        },
+        {
+          "label": "D",
+          "text": "The code changes in small steps from message to message"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a diagnosis by the student from repeated requests for a fix in a chat log.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "that a diagnosis names the cause of a fault",
+          "that an AI chat can change code without any diagnosis by the user"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player separates evidence of diagnosis (place and cause) from evidence of activity, symptoms or a final result.",
+        "selectedReason": "Diagnosis means that a person names where the fault is and why it occurs. Only this content shows that the student, and not ChatGPT, did that work.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 97,
+      "questionKey": "uB78uVJdI0K+",
+      "setup": "It is early 2026. Your company wants to build four projects by vibe coding: people describe the software to an AI model and accept its code with little review. A manager says that published studies already show good results for this way of work.",
+      "question": "For which of the four projects do the published studies give the least support?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A nightly job that merges the sales data of 900 shops"
+        },
+        {
+          "label": "B",
+          "text": "A new screen layout for the booking page of a hospital"
+        },
+        {
+          "label": "C",
+          "text": "A clickable prototype of a payment app for a bank"
+        },
+        {
+          "label": "D",
+          "text": "A first demo of a route planner for ambulance drivers"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish the project with thin evidence for vibe coding from projects that only sound more critical.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "for which kinds of use the evidence on vibe coding is strong or weak",
+          "the difference between a prototype and production software"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that the evidence for vibe coding comes mainly from prototypes, demos and interface work, and does not extend it to production back-end data jobs.",
+        "selectedReason": "The studies mostly report on prototypes, first versions and user interfaces. A nightly merge of sales data is a production back-end job where errors stay hidden, and it is the only project outside those kinds of work.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 100,
+      "questionKey": "uSgZcYPVo8GE",
+      "setup": "Your developers have no accessibility training. You add a fixed instruction to their AI coding assistant. It now writes accessible code without a request and ends each reply with a list of manual steps. The assistant follows the instruction well, but it reads only code and no images.",
+      "question": "Which accessibility fault still reaches the users if the developers keep their usual habits?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Product photos that have only a placeholder description"
+        },
+        {
+          "label": "B",
+          "text": "Form fields that have no label for screen readers"
+        },
+        {
+          "label": "C",
+          "text": "Page headings that have the wrong level in the code"
+        },
+        {
+          "label": "D",
+          "text": "Menus that people cannot open with the keyboard"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict which accessibility fault stays when an assistant writes accessible code but leaves manual steps to untrained developers.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "that a photo needs a description that fits its content",
+          "that untrained developers skip the manual steps of an assistant"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player finds the limit of an accessibility instruction: the assistant adds the structure, but a person must supply the content that depends on an image.",
+        "selectedReason": "The assistant can add the description field, but it cannot see the photo, so it writes a placeholder and lists the real text as a manual step. Developers without training tend to skip that step.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

@@ -1,0 +1,248 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "questions": [
+    {
+      "position": 27,
+      "questionKey": "3xBwO961EKIz",
+      "explanationKey": "2aSeiaZW5c5Y",
+      "setup": "You build ten test pages with a chat model and the same ten with an AI design tool. Then you repeat this with \"make this page accessible\" in each prompt. The chat model pages now have fewer accessibility faults, but some menus still have no name for screen readers. The design tool pages have as many faults as before.",
+      "question": "Which conclusion of a colleague goes further than these pages allow?",
+      "correctAnswer": "A more detailed request removes the faults that are still there",
+      "wrongAnswers": {
+        "a": "The chat model pages still need an audit after this request",
+        "b": "A gain with the chat model is no forecast for the design tool",
+        "e": "The request helped the chat model pages, but blind users can still fail"
+      },
+      "explanation": "Each prompt used the same short request, so the pages say nothing about a more detailed one. It is a fair idea for a new test, and not a conclusion. The other three conclusions follow from the pages. Fewer faults are not zero faults, so an audit is still necessary. The design tool did not follow the gain of the chat model. A menu without a name can stop a blind user, also when the total number of faults fell. Two 2025 evaluations against WCAG 2.1 show the same pattern. With ChatGPT and Claude, a request for accessibility reduced the violations, but semantic barriers persisted. Across five AI design tools, the request did not improve compliance.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-78",
+          "claim": "Asking for accessibility in the prompt does not make a generated site accessible: with ChatGPT and Claude it reduced violations but semantic barriers persisted, and across five AI design tools it did not improve compliance",
+          "grade": "moderate",
+          "boundary": "Two 2025 evaluations against WCAG 2.1, of chat models and of AI design tools of that year"
+        }
+      ]
+    },
+    {
+      "position": 32,
+      "questionKey": "RJoUMkOsOa+u",
+      "explanationKey": "c0dpnUI0w3q9",
+      "setup": "Three teams, formed by lot, improve the same web page in rounds. The page must match a picture. In each round, somebody writes an instruction, a coding model carries it out, and somebody scores the new page. In team 1, people do both jobs. In team 2, people write the instructions and an AI model scores. In team 3, the AI model writes the instructions and people score. Team 2 ends closest to the picture, and team 3 ends farthest from it.",
+      "question": "Which opinion about the two jobs do the results of these three teams speak against?",
+      "correctAnswer": "An AI model can lead if people score each page",
+      "wrongAnswers": {
+        "a": "An AI model can take over the scores from people",
+        "b": "People still have a necessary job in these rounds",
+        "e": "People can get a better page if an AI model helps"
+      },
+      "explanation": "Team 3 is the case where an AI model leads and people score each page, and it ended farthest from the picture. The scores of people did not make up for the instructions. Team 2 used scores from an AI model and ended closest, so the results support an AI model as the scorer and as a help for people. They also fit the view that people have a necessary job, because people wrote the instructions in the two better teams. In 20 experiments with 737 participants in 2026, instructions from people also led to better results. Performance often collapsed with instructions from an AI. The mixed groups did best when people gave the instructions and the AI evaluated. The summary of the study does not name the models.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-29",
+          "claim": "Human-led instruction beats AI-led instruction in vibe coding: AI-provided instructions often collapsed performance, and hybrids did best when humans gave the instructions and the AI evaluated",
+          "grade": "moderate",
+          "boundary": "20 experiments with 737 participants, 2026. Models not named in the abstract"
+        }
+      ]
+    },
+    {
+      "position": 54,
+      "questionKey": "V0cE3rqj6p4b",
+      "explanationKey": "bEIgjJrPUFvL",
+      "setup": "An AI tool writes sales analyses. Sales staff who cannot program approve each one. They read a warning that the AI often errs, and the tool shows its work in steps. Your manager trusts this check, because the staff report flaws every week. You want to know if serious flaws still pass.",
+      "question": "What do you measure to test the trust of your manager in this check?",
+      "correctAnswer": "How many of your planted flaws the staff find",
+      "wrongAnswers": {
+        "a": "How many flaws the staff report in an average week",
+        "b": "How many of the reported flaws a developer confirms",
+        "e": "How often two staff members give the same verdict"
+      },
+      "explanation": "In a 2025 study, marketing and sales professionals checked AI-generated analyses. A warning did not stop them from missing critical flaws, and a display in steps helped only partly. So the open question is which flaws the staff miss. A planted flaw is known before the check, so you can count each miss. The number of reports, and the share that a developer confirms, describe only the flaws that somebody saw. Two staff members can agree because both of them missed the same flaw.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-21",
+          "claim": "People who cannot program cannot reliably verify AI-generated code: business users warned that the AI errs still missed critical flaws, many needing no technical knowledge, and step-by-step reformatting helped only partly",
+          "grade": "moderate",
+          "boundary": "A 2025 survey study of marketing and sales professionals, with consistent results for beginners judging generated code and editing prompts in 2024 and 2025"
+        }
+      ]
+    },
+    {
+      "position": 55,
+      "questionKey": "31snFN6bFZX/",
+      "explanationKey": "au0c6o2IEU/o",
+      "setup": "Beginners in a programming course often paste a whole exercise into an AI assistant and hand in the program that it returns. The course stores each chat and each program. This month, nine of ten programs were correct. The teacher concludes that the students verify the programs before they hand them in.",
+      "question": "Which number tests the conclusion of the teacher about these programs?",
+      "correctAnswer": "How many wrong programs from the assistant were handed in unchanged",
+      "wrongAnswers": {
+        "a": "How many programs were correct before the course allowed the assistant",
+        "b": "How many messages each student sent to the assistant for one exercise",
+        "e": "How many students can explain their program in a talk afterwards"
+      },
+      "explanation": "A correct program does not show a check, because the assistant can be right without any work by the student. The difference appears when the assistant is wrong. A student who verifies the program can notice the fault, and a student who does not hands it in unchanged. The results before the assistant describe other work. Many messages can be new requests without any check of the program. A talk afterwards shows what a student understands then, and not what the student did before. In a 2024 study, 15 students of a first programming course worked with ChatGPT. They often handed it the whole task, and they rarely verified the solution. A 2025 think-aloud study of students agrees.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-45",
+          "claim": "Novices given an AI assistant often hand it the whole task and rarely verify the solution it returns",
+          "grade": "moderate",
+          "boundary": "15 CS1 students with ChatGPT in 2024, about a third of cases pasting the full task, and a 2025 Replit think-aloud study of students"
+        }
+      ]
+    },
+    {
+      "position": 59,
+      "questionKey": "4jya46sJRMZt",
+      "explanationKey": "Z8VvTZzopblH",
+      "setup": "Students build web pages, and one LLM writes all the code. The students who send more fix requests to the LLM are also more likely to end with a page that runs. The teacher must mark how well each page meets the assignment. To save time, the teacher wants to use the number of fix requests as the mark.",
+      "question": "What must the teacher learn before this number can replace the mark?",
+      "correctAnswer": "Whether the pages that run also do what the assignment asks",
+      "wrongAnswers": {
+        "a": "Whether students with more web experience send more fix requests",
+        "b": "Whether the fix requests are the cause of the pages that run",
+        "e": "Whether students with another LLM show the same link"
+      },
+      "explanation": "In one 2025 study, students built a frontend through an LLM alone. Those whose queries asked it to fix errors were more likely to end with runnable code, regardless of prior knowledge. The measured result is code that runs, and the mark is about the assignment. A page can run and still omit a part or do the wrong thing. A sign can be useful without a proof of the cause, so the cause does not decide this. Web experience and another LLM are fair questions for research, but their answers do not connect a page that runs with the assignment.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-47",
+          "claim": "Students building a frontend through an LLM alone were more likely to end with runnable code when their queries asked it to fix errors, regardless of prior knowledge",
+          "grade": "moderate",
+          "boundary": "One 2025 study of students restricted to LLM-written code on a frontend framework. Models not compared. One study only"
+        }
+      ]
+    },
+    {
+      "position": 70,
+      "questionKey": "2YDPutX6yVQi",
+      "explanationKey": "HbWLqTKq3v4Y",
+      "setup": "An AI model wrote the same 40 small backends in three web frameworks, each from one prompt. Framework A is popular and minimal, and 28 backends passed their tests. Framework B is minimal and has few users: 25 passed. Framework C has as few users as B and many conventions, which are defaults that come from names and file locations: 15 passed. Your team plans framework D. It is as popular as A and has as many conventions as C. A colleague expects 28 passes in D.",
+      "question": "What do you think of 28 passes as the forecast for framework D?",
+      "correctAnswer": "It is too high, because models fail more in frameworks with many conventions",
+      "wrongAnswers": {
+        "a": "It fits, because the model saw much public code for both A and D",
+        "b": "It is too high, because popular frameworks change their functions more often",
+        "e": "It is too low, because conventions leave less code for the model to write"
+      },
+      "explanation": "Frameworks B and C have equally few users, and the one with many conventions had ten fewer passes. Framework D has as many conventions, so the result of the minimal framework A is too high as a forecast. Popularity made a much smaller difference here, between A and B, so much public code does not make D equal to A. Framework A is popular too and had the most passes, so popularity is no reason for a lower forecast. Less code to write sounds like an advantage, but C had the fewest passes. BaxBench in 2025 and a 2026 study of eight frameworks point the same way. Generated backends failed more in less popular or convention-heavy frameworks than in minimal ones. The studies give no exact number for D, so run a small trial first.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-42",
+          "claim": "Generated backends fail more in less popular or convention-heavy frameworks than in minimal ones",
+          "grade": "moderate",
+          "boundary": "BaxBench, 392 backend tasks in 2025 with OpenAI o1 best at 62 percent correct, and the 2026 constraint study in eight frameworks. BaxBench's exploit rates belong to `security`"
+        }
+      ]
+    },
+    {
+      "position": 76,
+      "questionKey": "QBgGjjtOvk+m",
+      "explanationKey": "MihBYfY81aNU",
+      "setup": "An AI system generated a web app for expense claims. In a pilot, 20 employees sent claims from their paper receipts for two weeks. Each page looked right, each claim ended with the message \"Saved\", and the server log shows no error.",
+      "question": "Which step looks for failures that the app itself does not report?",
+      "correctAnswer": "Compare stored claims with the receipts, because the message can be wrong",
+      "wrongAnswers": {
+        "a": "Extend the pilot, because more employees notice more failures",
+        "b": "Set an alert on the log, because errors are easy to overlook",
+        "e": "Interview the employees, because people seldom report small failures"
+      },
+      "explanation": "A generated web app can look right and still fail in behavior without a sign. In a 2026 study, each of four apps from three vibe coding systems held a silent failure. In a 2026 benchmark, 13 of 14 systems scored lower on behavior than on visual match. The message \"Saved\" shows that the app displayed a text, and it does not show what the app stored. A comparison of the stored claims with the receipts uses a source outside the app. More employees and an interview depend on what people saw, and all of them saw \"Saved\". An alert depends on an error in the log, and a silent failure writes none.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-100",
+          "claim": "A generated web app can look right and still fail in behavior: 13 of 14 systems scored lower on behavior than on visual match, audited deliveries had unresponsive controls 90.1 percent of the time, and every app in a four-app study held a silent failure",
+          "grade": "moderate",
+          "boundary": "VISTA, 14 coding systems in 2026 with a best joint score of 0.553 on web and 0.378 on mobile. FlowCheck, 23 failures across 4 apps from 3 vibe coding systems in 2026. A 2026 study of 450 scripts from Claude 3.5 Haiku, GPT-4o-mini and Gemini 2.5 Flash, where about 85 percent ran and about 45 percent of those failed silently. Extends `-19` with rates"
+        }
+      ]
+    },
+    {
+      "position": 83,
+      "questionKey": "NC5APzG8889x",
+      "explanationKey": "VAHCrvZdSxpN",
+      "setup": "Fifty non-coders and fifty professional developers in a company vibe code similar tools. Each builder rates the quality of their own tool, and only a low rating starts a review by a developer. After three months, both groups had the same number of reviews. The manager concludes that non-coders make no more faults than professionals.",
+      "question": "What do the review counts say about the conclusion of the manager?",
+      "correctAnswer": "They leave it open, because the opinion of the builder starts each review",
+      "wrongAnswers": {
+        "a": "They support it, because both groups built the same number of faulty tools",
+        "b": "They support it, because the reviewers found the same faults in both groups",
+        "e": "They contradict it, because the non-coders rated their own tools too low"
+      },
+      "explanation": "Only the rating of the builder starts a review. So equal counts show that both groups gave the same number of low ratings, and they do not count faults. In a 2026 survey of 162 vibe coders, non-coders, novices and professional developers perceived the quality of vibe-coded software similarly. Their capacity to evaluate, debug and verify the software differed with experience. So equal ratings are normal, and a builder who does not see a fault does not start a review. The counts do not tell you how many tools were faulty or what the reviewers found. They also do not show that the non-coders were too strict. The company and its counts are an example and do not come from the survey.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-02",
+          "claim": "Non-coders, novices and professional developers perceive the quality of vibe-coded software similarly, but their capacity to evaluate, debug and verify it differs with experience",
+          "grade": "moderate",
+          "boundary": "A 2026 survey of 162 vibe coders, and a 2025 think-aloud study in which advanced students gave far more codebase context than introductory students on Replit"
+        }
+      ]
+    },
+    {
+      "position": 86,
+      "questionKey": "pmnyRVIN7KVB",
+      "explanationKey": "K8ZqqH7+XeoA",
+      "setup": "Your team tested an AI agent on programs of 1,000 to 10,000 lines. The agent worked alone from published technical standards, for days on each program. Most programs passed strict tests. A colleague now wants the agent to build a booking tool of 5,000 lines from meeting notes, in the same way.",
+      "question": "Which need of the booking tool did the earlier programs not test?",
+      "correctAnswer": "Correct behavior where the input leaves a rule open",
+      "wrongAnswers": {
+        "a": "One consistent design for thousands of lines of code",
+        "b": "Repair of errors without help from a developer",
+        "e": "Steady progress on one task over several days"
+      },
+      "explanation": "The success of strong agents on whole systems was measured with a precise authoritative specification. In a 2026 benchmark, the best agent solved 19 of 22 tasks of 1,000 to 10,000 lines from standards, with a large budget. A published standard states the rules in detail, and meeting notes rarely do. So the earlier programs give no evidence on input with open rules. They did need a consistent design for thousands of lines, repairs without help and days of work. The test covered these three. The result does not show that the booking tool will fail. Write the rules down first, or test the agent on notes.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-63",
+          "claim": "Given a precise authoritative specification, 2026 frontier agents built large whole systems: the best solved 19 of 22 standards-driven tasks of 1,000 to 10,000 lines, and the best reimplemented programs from behavior alone at 56 percent",
+          "grade": "moderate",
+          "boundary": "SWE-AGI with gpt-5.3-codex and claude-opus-4.6, and MirrorCode, both 2026. Large budgets, up to 19 days for one attempt. How to write the specification belongs to `agent_specs`"
+        }
+      ]
+    },
+    {
+      "position": 87,
+      "questionKey": "i3wges5xklKE",
+      "explanationKey": "FcTgXGIw/BKF",
+      "setup": "Six coding agents hold places one to six in a public benchmark of general coding tasks. Your team wants one of them for project tasks in a specialized framework for robot control. You can pay for 120 test runs. Tests score each run.",
+      "question": "Which comparison do you pay for, to avoid missing the best agent for your project?",
+      "correctAnswer": "All six agents, on 20 finished tasks from your project",
+      "wrongAnswers": {
+        "a": "Places one and two, on 60 finished tasks from your project",
+        "b": "All six agents, on 20 general tasks in your programming language",
+        "e": "Places one and two, on 60 example tasks from the framework manual"
+      },
+      "explanation": "A general coding rank does not carry over to specialized frameworks. In DomainCodeBench, the top general models did not consistently lead across 12 application domains. So a list of the first two places can leave out the best agent for your framework. More tasks for these two agents do not repair that. General tasks in the same language repeat what the public benchmark already measured. Examples from the manual are closer to the framework, but that plan also drops four agents because of their general rank. In KOCO-BENCH, a 2026 benchmark, the best coding agent solved only 34.2 percent of domain-specific project tasks. So expect many failed runs, and treat a small lead after 20 tasks with care.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-81",
+          "claim": "A model's general coding rank does not carry over to specialized frameworks: top general-domain models did not consistently lead across 12 application domains, and the best coding agent, Claude Code, reached 34.2 percent on domain-specific project tasks",
+          "grade": "moderate",
+          "boundary": "DomainCodeBench with ten LLMs, published 2024 to 2026, and KOCO-BENCH in 2026 with Gemini 2.5 Pro among the models. Complements `-64`, which holds the general-benchmark belief"
+        }
+      ]
+    },
+    {
+      "position": 99,
+      "questionKey": "9uIsFtQ9kRmk",
+      "explanationKey": "5bSbnWo6dPSF",
+      "setup": "An AI design tool made the screens of a new website. Nobody checked them for accessibility. Developers who know accessibility well now write the code by hand. They must keep each color and each size of the screens.",
+      "question": "What do you expect from the first accessibility check of the finished website?",
+      "correctAnswer": "Weak contrast or small buttons, because the screens can contain them",
+      "wrongAnswers": {
+        "a": "Few faults, because skilled developers wrote all of the code",
+        "b": "Few faults, because a design tool can apply the public guidelines",
+        "e": "Missing labels for screen readers, because faults begin in the code"
+      },
+      "explanation": "Accessibility faults can start in a generated design, before a developer writes code. A 2025 test covered five AI design tools with 50 user interfaces. AI design tools and website builders produced problems with contrast, target size and screen readers. The developers here must keep the colors and the sizes, so their skill does not remove such a fault. Public guidelines exist, but the tested tools still produced these problems. Missing labels are a fault of the code, and these developers know how to add them. The test does not say that each design has a fault. Check the generated screens before the code exists, and check the website again later.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-77",
+          "claim": "Websites built from prompts mostly ship with accessibility failures: 84 percent of ChatGPT-built sites from 88 developers had violations, and AI design tools and website builders produced contrast, target size and screen reader problems",
+          "grade": "moderate",
+          "boundary": "GPT-3.5 in 2024, five AI design tools with 50 UIs in 2025, three generative website builders tested with a screen reader in 2024, and the LLM-built sites of 20 professional developers in 2026 with consistent structural failures. `-19` holds one clinical app's accessibility failures"
+        }
+      ]
+    }
+  ]
+}

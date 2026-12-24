@@ -1,0 +1,48 @@
+{
+  "questionKey": "McR17a1LhGNb",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Human judges compared web pages that GPT-4V made from screenshots with the originals. In what share of cases did they say that the generated page can take the place of the original?",
+  "inferredObjective": "The player remembers, or can estimate, the replacement rate that the Design2Code study reported for GPT-4V.",
+  "givenInformation": ["The study is Design2Code, from 2024.", "GPT-4V generated pages from screenshots.", "Judges said whether each page could replace the original."],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "The Design2Code paper reported that annotators found the GPT-4V pages able to replace the originals in 49 percent of cases.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The question asks for the main human evaluation result of the paper, which is 49 percent.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "\"Fit\" means able to replace the original.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "\"Fit\" means a good design in general, for which the study reported a different and higher share.", "answer": "B", "removedByText": true, "resolvedBy": "The setup says that judges asked whether the pages could replace the originals." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Screenshots give the model the full visual target, so nearly every page can look right.", "assumptions": ["The model of that time copied layouts almost without error."], "contradictsScenario": false, "standing": "wrong", "reason": "The study reported about half. Models of that time missed elements and layout details.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The model reproduced simple pages well and failed on complex ones, which gives a split result. The paper gives 49 percent.", "assumptions": ["The reported figure is the one from the direct replacement question."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the published figure.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Replacement is a strict bar, and an early vision model often loses text, color or position.", "assumptions": ["Judges rejected a page for small visual differences."], "contradictsScenario": false, "standing": "wrong", "reason": "The published share is more than twice this value.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A production page needs exact fidelity, so almost no generated page qualifies.", "assumptions": ["Judges applied a production standard."], "contradictsScenario": false, "standing": "wrong", "reason": "The published share is about ten times this value.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "How often", "decidedBy": "The share of generated pages that judges accepted as a replacement.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["judge the pages fit"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"How often did they judge the pages fit?\" asks for a percentage from one paper about one old model. A player who generates pages from screenshots today makes no decision from the remembered number.",
+      "recommendation": "Give the share in the setup and ask what a team must do with generated pages because of it."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"judge the pages fit\" is a compressed phrase, and the reader must go back to the setup to learn what the pages are fit for.",
+      "recommendation": "Write \"fit to replace the originals\"."
+    }
+  ],
+  "verdict": "replace"
+}

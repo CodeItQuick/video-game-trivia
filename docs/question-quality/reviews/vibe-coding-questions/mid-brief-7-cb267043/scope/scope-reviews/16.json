@@ -1,0 +1,100 @@
+{
+  "questionKey": "8kKij4S0kZx9",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI model that writes a pricing page from a screenshot.",
+      "inEvidence": "Models that turn a screenshot or mockup into a web page, on 484 and 127 real pages.",
+      "standing": "match",
+      "explanation": "A pricing page is one example of a web page, and the claim speaks of 'models' in general.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The model gets a screenshot and writes the code.",
+      "inEvidence": "'Turning a screenshot or mockup into a web page'.",
+      "standing": "match",
+      "explanation": "The input and the task are the same. The part that a person writes by hand is only the form of the decision.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The part whose removal leaves 'the fewest corrections' in the code of the model.",
+      "inEvidence": "Interactive behavior is worse than the static page. Failures are 'mostly on the visual elements themselves', which models 'omit, distort and misplace'.",
+      "standing": "wider",
+      "explanation": "The claim compares how well models generate interaction and static pages. It does not count corrections for each part of a page. One switch is a single element, and the header with six images or the footer with forty links can collect more omitted or distorted elements, so the claim gives some support to these wrong answers under a count.",
+      "suggestedFix": "Replace the last sentence of the setup with: 'You choose the part with the behavior that the model is most likely to get wrong.'"
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The interactive part is harder for the model than the static parts.",
+      "inEvidence": "Models 'generate interactive behavior worse than the static page'.",
+      "standing": "match",
+      "explanation": "The switch is the only option with behavior, and the claim puts behavior below the static page.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No model and no year in the setup.",
+      "inEvidence": "Models of 2024 and studies of 2024 and 2025.",
+      "standing": "match",
+      "explanation": "The claim states the order of interaction and layout for models in general, and the boundary gives no result that reverses this order for later models.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "A choice of one part with a goal for the result.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The player makes a choice before the code exists. The setup does not report that the switch failed.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'Design2Code, 484 real web pages with GPT-4V, GPT-4o, Gemini and Claude models', 'Interaction2Code, 127 pages and 374 interactions' and 'FullFront'."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause for the weak interaction is given.",
+      "inEvidence": "A difference in quality between interactive and static output.",
+      "severity": "none",
+      "explanation": "The question uses the difference to choose a part and does not explain it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A choice for one pricing page.",
+      "inEvidence": "Results across hundreds of pages.",
+      "severity": "none",
+      "explanation": "The choice is made in advance and follows the general weakness. It does not state a certain result for this page.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The switch is the best part to take from the model.",
+      "inEvidence": "Interaction fails more than layout.",
+      "severity": "none",
+      "explanation": "The question does not say that the model always fails at a switch.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The setup contains no failed output.",
+      "inEvidence": "Benchmark differences across pages.",
+      "severity": "none",
+      "explanation": "The question is a decision before the work and not a reason for a failure after it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'An AI model' with no name.",
+      "inEvidence": "Several model families: GPT-4V, GPT-4o, Gemini and Claude.",
+      "severity": "none",
+      "explanation": "The finding rests on more than one model and more than one study, and the claim itself speaks of models in general.",
+      "suggestedFix": ""
+    }
+  ]
+}

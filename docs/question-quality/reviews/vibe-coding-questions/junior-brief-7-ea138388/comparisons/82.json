@@ -1,0 +1,13 @@
+{
+  "questionKey": "nuX/t4cPg3LF",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that a site which passes a manual click test can still have accessibility faults in its generated parts. The question asks for the expected result of a check, so prediction fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says \"Nobody checked if people with disabilities can use the site\", and the key gives its own reason, \"working buttons can fail screen reader users\". A player can reject the two clean results from those words alone.",
+      "suggestedFix": "Remove the sentence \"Nobody checked if people with disabilities can use the site\" from the setup, so that the player must know that the click test leaves this open."
+    }
+  ]
+}

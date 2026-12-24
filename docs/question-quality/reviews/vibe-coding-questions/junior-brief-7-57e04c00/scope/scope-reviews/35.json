@@ -1,0 +1,97 @@
+{
+  "questionKey": "FZxFr9bMHUzI",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A web page that an AI model generates from a screenshot.",
+      "inEvidence": "Web pages that GPT-4V, GPT-4o, Gemini and Claude models generated from screenshots or mockups, 484 real pages in Design2Code.",
+      "standing": "match",
+      "explanation": "The setup is one case of 'Turning a screenshot or mockup into a web page'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A page that only shows information, with no buttons or forms, and time for one check.",
+      "inEvidence": "Static page generation was studied apart from interactive behavior, which was worse.",
+      "standing": "match",
+      "explanation": "The setup removes interaction, so the part of the finding about visual elements applies. The single check only forces a priority.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The most common faults are in the visible elements.",
+      "inEvidence": "The conversion 'fails mostly on the visual elements themselves', because models omit, distort and misplace elements.",
+      "standing": "match",
+      "explanation": "A comparison of each element with the screenshot targets omission, distortion and misplacement, which are the measured faults.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Element faults are more common than other faults of a static page.",
+      "inEvidence": "Failure is mostly on visual elements, and layout is the smaller problem.",
+      "standing": "match",
+      "explanation": "The order of the faults is the same in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No model or year is named.",
+      "inEvidence": "Models of 2024 and 2025, with GPT-4V pages fit to replace the original in 49 percent of cases.",
+      "standing": "match",
+      "explanation": "The age of the models does not change which check fits the known faults, and the question gives no failure rate.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The check addresses 'the most common faults of such pages'.",
+      "inEvidence": "Moderate grade, with the word 'mostly' and several studies.",
+      "standing": "match",
+      "explanation": "'Most common' is as strong as 'mostly', and the question does not promise that the check finds a fault.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "Design2Code, 484 real web pages with GPT-4V, GPT-4o, Gemini and Claude models; Interaction2Code, 127 pages and 374 interactions" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The check fits the common faults.",
+      "inEvidence": "The benchmarks describe which faults occur.",
+      "severity": "none",
+      "explanation": "The question states no cause of the faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The faults 'of such pages' guide the check of one page.",
+      "inEvidence": "Fault patterns across many pages.",
+      "severity": "none",
+      "explanation": "The question speaks of the group of pages and does not say that this page has the fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'most common faults'",
+      "inEvidence": "'fails mostly on the visual elements'",
+      "severity": "none",
+      "explanation": "The question keeps a frequency and does not turn it into a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No fault of this page is reported or explained.",
+      "inEvidence": "Differences across a corpus of pages.",
+      "severity": "none",
+      "explanation": "The question selects a check, and it does not explain one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'An AI model' in general.",
+      "inEvidence": "Several model families in several benchmarks from 2024 to 2025.",
+      "severity": "none",
+      "explanation": "The finding does not rest on one model or one tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

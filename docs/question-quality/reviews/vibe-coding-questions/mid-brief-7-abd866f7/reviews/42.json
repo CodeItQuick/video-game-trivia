@@ -1,0 +1,103 @@
+{
+  "questionKey": "+dlYnr0MbuFE",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Six of ten people left ChatGPT for a search engine during a page build, and their last chats show the same request worded three ways. What made them leave?",
+  "inferredObjective": "The player can read a repeated, reworded request as a sign of failed replies, and knows that a run of such replies makes people abandon the tool.",
+  "givenInformation": [
+    "Ten colleagues started a complex web page with ChatGPT.",
+    "After two days nobody has finished.",
+    "Four still use ChatGPT, and six now use only a search engine.",
+    "The last chats of the six each contain one request in three different wordings."
+  ],
+  "explanationOnly": [
+    "The study that observed how many people gave up on the chatbot.",
+    "The four colleagues who continued."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A person words the same request again when the reply did not solve the problem. Three wordings in the last chat, then no more chats, show a series of useless replies as the reason.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "People repeat a request in new words mainly because the earlier reply did not help.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The chats with the three wordings are the last ones before the change of tool.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A long message and a slow reply cost more time than a few search words, and three attempts make that cost visible.",
+      "assumptions": [
+        "The replies were useful but too slow."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A useful reply does not need the same request again. The repetition points to the content of the replies, not to their speed.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "After two days of generated code, a person can know enough to finish with ordinary documentation.",
+      "assumptions": [
+        "The last chats show progress."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The last chats show one request that stayed open through three wordings, which is a sign of being stuck and not of mastery.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Each new wording is an attempt to get a better reply, and the change to search follows the last attempt.",
+      "assumptions": [
+        "A new wording follows a reply that did not help."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that explains the content of the last chats.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Generated web code can have security faults, and a careful colleague stops when that becomes clear.",
+      "assumptions": [
+        "The six colleagues reviewed the code for security."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "No fact of the setup concerns security, and a security worry does not produce three wordings of one request.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The reason that the last chats of the six support.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The last sentence, \"each contain one request in three different wordings\", almost states answer C. A careful reader finds the answer from this clue and needs no experience with AI tools.",
+      "recommendation": "Accept it for an easy question, or give a less direct clue, for example only that the last chats are long and end without new code."
+    }
+  ],
+  "verdict": "keep"
+}

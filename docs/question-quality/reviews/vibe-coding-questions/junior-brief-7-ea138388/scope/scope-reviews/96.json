@@ -1,0 +1,100 @@
+{
+  "questionKey": "cSwBvEb+U1/q",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students with little and with much prior knowledge.",
+      "inEvidence": "Students, \"regardless of prior knowledge\".",
+      "standing": "match",
+      "explanation": "The group and the statement about prior knowledge are the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "\"Students build a frontend, and an LLM writes all the code.\"",
+      "inEvidence": "Students \"restricted to LLM-written code on a frontend framework\".",
+      "standing": "match",
+      "explanation": "The setup describes the restriction and the type of task of the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "\"The more fix requests a student sends\", the more likely it is that the final code runs.",
+      "inEvidence": "Students were more likely to end with runnable code \"when their queries asked it to fix errors\".",
+      "standing": "wider",
+      "explanation": "The result, code that runs, is the same. The claim links it to queries that ask for a fix, but it does not say that the chance goes up with each added request. The setup adds that relation with the number of requests.",
+      "suggestedFix": "Change the sentence to \"Students who ask the LLM to fix errors are more likely to end with code that runs.\""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Fix requests go together with success, and the cause is open.",
+      "inEvidence": "Fix requests go together with a higher chance of runnable code.",
+      "standing": "match",
+      "explanation": "The association is positive in both, and the question asks for another explanation of it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Longer work is a possible other explanation.",
+      "inEvidence": "One study, and the claim does not mention the working time.",
+      "standing": "match",
+      "explanation": "The answer is a possible explanation and not a reported finding. The claim names no control for working time, so it does not exclude the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The words of the teacher are open to doubt, and another explanation \"also produces\" the pattern.",
+      "inEvidence": "Moderate grade and \"One study only\".",
+      "standing": "match",
+      "explanation": "The question teaches caution about a cause, which agrees with a single study that reports a likelihood.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"were more likely to end with runnable code when their queries asked it to fix errors\", an association with no assigned query type named"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A teacher states a cause, and the question asks for another explanation.",
+      "inEvidence": "An association between the queries and runnable code.",
+      "severity": "none",
+      "explanation": "The causal sentence is a quote that the question challenges, so the player learns not to accept the cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A pattern over students.",
+      "inEvidence": "A higher likelihood in a group of students.",
+      "severity": "none",
+      "explanation": "The setup says \"more likely\" and predicts no result for one student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"The more likely it is that the final code runs\".",
+      "inEvidence": "\"More likely to end with runnable code\".",
+      "severity": "none",
+      "explanation": "The setup keeps the result as a likelihood and not as a certain success.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No single failure is explained.",
+      "inEvidence": "A study of students, not a benchmark.",
+      "severity": "none",
+      "explanation": "The question is about the interpretation of a group pattern.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students on a frontend task with an LLM.",
+      "inEvidence": "Students on a frontend framework, \"Models not compared\".",
+      "severity": "none",
+      "explanation": "The question stays with students and the same task and makes no statement about professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "+swkPyYVzUQe",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A blind colleague who uses a screen reader with an AI assistant.",
+      "inEvidence": "\"Blind and low-vision programmers\", with 16 screen reader programmers in one study.",
+      "standing": "match",
+      "explanation": "The colleague is a member of the studied group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The chat names one changed file, and the editor marks changes in two files.",
+      "inEvidence": "Programmers \"struggle to [...] interpret output across views\" of an AI code assistant.",
+      "standing": "match",
+      "explanation": "The chat and the editor are two views of the output of one assistant, so this is a case of the studied barrier.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The blind colleague misses a change that the chat does not name.",
+      "inEvidence": "A struggle to interpret output across views, and more exposure to hallucinations than sighted colleagues.",
+      "standing": "match",
+      "explanation": "A missed second file is an example of output that is hard to interpret across views. The incorrect chat message also agrees with the higher exposure to wrong statements.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The file is missed because the screen reader speaks one view of the tool at a time.",
+      "inEvidence": "The barrier is named, but the claim does not say what produces it.",
+      "standing": "wider",
+      "explanation": "The answer gives a mechanism. The claim says that output across views is hard to interpret, and it does not say that a screen reader speaks one view at a time. That fact is missing from the claim.",
+      "suggestedFix": "Change the answer to \"The changes are spread over two views, which are hard to combine with a screen reader\"."
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One blind developer in one tool.",
+      "inEvidence": "Small studies of 2025, one with 16 programmers and GitHub Copilot, and 39 interviews.",
+      "standing": "match",
+      "explanation": "The size and the date of the studies do not change which option is best.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"most likely\"",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question asks for the most likely reason, which suits a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2025 task study of developers with visual impairments\", \"a two-week 2025 study of 16 screen reader programmers\", \"39 interviews\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The way the screen reader speaks the views is the reason for the missed file.",
+      "inEvidence": "The studies report a struggle across views and give no mechanism in the claim.",
+      "severity": "minor",
+      "explanation": "The answer adds a mechanism that the claim does not state. A player would still learn the reported barrier, which is output over more than one view, and would act on it in the same way.",
+      "suggestedFix": "Change the answer to \"The changes are spread over two views, which are hard to combine with a screen reader\"."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"Why does the blind colleague most likely miss the second file?\"",
+      "inEvidence": "Barriers of blind and low-vision programmers as a group.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely reason in one case and gives no certain result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "One missed file, with a \"most likely\" reason.",
+      "inEvidence": "Programmers \"struggle\" with output across views.",
+      "severity": "none",
+      "explanation": "The question does not say that blind developers always miss such changes.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The failure is that of a person with a tool, not of a system on a task.",
+      "inEvidence": "Task studies and interviews, no benchmark.",
+      "severity": "none",
+      "explanation": "No difference from a benchmark or a corpus is used.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An AI assistant in an editor, not named.",
+      "inEvidence": "An AI coding assistant, GitHub Copilot, and interviews with software professionals.",
+      "severity": "none",
+      "explanation": "The evidence covers more than one source and includes professionals, and the scenario is one assistant of the same kind.",
+      "suggestedFix": ""
+    }
+  ]
+}

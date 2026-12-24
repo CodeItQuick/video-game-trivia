@@ -1,0 +1,106 @@
+{
+  "questionKey": "DCVPxnjM00zT",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A 2025 review collected personal reports from vibe coders who called their apps quick to build but faulty. The question asks for the approximate count of those reports.",
+  "inferredObjective": "The player recalls the size of the data set of one review. The trade between speed and quality is given and not tested.",
+  "givenInformation": [
+    "The review is from 2025.",
+    "It gathered first-hand accounts of vibe coders.",
+    "The vibe coders judged their apps fast but flawed."
+  ],
+  "explanationOnly": [
+    "The number of accounts shows how strong the evidence is, and it belongs in the explanation."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "I recall a 2025 review of practitioner writing that took a little more than 500 first-hand accounts from about 100 sources.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The review is the one of practitioner sources that I recall.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The title or the authors of the review."
+    },
+    {
+      "text": "One source can supply several accounts, so the unit is the account and not the article.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A definition of 'account' and the number of sources that the review used."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "An account is one article or one interview, so the count is the number of sources in the review.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "A statement of what the review counted as one account."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A few deep case reports can show the same pattern.",
+      "assumptions": ["The review was a small collection of cases."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Five accounts are too few for a review that makes a general statement about vibe coders.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Reviews often include some dozens of sources after the selection step, and each source can be one account.",
+      "assumptions": ["One source equals one account."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The text does not name the review or define an account, so a person who knows how reviews work has equal support for this scale.",
+      "resolvedBy": "The name of the review and its definition of one account."
+    },
+    {
+      "answer": "C",
+      "argument": "Posts, videos and forum threads each hold several personal reports, so a manual review reaches hundreds.",
+      "assumptions": ["The review split its sources into separate accounts."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the review that I recall, and manual coding of 500 short accounts is possible.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "An automatic collection of social media posts can reach this number.",
+      "assumptions": ["Software classified the posts."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A review that reads first-hand accounts does not process 50,000 of them.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["accounts"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "Without the name of the review, 'About 50' and 'About 500' are both reasonable. The setup says only 'first-hand accounts', so an account can be one article or one of several reports in an article.",
+      "recommendation": "Do not ask for the count. A named review and a definition of an account leave one answer, but the question then tests memory only."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "'About how many accounts did the review gather?' has no effect on any choice that a builder or a team makes.",
+      "recommendation": "Replace the question with one about what to do when an app is fast to build but flawed."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'Accounts' also means user accounts for a software person. In the question, 'accounts' stands without 'first-hand', so the reader checks the meaning again.",
+      "recommendation": "Write 'personal reports' in place of 'accounts'."
+    }
+  ],
+  "verdict": "replace"
+}

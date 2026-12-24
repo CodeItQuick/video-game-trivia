@@ -1,0 +1,36 @@
+{
+  "questionKey": "OKTGO4KvpvIJ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An app from one AI builder loses orders on simultaneous saves. Does a rebuild with a rival builder, from the same text and without a developer, remove that type of fault, and why?",
+  "inferredObjective": "The player knows that weak server-side work, such as concurrent saves, is a shared limit of AI app builders in 2026 and not a defect of one product.",
+  "givenInformation": [
+    "A leading AI app builder made the order app in 2026",
+    "The screens look finished",
+    "Orders disappear when two people save at the same time",
+    "The rebuild uses another leading builder and the same description",
+    "No developer will look at the new app"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "Lost concurrent saves are a server-side fault. Leading builders all produce good screens and weak server logic, and neither the description nor a developer adds the missing requirement.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Leading AI app builders in 2026 have the same weakness on the server side.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The loss of simultaneous saves comes from server or database logic.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The description does not mention simultaneous saves, because it is the same text that gave the faulty app.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A new build starts clean, so the specific mistake in the first code does not carry over.", "assumptions": ["The first fault was an accident"], "contradictsScenario": false, "standing": "wrong", "reason": "The new builder receives no information about the first fault, so nothing helps it to avoid that fault.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The description lacks a rule for simultaneous saves, so any builder that gets it leaves the same gap.", "assumptions": ["Equal input gives equal code"], "contradictsScenario": false, "standing": "wrong", "reason": "The prediction is right but the stated reason is false. Two different builders do not write the same code from one description, and even one model varies between runs.", "resolvedBy": "" },
+    { "answer": "C", "argument": "These products are strong in screens and weak in data handling, so the change of vendor keeps the risk.", "assumptions": ["The weakness is common to the leading builders"], "contradictsScenario": false, "standing": "defensible", "reason": "Both the prediction and the cause fit the symptom and the known state of these tools.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Lost orders are a basic failure, so the first product is probably below the standard of its rivals.", "assumptions": ["Rivals handle simultaneous saves"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup calls the first builder a leading one, and one faulty app does not isolate the product as the cause.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

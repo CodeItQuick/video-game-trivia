@@ -1,0 +1,100 @@
+{
+  "questionKey": "e681rq/7T9d2",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Student teams that build a product with generative AI.",
+      "inEvidence": "Student hackathon teams, 47 students in team experiments and ten design teams.",
+      "standing": "match",
+      "explanation": "The setup is about teams of students, and the boundary says \"Teams, not solo builders\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A four-week hackathon.",
+      "inEvidence": "\"A four-week student hackathon in 2025\".",
+      "standing": "match",
+      "explanation": "The event has the same form and length as the studied one. Members who work apart until the end are an example of weak structure and communication.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A weak final result.",
+      "inEvidence": "Hackathon success and the result of the team.",
+      "standing": "match",
+      "explanation": "A weak final result is the opposite end of the same measure, success in the hackathon.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Separate work is a larger risk than little computing background, free tools or a first app.",
+      "inEvidence": "Team structure and communication mattered, more than technical expertise or access to AI.",
+      "standing": "match",
+      "explanation": "Two wrong answers are about expertise and one is about access to AI. The claim ranks both below teamwork.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Students, teams, and one known fact for each team.",
+      "inEvidence": "Small student studies, with models mostly not named.",
+      "standing": "match",
+      "explanation": "The setup keeps the student and team limits. The note that stronger teams used AI for technical support does not make another option correct.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Most at risk\".",
+      "inEvidence": "Moderate grade, although the claim says \"decides the result more than\".",
+      "standing": "match",
+      "explanation": "A ranking by risk from one fact per team is weaker than the words of the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A four-week student hackathon\" and \"ten design teams\" are measured teams, and \"team experiments of 47 students\" are experiments."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Separate work marks the team with the highest risk.",
+      "inEvidence": "Success depended on structure and communication, with support from team experiments.",
+      "severity": "none",
+      "explanation": "The question ranks teams by risk and does not promise that a change of the plan repairs the result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team out of four is \"most at risk\".",
+      "inEvidence": "Results across teams.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely weak team, with only one fact for each, and does not state its result as certain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "A risk of a weak result.",
+      "inEvidence": "Teamwork mattered more than expertise or access.",
+      "severity": "none",
+      "explanation": "\"At risk\" allows that the team still does well.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "A forecast after three days.",
+      "inEvidence": "Comparisons between teams, not scores of systems.",
+      "severity": "none",
+      "explanation": "There is no failed task yet, so the question gives no diagnosis.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Student teams in a hackathon with generative AI.",
+      "inEvidence": "Student teams in a hackathon and in other team studies.",
+      "severity": "none",
+      "explanation": "The setup does not move the finding to professional teams or to solo builders.",
+      "suggestedFix": ""
+    }
+  ]
+}

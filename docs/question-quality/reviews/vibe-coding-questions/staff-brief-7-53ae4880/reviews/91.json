@@ -1,0 +1,93 @@
+{
+  "questionKey": "mjBu+Dvgk664",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A majority vote over the simulation results of 73 scripts that parse is proposed as the truth. Why does the majority not guarantee a correct result?",
+  "inferredObjective": "The player knows that a parser checks only the form of a script, and that agreement between generated scripts does not prove that their content is correct.",
+  "givenInformation": [
+    "Eight models each write ten scripts for one complex physics simulation.",
+    "The parser of the simulator accepts 73 of 80 scripts.",
+    "The colleague wants to run the 73 scripts and trust the most frequent result."
+  ],
+  "explanationOnly": [
+    "The split into eight models with ten scripts each."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The parser accepts valid syntax and does not examine the physics. If most scripts have a wrong model of the problem, their results can win the vote.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "A parser checks the syntax of a script and not the physical correctness.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Different models can make the same or similar errors in a complex task.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Nothing in the process examined the physics, so a shared misunderstanding can become the majority.",
+      "assumptions": ["The parser does not examine the physics."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It names the property that neither the parser nor the vote verifies, and it directly explains a wrong majority.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A small sample has more random variation, so more scripts make the most frequent result more stable.",
+      "assumptions": ["The errors are random and independent, and the correct result is the most frequent one in the long run."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "More scripts from models with the same misconception repeat the error. No number of votes makes the result safe.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The vote ignores almost nine percent of the scripts, and these can hold the correct physics.",
+      "assumptions": ["Seven more results can change the winner, and rejected scripts can give results."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Rejected scripts do not run and give no result. Seven votes are also a small share of 80.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Some engines use parallel or random computation, so the same script can give a different number in two runs.",
+      "assumptions": ["The engine is not deterministic, and small differences decide the vote."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Slight variation splits equal results at most. It does not explain why a frequent result is wrong about the physics.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most often",
+      "decidedBy": "The number of scripts among the 73 that give the same result.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The question asks why the frequent result can \"be wrong\", and only answer A says \"wrong\". A reader who does not know what a parser checks can infer that wrong scripts give a wrong result.",
+      "recommendation": "Name the unverified property in answer A without the word \"wrong\", for example that nothing so far tested the physics in the scripts."
+    }
+  ],
+  "verdict": "keep"
+}

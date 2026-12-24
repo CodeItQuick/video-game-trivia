@@ -1,0 +1,100 @@
+{
+  "questionKey": "uHIQ42c64S+n",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Four new AI models that generate whole web apps.",
+      "inEvidence": "16 frontier models of 2026 on Vibe Code Bench.",
+      "standing": "match",
+      "explanation": "The question compares models, which is also the unit of the correlation. New models for whole apps are a fair example of that group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The logs of a few builds show the steps of each model, and the accuracy of the models is unknown.",
+      "inEvidence": "Self-testing during generation, compared with end-to-end accuracy.",
+      "standing": "match",
+      "explanation": "\"Before the build ends\" agrees with \"during generation\". A log is a way to see the same behavior.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether the apps of a model work.",
+      "inEvidence": "\"Whether a generated application works\", as end-to-end accuracy.",
+      "standing": "match",
+      "explanation": "The measure is the same: apps that work.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A model that tests its own app is a model whose apps work more often.",
+      "inEvidence": "A positive Pearson correlation of 0.72.",
+      "standing": "match",
+      "explanation": "More self-testing goes with more accuracy in both, and \"sign\" does not claim that the test makes the app work.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The habit is a \"sign\" that helps to choose a model.",
+      "inEvidence": "\"Correlational\", from one benchmark, with a second source that names self-verification as the critical direction.",
+      "standing": "match",
+      "explanation": "The player uses the habit to select a model, and that use needs a correlation only.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"The strongest known sign\", so stronger than a plan, a second read of the specification and small files.",
+      "inEvidence": "One predictor with a correlation of 0.72, grade moderate. No value is given for another habit.",
+      "standing": "wider",
+      "explanation": "The superlative \"strongest known\" ranks the habit against others. The claim gives no other predictor to compare with, and it does not say that this one was the strongest.",
+      "suggestedFix": "Ask \"Which habit in the logs did research link to models whose apps work?\""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Correlational\" and \"a Pearson correlation of 0.72 against end-to-end accuracy\", calculated on the scores of Vibe Code Bench"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Self-testing is a \"sign\" of a model whose apps work.",
+      "inEvidence": "A correlation, marked as correlational.",
+      "severity": "none",
+      "explanation": "\"Sign\" states an association and not an effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The habit helps to choose one of four models.",
+      "inEvidence": "A correlation across 16 models.",
+      "severity": "none",
+      "explanation": "The question asks for a sign and gives no certain result for the chosen model.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"The strongest known sign of a model whose apps work\".",
+      "inEvidence": "A correlation of 0.72, which leaves exceptions.",
+      "severity": "none",
+      "explanation": "A sign can be wrong, so the question does not promise that the apps always work. The superlative is recorded under the certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question describes no failure.",
+      "inEvidence": "Accuracy across the benchmark tasks.",
+      "severity": "none",
+      "explanation": "The player selects a model and does not explain a failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Four new models that generate web apps.",
+      "inEvidence": "16 frontier models, and an independent benchmark that names self-verification.",
+      "severity": "none",
+      "explanation": "The finding rests on many models, and the question stays with models of the same kind and the same task.",
+      "suggestedFix": ""
+    }
+  ]
+}

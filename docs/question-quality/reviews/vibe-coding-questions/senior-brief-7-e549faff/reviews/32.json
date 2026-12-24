@@ -1,0 +1,47 @@
+{
+  "questionKey": "RJoUMkOsOa+u",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Three teams split the instruction job and the score job between people and an AI model in different ways. Which opinion about that split do the final pages contradict?",
+  "inferredObjective": "The player can read a three-way comparison and see that the model did well as the scorer and badly as the writer of the instructions.",
+  "givenInformation": [
+    "The teams were formed by lot and improve the same page toward a picture.",
+    "Team 1: people write the instructions and score.",
+    "Team 2: people write the instructions, an AI model scores. It ends closest to the picture.",
+    "Team 3: the AI model writes the instructions, people score. It ends farthest from the picture."
+  ],
+  "explanationOnly": [
+    "The name of the experiment on human and AI roles in iterative coding.",
+    "Possible causes, such as instructions from a model that drift or are too long."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Team 3 is exactly the case in which the model directs the work and people score, and it ended farthest from the picture. The results of team 2 support C and D, and the poor result of team 3 agrees with A.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "'Lead' means to write the instructions.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Closeness to the picture is the measure of a better page.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The one who scores is the one who leads, because the score decides what continues.", "answer": "D", "removedByText": true, "resolvedBy": "Answer B gives the scores to people, so the lead in that answer must be the instruction job." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The team with an AI scorer beat the all-human team, so people look less necessary.", "assumptions": ["The success of an AI scorer extends to the instruction job"], "contradictsScenario": true, "standing": "wrong", "reason": "The best team still had people as writers, and the team without human writers was the worst.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Human scores did not rescue the team in which the model gave the direction.", "assumptions": ["To lead is to write the instructions"], "contradictsScenario": false, "standing": "defensible", "reason": "Team 3 tests this opinion directly and came last.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The team in which the AI model wrote the instructions got worse pages, so help from a model can harm.", "assumptions": ["All forms of help are equal"], "contradictsScenario": true, "standing": "wrong", "reason": "The opinion says 'can', and team 2 with a model as scorer beat team 1.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One task with a target picture does not prove that a model can score in general.", "assumptions": ["Lack of proof counts as evidence against"], "contradictsScenario": true, "standing": "wrong", "reason": "Team 2 gave the scores to the model and ended closest, so the results speak for this opinion.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["lead"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The setup names two jobs, to write the instruction and to score. The answer says 'lead', a word that the setup does not use. The player infers from 'if people score each page' that it means the instruction job.",
+      "recommendation": "Replace 'lead' with 'write the instructions'."
+    }
+  ],
+  "verdict": "keep"
+}

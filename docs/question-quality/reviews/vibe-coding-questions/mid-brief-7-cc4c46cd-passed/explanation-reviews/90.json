@@ -1,0 +1,15 @@
+{
+  "explanationKey": "XceLVDORdJXS",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So expect the higher rating from author B, who trusts both\" names the same author for the same reason as the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The trust in tool and self, the tests, the single run and the ratings are all in the setup. Equal ratings and the value of a run refer to displayed answers without a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It supports the prediction with the survey result that confidence \"went with their confidence in the tool and in themselves, and not with the way they checked\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It grants the true half of the test answer and then corrects it: \"Automated tests do give better evidence than one run, but the ratings did not follow the kind of check\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The survey result is reported in the past tense, the prediction starts with \"So expect\", and \"The survey shows a link and no cause\" prevents a causal reading.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives 2025, 527 accounts, researchers who write code, and the warning that \"one person can differ\", which matters for a prediction about two individuals.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player gets a usable habit: \"ask an author what the check was, and do not use the rating as an answer\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup states the check and the trust of each author. The explanation adds only the survey and a general judgment on tests.", "suggestedFix": "" }
+  ]
+}

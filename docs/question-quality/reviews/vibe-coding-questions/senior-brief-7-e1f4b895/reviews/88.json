@@ -1,0 +1,93 @@
+{
+  "questionKey": "rXUmtQP9ZvJF",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A colleague treats a pass rate over all test cases as the probability that a complete shop works. Which reply names that mistake?",
+  "inferredObjective": "The player reads a benchmark number with its correct unit and does not confuse the pass rate of test cases with the success rate of whole applications.",
+  "givenInformation": [
+    "One agent built 100 shops, each in one run.",
+    "Each shop has its own functional tests.",
+    "The agent passed 28 percent of the test cases over all shops together.",
+    "A shop works only when it passes all its tests.",
+    "The colleague uses 28 percent as the chance of a working shop and plans five versions."
+  ],
+  "explanationOnly": [
+    "The real share of shops that passed every test",
+    "The name of the benchmark"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The number has test cases as its unit. A shop needs all its tests, so 28 percent of passed cases can go together with zero working shops, and the start value of the calculation is wrong.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "28 percent is the share of test cases over all shops together.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A working shop passes all its tests.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The error is in the step from one version to five versions.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "With a true chance of 28 percent, five independent versions give about 81 percent for at least one success, so that step holds."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A failed test can be a detail, so a shop with failed tests can still be usable.",
+      "assumptions": [
+        "A shop with small faults counts as a shop that works"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that a shop works only when it passes all its tests, so the size of a fault does not matter.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The colleague exchanged the unit: passed cases became working shops.",
+      "assumptions": [],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It follows from the definition of the number and the definition of a working shop, and it removes the basis of the calculation.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "An estimate from varied shops has uncertainty, and a larger sample makes it more exact.",
+      "assumptions": [
+        "The number measures the correct quantity and is only imprecise"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "More shops give a more exact share of test cases, which is still not the chance of a working shop.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "28 percent is low, so five attempts can seem too few.",
+      "assumptions": [
+        "28 percent is the chance for each shop"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It repeats the mistake of the colleague, and its own arithmetic fails, because five attempts at 28 percent probably give one success.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

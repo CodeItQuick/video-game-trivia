@@ -1,0 +1,7 @@
+{
+  "questionKey": "kcEYAyLQI2s0",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate faults that a fixed rule can find from faults that need a judgment of meaning. The written one words it as the choice of a manual check, which is what the question asks. The player must know what a rule can test in descriptions, contrast and labels, so the text alone does not decide it. The choice of a check before a release fits practical application.",
+  "flags": []
+}

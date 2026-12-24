@@ -1,0 +1,7 @@
+{
+  "questionKey": "Jy3XjzMHfu+1",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The author asks for a prediction of how beginners react to a failed test of generated code. The reviewer names the same reaction and its direction, a longer prompt instead of a study of the code. The answers are four possible reactions, so prediction fits. The page with code and tests makes the other reactions plausible, and the text does not reveal which one occurs.",
+  "flags": []
+}

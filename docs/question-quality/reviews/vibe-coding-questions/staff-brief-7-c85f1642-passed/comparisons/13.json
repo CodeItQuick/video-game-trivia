@@ -1,0 +1,13 @@
+{
+  "questionKey": "LvRyxdJ+0r4w",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The author asks for the result that tests a conclusion about courses drawn from correlations. The reviewer names the same step as the separation of correlation from cause through random assignment. The player picks the comparison that decides, which is evidence interpretation.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. A player who knows the general rule on correlation and cause picks \"students who get one of the courses by lot\" and needs nothing about AI models or prompts.",
+      "suggestedFix": "Accept the flag if the skill of research reading is the target, because the written objective asks for no subject knowledge. If not, add to the objective and the setup a fact on vibe coding performance that the choice depends on."
+    }
+  ]
+}

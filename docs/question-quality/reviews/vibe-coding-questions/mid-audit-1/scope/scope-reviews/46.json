@@ -1,0 +1,100 @@
+{
+  "questionKey": "83H8BKQ9dlrp",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Vibe coders who judge their own apps.",
+      "inEvidence": "\"Vibe coders themselves\", in practitioner accounts and a review of 47 sources.",
+      "standing": "match",
+      "explanation": "The same people judge the same thing, \"what they built\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Builders speak about apps that they made with vibe coding.",
+      "inEvidence": "Builders report concerns \"about what they built\".",
+      "standing": "match",
+      "explanation": "The setup adds no situation that the accounts do not cover.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The type of evidence behind the judgment.",
+      "inEvidence": "\"Self-report, not measurement\".",
+      "standing": "match",
+      "explanation": "The boundary names the type of evidence directly. It also rules out the three wrong answers, which are all measurements.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Fast to build, with reliability and maintainability problems.",
+      "inEvidence": "\"Fast but flawed\", with \"reliability and maintainability concerns\".",
+      "standing": "match",
+      "explanation": "The positive part and the negative part of the judgment are the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question asks about the limit itself.",
+      "inEvidence": "The main limit is that nobody measured the quality.",
+      "standing": "match",
+      "explanation": "A player leaves with the most important limit of the finding as the lesson.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Vibe coders say\" that the apps have problems.",
+      "inEvidence": "Moderate grade, and they \"mostly judge\" the result this way.",
+      "standing": "match",
+      "explanation": "\"Say\" presents the problems as an opinion and not as a fact. The absent \"mostly\" does not change what the player learns about the evidence.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Practitioner accounts from 2025 in a grey literature review, and a multivocal review of 47 sources\" and \"Self-report, not measurement\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Builders report speed and problems together.",
+      "inEvidence": "Builders report both in their accounts.",
+      "severity": "none",
+      "explanation": "The setup joins the two with \"but\" and does not say that vibe coding or speed causes the problems.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Vibe coders as a group.",
+      "inEvidence": "Vibe coders as a group.",
+      "severity": "none",
+      "explanation": "The question does not say that one given app is flawed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Vibe coders say\", with no \"all\" or \"always\".",
+      "inEvidence": "They \"mostly\" judge it so.",
+      "severity": "none",
+      "explanation": "The plain plural reads as a common view, which is what \"mostly\" means.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No single failure is explained.",
+      "inEvidence": "No benchmark is involved.",
+      "severity": "none",
+      "explanation": "The question asks about the source of a judgment.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A view of vibe coders about their own apps.",
+      "inEvidence": "Accounts of vibe coders in two reviews.",
+      "severity": "none",
+      "explanation": "The question does not extend the view to other developers or to enterprise products.",
+      "suggestedFix": ""
+    }
+  ]
+}

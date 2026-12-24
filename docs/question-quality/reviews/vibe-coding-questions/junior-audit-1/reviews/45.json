@@ -1,0 +1,43 @@
+{
+  "questionKey": "AQpKQhfrJ4cc",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Copilot told developers to finish some accessibility work by hand. The developers had no training in accessibility. What did they normally do with that advice?",
+  "inferredObjective": "The player knows that follow-up work which an assistant leaves to the developer is often not done, so a team must check for it.",
+  "givenInformation": [
+    "Copilot suggested manual accessibility steps.",
+    "One example is the replacement of placeholder alt text.",
+    "The developers had no accessibility training."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "The code already runs, the steps are extra manual work, and the developers do not know why they matter. People in this position usually leave the steps undone.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Nothing in the workflow forced the developers to do the steps.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The developers did not know the importance of the steps.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A developer without training can ask the assistant to explain or extend the advice.", "assumptions": ["The developer sees accessibility as a goal."], "contradictsScenario": false, "standing": "edge-case", "reason": "A curious developer does this, but it is not the usual reaction to extra work.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Advice at the end of a long response is easy to pass over when the feature seems complete.", "assumptions": ["No check stops incomplete accessibility work."], "contradictsScenario": false, "standing": "defensible", "reason": "The lack of training and the manual effort both point to it, and nothing in the setup points away from it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The steps are small and explicit, so a developer can follow them without training.", "assumptions": ["The developers read all of the output and had time."], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs every developer to finish every step, which is not usual for optional work.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Developers like to remove repeated work, and they can ask Copilot to write the alt text.", "assumptions": ["The developers saw the steps as worth the effort."], "contradictsScenario": false, "standing": "edge-case", "reason": "A person who does not value the steps does not build automation for them.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "usually", "decidedBy": "The most frequent reaction of the developers.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"Asked for more\" is not a clear action on the steps: more steps, more help or more detail. It attracts few players, although two other wrong answers still compete.",
+      "recommendation": "Name the action, for example \"Asked for an explanation\"."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,106 @@
+{
+  "questionKey": "Qx7/SgB679PM",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A team asks for accessibility in each prompt that creates an Android screen. The question asks what the team still has to do, according to evidence from 2026.",
+  "inferredObjective": "The player knows that an accessibility request in a prompt does not guarantee an accessible screen, so the team must test the output.",
+  "givenInformation": [
+    "The team generates Android screens with prompts.",
+    "Every prompt includes a request for accessibility.",
+    "Some evidence from 2026 applies to this practice."
+  ],
+  "explanationOnly": [
+    "The year of the evidence is not necessary for the answer."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A prompt is a request and not a guarantee. Generated screens can still have missing labels, low contrast or small touch targets, so the team must check the result.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "An accessibility request in the prompt does not reliably remove accessibility faults.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The 2026 evidence shows that faults remain, or that the request can add faults.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "One sentence with the result of the evidence. A check of the output is correct for either result."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The request already covers accessibility in each prompt, so tests repeat the work.",
+      "assumptions": ["The model always follows the request correctly."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Generated output varies, and no team can know that the request worked without a test.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "More specific requests, such as content labels and contrast values, often give better screens than one general request.",
+      "assumptions": ["The faults come from a request that is too general."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Better prompts can help, but they do not show which screens still fail. The check is necessary in both cases.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "An audit is expensive, and the prompt moves the accessibility work to an earlier point.",
+      "assumptions": ["The team has an audit, and the prompt replaces it."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The prompt gives no proof of the result, which is the purpose of an audit.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Each screen comes from a separate generation, so a good result on one screen does not prove the next one.",
+      "assumptions": ["The model does not follow the request reliably."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that finds the faults that stay after the request.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["the 2026 evidence", "the audit"],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only 'Add more requests' attracts a person with some knowledge. 'Skip all testing' and 'Drop the audit' are the same careless idea, and both leave the accessibility of the screens unknown.",
+      "recommendation": "Replace those two answers with partial checks that look sufficient, such as a check of one sample screen or a question to the model about its own output."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Two answers remove a check and one adds prompts. 'Check every screen' is the only one that adds a check, so a reader finds it with the question covered.",
+      "recommendation": "Make all four answers a method of verification, so that the player must compare what each one proves."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'The 2026 evidence' refers to something that the setup does not mention. The reader looks back for a study that is not there.",
+      "recommendation": "Remove the phrase and ask 'What must the team still do?', or state the result of the evidence in the setup."
+    },
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'Drop the audit' assumes an audit that the setup does not mention.",
+      "recommendation": "Mention the audit in the setup, or replace the answer."
+    }
+  ],
+  "verdict": "reword"
+}

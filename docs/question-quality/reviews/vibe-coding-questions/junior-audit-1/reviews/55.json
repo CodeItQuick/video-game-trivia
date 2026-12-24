@@ -1,0 +1,34 @@
+{
+  "questionKey": "ufLj6jjDAOvu",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Of 101 Android apps, what percentage did the top model of 12 build so that the app worked?",
+  "inferredObjective": "The player has a realistic estimate of how often a strong 2025 model builds a complete, correct Android app.",
+  "givenInformation": ["AppForge ran in 2025.", "It covered 12 LLMs and 101 Android apps.", "It tested whether each app worked."],
+  "explanationOnly": ["The name AppForge", "The count of 12 LLMs"],
+  "selectedAnswer": "A",
+  "selectedReason": "I recall that the best model in AppForge got slightly under one fifth of the apps functionally correct. The figure also fits the difficulty of complete Android apps in 2025.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A complete Android app from scratch was hard for models in 2025.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The apps were demanding enough, and the tests strict enough, to keep the top model far below one half.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A short description of the size of the apps and of the rule that an app must pass all its functional tests." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An app must compile, handle its lifecycle and pass its functional tests. Even a strong model manages that only for a minority.", "assumptions": ["The apps are not trivial."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the published result as I recall it, and with the difficulty of the task.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The question is about the best model only, and strong 2025 models solved more than half of many coding benchmarks.", "assumptions": ["The apps are small, with light tests."], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs simple apps, and the scenario does not suggest them. The scenario also does not exclude them.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Android builds break on version and manifest errors, so almost no generated app runs.", "assumptions": ["Even the top model fails to compile nearly each app."], "contradictsScenario": false, "standing": "wrong", "reason": "This means one working app at most. A top model in 2025 handled more than one simple app of 101.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Android is well documented, with a large quantity of public code for training.", "assumptions": ["Good documentation makes complete apps easy."], "contradictsScenario": false, "standing": "wrong", "reason": "Models in 2025 did not come near this level on complete apps with functional tests.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "best", "decidedBy": "The share of the 101 apps that worked in the tests.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "setup", "category": "sufficient-information", "severity": "major", "explanation": "'tested whether each app worked' does not say how large the apps were or how strict the tests were. A player who knows the field must guess that between 'About 20 percent' and 'About 60 percent'.", "recommendation": "Add one fact that shows the difficulty, for example that each app had to pass all of its functional tests with no human repair." },
+    { "part": "question", "category": "practical-relevance", "severity": "minor", "explanation": "The player recalls a percentage from one study. The decision at work, how much to test a generated app, is absent.", "recommendation": "Ask what a team can expect from an unreviewed generated app, and move the percentage to the explanation." }
+  ],
+  "verdict": "reword"
+}

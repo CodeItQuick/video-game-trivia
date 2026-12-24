@@ -1,0 +1,15 @@
+{
+  "explanationKey": "Bmnf86MA1LkU",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Most edits were short repairs near the end, often a single line\" supports a corrected condition or value as the most frequent change.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It names the three displayed alternatives (\"To write the hard part first, to replace a function or to divide one\") and returns to the editor from the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a reason beyond the finding: generated code is \"often close to correct\", so a small correction by hand is \"quicker than a new prompt\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expects students to replace a function learns that this is one of the \"larger edits\" and that the observed edits were short.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The result has its own source (\"In a 2025 study of 355 introductory students\") and agrees with the evidence. The reason about speed comes before it without a citation, and \"For the editor\" marks the design advice as separate.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year and the population, and says that the study observed \"students in a course, and not professional developers\", which stops a wrong transfer to a work team.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It turns the prediction into a design decision: \"make a change to one line easy to do and to test\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the first course, the choice between a prompt and a manual change, and the editor design. The movement to manual edits on harder tasks is a finding and not a scenario fact.", "suggestedFix": "" }
+  ]
+}

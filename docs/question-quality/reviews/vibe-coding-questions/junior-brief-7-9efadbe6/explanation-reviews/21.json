@@ -1,0 +1,15 @@
+{
+  "explanationKey": "K4C2pZbE5hfD",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The first sentence and the last one, \"So test what each control does\", both point to the use of each control.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the displayed screenshot check, the screen sizes, the text comparison and the error messages. The form that saves nothing is an example of a fault and is not presented as a fact of this app.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says what the present check cannot see: a screenshot \"does not show if the button does its work\". The lower behavior scores then show why such faults are likely.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the check that loads pages and looks for errors, it says that a page \"can load with no error message while its form saves nothing\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The numbers 13 of 14, 90.1 percent and four apps match the evidence and stand beside their studies. The advice comes after them as a conclusion that starts with \"So\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names VISTA as \"a 2026 benchmark\" with 14 systems, and it shows the small size of the other study with \"each of four apps\". The best joint scores and the script study do not change the choice of check.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to test the effect of each control, and to expect that a page with a correct look can hide a silent failure.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the screenshot check passes on every page and that one more check is possible. The explanation adds no new fact about the app.", "suggestedFix": "" }
+  ]
+}

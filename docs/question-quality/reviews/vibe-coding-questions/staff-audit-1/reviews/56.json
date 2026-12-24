@@ -1,0 +1,35 @@
+{
+  "questionKey": "B/tkAnDy7orQ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners reacted to failed prompts by adding more text to them. Did their skill in prompting get better from the start to the end of the study?",
+  "inferredObjective": "The player knows that repeated prompting alone does not teach beginners to prompt better.",
+  "givenInformation": ["There were 120 beginning coders", "They kept extending prompts that failed", "They did so across the whole study"],
+  "explanationOnly": ["The year 2024", "The number of participants"],
+  "selectedAnswer": "B",
+  "selectedReason": "The setup says that they repeated the same weak tactic for the whole study. Practice without new insight does not raise skill, so no improvement is the consistent result.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The change concerns the quality or success rate of the prompts, not their length or style.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The name of the measure, for example the share of prompts that gave working code" },
+    { "text": "To extend a failing prompt is a weak tactic that seldom repairs the missing information.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "How the prompts themselves changed. They became longer, so they did not stay flat, and no answer says this", "answer": "D", "removedByText": false, "resolvedBy": "A question that names prompt success and not 'prompting'" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Enough repetition brings mastery of a small set of tasks.", "assumptions": ["The tasks were easy and feedback was complete"], "contradictsScenario": true, "standing": "wrong", "reason": "The prompts failed across the whole study, so they were not perfect at its end.", "resolvedBy": "" },
+    { "answer": "B", "argument": "They used one tactic from beginning to end, and it did not address why the model misread them.", "assumptions": ["The measure is success"], "contradictsScenario": false, "standing": "defensible", "reason": "The constant tactic of the setup and the lack of new instruction both point to no gain.", "resolvedBy": "The measure of the change" },
+    { "answer": "C", "argument": "New users of a tool often gain most in the first attempts.", "assumptions": ["Early failures taught them a better tactic"], "contradictsScenario": true, "standing": "wrong", "reason": "A quick gain does not agree with failing prompts that were extended across the whole study.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Each failure is feedback, and a longer prompt holds more detail, so results rise slowly.", "assumptions": ["Added text supplied the missing facts"], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs a useful effect of the added text, which the setup does not suggest.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["extending failing prompts to a code model", "Stayed flat"],
+  "answerShownByForm": "B",
+  "findings": [
+    { "part": "question", "category": "sufficient-information", "severity": "major", "explanation": "'How did their prompting change' names no measure. The setup says that prompts were extended, so their length did change, while 'Stayed flat' is true only of success or quality.", "recommendation": "Ask how the success rate of their prompts changed." },
+    { "part": "answers", "category": "guess-resistance", "severity": "major", "explanation": "'Became perfect', 'Improved quickly' and 'Steadily improved' all report a gain. 'Stayed flat' is the single answer without one, so it stands out before the question is read.", "recommendation": "Replace 'Became perfect' with a decline, or with a gain that later disappeared." },
+    { "part": "setup", "category": "comprehension", "severity": "minor", "explanation": "'Extending failing prompts to a code model' can be read as offering prompts to a model. The meaning is that they added text to prompts that had failed.", "recommendation": "Write that they added more text to each prompt that failed." }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "jiePAY6rqS5q",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One of the strongest AI models of 2026, and a booking app that it built.",
+      "inEvidence": "Frontier models of 2026, with 16 models in Vibe Code Bench and Opus 4.6 and GPT-5.2 at the top of ViBench.",
+      "standing": "match",
+      "explanation": "\"One of the strongest AI models of 2026\" is a member of the studied group of frontier models.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The model built the whole app from a specification in one run, and 18 of 20 workflows are not tested.",
+      "inEvidence": "\"Building a whole working application from a specification\", scored on held-out workflows.",
+      "standing": "match",
+      "explanation": "A full build from a specification is the studied situation. The untested workflows play the role of the held-out workflows.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of the other workflows that work or fail.",
+      "inEvidence": "The best model \"reached 61.8 percent of held-out workflows\".",
+      "standing": "match",
+      "explanation": "Both count workflows that work. The need for repairs is the plain result of a failed workflow before a launch.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Several workflows fail, but not nearly all of them.",
+      "inEvidence": "A best rate of 61.8 percent leaves more than a third of the workflows without success.",
+      "standing": "match",
+      "explanation": "At that rate, about seven of 18 workflows fail. \"Several\" fits this number, and \"nearly all\" does not.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question names no benchmark and no rate.",
+      "inEvidence": "Four independent 2026 benchmarks. One of them found a fully correct app first time in 46 percent of tasks.",
+      "standing": "match",
+      "explanation": "A fully correct app is possible, but the question asks for a plan and not for a proven state. The year 2026 is in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"For which state ... do you plan\" asks for the state to expect.",
+      "inEvidence": "Grade strong, from four independent benchmarks.",
+      "standing": "match",
+      "explanation": "A plan for the expected state does not claim that the state is certain, and the grade is strong.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Four independent 2026 benchmarks: Vibe Code Bench with 16 frontier models, ViBench ..., ProjDevBench with six agents, and RepoZero\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question gives no cause for the failures.",
+      "inEvidence": "The claim reports success rates.",
+      "severity": "none",
+      "explanation": "The answer describes a state only: \"Several of them fail in normal use\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The plan for one booking app rests on a rate across many apps.",
+      "inEvidence": "Rates across benchmark tasks.",
+      "severity": "none",
+      "explanation": "The question asks what to plan for, and the answer is the state that the rates make most likely.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Several of them fail\" is the state to plan for.",
+      "inEvidence": "61.8 percent of held-out workflows for the best model.",
+      "severity": "none",
+      "explanation": "The word \"plan\" makes the answer an expectation, not a promise that the failures always occur.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question does not explain a failed task.",
+      "inEvidence": "Scores across many tasks.",
+      "severity": "none",
+      "explanation": "The question looks forward to untested workflows and names no reason for a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A strong 2026 model and a business app with 20 workflows.",
+      "inEvidence": "Several benchmarks with frontier models of the same year.",
+      "severity": "none",
+      "explanation": "The finding covers many models and four benchmarks, and the question stays with such a model.",
+      "suggestedFix": ""
+    }
+  ]
+}

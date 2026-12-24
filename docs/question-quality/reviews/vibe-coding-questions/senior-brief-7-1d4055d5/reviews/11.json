@@ -1,0 +1,38 @@
+{
+  "questionKey": "hBYp2krlDHze",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "What must a coding agent do first on a new feature, if its default must match the present habit of most experienced professionals?",
+  "inferredObjective": "The player knows that experienced developers keep control of the design and review a plan before an agent writes product code.",
+  "givenInformation": [
+    "The users are experienced professional developers",
+    "The work is new features in the products of their companies",
+    "The agent needs one default start",
+    "The default must match how most of them already work with agents"
+  ],
+  "explanationOnly": [
+    "The survey or field study of how professionals work with agents"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Experienced developers who add features to real products usually settle the design first, in their own plan or in a plan from the agent that they correct. They do not hand over the design decisions.",
+  "confidence": 0.87,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Most experienced professionals plan or review a design before the agent writes feature code", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The features are large enough to need a design", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The default that gives the most speed for the developer", "answer": "B", "removedByText": true, "resolvedBy": "The setup says that the default must match how most of the developers already work" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Plan first, then code, is the common practice for product work, and agent tools offer a plan mode for it.", "assumptions": ["The developers want control over design decisions"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits experienced people, new features and company products, and it leaves the design with the developer.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Agents can complete a feature in the background, and a pull request is a familiar place for review.", "assumptions": ["The developers delegate whole features"], "contradictsScenario": false, "standing": "edge-case", "reason": "This suits small and well-defined tasks. For new features most professionals do not leave the design to the agent.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Developers work in iterations, and a rough version makes comments concrete.", "assumptions": ["The developers accept code before a design decision"], "contradictsScenario": false, "standing": "edge-case", "reason": "This is the habit for prototypes. In a company product, a rough version without an agreed design causes rework.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Code is cheap for an agent, so a choice between versions can show the best approach.", "assumptions": ["The developers have time to review three versions"], "contradictsScenario": true, "standing": "wrong", "reason": "It triples the review work and is not a common habit, which the setup requires.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

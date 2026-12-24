@@ -1,0 +1,9 @@
+{
+  "questionKey": "22jkwAKu8VLW",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective names the toolkit as the reason why the fault count does not prove a better model. The reviewer names the same confounding variable in general words. The question asks for the comparison that separates two changes, which is a listed use of evidence interpretation.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup states that model A \"uses Jetpack Compose\" and that model B \"uses an older one\", and only the key contains \"in one toolkit\". General reasoning about a fair comparison gives the answer without knowledge of Android or accessibility.", "suggestedFix": "Let a wrong answer also change the toolkit, for example in only one of the models, so that the word \"toolkit\" does not identify the key." }
+  ]
+}

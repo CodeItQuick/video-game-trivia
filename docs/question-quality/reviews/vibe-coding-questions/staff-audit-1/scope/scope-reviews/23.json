@@ -1,0 +1,97 @@
+{
+  "questionKey": "clkJUVZSFv1H",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One developer and the agents of one 108,000-line project.",
+      "inEvidence": "A 2026 experience report of one developer and 'one 108,000-line build'.",
+      "standing": "match",
+      "explanation": "The question stays with the single project that the report describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Work over 70 days in many sessions, with repeated loss of coherence between them.",
+      "inEvidence": "283 sessions over 70 days of part-time work, where 'agents lost coherence across sessions'.",
+      "standing": "match",
+      "explanation": "The duration, the size and the loss across sessions are the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The coherence of the agents across sessions.",
+      "inEvidence": "The coherence of the agents across sessions.",
+      "standing": "match",
+      "explanation": "Both speak of coherence and not of speed, defects or cost.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Persistent notes 'restored' the coherence, so the notes are the cause.",
+      "inEvidence": "The agents lost coherence 'until project knowledge was written down'.",
+      "standing": "wider",
+      "explanation": "'Until' gives the order of two events in one report. 'Restored' says that the first event produced the second, and no comparison isolates the notes.",
+      "suggestedFix": "Ask 'What did the developer add before the agents' coherence returned?'"
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One developer, one project, 70 days.",
+      "inEvidence": "One developer, 283 sessions, part-time work.",
+      "standing": "match",
+      "explanation": "The setup shows that this is a single case. The part-time detail does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "A past event in one project, told as a fact.",
+      "inEvidence": "Grade moderate. The report describes this event for this project.",
+      "standing": "match",
+      "explanation": "The past tense and the single case keep the statement at the level of the report. The causal word is judged under direction.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'11,579 Cursor and GitHub Copilot sessions from 899 developers' and 'a 2026 experience report of 283 sessions'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "'What restored the agents' coherence?' names the notes as the cause.",
+      "inEvidence": "An experience report in which the loss lasted until the knowledge was written down.",
+      "severity": "minor",
+      "explanation": "The report supports a sequence and not an isolated cause. A player who learns the exact finding also writes project knowledge in persistent files, so the behavior is the same.",
+      "suggestedFix": "Ask 'What did the developer add before the agents' coherence returned?'"
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The statement is about the one project that was reported.",
+      "inEvidence": "The same project.",
+      "severity": "none",
+      "explanation": "No group average is applied to a single case. The case is the source.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The notes helped in this project.",
+      "inEvidence": "The coherence loss ended in this project when knowledge was written down.",
+      "severity": "none",
+      "explanation": "The question does not say that notes always work or usually work.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The loss of coherence is described and not explained from a score.",
+      "inEvidence": "No benchmark or corpus difference is used for this project.",
+      "severity": "none",
+      "explanation": "The answer comes from the report on the project itself.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'One developer built' one project.",
+      "inEvidence": "One developer in a 2026 report, with session data that shows plans in persistent files.",
+      "severity": "none",
+      "explanation": "The question makes no statement about other developers, tools or projects.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "6qnFZqqEqqvN",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to read the share of repeated requests as something that occurs in ordinary sessions, and not as proof of a fault. The reviewer also names the caution about blame, which is a wider statement of the same idea. A shown count and four conclusions fit evidence interpretation.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup ends with 'You know no other facts about the session', and three answers each name one certain cause: 'She writes unclear prompts', 'The tool has a fault', 'The app is too complex'. Only the key, 'The share needs no special cause', is careful, so general caution selects it without any idea of how often builders repeat a request.",
+      "suggestedFix": "Remove the sentence 'You know no other facts about the session' and change the wrong answers to claims about how usual the share is, so that the player must know that other builders also reach it."
+    }
+  ]
+}

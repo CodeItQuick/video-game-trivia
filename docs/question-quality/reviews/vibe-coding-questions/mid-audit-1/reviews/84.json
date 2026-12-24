@@ -1,0 +1,126 @@
+{
+  "questionKey": "58FqdW6imEvr",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Learners were ordered by how well they understand LLMs. What scores did the top group in that order get on some other measure?",
+  "inferredObjective": "The player knows if an understanding of how LLMs work goes together with better results.",
+  "givenInformation": [
+    "There were three small studies from 2024 to 2026.",
+    "The studies ranked learners by knowledge of how LLMs function."
+  ],
+  "explanationOnly": [
+    "The names of the studies, the sample sizes and the warning that a correlation is not a cause."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Learners who understand the tool usually direct and check it better, so I expect them at the top.",
+  "confidence": 0.62,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The scores measure task or prompt results with an LLM, and not a course exam without one.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The name of the thing that was scored."
+    },
+    {
+      "text": "All three studies found the same position for the top group.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement that the studies agree."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The scores are the knowledge scores that made the ranking, so the top group is first by definition.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "A name for the second measure, such as 'scores on coding tasks with an LLM'."
+    },
+    {
+      "reading": "The question reports a surprise: knowledge of LLM internals gave no advantage.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "The scored task and the direction of the result."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A person who knows that a model predicts text and has limited context writes better prompts and trusts less.",
+      "assumptions": ["The scored task used an LLM."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "A positive relation between knowledge of a tool and results with it is the normal expectation.",
+      "resolvedBy": "The scored task."
+    },
+    {
+      "answer": "B",
+      "argument": "Knowledge of internals differs from skill in the task, so the top group does not stand out.",
+      "assumptions": ["The scored task depended mainly on other skills."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a task where the knowledge does not matter, and the setup does not name one.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Confident learners can rely on the model too much and learn less.",
+      "assumptions": ["Knowledge increased dependence.", "The score was an exam without help."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a reversal in three studies that the text does not suggest.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The same dependence lowers the result, but less strongly.",
+      "assumptions": ["Knowledge increased dependence a little."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It has the same unstated condition, and it also contains the case of answer C.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most knowledgeable",
+      "decidedBy": "The rank by knowledge of how LLMs function.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": ["land on scores", "scores"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "'Scores' has no object. A score on LLM tasks, a course grade and the knowledge test itself are all possible, and the result can differ between them.",
+      "recommendation": "Name the scored task in the question."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup joins three studies and does not say that they agree, but the question expects one position for all three.",
+      "recommendation": "Add that all three studies found the same pattern."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'Where did ... land on scores' needs a second read.",
+      "recommendation": "Write 'How did the most knowledgeable learners score on ...?'."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "'Lowest of all' is also 'Below average', so the two options overlap.",
+      "recommendation": "Replace one of them with 'No clear pattern'."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,85 @@
+{
+  "questionKey": "qR1hthy6Lg/J",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A review collected 518 personal reports from vibe coders. Which short description matches what the majority said about their results?",
+  "inferredObjective": "The player knows the usual trade of vibe coding: a quick result with known quality problems, which the authors themselves admit.",
+  "givenInformation": [
+    "The review holds 518 first-hand accounts.",
+    "The accounts come from people who vibe code."
+  ],
+  "explanationOnly": [
+    "The exact share of accounts with this view.",
+    "The kinds of sources that the review searched."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Speed is the main reason why people vibe code, and defects or fragile code are the complaint that they repeat most. This answer holds both.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "'Fast' refers to how quickly the product was built, not to its run-time speed.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The accounts include ordinary users and not only promoters of the tools.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The accounts praise the speed of a first version and then list bugs, weak structure and code that the author does not understand.",
+      "assumptions": ["The reports are candid about defects."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It joins the main benefit and the main cost that practitioners report.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Many public posts are warnings about projects that fell apart after the first demo.",
+      "assumptions": ["Failure stories outnumber the others."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Most people continue to vibe code because the result works for prototypes, so this overstates the failure.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Careful users who test each step can trade speed for reliability.",
+      "assumptions": ["Most accounts come from strict reviewers of AI output."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It reverses both well-known traits of vibe coding.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "People tend to publish successes, and many posts claim a shipped product with paying users.",
+      "assumptions": ["Self-promotion dominates the sample."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Such claims exist, but the common account admits that the code needs more work before production.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "'Slow but solid' is the exact mirror of 'Fast but flawed' and contradicts what everybody knows about vibe coding. It draws no player, and the pair points toward one of its two halves.",
+      "recommendation": "Replace answer C with a believable view, for example that the result was solid but hard to extend."
+    }
+  ],
+  "verdict": "keep"
+}

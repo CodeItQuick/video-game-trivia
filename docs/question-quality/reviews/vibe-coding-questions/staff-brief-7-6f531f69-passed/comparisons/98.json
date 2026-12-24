@@ -1,0 +1,7 @@
+{
+  "questionKey": "PSb3avZlw29X",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that an accessibility request in a prompt helps in part, and that the faults that remain are no reason to remove it. The question asks for advice to keep or delete the sentence, which is a choice of action. The player needs to know that such a request usually lowers the number of faults, and the setup does not say so.",
+  "flags": []
+}

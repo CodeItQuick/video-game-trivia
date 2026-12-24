@@ -1,0 +1,15 @@
+{
+  "explanationKey": "83Q7M5lHNLxs",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It concludes \"So framework A is the better bet for this model\", and the finding points the same way: mid-tier models did well on minimal frameworks and worse on convention-heavy ones.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of framework A, framework B, the mid-tier model, and the same description and tests, which are all displayed. Flask, Django and 27.28 points are given as parts of the study, not of the question.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a mechanism: pass rates fell \"as structural requirements accumulated\", and for the model conventions \"are more requirements\". That is why fewer rules help.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who thinks that conventions guide the model reads \"Conventions guide a person who knows them, but for the model they are more requirements\", with the Django result as support.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The results are attributed to \"A 2026 study\" and \"the same study\", and the numbers match the evidence. The conclusion starts with \"So\" and is worded as a \"better bet\", not as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the eight web frameworks and the limit that matters most: \"The result is about mid-tier models, so do not apply it to the leading ones without a trial\". The task counts change nothing for the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to prefer a minimal framework when a mid-tier model generates a backend, and to run a trial before the same choice for a leading model.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the mid-tier model, the few rules of A, the many conventions of B, and the fixed description and tests. The explanation adds only study findings.", "suggestedFix": "" }
+  ]
+}

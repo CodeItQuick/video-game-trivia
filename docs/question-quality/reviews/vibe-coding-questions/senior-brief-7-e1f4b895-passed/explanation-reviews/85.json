@@ -1,0 +1,15 @@
+{
+  "explanationKey": "cTKHnDm0pagk",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So look first at the team with the fewest\" points to the marked fact.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The team with the fewest, the winning team, the team with the most programmers and the share of code are the displayed answers. The minimum of two is a clear hypothetical, with \"If\".", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows what the minimum decides: with a smallest number of two, \"the results say nothing about a team with none\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The winning team shows one of the \"other points of the range\", so it does not tell where the range ends.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The first sentence reports the hackathon result, and \"Such a result compares the teams that took part\" starts the author's reasoning about its range. The claim is not stronger than the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says \"a four-week student hackathon in 2025\" and adds the boundary that technically stronger teams used AI for technical support.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to look at the smallest observed value before a result is applied to a case with none.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the comparison of teams and the organizer's claim about no programmer. The explanation does not assert the real minimum.", "suggestedFix": "" }
+  ]
+}

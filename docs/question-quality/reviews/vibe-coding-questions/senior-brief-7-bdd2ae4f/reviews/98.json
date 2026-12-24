@@ -1,0 +1,48 @@
+{
+  "questionKey": "C7P7WvAGwja7",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Non-programmers get small tools from GPT-4o, and deployment is now automatic. What part of the new tools will do what the staff asked, and what still goes wrong?",
+  "inferredObjective": "The player sees that automatic deployment removes one obstacle and leaves the errors of the model, and can estimate how often GPT-4o gets a small tool right.",
+  "givenInformation": [
+    "The staff cannot program and ask in plain words.",
+    "The tools are small.",
+    "GPT-4o writes the code, and no developer corrects it.",
+    "Manual deployment made most of the staff give up.",
+    "A platform now deploys each tool automatically."
+  ],
+  "explanationOnly": [
+    "The study that measured the success rate of the platform",
+    "The exact share of requests that worked"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Automatic deployment removes one obstacle but does not correct the code. GPT-4o handles many small tools well and still makes errors that nobody corrects here. So a majority that works, with a clear share of failures, is the most reasonable estimate.",
+  "confidence": 0.82,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "GPT-4o writes a working version for more than half of such small requests.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The share of earlier requests for which the code of GPT-4o did what the staff asked, for example when a developer deployed it" },
+    { "text": "The platform does not check or correct the behavior of the code.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The requests are office tools with unstated rules and links to other systems, so code without correction rarely does what the person meant.", "answer": "D", "removedByText": false, "resolvedBy": "An example of the requests, or the share of the generated code that worked before the platform" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The tools are small, which suits GPT-4o, but no developer corrects the errors that remain.", "assumptions": ["The success rate for small tools is above one half"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the usual experience with GPT-4o on small, self-contained programs, and it keeps the errors that deployment does not touch.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The setup names deployment as the point where people gave up, and that point is gone.", "assumptions": ["The generated code was already nearly always right"], "contradictsScenario": false, "standing": "wrong", "reason": "People who gave up at deployment never saw if the code was right. GPT-4o without correction does not reach nearly all.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The platform solves deployment only. Code from a 2024 model that nobody corrects often runs and still does the wrong thing.", "assumptions": ["The success rate for these requests is below one half"], "contradictsScenario": false, "standing": "edge-case", "reason": "It is correct when the requests are difficult for GPT-4o. The word small points the other way, but the setup gives no rate.", "resolvedBy": "" },
+    { "answer": "D", "argument": "People who cannot program leave out rules and special cases, and the model fills the gaps with guesses.", "assumptions": ["The missing details change the result of most small tools"], "contradictsScenario": false, "standing": "edge-case", "reason": "It is correct for requests with many hidden rules. For small tools, the model often guesses acceptable defaults.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The answers differ mainly in a share: \"Most work as asked\" against \"few work as asked\". The setup gives no fact about how often the code of GPT-4o is right for these requests. \"Small tools\" is the only hint, so a player who knows that deployment does not correct code must still guess between A, C and D.",
+      "recommendation": "Add one fact about the code before the platform, for example that a developer who deployed a sample of the tools found that more than half did what the staff asked."
+    }
+  ],
+  "verdict": "reword"
+}

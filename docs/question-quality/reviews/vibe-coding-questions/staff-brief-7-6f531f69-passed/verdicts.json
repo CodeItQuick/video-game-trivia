@@ -1,0 +1,393 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 46,
+      "questionKey": "P2DUuMCS7FK6",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 47,
+      "questionKey": "8CDjpWtiC4DJ",
+      "score": 98,
+      "verdict": "keep",
+      "why": "The score is 98 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Practical relevance: minor: question: \"Who works more like most experienced professional developers\" asks what a population does. No decision of the player depends on it directly, although the scenario tests a useful idea."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 48,
+      "questionKey": "BwHDhtnaaiPD",
+      "score": 93,
+      "verdict": "keep",
+      "why": "The score is 93 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: answer D: \"ChatGPT divides the work for both of them\" is vague. It can mean that ChatGPT splits the app into tasks or that it shares the work with the student. Neither meaning changes the answer.",
+        "Evidence alignment: minor: The question overstates the evidence a little (cause): The words 'because' and 'helps' state an effect of knowledge that learners brought with them, and the claim does not say that knowledge was assigned. The claim does report the difficulty with requests, so a player would expect the same result from the exact finding."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 49,
+      "questionKey": "L8T4IS1/6nEW",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 53,
+      "questionKey": "Ew2kWt1nVmZy",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 55,
+      "questionKey": "oKwDpyFE/KLT",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 56,
+      "questionKey": "JnyjCz8uvuoL",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 57,
+      "questionKey": "hd7eGwoZINwu",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 59,
+      "questionKey": "QlLOnPF/CfVF",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 60,
+      "questionKey": "4NAUSaGcC6e0",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 61,
+      "questionKey": "qrFRyXkHgsh1",
+      "score": 97,
+      "verdict": "keep",
+      "why": "The score is 97 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: minor: The question overstates the evidence a little (cause): The word \"because\" makes the hidden requirements the cause of more work, and the design only describes the effort. A player who learns the exact finding plans the same work for App B."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 62,
+      "questionKey": "kcEYAyLQI2s0",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 63,
+      "questionKey": "H717HRqUeQCK",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 65,
+      "questionKey": "Z1qMSZUii7hs",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 67,
+      "questionKey": "bebPhYofm2Z/",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 68,
+      "questionKey": "/4Z0aNIK6vZG",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 69,
+      "questionKey": "CCOceN+2buS9",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: \"This separate part\" has no earlier noun to refer to. The reader connects it with \"some differences in the results that the other score does not explain\" only after a short pause. The meaning is then clear."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 70,
+      "questionKey": "zhwkOzyFSxYo",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 71,
+      "questionKey": "+/g2bAB2bhvz",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 73,
+      "questionKey": "cjIxLkcJ6FXr",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 77,
+      "questionKey": "x5HBbhr5/1b6",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 79,
+      "questionKey": "FpMp80sT2cnE",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 80,
+      "questionKey": "WAS4UEq8MBgN",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 82,
+      "questionKey": "8l3PrjZwD78p",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 83,
+      "questionKey": "lViQr/1taTg2",
+      "score": 99,
+      "verdict": "keep",
+      "why": "The score is 99 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Natural language: minor: answer A: The word \"also\" in \"Writing skill also helps to predict\" refers to a statement that the player did not read yet. It can suggest a contribution beyond the grades, which the study does not report."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 84,
+      "questionKey": "NAUumLGTowW7",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 85,
+      "questionKey": "BUL4fVW/unHs",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 86,
+      "questionKey": "JbawZZHhHZ1h",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 87,
+      "questionKey": "PexgojPO0B2Q",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: question: \"Which part of the daily requests\" can mean a section of each request or a subset of all requests. The answers make the subset clear."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 88,
+      "questionKey": "49XmiB9azv/O",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 93,
+      "questionKey": "yq4fgRgYYOwj",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 94,
+      "questionKey": "O9yH9cPzBdse",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 95,
+      "questionKey": "1CCWcQKQ+uNF",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 96,
+      "questionKey": "V5hUc26FxMJP",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 97,
+      "questionKey": "IC9tH5wTevrZ",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: answer D: The words \"build for the speed\" can mean that the tools must run fast or that the employees want to finish fast. The context favors the second meaning, but the phrase slows the reader."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 98,
+      "questionKey": "PSb3avZlw29X",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 99,
+      "questionKey": "YZgLHYd74Sm0",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    }
+  ]
+}

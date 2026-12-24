@@ -1,0 +1,38 @@
+{
+  "questionKey": "VKdxY/5su7Qp",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "For each of two faults, decide if the prompt was incomplete or if the code did not obey the prompt, and edit the one that is wrong.",
+  "inferredObjective": "The player can separate a fault of the specification from a fault of the implementation in generated code.",
+  "givenInformation": [
+    "The program ranks students by average score.",
+    "The prompt asks for the highest average first, and the program shows the lowest first.",
+    "The prompt does not mention missed tests.",
+    "The program counts missed tests as 0."
+  ],
+  "explanationOnly": [
+    "A model fills a gap in a prompt with its own choice."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The prompt is already correct about the order, so the code is at fault there. The prompt says nothing about missed tests, so the gap in the prompt is the source of that fault.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The source of a fault is the first place where the wanted behavior is absent or wrong.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "To count a missed test as 0 is not the wanted behavior.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which edit makes the program correct with the least work?", "answer": "C", "removedByText": true, "resolvedBy": "The question asks for the source of each fault." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A stronger statement of the order can make the model obey, and the 0 is visible in the code.", "assumptions": ["The order in the prompt was not clear."], "contradictsScenario": true, "standing": "wrong", "reason": "The prompt asks for the highest first, and it is silent about missed tests. The answer has both sources reversed.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The code disobeys a clear request in one case, and the request is absent in the other case.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "Both parts follow directly from the facts of the setup.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Both faults show in the behavior of the code, and two small code edits repair them.", "assumptions": ["Source means the place where the behavior is implemented."], "contradictsScenario": true, "standing": "wrong", "reason": "The code broke no instruction about missed tests, because the prompt has none. The next generation from the same prompt can repeat the fault.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The learner works with prompts, so each repair goes through the prompt.", "assumptions": ["The learner never edits code."], "contradictsScenario": true, "standing": "wrong", "reason": "The prompt already asks for the correct order, so it is not the source of that fault.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

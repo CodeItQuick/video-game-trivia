@@ -1,0 +1,15 @@
+{
+  "explanationKey": "pf9ZAVjUjqMq",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"If a student understands one task and misreads the next, no fixed third of the class is safe to excuse\" states the marked possibility and its effect on the plan.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the one third, the plan to excuse students, and the displayed ideas of memory, the skill to write code and false certainty. The exact 32.5 percent agrees with \"about one third\" in the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the error in the step: the result is \"a share of attempts, and not a share of students\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It accepts that students can feel too sure, then says that \"the 32.5 percent counts what they understood, and not how sure they felt\". So a player who picked false certainty sees why it does not break the step.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The 32 students, the 160 instances, the 32.5 percent and the trust in the AI as a cause all agree with the evidence. The point about the class is an \"If\" argument and does not read as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year 2025, the \"32 beginning students\" and the \"160 task instances\", so the player sees the small sample and the population.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns not to read a share of attempts as a share of people, and not to excuse a fixed group from code reading on that basis.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says \"one third of the task attempts\" and gives the conclusion and the plan of the teacher. The sample counts are study details that the answer does not need.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "grzdR0VdBl4j",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"several rounds are also the usual course\" is the marked conclusion, and the text places the error in the plan and not in the team.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The log, the plan of one prompt for each feature, the changed requests and the three rival causes are all displayed. The review and the session studies are findings.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It matches the log to the described \"loop of generation, evaluation and revision\", so the player sees why the pattern is normal.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It grants that \"Poor prompts\" can add rounds, then says that the presence of rounds \"does not show any of these three problems\". That answers a player who blamed the first prompts.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The sources only \"describe vibe coding as a loop\", as in the evidence. The reading of this log starts with \"The log shows this loop, so\", which marks it as a conclusion.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the 47 sources, the two studies, their year 2025 and that they used recorded sessions. The closing month of the review does not change how a player reads such a log.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The manager learns not to plan one prompt for each feature, and \"must read what the changed requests say\" to find a real problem.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the prompt, the try-out, the two or three changed requests and the plan. The explanation adds no other fact about the team.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "questionKey": "mf0uMIRDEben",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Teams build MVPs quickly with an AI tool, but the MVPs run on sample data and on the tool's servers, and few go live. With money for one investment and no measurements of the delays, which purchase removes the work that usually holds teams up between an MVP and production?",
+  "inferredObjective": "The player knows that integration with real systems and deployment, not screen generation or code polish, is the usual gap between a vibe coded MVP and production.",
+  "givenInformation": [
+    "Product teams vibe code an MVP in days.",
+    "Each MVP runs with sample data.",
+    "Each MVP runs on the servers of the AI tool.",
+    "Few MVPs reach production.",
+    "Only one investment is possible.",
+    "There is no company data about the cause of the delays."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "Every MVP uses sample data and runs on the servers of the vendor. Each one therefore needs a connection to real company backends and a route through the company deployment pipeline before it can go live. Only the template supplies both. The other options improve code or screens and leave the MVP on sample data and on foreign servers.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The MVPs do not use company data or company hosting today.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Production in a company needs real backend connections and a release through the deployment pipeline.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Integration and deployment work delays teams more often than repair of weak generated code does.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The delay comes from the quality of the generated code, which engineers must restructure before a release.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup names sample data and the servers of the AI tool as the state of each MVP, and it names no code problem."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Generated code often has duplication and poor boundaries, and engineers hesitate to release code that they cannot maintain. A review service shows these problems early.",
+      "assumptions": ["Weak structure is the main reason that engineers hold the MVPs back."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The service finds problems and does not repair them. After the review, the MVP still has sample data and still runs on the servers of the AI tool, so the work that the setup shows for every MVP remains.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Fewer faults in each screen mean less rework and less testing before a release.",
+      "assumptions": ["Faults in the screens cause most of the delay."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Teams already generate an MVP in days, so generation is not the slow part. Better screens add no real data and no deployment route.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Screens that already follow the company design system need no redesign before customers see them.",
+      "assumptions": ["Work on visual consistency is what holds up the releases."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Consistent components remove some rework on the interface only. The setup shows gaps in data and hosting, which this library does not touch.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A shared template gives each new MVP real backend access and a standard release path, so each team does not build that connection again.",
+      "assumptions": ["The backends and the pipeline are similar enough across teams for one template."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It closes both gaps that the setup states for every MVP: sample data and hosting on the servers of the AI tool.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "most often",
+      "decidedBy": "The frequency of each cause of delay across product teams. The text gives no frequency, but it gives two gaps that every MVP has, and these point to integration and deployment.",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": "A statement of what the teams must still do for each MVP, or a question that asks which investment removes the gap that the setup describes."
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "The question asks about the work that \"most often delays product teams\", while the setup says \"you have no data about the cause of the delays\". The player gets no basis for a frequency and must use general experience. The facts about sample data and hosting still lead to one answer.",
+      "recommendation": "Ask which investment is the best first choice from the facts about the MVPs, in place of a claim about what delays teams \"most often\"."
+    }
+  ],
+  "verdict": "keep"
+}

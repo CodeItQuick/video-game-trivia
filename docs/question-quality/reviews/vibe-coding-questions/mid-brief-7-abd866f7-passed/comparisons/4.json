@@ -1,0 +1,13 @@
+{
+  "questionKey": "ysnk/aS+NnP/",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to match an exercise to the edits by hand that beginners make. The reviewer adds that these edits are small and local, which is the content of the same concept. The question text asks for exactly this match.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup says that the edits \"come in the last minutes of a task, and the failed tests then pass\". A late edit that turns a test green is a small repair, and \"Correct one wrong line in a generated function\" is the only small repair among the answers. The player infers the size of the edits from the text and needs no knowledge of beginners.",
+      "suggestedFix": "Remove the sentence about the last minutes and the failed tests that then pass, so that the player must know what kind of edit beginners make."
+    }
+  ]
+}

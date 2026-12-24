@@ -1,0 +1,38 @@
+{
+  "questionKey": "yoJ3ttgFgPNe",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In a 2025 survey of people who write research code, how strong was the link between how confident they felt about their checks of AI code and the checks that they really used?",
+  "inferredObjective": "The player knows that self-rated confidence is a poor signal of how well AI-written code was checked.",
+  "givenInformation": ["The survey was in 2025.", "527 research coders took part.", "They rated their confidence in how they check AI-written code."],
+  "explanationOnly": ["The year 2025", "The number 527"],
+  "selectedAnswer": "B",
+  "selectedReason": "Self-rated confidence usually tracks real verification practice weakly, and a weak link is the result worth a question. The other three answers all claim a strong link.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The survey found a weak association between confidence and the type of check.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The measured association between confidence and check type in the survey" },
+    { "text": "Self-rated confidence is often a poor measure of real care in code review.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Confidence followed the strength of the check, so that a stronger check gave more confidence.", "answer": "C", "removedByText": false, "resolvedBy": "A statement of what was compared: confidence against the rigor of the check, or against the type of check" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "People who run tests have direct evidence, so their confidence must be much higher than that of people who only read the code.", "assumptions": ["Coders calibrate their confidence to their evidence."], "contradictsScenario": false, "standing": "wrong", "reason": "Self-ratings of competence are seldom calibrated this well, and nothing in the text supports a very strong link.", "resolvedBy": "" },
+    { "answer": "B", "argument": "People feel sure of whatever habit they have, so a coder who skims the output reports about the same confidence as one who tests it.", "assumptions": ["The survey found the usual gap between confidence and practice."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with what is known about overconfidence in AI output, and it is the only answer that is a weak link.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A moderate to strong link is plausible, because better checks give better reasons for confidence.", "assumptions": ["Research coders know which checks are stronger."], "contradictsScenario": false, "standing": "wrong", "reason": "It has no clear border with answer A, and the known overconfidence effect points the other way.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Each check type could map to one confidence level.", "assumptions": ["Survey ratings have no noise."], "contradictsScenario": false, "standing": "wrong", "reason": "No survey of 527 people gives an exact relation between a rating and a habit.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "How closely", "decidedBy": "The strength of the association in the survey", "isStated": false, "changesAnswer": true, "resolvedBy": "The statistic or the pattern that the survey reported" }
+  ],
+  "secondReadWords": ["confidence follow the check they used"],
+  "answerShownByForm": "B",
+  "findings": [
+    { "part": "question", "category": "sufficient-information", "severity": "major", "explanation": "The answer is the result of one survey, and the text gives no pattern from which a player can derive it. A player who thinks that better evidence gives better confidence can defend \"Closely\".", "recommendation": "Add one fact about the pattern to the setup, for example how the confidence of coders who only read the code compared with that of coders who ran tests." },
+    { "part": "question", "category": "comprehension", "severity": "major", "explanation": "\"How closely did confidence follow the check they used\" needs a second read. A check is a category, and the text does not say what it means for a rating to follow it.", "recommendation": "Say that the comparison is between the confidence rating and the rigor of the check." },
+    { "part": "question", "category": "practical-relevance", "severity": "minor", "explanation": "The question asks for a survey result and not for what a team does about it, such as whether to accept \"I am confident\" as proof of a check.", "recommendation": "Ask what a reviewer can conclude from a high confidence rating." },
+    { "part": "answers", "category": "guess-resistance", "severity": "major", "explanation": "\"Very closely\", \"Closely\" and \"Exactly\" are three degrees of one claim. \"Barely\" is the only opposite, so the form points to it.", "recommendation": "Replace two of the strong-link answers with different outcomes, such as an inverse relation." }
+  ],
+  "verdict": "reword"
+}

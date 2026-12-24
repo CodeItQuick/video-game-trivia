@@ -1,0 +1,100 @@
+{
+  "questionKey": "TZysmuRpMOTc",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "People in a test who check AI data analyses.",
+      "inEvidence": "Participants of four small studies who check AI-generated data analysis.",
+      "standing": "match",
+      "explanation": "The people and the artifacts that they check are the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each person uses both displays: raw code in a chat reply, and visible steps with their results.",
+      "inEvidence": "Within-subjects studies that compare step-wise or phase-wise displays with \"a chat reply with raw code\".",
+      "standing": "match",
+      "explanation": "Both displays and the within-subjects setup agree. The random order and the equal difficulty are details of the example that the claim does not name.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The test measured how many errors people found. It did not measure how many errors the AI makes.",
+      "inEvidence": "The steps \"made errors easier to find\".",
+      "standing": "match",
+      "explanation": "The claim is about errors that people find. The correct answer names a conclusion about errors that the AI makes, which is outside this measure, so it does go further.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "People found more errors with the visible steps than with the raw code.",
+      "inEvidence": "Visible steps help people check, compared with raw code.",
+      "standing": "match",
+      "explanation": "The visible steps have the advantage in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The result is given for one test, with an average.",
+      "inEvidence": "Small samples, research prototypes, and a survey in which step formatting helped business users only partly.",
+      "standing": "match",
+      "explanation": "The question limits its conclusions to \"this test of the two displays\", so it does not apply the result to commercial tools or to business users.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"On average, people found clearly more errors with the steps.\"",
+      "inEvidence": "Moderate grade: the displays \"made errors easier to find\".",
+      "standing": "match",
+      "explanation": "The strong word \"clearly\" describes the data of the example test. The lesson is what the test cannot show, and that needs no more certainty than the claim gives.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"Four small within-subjects studies from 2023 to 2025\", and \"a 2025 survey in which step formatting helped business users only partly\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The choice of display affected how many errors people found, which the question treats as a supported conclusion.",
+      "inEvidence": "Within-subjects comparisons in which the displays \"made errors easier to find\".",
+      "severity": "none",
+      "explanation": "The researchers assigned the displays, and the setup describes a random order with equal analyses. This design can support the cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The result is an average over the people in the test.",
+      "inEvidence": "Results of groups of 12 to 24 people.",
+      "severity": "none",
+      "explanation": "The words \"on average\" keep the result at the level of the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Some errors were harder to notice in the raw code\"",
+      "inEvidence": "Errors were easier to find with visible steps.",
+      "severity": "none",
+      "explanation": "\"Some errors\" and \"on average\" do not say that the steps always help.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question examines the conclusions from a test and explains no failed task.",
+      "inEvidence": "User studies about error detection.",
+      "severity": "none",
+      "explanation": "No single failure of a system is present.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The conclusions are about \"this test\".",
+      "inEvidence": "\"Research prototypes, not commercial builders\"",
+      "severity": "none",
+      "explanation": "The question does not extend the result to products, and its correct answer teaches the player to reject a conclusion that is too wide.",
+      "suggestedFix": ""
+    }
+  ]
+}

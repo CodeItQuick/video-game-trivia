@@ -1,0 +1,97 @@
+{
+  "questionKey": "9fGUeW029N7i",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A biologist with little coding experience.",
+      "inEvidence": "\"Domain experts with little or no coding experience\".",
+      "standing": "match",
+      "explanation": "A biologist is a domain expert, and one of the reported tools is for omics analysis.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One file type, the same three plots, a current AI tool, and known correct plots for old files.",
+      "inEvidence": "\"single-purpose tools\" with \"narrow scope\", built with a current AI coding tool.",
+      "standing": "match",
+      "explanation": "The tool has one narrow purpose. The known plots let the expert evaluate the result, as the builders of the reports did.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A working tool at the end of one day.",
+      "inEvidence": "Working tools in \"under 10 minutes\" and in \"about 13 hours\".",
+      "standing": "match",
+      "explanation": "Both speak of a working tool and the time to build it. Three fixed plots are nearer to the 10-minute case than to an app with eight requirements.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Low coding experience does not prevent a working small tool.",
+      "inEvidence": "Such experts \"can build working single-purpose tools quickly\".",
+      "standing": "match",
+      "explanation": "The message is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The tool is for this file type only, and a product for other labs is a wrong answer.",
+      "inEvidence": "\"narrow scope, and silent on long-term upkeep\".",
+      "standing": "match",
+      "explanation": "The answer keeps the narrow scope and makes no promise about upkeep.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What can the biologist realistically have\".",
+      "inEvidence": "Moderate grade, from self-evaluated case reports.",
+      "standing": "match",
+      "explanation": "\"Can\" states what is achievable, which case reports support. It does not state a success rate.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"2026 case reports written by the builders\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "It does not say that the AI tool causes a gain in speed.",
+      "inEvidence": "Reports of completed builds with no comparison group.",
+      "severity": "none",
+      "explanation": "The answer states a possible result and compares no conditions.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "What one biologist can have.",
+      "inEvidence": "Individual cases, and not an average.",
+      "severity": "none",
+      "explanation": "The words give a realistic possibility and not a certain result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"can\" and \"realistically\".",
+      "inEvidence": "Successful cases only.",
+      "severity": "none",
+      "explanation": "The question does not say that each such attempt succeeds.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is described.",
+      "inEvidence": "No benchmark.",
+      "severity": "none",
+      "explanation": "The question is about an achievable result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"a current AI coding tool\" for a personal lab tool.",
+      "inEvidence": "One case names Claude Code on Claude Sonnet 4.6. The scope is narrow.",
+      "severity": "none",
+      "explanation": "The question stays with a domain expert and a small tool, and it rejects the step to a product for other labs.",
+      "suggestedFix": ""
+    }
+  ]
+}

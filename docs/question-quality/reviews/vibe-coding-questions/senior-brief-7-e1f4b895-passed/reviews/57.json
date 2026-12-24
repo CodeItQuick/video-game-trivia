@@ -1,0 +1,85 @@
+{
+  "questionKey": "9mi9FYohx+f0",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Explanations of finished queries helped staff catch wrong queries on a screen. The same explanations are now attached to nightly reports that nobody checks before sending. Does the proportion of wrong queries in the sent reports change, and why?",
+  "inferredObjective": "The player sees that an explanation of AI output is an aid to a human check, and that it removes no errors when no human checks.",
+  "givenInformation": [
+    "The model writes the query first, and the explanation comes after the query is finished",
+    "Staff without SQL knowledge catch many more wrong queries with the explanation",
+    "The nightly reports get the same explanations",
+    "Nobody reads the nightly reports before they are sent"
+  ],
+  "explanationOnly": [
+    "The user can open each step on the screen"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The explanation is added after the query is finished, so it does not change the query. The benefit came from a reader who caught errors, and the nightly flow has no reader before the send.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The explanation does not feed back into the generation of the query",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that the screen explains each finished query"
+    },
+    {
+      "text": "No person stops a wrong report before it is sent",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that nobody reads the reports before they are sent"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Recipients read the steps after delivery, report errors, and the share falls over time",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The question asks about the reports that are sent, and the setup puts no reader before the send"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Only a reader turns the steps into a caught error. Without a reader before the send, the same wrong queries go out.",
+      "assumptions": ["Nobody checks before the send", "The query is already finished when it is explained"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Both conditions are in the setup, and they leave no mechanism that removes a wrong query.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Report queries are often long, and a long query gives an explanation that is hard to follow.",
+      "assumptions": ["The benefit on the screen came from short queries only"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup says nothing about query length, and the missing reader explains the result for every length.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Models often give better results when they write their reasoning in steps.",
+      "assumptions": ["The model writes the steps before or during the query"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The steps describe a finished query, so they cannot improve the reasoning that produced it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The steps made wrong queries visible on the screen, and the same steps are now in the reports.",
+      "assumptions": ["Somebody looks at the steps before the send"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "An exposed error is removed only when a person sees it in time, and the setup excludes that person.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

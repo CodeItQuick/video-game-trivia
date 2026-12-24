@@ -1,0 +1,100 @@
+{
+  "questionKey": "9bCl+XUGb1wW",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Office staff who describe small tools, with GPT-4o as the author of the code.",
+      "inEvidence": "Real prompts from non-technical users, with GPT-4o.",
+      "standing": "match",
+      "explanation": "Office staff who describe a tool in words are an example of \"non-technical users\", and the model is the one that was studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The model writes the code and a platform deploys it automatically.",
+      "inEvidence": "\"Even with deployment abstracted away\", on a function-as-a-service platform.",
+      "standing": "match",
+      "explanation": "Automatic deployment by a platform is the situation that the claim describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "About 71 percent of requests ended as deployed code that worked, so some tools fail and must be found.",
+      "inEvidence": "Working deployed code for 71.47 percent of prompts.",
+      "standing": "match",
+      "explanation": "The measure and the number agree. The study did not compare release steps, but the answer needs only the fact that part of the output does not work, and a trial of each tool on its own request looks for exactly that.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Automatic deployment does not make every tool work, so a check must come before the release.",
+      "inEvidence": "Failures remained although deployment was abstracted away.",
+      "standing": "match",
+      "explanation": "The word \"Even\" in the claim points the same way: easy deployment did not remove the failures.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names GPT-4o, a platform and \"a study of such requests\".",
+      "inEvidence": "One 2025 study, one model, one platform. Another platform reached 14.55 percent.",
+      "standing": "match",
+      "explanation": "The setup keeps the model and the source of the number visible. A lower rate on another platform makes the trial more necessary, so it does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"About 71 percent\" in \"a study\", and a step that \"best\" keeps failures away.",
+      "inEvidence": "Moderate grade, one study.",
+      "standing": "match",
+      "explanation": "The number is given as the result of one study, and the question compares four steps and does not promise that each failure is caught.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "Systems were scored on one set of prompts: \"71.47 percent of real prompts\", \"against 88.99 percent for humans\", and another platform \"on the same prompts\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The setup gives a success rate and names no cause for the failures.",
+      "inEvidence": "A success rate for prompts.",
+      "severity": "none",
+      "explanation": "\"Ended as deployed code that worked\" is a description of a result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Each tool can work or fail, so each one is tried.",
+      "inEvidence": "A rate across many prompts.",
+      "severity": "none",
+      "explanation": "The answer does not assume the rate for one tool. It checks the single case because the rate cannot decide it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"About 71 percent\" of the requests succeeded.",
+      "inEvidence": "71.47 percent.",
+      "severity": "none",
+      "explanation": "The share stays a share and does not become a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No reason is given for a failed tool.",
+      "inEvidence": "A score without reasons for the failures.",
+      "severity": "none",
+      "explanation": "The question asks how to stop failed tools, not why they failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The setup uses GPT-4o with a platform that deploys automatically.",
+      "inEvidence": "GPT-4o on one function-as-a-service platform.",
+      "severity": "none",
+      "explanation": "The number is tied to \"a study of such requests\" with the same model and is not given for all models.",
+      "suggestedFix": ""
+    }
+  ]
+}

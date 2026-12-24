@@ -1,0 +1,48 @@
+{
+  "questionKey": "JYKlzjUieyzp",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A colleague expects a constant success rate of about 80 percent while a model adds ten features in sequence. What does that expectation probably leave out?",
+  "inferredObjective": "The player knows that faults add up when a model extends its own faulty code, so the rate tends to fall over a series of changes.",
+  "givenInformation": [
+    "A model built the app from prompts, and 8 of 10 workflows work.",
+    "The same model adds ten features, one after the other.",
+    "A colleague expects about 8 of 10 workflows to work after each addition."
+  ],
+  "explanationOnly": [
+    "Measured drops of model success over a sequence of feature requests."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The forecast treats each addition as independent. In practice a new feature uses the existing code, so an earlier fault spreads and the share of working workflows falls.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Without a request, a model rarely repairs old faults while it adds a feature.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A model does not keep lasting knowledge of the app from one feature to the next.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "\"8 of 10 workflows\" after an addition means the share of all workflows, with the new ones.", "kind": "missing", "changesAnswer": false, "resolvedBy": "The words \"80 percent of all workflows\", or a statement that the count covers the first ten only." }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for any effect of growth that the colleague does not mention, such as time.", "answer": "D", "removedByText": true, "resolvedBy": "The forecast is about how many workflows work, so a missed effect must change that number." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The model reads the old code for each feature and can correct what it sees, so the rate can rise.", "assumptions": ["The model finds and repairs faults that nobody reported."], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs prompts that ask for repairs, and the setup has only feature additions.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A developer gets better with a code base, and a model with more context can do so too.", "assumptions": ["The model keeps what it learned between features."], "contradictsScenario": false, "standing": "wrong", "reason": "A model does not learn from its work on the app, and a larger app is harder to hold in its context.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A feature that depends on a broken workflow or a bad structure inherits the fault, and ten additions multiply this.", "assumptions": ["The features share code with the first version."], "contradictsScenario": false, "standing": "defensible", "reason": "It changes the forecast number, and the two failed workflows and the sequence in the setup lead to it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A larger code base takes longer to read and to change, and the colleague does not mention it.", "assumptions": ["The forecast includes the duration."], "contradictsScenario": false, "standing": "wrong", "reason": "It can be true, but more time does not change how many workflows work.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The usual effect of a series of model additions on the share of working workflows", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["about 8 of 10 workflows will work after each addition too"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"About 8 of 10 workflows will work after each addition too\" can mean the first ten workflows or a share of a set that grows with the features. The answer is the same in both cases, but the player stops to decide.",
+      "recommendation": "Write \"about 80 percent of all workflows\" for the forecast."
+    }
+  ],
+  "verdict": "keep"
+}

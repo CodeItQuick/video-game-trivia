@@ -1,0 +1,194 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 1,
+      "questionKey": "b8j2Ctu0NiB/",
+      "claimIds": [
+        "vibe_coding-13"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'Four independent 2026 benchmarks: Vibe Code Bench with 16 frontier models, ViBench ..., ProjDevBench with six agents, and RepoZero'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 5,
+      "questionKey": "H0kXMGv7TX+/",
+      "claimIds": [
+        "vibe_coding-12"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'Six platforms, three domains and 18 evaluation cells in 2026', with percentage scores for engineering quality and concurrency handling"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "population",
+          "inQuestion": "'An AI app builder' with no name. The study scored 'six such platforms', and the setup does not say that this builder is one of them.",
+          "inEvidence": "Six platforms, three domains and 18 evaluation cells. 'The authors call it descriptive of the sample.'",
+          "standing": "wider",
+          "explanation": "The question carries a result that its authors limit to the sample over to a builder that can be outside the sample.",
+          "suggestedFix": "Say that one of the six platforms of the study made the app."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "A result for six platforms guides the test of an app from an unnamed builder.",
+          "inEvidence": "The authors call the result descriptive of the sample of six platforms.",
+          "severity": "minor",
+          "explanation": "'Six such platforms' invites the player to apply the result to every builder. The player still does the same thing, which is to test simultaneous bookings before the launch.",
+          "suggestedFix": "Say that one of the six platforms of the study made the app."
+        }
+      ]
+    },
+    {
+      "position": 15,
+      "questionKey": "RbflxhBSRMPG",
+      "claimIds": [
+        "vibe_coding-43"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'RAL-Bench with 16 frontier models in 2026, zero-shot, and Web-Bench in 2025 against a HumanEval Pass@1 of 99.4 percent'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 23,
+      "questionKey": "clkJUVZSFv1H",
+      "claimIds": [
+        "vibe_coding-86"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'11,579 Cursor and GitHub Copilot sessions from 899 developers' and 'a 2026 experience report of 283 sessions'"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "direction",
+          "inQuestion": "Persistent notes 'restored' the coherence, so the notes are the cause.",
+          "inEvidence": "The agents lost coherence 'until project knowledge was written down'.",
+          "standing": "wider",
+          "explanation": "'Until' gives the order of two events in one report. 'Restored' says that the first event produced the second, and no comparison isolates the notes.",
+          "suggestedFix": "Ask 'What did the developer add before the agents' coherence returned?'"
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "cause",
+          "inQuestion": "'What restored the agents' coherence?' names the notes as the cause.",
+          "inEvidence": "An experience report in which the loss lasted until the knowledge was written down.",
+          "severity": "minor",
+          "explanation": "The report supports a sequence and not an isolated cause. A player who learns the exact finding also writes project knowledge in persistent files, so the behavior is the same.",
+          "suggestedFix": "Ask 'What did the developer add before the agents' coherence returned?'"
+        }
+      ]
+    },
+    {
+      "position": 24,
+      "questionKey": "qGnkYgzoUKHp",
+      "claimIds": [
+        "vibe_coding-07"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'One 2025 grounded-theory study of 7 live-streamed sessions and 254 prompts'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 58,
+      "questionKey": "kaRXJ14yfoqM",
+      "claimIds": [
+        "vibe_coding-24"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'13,305 interactions from 355 introductory students in 2025, and a 2025 framework analysis'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 66,
+      "questionKey": "OxwjzI7n9n58",
+      "claimIds": [
+        "vibe_coding-04"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'predicted performance' in a 'preregistered 2026 study of 100 tertiary students', and 'A 2025 case study'. No assigned conditions are named."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 72,
+      "questionKey": "McR17a1LhGNb",
+      "claimIds": [
+        "vibe_coding-96"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'Design2Code, 484 real web pages with GPT-4V, GPT-4o, Gemini and Claude models of 2024', and 'Interaction2Code, 127 pages and 374 interactions'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 74,
+      "questionKey": "8uS6zkuvDC8L",
+      "claimIds": [
+        "vibe_coding-53"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'527 accounts from a 2025 survey of researchers who write code, with a 2025 grey literature review'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 76,
+      "questionKey": "YFlYKs6tmhAF",
+      "claimIds": [
+        "vibe_coding-23"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'A 2025 grounded-theory study, a 2025 framework analysis of 8 hours of sessions, and a 2025 case of a non-programmer'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

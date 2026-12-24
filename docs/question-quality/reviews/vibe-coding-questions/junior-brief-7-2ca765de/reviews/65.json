@@ -1,0 +1,131 @@
+{
+  "questionKey": "xDEfIBvLEMst",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Ten student teams build products with the same AI tools, and programming experience did not predict success last time. After week one, which single question shows me the teams that are in the most trouble?",
+  "inferredObjective": "The player knows that, when AI writes the code, the way a team makes its pieces fit together and takes decisions separates teams better than coding skill does.",
+  "givenInformation": [
+    "There are ten student teams and the hackathon takes four weeks.",
+    "All teams use the same generative AI tools.",
+    "In the last hackathon with these tools, the most experienced programmers did not get the best results.",
+    "You can ask each team one question after one week."
+  ],
+  "explanationOnly": [
+    "The number of teams.",
+    "The length of the hackathon."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The setup makes coding skill a weak signal, which counts against A. D asks for a way of work that teams can have or lack, and parts that do not fit together are a common failure when AI produces the parts quickly.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The way in which a team coordinates its parts separated the good results from the poor ones.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement of what the weak teams of the last hackathon had in common."
+    },
+    {
+      "text": "Practice with prompts did not separate the teams in the last hackathon.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement that practice with prompts also did not go with the best results."
+    },
+    {
+      "text": "Parts that are built separately with AI often do not fit together.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Only programming experience is excluded as a signal, so skill with the AI tools themselves is the next factor to ask about.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "The setup says that practice with prompts also did not predict the results, or says what did."
+    },
+    {
+      "reading": "The best results do not follow experience, but a team in which nobody can correct code can still be the team that gets stuck.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "The setup says that the weak teams also included experienced programmers."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The question is about the weakest teams and not the best ones. A team in which nobody can correct the output has no way out when the AI fails.",
+      "assumptions": [
+        "The lack of coding skill puts a team at the bottom, although much skill does not put it at the top."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup presents programming experience as a poor predictor. The answer holds only if this fails for the weak end.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "All teams have the same tools and coding experience does not decide. Skill in the use of the tools is then the natural difference.",
+      "assumptions": [
+        "Practice with prompts decides the results."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The text does not exclude this factor. The question itself is weak, because each team can name its most practiced member and the reply does not show trouble.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The reply shows how much a team depends on the AI and which parts nobody has thought through.",
+      "assumptions": [
+        "A large share of AI code signals a team in trouble."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "All teams use the same generative tools, so a large AI share is normal for good and weak teams.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A team with no reply has no owner, no shared design and no way to decide. This problem grows in the three weeks that remain.",
+      "assumptions": [
+        "Coordination between the parts decides the results."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Experience with team projects supports it, and it is the only question about how the team works at present.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most need your help",
+      "decidedBy": "The factor that predicts a poor result. The setup only names one factor that does not predict the best result.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "A fact about what the teams with poor results in the last hackathon had in common."
+    }
+  ],
+  "secondReadWords": [
+    "a conflict between two of your parts"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup excludes one factor only: \"the teams with the most programming experience did not get the best results\". It does not say what went with poor results. A player must guess that coordination decides, and not practice with prompts (answer B). The fact is also about the best teams, while the question asks for the teams that \"most need your help\", so answer A stays open.",
+      "recommendation": "Add one observed fact about the weak teams of the last hackathon, for example that their finished parts did not work together, and say that prompt practice did not separate the teams."
+    },
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"A conflict between two of your parts\" needs a second read. \"Your parts\" can mean parts of the product, parts of the team or tasks, and \"conflict\" can mean a merge conflict, a mismatch in behavior or a dispute.",
+      "recommendation": "Name the thing in conflict, for example two parts of the product that do not work together."
+    }
+  ],
+  "verdict": "reword"
+}

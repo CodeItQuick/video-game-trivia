@@ -1,0 +1,15 @@
+{
+  "explanationKey": "0Vo3Z2Xb50O1",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"growth that continues at the same speed needs another cause\" supports the marked answer that memory grows as fast on day two as on day one.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the small cache, the constant traffic, the restart, the two days and the functional tests, and all of them are displayed. The 48 to 50 hours belong to the cited studies. No answer is named by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "\"A small cache fills and then stops\" gives the mechanism: a cache with a limit cannot cause growth at an unchanged speed on day two.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Growth under unchanged traffic is the strongest wrong answer, because it looks like a leak. \"A cache also fills under constant traffic\" says why it does not exclude the cache.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The first two sentences report the studies, and \"Here, the speed of the growth on day two is the useful sign\" starts the reasoning about the scenario. \"in most combinations of application and environment\" does not exceed the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the years, and it gives the limit that matters most: \"The 2026 study found the same pattern in services that people wrote\". That both studies come from one group does not change how a player reads the memory curve.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to compare the speed of memory growth over days, and to expect that a service can pass its functional tests and still grow under load.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the size limit of the cache, its place in memory, the constant traffic and the two days. That a restart empties a cache in memory is subject knowledge.", "suggestedFix": "" }
+  ]
+}

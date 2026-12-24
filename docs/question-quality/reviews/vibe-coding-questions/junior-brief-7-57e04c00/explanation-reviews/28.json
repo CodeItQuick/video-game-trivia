@@ -1,0 +1,15 @@
+{
+  "explanationKey": "TJG88W2hB+7l",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The question about new faults asks for that doubt\" selects the marked survey question directly.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats speed and confidence as the setup does, and it mentions each other survey question by content: features, look and use of the tool again.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that the doubt of builders is about reliability and about \"how safely a person can change the app\", which is what an expectation of new faults measures.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A plan to use the tool again looks like trust. The text shows another cause: a builder who doubts the app can \"use the tool again for its speed\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The reviews are credited only with the opinion \"fast but flawed\" and the named concerns. The choice of the survey question stands in its own sentence as reasoning.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The limit that matters is present: \"These accounts are opinions of the builders, and not measurements of the apps\". The year 2025 and the 47 sources are also present.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"A person can like the speed and still doubt the app\" tells a player not to read satisfaction with speed as confidence, and to ask about faults after a change.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The survey question, its result and the second statement of the company are all in the setup. The explanation adds only findings and general reasoning about builders.", "suggestedFix": "" }
+  ]
+}

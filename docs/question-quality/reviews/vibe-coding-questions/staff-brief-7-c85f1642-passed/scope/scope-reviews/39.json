@@ -1,0 +1,97 @@
+{
+  "questionKey": "dxSQrXEE15TQ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Beginner programmers who read functions from an AI model.",
+      "inEvidence": "\"Beginning programmers\", 32 CS1 students, with LLM-generated code.",
+      "standing": "match",
+      "explanation": "The question keeps to beginners and does not extend the finding to experienced developers. A manager in the setup does not change their skill level.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The beginners read code that they did not write, and approve or reject it.",
+      "inEvidence": "\"Comprehension of code the builder did not write\".",
+      "standing": "match",
+      "explanation": "The reading of generated code is the studied situation. The approval step is a detail that separates approval from understanding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether the beginners understand what each function does.",
+      "inEvidence": "Whether they \"understood what LLM-generated code does\".",
+      "standing": "match",
+      "explanation": "The test in the correct answer measures the same thing, and not faults or approval rates.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Approval of code does not show that a beginner understands it.",
+      "inEvidence": "Understanding in only 32.5 percent of instances, \"with automation bias among the causes\".",
+      "standing": "match",
+      "explanation": "Low understanding together with trust in the machine supports a check of understanding apart from approval.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question gives a test and no expected score.",
+      "inEvidence": "32 students and 160 task instances in 2025. The claim does not say how comprehension was scored.",
+      "standing": "match",
+      "explanation": "The small sample limits the rate, and the question does not use the rate. The choice of the test follows from the statement of the manager.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The statement of the manager needs a check.",
+      "inEvidence": "Moderate grade for low comprehension among beginners.",
+      "standing": "match",
+      "explanation": "The question does not say that the manager is wrong. It asks only which test checks the statement.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"understood what LLM-generated code does in only 32.5 percent of task instances\", a measured rate for \"32 CS1 students\" with no assigned conditions named" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question names no cause of low understanding.",
+      "inEvidence": "Automation bias is named among the causes.",
+      "severity": "none",
+      "explanation": "The setup and the answer speak only of a check and contain no causal statement.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The understanding of these beginners is open until the test.",
+      "inEvidence": "A rate across task instances.",
+      "severity": "none",
+      "explanation": "The answer lets the lab data of these beginners decide, and does not transfer the 32.5 percent to them.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No statement about how frequently beginners fail to understand.",
+      "inEvidence": "Understanding in 32.5 percent of instances.",
+      "severity": "none",
+      "explanation": "The question gives no frequency, so it cannot turn one into a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of a system or a task is explained.",
+      "inEvidence": "Comprehension results across tasks.",
+      "severity": "none",
+      "explanation": "The question asks for a method of measurement.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Beginner programmers with a manager.",
+      "inEvidence": "Students of a first programming course.",
+      "severity": "none",
+      "explanation": "The setup moves from students to beginners at work, but the claim itself says \"beginning programmers\", and the answer transfers no result to them.",
+      "suggestedFix": ""
+    }
+  ]
+}

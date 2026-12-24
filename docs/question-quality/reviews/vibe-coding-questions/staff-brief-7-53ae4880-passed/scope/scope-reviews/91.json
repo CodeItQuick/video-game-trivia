@@ -1,0 +1,100 @@
+{
+  "questionKey": "mjBu+Dvgk664",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "80 scripts from eight AI models for a physics simulator.",
+      "inEvidence": "LAMMPS input scripts from eight LLMs, in a molecular dynamics evaluation.",
+      "standing": "match",
+      "explanation": "The number of models, the number of scripts and the type of artifact are those of the evaluation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One complex simulation, for which the parser accepts 73 of 80 scripts.",
+      "inEvidence": "Scripts passed the parser 91 percent of the time, and the count of 80 scripts belongs to the most complex prompt.",
+      "standing": "match",
+      "explanation": "73 of 80 is 91 percent, and the complex task is the one that was studied. The claim does not say that the 91 percent holds for this prompt alone, but the answer does not depend on the exact number.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Scripts that the parser accepts can describe wrong physics, so a majority of their results can be wrong.",
+      "inEvidence": "Code that runs can be \"scientifically wrong\", and 1 of 80 scripts was fully correct.",
+      "standing": "match",
+      "explanation": "The research did not test a vote. The answer needs only that most accepted scripts can be incorrect, and 1 correct script in 80 gives that.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Acceptance by the parser does not make the physics correct.",
+      "inEvidence": "A high pass rate at the parser occurred with almost no fully correct scripts.",
+      "standing": "match",
+      "explanation": "Both separate a script that is accepted from a script that is correct, in the same direction.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The case is a complex simulation in physics.",
+      "inEvidence": "\"Domain-specific scientific code\", with the lowest result on the most complex prompt.",
+      "standing": "match",
+      "explanation": "The setup keeps the words \"complex\" and \"physics simulation\", so a player does not learn a rule for all generated code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Can still be wrong\" and \"can come from scripts that describe wrong physics\".",
+      "inEvidence": "Moderate grade, and the claim says \"can still be scientifically wrong\".",
+      "standing": "match",
+      "explanation": "The question and the answer both use \"can\", as the claim does.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"One 2026 molecular dynamics evaluation of eight state-of-the-art models, a 2025 benchmark of open-source LLMs writing scientific analysis code\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A vote can be wrong because most votes can come from wrong scripts.",
+      "inEvidence": "Almost all scripts for the complex prompt were not fully correct.",
+      "severity": "none",
+      "explanation": "The reason is the arithmetic of a vote with mostly wrong inputs. It is not a cause read from a correlation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The most frequent result of this set \"can\" be wrong.",
+      "inEvidence": "Rates across 80 scripts.",
+      "severity": "none",
+      "explanation": "The question gives a possibility for this set and not a certain error.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Most of the votes can come from\" wrong scripts.",
+      "inEvidence": "1 of 80 scripts was fully correct.",
+      "severity": "none",
+      "explanation": "The answer is weaker than the measured rate, and it does not say \"always\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question explains a weakness of the voting method.",
+      "inEvidence": "Correctness of scripts in an evaluation.",
+      "severity": "none",
+      "explanation": "The question does not say why one model or one script failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Eight unnamed models and one simulator.",
+      "inEvidence": "Eight state-of-the-art models with LAMMPS.",
+      "severity": "none",
+      "explanation": "The scenario has the size and the domain of the evaluation, and the answer is only about this set of scripts.",
+      "suggestedFix": ""
+    }
+  ]
+}

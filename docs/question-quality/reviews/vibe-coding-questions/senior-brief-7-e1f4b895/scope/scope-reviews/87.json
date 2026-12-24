@@ -1,0 +1,97 @@
+{
+  "questionKey": "grEX04wOkTWj",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A coding agent of 2026 that leads the public benchmarks of general coding tasks.",
+      "inEvidence": "Top general-domain models, and Claude Code as the best coding agent in KOCO-BENCH in 2026.",
+      "standing": "match",
+      "explanation": "The setup fixes the year and describes a top-ranked agent, which is the kind of system that the claim scores.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Thirty project tasks in a specialized framework for robot control, with descriptions and tests.",
+      "inEvidence": "Domain-specific project tasks in specialized frameworks.",
+      "standing": "match",
+      "explanation": "Robot control is one example of a specialized framework. The claim does not list its domains, but it speaks of specialized frameworks in general.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of project tasks that the agent solves, and thus the work that remains.",
+      "inEvidence": "The best agent 'reached 34.2 percent on domain-specific project tasks'.",
+      "standing": "match",
+      "explanation": "The answer uses the solved share. The plan for the time follows from the setup, where you complete each task that the agent does not solve.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A high general rank does not give a high rate in the specialized framework.",
+      "inEvidence": "'A model's general coding rank does not carry over to specialized frameworks'.",
+      "standing": "match",
+      "explanation": "The question and the claim state the same break between general rank and domain result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "'It is 2026', and the answer says only 'fewer than half'.",
+      "inEvidence": "Benchmarks of 2024 to 2026 with named models.",
+      "standing": "match",
+      "explanation": "The date holds the statement to the studied generation of agents, and the coarse threshold leaves a wide margin above 34.2 percent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'For which work do you plan most of your own time'.",
+      "inEvidence": "Moderate grade, with a clear margin below 50 percent.",
+      "standing": "match",
+      "explanation": "The question asks for a plan, which is an expectation. The flat words 'solves fewer than half' give the reason for that plan and not a promised count.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "'DomainCodeBench with ten LLMs' and 'KOCO-BENCH in 2026'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Most time goes to completion 'because the agent solves fewer than half of them'.",
+      "inEvidence": "A solved rate of 34.2 percent.",
+      "severity": "none",
+      "explanation": "The 'because' gives the reason for a plan. It does not say why the agent fails in the framework.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A plan for 30 tasks with one agent.",
+      "inEvidence": "An average rate across domain-specific tasks.",
+      "severity": "none",
+      "explanation": "The question asks what to plan for, and the evidence makes this the most likely result for a set of 30 tasks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The agent solves fewer than half of the tasks.",
+      "inEvidence": "The best agent solved about one third.",
+      "severity": "none",
+      "explanation": "The statement serves a plan and is weaker than the measured rate, so it does not turn a tendency into a rule.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No single failure is explained.",
+      "inEvidence": "Scores across many tasks.",
+      "severity": "none",
+      "explanation": "The benchmark rate is used for an expected share, and not as the reason why one task failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A leading coding agent in one specialized framework.",
+      "inEvidence": "The best coding agent of the benchmark, and ten LLMs across 12 domains.",
+      "severity": "none",
+      "explanation": "The rate belongs to the best agent tested, so its use for another leading agent of the same year does not flatter or reduce the finding.",
+      "suggestedFix": ""
+    }
+  ]
+}

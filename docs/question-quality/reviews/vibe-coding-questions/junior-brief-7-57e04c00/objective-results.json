@@ -1,0 +1,834 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 9,
+      "questionKey": "zDDLtvf5HN+o",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to pick a first project whose scope matches the reported success. The reviewer adds data sensitivity and risk, which is a wider statement of the same choice. The answers are projects to start, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup describes an app that 'counts medical supplies', and only 'A list that shows which wheelchairs need repair' is a similar simple record of equipment. A player can match the two by likeness, and the words 'patient record', 'login' and 'medicines' sound risky without knowledge of software.",
+          "suggestedFix": "Replace one wrong answer with a project that also tracks equipment but hides wide work, such as a link to the stock systems of other wards, so that likeness to the supply app does not decide."
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "yR0LiuzIalip",
+      "sameConcept": true,
+      "reason": "Both objectives separate a feature that removes the technical step after the code exists from features that show or teach code. The player shows where the idea of accessibility applies, so conceptual-understanding fits. The player needs to know that files alone are not an app that others can open, which is the expected knowledge.",
+      "flags": []
+    },
+    {
+      "position": 13,
+      "questionKey": "rAQqydasNdgx",
+      "sameConcept": true,
+      "reason": "Both objectives treat silent commit messages as a missing record and not as proof that the developers do not use AI at work. The question goes from an observation back to its likely cause, so diagnosis fits. The setup shows the survey result, so no recall is necessary, and the player must know that authors write commit messages and can omit the tool.",
+      "flags": []
+    },
+    {
+      "position": 14,
+      "questionKey": "+swkPyYVzUQe",
+      "sameConcept": true,
+      "reason": "Both objectives explain the missed file by information that sits in two places while a screen reader gives one place at a time. The four answers are causes of a symptom, so diagnosis fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup puts the chat ('changed one file') against the editor ('marks changes in two files'), and only 'speaks one view of the tool at a time' uses that contrast. The other answers are broad claims such as 'cannot read the code in an editor', which conflict with 'Both check each change before they accept it'. General reasoning is sufficient.",
+          "suggestedFix": "Replace the answer 'works only with the text of websites' with a believable cause that also concerns the chat and the editor, such as a setting that silences the change marks, and add the symptom that rules it out."
+        }
+      ]
+    },
+    {
+      "position": 16,
+      "questionKey": "RhvBQtfJhJZo",
+      "sameConcept": true,
+      "reason": "Both objectives send the remaining test time to the end of the game, which the first session did not reach. The reviewer states it more widely as behavior without a test. The player picks an action under a limit of ten minutes, so practical-application fits. The comparison by the model is a believable rival, so the player must judge which check finds a difference.",
+      "flags": []
+    },
+    {
+      "position": 18,
+      "questionKey": "CU1z/e2sJRxU",
+      "sameConcept": true,
+      "reason": "Both objectives separate a resource fault that needs many orders from wrong output that one purchase shows. The question asks for the limit of what a demo reveals, so conceptual-understanding fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup lists the steps 'searches for events on a date, selects a seat, pays and reads the confirmation page', and three answers name a wrong date, seat or fee in those steps. 'leaves its database connection open' is the only one without a visible result, so a player can eliminate the others without knowledge of connection limits.",
+          "suggestedFix": "Change one wrong answer to a technical fault inside the code that still stops a single purchase, such as an order function that never saves the order, so that the player must know what each fault does in one run."
+        }
+      ]
+    },
+    {
+      "position": 19,
+      "questionKey": "gre5Ro9XFwX5",
+      "sameConcept": true,
+      "reason": "Both objectives rest on an expected result that comes from a source other than the AI solution. The mentor chooses a rule for a stated case, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The question asks for the 'missing check of the results', and the marked rule is the only one with the word 'results'. The comments and the smaller parts clearly check nothing, so a player can match the words and does not need to know why output is not proof.",
+          "suggestedFix": "Ask 'Which rule most likely stops this?' without the words 'check of the results', so that the player must find the missing comparison from the setup."
+        }
+      ]
+    },
+    {
+      "position": 20,
+      "questionKey": "Hh755uEfbbO4",
+      "sameConcept": true,
+      "reason": "Both objectives ask for evidence of the check and reject confidence as a substitute. The player chooses a question to ask with time for one review, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup says that people were more confident 'whatever check they did', which already removes confidence as a signal. Only 'Which outputs did you compare with a known result?' asks about the check of these scripts. The other three ask about past experience, so general reasoning gives the answer.",
+          "suggestedFix": "Replace one question about experience with a question about a weak check of the present script, such as 'Did the script run to the end without an error?', so that the player must judge the strength of a check."
+        }
+      ]
+    },
+    {
+      "position": 22,
+      "questionKey": "CgIBaiRMQX8V",
+      "sameConcept": true,
+      "reason": "Both objectives separate a fault that raises an error from a logic fault that shows only against the intended behavior. The player finds where the error message stops being useful, so conceptual-understanding fits. The choice needs the knowledge that Python accepts the rounding and reports the other operations, which is the expected knowledge.",
+      "flags": []
+    },
+    {
+      "position": 23,
+      "questionKey": "fOsbdzVE1m63",
+      "sameConcept": true,
+      "reason": "Both objectives turn on who locates the fault, the student or the AI tool. The four rules test that, because only one of them makes the student trace the wrong value. The player chooses a rule for a class, so practical-application fits.",
+      "flags": []
+    },
+    {
+      "position": 24,
+      "questionKey": "l5FPUnsvA7qa",
+      "sameConcept": true,
+      "reason": "Both objectives say that the first version is only a part of the session, so a faster first version does not halve the total. The reviewer adds that repair requests are the large remaining part, which is the cause that the written diagnosis looks for. The answers are causes, so diagnosis fits.",
+      "flags": []
+    },
+    {
+      "position": 25,
+      "questionKey": "6sbVWvXvJS3z",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to see that a comparison with one prompt does not show how a tool revises an app in later rounds. The player finds the limit of a comparison, so conceptual-understanding fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The setup says that each tool \"returns one app\" and that the team then \"tries the three apps and picks the tool\". Only \"To change an app after a person tries it\" names a step after that point, so a player can match the sequence of events without knowledge of the iterative loop.",
+          "suggestedFix": "Remove \"after a person tries it\" from the correct answer, so that its words do not repeat the last step of the setup, and make one wrong answer a skill that also seems absent from the trial."
+        }
+      ]
+    },
+    {
+      "position": 27,
+      "questionKey": "EaCBVJl1QZca",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to separate jobs that depend on existing systems from a job that does not, and to pick that job first. The player chooses a job under a stated difficulty, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The setup names the difficulty, \"to connect the generated front end to existing systems\", and the words \"sample screens\" and \"an idea\" show a job with nothing behind it. The other jobs name live invoices, a form on the site and the open orders of today, so general reasoning is enough.",
+          "suggestedFix": "Replace one wrong answer with a job whose need for an existing system is less visible in its words, so that the player must know which pages need a connection."
+        }
+      ]
+    },
+    {
+      "position": 28,
+      "questionKey": "kv0fGAjN6SPR",
+      "sameConcept": true,
+      "reason": "The written objective separates satisfaction with speed from confidence in reliability, and the reviewer separates the same two things with the word trust. The player must find the measure that a survey result lacks for its conclusion, so evidence-interpretation fits.",
+      "flags": []
+    },
+    {
+      "position": 29,
+      "questionKey": "Mz4KbicOawzH",
+      "sameConcept": true,
+      "reason": "Both objectives say that an average share does not show that a typical session is near that share. The reviewer names the distribution as the missing number, which is how the question tests the written objective. The player judges what a shown average leaves open, so evidence-interpretation fits.",
+      "flags": []
+    },
+    {
+      "position": 32,
+      "questionKey": "G2h4KmVI4Pge",
+      "sameConcept": true,
+      "reason": "Both objectives go from a low first-try rate on dependent tasks to a plan with a check after each feature. The answers are plans of work, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The setup says that \"Each task built on the previous one\" and that the model solved \"about one in four tasks first time\". \"Test and repair each feature before it starts the next\" is the only plan that repairs anything between features, and it is also familiar good advice.",
+          "suggestedFix": "Give one wrong answer a repair step at a different point, such as a repair after each group of features, so that the player must use the failure rate and the dependence to choose."
+        }
+      ]
+    },
+    {
+      "position": 33,
+      "questionKey": "BkYHJ5pE6iQ8",
+      "sameConcept": true,
+      "reason": "Both objectives name the same two factors: a popular framework, and explicit routes instead of a file convention. The four answers are the combinations of these factors. The player says which condition gives the better test result, so prediction fits. The result guides a choice of framework, so it is not trivia.",
+      "flags": []
+    },
+    {
+      "position": 34,
+      "questionKey": "SKk+eTeO5bi8",
+      "sameConcept": true,
+      "reason": "Both objectives ask for a conclusion of the correct size: the team result limits the use of the general rank and does not prove that the rank is wrong. The player interprets two shown results, so evidence-interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The setup contrasts \"general coding tasks\" with tasks in \"the robot control framework\" of the team. The correct answer is the only one limited to \"this team\", and the others claim a change in model A, an incorrect benchmark or \"most coding work\". A player can pick the narrowest claim by general reasoning.",
+          "suggestedFix": "Limit one or two wrong answers to this team or this framework also, so that the narrow scope of the correct answer does not show it."
+        }
+      ]
+    },
+    {
+      "position": 35,
+      "questionKey": "FZxFr9bMHUzI",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to select a visual comparison because a page made from a screenshot fails through missing, distorted or misplaced elements. The question text asks for that check.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. \"Compare each visible element with the screenshot\" includes the text comparison, so it is the widest check, and the setup already names the screenshot as the source. General reasoning selects it.",
+          "suggestedFix": "Give the element check a visible cost or a narrower scope, such as the position and presence of the images and sections, so that it no longer contains the text check and the player must know which faults are common."
+        }
+      ]
+    },
+    {
+      "position": 36,
+      "questionKey": "F4Sh/vVYzJ5/",
+      "sameConcept": true,
+      "reason": "Both objectives are about intermediate values as the way to check a generated calculation. The written one adds the purpose, to find the wrong stage, and the question asks for that with \"where the calculation goes wrong\".",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The question asks \"where the calculation goes wrong\", and only \"Extra columns with the values between sales and bonus\" names something inside the calculation. The other outputs show only final bonuses or a description.",
+          "suggestedFix": "Replace one weak output, such as the chart, with one that also shows a part of the calculation but cannot locate the fault, such as the rule that the code used for each salesperson without its values."
+        }
+      ]
+    },
+    {
+      "position": 37,
+      "questionKey": "vt6yoQqEpmRL",
+      "sameConcept": true,
+      "reason": "Both objectives say that a clean automated accessibility report proves the presence of a description and not its quality. The question asks what the second report shows, which is an interpretation of a shown result.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked knowledge as necessary, but the answers give the key by logic. A description that helps customers, matches the image or suits a screen reader must first exist, so each wrong answer implies \"They exist in the code\". The setup also says that the model \"adds the descriptions\". The one modest claim shows itself.",
+          "suggestedFix": "Give the answers equal strength: ask which fault in the new descriptions the second report can still hide, or which check must follow it, so that the player must know what the checker cannot judge."
+        }
+      ]
+    },
+    {
+      "position": 38,
+      "questionKey": "1xOMmOMuSZa1",
+      "sameConcept": true,
+      "reason": "Both objectives replace a general warning with a concrete verification task for the reviewers. The case shows a visible contradiction that a warning did not prevent, so the text tests the written objective.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says that the statement disagreed with \"Its own table\", and the key \"pairs each statement with its numbers\". The key repeats the described fault as a task, so a player can match the two.",
+          "suggestedFix": "Make one wrong answer also aim at the contradiction, such as a second staff member who reads each report before approval, so that the player must know that a specific comparison works better than more general attention."
+        }
+      ]
+    },
+    {
+      "position": 39,
+      "questionKey": "cTDgtlbxJ/qV",
+      "sameConcept": true,
+      "reason": "The written objective separates the effect of fix requests from other differences between students, and the reviewer names the same skill as correlation against cause with random assignment. The player selects the comparison that decides a causal reading of a shown result, which fits evidence interpretation. The other three comparisons are plausible to a person who does not know why assignment by lot matters.",
+      "flags": []
+    },
+    {
+      "position": 40,
+      "questionKey": "wbVt+murHXkO",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to stop the prompt changes and trace one concrete case through the generated function. The four failed additions to the prompt put exactly that decision in the case.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The question asks what will \"show why the price is wrong\", and only \"Follow the price of one child ticket through the function\" looks at the function. The three others change the prompt or the model and can only give a new result.",
+          "suggestedFix": "Replace one prompt change with a step that also seems to give a reason, such as a request that the model explain why the child price is wrong, so that the player must prefer the observed values."
+        }
+      ]
+    },
+    {
+      "position": 41,
+      "questionKey": "V0fAL3azCs+g",
+      "sameConcept": true,
+      "reason": "The written objective says that repairs pull the builder back into programming concepts. The reviewer says that these repairs need an understanding of the app, which is a narrower statement of the same idea with stored data as the case. The player says what the repairs will demand next, so prediction fits. Better prompts, another model and a new generation are common expectations, so the key needs knowledge of how such repairs go.",
+      "flags": []
+    },
+    {
+      "position": 42,
+      "questionKey": "Xgl8a+HsssRs",
+      "sameConcept": true,
+      "reason": "Both objectives predict that beginners mostly make small local corrections to generated code. The question asks for the most frequent manual change under stated conditions, which is a prediction. It does not need a remembered number, and the design of the editor depends on the answer, so it is not research trivia.",
+      "flags": []
+    },
+    {
+      "position": 43,
+      "questionKey": "JyFSzgmhFCpo",
+      "sameConcept": true,
+      "reason": "The written objective selects a customization task as the test for novices, and the reviewer gives the reason for it: specific changes after the first generation are where such people fail. The player selects a trial task for a purchase decision, which is practical application. Setup steps without help and a site from the staff's own description are credible trials, so the player must know where novices get stuck.",
+      "flags": []
+    },
+    {
+      "position": 44,
+      "questionKey": "KaVvDfZqeZIp",
+      "sameConcept": true,
+      "reason": "Both objectives ask for a baseline comparison in the new tool to see if the accessibility request works there. The text tests this, because the player chooses between four checks.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The question asks if the sentence \"also reduces faults\", and only one answer has \"with and without the sentence\". General reasoning about a before and after comparison gives the answer, with no knowledge of accessibility or AI tools.",
+          "suggestedFix": "Make the wrong answers comparisons with a baseline too, each with a different confounder, such as other screens or a changed tool version, so that the player must judge which baseline is fair."
+        }
+      ]
+    },
+    {
+      "position": 46,
+      "questionKey": "9bCl+XUGb1wW",
+      "sameConcept": true,
+      "reason": "Both objectives say that a clean deployment does not prove that the code works, and both ask for a functional test before release. The wrong answer about a deployment without an error tests that directly.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The goal is to keep \"the failed tools away from the staff\", and only \"Try each tool on the task in its request before the release\" examines the tools before the staff get them. Common sense about a trial before release is sufficient.",
+          "suggestedFix": "Replace the weaker wrong answers with other checks before the release that look sufficient, such as a review of the deployment log, so that the player must know which check shows correct behavior."
+        }
+      ]
+    },
+    {
+      "position": 47,
+      "questionKey": "dkVbCkf86XWk",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to find evidence of contact with the generated code, and to separate it from evidence of use or of prompts.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup says that vibe coders \"differ in how closely they look at the generated code\", and only \"Which parts of it did you change by hand?\" is about work in the code. General reasoning removes the prompts, the model and the faults in use.",
+          "suggestedFix": "Remove the sentence \"Vibe coders differ in how closely they look at the generated code\", so that the player must bring the fact that the written objective expects."
+        }
+      ]
+    },
+    {
+      "position": 48,
+      "questionKey": "Hm+TsGwUBTTR",
+      "sameConcept": true,
+      "reason": "Both objectives say that an equal rate of AI use does not show equal technical work. The player shows it by the choice of the table on the purpose of the use.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The claim is about \"technical building\", and only \"The tasks that each group gave to AI\" says what the use was for. The tools, the hours and the prompts are all amounts or names, so a careful match of the claim to the tables gives the answer.",
+          "suggestedFix": "Give one wrong answer that also concerns the kind of work, such as the roles in each team, so that the player must decide which data tests use of AI for technical building."
+        }
+      ]
+    },
+    {
+      "position": 49,
+      "questionKey": "rDr48ZEBn8Db",
+      "sameConcept": true,
+      "reason": "Both objectives separate knowledge of how a language model works from general awareness of AI, and both connect the first one to better prompts.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup asks who will \"write good prompts\", and \"Why does one prompt give two different answers?\" is the only answer with the word \"prompt\". A player can match the word and not know that knowledge of the model goes with prompt quality.",
+          "suggestedFix": "Remove the word \"prompt\" from the correct answer, or use it in a wrong answer about general familiarity too."
+        }
+      ]
+    },
+    {
+      "position": 50,
+      "questionKey": "ZUqEO0m8ta/S",
+      "sameConcept": true,
+      "reason": "Both objectives diagnose a failure at the boundary between parts that work alone. The reviewer names the missing agreement on the data format, and the author names the missing communication that causes it. The player goes from the symptom to a cause, which fits a diagnosis.",
+      "flags": []
+    },
+    {
+      "position": 51,
+      "questionKey": "i5cFrCsw1id6",
+      "sameConcept": true,
+      "reason": "Both objectives expect a first version that works in part, although the model is strong on small tasks. The answers are four results of a stated run, so prediction fits, and the player needs an expectation of model reliability and no exact number.",
+      "flags": []
+    },
+    {
+      "position": 52,
+      "questionKey": "rVTPghmt/6yz",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the comparison that isolates the test rule from other differences between models. The setup shows a correlation and the player picks the comparison that decides, which fits evidence interpretation.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The question is about the effect of a rule, and only one answer has \"once with the rule and once without it\". A player who knows the general idea of a controlled comparison needs nothing about AI models or tests.",
+          "suggestedFix": "Give a wrong answer that also has runs with and without the rule but changes a second factor, such as the model, so that the player must see why model strength matters."
+        }
+      ]
+    },
+    {
+      "position": 53,
+      "questionKey": "JYKlzjUieyzp",
+      "sameConcept": true,
+      "reason": "Both objectives say that faults add up when a model extends its own code. The player judges a forecast over ten additions, so prediction fits, and the wrong answers are beliefs about models that a person can hold.",
+      "flags": []
+    },
+    {
+      "position": 54,
+      "questionKey": "Vlhn2KIVSP46",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to test a claim about AI in general with a stronger model. The reviewer adds that the request stays the same, which is a narrower statement of the same choice. The text tests it: the colleague used \"a free AI model\" and says \"AI cannot build this app\". The answers are actions, so practical-application fits, and the player must know that paid and free models differ in strength.",
+      "flags": []
+    },
+    {
+      "position": 55,
+      "questionKey": "iGKp42nnp3n/",
+      "sameConcept": true,
+      "reason": "Both objectives separate the faults that a build or compiler catches from wrong behavior that it accepts. The question asks for the limit of a clean build in a case, so conceptual-understanding fits. The player must know what a Kotlin build checks, and the setup does not tell it.",
+      "flags": []
+    },
+    {
+      "position": 56,
+      "questionKey": "VkJp9U0IOo7K",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to check an automated evaluator against human experts. The reviewer also names the trap, which is to take consistency for correctness. The player picks a comparison to run before the team relies on the number, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The question asks if the verdicts \"are correct\", and only one answer has a trusted source: \"experts who use the apps\". The other three compare the machine with itself, with another machine or with other apps, so general reasoning gives the answer.",
+          "suggestedFix": "Give the wrong answers a human element too, for example experts who read the reports of the evaluator and do not use the apps, so that the player must know that the reference has to be independent."
+        }
+      ]
+    },
+    {
+      "position": 58,
+      "questionKey": "9yfYRdVCoVaG",
+      "sameConcept": true,
+      "reason": "Both objectives trace a wrong result of a clean run to a valid command with a wrong value. The question goes from a symptom to its cause, so diagnosis fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The symptom is a wrong number, \"water freezes at 60 degrees Celsius\", and only one answer speaks of a \"wrong value for the water\". A player can match value to value and water to water, and the other answers name neither.",
+          "suggestedFix": "Remove \"for the water\" from the marked answer, and replace one wrong answer with a fault that also gives a wrong result but does not fit this symptom."
+        }
+      ]
+    },
+    {
+      "position": 59,
+      "questionKey": "srfD/kh5XRmd",
+      "sameConcept": true,
+      "reason": "Both objectives separate a gap in the prompt from a defect in the generated code. The text tests this: the prompt gives an average and an order, and says nothing about a missed test. The player assigns a fault to its source, so diagnosis fits. The player must know how code can drop a zero or sort numbers as text, so the text alone does not give the answer.",
+      "flags": []
+    },
+    {
+      "position": 60,
+      "questionKey": "rdDivY+AxwXQ",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to predict the effect of a faster model on the session length from the share of the time that the agent uses. The concept and the task are the same, and prediction fits. The results are opposite: the author expects a small fall, and the reviewer concluded from the same setup that the agent works for most of the time.",
+      "flags": [
+        {
+          "kind": "research-trivia",
+          "explanation": "The result depends on who uses most of the two hours, and the setup gives only \"two hours\" and \"12 messages\". These facts fit both \"the developer uses most of the time\" and \"the agent uses most of the time\". So the player must recall a measured share of session time, and the setup names no decision that depends on it. The missing fact is the main defect, and this kind is the nearest one.",
+          "suggestedFix": "Add facts to the setup that let the player infer the share, for example what the developer does between the messages (reads the changes, tests the feature), without a statement of who uses most of the time.",
+          "rule": "QQ030"
+        }
+      ]
+    },
+    {
+      "position": 61,
+      "questionKey": "qmSgyx1rhCfy",
+      "sameConcept": true,
+      "reason": "Both objectives say that a success rate that experts reached with reworded requests does not transfer to beginners. The setup shows a result and the player finds the fact that limits it, so evidence-interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup contrasts \"Researchers reworded each failed request\" with \"first-year students\", and only one answer is about people: \"The people who reworded the requests knew what a correct solution needs\". The other answers are about the assistant or the exercises, so a careful reader finds the answer from the contrast.",
+          "suggestedFix": "Replace one wrong answer with another fact about the researchers that matters less, for example that they had more time for each exercise, so that the player must know which skill a useful rewording needs."
+        }
+      ]
+    },
+    {
+      "position": 62,
+      "questionKey": "6Su5UiFOzvEG",
+      "sameConcept": true,
+      "reason": "Both objectives diagnose memory growth from a gradual slowdown that a restart removes. The author adds that functional tests did not show it, which the setup states and which does not change the task. The question asks for a cause, so diagnosis fits. The player must know what a restart clears and what a database keeps.",
+      "flags": []
+    },
+    {
+      "position": 63,
+      "questionKey": "IZmOFV8vOoLz",
+      "sameConcept": true,
+      "reason": "Both objectives ask for a check of the full path from the page to the database, because a running container does not prove a working app. The player chooses an action before a release, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The question asks if the app is \"ready for users\", and only \"Open an app page that reads from the database\" uses the app as a user does. The other answers repeat the status, repeat the build or read the files, so general reasoning is sufficient.",
+          "suggestedFix": "Replace one wrong answer with a request that reaches only a part of the app, for example a page with fixed text, so that the player must know which request covers the complete path."
+        }
+      ]
+    },
+    {
+      "position": 64,
+      "questionKey": "28iJX85zmnfi",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to compare the separate faults and not the totals. The author stresses the added problems, and the reviewer states the wider point that an equal count hides corrected and new faults. The answers are actions, but the player picks the comparison that decides what a shown result supports, so evidence-interpretation also fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The colleague says that \"the request changed nothing\", and only one answer compares \"the two versions\". The other answers look at one version, a new request or the opinion of the model, so a player can choose without the knowledge that a correction can add faults.",
+          "suggestedFix": "Make one wrong answer a comparison of the two versions that misses the point, for example a comparison of the number of serious faults in each version."
+        }
+      ]
+    },
+    {
+      "position": 65,
+      "questionKey": "F5VDbjJBW8RE",
+      "sameConcept": true,
+      "reason": "Both objectives put the person in charge of the instructions and let the model evaluate when an iterative build becomes worse. The reviewer states it as the person who holds the direction, which is a wider form of the same decision. The answers are changes to the process, so practical application fits.",
+      "flags": []
+    },
+    {
+      "position": 66,
+      "questionKey": "xZG4E6qvM03R",
+      "sameConcept": true,
+      "reason": "Both objectives say that an experienced developer makes the design decision and gives it to the agent. The reviewer adds that the change is small, which narrows the concept and does not replace it. The player says what a person with known experience most likely writes, so prediction is an acceptable type.",
+      "flags": []
+    },
+    {
+      "position": 67,
+      "questionKey": "TFW+ha7/Z823",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to replace a request for a whole app with a request for one small part. The four answers are next requests, so the player chooses an action, and the player must know that the size of the request is the problem and not its tone or its detail.",
+      "flags": []
+    },
+    {
+      "position": 68,
+      "questionKey": "zwC6D9dOg+jP",
+      "sameConcept": true,
+      "reason": "Both objectives separate a learner who judges their own plan from learners who leave that judgement to the assistant. The player shows where the idea of reflection applies, so conceptual understanding fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup says that the mentor looks for \"reflection on the learner's own work\", and only one message names a fault in that work: \"because my plan forgot the delivery cost\". The other three are commands to the assistant (\"Find the cause\", \"Write a better plan\", \"Compare your code with my plan\"). A player who knows nothing about work with an assistant can match the words.",
+          "suggestedFix": "Let one wrong message also name a cause, but a cause in the code of the assistant and not in the learner's plan, so that \"because\" and \"my plan\" do not identify the answer alone."
+        }
+      ]
+    },
+    {
+      "position": 69,
+      "questionKey": "QJrRh/l8wqAE",
+      "sameConcept": true,
+      "reason": "Both objectives say that a result from an established app is too optimistic for a build from an empty folder. The reviewer also gives the mechanism that the author expects as knowledge: the existing code supplies structure and decisions. The question goes from a changed condition to its result, so prediction fits, and no number from a study is necessary.",
+      "flags": []
+    },
+    {
+      "position": 70,
+      "questionKey": "sCE3VVXVgmyN",
+      "sameConcept": true,
+      "reason": "Both objectives ask for a trial that matches the real work in its repository and its requests. The reviewer's \"does not give the agent hints\" is the same condition as the author's \"same kind of request\". The player chooses one trial for a stated goal and one day, so practical application fits.",
+      "flags": []
+    },
+    {
+      "position": 71,
+      "questionKey": "9Cjkd1pvXXUb",
+      "sameConcept": true,
+      "reason": "Both objectives separate a game that runs to its end from a game that follows its rules. The player finds the fault that a run cannot show, which is a limit of an idea, so conceptual understanding fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup says \"Each match reaches its last move\". Three answers are faults that stop a match (\"crashes\", \"freezes\", \"runs out of memory\"), and only \"names the wrong winner\" lets it finish. A player can remove the three by general reasoning, without knowledge of what a script checks.",
+          "suggestedFix": "Replace one of the three faults that stop a match with a broken rule that the script can show, and state in the setup one thing that the script checks, so that the player must separate checked rules from unchecked rules."
+        }
+      ]
+    },
+    {
+      "position": 72,
+      "questionKey": "epUFMOUrSmKD",
+      "sameConcept": true,
+      "reason": "The author names completed tasks as the measure, and the reviewer names a measure of required behavior in place of a proxy. These are one concept. The player chooses a count for a decision of the team, so practical application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup asks for the model that \"delivers working apps\" that it writes \"from a description\", and the answer \"Apps that complete the described tasks on a phone\" says the same in other words. The other counts are visibly weaker substitutes, so general reasoning gives the answer without knowledge of builds or tests.",
+          "suggestedFix": "Remove the echo of \"description\" and \"working\" between the setup and the correct answer, and give one wrong answer a stronger substitute, such as tests that a person wrote for single functions."
+        }
+      ]
+    },
+    {
+      "position": 73,
+      "questionKey": "unvhi/RmPZRE",
+      "sameConcept": true,
+      "reason": "Both objectives move the check before a commit from the word of the assistant to a person who observes the change. The player must read the habit from three messages and then choose a rule, so practical application fits, and the logs do not state the habit in words.",
+      "flags": []
+    },
+    {
+      "position": 74,
+      "questionKey": "xtJLPz0RPwbL",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to trace an inflated total to repeated customers in the lookup list, with the growth from 5,000 to 7,000 rows as the evidence. The question text asks for exactly that cause. The answers are causes, so diagnosis fits.",
+      "flags": []
+    },
+    {
+      "position": 75,
+      "questionKey": "m/VwqI5+dWix",
+      "sameConcept": true,
+      "reason": "Both objectives say that two unread scripts are separated by inputs on which their outputs differ, and that unusual inputs are the place to look. The answers are next steps, so practical application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup says that both scripts \"give the same correct output\" and the question asks which one to prefer. Only one answer says \"until the outputs differ\", so general reasoning about a choice between equal things selects it. \"Many more rows like the first ten\" announces its own weakness.",
+          "suggestedFix": "Remove \"until the outputs differ\" from the marked answer and \"like the first ten\" from the wrong one, so that the player must know which rows can separate the scripts."
+        }
+      ]
+    },
+    {
+      "position": 76,
+      "questionKey": "NgXHlin0J2QU",
+      "sameConcept": true,
+      "reason": "The written objective and the inferred one both ask for a trial with known defects that shows how many an agent misses. The question about the worth of \"no bugs found\" tests that. The player picks a trial, so practical application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked it as answerable without knowledge. \"Apps with bugs you know, and count the ones it finds\" is the only answer with a known truth to compare against, so general reasoning about a check of any detector gives it.",
+          "suggestedFix": "Give one wrong answer a reference too, such as a person who confirms each bug that the agent reports, so that the player must separate missed bugs from false reports."
+        }
+      ]
+    },
+    {
+      "position": 77,
+      "questionKey": "C90fI5hPFBv7",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the trial that isolates the effect on repair time. The written one names the rivals as practice and perceived help, and the inferred one names them as before-and-after, self-estimates and ratings, which are the same three wrong answers. The player chooses a trial, so practical application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup says \"make repairs faster\" and \"They can time each repair\", which removes the answers that \"estimate the time\" and \"rate how clear each is\". The marked answer is then visible as the controlled trial through \"the same programs, and chance decides\", a general rule of experiments.",
+          "suggestedFix": "Make the wrong trials measure repair time also, for example a timed trial in which students choose if they get explanations, so that the player must find the confounding factor."
+        }
+      ]
+    },
+    {
+      "position": 78,
+      "questionKey": "/e2Kz9ExeVSj",
+      "sameConcept": true,
+      "reason": "Both objectives explain the ignored format by an agreement that stayed in an earlier session. The reviewer adds the remedy of a written record, which is a wider statement of the same concept. The question asks for the reason, so diagnosis fits, and the player must know that a new session does not receive old chats.",
+      "flags": []
+    },
+    {
+      "position": 79,
+      "questionKey": "O6l8hY8isPaV",
+      "sameConcept": true,
+      "reason": "Both objectives rest on the point that a first-attempt score and a score after feedback do not compare the models. The question tests it through the missing number that makes the conditions equal. The setup shows the results and the player says what is missing, so evidence interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup states the difference in plain words: \"at the first attempt\" against \"with feedback from its engineers after each failure\". Only the marked answer repeats the word \"feedback\", so a player who matches the conditions finds it without knowledge of how models correct code.",
+          "suggestedFix": "Mention feedback in one wrong answer also, such as the number of feedback rounds that the vendor model used, so that the repeated word does not select the answer."
+        }
+      ]
+    },
+    {
+      "position": 80,
+      "questionKey": "HFeqJIMFmCMD",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the habit that exposes a gap in the player's own understanding during the build, and both name self-explanation as that habit. The answers are habits to adopt, so practical application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The question asks what \"shows you in time that you do not understand a change\", and only one answer has the player show understanding: \"Explain each change in your own words before you accept it\". The others are work of the tests or of the assistant, so the wording alone gives the answer.",
+          "suggestedFix": "Make a wrong answer an activity of the player that feels like understanding, such as to read each changed line before acceptance, so that the player must know why an explanation tests more than a read."
+        }
+      ]
+    },
+    {
+      "position": 81,
+      "questionKey": "faLREmcK4fmM",
+      "sameConcept": true,
+      "reason": "The written objective wants long work to finish \"without an open page\", and the reviewer names the same move as a background job outside the web request. The player selects a requirement for a stated case, so practical application fits. The choice needs knowledge of how a request and a server job behave after the page closes.",
+      "flags": []
+    },
+    {
+      "position": 82,
+      "questionKey": "B2DR64XkmGpD",
+      "sameConcept": true,
+      "reason": "Both objectives concern what a screen reader announces when an element has neither a role nor a name. The reviewer lists the sources of each, which is the mechanism behind the written prediction. The player states a result from given markup, so prediction fits, and the class \"search\" and the click handler mislead a player who does not know the mechanism.",
+      "flags": []
+    },
+    {
+      "position": 83,
+      "questionKey": "ni/HR9pTtyMi",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to separate two factors that changed together, the writer and the scorer, with a comparison that changes only the writer. The question \"Which comparison tests the conclusion of the teammate?\" asks for exactly that.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup names both jobs and says who does each one in both trials. A player with no software experience can find the answer by logic: \"Trial 1, against a trial where the AI does both jobs\" is the one pair where only the writer differs.",
+          "suggestedFix": "Do not list the two jobs as a pair in the setup (\"Each round has two jobs\"). Mention the scorer only as a detail of each trial, so that the player must notice the second factor."
+        }
+      ]
+    },
+    {
+      "position": 84,
+      "questionKey": "T3ftlYYF81I8",
+      "sameConcept": true,
+      "reason": "The written objective wants a change that removes the need to connect several views with a screen reader. The reviewer names the same problem, scattered output that a screen reader presents in sequence, and the same remedy, one combined text.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup lists the three places (\"a chat panel, edits several files and prints test results in a terminal\") and explains that a screen reader \"reads the screen aloud\". The answer that puts \"each edit with its reason and test result in one text\" repeats the three parts and joins them, so general reasoning finds it.",
+          "suggestedFix": "Replace a weak wrong answer, such as the sound for each changed view, with a plausible accessibility change that keeps the views separate, for example shortcuts that jump between them."
+        }
+      ]
+    },
+    {
+      "position": 85,
+      "questionKey": "POpELoLoZ00S",
+      "sameConcept": true,
+      "reason": "Both statements are about a third factor, experience, that explains the plans and the success, so that a forced plan has weak support. The question asks which fact weakens the expectation of the teacher, which is the same task.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "General reasoning about cause and correlation is sufficient. Only \"Students with more programming experience also planned more\" gives another reason for the success, and nothing about AI coding assistants helps the player to choose.",
+          "suggestedFix": "Give one wrong answer a second trait of the planners that does not explain success, so that the player must know what drives results with an assistant. If general reasoning about evidence is the intended skill, say so in the required knowledge, which now lists only what a prompt is."
+        }
+      ]
+    },
+    {
+      "position": 86,
+      "questionKey": "QTxLRqmJIjra",
+      "sameConcept": true,
+      "reason": "The written objective traces one fault in several features to the first version below them. The reviewer calls this a shared source, which is the wider name of the same diagnosis. The player goes from the same ten wrong bookings to a cause, so the diagnosis type fits, and the player needs to know that features read common stored data.",
+      "flags": []
+    },
+    {
+      "position": 87,
+      "questionKey": "ffgTzO5UJS4X",
+      "sameConcept": true,
+      "reason": "Data that lives only in one browser and never reaches a server is the concept in both objectives. The question asks for the cause of the empty list, so it is a diagnosis. The player must know that a browser can keep data through a reload, which the setup does not say.",
+      "flags": []
+    },
+    {
+      "position": 88,
+      "questionKey": "bsU8RQRjZ8FN",
+      "sameConcept": true,
+      "reason": "Both objectives separate the faults that a compiler stops from the missing behavior that a successful build hides. The four answers are faults on the two sides of that limit, so the type is conceptual understanding. The player needs to know what a Kotlin build checks, and the setup does not explain it.",
+      "flags": []
+    },
+    {
+      "position": 89,
+      "questionKey": "CX2RjFJSO/JJ",
+      "sameConcept": true,
+      "reason": "The written objective separates a fault that the AI can compare with the request from a choice that the request left open. The reviewer states the same limit of a self-check. The question asks where the check stops, which is conceptual understanding, and the player must know that the AI has only the request and the code to compare.",
+      "flags": []
+    },
+    {
+      "position": 90,
+      "questionKey": "HpApBpmSLOkT",
+      "sameConcept": true,
+      "reason": "Both objectives prefer a check from a source outside the assistant to the claims and tests of the assistant itself. The paid totals of old invoices are that source. The player selects a check for a case with a stated goal, so practical application fits, although the question words it as evidence. The player must know that tests by the same assistant can share its mistake and that a type checker does not examine amounts.",
+      "flags": []
+    },
+    {
+      "position": 91,
+      "questionKey": "nQbIbj51TULd",
+      "sameConcept": true,
+      "reason": "An input that makes two unreadable queries give different results is the written concept. The reviewer describes the same input as a small case with a known result that the test data lacks. The answers are next steps, so practical application fits. The player must know that a query can list a customer one time for each order, which the setup does not say.",
+      "flags": []
+    },
+    {
+      "position": 92,
+      "questionKey": "/hxLngFha0gy",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to separate a fault that gives no exception and no failed request from faults that a server log records. The reviewer adds the consequence that an empty log does not prove a working app, which is a wider statement of the same concept. The question asks where the log stops, so conceptual-understanding fits. The player must know which faults reach the server.",
+      "flags": []
+    },
+    {
+      "position": 93,
+      "questionKey": "6OUKMFnemjPv",
+      "sameConcept": true,
+      "reason": "Both objectives explain the rise from 50 to 80 percent by the departure of unhappy users and not by better replies. The setup shows a result and a claim that goes past it, and the player picks the number that tests the claim, so evidence-interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup says that the survey \"goes to the people who used ChatGPT that week\", and only one answer, \"The number of week-one users in the week-eight survey\", is about who answers. The other three are about prompts and reply time, so general reasoning finds the answer.",
+          "suggestedFix": "Replace one usage answer with a number that is also about the survey group but does not show who left, such as the total number of answers in both weeks."
+        }
+      ]
+    },
+    {
+      "position": 94,
+      "questionKey": "kKetFB+S3VLI",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to change the kind of help after clearer explanations did not shorten the repair. The reviewer states the principle and the author states the decision. The answers are actions toward a stated goal, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup shows clarity of 5 and 9 with \"about 12 minutes with either one\". Three answers keep the explanations of the error, and only \"Hints that point to the repair and not to the error\" changes the help and repeats the goal word \"repair\". A player can choose it by elimination.",
+          "suggestedFix": "Remove \"and not to the error\" from the hints answer, and let one wrong answer also change the kind of help without a link to the repair step."
+        }
+      ]
+    },
+    {
+      "position": 95,
+      "questionKey": "001VbVM0vvvR",
+      "sameConcept": true,
+      "reason": "Both objectives describe a rule that follows likes and so removes the style that serves repair speed better. The player goes from a stated rule forward to its result, so prediction fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup ends with \"The goal of the course is faster repairs\", the question asks for the risk \"for this goal\", and only one answer has the words \"faster repairs\". A player can match the goal with the answer and needs no knowledge of proxy measures.",
+          "suggestedFix": "Give the wrong answers an effect on repair time too, so that the match of the words \"faster repairs\" does not select the answer."
+        }
+      ]
+    },
+    {
+      "position": 96,
+      "questionKey": "cSwBvEb+U1/q",
+      "sameConcept": true,
+      "reason": "Both objectives ask for a third factor that gives the same link between fix requests and code that runs. The reviewer also names the rejection of the factor that the data controls for, which is a part of the same task. The player judges what a shown correlation supports, so evidence-interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup rules out one answer with \"students with little and with much prior knowledge\". Two others reverse the pattern with \"stop asking and finish early\" and \"ask less often and succeed more often\". Careful logic on the text leaves only the students who work longer.",
+          "suggestedFix": "Change one of the two reversed answers so that it keeps the direction of the pattern but does not explain it, for example a factor that raises the requests and leaves the success unchanged."
+        }
+      ]
+    },
+    {
+      "position": 97,
+      "questionKey": "pJ4OWjo7k/rT",
+      "sameConcept": true,
+      "reason": "Both objectives draw the line between changes that prompts can make to an app and the hosting and long-term operation that need technical skill. The player finds where vibe coding by a non-programmer stops, so conceptual-understanding fits. The player must know that \"online for the school all year\" means a host, updates and repairs, which the text does not say.",
+      "flags": []
+    },
+    {
+      "position": 98,
+      "questionKey": "KvDzmWHu3js1",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the diagnosis of a missing shared backend from data that follows the device. The answers are causes, and the demo on one laptop and the split between phones separate them, so diagnosis fits. The player needs to know that a browser can store data on one device, as the author expects.",
+      "flags": []
+    },
+    {
+      "position": 99,
+      "questionKey": "WeOlbjA+PDeQ",
+      "sameConcept": true,
+      "reason": "The author asks which job after a front-end prototype exceeds its plan, and the reviewer names the reason, that quick screens do not predict the effort of integration. This is one concept, and the reviewer states it with more detail. The player says what will happen to a plan, so prediction fits. The setup does not say that integration is slow, so the player must bring that knowledge.",
+      "flags": []
+    },
+    {
+      "position": 100,
+      "questionKey": "vI0sfkjwrrZ8",
+      "sameConcept": true,
+      "reason": "Both objectives ask for a trial task that reaches the part where novices fail, which is the later change of a generated site. The player chooses one action with time for one task, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup says that all owners completed the start wizard and that they \"will run their sites alone\". Two answers say \"Use the wizard\" again and one only reads the site, so \"Move the contact button\" is the only task that changes the site. General reasoning about untested work selects it.",
+          "suggestedFix": "Replace one of the two wizard answers with another owner task on the finished site that the tool guides, so that the player must know which later work has no guide."
+        }
+      ]
+    }
+  ]
+}

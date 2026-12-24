@@ -1,0 +1,97 @@
+{
+  "questionKey": "YZgLHYd74Sm0",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Six AI models that write infrastructure templates for 150 cloud setups.",
+      "inEvidence": "Six LLMs on 153 cloud scenarios in DPIaC-Eval.",
+      "standing": "match",
+      "explanation": "The trial of the team copies the evaluation in kind and in size.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One deployment attempt for each template, with no repair.",
+      "inEvidence": "Deployable templates \"on the first attempt\".",
+      "standing": "match",
+      "explanation": "The setup keeps the first-attempt condition, which the rate of about 30 percent needs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The trial measured working deployments, so a statement about time against handwritten templates goes further.",
+      "inEvidence": "The rate of deployable templates. No time and no handwritten templates appear.",
+      "standing": "match",
+      "explanation": "The correct answer is the statement that the measure does not cover, and the claim confirms that only deployability was scored.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Most first deployments failed, also with the best model.",
+      "inEvidence": "20.8 to 30.2 percent success on the first attempt.",
+      "standing": "match",
+      "explanation": "With 30 percent as the best result, each model failed more often than it worked. The wrong answers thus stay inside the results.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The answers speak of \"these six models\" and of a first deployment.",
+      "inEvidence": "A 2025 evaluation; seven later models resolved 52.9 to 75 percent of other deployment tasks.",
+      "standing": "match",
+      "explanation": "The question limits itself to the models of the trial, so the better later results do not conflict with it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question asks which statement exceeds the trial results.",
+      "inEvidence": "Moderate grade, with exact rates.",
+      "standing": "match",
+      "explanation": "The question teaches caution about a claim without data and does not say that the time statement is false.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "\"DPIaC-Eval with 153 cloud scenarios in 2025, and FDE-Bench with 136 Docker, Compose and Kubernetes tasks in 2026\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No reason for the failed deployments is given.",
+      "inEvidence": "Success rates of models.",
+      "severity": "none",
+      "explanation": "The question sorts statements by their support and names no cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The results are those of the own trial of the team.",
+      "inEvidence": "Rates over the scenarios of a benchmark.",
+      "severity": "none",
+      "explanation": "The statements about the team rest on the data in the setup and not on a rate from elsewhere.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"failed more often than it worked\"",
+      "inEvidence": "At most 30.2 percent worked.",
+      "severity": "none",
+      "explanation": "The failures are stated as a majority and not as what always happens.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No single failed template is explained.",
+      "inEvidence": "Service readiness was the largest failure stage in the later benchmark.",
+      "severity": "none",
+      "explanation": "The question does not use that stage or a score to explain one deployment.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"these six models\"",
+      "inEvidence": "Six LLMs in one evaluation.",
+      "severity": "none",
+      "explanation": "The correct answer warns against a statement beyond the data, and no option speaks of all AI models.",
+      "suggestedFix": ""
+    }
+  ]
+}

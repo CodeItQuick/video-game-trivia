@@ -1,0 +1,97 @@
+{
+  "questionKey": "d5FYMD3G7phy",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A coding agent that builds several backends from API descriptions",
+      "inEvidence": "Agent-built backends in 80 greenfield and 20 feature tasks across eight web frameworks",
+      "standing": "match",
+      "explanation": "New backends built by an agent are the greenfield tasks of the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "First only API descriptions, then the added rules: code layers, PostgreSQL and an object-relational mapper",
+      "inEvidence": "Structural requirements accumulate from baseline to fully specified tasks",
+      "standing": "match",
+      "explanation": "The step from no rules to three structural rules is an example of requirements that accumulate.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of API tests that pass",
+      "inEvidence": "Assertion pass rates",
+      "standing": "match",
+      "explanation": "Both are pass rates of checks on the built backend, and the setup keeps the same kind of tests.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The rate goes below 90 percent, with more faults in data access",
+      "inEvidence": "Pass rates fell 27.28 points on average, with data-layer defects the leading cause",
+      "standing": "match",
+      "explanation": "The fall and the named reason are both in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No framework and no model tier is named",
+      "inEvidence": "Mid-tier models did well on minimal frameworks such as Flask and worse on convention-heavy ones such as Django",
+      "standing": "match",
+      "explanation": "The framework changes the pass rate, but the claim reports the fall as an average over eight frameworks. The answer gives only the direction, so the limit does not change it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Which pass rate do you expect",
+      "inEvidence": "Moderate grade, average fall of 27.28 points",
+      "standing": "match",
+      "explanation": "The question asks for an expectation and gives no exact size, which fits an average from one study.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "\"80 greenfield and 20 feature tasks across eight web frameworks\" and \"assertion pass rates fell 27.28 points on average from baseline to fully specified tasks\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Below 90 percent, because the agent makes more faults in data access",
+      "inEvidence": "The study compared baseline with fully specified tasks and names data-layer defects as the leading cause",
+      "severity": "none",
+      "explanation": "The task specification was varied on purpose, and the claim itself uses the words \"leading cause\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "An expected rate over several backends",
+      "inEvidence": "An average over many tasks",
+      "severity": "none",
+      "explanation": "The question asks what to expect for a set of backends, not what is certain for one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"do you expect\"",
+      "inEvidence": "An average fall",
+      "severity": "none",
+      "explanation": "The word \"expect\" keeps the result a prediction.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "More data access faults as the reason for the expected fall",
+      "inEvidence": "Data-layer defects lead across the tasks",
+      "severity": "none",
+      "explanation": "The question predicts an aggregate rate. It does not explain a failure that one system had on one task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A coding agent with unnamed model and framework",
+      "inEvidence": "Agents across eight web frameworks in 2026",
+      "severity": "none",
+      "explanation": "The finding already covers several frameworks, and the scenario stays with backends built by an agent.",
+      "suggestedFix": ""
+    }
+  ]
+}

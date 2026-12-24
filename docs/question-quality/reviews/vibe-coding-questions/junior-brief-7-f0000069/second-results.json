@@ -1,0 +1,39 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "results": [
+    {
+      "position": 69,
+      "questionKey": "n0ORtP/+efMH",
+      "status": "cleared",
+      "conflicts": [
+        "a review states a factual defect"
+      ],
+      "first": {
+        "selectedAnswer": "A",
+        "selectedSlot": "c",
+        "agreesWithKey": true,
+        "verdict": "keep",
+        "inferredObjective": "The player knows that a success rate from feature work in a sound codebase does not transfer to the construction of a whole system, which goes worse.",
+        "contextFailures": [],
+        "missingFacts": []
+      },
+      "second": {
+        "selectedAnswer": "A",
+        "selectedSlot": "c",
+        "agreesWithKey": true,
+        "verdict": "keep",
+        "inferredObjective": "The player knows that a success rate for features in an existing, tested codebase does not transfer to a whole app built from zero, where the model does worse.",
+        "contextFailures": [],
+        "missingFacts": []
+      },
+      "investigation": {
+        "questionKey": "n0ORtP/+efMH",
+        "cause": "odd-review",
+        "sameObjective": true,
+        "explanation": "The first review calls the key too general, because a small new project is often easy for a model. The setup states the case: \"build the whole shop app again from an empty folder\". The claim compares the same application, extended from a stable reference or built from zero, so the key holds for that case. Both reviewers chose the key, and the evidence review passed it.",
+        "fix": ""
+      }
+    }
+  ]
+}

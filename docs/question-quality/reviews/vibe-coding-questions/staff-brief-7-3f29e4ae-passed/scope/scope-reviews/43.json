@@ -1,0 +1,100 @@
+{
+  "questionKey": "SVQUdwyuwtLb",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "\"How people really build apps from prompts\", shown to office staff.",
+      "inEvidence": "Vibe coding in practice, from 47 sources and recorded sessions.",
+      "standing": "match",
+      "explanation": "The statement is about people who build from prompts, which is the practice that the review describes. The office staff are only the audience that repeats it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A person builds a small app from prompts. The plan has one long prompt and one generation.",
+      "inEvidence": "Practice is a loop, \"not a single prompt\".",
+      "standing": "match",
+      "explanation": "The plan is the single-prompt picture that the claim rejects, so the finding applies to it directly.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Closeness of the plan to real practice.",
+      "inEvidence": "A description of how the work proceeds: \"generation, evaluation and revision\".",
+      "standing": "match",
+      "explanation": "The question asks what practice looks like and not which method gives a better app. The claim describes exactly this.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Less time for the first prompt, more for try-outs and changed requests.",
+      "inEvidence": "Evaluation and revision follow each generation.",
+      "standing": "match",
+      "explanation": "Try-outs are the evaluation and changed requests are the revision. The option with more versions has no revision, so the evidence does not support it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No shares of time and no quality result are given.",
+      "inEvidence": "Sources to October 2025 and two qualitative studies, with no time shares.",
+      "standing": "match",
+      "explanation": "The answer moves time to the loop without a figure, so it needs no fact that the boundary lacks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which change brings the workshop plan closest to real practice?\"",
+      "inEvidence": "Moderate grade, with a review and two studies that agree.",
+      "standing": "match",
+      "explanation": "\"Closest\" compares four plans and does not say that all people work in this way.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A multivocal review of 47 sources to October 2025 and two 2025 qualitative studies of recorded sessions\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The change makes the plan resemble practice. No effect on the apps or the staff is stated.",
+      "inEvidence": "A description of the process.",
+      "severity": "none",
+      "explanation": "Resemblance is a comparison with a description, so it needs no causal evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"How people really build apps\" as a general practice.",
+      "inEvidence": "A general pattern over sources and sessions.",
+      "severity": "none",
+      "explanation": "The question does not say how one participant will work.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Real practice contains try-outs and changed requests.",
+      "inEvidence": "\"Vibe coding in practice is an iterative loop\".",
+      "severity": "none",
+      "explanation": "The claim itself states the pattern in general words, and the question adds no \"always\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed app or system is part of the setup.",
+      "inEvidence": "No benchmark is part of the claim.",
+      "severity": "none",
+      "explanation": "The question changes a schedule and explains no failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "People who build apps from prompts, with no tool named.",
+      "inEvidence": "47 sources and two studies on vibe coding, not one tool.",
+      "severity": "none",
+      "explanation": "The evidence covers the practice across sources, and the question speaks of the same practice.",
+      "suggestedFix": ""
+    }
+  ]
+}

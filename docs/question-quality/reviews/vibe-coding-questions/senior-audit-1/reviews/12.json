@@ -1,0 +1,34 @@
+{
+  "questionKey": "TxTzgCOlIdZu",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Students were tested on broad AI literacy and on knowledge of how language models work. Which test score went together with better prompts?",
+  "inferredObjective": "The player knows whether an understanding of the mechanism of a language model, or broad AI literacy, goes with better prompts.",
+  "givenInformation": ["The participants are students.", "Two things were measured: general AI literacy and knowledge of how language models work.", "Prompt quality was the outcome."],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "Knowledge of context, tokens and missing memory bears directly on what a prompt must contain, and general literacy is broader and less related to the task.",
+  "confidence": 0.62,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Specific knowledge transfers to the skill of prompt writing better than broad knowledge does.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The prompt score rewards things that model knowledge helps with, such as context and constraints, and not general clarity.", "kind": "missing", "changesAnswer": true, "resolvedBy": "How the researchers scored prompt quality and what task the prompts were for." }
+  ],
+  "otherReadings": [
+    { "reading": "\"Predicted\" means a correlation of each score alone, not an effect that remains after the other score is controlled. Then both scores can predict.", "answer": "A", "removedByText": false, "resolvedBy": "A statement that the two scores were compared in one model." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The two kinds of knowledge overlap, so students who score high on one score high on the other, and both go with better prompts.", "assumptions": ["Each score was tested alone and the two correlate strongly."], "contradictsScenario": false, "standing": "edge-case", "reason": "Equal strength of two different measures is an unusual result, and nothing in the text suggests it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Prompt writing is a practical skill, and a knowledge test often fails to predict a skill.", "assumptions": ["Practice or writing ability outweighs both kinds of knowledge."], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs a null result for both measures, and \"Which of the two\" suggests that one of them mattered.", "resolvedBy": "" },
+    { "answer": "C", "argument": "General literacy includes critical use and evaluation of AI, which are the habits that shape a good request. Knowledge of the internals does not teach a person to write clearly.", "assumptions": ["The prompt score rewards clear goals and critical use."], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds if the unseen scoring favors general use skills, which the text does not suggest.", "resolvedBy": "How prompt quality was scored." },
+    { "answer": "D", "argument": "A student who knows that the model sees only its context supplies the necessary context, examples and constraints.", "assumptions": ["The prompt score rewards context and constraints."], "contradictsScenario": false, "standing": "defensible", "reason": "It has the most direct mechanism from the measured knowledge to the prompt text.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "setup", "category": "sufficient-information", "severity": "major", "explanation": "The setup does not say what \"prompt quality\" measured or what the prompts were for. A score for clear goals favors \"General literacy\", and a score for supplied context favors \"Model knowledge\", so the player must guess the measure.", "recommendation": "Add to the setup what the prompts were scored on, for example the context and constraints that they gave the model." },
+    { "part": "question", "category": "sufficient-information", "severity": "major", "explanation": "\"Predicted\" does not say if each score was tested alone or together with the other. When each is tested alone, two overlapping measures can both predict, which supports \"Both equally\".", "recommendation": "Ask which of the two predicted prompt quality better when both were compared." }
+  ],
+  "verdict": "reword"
+}

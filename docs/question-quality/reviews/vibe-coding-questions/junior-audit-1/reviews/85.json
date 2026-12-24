@@ -1,0 +1,31 @@
+{
+  "questionKey": "KRLHK+addKoO",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Eighth-grade students with strong computational thinking used an AI helper in their own way. What did they use it for?",
+  "inferredObjective": "The player knows that stronger learners use AI to understand code and not to replace their own work.",
+  "givenInformation": ["The study took place in a classroom with grade eight students.", "Strong computational thinkers used the AI helper differently."],
+  "explanationOnly": ["The year 2026", "The school grade"],
+  "selectedAnswer": "C",
+  "selectedReason": "Strong thinkers are the group that uses help to learn. The other three answers describe ways to avoid work, which fit weak learners.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "\"Differently\" compares the strong thinkers with their classmates who had weaker computational thinking.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A capable student can feel no need for a plan and let the helper propose the structure.", "assumptions": ["Strong students are overconfident"], "contradictsScenario": false, "standing": "wrong", "reason": "Computational thinking includes breaking a problem into parts, which is a form of planning.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Any student can take the quick route when the task looks easy.", "assumptions": ["The task bored the strong students"], "contradictsScenario": false, "standing": "wrong", "reason": "Copying is the behavior of students who cannot solve the task, not what sets strong ones apart.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Students who reason well ask why code works, and use the replies to extend their own solution.", "assumptions": ["The helper can explain code"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only purpose that fits a strong reasoner.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A confident student can trust the helper and not test the result.", "assumptions": ["Confidence reduces checks"], "contradictsScenario": false, "standing": "wrong", "reason": "Skipping a check is not a purpose for a helper, and it does not fit strong reasoning.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["leaned on an AI helper differently"],
+  "answerShownByForm": "C",
+  "findings": [
+    { "part": "answers", "category": "guess-resistance", "severity": "major", "explanation": "\"Avoiding plans\", \"Copying answers\" and \"Skipping tests\" are bad habits, and \"Understanding code\" is the only good one. The tone alone shows the marked answer.", "recommendation": "Give all four answers a neutral or positive tone." },
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "At most \"Copying answers\" is a use that a player can expect of a student. \"Avoiding plans\" and \"Skipping tests\" are not purposes that \"strong thinkers\" give a helper.", "recommendation": "Replace the bad habits with legitimate uses, such as writing the first draft or fixing syntax errors." }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,46 @@
+{
+  "questionKey": "dbvsFAyC+uds",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A model writes every screen of a new Android app, and the uncorrected first output must be as accessible as possible. Does Compose, XML or neither give the better result?",
+  "inferredObjective": "The player knows that the choice of the UI toolkit changes the accessibility of generated screens, and that Compose gives the better first output.",
+  "givenInformation": [
+    "An AI model generates all screens of a new Android app",
+    "The accessibility of the first version, before correction, is the criterion",
+    "The options are Jetpack Compose, which is newer, and XML layouts, which are older",
+    "The team knows both equally well"
+  ],
+  "explanationOnly": [
+    "The study that compared generated Compose and XML screens",
+    "The Compose parts that help: the contentDescription parameter without a default on Icon and Image, and minimum touch sizes in Material components"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Compose makes the author state a content description for an icon or image, and Material components set touch sizes and semantics by default. A generated first version thus has fewer faults than XML, where an omitted attribute only gives a lint warning.",
+  "confidence": 0.74,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The defaults and required parameters of Compose remove faults that models leave in XML.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The model writes both toolkits well enough to give working screens.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The accessibility of the first version decides the choice.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A prompt that asks for labels, contrast and touch sizes improves the output in each toolkit, so the prompt matters more than the toolkit.", "assumptions": ["The prompt removes the difference between the toolkits"], "contradictsScenario": false, "standing": "wrong", "reason": "The team can use the same good prompt with each toolkit, and the defaults of the toolkit still differ.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The API asks for a description at each icon and image, and standard components bring roles and touch sizes. The model gets part of the accessibility without a request.", "assumptions": ["The model uses the standard Material components"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that agrees with the known differences between the two toolkits.", "resolvedBy": "" },
+    { "answer": "C", "argument": "XML has a much longer history of public code, so models know its patterns best.", "assumptions": ["More examples give more accessible output"], "contradictsScenario": false, "standing": "wrong", "reason": "Much old XML code lacks content descriptions, so more examples also teach the faults.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Models give low contrast, vague labels and poor grouping in each UI technology, because the faults come from training data and not from the toolkit.", "assumptions": ["The shared faults outweigh the defaults of the toolkit"], "contradictsScenario": false, "standing": "wrong", "reason": "Some faults are shared, but missing descriptions and small touch targets depend on the toolkit, so the totals differ.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "Answers A, C and D each give a cause: the prompt, the training examples, the repeated faults. Answer B says only 'because models generate more accessible screens with it', which repeats the criterion of the setup and gives no cause.",
+      "recommendation": "Give the cause in answer B, for example that its standard components and required parameters supply accessibility data."
+    }
+  ],
+  "verdict": "keep"
+}

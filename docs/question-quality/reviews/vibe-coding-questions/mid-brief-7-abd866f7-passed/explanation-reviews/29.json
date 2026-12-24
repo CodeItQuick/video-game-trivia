@@ -1,0 +1,15 @@
+{
+  "explanationKey": "1B2JAs8dTw1g",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The words make the difference\" supports a feature that puts the name of the part into the message.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The developer with the same model, the extra room, the preview and the click are all displayed. The two studies are findings.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the cause, a missing \"shared vocabulary\". The marked answer itself says that the click supplies the name, so the link is clear without one more sentence.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"A preview shows a wrong edit but does not prevent it\" tells the player that this feature does not address the cause.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The barrier is reported as the finding, and the text says that the studies \"did not test such a click\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year 2024, the 67 and 10 participants, GPT-4 Turbo and the \"older chat tools\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to expect that customers lack the words for a part, and that a useful feature supplies them instead of more room or a later check.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The two messages, the same model and the different results are in the setup, and they carry the diagnosis.", "suggestedFix": "" }
+  ]
+}

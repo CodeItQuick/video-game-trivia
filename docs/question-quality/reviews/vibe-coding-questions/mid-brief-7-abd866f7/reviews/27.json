@@ -1,0 +1,36 @@
+{
+  "questionKey": "2shC02y2rIIN",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A nurse who hardly codes wants to make a small stock-count app with AI, and the developer is busy for three months. What must the clinic do?",
+  "inferredObjective": "The player can judge that a novice can build a small low-risk app with AI in days, and that the own success report of the novice is not sufficient proof.",
+  "givenInformation": [
+    "The nurse has little coding experience",
+    "The app is small, counts office supplies and has eight requirements",
+    "The only developer is free in three months"
+  ],
+  "explanationOnly": [
+    "The results of a study in which novices built a small app and overrated its completeness"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The app is small and low in risk, so a novice with an AI tool can plausibly build it in days. A novice often misses unmet requirements, so another person must test it.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A novice can get a small app of this size to work with an AI tool in some days", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A novice builder often reports success while requirements are not met", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The app holds no patient data", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A professional delivers a dependable app, and an office supply count is not urgent.", "assumptions": ["A novice with an AI tool cannot finish a small app"], "contradictsScenario": false, "standing": "wrong", "reason": "The stated reason is untrue for an app this small with current AI tools.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The nurse knows the needs of the clinic, and an error in a supply count does little harm.", "assumptions": ["The nurse notices each requirement that fails"], "contradictsScenario": false, "standing": "wrong", "reason": "A builder without experience tends to test only the normal path. A cheap test by another person makes D better.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A person who can read the code can repair the app later.", "assumptions": ["Programming skill is necessary before the first app"], "contradictsScenario": false, "standing": "wrong", "reason": "The AI tool writes the code, and three months of study is no faster than the wait for the developer.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The plan costs a few days and adds an independent look before use.", "assumptions": ["Another person at the clinic can try the eight requirements"], "contradictsScenario": false, "standing": "defensible", "reason": "It uses the low risk of the app and also covers the weak point of a novice builder.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

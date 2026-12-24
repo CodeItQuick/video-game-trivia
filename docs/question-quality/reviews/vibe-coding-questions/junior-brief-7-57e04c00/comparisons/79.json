@@ -1,0 +1,13 @@
+{
+  "questionKey": "O6l8hY8isPaV",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives rest on the point that a first-attempt score and a score after feedback do not compare the models. The question tests it through the missing number that makes the conditions equal. The setup shows the results and the player says what is missing, so evidence interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup states the difference in plain words: \"at the first attempt\" against \"with feedback from its engineers after each failure\". Only the marked answer repeats the word \"feedback\", so a player who matches the conditions finds it without knowledge of how models correct code.",
+      "suggestedFix": "Mention feedback in one wrong answer also, such as the number of feedback rounds that the vendor model used, so that the repeated word does not select the answer."
+    }
+  ]
+}

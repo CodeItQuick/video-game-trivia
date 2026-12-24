@@ -1,0 +1,100 @@
+{
+  "questionKey": "+SKIopmvJ8+L",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "40 professional developers of one manager.",
+      "inEvidence": "Professionals in a 2026 survey, next to novices and non-developers.",
+      "standing": "match",
+      "explanation": "The 40 people belong to the professional group of the survey.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Vibe coding as a hobby or at work.",
+      "inEvidence": "The contexts in which professionals use vibe coding: 'most in work contexts'.",
+      "standing": "match",
+      "explanation": "The dispute between the manager and the survey is about the context of use, which the survey covers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which check gives the most useful answer about the 40 people.",
+      "inEvidence": "The motives and the contexts of use for each experience group.",
+      "standing": "different",
+      "explanation": "The claim says where professionals vibe code. It does not compare ways to find that out, so it does not support 'Ask them how they completed their last five tasks' over the other checks. The missing fact is that questions about recent tasks show real use better than public profiles, first motives or paid tools.",
+      "suggestedFix": "Ask 'What does the survey suggest about the statement of the manager?', with the correct answer 'Some of the 40 probably vibe code at work, so ask them first'. As an alternative, add a claim about questions on recent behavior."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The survey speaks against the statement that professionals vibe code only as a hobby.",
+      "inEvidence": "Professionals 'use it most in work contexts'.",
+      "standing": "match",
+      "explanation": "The setup reports the finding in the same direction and with the same words.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The survey does not settle the matter for these 40 people, so a local check is necessary.",
+      "inEvidence": "One 2026 survey and a review of first-hand accounts.",
+      "standing": "match",
+      "explanation": "The question treats the survey as a reason to check and not as proof about this team.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'In a 2026 survey, professional developers used vibe coding most in work contexts.'",
+      "inEvidence": "Moderate grade, with the same statement.",
+      "standing": "match",
+      "explanation": "The finding is attributed to one survey and is not made stronger. The unsupported choice of a check is recorded under the outcome.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'The same 2026 survey as `-02`, with a 2025 grey literature review of 518 first-hand accounts'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Reports a survey result and asks for a check.",
+      "inEvidence": "Reported use by group.",
+      "severity": "none",
+      "explanation": "The question states no cause and predicts no effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "'You want to know if the manager is right about these 40 people.'",
+      "inEvidence": "A result for professionals as a group.",
+      "severity": "none",
+      "explanation": "The question does the opposite of this overstatement, because it asks the player to check the team and not to apply the group result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Professionals used it 'most in work contexts'.",
+      "inEvidence": "'Use it most in work contexts'.",
+      "severity": "none",
+      "explanation": "'Most' is kept and does not become 'always'.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task is explained.",
+      "inEvidence": "No benchmark is used.",
+      "severity": "none",
+      "explanation": "The question is about the use of a practice in a team.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Professional developers and vibe coding in general.",
+      "inEvidence": "Professionals and vibe coding in general.",
+      "severity": "none",
+      "explanation": "The finding on professionals is used for professionals, and no single tool is extended to all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

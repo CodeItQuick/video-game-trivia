@@ -1,0 +1,103 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798137583570",
+  "questions": [
+    {
+      "position": 6,
+      "questionKey": "CazDfiTiGhIm",
+      "setup": "An AI model generated a web service, and the service passes its functional tests. You send it constant traffic for two days, and its memory use grows. The service keeps recent replies in a cache in its memory. The cache has a small size limit. A colleague says: \"The growth is only the cache that fills.\"",
+      "question": "Which observation from the two days speaks against the cache as the only cause?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The memory grows while the traffic stays the same"
+        },
+        {
+          "label": "B",
+          "text": "The memory returns to its first level after a restart"
+        },
+        {
+          "label": "C",
+          "text": "The memory grows as fast on day two as on day one"
+        },
+        {
+          "label": "D",
+          "text": "The memory is higher than after the functional tests"
+        }
+      ]
+    },
+    {
+      "position": 11,
+      "questionKey": "xCGiWcKGjNdY",
+      "setup": "In a first programming course, each student writes a function by hand that returns the average of a list. All pass the tests. Then each student describes the same function in a prompt, and an AI model writes it. Many AI versions fail the same tests, because an empty list crashes them. Their prompts do not mention an empty list.",
+      "question": "Which explanation for these prompts do the handwritten functions speak against?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The students expected the model to handle this case without a request"
+        },
+        {
+          "label": "B",
+          "text": "The students did not notice that the prompt lacked this case"
+        },
+        {
+          "label": "C",
+          "text": "The students did not know that this case can occur"
+        },
+        {
+          "label": "D",
+          "text": "The students did not find clear words for this case"
+        }
+      ]
+    },
+    {
+      "position": 20,
+      "questionKey": "xXwMRbSo8lfv",
+      "setup": "An evaluator, which is an AI agent, clicks through your generated web apps. It marks each test step as \"works\" or \"fails\". This month, you replaced the evaluator with a new one, and your team also improved its prompts for the apps. The test steps stayed the same. The share of \"works\" rose from 70 to 85 percent.",
+      "question": "Which check shows how much of the rise comes from the new evaluator?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The new evaluator marks the apps of last month"
+        },
+        {
+          "label": "B",
+          "text": "People mark the apps of this month"
+        },
+        {
+          "label": "C",
+          "text": "People mark the apps of last month"
+        },
+        {
+          "label": "D",
+          "text": "The new evaluator marks the apps of this month again"
+        }
+      ]
+    },
+    {
+      "position": 43,
+      "questionKey": "Ueec2r1YSNqg",
+      "setup": "Four product teams of your company each vibe coded an app. In each team, the AI tool generated all screens in a few days, and users liked them. Each app then needed months to reach production. Your team now plans its own vibe-coded app.",
+      "question": "Which property of your app is the best reason to expect a shorter way to production?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It has a clickable prototype that its future users already approved"
+        },
+        {
+          "label": "B",
+          "text": "It works without the other systems of the company"
+        },
+        {
+          "label": "C",
+          "text": "It has fewer screens than the apps of the four teams"
+        },
+        {
+          "label": "D",
+          "text": "It gets its screens from a newer and stronger AI model"
+        }
+      ]
+    }
+  ]
+}

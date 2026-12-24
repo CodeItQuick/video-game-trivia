@@ -1,0 +1,51 @@
+{
+  "questionKey": "z4zK96cq5/oa",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Several beginners need help at once. Which one shows the clearest sign that they will soon abandon the AI tool?",
+  "inferredObjective": "The player knows that a run of unhelpful replies predicts that a person quits better than the number of errors or the wait does.",
+  "givenInformation": [
+    "Beginners build web pages with an AI chat tool.",
+    "There is one helper and several raised hands.",
+    "The helper wants to reach first the person who is most likely to give up."
+  ],
+  "explanationOnly": [
+    "Any study that links consecutive unhelpful replies to abandonment"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Four useless replies in a row mean no progress and falling trust in the tool. Each other person gets something useful from it.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Lack of progress drives people away more than the count of errors does.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The tool failed this person four times without a break, so there is no reason left to continue.", "assumptions": ["Repeated failure lowers trust"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only person who makes no progress with the tool.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A first impression counts, and a bad start can put a beginner off.", "assumptions": ["The first reply weighs more than the latest one"], "contradictsScenario": false, "standing": "wrong", "reason": "The second reply already helped, so the bad start is over.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Long waits bore people, and bored people leave.", "assumptions": ["The wait is long enough to outweigh useful code"], "contradictsScenario": false, "standing": "wrong", "reason": "Each wait ends in progress, which is a weaker reason to quit than four failures.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A screen full of errors overwhelms a beginner, who can lose heart.", "assumptions": ["The number of errors discourages more than progress encourages"], "contradictsScenario": false, "standing": "wrong", "reason": "The error count falls with each reply, so the person sees that the tool works.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "first", "decidedBy": "The likelihood that the person gives up on the tool", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["but one fixed by each reply"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "B ends with \"a useful second one\" and C with \"useful code in each one\", so both people visibly succeed with the tool. Only D, with its \"many errors\", can tempt a player. A is the only answer that ends in failure.",
+      "recommendation": "Take the good ending out of B or C and give that person a real but weaker source of frustration, for example useless and useful replies in turn."
+    },
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The phrase \"but one fixed by each reply\" needs a second read. The word \"one\" can first look like a person or a reply, and the verb is absent.",
+      "recommendation": "Write \"Someone with many errors, but each reply fixes one error\"."
+    }
+  ],
+  "verdict": "reword"
+}

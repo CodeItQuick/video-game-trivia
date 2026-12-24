@@ -1,0 +1,15 @@
+{
+  "explanationKey": "xU5ljZa6LGJU",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The difference was the description\" supports the answer that the baker lacked the words. No sentence supports another cause.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The drawing, the correct reply to the developer, the code that ran and the word \"better\" are all in the setup. The 67 people belong to the cited study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It contrasts the two prompts: \"the developer named exact operations, and the baker wrote only 'better'\". The words are the thing that changed between failure and success.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The vague prompt makes an unclear idea the most tempting wrong answer. The first sentence rejects it: \"The drawing shows that the baker knew the goal\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study is credited only with the barrier of vocabulary and technical understanding, as the evidence states. The advice to help the person describe the change follows as a conclusion after \"So\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 67 people who cannot program, and \"The study used chat tools of that time\", which warns that newer tools can differ.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"help them to describe the change first\" when a person who cannot program gets wrong results repeatedly.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the baker drew the list, that each reply ran and that the first reply to the developer was correct. The explanation only draws conclusions from these facts.", "suggestedFix": "" }
+  ]
+}

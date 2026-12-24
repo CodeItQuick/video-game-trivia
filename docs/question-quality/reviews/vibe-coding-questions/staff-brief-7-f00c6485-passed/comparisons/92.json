@@ -1,0 +1,13 @@
+{
+  "questionKey": "+Ebq4QiVp0SY",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that neither the bug reports nor the silence of an AI testing agent replaces a check. The four answers combine the two decisions, so the text tests both halves. The player chooses a plan under stated limits, which fits practical-application.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. \"Nobody measured how well this agent works\" and \"Your team has enough time for each check\" lead a careful person to the plan with the most checks, \"Reproduce the 40 reported bugs first, and test the other 18 screens\", without knowledge of such agents.",
+      "suggestedFix": "Replace \"Your team has enough time for each check\" with a cost for each check, so that the most careful plan is not free and the player must know that both outputs of the agent are unreliable."
+    }
+  ]
+}

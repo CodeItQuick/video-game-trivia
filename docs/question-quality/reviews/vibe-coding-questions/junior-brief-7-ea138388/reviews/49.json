@@ -1,0 +1,46 @@
+{
+  "questionKey": "T4DMxfOnGSKC",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "You can ask learners one thing before a prompt training. Which item shows who understands the mechanism of a language model?",
+  "inferredObjective": "The player can match a test item to the knowledge that it must measure, and knows that variation in output comes from the way a model generates text.",
+  "givenInformation": [
+    "The relevant knowledge is how a language model works",
+    "This knowledge was linked to better results with chatbots",
+    "The quiz has one question and must show who already has the knowledge"
+  ],
+  "explanationOnly": [
+    "Small studies found the link",
+    "A model selects the next token from probabilities, so the output can vary"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "An explanation of two different answers to one prompt needs the idea that a model samples its output. The other items ask for benefits, business motives or product news.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Variation in the answers comes from the way the model generates text", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The learners explain their answer, so the item shows understanding", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A learner who names realistic uses shows a sense of what a chatbot does well.", "assumptions": ["Knowledge of uses implies knowledge of the mechanism"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup limits the knowledge to how a model works, and any regular user can list uses.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A good reply mentions abilities and limits of chatbots.", "assumptions": ["Business motives reveal technical understanding"], "contradictsScenario": true, "standing": "wrong", "reason": "It asks about decisions of companies and not about a model.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A learner who can link products to models follows the subject and probably knows more about it.", "assumptions": ["Product news goes together with knowledge of the mechanism"], "contradictsScenario": false, "standing": "wrong", "reason": "A person can recite model names without any idea of how a model produces text.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The learner must explain a behavior through its mechanism, which is the exact knowledge that the setup names.", "assumptions": ["The learner gives a reason and not only an observation"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only item whose correct reply depends on how a language model works.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How well the item separates learners who know how a language model works from the others", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup defines the knowledge as \"how a language model works\". \"How can a chatbot save time at work?\" and \"Why do companies add chatbots to their products?\" are visibly about benefits and business, so a person with some knowledge drops both at once. Only answer C, which mentions language models, can attract that person.",
+      "recommendation": "Replace answer A or answer B with an item that sounds technical or prompt-related but that a learner can answer without knowledge of the mechanism."
+    }
+  ],
+  "verdict": "reword"
+}

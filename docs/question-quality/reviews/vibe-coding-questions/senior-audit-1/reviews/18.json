@@ -1,0 +1,37 @@
+{
+  "questionKey": "WeWI/okVTR91",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People looked for errors in an AI data analysis, shown either as code in a chat reply or as a sequence of steps. Which display helped them more?",
+  "inferredObjective": "The player knows that an analysis split into inspectable steps is easier to verify than a block of code.",
+  "givenInformation": ["People checked an analysis that AI made.", "One version showed raw code in a chat reply.", "The other version showed visible steps.", "The measure is how easy errors were to find."],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "Separate steps let a checker compare each intermediate result with the intent, while raw code makes the checker rebuild those results in the mind.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The visible steps show what each part of the analysis did, with enough detail to inspect.", "kind": "missing", "changesAnswer": true, "resolvedBy": "What each step displayed, such as the operation and its intermediate result." },
+    { "text": "The checkers are not all expert programmers.", "kind": "missing", "changesAnswer": false, "resolvedBy": "The programming skill of the people." }
+  ],
+  "otherReadings": [
+    { "reading": "The visible steps are only a prose summary by the AI, which can hide an error that the code shows.", "answer": "C", "removedByText": false, "resolvedBy": "What the steps contained." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "People trust AI output and check it poorly, whatever the display.", "assumptions": ["Overtrust cancels the effect of the display."], "contradictsScenario": false, "standing": "wrong", "reason": "Inspectable intermediate results give a checker more places to notice an error.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Each step narrows the search, so a wrong filter or join appears where it happens.", "assumptions": ["The steps are inspectable."], "contradictsScenario": false, "standing": "defensible", "reason": "Decomposition into checkable parts is the usual way to make a review easier.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The code is the exact record of what ran, and a summary of steps can leave out the fault.", "assumptions": ["The steps are a summary, and the checkers read code well."], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs expert code readers and lossy steps, and the setup suggests neither.", "resolvedBy": "What the steps contained." },
+    { "answer": "D", "argument": "A longer reply explains more of the analysis.", "assumptions": ["Reply length was a version in the study."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup has two versions, and a longer reply is not one of them.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "easier", "decidedBy": "How well or how easily the people found errors in each version.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["visible steps"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "setup", "category": "comprehension", "severity": "major", "explanation": "\"Showed visible steps\" does not say what a step contained. Code also shows its steps, and a prose summary of steps can hide an error, so the player reads the contrast twice and guesses what the second version displayed.", "recommendation": "Say what the second version showed, for example each operation with its intermediate result." },
+    { "part": "answer D", "category": "distractor-quality", "severity": "minor", "explanation": "The question asks \"Which version\", and \"Longer chat replies\" is not one of the two versions in the setup.", "recommendation": "Replace it with \"Both equally\", and change answer A if the two then overlap." },
+    { "part": "answers", "category": "guess-resistance", "severity": "minor", "explanation": "\"Visible\" already suggests that things are easy to see, and \"raw\" suggests the opposite, so a careful reader without knowledge of software finds the answer.", "recommendation": "Describe both versions in neutral words." }
+  ],
+  "verdict": "reword"
+}

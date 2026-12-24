@@ -1,0 +1,100 @@
+{
+  "questionKey": "bu6nVq5u8s0i",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The leading AI agent of early 2025 that builds a web shop.",
+      "inEvidence": "\"the leading 2025 pairings\" of agent and model on website tasks.",
+      "standing": "match",
+      "explanation": "The date and the rank of the second agent put it in the tested group, and a web shop is one example of a website.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A full description, a build from scratch and one run.",
+      "inEvidence": "\"Building a working website from scratch\", and sequential project tasks solved \"first time\".",
+      "standing": "match",
+      "explanation": "The start from nothing is the same. The single run is a detail that fits a test without later repair.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of functional tests that the shop passes.",
+      "inEvidence": "The best agent and model passed 27.8 percent of the functional test cases.",
+      "standing": "match",
+      "explanation": "Both use functional tests of the finished site.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Even the leading agent fails most tests.",
+      "inEvidence": "The best result was 27.8 percent, so most tests failed.",
+      "standing": "match",
+      "explanation": "A better rank did not bring the pass rate above one half in the claim. The reason \"too hard for both agents\" repeats this low rate in other words.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"It is early 2025.\"",
+      "inEvidence": "Both benchmarks are from 2025, and the 2026 rates are in another claim.",
+      "standing": "match",
+      "explanation": "The date in the first sentence stops the player from use of the result for later agents.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which result do you expect\", with \"most tests\" and no number.",
+      "inEvidence": "Moderate grade and a pass rate far below one half.",
+      "standing": "match",
+      "explanation": "The forecast is loose enough for the distance between 27.8 percent and one half.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"WebGen-Bench with Bolt.diy on DeepSeek-R1, and Web-Bench with 50 projects of 20 tasks each\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Most tests fail \"because a whole website is too hard for both agents\".",
+      "inEvidence": "Whole websites from scratch failed most tests, also for the best pairing.",
+      "severity": "none",
+      "explanation": "The reason names no separate mechanism. That the task is too hard for these agents is what the low pass rate of the best pairing shows.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The expected result for one shop.",
+      "inEvidence": "A pass rate across many test cases.",
+      "severity": "none",
+      "explanation": "The question asks what to expect, and the answer is the result that the rate makes most likely.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "An expectation that most tests fail.",
+      "inEvidence": "72.2 percent of the test cases failed for the best pairing.",
+      "severity": "none",
+      "explanation": "\"Expect\" and \"most\" keep the answer at the level of a likely result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The difficulty of a whole website explains the failures of both agents.",
+      "inEvidence": "A low score across the benchmark tasks.",
+      "severity": "none",
+      "explanation": "The answer supports a forecast for the second shop with the general difficulty of the task. It does not name a specific defect as the source of the failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A mid-ranked agent and the leading agent of early 2025.",
+      "inEvidence": "The best agent and model pairing, and Claude 3.7 Sonnet on a second benchmark.",
+      "severity": "none",
+      "explanation": "The result of the best pairing also covers a lower rank, and the date keeps the statement away from all agents.",
+      "suggestedFix": ""
+    }
+  ]
+}

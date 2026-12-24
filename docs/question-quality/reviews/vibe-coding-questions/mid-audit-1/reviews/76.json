@@ -1,0 +1,95 @@
+{
+  "questionKey": "jQ4+DIxG85Zj",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "What was the sample size, in sessions, of a 2025 study that saw much waiting and repeated prompts in vibe coding?",
+  "inferredObjective": "The player recalls the sample size of one study. At best, the player learns to doubt a general claim from a small sample.",
+  "givenInformation": [
+    "The study dates from 2025.",
+    "It found much waiting in vibe coding sessions.",
+    "It found many repeated prompts."
+  ],
+  "explanationOnly": [
+    "The sample size itself, which belongs beside the finding"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "I recall a qualitative 2025 study of recorded vibe coding that analyzed a handful of live sessions. Close observation of waits and prompt repeats fits a small sample of recordings.",
+  "confidence": 0.7,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The study is the qualitative one with a few recorded sessions, not a log analysis of a large product.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The name of the study or its method, for example a review of recorded sessions"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The study is a telemetry analysis, where waits and repeats come from logs of many sessions.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "The method of the study in the setup"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Several hundred sessions is a usual size for a study that codes a public chat dataset.",
+      "assumptions": ["The authors coded shared transcripts"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a transcript dataset, which the setup does not mention and which rarely records waits.",
+      "resolvedBy": "The method of the study"
+    },
+    {
+      "answer": "B",
+      "argument": "A vendor with product logs can measure waits and repeats over a very large sample.",
+      "assumptions": ["The authors had access to vendor logs"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Nothing in the setup points to a vendor or to logs.",
+      "resolvedBy": "The method of the study"
+    },
+    {
+      "answer": "C",
+      "argument": "To see how people wait and roll the prompt again, researchers watch full recordings, and that limits the sample to a handful.",
+      "assumptions": ["The study is observational"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It matches the study that I recall and the type of the finding.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The words 'much waiting' and 'many repeated prompts' sound like counts over a large log.",
+      "assumptions": ["The data came from an IDE or an agent log"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It fits a log study, but the setup does not say that this was one.",
+      "resolvedBy": "The method of the study"
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [
+    "sessions hold much waiting"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The setup says only 'a 2025 study'. A player who knows vibe coding well cannot tell an observation of a few recordings from a log analysis, and each gives another sample size.",
+      "recommendation": "State the method of the study, or do not ask for the size."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "'How many sessions did that study cover' is pure recall. The useful finding, waits and repeated prompts, sits in the setup and the question does not use it.",
+      "recommendation": "Ask what the finding means for a person who plans a session, or how far a claim from so few sessions reaches."
+    }
+  ],
+  "verdict": "replace"
+}

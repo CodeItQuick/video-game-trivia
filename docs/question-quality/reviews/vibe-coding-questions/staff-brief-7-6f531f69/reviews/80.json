@@ -1,0 +1,85 @@
+{
+  "questionKey": "WAS4UEq8MBgN",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Fewer testers completed the second editor task. A colleague blames fatigue and not difficulty. Which follow-up test can tell the two causes apart?",
+  "inferredObjective": "The player recognizes an order effect in a usability test and changes the task order to separate it from task difficulty.",
+  "givenInformation": [
+    "Twelve people without web experience finished the wizard.",
+    "Eight finished editor task 1, and four finished editor task 2.",
+    "Task 2 came later and needs more changes.",
+    "The colleague says that tiredness explains the low result of task 2."
+  ],
+  "explanationOnly": [
+    "That all twelve finished the start wizard."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "In the first test, position and task always went together. With task 2 first, the fatigue explanation predicts a better result for task 2, and the difficulty explanation predicts that it stays low.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Task 2 can be done without the result of task 1.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Testers are less tired at the first editor task than at the second one.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The colleague's claim is uncertain because twelve testers are few, so the sample must grow.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The quoted explanation is about tiredness from the order, and the sample size does not address it."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The reversed order puts the suspect task at the moment with the least fatigue, and new testers bring no practice.",
+      "assumptions": ["The two tasks do not depend on each other."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only design that changes the position of task 2, which is the cause that the colleague names.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Eight against four is a small difference, and 24 people show if it is real.",
+      "assumptions": ["The doubt is about chance."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A larger sample with the old order keeps fatigue and difficulty mixed, so either cause still explains the result.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The same people now know the tool. If they still fail at task 2 late in the session, fatigue looks plausible.",
+      "assumptions": ["Practice does not change the results."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It adds a practice effect and leaves task 2 at the end, so the result has several explanations.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "If task 2 also fails in another product, the cause is not specific to this editor.",
+      "assumptions": ["The editor itself is the disputed cause."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The colleague speaks of tired testers, and with the same sequence they are equally tired in the other product.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

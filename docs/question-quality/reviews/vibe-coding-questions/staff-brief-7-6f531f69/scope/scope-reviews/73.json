@@ -1,0 +1,100 @@
+{
+  "questionKey": "cjIxLkcJ6FXr",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Beginners in a first programming course",
+      "inEvidence": "\"15 CS1 students\" and the students of a Replit think-aloud study",
+      "standing": "match",
+      "explanation": "The course in the setup is a CS1 course, so the players learn about the studied group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Students solve tasks with an AI assistant that sometimes returns wrong programs",
+      "inEvidence": "Novices \"given an AI assistant\" for their tasks",
+      "standing": "match",
+      "explanation": "The use of an assistant for course tasks is the studied situation. The tests of the teacher are a detail of the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Fewer wrong programs in the hand-ins, although the students keep their habits",
+      "inEvidence": "How often novices hand over the whole task and verify the solution",
+      "standing": "match",
+      "explanation": "The finding gives the habit: students rarely verify. The effect of the change follows from the setup, because an automatic test does not need an action of the student.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A change that depends on a check by the student is weaker than a change that does the check itself",
+      "inEvidence": "Novices \"rarely verify the solution it returns\"",
+      "standing": "match",
+      "explanation": "The explanation, the button and the list all need a student who verifies. The claim says that this is rare.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The usual habits of beginners with an AI assistant",
+      "inEvidence": "Small studies: 15 students with ChatGPT, and a think-aloud study with Replit",
+      "standing": "match",
+      "explanation": "The samples are small, but the correct change works for students who verify and for students who do not. The limit does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"even if the beginners keep their usual habits\"",
+      "inEvidence": "Grade moderate, \"often\" and \"rarely\"",
+      "standing": "match",
+      "explanation": "The words \"even if\" and \"usual\" state a condition. They do not say that each beginner has the habit.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"15 CS1 students with ChatGPT in 2024, about a third of cases pasting the full task, and a 2025 Replit think-aloud study of students\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Automatic tests that hold back failed programs lead to fewer wrong hand-ins",
+      "inEvidence": "Observed habits, with no test of an assistant that filters programs",
+      "severity": "none",
+      "explanation": "The effect comes from the mechanism in the setup and not from a correlation in the studies. The studies supply only the habit.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The beginners of the course as a group",
+      "inEvidence": "Habits that were seen across groups of students",
+      "severity": "none",
+      "explanation": "The question does not predict what one student does with a program.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"usual habits\"",
+      "inEvidence": "\"often hand it the whole task and rarely verify\"",
+      "severity": "none",
+      "explanation": "\"Usual\" has the strength of \"often\" and \"rarely\", and it does not mean \"always\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question gives no reason for a specific wrong program",
+      "inEvidence": "Behavior of novices, not a benchmark",
+      "severity": "none",
+      "explanation": "The task is the choice of a change to the assistant, and no single fault is explained.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An AI assistant in a first programming course",
+      "inEvidence": "ChatGPT and Replit with students",
+      "severity": "none",
+      "explanation": "The question stays with students, and the evidence covers two different assistants.",
+      "suggestedFix": ""
+    }
+  ]
+}

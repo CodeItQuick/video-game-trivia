@@ -1,0 +1,39 @@
+{
+  "questionKey": "rVTPghmt/6yz",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Across 16 models, more self-testing went with more working apps. Which experiment tells you if a rule that forces tests makes your own agent better?",
+  "inferredObjective": "The player separates correlation from cause and picks the comparison that changes only the rule.",
+  "givenInformation": [
+    "A benchmark let 16 models build web apps and recorded how often each tested its app.",
+    "Models that tested more built more apps that work.",
+    "You want to know if the rule \"test during the build\" improves the apps of your coding agent."
+  ],
+  "explanationOnly": [
+    "The number of models in the benchmark."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The model and the tasks stay the same and only the rule changes, so a difference in the apps comes from the rule.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The one model in the comparison is the model of your coding agent.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Stronger models can both test more and build better, so the benchmark does not show a cause.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks how to confirm the relation that the benchmark found.", "answer": "D", "removedByText": true, "resolvedBy": "The setup says that you want to know if a rule improves your agent." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The rule possibly helps only on hard tasks, and this comparison shows the difference.", "assumptions": ["The effect of the rule is already known on one level."], "contradictsScenario": false, "standing": "wrong", "reason": "Both runs have the rule, so a difference shows the task difficulty only.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It is a controlled comparison on the variable that you can change.", "assumptions": ["The number of tasks is large enough to hide chance."], "contradictsScenario": false, "standing": "defensible", "reason": "Only the rule differs between the runs.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The tasks are the same, and the test habit differs, so the effect of tests is visible.", "assumptions": ["The two models are equal in all other abilities."], "contradictsScenario": false, "standing": "wrong", "reason": "The models differ in more than the test habit, which is the weakness of the benchmark too.", "resolvedBy": "" },
+    { "answer": "D", "argument": "More data makes the relation from the benchmark more certain.", "assumptions": ["A stronger relation proves a cause."], "contradictsScenario": false, "standing": "wrong", "reason": "More models repeat the same correlation and never apply the rule.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How well the comparison isolates the effect of the rule on your agent", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

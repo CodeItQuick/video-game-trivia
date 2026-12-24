@@ -1,0 +1,45 @@
+{
+  "questionKey": "WSwglfwSXdWd",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Thirty apps that agents built on developer laptops move to clean machines with only their written setup steps. How many will start, and why will the others fail?",
+  "inferredObjective": "The player expects that generated projects omit dependencies and settings that were present on the laptop of the developer.",
+  "givenInformation": [
+    "Coding agents built 30 complete apps on developer laptops",
+    "The apps use Python, JavaScript or Java",
+    "The IT team uses a clean machine for each project",
+    "The IT team follows the setup steps of the project"
+  ],
+  "explanationOnly": [
+    "The three languages of the apps"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A laptop already has packages, tools and variables that the setup steps do not mention. On a clean machine these gaps appear, so a noticeable part of the apps does not start.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Agents often leave packages or settings out of the setup steps", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Nobody tested the setup steps on a clean machine before", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "\"Several\" means a clear part of the 30 apps and not only one or two", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The move from a laptop to a clean machine exposes each undeclared dependency and each unmentioned variable.", "assumptions": ["Some projects have incomplete setup steps"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the change of machine, and it leaves room for other causes too.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The apps are complete and ran on the laptops, and agents normally write a list of packages.", "assumptions": ["The setup steps are complete"], "contradictsScenario": false, "standing": "wrong", "reason": "Code that ran on the laptop is the less probable new fault, and setup steps from agents are often incomplete.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The cause is right, and modern package files make such gaps rare.", "assumptions": ["Agents record nearly every dependency"], "contradictsScenario": false, "standing": "wrong", "reason": "With 30 projects in three languages, gaps in the setup are too common for nearly all apps to start.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Generated code has many faults, and some appear only on another machine.", "assumptions": ["The apps were never started on the laptops", "Setup gaps are rare"], "contradictsScenario": false, "standing": "wrong", "reason": "Code faults do occur, but \"nearly all\" excludes the missing packages and settings that a clean machine reveals.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "A",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Answers B, C and D each contain the strong claim \"nearly all\". Only answer A avoids it and uses the careful words \"a common cause\". A player who picks the most careful answer finds A without knowledge of the subject.",
+      "recommendation": "Give the causes the same strength in all answers, for example \"mostly from missing packages or settings\" against \"mostly from faulty code\", if the evidence supports that wording."
+    }
+  ],
+  "verdict": "reword"
+}

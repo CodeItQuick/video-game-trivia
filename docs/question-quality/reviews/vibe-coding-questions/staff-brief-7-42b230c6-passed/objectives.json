@@ -1,0 +1,115 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 9,
+      "questionKey": "5Mp0xauxd6/L",
+      "setup": "Two groups improve web pages for eight rounds, to match the same pictures. In each round, the same coding model follows one new instruction. In group 1, people write the instructions. In group 2, another AI model, the writer model, does this. All group 1 pages improve until round eight. Many pages of group 2 get worse after round four.",
+      "question": "Which cause of the decline in group 2 do the pages of group 1 rule out?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The coding model follows the style of the writer model badly"
+        },
+        {
+          "label": "B",
+          "text": "The writer model asks for too many changes in one round"
+        },
+        {
+          "label": "C",
+          "text": "The writer model loses track of the picture after several rounds"
+        },
+        {
+          "label": "D",
+          "text": "The coding model damages each page after several rounds of changes"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose which cause of a decline under AI-written instructions is ruled out by a group with instructions from people.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "that a factor which two groups share does not explain a difference between them"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can use a comparison group to eliminate a cause: a component that both groups share cannot explain, by itself, a decline that only one group shows.",
+        "selectedReason": "The coding model also worked through eight rounds in group 1, and no page there declined. A coding model that damages each page after several rounds would also damage the group 1 pages. The other three causes need the writer model, which group 1 does not have.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 17,
+      "questionKey": "V8KnqQp9QlAF",
+      "setup": "In March, your team tested six AI models on 100 tasks in its specialized robot control framework. Model A won clearly, and your team uses it. Model B came third. In May, a public benchmark of general coding got 2,000 new tasks. Model B now leads it, ahead of model A. Neither the models nor your work changed since March.",
+      "question": "What do you do about the model that your team uses?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Repeat the team test, because the new order puts the old result in doubt"
+        },
+        {
+          "label": "B",
+          "text": "Use both models, because each one leads one ranking"
+        },
+        {
+          "label": "C",
+          "text": "Switch to model B, because 2,000 tasks show more than 100"
+        },
+        {
+          "label": "D",
+          "text": "Keep model A, because general tasks do not settle the order in your framework"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose to keep the model that won in a specialized framework when only the general coding ranking changes.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "that a benchmark measures the kind of tasks that it contains"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can weigh a small test on the team's real work against a large general benchmark, and knows which events make an earlier evaluation out of date.",
+        "selectedReason": "The March test measured the work that the team does, and its result was clear. The only new event is a change of the tasks in a general benchmark, which says little about a specialized framework. With the same models and the same work, the March evidence still applies.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 38,
+      "questionKey": "F1LvtUjkMnJe",
+      "setup": "Your company tests 14 AI coding systems. Each system generates web apps from page designs and a list of behaviors. The look score is the share of the design that the pages match. The behavior score is the share of the listed behaviors that work. You get only one sentence of the report: \"For 13 of the 14 systems, the behavior score is lower than the look score.\"",
+      "question": "Which conclusion about teams that use these systems does the sentence support?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A team that picks the system with the best look usually gets weak behavior"
+        },
+        {
+          "label": "B",
+          "text": "A team that asks for a simpler design usually gets more behaviors that work"
+        },
+        {
+          "label": "C",
+          "text": "A team that judges the behavior by the look score usually expects too much"
+        },
+        {
+          "label": "D",
+          "text": "A team that accepts a generated app usually has to repair most of its behaviors"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret a lower behavior score in most systems as a warning against the look score as an estimate of behavior.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "that a gap between two scores gives neither their level nor a link between systems"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can separate what a within-system comparison of two scores shows from claims about absolute levels, about rankings between systems, or about causes.",
+        "selectedReason": "The sentence gives only a direction: behavior is below look in nearly every system. A person who takes the look score as the estimate of the behavior therefore gets an estimate that is too high in 13 of 14 cases. The other answers need the size of the scores, the order of the systems or the effect of the design.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

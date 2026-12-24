@@ -1,0 +1,116 @@
+{
+  "questionKey": "b8j2Ctu0NiB/",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A model gets 46 percent of apps fully right on the first try. A colleague concludes that people must write the other half by hand. Which missing fact decides whether that conclusion is sound?",
+  "inferredObjective": "The player sees that 'not fully correct on the first try' is not the same as 'useless', so the cost to repair the imperfect apps decides between repair and a rewrite.",
+  "givenInformation": [
+    "The model built a fully correct app on its first try in 46 percent of the benchmark tasks.",
+    "The team must deliver 20 similar apps with this model.",
+    "The colleague wants to write about half by hand, because the model fails on them."
+  ],
+  "explanationOnly": [
+    "The benchmark is from 2026.",
+    "The model is Claude Opus 4.6."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The 46 percent counts only fully correct first tries. An app that misses the mark can need a small fix or a full rewrite. The plan to write by hand is right only when repair costs more than new work, so the repair effort decides it.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The benchmark result says nothing about how close the other apps were to correct.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The words 'fully correct' and 'on its first try' in the setup."
+    },
+    {
+      "text": "The team can repair a generated app and does not have to accept or reject it whole.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks whether the 46 percent figure is reliable enough to plan on.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The question asks about the plan to write half by hand, and the setup calls the apps similar."
+    },
+    {
+      "reading": "The question asks whether the team uses the right model.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the team must deliver with this model."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "If generation is quick, the team can generate every app several times and keep a correct one, so nobody writes by hand.",
+      "assumptions": [
+        "A new attempt on the same task often succeeds after a first failure.",
+        "Generation time is large enough to matter against hand work."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Generation takes far less time than hand work in practice, so its exact length seldom changes the choice. It also says nothing about the state of the failed apps.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The colleague treats each imperfect app as a loss. The amount of repair shows whether that is true, and it compares directly with the cost to write by hand.",
+      "assumptions": [
+        "Repair of a generated app is allowed."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only fact that tests the step from 'not fully correct' to 'write it by hand'.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A stronger model can raise the success rate, and then the team writes far fewer apps by hand.",
+      "assumptions": [
+        "The team is free to change the model."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup fixes the model, and a better rate still leaves open what to do with the imperfect apps.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A rate from few tasks is noisy, so the real share of failures in 20 apps can be far from half.",
+      "assumptions": [
+        "The benchmark was very small."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It changes the certainty about the number of failures. Even an exact number does not show that hand work is the right response.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "How much the fact changes the judgment of the plan to write half by hand.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'the other generated apps' has no named first group in the answer. The reader must work out that 'other' means the apps that are not fully correct.",
+      "recommendation": "Write 'How much repair the apps that are not fully correct need'."
+    }
+  ],
+  "verdict": "keep"
+}

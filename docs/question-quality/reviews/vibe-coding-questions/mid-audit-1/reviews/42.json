@@ -1,0 +1,108 @@
+{
+  "questionKey": "YNQI0YFjbL9/",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In one experiment, some ChatGPT users got unhelpful replies again and again. How many times more likely were they to give up?",
+  "inferredObjective": "The player remembers one effect size from one experiment.",
+  "givenInformation": [
+    "The participants did a complex web task with ChatGPT.",
+    "Some participants got persistently unhelpful responses.",
+    "The unhelpful responses raised abandonment."
+  ],
+  "explanationOnly": [
+    "The year 2024",
+    "The exact factor"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Persistent failure of the assistant must have a large effect, and a factor of 100 is improbable for an experiment. This is a guess from the size of the numbers and not from knowledge of the study.",
+  "confidence": 0.6,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Few participants with normal responses abandoned the task, so a large factor is possible.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The abandonment rate of the comparison group."
+    },
+    {
+      "text": "The factor compares odds or rates with the group that got normal responses.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The measure, odds or rate, and the comparison group."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The factor is a ratio of abandonment rates on a hard task, where many people in the comparison group also stop.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "The abandonment rate of the comparison group."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "If almost nobody in the comparison group stopped, the ratio can become extreme.",
+      "assumptions": ["The comparison rate was near zero and the sample was very large."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The task was complex, so some people stop in each group, and a factor of 100 is then not possible.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A complex task already makes many people stop, so a doubled rate is a strong and believable effect.",
+      "assumptions": ["The comparison group had a high abandonment rate."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is correct for one range of comparison rates, and the text gives no rate.",
+      "resolvedBy": "The abandonment rate in each group."
+    },
+    {
+      "answer": "C",
+      "argument": "Paid participants tend to finish, so the effect of bad replies can be modest.",
+      "assumptions": ["The payment kept most participants in the task."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It depends on the incentive and the comparison rate, and the text gives neither.",
+      "resolvedBy": "The abandonment rate in each group."
+    },
+    {
+      "answer": "D",
+      "argument": "Replies that never help remove the reason to continue, so abandonment can rise steeply from a low rate.",
+      "assumptions": ["The comparison group had a low abandonment rate."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The large effect is plausible, but no given fact and no work knowledge separates it from a factor of 2.",
+      "resolvedBy": "The abandonment rate in each group."
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "by what factor",
+      "decidedBy": "The ratio of abandonment between two groups, as odds or as rates.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The comparison group, its abandonment rate and the type of ratio."
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "\"By what factor\" has no answer that a player can defend from the setup or from work knowledge. The factors 1.5, 2 and 11 each fit some abandonment rate of the comparison group, and the text gives no rate and no type of ratio.",
+      "recommendation": "Replace the question. If the rates go into the setup, the question becomes a division and tests no knowledge."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "blocker",
+      "explanation": "The question asks for one number from one experiment. No decision at work changes between a factor of 2 and a factor of 11, and a player who knows how people use assistants still cannot answer.",
+      "recommendation": "Replace it with a question on what a user or a team does after repeated unhelpful responses."
+    }
+  ],
+  "verdict": "replace"
+}

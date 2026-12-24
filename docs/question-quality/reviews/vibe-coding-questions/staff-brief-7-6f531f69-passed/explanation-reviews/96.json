@@ -1,0 +1,15 @@
+{
+  "explanationKey": "GZcqK7YG9Uu4",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Most prompts in a vibe coding session ask for repair\" leads directly to the demo in which the tool repairs a failed feature.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It refers to the demo with features that worked at once, the larger app, the second app and the explanation of code. All are displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the frequency behind the answer, 61 percent debugging requests among students, and says that the first demo \"skipped the most frequent kind of prompt\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose the feature in a much larger app learns that it shows \"new building work again\", which the first demo already covered.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The two studies are reported apart, with \"change and debug\" kept for the chat sessions and the 61 percent kept for the students. The remark on what the demo skipped is the author's application.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the 19 students, Replit and 2025, and adds that \"The student study is small\". The unnamed models do not change which demo to ask for.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns that a demo without a failure leaves out the most common work, so a tool choice needs a look at repair.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that students will vibe code web apps and that all ten features worked. The share of repair prompts is a research finding.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "questionKey": "blkqcboj4sk8",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "If the model stays the same and only the agent around it changes, how much does the score on mobile app tasks change?",
+  "inferredObjective": "The player knows that the agent scaffold, not only the model, can decide the result of a coding agent.",
+  "givenInformation": ["SWE-Bench Mobile ran 22 configurations.", "A configuration is an agent and a model.", "The tasks were mobile app tasks."],
+  "explanationOnly": ["The name SWE-Bench Mobile.", "The year 2026.", "The count of 22 configurations."],
+  "selectedAnswer": "D",
+  "selectedReason": "Context retrieval, tools and the feedback loop differ between agents, and on hard tasks with low pass rates these differences give large ratios.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "\"Agent design alone\" means one model in different agents.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "\"Move results\" means the ratio of the best to the worst success rate for one model.", "kind": "missing", "changesAnswer": false, "resolvedBy": "The metric and the comparison: success rate of the best agent against the worst agent with one model." },
+    { "text": "Agent scaffolds have a large effect on hard tasks.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The model writes all of the code, so the wrapper adds nearly nothing.", "assumptions": ["All agents give the model equal context and tools."], "contradictsScenario": false, "standing": "wrong", "reason": "Practitioners see one model perform very differently in different tools.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Mature agents converge on similar loops, so a small gap remains.", "assumptions": ["Only mature, similar agents took part."], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs a set of nearly equal agents, and the setup does not suggest that.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A ten percent gain is a typical return from prompt and tool changes.", "assumptions": ["The agents differ in small details only."], "contradictsScenario": false, "standing": "edge-case", "reason": "This fits small changes within one agent, not different agents on hard tasks.", "resolvedBy": "" },
+    { "answer": "D", "argument": "At low pass rates, one agent that finds the right files can solve several times more tasks than one that does not.", "assumptions": ["The figure is the largest gap for one model."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that agrees with the large effect of context and tools on long repository tasks.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "How much", "decidedBy": "The gap in success rate between agents that use one model.", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["agent design alone", "move results"],
+  "answerShownByForm": "D",
+  "findings": [
+    { "part": "answers", "category": "guess-resistance", "severity": "major", "explanation": "\"Up to 6x\" is the only answer with \"Up to\" and the only large value. The other three all say that the effect is ten percent or less, so the odd one shows itself.", "recommendation": "Give the answers one form and a spread of sizes, such as \"Up to 1.1x\", \"Up to 1.5x\", \"Up to 2x\" and \"Up to 6x\"." },
+    { "part": "question", "category": "comprehension", "severity": "major", "explanation": "\"How much did agent design alone move results?\" needs a second read. It does not say that the model stays the same, and it does not name the result.", "recommendation": "Ask how far the success rate of one model changed between agents." },
+    { "part": "answers", "category": "consistent-style", "severity": "minor", "explanation": "Two answers are percentages and two are ratios, so the player must convert \"About 1.1x\" to compare it with \"About 5 percent\".", "recommendation": "Use ratios in all four answers." }
+  ],
+  "verdict": "reword"
+}

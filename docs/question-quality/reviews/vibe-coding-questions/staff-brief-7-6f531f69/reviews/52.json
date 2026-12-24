@@ -1,0 +1,44 @@
+{
+  "questionKey": "zQIM4DeiviWx",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Colleagues who build tools from prompts confirm a check that the form does not define. What did the usual builder actually do?",
+  "inferredObjective": "The player knows that people who build from prompts mostly check by a run of the tool, so a vague checkbox proves little.",
+  "givenInformation": [
+    "People in the company build internal tools from prompts.",
+    "Some of them can program.",
+    "They work like most people who build in this way.",
+    "Each builder ticks \"I checked the tool.\", and the form does not say how."
+  ],
+  "explanationOnly": ["The study of how people who build from prompts check their results."],
+  "selectedAnswer": "C",
+  "selectedReason": "People who build from prompts usually run the result and look if it seems right. Tests and code reading are less common, and they need skills that only some of these builders have.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Most people who build from prompts check by a run of the tool.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The builders behave like most people who build in this way.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The AI tool can produce tests at low cost, so a builder can add them before a release.", "assumptions": ["Builders think of tests without a rule"], "contradictsScenario": false, "standing": "wrong", "reason": "The form does not ask for tests, and a builder who cannot program seldom thinks of them.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The last change is small, so a quick look at it is a cheap check.", "assumptions": ["The builder can read code"], "contradictsScenario": false, "standing": "wrong", "reason": "Only some of the builders can program, so this is not the typical check.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It needs no code knowledge and little time, and it feels like a check.", "assumptions": ["Builders choose the easiest check"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the usual practice and the skills of all the builders.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A careful builder with little time reads the parts where a fault costs the most.", "assumptions": ["The builder can read code and can identify the risk"], "contradictsScenario": false, "standing": "wrong", "reason": "This is the practice of a skilled reviewer and not of a typical builder in this group.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The usual behavior of people who build from prompts.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Answers A, B and D all need a person who can program, and the setup says that only \"some of them can program\". One fact removes all three, so a person with some knowledge has no second candidate for the \"typical builder\".",
+      "recommendation": "Replace one or two of the code answers with a check that a non-programmer can do, for example \"Asked the AI tool if the change is correct\"."
+    }
+  ],
+  "verdict": "reword"
+}

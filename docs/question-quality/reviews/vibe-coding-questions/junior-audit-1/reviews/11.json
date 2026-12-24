@@ -1,0 +1,101 @@
+{
+  "questionKey": "YxmdKsloYKR6",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People with no programming experience asked a code model for software in plain chat. Which obstacle stopped them most frequently?",
+  "inferredObjective": "The player knows that a novice fails with a code model because the novice lacks the terms to describe the desired result.",
+  "givenInformation": [
+    "The people had never programmed.",
+    "They tried to get a code model to build what they wanted.",
+    "They used plain chat prompts."
+  ],
+  "explanationOnly": [
+    "The name and the date of the study",
+    "Examples of the terms that the people did not know"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A person who never programmed does not know the words for components, behavior and errors, so the prompt stays vague. The other three obstacles do not depend on the lack of programming experience.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The people had to describe software in words, so the quality of the description limited the result.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Technical terms make a prompt more precise for a code model.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The study counted blocked attempts by cause.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement of how the study counted the obstacles"
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A newcomer sees many options in a tool and does not know where to start.",
+      "assumptions": ["The tool shows many features."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The people used plain chat prompts, and a chat box has few features to confuse them."
+    ,
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The people know the result that they want, but they cannot name its parts or describe a fault in terms that lead the model to the correct change.",
+      "assumptions": ["The model needs a precise description."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only obstacle that follows from no programming experience and from the use of words as the interface.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Long descriptions take time to type, and a slow typist sends fewer details.",
+      "assumptions": ["The people type slowly."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Slow typing delays a prompt but does not stop the person, and the setup does not suggest poor typing.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A model that answers slowly breaks the flow, and some people stop.",
+      "assumptions": ["The model had long delays."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A delay affects each user equally and does not prevent a correct result.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "most often",
+      "decidedBy": "The number of times that each obstacle stopped a participant",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": "The count that the study used"
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Typing speed\" and \"Slow responses\" do not relate to a lack of programming experience, and \"Feature overload\" conflicts with \"plain chat prompts\". A person with some knowledge has no second answer to consider.",
+      "recommendation": "Replace at least two wrong answers with obstacles that a novice can meet in a chat, such as errors in the generated code that they cannot fix or prompts that are too long."
+    }
+  ],
+  "verdict": "reword"
+}

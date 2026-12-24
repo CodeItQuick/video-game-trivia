@@ -1,0 +1,10 @@
+{
+  "questionKey": "J50JHNRZrpKA",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both statements say that people who do not program want easy access, in contrast to a wish to learn code or to connect work systems. The answers are changes, which leans to practical application, but the question asks which group motive each change serves, so conceptual understanding also fits.",
+  "flags": [
+    { "kind": "reading", "explanation": "The setup says \"Each user first installs it and sets up a project\" and that people who do not program \"rarely start\". The answer \"Let people start in the browser with one prompt\" removes that exact obstacle and repeats the word \"start\", so a careful reader finds it without the motives of the groups.", "suggestedFix": "Remove the sentence about installation and project setup, or state it as a neutral fact that is not next to the low number of starts." },
+    { "kind": "no-knowledge", "explanation": "The other changes, a programming course, an explanation of each line and a connection to company systems, fit people who want to code or who have work systems. General reasoning about people who do not program removes them.", "suggestedFix": "Change one wrong answer to a benefit that people who do not program plausibly want, but that the survey ranks below easy access." }
+  ]
+}

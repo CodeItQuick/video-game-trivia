@@ -1,0 +1,45 @@
+{
+  "questionKey": "jGjToK9ha1Oq",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An owner builds an app alone with AI and can afford ten developer days before customers use it. Where do those days go?",
+  "inferredObjective": "The player knows that deployment and maintenance are the parts where a non-programmer with an AI tool needs an expert.",
+  "givenInformation": [
+    "The owner cannot program and built a booking app with an AI tool.",
+    "The app runs only on the laptop of the owner.",
+    "The owner changes screens and adds features without help.",
+    "Customers will use the app for two years.",
+    "The budget is ten days of a developer."
+  ],
+  "explanationOnly": [
+    "Upkeep includes backups, updates and security fixes"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Customers cannot reach an app on a laptop, and two years of use need upkeep. The owner already handles screens and features.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The owner cannot put the app online alone.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Ten days are enough for the launch and a plan for upkeep.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Hosting, data safety and updates need skills that prompts for screens do not give.", "assumptions": ["The owner lacks operations skill"], "contradictsScenario": false, "standing": "defensible", "reason": "It closes the only gap between the laptop and two years of customer use.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Customers judge an app by its screens, and a professional makes them clearer.", "assumptions": ["Customers can already reach the app"], "contradictsScenario": true, "standing": "wrong", "reason": "The owner changes screens without help, and the app stays on the laptop.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Features bring customers, and a developer builds them with better quality.", "assumptions": ["The app is already online"], "contradictsScenario": true, "standing": "wrong", "reason": "The owner adds features alone, so the paid days buy nothing new.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Better prompts raise the quality of all later work of the owner.", "assumptions": ["Prompts are the weak point"], "contradictsScenario": true, "standing": "wrong", "reason": "The prompts of the owner already work, and prompts for features do not launch the app.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup says that the owner \"changes screens and adds features with prompts, without help\". That sentence removes B, C and D directly, and all three leave the app on the laptop. No wrong answer competes with A.",
+      "recommendation": "Replace two wrong answers with developer work that partly closes the gap, for example a launch with no plan for upkeep, or a review of the code on the laptop."
+    }
+  ],
+  "verdict": "reword"
+}

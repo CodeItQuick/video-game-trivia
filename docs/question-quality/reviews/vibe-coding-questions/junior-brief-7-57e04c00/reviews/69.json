@@ -1,0 +1,40 @@
+{
+  "questionKey": "QJrRh/l8wqAE",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A colleague takes the success rate of a model on feature additions to a healthy app and uses it to plan a whole new app. The question asks if that estimate is too low, right or too high, and why.",
+  "inferredObjective": "The player knows that a result on an established code base does not carry over to a build from nothing, because the existing code supplies structure and decisions.",
+  "givenInformation": [
+    "The model added five features to a stable, tested app.",
+    "Most of the checks passed.",
+    "The same model must now build a comparable app from an empty folder.",
+    "The colleague plans with the same pass rate."
+  ],
+  "explanationOnly": [
+    "Benchmarks that ask for a full application from nothing report lower pass rates than feature benchmarks."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "In the existing app, the structure, the data model and the conventions were ready. In an empty folder the model must make all those decisions and keep them consistent, so more checks fail.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A full app of comparable size demands many more connected decisions than five additions.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The checks of the new app examine behavior about as strictly as the checks of the old one.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Models are better in new projects than in old code, so the plan is pessimistic.", "answer": "D", "removedByText": true, "resolvedBy": "The old app is 'stable, tested', and the new target is a comparable full app, not a small prototype." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A large code base uses up the context window, and an empty folder leaves it free.", "assumptions": ["Context was the limit during the five additions."], "contradictsScenario": true, "standing": "wrong", "reason": "Most checks passed with the old code present, and the new app grows to a comparable size and fills the same context.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The team had made the hard decisions before the model arrived, and the pass rate includes that help.", "assumptions": ["Design decisions are a main source of failure in a full build."], "contradictsScenario": false, "standing": "defensible", "reason": "It names the thing that differs between the two tasks and gives the correct direction of its effect.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The model did not change, so its record is the best forecast available.", "assumptions": ["Success depends on the model only."], "contradictsScenario": false, "standing": "wrong", "reason": "Success depends on the task too, and an empty folder is a different task from an addition.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Old conventions force the model into patterns that it does not prefer, and a fresh start removes this friction.", "assumptions": ["The old code was a hindrance."], "contradictsScenario": false, "standing": "edge-case", "reason": "This is true of tangled legacy code. The setup describes a stable and tested app, where limits prevent bad choices.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The expected effect of the missing existing code on the pass rate.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

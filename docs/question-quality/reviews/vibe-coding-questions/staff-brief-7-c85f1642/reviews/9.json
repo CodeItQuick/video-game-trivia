@@ -1,0 +1,125 @@
+{
+  "questionKey": "GjZgABecevPb",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A team improves web pages in rounds until they match a picture. An AI model replaces the person who writes the instruction for each round. The question asks if the final match becomes better, worse or stays the same.",
+  "inferredObjective": "The player knows the experimental result that iterative vibe coding gets worse when an AI model, and not a person, directs the rounds.",
+  "givenInformation": [
+    "The work has many rounds.",
+    "Each page must match a picture.",
+    "A person writes the instructions today.",
+    "A coding model changes the page and an AI model scores it.",
+    "An AI model will write the instructions and has the same picture and scores."
+  ],
+  "explanationOnly": [
+    "The study that compared human and AI direction over many rounds."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Experiments with this loop report that people steer the pages closer to the target over the rounds, while AI instructions drift and lose quality.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The AI model that writes the instructions steers worse than a person over many rounds.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A fact about how the AI instructions behave over the rounds, or a statement that the question asks for the result of published experiments."
+    },
+    {
+      "text": "The loop does not go back to an earlier page when the score falls.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A sentence that says what the team does with a round that gets a low score."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The AI model that writes the instructions also does the scoring, in the way that the person does.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A sentence in which \"scores\" can only be a noun, such as \"It gets the same picture and the same scores\"."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The target, the scores and the coding model stay the same. A writer that sees a low score can correct the next round, as the person does.",
+      "assumptions": ["The AI model uses the scores as well as a person, or the loop drops bad rounds."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "This holds with a strong instruction model or a loop that keeps the best round. The setup does not mention either, but it also does not exclude them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Models write long and explicit prompts, and a coding model can follow those with less doubt.",
+      "assumptions": ["Clear instructions matter more than the correct choice of the next change."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "An instruction that is easy to follow does not help when it asks for the wrong change.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A person becomes tired and ignores some scores, and a model reads each one.",
+      "assumptions": ["Consistent use of the score leads to the correct next step."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A score says how good a page is, not what to change. Consistent reading does not give the direction.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "People see which difference matters and give short corrections. AI writers add detail in each round and drift from the picture.",
+      "assumptions": ["Human direction is the part of the loop that makes the improvement."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the published comparison of human and AI direction in this type of loop.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "How closely",
+      "decidedBy": "The match between the final page and the picture, compared with today.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "word": "most likely",
+      "decidedBy": "Experimental results for human and AI direction. The text does not refer to such results.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "Words that tie the forecast to published experiments, or a fact in the setup about the AI instructions."
+    }
+  ],
+  "secondReadWords": [
+    "It sees the same picture and scores as the person"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says that the AI model has the same picture and scores as the person, and it gives no fact that makes its instructions worse. A player who does not know the one experiment can reasonably choose \"As closely as today\". The words \"most likely\" do not say which evidence decides.",
+      "recommendation": "Tie the question to evidence, for example \"What do published experiments with such rounds lead you to expect?\", or add one observed fact about the AI instructions over several rounds."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "In \"It sees the same picture and scores as the person\", the word \"scores\" reads first as a verb, because the sentence before says that an AI model \"scores it\". The player must read it again to see that \"scores\" is a noun.",
+      "recommendation": "Write \"It gets the same picture and the same scores that the person got.\""
+    },
+    {
+      "part": "answer D",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "The other answers give a cause, such as easy instructions or consistent use of scores. Answer D says only that \"the direction of the work no longer comes from a person\", which repeats the change in the setup.",
+      "recommendation": "Name the mechanism in answer D, for example that AI instructions drift from the picture over the rounds."
+    }
+  ],
+  "verdict": "reword"
+}

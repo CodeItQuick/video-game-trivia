@@ -1,0 +1,13 @@
+{
+  "questionKey": "bebPhYofm2Z/",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective avoids the technical words that the users lack, and the inferred one closes the gap between intent and words with an example. These are two sides of one concept, and both ask for the choice of a question to the user. The choice of one step for a tool fits practical application.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup says that the users \"cannot program\", \"know exactly how the finished list must look\" and got nothing from \"Longer requests\". Each fact removes a wrong answer or points at the two example lists, so general reasoning is enough.",
+      "suggestedFix": "Remove \"They know exactly how the finished list must look\" or show it through one user's request and the wrong result, so that the player must find the cause."
+    }
+  ]
+}

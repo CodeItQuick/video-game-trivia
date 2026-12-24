@@ -1,0 +1,150 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 1,
+      "questionKey": "d5FYMD3G7phy",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 3,
+      "questionKey": "c1Y04k/sw3Ju",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 5,
+      "questionKey": "PsWMiqWqxh7e",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 10,
+      "questionKey": "ZS5AyhfdSOHZ",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 42,
+      "questionKey": "6qnFZqqEqqvN",
+      "score": 99,
+      "verdict": "keep",
+      "why": "The score is 99 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Resistance to guesses: minor: answers: A, B and C each blame one thing with a general claim, and D alone declines to name a cause. Together with 'You know no other facts about the session', a careful reader finds D without knowledge of prompt-only work."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 43,
+      "questionKey": "y+Tyu3KjpO3E",
+      "score": 97,
+      "verdict": "keep",
+      "why": "The score is 97 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: minor: The question overstates the evidence a little (generalization): The reason speaks of all such tools, and the studies covered a small number of them. The player would still do the same: check the second site for these faults."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 45,
+      "questionKey": "+4bFGC6i44Dj",
+      "score": 99,
+      "verdict": "keep",
+      "why": "The score is 99 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Resistance to guesses: minor: setup: 'A nurse who cannot program' and 'the only person who works on it' name the missing skill directly, so a reader without software experience matches them to 'A developer'."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 47,
+      "questionKey": "6AZq++AC706i",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 49,
+      "questionKey": "nIDsHiBLv4Fa",
+      "score": 98,
+      "verdict": "keep",
+      "why": "The score is 98 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: minor: answer D: The question asks for a 'plan for the edit of the prompt', and D sends the prompt again with no edit, so it does not answer the question as asked."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 61,
+      "questionKey": "gRUFG/M9Y1tT",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The words \"changed requests\" can briefly read as requests for a different feature, which leans toward answer D. The answer does not change, because the log still shows no scope."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 62,
+      "questionKey": "CT8Qx9vtUqXE",
+      "score": 99,
+      "verdict": "keep",
+      "why": "The score is 99 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Resistance to guesses: minor: answer B: The setup contrasts \"an inventory app\" with \"one system for stock, orders and staff accounts\", and answer B restates that contrast as \"a single-purpose tool\" and \"a much broader system\". A careful reader finds it without knowledge of software work."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 64,
+      "questionKey": "zMX5spiUKOLl",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 65,
+      "questionKey": "KDkrlVmeAl9a",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "PsWMiqWqxh7e",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the same inference: a passed test with a wrong expected result means that the app returns that wrong result. The setup shows a test result and a discovery, and the player says what they support, so evidence interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup says that each test 'compares one result of the app with an expected result', that 'all 78 pass' and that 17 expected results 'are medically wrong'. A person who never saw an automated test can deduce that the 17 app results are wrong too.",
+      "suggestedFix": "Remove the explanation of the comparison from the setup, so that it says only that the app has 78 automated tests and all pass. The player must then supply the required knowledge of how a test compares results."
+    }
+  ]
+}

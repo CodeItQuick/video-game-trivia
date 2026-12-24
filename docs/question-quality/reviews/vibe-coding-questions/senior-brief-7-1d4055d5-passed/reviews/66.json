@@ -1,0 +1,41 @@
+{
+  "questionKey": "c4ZiMdGWaiOR",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A project finds equal fault counts in changes from agent sessions and changes from sessions without an agent. A lead concludes that agent code equals human code in reliability. Which part of the design can conceal a real difference between the two kinds of code?",
+  "inferredObjective": "The player can see that a session with an agent holds a mix of agent code and human code, so a comparison by session does not measure the code of the agent.",
+  "givenInformation": [
+    "There are 1,000 changes from sessions with an agent and 1,000 from sessions without one",
+    "The same developers made both groups",
+    "The tasks and the sizes of the changes are similar",
+    "Both groups have about the same number of faults",
+    "The lead claims that agent code is as reliable as human code"
+  ],
+  "explanationOnly": [
+    "The share of lines in an agent session that a person writes or repairs",
+    "Tools that record the author of each line"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The claim is about who wrote the code, but the groups record only if an agent was in the session. Developers write and repair code in those sessions, so the group mixes both authors, and the mix can cover a higher fault rate of the agent lines.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A change from a session with an agent also holds code that the developer wrote or repaired.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The sizes of the changes are similar, so faults for each change and faults for each line give the same picture.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The same developers in both groups remove a difference in skill.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Larger agent changes make the count for each change misleading.", "answer": "D", "removedByText": true, "resolvedBy": "The setup says that the sizes of the changes are similar." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Equal groups do not show how much agent code the project really has, so the total effect on the project stays unknown.", "assumptions": ["The claim is about the total number of faults in the project"], "contradictsScenario": true, "standing": "wrong", "reason": "The claim is about a rate of faults, and groups of equal size give a fair estimate of each rate.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The same people review and correct agent output to their own standard, so their skill makes the groups look alike.", "assumptions": ["Separate developers would show the agent effect more clearly"], "contradictsScenario": false, "standing": "wrong", "reason": "Separate developers add a difference in skill to the comparison. The same developers are a control and not a cause of a hidden difference.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The label says that an agent was present and not who wrote the faulty lines. Human lines in the agent group dilute the effect.", "assumptions": ["Agent sessions hold human code"], "contradictsScenario": false, "standing": "defensible", "reason": "The groups do not match the two things that the lead compares, and this can hide a difference in either direction.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A count for each change ignores how much code the change holds, so a density for each line is the usual correction.", "assumptions": ["The two groups have changes of different sizes"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the sizes are similar, so the unit of the count does not matter here.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

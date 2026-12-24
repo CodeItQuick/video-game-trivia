@@ -1,0 +1,20 @@
+{
+  "questionKey": "MMOXReHkJZVP",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    { "aspect": "population", "inQuestion": "Beginners in a programming course who read error explanations from an AI model", "inEvidence": "CS1 students, 106 with GPT-4 and 80 with GPT-4o", "standing": "match", "explanation": "'Beginners in your programming course' are the same group as 'CS1 students'.", "suggestedFix": "" },
+    { "aspect": "conditions", "inQuestion": "Correct and clear AI explanations do not make repairs faster than compiler messages alone", "inEvidence": "A stock LLM explanation does not speed novice repair, although students preferred the baseline explanation", "standing": "match", "explanation": "The setup repeats the studied situation: an untuned explanation that learners like, with no gain in repair speed.", "suggestedFix": "" },
+    { "aspect": "outcome", "inQuestion": "Faster repairs of programs", "inEvidence": "Speed of novice repair on six debugging tasks", "standing": "match", "explanation": "Both use repair speed. The question makes no promise about learning, which the boundary excludes.", "suggestedFix": "" },
+    { "aspect": "direction", "inQuestion": "A change to the style of expert explanations is the change to test for faster repair", "inEvidence": "Handwritten expert explanations beat GPT-4, and GPT-4o tuned to the expert style beat baseline GPT-4o", "standing": "match", "explanation": "The effect goes from the expert style to faster repair in both texts.", "suggestedFix": "" },
+    { "aspect": "limits", "inQuestion": "The question names no limit on the size of the effect", "inEvidence": "The task affected reruns and failures more than the message style did", "standing": "match", "explanation": "The question asks which explanation change to test, and it does not say that style is the largest influence. The missing limit does not change the choice.", "suggestedFix": "" },
+    { "aspect": "certainty", "inQuestion": "The change is a candidate for 'one trial'", "inEvidence": "Moderate grade, two within-subjects studies", "standing": "match", "explanation": "The word 'test' presents the style as the best candidate and not as a sure result.", "suggestedFix": "" }
+  ],
+  "design": { "kind": "experimental", "basis": "'Two within-subjects studies of CS1 students on six debugging tasks each', with expert-style messages compared to baseline messages" },
+  "overstatements": [
+    { "kind": "cause", "inQuestion": "A new explanation style can give faster repairs", "inEvidence": "Within-subjects comparisons in which the style 'speeds novice repair'", "severity": "none", "explanation": "The researchers varied the message style, so the design supports an effect of the style.", "suggestedFix": "" },
+    { "kind": "individual", "inQuestion": "The trial is for the beginners of a course as a group", "inEvidence": "Results for groups of 106 and 80 students", "severity": "none", "explanation": "The question predicts nothing for a single beginner.", "suggestedFix": "" },
+    { "kind": "likelihood", "inQuestion": "The question asks what 'you test'", "inEvidence": "The expert style beat the baseline in two studies", "severity": "none", "explanation": "A test leaves the result open, so no certain success is stated.", "suggestedFix": "" },
+    { "kind": "diagnosis", "inQuestion": "The question does not state why the present explanations fail", "inEvidence": "A comparison of message styles, not a corpus or a benchmark", "severity": "none", "explanation": "The answer selects a change to try and gives no verdict about one failure of the model.", "suggestedFix": "" },
+    { "kind": "generalization", "inQuestion": "An unnamed AI model that explains errors to course beginners", "inEvidence": "GPT-4 and GPT-4o with CS1 students", "severity": "none", "explanation": "The learners are the studied learners, and the finding repeated on two models. A trial is a careful use with another model.", "suggestedFix": "" }
+  ]
+}

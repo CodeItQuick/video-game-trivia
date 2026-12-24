@@ -1,0 +1,7 @@
+{
+  "questionKey": "bsU8RQRjZ8FN",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate the faults that a compiler stops from the missing behavior that a successful build hides. The four answers are faults on the two sides of that limit, so the type is conceptual understanding. The player needs to know what a Kotlin build checks, and the setup does not explain it.",
+  "flags": []
+}

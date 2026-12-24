@@ -1,0 +1,46 @@
+{
+  "questionKey": "1FD08rf+GL4A",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Non-programmers check AI analyses after a general warning and approve them. What kind of faults remain in the approved work?",
+  "inferredObjective": "The player knows that a general warning does not make a review effective, and that people without training miss important faults even when no code knowledge is necessary to notice them.",
+  "givenInformation": [
+    "The sales staff cannot program",
+    "An AI tool analyzes customer data for them",
+    "A text above each analysis warns of frequent mistakes",
+    "The staff look for mistakes and then approve",
+    "You examine the approved analyses"
+  ],
+  "explanationOnly": [
+    "The study that measured how many flaws end users miss",
+    "People trust fluent output although they read a warning"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Reviewers miss faults because they trust plausible output and do not know what to check, not only because they cannot read code. Some of the missed faults are therefore serious and visible in the result.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Reviewers miss visible faults in plausible AI output even after a warning", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The AI analyses contain some serious faults", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The staff searched with care and know their customers, so what remains sits in the code, such as a wrong join.", "assumptions": ["A warned person finds every fault that is visible without code"], "contradictsScenario": false, "standing": "wrong", "reason": "It claims that all remaining faults need code knowledge, but people also miss implausible numbers and wrong conclusions.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A warning says that faults exist but not where. Busy staff accept a fluent analysis, so grave and visible faults pass.", "assumptions": ["The search is not systematic"], "contradictsScenario": false, "standing": "defensible", "reason": "It claims only that such faults are among the missed ones, and this agrees with experience of human review of AI output.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Sales staff know the business, so a fault that matters for a decision looks strange to them.", "assumptions": ["Large faults always look strange"], "contradictsScenario": false, "standing": "wrong", "reason": "A plausible but wrong figure can be serious, and nothing in the scenario limits the size of missed faults.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Customer data is often dirty, and staff who look for AI mistakes do not question the input.", "assumptions": ["The tool itself makes no undetected mistakes"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the AI often makes mistakes, so no reason exists to blame only the data.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Only answer B makes a partial claim, \"They include serious errors\". The other three speak of all flaws: \"Only a person who can program\", \"They are too small\" and \"and not from the AI tool\". A player who knows nothing of the subject picks the one claim that a single example makes true.",
+      "recommendation": "Give the four answers the same strength, for example \"Most of them ...\" in each one, and remove \"Only\" from answer A and \"and not from the AI tool\" from answer D."
+    }
+  ],
+  "verdict": "reword"
+}

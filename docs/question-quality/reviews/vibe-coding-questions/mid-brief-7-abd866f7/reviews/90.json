@@ -1,0 +1,125 @@
+{
+  "questionKey": "7cZG+f5amoZ6",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two groups use the same AI tool with equal trust in it and in themselves. One only runs its scripts, the other also gets a colleague review. How does their self-rated certainty compare?",
+  "inferredObjective": "The player knows that confidence in AI-written code follows trust in the tool and in oneself more than the strength of the check.",
+  "givenInformation": [
+    "Both groups use the same AI tool for analysis scripts.",
+    "Group 1 only runs the script and looks at the output.",
+    "Group 2 also has a colleague review of each script.",
+    "Trust in the tool and in their own skills is equal.",
+    "Each researcher rates how sure they are that the script is correct."
+  ],
+  "explanationOnly": [
+    "The scripts are for analysis."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The setup holds equal the two trust factors, which suggests that they drive the confidence and that the check adds little.",
+  "confidence": 0.62,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Self-rated confidence follows trust and hardly reacts to a review by a colleague.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A fact in the setup on what the ratings followed in earlier data, or the result of the survey."
+    },
+    {
+      "text": "The ratings do not come directly after a review that found and repaired faults.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The moment of the rating: before or after the colleague reviews the script."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The rating comes after the review, so an approved script gives its author a real reason to be more sure.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "State when each researcher gives the rating."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A review brings doubts and faults to light, so people without one stay overconfident.",
+      "assumptions": [
+        "The reviews often find faults, and these lower the rating."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs reviews that shake the author and leave the doubt open, which the setup does not suggest.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A person who shares the responsibility for a script feels safer about it.",
+      "assumptions": [
+        "The rating measures comfort and not belief in correctness."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The rating asks if the script is correct, and shared responsibility gives no evidence for that.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "People judge AI output by their trust in the tool and in themselves. Those are equal, so the ratings are close.",
+      "assumptions": [
+        "The kind of check has little effect on felt certainty."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The setup equalizes the strongest known drivers of confidence.",
+      "resolvedBy": "A sentence that says what the ratings followed in earlier data."
+    },
+    {
+      "answer": "D",
+      "argument": "The only difference between the groups is a second check. A script that passed a review gives a rational author more reason to be sure.",
+      "assumptions": [
+        "The rating follows the review.",
+        "Researchers use the review as evidence."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "With all else equal, the added evidence is the only factor that the text gives for a difference, and nothing in the text says that people ignore it.",
+      "resolvedBy": "A fact that shows if confidence reacts to the kind of check, and the moment of the rating."
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "compare",
+      "decidedBy": "The mean confidence rating of each group",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "The review is the only difference between the groups, so \"Group 2 rates clearly higher, because its check is stronger\" is a sound prediction. \"Both rate about the same\" is sound only for a player who knows a specific survey result.",
+      "recommendation": "Add one observed fact to the setup that shows what confidence follows, or ask what the ratings can and cannot prove about correctness."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Each researcher rates how sure they are\" does not say if the rating comes before or after the colleague reviews the script. A rating after an approval favors answer D.",
+      "recommendation": "State the moment of the rating."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Three answers say \"rates clearly higher\" and one says \"about the same\". Together with \"equal trust\" in the setup, the odd answer stands out.",
+      "recommendation": "Give the answers two directions with two reasons each, so that no answer stands alone."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,45 @@
+{
+  "questionKey": "rs3exzdZXXZy",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A balanced trial shows faster repairs with one explanation style of a tool. The teacher wants the tool in place of debugging lessons. What does the trial not tell us that matters for this plan?",
+  "inferredObjective": "The player separates speed with a tool from learning, and recognizes which confounds a counterbalanced design already controls.",
+  "givenInformation": [
+    "Each beginner used both explanation styles",
+    "Half of the beginners started with each style",
+    "Each task appeared equally often with each style",
+    "Repairs were faster with the style that copies experts",
+    "The teacher wants to replace debugging lessons with the tool"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Lessons exist so that beginners can debug alone. The trial measured speed while the tool helped, so it does not show what they can do without it. The design already balances order, person and task.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Debugging lessons have the goal that students can debug without help", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The repairs were timed while the tool was in use", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for a weakness in the comparison of the two styles", "answer": "B", "removedByText": true, "resolvedBy": "The question names the plan of the teacher, and half of the beginners started with each style" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The plan removes the lessons, so the skill that remains after the tool is gone is what counts, and nobody measured it.", "assumptions": ["The course wants independent skill"], "contradictsScenario": false, "standing": "defensible", "reason": "No fact of the trial covers repair without the tool, and the plan depends on it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "People get faster with practice, so the style that comes second has an advantage.", "assumptions": ["The order was not balanced"], "contradictsScenario": true, "standing": "wrong", "reason": "Half of the beginners started with each style, so practice helps both styles equally.", "resolvedBy": "" },
+    { "answer": "C", "argument": "If strong students chose the expert style, the speed comes from the students.", "assumptions": ["Students could choose or had unequal exposure"], "contradictsScenario": true, "standing": "wrong", "reason": "Each beginner used both styles, so each person is compared with himself or herself.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Easy tasks take less time, so an uneven spread of tasks produces the same result.", "assumptions": ["Tasks were spread unevenly"], "contradictsScenario": true, "standing": "wrong", "reason": "Each task appeared equally often with each style.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The question asks about \"the plan of the teacher\", and only answer A names the tool that the plan is about. The other three name the \"expert style\" or the first half of the trial. A reader who does not understand the balanced design still finds A.",
+      "recommendation": "Change one wrong answer so that it also concerns the plan or the tool, and is settled by the setup."
+    }
+  ],
+  "verdict": "keep"
+}

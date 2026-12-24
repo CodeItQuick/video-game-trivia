@@ -1,0 +1,97 @@
+{
+  "questionKey": "xZG4E6qvM03R",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One developer with many years of professional experience, among four developers.",
+      "inEvidence": "Experienced professional developers: 13 observed and 99 surveyed.",
+      "standing": "match",
+      "explanation": "The person that the player must identify belongs to the studied group. The evidence does not describe the other three developers, but the question states nothing about their habits.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Developers give a coding agent a feature task at work.",
+      "inEvidence": "Field observations and a survey of developers who used agents in 2025.",
+      "standing": "match",
+      "explanation": "An order status feature is an ordinary example of work with an agent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The content of the first message: who decides the design.",
+      "inEvidence": "Developers 'keep control of design and implementation' and 'steer the agent'.",
+      "standing": "match",
+      "explanation": "The message that fixes the database column and the page shows control of the design. The other messages leave the design to the agent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The experienced developer sends the message with the design decisions.",
+      "inEvidence": "Experienced developers mostly keep the design decisions.",
+      "standing": "match",
+      "explanation": "Both go from experience to control of the design.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No limit is named.",
+      "inEvidence": "A small field sample, a survey, and an interview study with a continuum from delegation to co-creation.",
+      "standing": "match",
+      "explanation": "The continuum means that some experienced developers delegate, and 'most likely' leaves room for them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Most likely comes from the experienced developer'.",
+      "inEvidence": "Moderate grade, and 'mostly do not vibe code'.",
+      "standing": "match",
+      "explanation": "'Most likely' has the same strength as 'mostly'.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "Field observations of 13 and a survey of 99 experienced developers, with a 2025 interview study" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Experience is a sign of who wrote the message.",
+      "inEvidence": "A description of how experienced developers work.",
+      "severity": "none",
+      "explanation": "The question asks for a recognition and does not say that experience produces the behavior.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One experienced developer.",
+      "inEvidence": "What most of a group does.",
+      "severity": "none",
+      "explanation": "The words 'most likely' keep the step from group to person a probability.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The most likely sender.",
+      "inEvidence": "'Mostly do not vibe code with agents'.",
+      "severity": "none",
+      "explanation": "The question does not say that each experienced developer always writes such a message.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No system fails in the setup.",
+      "inEvidence": "No benchmark or corpus is used.",
+      "severity": "none",
+      "explanation": "There is no failure to explain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A developer with long professional experience and an unnamed agent.",
+      "inEvidence": "Experienced professionals who use agents, with models not named.",
+      "severity": "none",
+      "explanation": "The question stays with professionals, and it does not extend the result to another group.",
+      "suggestedFix": ""
+    }
+  ]
+}

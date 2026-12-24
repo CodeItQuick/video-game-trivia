@@ -1,0 +1,43 @@
+{
+  "questionKey": "nh21MyAoNuJx",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A model made web pages with accessibility faults and now makes native Android screens in Compose. Does the team still need an accessibility scan, and for what reason?",
+  "inferredObjective": "The player knows that accessibility faults of generated interfaces are not limited to the web, and that neither a modern toolkit nor a prompt replaces a check.",
+  "givenInformation": [
+    "A scan found accessibility faults in web pages from the model",
+    "The same model now generates native Android screens",
+    "The screens use Jetpack Compose, a newer layout toolkit",
+    "The team discusses the need for a scan"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The same model leaves out labels, contrast and touch target sizes on native screens too. Compose gives some defaults, but the developer must still supply content descriptions and semantics for custom elements.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Generated native screens also show accessibility faults", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Compose does not supply all accessibility information by itself", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "No general evidence shows that Compose screens have more faults than older layouts", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The fault comes from the habits of the model, and those habits move to the new platform. A scan is cheap compared with a release that some users cannot operate.", "assumptions": ["The model is no more careful on Android than on the web"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the web result and from the kinds of faults that also exist on native screens.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A newer toolkit has fewer training examples, so the model makes more mistakes with it.", "assumptions": ["A comparison shows more faults in Compose than in XML layouts"], "contradictsScenario": false, "standing": "wrong", "reason": "The decision is right, but the reason claims a difference between toolkits that is not established. The scan is necessary without it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Material components in Compose set roles, touch targets and semantics by default.", "assumptions": ["The screens use standard components only, and defaults cover all needs"], "contradictsScenario": false, "standing": "wrong", "reason": "Defaults do not write the description of an icon or an image, and they do not cover custom elements or chosen colors.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An explicit accessibility instruction in each prompt improves the output clearly.", "assumptions": ["The model follows the instruction completely each time"], "contradictsScenario": false, "standing": "wrong", "reason": "An instruction lowers the number of faults and does not guarantee their absence, so a check stays necessary.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"a request in each prompt\" does not say what the prompt requests, and the setup mentions no such request. The player must infer that it is a request for accessible screens.",
+      "recommendation": "Write \"a request for accessibility in each prompt\"."
+    }
+  ],
+  "verdict": "keep"
+}

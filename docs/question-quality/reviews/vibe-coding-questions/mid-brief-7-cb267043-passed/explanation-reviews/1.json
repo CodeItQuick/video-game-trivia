@@ -1,0 +1,15 @@
+{
+  "explanationKey": "Z5oZ62xEWPrY",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Reserve time to test each workflow and to repair several of them\" is the plan that the marked answer describes, and the 61.8 percent figure points the same way.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of \"two workflows that work\", \"the other 18\", \"rare input or layout\" and \"a new build\", and each of these is in the displayed setup or answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The best of 16 models passed only 61.8 percent of the workflows, so failures among 18 untested workflows are the normal result.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expected only rare-input failures reads that \"a plan for rare input or layout alone is too hopeful\", with the pass rates as the reason.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The benchmark results come first with their numbers. The conclusion for the 18 workflows starts with \"So\", and the advice starts with \"Reserve time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the number of benchmarks, the 16 models and the name Claude Opus 4.6. The setup is about a strong 2026 model, so no other limit changes the plan.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence tells the player to test each workflow and to keep time for repairs.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The strong model, the one run, the 20 workflows, the two tests and the two weeks are all in the setup. The explanation adds only research findings.", "suggestedFix": "" }
+  ]
+}

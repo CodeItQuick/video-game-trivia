@@ -1,0 +1,34 @@
+{
+  "questionKey": "eOxiAYK2mlsJ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "When experienced professional developers use coding agents at work, what is their usual way to work with them?",
+  "inferredObjective": "The player knows that experienced developers plan, supervise and check the work of an agent, and do not hand over the whole job.",
+  "givenInformation": ["The developers are experienced professionals.", "They used coding agents in their work in 2025.", "Researchers observed and surveyed them.", "The question asks for the usual way of work."],
+  "explanationOnly": ["The research used both observation and a survey.", "The year 2025."],
+  "selectedAnswer": "A",
+  "selectedReason": "Experienced developers stay responsible for design and quality, so they direct the agent, limit its tasks and review its output.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Experienced developers remain accountable for the code that they ship.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The developers in the study do use agents.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A professional owns the result, so he sets the plan, gives bounded tasks and reviews each change.", "assumptions": ["Accountability for the code stays with the developer."], "contradictsScenario": false, "standing": "defensible", "reason": "It fits agent use by experienced people who answer for production code.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Many experienced developers distrust generated code and avoid it.", "assumptions": ["The group includes people who do not use agents."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that these developers used coding agents.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Agents in 2025 can complete whole tasks, and an expert knows how to specify them well enough to let go.", "assumptions": ["The work has low risk or strong automated checks."], "contradictsScenario": false, "standing": "edge-case", "reason": "It suits throwaway or well-guarded tasks, not the usual professional work that the setup describes.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Developers try different modes while the tools are new.", "assumptions": ["The developers have no settled practice."], "contradictsScenario": false, "standing": "wrong", "reason": "Experienced people choose a mode by task and risk, not at random.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "mostly", "decidedBy": "The most common practice in the observed and surveyed group.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "Only \"Full delegation\" tempts a person with some knowledge. \"Refuse agents\" contradicts the setup, which says that the developers used coding agents. \"Random switching\" describes no practice that a professional defends.", "recommendation": "Replace answers B and D with real ways to work with an agent, for example use for prototypes only, or acceptance of changes after the tests pass." },
+    { "part": "answers", "category": "consistent-style", "severity": "minor", "explanation": "\"Retain control\" and \"Refuse agents\" are verb phrases, and \"Full delegation\" and \"Random switching\" are noun phrases.", "recommendation": "Give the four answers one grammatical form." }
+  ],
+  "verdict": "reword"
+}

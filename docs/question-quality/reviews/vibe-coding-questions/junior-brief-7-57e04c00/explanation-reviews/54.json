@@ -1,0 +1,15 @@
+{
+  "explanationKey": "HDbiDWIFfHsI",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the colleague \"tested one free model and made a statement about AI in general\" and tells the player to \"repeat the test with a stronger model\". Both support the same request to a paid model.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The free model, the three attempts, the ten more attempts, the longer request and the smaller app are all in the displayed text. The other numbers are introduced as study results.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason: the statement covers AI in general, the test covered one free model, and the tier of the model \"decides much of the result\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose ten more attempts reads that \"three attempts already gave similar results, so ten more tell you little\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The figures 11 to 14, 0 to 4 and 11.7 to 67.7 percent match the claim and carry their study or year. The sentence on the tier is the claim itself, and the advice stands apart in the last sentence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It dates both results (2025 and 2026) and names whole-app and whole-repository tasks. The model names and the ViBench detail in the boundary do not change the choice of the next test.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Before you reject an idea, repeat the test with a stronger model\" is a direct action for work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the model is free, that there were three attempts and that each built two or three functions. The explanation adds only research and subject knowledge.", "suggestedFix": "" }
+  ]
+}

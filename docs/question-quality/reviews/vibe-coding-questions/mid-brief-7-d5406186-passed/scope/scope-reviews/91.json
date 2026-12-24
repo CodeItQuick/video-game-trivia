@@ -1,0 +1,100 @@
+{
+  "questionKey": "PScRC65inRXM",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A person who checks an analysis script that an AI wrote",
+      "inEvidence": "22 analysts with Code Interpreter output and 8 users of ChatGPT data analysis",
+      "standing": "match",
+      "explanation": "The player takes the role of a person who checks an AI-generated data analysis, as in both studies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A script joins two tables and adds up revenue, and the total already agrees with the accounts",
+      "inEvidence": "Checks of AI-generated analyses against known values and through intermediate tables",
+      "standing": "match",
+      "explanation": "The total against the accounts is a comparison with a known value, and the joined orders are an intermediate table.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A look at the joined orders against the source table can show a wrong group",
+      "inEvidence": "People 'inspect intermediate tables' and check the data as much as the code",
+      "standing": "match",
+      "explanation": "The claim reports which checks people use and measures no detection rate. The question claims no rate either. That this check can show a wrong group follows from the join in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A result that agrees with a known total still leaves a reason to inspect the data",
+      "inEvidence": "Checkers use known values and also intermediate tables",
+      "standing": "match",
+      "explanation": "The question adds the second kind of check to the first, as the claim describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One check for one join, with no statement about how many analysts do it",
+      "inEvidence": "Small qualitative samples with tools of 2023 and 2024",
+      "standing": "match",
+      "explanation": "The sample size limits statements about how common the practice is, and the question makes none.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The check 'can show' an order in the wrong group",
+      "inEvidence": "Moderate grade, qualitative description of checks",
+      "standing": "match",
+      "explanation": "'Can show' states a possibility and does not promise that each error is found.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'A 2024 qualitative study of 22 analysts' and 'a 2024 formative study of 8 users'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "What a comparison can reveal",
+      "inEvidence": "A description of the checks that people do",
+      "severity": "none",
+      "explanation": "The question does not say that the check leads to better analyses.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One script with one join",
+      "inEvidence": "Practices seen in small groups of analysts",
+      "severity": "none",
+      "explanation": "No group rate is carried over to the script.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'can show'",
+      "inEvidence": "No frequency in the claim",
+      "severity": "none",
+      "explanation": "The question gives no frequency for join errors or for their detection.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player wants to know if an error exists",
+      "inEvidence": "Qualitative studies, with no benchmark scores",
+      "severity": "none",
+      "explanation": "The setup reports no failure, so there is none to explain from a corpus.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI and a revenue report",
+      "inEvidence": "Code Interpreter and ChatGPT data analysis",
+      "severity": "none",
+      "explanation": "The check compares two tables, and its use does not depend on which tool wrote the script.",
+      "suggestedFix": ""
+    }
+  ]
+}

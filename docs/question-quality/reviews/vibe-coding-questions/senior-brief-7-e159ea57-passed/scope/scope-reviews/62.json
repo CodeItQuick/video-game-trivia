@@ -1,0 +1,97 @@
+{
+  "questionKey": "CT8Qx9vtUqXE",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A clinician with no coding experience who built an inventory app with an AI tool",
+      "inEvidence": "Domain experts with little or no coding experience, one of them with a clinical inventory app",
+      "standing": "match",
+      "explanation": "The setup retells the clinical case of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The first app is a small tool. The next system covers stock, orders and staff accounts with 80 requirements",
+      "inEvidence": "\"Single-purpose tools\" with \"narrow scope\"",
+      "standing": "match",
+      "explanation": "The second system is outside the studied situation on purpose. The answer says exactly that the pace does not carry over to it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Build time: 13 hours for eight requirements",
+      "inEvidence": "\"All eight requirements in about 13 hours\"",
+      "standing": "match",
+      "explanation": "The measure and the numbers are the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The pace of a narrow tool is weak support for a broad system",
+      "inEvidence": "The quick builds are reported for narrow scope only",
+      "standing": "match",
+      "explanation": "The answer criticizes the transfer of the pace. It does not state how much longer the broad system takes, which the claim does not give.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The answer makes the narrow scope the point of the question",
+      "inEvidence": "\"Self-evaluated, narrow scope, and silent on long-term upkeep\"",
+      "standing": "match",
+      "explanation": "The limit that matters for the estimate is the scope, and the player learns it. Self-evaluation and upkeep do not change which answer is correct.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The scope is the main weakness of the estimate",
+      "inEvidence": "Moderate grade, case reports by the builders",
+      "standing": "match",
+      "explanation": "A warning against extrapolation from one narrow case needs no strong evidence, and the case reports support it.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"2026 case reports written by the builders\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The estimate uses a pace from another kind of project",
+      "inEvidence": "Reported build times of narrow tools",
+      "severity": "none",
+      "explanation": "The answer names a flaw in the reasoning of the plan. It does not claim that breadth was shown to cause a delay.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The estimate for this clinician is weak",
+      "inEvidence": "Single cases with narrow scope",
+      "severity": "none",
+      "explanation": "The question predicts no result for the clinician. It only refuses a prediction that rests on one case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The pace belongs to a single-purpose tool",
+      "inEvidence": "Domain experts \"can build\" such tools quickly",
+      "severity": "none",
+      "explanation": "The 13 hours stand as a past event of one project and not as what always happens.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "A plan is judged, and no system failed",
+      "inEvidence": "No benchmark",
+      "severity": "none",
+      "explanation": "There is no failed task that the question tries to explain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The result of the small app must not be applied to the broad hospital system",
+      "inEvidence": "The reports cover narrow tools only",
+      "severity": "none",
+      "explanation": "The correct answer teaches the player not to generalize the case.",
+      "suggestedFix": ""
+    }
+  ]
+}

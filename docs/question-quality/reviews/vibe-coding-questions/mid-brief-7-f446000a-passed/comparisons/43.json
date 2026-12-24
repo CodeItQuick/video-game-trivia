@@ -1,0 +1,13 @@
+{
+  "questionKey": "Ueec2r1YSNqg",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to predict what shortens the way from generated screens to production. The written objective leaves the property open, and the blind review names it: no integration with existing company systems. That is a narrower statement of the same concept. The question text tests it, because it asks which property of the new app is the best reason to expect a shorter way to production. The answers are properties that lead to a future result, so prediction fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind review marks the question as answerable without knowledge, and the text agrees. The setup says that the tool \"generated all screens in a few days, and users liked them\", which removes the answers about fewer screens, a stronger model and an approved prototype. The one other fact about the work is that each app \"also had to use the customer and order systems of the company\", and the marked answer is the absence of exactly that. A player can match the two by elimination and does not need to know that integration is the usual bottleneck.",
+      "suggestedFix": "Make the systems less visible as the only remaining cause. For example, state the use of the customer and order systems as one of several ordinary facts about the four apps, so that the player must know which fact costs the months."
+    }
+  ]
+}

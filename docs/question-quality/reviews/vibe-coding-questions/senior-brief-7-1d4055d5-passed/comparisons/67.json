@@ -1,0 +1,13 @@
+{
+  "questionKey": "tE+5FMBPQvev",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The author asks in which kind of task the use of AI differs between women and men. The reviewer names the same split and adds its likely basis, that tool use follows the existing roles. The player predicts a survey pattern after equal access to the tools, so prediction fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup says that 'men did most of the technical building' and that 'Women and men worked equally on the ideas'. The marked pattern, less for coding and about equal for brainstorming, copies this split. A player who assumes that tool use follows the work gets the answer without knowledge of AI use.",
+      "suggestedFix": "Remove the two sentences about the past division of work, so that the player must predict in which kind of task the use differs."
+    }
+  ]
+}

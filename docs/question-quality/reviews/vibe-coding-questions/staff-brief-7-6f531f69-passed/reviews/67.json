@@ -1,0 +1,42 @@
+{
+  "questionKey": "bebPhYofm2Z/",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Users who cannot program know the result they want, but their written requests produce wrong list programs, even when they write more. Which clarifying question addresses the reason for that?",
+  "inferredObjective": "The player finds that the gap is between the intent and its words, and closes it with concrete examples that a layperson can judge.",
+  "givenInformation": [
+    "The users cannot program.",
+    "They know exactly how the finished list must look.",
+    "The programs often do something else.",
+    "Longer requests gave the same faults.",
+    "The tool asks one question before it writes code."
+  ],
+  "explanationOnly": [
+    "Plain words such as sort by date or without duplicates have several exact meanings."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The users can recognize the right result but cannot put it in exact words. A choice between two example lists shows which meaning is right and needs no programming terms.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The model reads the request in a different way from the user, and more words do not remove this.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The two example lists differ in the point that the request leaves open.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The users can judge a finished list.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The cause is that the users describe the result and never the procedure.", "answer": "A", "removedByText": true, "resolvedBy": "The users cannot program and know only how the finished list looks, so they cannot supply a procedure." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Requests that name only the result leave the procedure to the model, and that is where it goes wrong.", "assumptions": ["Users can state correct steps"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup gives them knowledge of the result only, and a model can derive the steps when the result is clear.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Recognition is easier than description, and an example leaves no doubt about the meaning.", "assumptions": ["The tool can build two fitting examples"], "contradictsScenario": false, "standing": "defensible", "reason": "It uses the one thing that the users know exactly and avoids more prose, which already failed.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Text that is sorted as numbers, or the wrong order, is a classic fault of list programs.", "assumptions": ["Users know what a data type is"], "contradictsScenario": true, "standing": "wrong", "reason": "People who cannot program do not know data types, and the question does not cover the filter.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Users often forget a rule, and a reminder can bring it out.", "assumptions": ["The cause is a missing detail"], "contradictsScenario": true, "standing": "wrong", "reason": "Longer requests gave the same faults, so more details in words are not the remedy.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The evidence of the setup: a known result, no programming skill and no gain from longer requests", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,607 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798123837995",
+  "questions": [
+    {
+      "position": 16,
+      "questionKey": "Gbya/M8qECK5",
+      "setup": "An AI model turns screenshots of web pages into code. You tested it on pages that only show text and images, and seven of ten page parts were correct. Next, it rebuilds pages with menus, filters and pop-up windows. A colleague expects that seven of ten of these interactive parts will work correctly.",
+      "question": "How do you judge the forecast of your colleague for the interactive parts?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About right, because the same model makes both kinds of parts"
+        },
+        {
+          "label": "B",
+          "text": "About right, because the screenshots show both kinds of parts"
+        },
+        {
+          "label": "C",
+          "text": "Too high, because models generate behavior worse than static content"
+        },
+        {
+          "label": "D",
+          "text": "Too low, because menus and filters follow patterns that models know well"
+        }
+      ]
+    },
+    {
+      "position": 20,
+      "questionKey": "CTpeyl28d67D",
+      "setup": "An AI writes scripts that calculate the yearly sales of each store from order files. Before you use a result, a developer reads the script, and the script must run without errors. You add one more check. It must be able to show a wrong total when the script looks correct.",
+      "question": "Which added check can show a wrong store total that the first two checks miss?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Ask the AI to explain how the script calculates each total"
+        },
+        {
+          "label": "B",
+          "text": "Compare the total of one store with its known sales figure"
+        },
+        {
+          "label": "C",
+          "text": "Ask a second AI model to read the script for errors"
+        },
+        {
+          "label": "D",
+          "text": "Run the script again, and compare the two totals of each store"
+        }
+      ]
+    },
+    {
+      "position": 21,
+      "questionKey": "fTCpsRS2IBqy",
+      "setup": "For each report that your sales staff request, an AI model writes four different SQL queries. One of the four is right. The staff cannot read SQL. A page shows them the result of each query on a small example table that was chosen for this check. The staff pick the result that fits the request.",
+      "question": "How good do you expect the query picks of the sales staff to be?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Right for most requests, because results can expose a wrong query"
+        },
+        {
+          "label": "B",
+          "text": "Right for nearly all requests, because the staff know the correct result"
+        },
+        {
+          "label": "C",
+          "text": "Little better than random picks, because the staff cannot check the logic"
+        },
+        {
+          "label": "D",
+          "text": "Good only if the page also explains each query in plain words"
+        }
+      ]
+    },
+    {
+      "position": 22,
+      "questionKey": "1wt5NE7GrdHU",
+      "setup": "In a course, students build a web page, and only an LLM writes the code. Some students have web experience, and the others are beginners. Many pages show errors during the work. The teacher has a tip: \"Ask the LLM to fix the errors.\" The goal is a page that runs at the end.",
+      "question": "To which students does the teacher give the tip about errors?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "To both groups, because beginners who ask also get running pages more often"
+        },
+        {
+          "label": "B",
+          "text": "Only to beginners, because experienced students find the cause themselves"
+        },
+        {
+          "label": "C",
+          "text": "To neither group, because a fix by an LLM usually adds new errors"
+        },
+        {
+          "label": "D",
+          "text": "Only to experienced students, because beginners cannot judge a fix"
+        }
+      ]
+    },
+    {
+      "position": 25,
+      "questionKey": "mY16egjeUEZH",
+      "setup": "Thirty shop owners with no web experience get an AI tool that generates whole sites. A start wizard asks questions and makes a site. Then each owner adapts the site to the shop in several steps. You have a few hours to help them, and you want each owner to finish.",
+      "question": "On which part of the work do you spend most of your help for the shop owners?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "On the start wizard, because people struggle most with a new tool"
+        },
+        {
+          "label": "B",
+          "text": "On the first change, because the owners have enough practice after it"
+        },
+        {
+          "label": "C",
+          "text": "On each part equally, because the AI does the technical work throughout"
+        },
+        {
+          "label": "D",
+          "text": "On the later changes, because more owners fail as the customization continues"
+        }
+      ]
+    },
+    {
+      "position": 32,
+      "questionKey": "3omSXnS/9HIO",
+      "setup": "It is 2025. A leading coding agent gets 20 feature requests for your existing shop system. Each request uses everyday words, without hints about the code. Each feature needs changes in several files. The agent works alone and has one attempt for each feature. A feature must pass its tests and break nothing.",
+      "question": "Besides review, which time plan for the developers fits the work that the agent will most likely deliver?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Time to repair old functions that a few features break"
+        },
+        {
+          "label": "B",
+          "text": "Time to finish the one or two largest features"
+        },
+        {
+          "label": "C",
+          "text": "Time to finish or redo most of the features"
+        },
+        {
+          "label": "D",
+          "text": "Time to finish or redo about a quarter of the features"
+        }
+      ]
+    },
+    {
+      "position": 34,
+      "questionKey": "zytryvNEBHSC",
+      "setup": "A coding agent built a complete web app on your laptop, and the app runs there. Three colleagues copy the project to new laptops of the same type. They follow the start instructions of the agent. On each new laptop, the app stops with an error before the first page appears.",
+      "question": "What most likely stops the app on the three new laptops?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A network port that another program on the laptop already uses"
+        },
+        {
+          "label": "B",
+          "text": "A fault in the code that appears only at the first start"
+        },
+        {
+          "label": "C",
+          "text": "A package or a setting that the project files do not mention"
+        },
+        {
+          "label": "D",
+          "text": "A project file that was damaged when the colleagues copied it"
+        }
+      ]
+    },
+    {
+      "position": 58,
+      "questionKey": "QwZEfgD2TaMZ",
+      "setup": "In 2026, an AI coding system makes a web app from your page designs and a list of behaviors. You compare each page with its design, and nine of ten pages match. Nobody tested the listed behaviors yet. Your manager wants an estimate of how many of them work.",
+      "question": "Which estimate do you give your manager for the listed behaviors that work?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Fewer than nine of ten, because such apps often look better than they work"
+        },
+        {
+          "label": "B",
+          "text": "About nine of ten, because a page that matches usually has working controls"
+        },
+        {
+          "label": "C",
+          "text": "More than nine of ten, because models write logic better than layouts"
+        },
+        {
+          "label": "D",
+          "text": "About nine of ten, because one system made the pages and the behaviors"
+        }
+      ]
+    },
+    {
+      "position": 60,
+      "questionKey": "TmLpkfDII6y2",
+      "setup": "You and a coding agent finished two features in one long session. The code is in the repository. Only in the chat, you also agreed on a plan for a third feature. The agent now mixes details of the three features.",
+      "question": "Which step gives the agent the plan for the third feature without the old details?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Commit the two features, and start a new session in the repository"
+        },
+        {
+          "label": "B",
+          "text": "Write the plan to a file, and start a new session with it"
+        },
+        {
+          "label": "C",
+          "text": "Change to a model with a larger context window, and continue here"
+        },
+        {
+          "label": "D",
+          "text": "Repeat the plan in this chat, and tell the agent to forget the rest"
+        }
+      ]
+    },
+    {
+      "position": 63,
+      "questionKey": "xhgypgXlzqDc",
+      "setup": "A product team vibe coded a prototype of a room booking app for its company. The product manager reports: \"All 12 screens are complete and users like them. We are 90 percent ready for production.\"",
+      "question": "Which count tests the \"90 percent ready\" of the product manager best?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "How many screens passed the demo without an error"
+        },
+        {
+          "label": "B",
+          "text": "How many screens let users finish their task in a prototype test"
+        },
+        {
+          "label": "C",
+          "text": "How many screens use the live calendar and login systems"
+        },
+        {
+          "label": "D",
+          "text": "How many screens match the design rules of the company"
+        }
+      ]
+    },
+    {
+      "position": 66,
+      "questionKey": "Gx5xumZxzNHP",
+      "setup": "You ask a current commercial model for 200 short functions, once in Chinese and once in English. Both languages give correct functions equally often. You then send the same requests to several code models from 2024, which learned mostly from English text.",
+      "question": "Which result do you expect from the code models of 2024?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About half of them do better in each language"
+        },
+        {
+          "label": "B",
+          "text": "Most of them do about equally well in both languages"
+        },
+        {
+          "label": "C",
+          "text": "Most of them do better in English"
+        },
+        {
+          "label": "D",
+          "text": "Most of them do better in Chinese"
+        }
+      ]
+    },
+    {
+      "position": 67,
+      "questionKey": "Dm8lruzGI5i6",
+      "setup": "You tested what 40 students know about how language models work. In the same week, you rated their prompts. The students with more of this knowledge wrote better prompts. You now plan the next course, with new students.",
+      "question": "Which plan for the next course rests only on what this result shows?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Repeat the knowledge test, to estimate who writes good prompts"
+        },
+        {
+          "label": "B",
+          "text": "Give more practice with prompts, so that the knowledge of models improves"
+        },
+        {
+          "label": "C",
+          "text": "Ask who uses AI most often, to estimate who writes good prompts"
+        },
+        {
+          "label": "D",
+          "text": "Teach how models work, so that the prompts of the students improve"
+        }
+      ]
+    },
+    {
+      "position": 68,
+      "questionKey": "GPwYgEHnaKic",
+      "setup": "Student teams build products with generative AI in your four-week hackathon. A jury scores each whole product. Last year, teams with skilled programmers scored no better than other teams. In many weak products, each part worked alone, but the parts did not fit together. You can pay for one form of support.",
+      "question": "Which support addresses the most likely cause of the weak products?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A collection of tested prompts for product parts"
+        },
+        {
+          "label": "B",
+          "text": "A workshop on team roles and communication"
+        },
+        {
+          "label": "C",
+          "text": "A paid plan for a stronger AI model"
+        },
+        {
+          "label": "D",
+          "text": "A course on programming with AI models"
+        }
+      ]
+    },
+    {
+      "position": 71,
+      "questionKey": "z0wwRmrS5556",
+      "setup": "Two teams use the same mid-tier AI model to build a backend. Both requests contain the same full description of the API. The same tests check the responses of both backends. The backend from request A passes 90 percent of the tests. The backend from request B passes 60 percent.",
+      "question": "Which property of request B explains its lower pass rate best?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It prescribes the code layers, the database and the database library"
+        },
+        {
+          "label": "B",
+          "text": "It lets the model put all of the code in one file"
+        },
+        {
+          "label": "C",
+          "text": "It leaves the code layers and the database to the model"
+        },
+        {
+          "label": "D",
+          "text": "It names a minimal web framework, such as Flask"
+        }
+      ]
+    },
+    {
+      "position": 72,
+      "questionKey": "H0j0YjVTMD+a",
+      "setup": "Coding agents built 30 complete apps on the laptops of your developers. The apps use Python, JavaScript or Java. The IT team now copies each project to a clean machine and follows its setup steps.",
+      "question": "What do you expect when the IT team starts the 30 apps?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Very few fail, and nearly all of those lack packages or settings"
+        },
+        {
+          "label": "B",
+          "text": "About a third fail, and nearly all of those have faulty code"
+        },
+        {
+          "label": "C",
+          "text": "Very few fail, and about half of those have faulty code"
+        },
+        {
+          "label": "D",
+          "text": "About a third fail, and about half of those lack packages or settings"
+        }
+      ]
+    },
+    {
+      "position": 74,
+      "questionKey": "z+KS/py3pOi0",
+      "setup": "Your lab compares three LLMs that write input scripts for a physics simulator. The parser of the simulator accepts about 90 percent of the scripts from each LLM. You want the LLM whose scripts most often give scientifically correct results.",
+      "question": "Which share do you measure next to choose the LLM?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Scripts with forces and units that suit the simulated material"
+        },
+        {
+          "label": "B",
+          "text": "Scripts that contain each section in the guide of the simulator"
+        },
+        {
+          "label": "C",
+          "text": "Scripts that give the same output in three separate runs"
+        },
+        {
+          "label": "D",
+          "text": "Scripts that finish the simulation without an error message"
+        }
+      ]
+    },
+    {
+      "position": 75,
+      "questionKey": "yEhiMwXrse2l",
+      "setup": "Analysts who do not know SQL ask an AI tool for database queries. The tool shows only the SQL text, and the analysts miss many wrong queries. The data team plans an SQL course, so that the analysts can find the errors.",
+      "question": "Which reply do you give to the data team about its plan?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Show the result table first, because wrong numbers are easy to see"
+        },
+        {
+          "label": "B",
+          "text": "Explain each query in editable steps of everyday language, because analysts can check those"
+        },
+        {
+          "label": "C",
+          "text": "Use a stronger model, because people without SQL miss errors in any view"
+        },
+        {
+          "label": "D",
+          "text": "Start the course, because only people who read SQL can find such errors"
+        }
+      ]
+    },
+    {
+      "position": 78,
+      "questionKey": "c6Yxskj82v6v",
+      "setup": "Students in a first programming course ask an AI model for help with faults in their programs. You build a tool that improves the first request of a student before the model gets it. The code always goes with the request. You have time to build one step.",
+      "question": "Which step fits the first request that such students typically write?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Replace wrong technical terms in the text of the student"
+        },
+        {
+          "label": "B",
+          "text": "Cut the request to the sentences about the fault"
+        },
+        {
+          "label": "C",
+          "text": "Split a request about several faults into single requests"
+        },
+        {
+          "label": "D",
+          "text": "Ask the student which result the program must give"
+        }
+      ]
+    },
+    {
+      "position": 82,
+      "questionKey": "ZhYhapX67fhb",
+      "setup": "An AI model generated a web service from a specification. The service passes its functional tests. Under constant load for two days, its memory use grows steadily. The team lead concludes: \"This is a special weakness of generated code.\"",
+      "question": "Which further check tests whether the team lead is right?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The same load on a version that a developer wrote"
+        },
+        {
+          "label": "B",
+          "text": "A load of two weeks on the same generated version"
+        },
+        {
+          "label": "C",
+          "text": "The same load on a version from another AI model"
+        },
+        {
+          "label": "D",
+          "text": "A code review that finds where the memory use grows"
+        }
+      ]
+    },
+    {
+      "position": 84,
+      "questionKey": "N9htPIpDKvUA",
+      "setup": "A course starts with a test of general AI knowledge. The test covers well-known AI tools, uses of AI at work and social risks of AI. The teacher expects that the students with the highest scores will also write the best prompts for a chatbot.",
+      "question": "How do you judge the expectation of the teacher?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It is sound, because broad knowledge of AI carries over to prompts"
+        },
+        {
+          "label": "B",
+          "text": "It is weak, because the test does not cover how a chatbot works"
+        },
+        {
+          "label": "C",
+          "text": "It is weak, because good prompts need writing skill and not AI knowledge"
+        },
+        {
+          "label": "D",
+          "text": "It is sound, because students who know the risks write prompts with care"
+        }
+      ]
+    },
+    {
+      "position": 88,
+      "questionKey": "sq6ohomJsALO",
+      "setup": "A coding agent will build a small puzzle game from your specification. The agent can start the game and play it. You want a game that does what the specification says. You can add one line to your request about the check before the agent finishes.",
+      "question": "Which line addresses the usual weakness of games that agents generate?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Open the game in several browsers and repair each difference"
+        },
+        {
+          "label": "B",
+          "text": "Play to each possible ending and repair each broken rule"
+        },
+        {
+          "label": "C",
+          "text": "Start the game and repair each error message"
+        },
+        {
+          "label": "D",
+          "text": "Read the code again and repair each weak function"
+        }
+      ]
+    },
+    {
+      "position": 90,
+      "questionKey": "nfUeuas/cPWu",
+      "setup": "Researchers in a group write analysis scripts with an AI tool. Each author checks the script in their own way. After the check, the author rates from 1 to 5 how sure they are that the script is correct. The group reads a 5 as a sign of a careful check.",
+      "question": "How well does a rating of 5 show that the author checked carefully?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Well, because authors who only run a script know its limits"
+        },
+        {
+          "label": "B",
+          "text": "Poorly, because authors who check with care find more reasons for doubt"
+        },
+        {
+          "label": "C",
+          "text": "Well, because authors who check with care feel more certain afterwards"
+        },
+        {
+          "label": "D",
+          "text": "Poorly, because the rating goes with trust in the tool and oneself"
+        }
+      ]
+    },
+    {
+      "position": 91,
+      "questionKey": "PScRC65inRXM",
+      "setup": "An AI wrote a script that joins an order file with a customer table. Then it adds up the revenue of each customer group. The sum of all groups agrees with the accounts. You also want to know if each order counts in the correct group.",
+      "question": "Which further check can show an order in the wrong group?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Compare the number of joined orders with the order file"
+        },
+        {
+          "label": "B",
+          "text": "Compare the revenue of a second run with the first"
+        },
+        {
+          "label": "C",
+          "text": "Compare the joined orders with the original customer table"
+        },
+        {
+          "label": "D",
+          "text": "Compare the revenue of each month with the accounts"
+        }
+      ]
+    },
+    {
+      "position": 93,
+      "questionKey": "0WKTk05o7h9o",
+      "setup": "A colleague plans a live show of one hour. She will build a small app from prompts with an AI coding tool. Her schedule has 30 prompts. Each prompt asks for a new feature, and the schedule has no time for waits.",
+      "question": "Which forecast for her hour fits the recorded sessions of other builders?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Waits of over ten minutes in total, and nearly all prompts bring new requests"
+        },
+        {
+          "label": "B",
+          "text": "Waits of two minutes in total, and nearly all prompts bring new requests"
+        },
+        {
+          "label": "C",
+          "text": "Waits of over ten minutes in total, and many prompts can repeat requests"
+        },
+        {
+          "label": "D",
+          "text": "Waits of two minutes in total, and many prompts can repeat requests"
+        }
+      ]
+    },
+    {
+      "position": 98,
+      "questionKey": "q1YgJGy4/2JB",
+      "setup": "Two groups of learners build the same small app with an AI coding tool. Group 1 accepts the AI changes freely. Group 2 must explain each change before it accepts the change. The finished apps of both groups work equally well. Then the teacher turns off the AI tool. Each learner must now do a short maintenance task on their own app.",
+      "question": "Which result of the maintenance task do you expect?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Group 2 does clearly better, and only a few of its learners fail"
+        },
+        {
+          "label": "B",
+          "text": "Both groups do about equally badly, and most learners fail"
+        },
+        {
+          "label": "C",
+          "text": "Group 2 does clearly better, but a large minority of it fails"
+        },
+        {
+          "label": "D",
+          "text": "Both groups do about equally well, and only a few learners fail"
+        }
+      ]
+    }
+  ]
+}

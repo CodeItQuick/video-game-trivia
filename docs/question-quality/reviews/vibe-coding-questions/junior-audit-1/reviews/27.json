@@ -1,0 +1,46 @@
+{
+  "questionKey": "qkJQibmfppMU",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "For which kind of work do people on product teams most often turn to vibe coding?",
+  "inferredObjective": "The player knows that vibe coding fits throwaway, exploratory work better than critical systems.",
+  "givenInformation": ["Members of product teams were the source", "They described where they use vibe coding"],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "Product people need something to show and test early. A prototype is cheap to discard, so faults in unreviewed code cost little.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Product teams use fast, unreviewed code where a failure costs little.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Product team members include designers and product managers, not only engineers.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A migration script runs once, so a team can accept code that nobody maintains.", "assumptions": ["The team accepts a risk to real data"], "contradictsScenario": false, "standing": "wrong", "reason": "A wrong migration damages data, and it is not frequent work for a product team.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Pipeline files are short, dull and well covered by public examples, so a model writes them well.", "assumptions": ["The product team owns its pipelines"], "contradictsScenario": false, "standing": "wrong", "reason": "It is occasional setup work for engineers and not the main use across a product team.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Some small companies ship generated services directly to customers.", "assumptions": ["The team is a small startup that accepts the risk"], "contradictsScenario": false, "standing": "edge-case", "reason": "It occurs, but security and reliability needs make it the less common use.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A clickable version made in an afternoon settles a discussion faster than a document.", "assumptions": ["The prototype is not shipped as it is"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the needs of the team and the limits of unreviewed code.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "mostly", "decidedBy": "How often team members named each use", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Data migrations' and 'Deployment pipelines' are infrastructure jobs that product managers and designers do not do. Only 'Production backends' can attract a player with some knowledge, so 'Early prototypes' wins with no thought.",
+      "recommendation": "Replace answers A and B with real product team work, such as customer-facing features or internal tools."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The setup says 'where they use vibe coding in their work', and the question repeats it. The setup adds no fact for the answer.",
+      "recommendation": "Use the setup to state who the team members were, or shorten the question to 'Which use did they name most?'."
+    }
+  ],
+  "verdict": "reword"
+}

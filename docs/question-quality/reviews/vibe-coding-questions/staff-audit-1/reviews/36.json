@@ -1,0 +1,34 @@
+{
+  "questionKey": "p4ajUIrAT2DY",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A lead believes that developers verify AI output by their own effort. What did a large set of real chat sessions show that they do in place of that?",
+  "inferredObjective": "The player knows that developers often ask the AI to verify its own work, so a lead cannot assume human verification.",
+  "givenInformation": ["The lead assumes that developers check AI output themselves.", "The tools are Cursor and Copilot.", "The data is 11,579 committed sessions.", "The data contradicts the assumption."],
+  "explanationOnly": ["The count of 11,579 sessions."],
+  "selectedAnswer": "A",
+  "selectedReason": "The word \"instead\" excludes a check by the developer, and the one answer where the developer does not check is the one that hands the work to the AI.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "\"AI delegation\" means that developers hand the verification to the AI, not the writing of the code.", "kind": "missing", "changesAnswer": false, "resolvedBy": "An answer text that names the delegated work, such as \"Asking the AI to verify\"." },
+    { "text": "The sessions contradict the lead's assumption.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "In a chat tool it is easy to tell the assistant to run and check its work, so verification moves to the AI.", "assumptions": ["The delegated work is the verification."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the direct opposite of a check by the developers themselves, and chat logs can show it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Developers can rely on a test suite and not on their own reading.", "assumptions": ["A test suite does not count as a check by the developer."], "contradictsScenario": false, "standing": "edge-case", "reason": "Tests that the developer writes and runs are still the developer's own check in most teams.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Careful developers read each changed line before a commit.", "assumptions": ["The data supports the lead."], "contradictsScenario": true, "standing": "wrong", "reason": "This is a check by the developer, and \"instead\" excludes it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Teams can move verification to a second person.", "assumptions": ["Chat sessions record the work of a colleague."], "contradictsScenario": false, "standing": "wrong", "reason": "A session between one developer and an assistant does not show a second person.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["committed sessions", "AI delegation"],
+  "answerShownByForm": "A",
+  "findings": [
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "\"Instead\" removes \"Line-by-line review\", which is the lead's own assumption. \"Pair checking\" does not appear in a chat log. Only \"Formal testing\" remains as a wrong answer to consider.", "recommendation": "Use wrong answers that also contradict the lead, such as commits with no verification, or verification left to CI." },
+    { "part": "answers", "category": "guess-resistance", "severity": "major", "explanation": "\"AI delegation\" is the only answer that names AI. The other three are human quality practices, so the form of the set shows the odd one.", "recommendation": "Write each answer as who verifies the output, in the same form." },
+    { "part": "answer A", "category": "comprehension", "severity": "major", "explanation": "\"AI delegation\" does not say what is delegated. All of these sessions delegate code to an AI, so the player must read it again to connect it with verification.", "recommendation": "Write \"Asking the AI to verify\"." },
+    { "part": "question", "category": "comprehension", "severity": "minor", "explanation": "\"Committed sessions\" is not a common term. It can mean sessions whose code was committed, or session logs in a repository.", "recommendation": "Say \"11,579 chat sessions that ended in a commit\", if that is the meaning." }
+  ],
+  "verdict": "reword"
+}

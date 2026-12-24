@@ -1,0 +1,34 @@
+{
+  "questionKey": "3DEVxeCCYUBf",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "How long does one turn of a coding agent normally take in real use?",
+  "inferredObjective": "The player knows that a typical agent turn is short. Anyone who used a chat tool once already knows it.",
+  "givenInformation": ["The traces are from 2026.", "They cover GitHub Copilot, Claude Code and Codex.", "They timed every agent turn in real sessions."],
+  "explanationOnly": ["The names of the three tools", "The year 2026"],
+  "selectedAnswer": "D",
+  "selectedReason": "An agent turn normally takes seconds or minutes. The other three answers give hours, days or a week.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A turn is the work between one user message and the final reply of the agent.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A large migration can stay with an agent for a long period.", "assumptions": ["One turn covers a complete project."], "contradictsScenario": true, "standing": "wrong", "reason": "A turn is one exchange in an interactive session, and a week is not usual for that.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A background agent can wait for reviews and builds between its steps.", "assumptions": ["The wait time counts as part of the turn."], "contradictsScenario": true, "standing": "wrong", "reason": "The traces timed turns, and the usual turn does not include days of delay.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Agents in 2026 can run for hours without a person on a difficult task.", "assumptions": ["The long autonomous run is the typical case."], "contradictsScenario": false, "standing": "wrong", "reason": "Such runs exist, but they are the rare tail and not the usual turn.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Most turns answer a question or make a small edit, which takes seconds or a few minutes.", "assumptions": ["Short requests are the majority."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer on the time scale of an interactive session.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "usually", "decidedBy": "The typical turn, for example the median duration.", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "D",
+  "findings": [
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "'After a week', 'After several days' and 'After many hours' are absurd for one turn in an interactive session. No person with some knowledge picks them.", "recommendation": "Use durations on a realistic scale, such as seconds, a few minutes, a half hour and two hours, and define a turn in the setup." },
+    { "part": "answer D", "category": "guess-resistance", "severity": "major", "explanation": "'Fairly quickly' is the only answer with no unit and the only one that does not start with 'After'. It also fits 'How fast' best, so the form shows it.", "recommendation": "Give it a duration in the same form as the other answers." },
+    { "part": "question", "category": "practical-relevance", "severity": "major", "explanation": "'Fairly quickly' is too vague to guide work. The question does not ask about a decision, such as whether to wait for a turn or to start other work.", "recommendation": "Ask about the decision that follows from the durations, for example when it is useful to switch to a different task." }
+  ],
+  "verdict": "replace"
+}

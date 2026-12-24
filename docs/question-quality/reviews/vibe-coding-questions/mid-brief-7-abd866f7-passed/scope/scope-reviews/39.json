@@ -1,0 +1,100 @@
+{
+  "questionKey": "TF9V8EudAyze",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students who generate programs with prompts.",
+      "inEvidence": "917 introductory students in a prompt-centered course.",
+      "standing": "match",
+      "explanation": "The class in the scenario is the same kind of class as the studied one.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Some programs have a bug in the code, and others are wrong because of the prompt.",
+      "inEvidence": "Learners met runnable bugs in generated code, and wrong programs caused by the prompt.",
+      "standing": "match",
+      "explanation": "The setup has the two kinds of fault that the claim separates.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The success of the next attempt, and the repair that the students choose.",
+      "inEvidence": "Learners 'edit the code directly and succeed more often next attempt', or 'refine the prompt'.",
+      "standing": "match",
+      "explanation": "Next-attempt success and the choice of repair are the measures in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The kind of fault leads to the choice of repair, so the two success rates are not a fair comparison.",
+      "inEvidence": "A code bug goes with an edit, and a prompt fault 'leads them to refine the prompt'.",
+      "standing": "match",
+      "explanation": "The order from fault to repair is the same, and the answer draws the caution that follows from it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question corrects a comparison and does not rank the repairs.",
+      "inEvidence": "One course with injected bugs and unnamed models.",
+      "standing": "match",
+      "explanation": "The injected bugs limit how far the success rate goes. The answer does not rest on the size of that rate.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "What the teacher 'most likely' overlooks.",
+      "inEvidence": "Learners 'tend to' edit after a code bug, at a moderate grade.",
+      "standing": "match",
+      "explanation": "The question asks for the likely gap in the reasoning, which fits a tendency.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'2,636 sessions from 917 introductory students in a 2026 prompt-centered course': sessions of a course, although the bugs were injected"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The answer warns against the reading that the edit itself causes the higher success.",
+      "inEvidence": "The association between the repair and success comes with different kinds of fault.",
+      "severity": "none",
+      "explanation": "The question removes a causal conclusion from the comparison. It does not add one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A pattern across the students of one class.",
+      "inEvidence": "A pattern across many sessions.",
+      "severity": "none",
+      "explanation": "The answer speaks of 'the students' as a group, under 'most likely'.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The students used the repairs for different faults.",
+      "inEvidence": "Learners tend to do so.",
+      "severity": "none",
+      "explanation": "The question asks what is most likely, so the tendency does not become a rule.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question examines a comparison of rates.",
+      "inEvidence": "Session data on repairs.",
+      "severity": "none",
+      "explanation": "No single failed task of a system is explained.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students in a class.",
+      "inEvidence": "Introductory students in a course.",
+      "severity": "none",
+      "explanation": "The question does not move the finding to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

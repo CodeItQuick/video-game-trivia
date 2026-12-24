@@ -1,0 +1,37 @@
+{
+  "questionKey": "v9PIS+kD+TBJ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "For open-source developers who use a coding agent, how is the authorship of the committed code divided in the typical single session?",
+  "inferredObjective": "The player knows that sessions with a coding agent fall into two extremes, and that an even mix within one session is uncommon.",
+  "givenInformation": [
+    "The developers work on open-source projects and use a coding agent.",
+    "The split between agent code and developer code is measured for each session.",
+    "Review rules must fit the usual kind of session, and no results exist yet."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "In a session, a developer usually either lets the agent do the edits or uses it for questions and writes the code alone. The share per session therefore collects at the two ends, even if the average over all sessions is in the middle.",
+  "confidence": 0.82,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "People tend to delegate the code of a session completely or keep it completely.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The split is taken for each session and not as an average over sessions.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for the average share of the agent over all sessions.", "answer": "B", "removedByText": true, "resolvedBy": "The setup says \"for each session\" and the question says \"in most sessions\"." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Maintainers of open-source projects are careful and keep the main part of the work in their own hands.", "assumptions": ["Developers edit alongside the agent in each session"], "contradictsScenario": false, "standing": "wrong", "reason": "A developer who does not trust the agent with the code usually writes all of it, not a stable two thirds.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The agent drafts most of the code and the developer then corrects a considerable part by hand.", "assumptions": ["Corrections are made by hand and not through further prompts"], "contradictsScenario": false, "standing": "wrong", "reason": "Corrections usually go through the agent too, so its share in such a session goes near the whole. Two thirds is plausible as an average only.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The two work as a pair and take turns.", "assumptions": ["Turns between typing and prompting are common within one session"], "contradictsScenario": false, "standing": "wrong", "reason": "Agent tools make edits themselves, so equal turns at the code are rare.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A session is either delegated work or work by hand with the agent as an adviser. Both kinds give a share near all or near nothing.", "assumptions": ["The two kinds together are more than half of the sessions"], "contradictsScenario": false, "standing": "defensible", "reason": "It covers both usual ways of work with an agent, and each intermediate split needs a less common mixed style.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most sessions", "decidedBy": "The number of sessions with that split, more than half", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

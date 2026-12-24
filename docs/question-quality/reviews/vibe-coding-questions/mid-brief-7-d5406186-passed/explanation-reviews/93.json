@@ -1,0 +1,15 @@
+{
+  "explanationKey": "i4njtd4ew7L5",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "Waits of \"more than ten minutes of an hour\" and nearly 40 percent repeated prompts for some builders support both halves of the marked forecast.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the schedule, the hour, the waits and the repeated requests that the player sees. The seven sessions and 254 prompts are given as study data.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It converts the share of more than 20 percent into minutes of her hour and gives the share of repeated prompts, so the player sees where the forecast comes from.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expected long waits but only new requests reads that prompts repeated an earlier intent, and that \"A forecast with only one of the two still leaves out a large part of such sessions\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The shares are credited to the 2025 study, with \"For some of them\" kept for the 40 percent. The advice about the schedule starts with \"So\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"The sample is small, and the streamers chose their own tools in 2025\" gives both limits of the evidence.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to plan time for waits and repeated requests, and to do a test run with the actual tool.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The one hour, the 30 prompts for new features and the absence of time for waits are in the setup. The explanation adds no detail about the colleague.", "suggestedFix": "" }
+  ]
+}

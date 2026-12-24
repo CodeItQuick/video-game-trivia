@@ -1,0 +1,33 @@
+{
+  "questionKey": "1ge2xMDZudA8",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A blind programmer gets an unrequested AI suggestion at nearly every pause and is overwhelmed. Which change of a setting removes the cause of that complaint?",
+  "inferredObjective": "The player can find the cause in a user's complaint (suggestions that arrive unasked) and choose the control that acts on it, in place of one that treats a side effect.",
+  "givenInformation": ["The assistant offers code while the programmer types", "The colleague uses a screen reader that reads the screen aloud", "The colleague works faster with the assistant", "A new suggestion starts at almost each pause", "The colleague feels flooded"],
+  "explanationOnly": ["That the colleague works faster explains why to turn the assistant off is not the solution, and no answer offers that"],
+  "selectedAnswer": "C",
+  "selectedReason": "The complaint is that suggestions start by themselves at each pause. A suggestion on request ends that trigger and keeps the assistant available. The other settings leave a suggestion at each pause.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The number and timing of suggestions cause the flood", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A request, such as a keyboard shortcut, is practical for a screen reader user", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The flood is the amount of speech for each suggestion", "answer": "B", "removedByText": true, "resolvedBy": "The quote names a new suggestion at almost each pause, so the frequency is the complaint." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Screen reader users often listen at high speed, so faster speech takes less of each pause.", "assumptions": ["The time of the speech is the problem"], "contradictsScenario": false, "standing": "wrong", "reason": "The same number of interruptions arrives, only denser.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A flood is a quantity of speech, and a summary cuts the quantity.", "assumptions": ["The length of a suggestion matters more than its arrival"], "contradictsScenario": false, "standing": "wrong", "reason": "It softens each interruption, but one still starts at almost each pause, which is what the colleague describes.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The programmer decides when a suggestion comes, so a pause is quiet again and the speed gain stays possible.", "assumptions": ["The colleague can request a suggestion easily"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only setting that removes the automatic start.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Better suggestions are worth the interruption, so fewer feel like noise.", "assumptions": ["Low quality causes the annoyance"], "contradictsScenario": false, "standing": "wrong", "reason": "The colleague does not complain about quality and already works faster.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most directly", "decidedBy": "Whether the setting acts on the stated cause, a suggestion at almost each pause", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

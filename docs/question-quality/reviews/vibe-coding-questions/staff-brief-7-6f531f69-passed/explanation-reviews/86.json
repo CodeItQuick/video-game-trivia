@@ -1,0 +1,15 @@
+{
+  "explanationKey": "KTvR24OoJnk+",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the 99 percent does not show that the models \"are equal at this work\", which is the marked judgment.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed 99 percent, the five models, the description and the price. HumanEval and RAL-Bench are named as outside findings.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It supports the judgment with whole-application results: no model of 16 got a functional score above 45 percent, although function scores are near the maximum.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It accepts that some models see benchmark tasks in training, \"but a high score alone does not show it\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The two results have a year and a benchmark, \"So\" starts the conclusion for this case, and the advice stands apart at the end.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the years, the benchmarks and the 16 models. The missing zero-shot condition does not change the advice to compare the five on whole apps.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Compare the five on whole apps, and then look at the price\" is a clear action.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that each task asks for one short function and that the team wants whole web apps.", "suggestedFix": "" }
+  ]
+}

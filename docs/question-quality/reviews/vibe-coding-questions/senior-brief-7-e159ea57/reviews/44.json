@@ -1,0 +1,37 @@
+{
+  "questionKey": "b5V68IWhqhYS",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Of four deployment stages, which one stops the most apps when a model wrote their Docker and Kubernetes files?",
+  "inferredObjective": "The player knows where model-written deployment files fail most often, and puts the diagnostics there.",
+  "givenInformation": ["A model writes Docker and Kubernetes files for 100 apps", "An app stops at its first failed stage", "Only one stage can get detailed logs", "The aim is logs for the largest number of failed apps"],
+  "explanationOnly": ["The measured count of failures at each stage"],
+  "selectedAnswer": "C",
+  "selectedReason": "Models write configuration with valid syntax, but an image build meets real dependencies, base images, paths and versions. Because the build comes early, it stops many apps before they can fail at a later stage.",
+  "confidence": 0.58,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "More apps fail in the image build than in the wait for running services.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The strength of the model, or facts about the apps that show where the files go wrong" },
+    { "text": "The stages run in the order validation, build, transfer, wait.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Current models rarely write invalid syntax.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The model is strong and can write images that build, so the remaining failures are about the runtime.", "answer": "A", "removedByText": false, "resolvedBy": "A fact about the model or the apps, for example that many apps have old or native dependencies" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Wrong ports, missing environment variables, failed probes and absent databases appear only when the services run. Static checks and builds do not catch them, so the last stage collects most failures.", "assumptions": ["Most images build"], "contradictsScenario": false, "standing": "defensible", "reason": "An experienced operator sees this pattern often, and no given fact shows that the builds fail more.", "resolvedBy": "A fact that makes image builds the harder part of these apps" },
+    { "answer": "B", "argument": "It is the first gate, so each app passes through it and any error stops the app there.", "assumptions": ["The model often writes invalid files"], "contradictsScenario": false, "standing": "wrong", "reason": "Dockerfile and manifest syntax is common in training data, and models rarely fail a schema check.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The build is the first contact with real dependencies, versions and file paths that the model guessed.", "assumptions": ["Many apps have dependencies that the model gets wrong"], "contradictsScenario": false, "standing": "defensible", "reason": "Dependency and path errors are a frequent cause of failure, and an app that stops here never reaches the later stages.", "resolvedBy": "A fact that makes image builds the harder part of these apps" },
+    { "answer": "D", "argument": "Registry credentials and image names can be wrong and block each transfer.", "assumptions": ["The pipeline itself is badly configured"], "contradictsScenario": false, "standing": "wrong", "reason": "The transfer is a mechanical pipeline step that depends little on the generated files.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "as many as possible", "decidedBy": "The number of apps that stop at the stage", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["The wait until services answer requests"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "setup", "category": "one-defensible-answer", "severity": "blocker", "explanation": "Both the image build and the wait for the services are defensible. The setup gives no fact about the model or the apps, and with a strong model most images build and the wrong ports, variables and probes appear only at the end. A player who runs Kubernetes can pick A for sound reasons.", "recommendation": "Add one fact that separates the two stages, for example that the apps have many dependencies with fixed old versions and need no other services at start." },
+    { "part": "answer A", "category": "comprehension", "severity": "minor", "explanation": "'The wait until services answer requests' does not read as a pipeline stage at first, and the setup does not list the stages or their order.", "recommendation": "Name the four stages in order in the setup, and call this one the readiness check." }
+  ],
+  "verdict": "reword"
+}

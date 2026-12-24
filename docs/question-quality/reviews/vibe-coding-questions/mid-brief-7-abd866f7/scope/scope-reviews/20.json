@@ -1,0 +1,100 @@
+{
+  "questionKey": "WLYfBCesWTLV",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An analyst who checks the output of a script that an AI wrote.",
+      "inEvidence": "22 analysts with Code Interpreter output and 8 users of ChatGPT data analysis.",
+      "standing": "match",
+      "explanation": "The person and the task are the same as in the first study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The analyst compares two totals with the accounts, and one total is wrong.",
+      "inEvidence": "People compare results with values they already know.",
+      "standing": "match",
+      "explanation": "The accounts are the known values. The two months are a concrete case of this comparison.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The next check goes to the rows of the data and not to the script.",
+      "inEvidence": "People 'check the data as much as the code'.",
+      "standing": "wider",
+      "explanation": "The claim gives data and code equal weight and no order. The preference for the data comes only from the correct April total in the setup, and the claim does not say that analysts use such a contrast.",
+      "suggestedFix": "Ask: 'The script is the same for both months. Which check fits the difference between them best?'"
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A difference from a known value leads to a look at the data.",
+      "inEvidence": "People compare with known values and inspect the data and intermediate tables.",
+      "standing": "match",
+      "explanation": "Nothing in the claim points away from a check of the data.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One analyst with one script and two files.",
+      "inEvidence": "Small qualitative samples with tools of 2023 and 2024.",
+      "standing": "match",
+      "explanation": "The sample limits how often people do this. It does not make a check of the data a wrong step in this case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'What does the analyst check next', with one definite answer.",
+      "inEvidence": "Moderate grade from small qualitative samples.",
+      "standing": "wider",
+      "explanation": "The question states one next step as a fact. The studies describe behaviors that they saw in small groups.",
+      "suggestedFix": "Change 'What does the analyst check next' to 'What is the best next check'."
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'A 2024 qualitative study of 22 analysts' and 'a 2024 formative study of 8 users'."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Looks for the explanation of one wrong total.",
+      "inEvidence": "A description of how people check an analysis.",
+      "severity": "none",
+      "explanation": "The question does not turn an association from the studies into a cause. Repeated orders are something to check and not a stated cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "States what this one analyst checks next.",
+      "inEvidence": "Behaviors seen across small groups of analysts and users.",
+      "severity": "minor",
+      "explanation": "A group pattern becomes a definite act of one person. The player still learns to inspect the data after a mismatch, which the finding supports.",
+      "suggestedFix": "Change 'What does the analyst check next' to 'What is the best next check'."
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The check is for one case and not for all cases.",
+      "inEvidence": "Analysts check the data as much as the code.",
+      "severity": "none",
+      "explanation": "The question does not say that wrong totals always come from the data.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Selects a check from the April and March totals.",
+      "inEvidence": "Qualitative studies, with no measured difference across tasks.",
+      "severity": "none",
+      "explanation": "The reason for the check comes from the facts of the case and not from a corpus or a benchmark.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An analyst and a script from an unnamed AI.",
+      "inEvidence": "Analysts and users with two OpenAI products.",
+      "severity": "none",
+      "explanation": "The question makes no statement about all tools. The check of the rows does not depend on the tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

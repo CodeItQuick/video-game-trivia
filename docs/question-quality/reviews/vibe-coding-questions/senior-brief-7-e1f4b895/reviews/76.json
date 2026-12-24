@@ -1,0 +1,48 @@
+{
+  "questionKey": "kZ7sWIpU0i2d",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A generator did better on looks than on behavior for ten web apps. If it now builds ten mobile apps of similar size, does the overall score drop or hold, and which side is weaker?",
+  "inferredObjective": "The player predicts that generation quality drops outside the web, where models have the most examples, and that behavior stays harder than appearance.",
+  "givenInformation": [
+    "The system generates apps from a design and a list of behaviors",
+    "On ten web apps, the design match was better than the behavior match",
+    "Ten mobile apps of similar size are wanted",
+    "The combined score covers design and behavior"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Models see much more web code than mobile code, and mobile apps add platform rules, builds and device features, so the total drops. Behavior stays the harder side, as on the web.",
+  "confidence": 0.7,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Behavior stays harder than design when the platform changes", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The mobile apps use a mobile technology that the model knows less well than web technology, and not web code in a mobile shell", "kind": "missing", "changesAnswer": true, "resolvedBy": "The technology of the mobile apps, for example native Kotlin or Swift" },
+    { "text": "The system was not built or tuned equally for mobile apps", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement about the platforms that the system was built for or the training examples that it has" }
+  ],
+  "otherReadings": [
+    { "reading": "The system is platform-neutral, and equal size means equal difficulty, so the web result carries over", "answer": "B", "removedByText": false, "resolvedBy": "A fact that makes mobile harder for this system, such as native code with few training examples" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Mobile code is rarer in training data and has more platform rules, so the same system does worse. The gap between looks and behavior stays.", "assumptions": ["The mobile apps are native or use a less common toolkit"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the general experience that generators are strongest on web code and weakest on working behavior.", "resolvedBy": "The technology of the mobile apps" },
+    { "answer": "B", "argument": "The system, the kind of input and the size are the same. The only evidence is the web result, so the default forecast is the same score with the same weak side.", "assumptions": ["The mobile toolkit is close to web code, or the system supports both equally"], "contradictsScenario": false, "standing": "defensible", "reason": "The setup stresses \"similar size\" and gives no fact that makes mobile harder. With a web-based mobile toolkit this forecast is as good as a drop.", "resolvedBy": "The technology of the mobile apps or the platform support of the system" },
+    { "answer": "C", "argument": "Mobile layouts must fit many screens and platform conventions, so the design suffers most.", "assumptions": ["Mobile layout is harder than mobile behavior"], "contradictsScenario": false, "standing": "wrong", "reason": "The behaviors were already the weak side, and mobile adds permissions, navigation and lifecycle to them.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Mobile screens are small with simple behavior, so behavior improves and design falls behind.", "assumptions": ["Mobile behaviors are simpler"], "contradictsScenario": false, "standing": "wrong", "reason": "Nothing suggests that the order of the two sides turns around, and the observed result points the other way.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "compared with", "decidedBy": "The combined score and the weaker of the two sides", "isStated": true, "changesAnswer": false, "resolvedBy": "" },
+    { "word": "lower / similar", "decidedBy": "The size of the change that counts as lower for ten apps", "isStated": false, "changesAnswer": true, "resolvedBy": "A fact that makes a clear drop expected, such as native mobile code with few examples in the training data" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "major",
+      "explanation": "The setup says \"ten mobile apps of similar size\" and does not name the technology or the platform support of the system. A lower score (A) holds for native code that the model knows less well. A similar score (B) holds for a web-based mobile toolkit or a system that supports both. The player must guess which case applies.",
+      "recommendation": "State that the mobile apps are native, for example in Kotlin or Swift, and that the model saw far fewer examples of such code than of web code."
+    }
+  ],
+  "verdict": "reword"
+}

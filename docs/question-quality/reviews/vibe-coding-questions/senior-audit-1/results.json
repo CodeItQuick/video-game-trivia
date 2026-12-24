@@ -1,0 +1,4384 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1798114347619",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-24T12:16:48.479Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 1,
+      "questionKey": "TYTf3WmqibjL",
+      "tags": [
+        "Whole-App Generation",
+        "Structural Constraints"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.88,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "Quality means functional correctness, such as the share of API tests that pass, and not the structure of the code.",
+          "resolvedBy": "A statement of what was measured, for example the share of behavior tests that passed."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "Quality means functional correctness, such as the share of API tests that pass, and not the structure of the code.",
+          "resolvedBy": "A statement of what was measured, for example the share of behavior tests that passed."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "Quality means maintainability or architecture, which rules about layers and an ORM exist to raise.",
+          "answer": "C",
+          "removedByText": false,
+          "resolvedBy": "Name the measure of quality, such as passed API tests."
+        }
+      ],
+      "inferredObjective": "The player knows that coding agents lose correctness when structural constraints pile up, even when the required behavior does not change.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 2,
+      "questionKey": "HJnKONRLiX1K",
+      "tags": [
+        "Whole-App Generation",
+        "Starting Point"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.7,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "Both jobs were scored on the same features, so the score reflects the starting point and not the size of the job.",
+          "resolvedBy": "A statement of what was scored in each job, for example the same feature tests."
+        },
+        {
+          "reason": "comparison-undecided",
+          "text": "better: The benchmark score of each job. The text does not name the score.",
+          "resolvedBy": "The measure, for example the share of feature tests that passed in each job."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "Both jobs were scored on the same features, so the score reflects the starting point and not the size of the job.",
+          "resolvedBy": "A statement of what was scored in each job, for example the same feature tests."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The comparison is greenfield work against work in existing code, where models are known to struggle with context and conventions.",
+          "answer": "A",
+          "removedByText": false,
+          "resolvedBy": "Say that both jobs add the same features and are scored by the same tests, and that the build from zero continues on the model's own code."
+        }
+      ],
+      "inferredObjective": "The player knows whether a solid existing codebase helps a model or gets in its way, compared with a greenfield build.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 3,
+      "questionKey": "QVm1zlr+cSk8",
+      "tags": [
+        "Whole-App Generation",
+        "Feature Requests"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.83,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The benchmark is the one with a top score near 30 percent, and not another feature benchmark with a lower or higher top score.",
+          "resolvedBy": "The name of the benchmark, or its models and the size of its tasks."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The benchmark is the one with a top score near 30 percent, and not another feature benchmark with a lower or higher top score.",
+          "resolvedBy": "The name of the benchmark, or its models and the size of its tasks."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The benchmark is similar to the popular issue-fixing benchmarks, where top agents of 2025 solved about 70 percent or more.",
+          "answer": "C",
+          "removedByText": false,
+          "resolvedBy": "The name of the benchmark, or a comparison with the score on issue fixes."
+        }
+      ],
+      "inferredObjective": "The player recalls the top score of one feature benchmark, or has a rough sense that agents failed most such requests in 2025.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 4,
+      "questionKey": "T3SG2C8JG3sk",
+      "tags": [
+        "Iteration & Repair",
+        "Dead Ends"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.8,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The model included the helpfulness of the replies as a factor, together with the other options.",
+          "resolvedBy": "The list of factors that the researchers modeled."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The model included the helpfulness of the replies as a factor, together with the other options.",
+          "resolvedBy": "The list of factors that the researchers modeled."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "Giving up means that the participant leaves the whole task because of fatigue.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup says that participants abandoned ChatGPT."
+        }
+      ],
+      "inferredObjective": "The player knows that the usefulness of the replies, more than speed or duration, decides if a person stays with an AI assistant.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 5,
+      "questionKey": "TeLg0BqG+kWV",
+      "tags": [
+        "Checking Unread Code",
+        "Independent Review"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.93,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that high usability and passing tests do not prove that an app computes correct results.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 6,
+      "questionKey": "VyCcwvSzYfMC",
+      "tags": [
+        "Iteration & Repair",
+        "Debugging"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that prompts can produce a first version, but that debugging still calls for an understanding of how programs work.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "guess-resistance"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 7,
+      "questionKey": "e7HADYqmIfcr",
+      "tags": [
+        "Builders & Skills",
+        "Practice Spectrum"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.96,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Vibe coding in its original strict sense means that a person forgets that the code exists.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The question asks how the observed coders behaved, so the definition does not settle it."
+        }
+      ],
+      "inferredObjective": "The player knows that vibe coders range from no inspection to careful review, and do not share one habit.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "distractor-quality",
+        "guess-resistance"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 8,
+      "questionKey": "ZzmX5ejt7yWw",
+      "tags": [
+        "Prototype to Production",
+        "Deployment"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.85,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The requests were for small applications, such as home automation or simple tools.",
+          "resolvedBy": "A statement of the type and size of the requested apps."
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "A working app is one that deploys and does what the user asked, not one that only starts.",
+          "resolvedBy": "The test that the study used to call an app working."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The requests were for small applications, such as home automation or simple tools.",
+          "resolvedBy": "A statement of the type and size of the requested apps."
+        },
+        {
+          "text": "A working app is one that deploys and does what the user asked, not one that only starts.",
+          "resolvedBy": "The test that the study used to call an app working."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "Working means that the code deployed and ran without an error.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "The definition of a working app in the study."
+        }
+      ],
+      "inferredObjective": "The player recalls the success rate of one no-code platform, or estimates how reliable GPT-4o was without a developer in the loop.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 9,
+      "questionKey": "qR1hthy6Lg/J",
+      "tags": [
+        "Prototype to Production",
+        "Perceived Quality"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows the usual trade of vibe coding: a quick result with known quality problems, which the authors themselves admit.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "distractor-quality"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 10,
+      "questionKey": "+sr8oMtyWCz7",
+      "tags": [
+        "Builders & Skills",
+        "Programming Knowledge"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.88,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that computer science knowledge helps with vibe coding in its own right, and is not only a sign of general ability.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "brevity",
+        "comprehension",
+        "consistent-style"
+      ],
+      "seriousCategories": [
+        "comprehension"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 11,
+      "questionKey": "eOxiAYK2mlsJ",
+      "tags": [
+        "Builders & Skills",
+        "Professional Use"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.96,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that experienced developers plan, supervise and check the work of an agent, and do not hand over the whole job.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "consistent-style",
+        "distractor-quality"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 12,
+      "questionKey": "TxTzgCOlIdZu",
+      "tags": [
+        "Builders & Skills",
+        "Model Knowledge"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.62,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The prompt score rewards things that model knowledge helps with, such as context and constraints, and not general clarity.",
+          "resolvedBy": "How the researchers scored prompt quality and what task the prompts were for."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The prompt score rewards things that model knowledge helps with, such as context and constraints, and not general clarity.",
+          "resolvedBy": "How the researchers scored prompt quality and what task the prompts were for."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "\"Predicted\" means a correlation of each score alone, not an effect that remains after the other score is controlled. Then both scores can predict.",
+          "answer": "A",
+          "removedByText": false,
+          "resolvedBy": "A statement that the two scores were compared in one model."
+        }
+      ],
+      "inferredObjective": "The player knows whether an understanding of the mechanism of a language model, or broad AI literacy, goes with better prompts.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 13,
+      "questionKey": "q9LmBET4IOTw",
+      "tags": [
+        "Builders & Skills",
+        "Teamwork"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 2,
+      "strongestCompetitor": "A",
+      "confidence": 0.68,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "Coding skill did not separate the teams.",
+          "resolvedBy": "How teams with strong coders ranked against teams without them."
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "Success means a complete product or a judged rank, not code quality.",
+          "resolvedBy": "The measure of success in the hackathon."
+        },
+        {
+          "reason": "second-answer",
+          "text": "A: It is common experience that expertise raises the value of AI tools, and no given fact speaks against it.",
+          "resolvedBy": "The measure of success, and how teams with strong coders performed."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "Coding skill did not separate the teams.",
+          "resolvedBy": "How teams with strong coders ranked against teams without them."
+        },
+        {
+          "text": "Success means a complete product or a judged rank, not code quality.",
+          "resolvedBy": "The measure of success in the hackathon."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "Success means a technically sound, working product, so the skill to correct AI output decides it.",
+          "answer": "A",
+          "removedByText": false,
+          "resolvedBy": "The measure of success."
+        }
+      ],
+      "inferredObjective": "The player knows that the organization of a team matters more than its coding skill when AI writes much of the code.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "distractor-quality",
+        "one-defensible-answer",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "one-defensible-answer",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 14,
+      "questionKey": "GNutzeAK0U9Z",
+      "tags": [
+        "Whole-App Generation",
+        "Framework Popularity"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.94,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "A failure is a failed functional test or a successful attack.",
+          "resolvedBy": "The definition of failure in the benchmark."
+        }
+      ],
+      "otherReadings": [],
+      "inferredObjective": "The player can predict that a model writes worse code for a framework with little public example code, and can use that in a choice of framework.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "brevity",
+        "consistent-style"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 15,
+      "questionKey": "oUFVbSpCzdGM",
+      "tags": [
+        "Whole-App Generation",
+        "Model Tier"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.7,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The free group did not include strong free models, such as open-weight models or free access to a top model.",
+          "resolvedBy": "The names or classes of the free and paid models."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The free group did not include strong free models, such as open-weight models or free access to a top model.",
+          "resolvedBy": "The names or classes of the free and paid models."
+        },
+        {
+          "text": "The result is the count of the 16 functions that worked.",
+          "resolvedBy": "What the comparison counted."
+        }
+      ],
+      "otherReadings": [],
+      "inferredObjective": "The player knows whether a paid model is worth its price for a non-technical person who builds an app.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "distractor-quality",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 16,
+      "questionKey": "fCdgJOrCoqnI",
+      "tags": [
+        "Whole-App Generation",
+        "Spreadsheet Models"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.98,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that agent output gets worse when calculations depend on each other, because errors carry forward.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "consistent-style",
+        "distractor-quality",
+        "guess-resistance"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 17,
+      "questionKey": "lnfvSY2+SFRK",
+      "tags": [
+        "Checking Unread Code",
+        "Delegated Checks"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.99,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that developers delegate thinking work, such as finding a cause and checking a result, and not only code entry.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "guess-resistance"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 18,
+      "questionKey": "WeWI/okVTR91",
+      "tags": [
+        "Checking Unread Code",
+        "Visible Steps"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.96,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The visible steps show what each part of the analysis did, with enough detail to inspect.",
+          "resolvedBy": "What each step displayed, such as the operation and its intermediate result."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The visible steps show what each part of the analysis did, with enough detail to inspect.",
+          "resolvedBy": "What each step displayed, such as the operation and its intermediate result."
+        },
+        {
+          "text": "The checkers are not all expert programmers.",
+          "resolvedBy": "The programming skill of the people."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The visible steps are only a prose summary by the AI, which can hide an error that the code shows.",
+          "answer": "C",
+          "removedByText": false,
+          "resolvedBy": "What the steps contained."
+        }
+      ],
+      "inferredObjective": "The player knows that an analysis split into inspectable steps is easier to verify than a block of code.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "distractor-quality",
+        "guess-resistance"
+      ],
+      "seriousCategories": [
+        "comprehension"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 19,
+      "questionKey": "CUl5YqZX6Qor",
+      "tags": [
+        "Checking Unread Code",
+        "Scientific Correctness"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.86,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The hardest prompt was hard enough to defeat almost all models, not only most of them.",
+          "resolvedBy": "What the hardest prompt demanded, such as the number of settings that all had to be correct."
+        },
+        {
+          "reason": "comparison-undecided",
+          "text": "hardest: The difficulty order of the prompts in the study, which the text does not describe.",
+          "resolvedBy": "What the hardest prompt asked for."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The hardest prompt was hard enough to defeat almost all models, not only most of them.",
+          "resolvedBy": "What the hardest prompt demanded, such as the number of settings that all had to be correct."
+        },
+        {
+          "text": "\"Fully correct\" means that each physical setting matches the request.",
+          "resolvedBy": "The criterion for a fully correct script."
+        }
+      ],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that a script that parses can still be wrong, above all for a difficult scientific task.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 20,
+      "questionKey": "mdJuvEhjN2PA",
+      "tags": [
+        "Checking Unread Code",
+        "Purpose-Built Evaluator"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.83,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The evaluator runs the app and tests its functions, and does not judge from the code or a screenshot.",
+          "resolvedBy": "How the evaluator judges an app."
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "Agreement is the share of equal verdicts, not a coefficient corrected for chance.",
+          "resolvedBy": "The measure of agreement."
+        },
+        {
+          "reason": "comparison-undecided",
+          "text": "closely: The rate or coefficient of agreement with the experts, which the text does not name.",
+          "resolvedBy": "The measure of agreement."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The evaluator runs the app and tests its functions, and does not judge from the code or a screenshot.",
+          "resolvedBy": "How the evaluator judges an app."
+        },
+        {
+          "text": "Agreement is the share of equal verdicts, not a coefficient corrected for chance.",
+          "resolvedBy": "The measure of agreement."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The setup hints at a warning that automatic judges are unreliable, so the agreement is mediocre.",
+          "answer": "C",
+          "removedByText": false,
+          "resolvedBy": "How the evaluator judges an app and the measure of agreement."
+        }
+      ],
+      "inferredObjective": "The player recalls the agreement rate of one evaluator. At most, the player knows that an automatic judge can match experts.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "distractor-quality",
+        "guess-resistance",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 21,
+      "questionKey": "gfmDBJOGdy0x",
+      "tags": [
+        "Iteration & Repair",
+        "Bug Source"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 2,
+      "strongestCompetitor": "C",
+      "confidence": 0.62,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The students used a different repair for each of the two bug types.",
+          "resolvedBy": "A statement that the response differed between the two bug types."
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "The students were able and allowed to edit the generated code by hand.",
+          "resolvedBy": "A statement that students had both an editor and the prompt box."
+        },
+        {
+          "reason": "second-answer",
+          "text": "C: No given fact says that students left the prompt for this bug type, and the behavior is common in practice.",
+          "resolvedBy": "A statement that the two bug types drew different responses."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The students used a different repair for each of the two bug types.",
+          "resolvedBy": "A statement that the response differed between the two bug types."
+        },
+        {
+          "text": "The students were able and allowed to edit the generated code by hand.",
+          "resolvedBy": "A statement that students had both an editor and the prompt box."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks for the default habit of students who work with an AI tool, not for a contrast with the prompt bugs.",
+          "answer": "C",
+          "removedByText": false,
+          "resolvedBy": "Words in the question that contrast the runnable bug with the misleading-prompt bug."
+        }
+      ],
+      "inferredObjective": "The player knows that students match the repair to the source of the bug: they change code for a behavior bug and change the prompt for a prompt bug.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "one-defensible-answer",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "one-defensible-answer",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 22,
+      "questionKey": "HaYcZHqlmAih",
+      "tags": [
+        "Iteration & Repair",
+        "Expert-Style Help"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.93,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that default model explanations of errors do not help novices much, and that explanations modeled on an expert's do.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "distractor-quality",
+        "guess-resistance"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 23,
+      "questionKey": "bkkU+MfwFoSl",
+      "tags": [
+        "Iteration & Repair",
+        "Rewording"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.9,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that a change of wording rescues a majority of failed requests on small, well-defined tasks.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "distractor-quality",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 24,
+      "questionKey": "scNZ89kQV777",
+      "tags": [
+        "Iteration & Repair",
+        "Hand Edits"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 2,
+      "strongestCompetitor": "B",
+      "confidence": 0.86,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The analysis covers skill during the building session, not the setup of tools.",
+          "resolvedBy": "The scope of the framework, for example \"skills used while the builder iterates on the code\"."
+        },
+        {
+          "reason": "comparison-undecided",
+          "text": "core: The list in the analysis, which the text does not describe.",
+          "resolvedBy": "The criterion that the analysis used, such as skills applied during iteration."
+        },
+        {
+          "reason": "second-answer",
+          "text": "B: The setup does not define the scope of the framework, and a practitioner makes this decision regularly.",
+          "resolvedBy": "The scope of the framework in the setup."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The analysis covers skill during the building session, not the setup of tools.",
+          "resolvedBy": "The scope of the framework, for example \"skills used while the builder iterates on the code\"."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The skills include the choice of tools before the work starts.",
+          "answer": "B",
+          "removedByText": false,
+          "resolvedBy": "A limit in the setup to the skills used during iteration."
+        }
+      ],
+      "inferredObjective": "The player knows that a vibe coder must judge when to stop the prompts and change the code by hand.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "distractor-quality",
+        "one-defensible-answer",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "distractor-quality",
+        "one-defensible-answer"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 25,
+      "questionKey": "52897AM+/zh3",
+      "tags": [
+        "Prototype to Production",
+        "Maintenance Without AI"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.9,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The task without the AI needed an understanding of the code that the learners had built.",
+          "resolvedBy": "A description of the task, such as the repair or extension of their own project without the AI."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The task without the AI needed an understanding of the code that the learners had built.",
+          "resolvedBy": "A description of the task, such as the repair or extension of their own project without the AI."
+        }
+      ],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that unrestricted AI use can give finished work without the understanding needed to continue alone.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 26,
+      "questionKey": "6VrkS7AM3dQ0",
+      "tags": [
+        "Prototype to Production",
+        "Stated Constraints"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.9,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "\"Constraints\" means the rules that the system must obey, such as security and architecture limits.",
+          "resolvedBy": "One example of a constraint in the setup or the answer."
+        }
+      ],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that generation lowers the cost of code and moves the work to the check of requirements, limits and safety.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "distractor-quality"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 27,
+      "questionKey": "ernj7bCTio+7",
+      "tags": [
+        "Prototype to Production",
+        "Prompting for Access"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.95,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that an accessibility request in a prompt helps but does not replace an accessibility check.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "consistent-style",
+        "distractor-quality",
+        "guess-resistance"
+      ],
+      "seriousCategories": [
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 28,
+      "questionKey": "YDUnKgOu7ufT",
+      "tags": [
+        "Prototype to Production",
+        "Software Aging"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.94,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that functional tests do not reveal slow leaks, and that a long load test does.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "distractor-quality"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 29,
+      "questionKey": "lvCMzaEK1fI3",
+      "tags": [
+        "Builders & Skills",
+        "Technical Expertise"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "b",
+      "agreesWithKey": false,
+      "keyIsDefensible": true,
+      "defensibleCount": 3,
+      "strongestCompetitor": "C",
+      "confidence": 0.45,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "Exactly one of the three traits predicted success in this study.",
+          "resolvedBy": "The reported result for each trait in the study."
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "Success was measured by a result that depends on the instructions to the model and not on a check of its statistics.",
+          "resolvedBy": "The definition of success in the study."
+        },
+        {
+          "reason": "second-answer",
+          "text": "C: Domain knowledge is a common predictor of good results with AI tools, and the text does not exclude it.",
+          "resolvedBy": "The measured effect of technical expertise in the study."
+        },
+        {
+          "reason": "second-answer",
+          "text": "D: Experience with a tool plausibly improves results with it, and the text gives no evidence against it.",
+          "resolvedBy": "The measured effect of AI familiarity in the study."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "Exactly one of the three traits predicted success in this study.",
+          "resolvedBy": "The reported result for each trait in the study."
+        },
+        {
+          "text": "Success was measured by a result that depends on the instructions to the model and not on a check of its statistics.",
+          "resolvedBy": "The definition of success in the study."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "Success means a correct analysis, so the person who can detect a wrong method does best.",
+          "answer": "C",
+          "removedByText": false,
+          "resolvedBy": "The definition of success in the setup."
+        }
+      ],
+      "inferredObjective": "The player recalls which personal trait one small study linked to success with an LLM.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "distractor-quality",
+        "one-defensible-answer",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "one-defensible-answer",
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 30,
+      "questionKey": "8yKk1diHyMHy",
+      "tags": [
+        "Builders & Skills",
+        "Reactive Use"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.96,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player recognizes the pattern of weak learners who ask an assistant for solutions and not for plans or understanding.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "guess-resistance",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 31,
+      "questionKey": "AftVc8BQwc7o",
+      "tags": [
+        "Builders & Skills",
+        "Project Context"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.94,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that people with more programming experience give an AI tool more context in their prompts.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 32,
+      "questionKey": "8IRTQ8uTtgdU",
+      "tags": [
+        "Builders & Skills",
+        "AI as Evaluator"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.88,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "'Best' means the best quality of the final result.",
+          "resolvedBy": "The outcome that the experiments measured"
+        }
+      ],
+      "otherReadings": [],
+      "inferredObjective": "The player knows how to split work with an AI: the human gives direction and the AI judges the results.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "guess-resistance"
+      ],
+      "seriousCategories": [
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 33,
+      "questionKey": "C5L4cP9Lbo/u",
+      "tags": [
+        "Whole-App Generation",
+        "Saved Data"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.78,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "'The evidence' is about missing function behind a finished interface.",
+          "resolvedBy": "A statement in the setup of what the evidence found"
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "The website saves data from its users.",
+          "resolvedBy": "A feature in the setup that stores data, such as a form or an account"
+        },
+        {
+          "reason": "comparison-undecided",
+          "text": "best: Which check finds the fault that 'the evidence' describes",
+          "resolvedBy": "The fault that the evidence describes"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "'The evidence' is about missing function behind a finished interface.",
+          "resolvedBy": "A statement in the setup of what the evidence found"
+        },
+        {
+          "text": "The website saves data from its users.",
+          "resolvedBy": "A feature in the setup that stores data, such as a form or an account"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "'The evidence' is the research on poor accessibility of generated pages, which often reports low contrast.",
+          "answer": "B",
+          "removedByText": false,
+          "resolvedBy": "The subject of the evidence"
+        }
+      ],
+      "inferredObjective": "The player knows that a polished AI-built site can lack working behavior behind the interface, and picks a check of function over a check of looks.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 34,
+      "questionKey": "pyCsY8nbFuSx",
+      "tags": [
+        "Whole-App Generation",
+        "Behavior Alone"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": false,
+      "defensibleCount": 0,
+      "strongestCompetitor": "B",
+      "confidence": 0.55,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "'That work' is counted as the share of target programs that were fully solved.",
+          "resolvedBy": "The unit of the score: programs, tests passed or lines"
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "The program set has both small programs and very large ones.",
+          "resolvedBy": "The size range of the target programs"
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "The score belongs to one release of the benchmark and one best model.",
+          "resolvedBy": "The date of the result and the model name"
+        },
+        {
+          "reason": "no-answer",
+          "text": "C: It is the most plausible estimate, but no given fact and no working knowledge makes it better than A or B.",
+          "resolvedBy": "The published score with its unit"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "'That work' is counted as the share of target programs that were fully solved.",
+          "resolvedBy": "The unit of the score: programs, tests passed or lines"
+        },
+        {
+          "text": "The program set has both small programs and very large ones.",
+          "resolvedBy": "The size range of the target programs"
+        },
+        {
+          "text": "The score belongs to one release of the benchmark and one best model.",
+          "resolvedBy": "The date of the result and the model name"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The share of behavior tests passed across all programs, with partial credit.",
+          "answer": "B",
+          "removedByText": false,
+          "resolvedBy": "The unit of the score"
+        }
+      ],
+      "inferredObjective": "The player remembers one benchmark score. At most, the player has a sense of how well agents rebuild software without its source.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "one-defensible-answer",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "one-defensible-answer",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 35,
+      "questionKey": "FL+G+4Caldhz",
+      "tags": [
+        "Whole-App Generation",
+        "Game Rules"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "'Hardest' means the parts that failed most often in the benchmarks.",
+          "resolvedBy": "The measure that the benchmarks used for each part of the spec"
+        }
+      ],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that game logic, such as rules and end conditions, is where generated games fail, so that is the part to test.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "guess-resistance"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 36,
+      "questionKey": "g9TJAbG3ZB3N",
+      "tags": [
+        "Checking Unread Code",
+        "Systematic Analysts"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that experience shows in a planned method of verification and not in quick trust.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "distractor-quality",
+        "guess-resistance"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 37,
+      "questionKey": "UcXQEFZ/UkJV",
+      "tags": [
+        "Checking Unread Code",
+        "Visual Tests"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that tests derived from stated constraints, in a visible form, help a person find faults in generated data code.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "practical-relevance"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 38,
+      "questionKey": "XtoL6pCP05ZY",
+      "tags": [
+        "Checking Unread Code",
+        "False Positives"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "b",
+      "agreesWithKey": false,
+      "keyIsDefensible": false,
+      "defensibleCount": 0,
+      "strongestCompetitor": "C",
+      "confidence": 0.45,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The tool filters its reports well enough to keep most of them valid.",
+          "resolvedBy": "The precision of the tool, or a description of its filter step"
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "A person judged each report, with a strict or a loose definition of a bug.",
+          "resolvedBy": "The person who labeled the reports and the definition of a false positive"
+        },
+        {
+          "reason": "no-answer",
+          "text": "A: It is a credible rate for a good tool, but nothing in the text makes it better than one half.",
+          "resolvedBy": "The measured precision of the tool"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The tool filters its reports well enough to keep most of them valid.",
+          "resolvedBy": "The precision of the tool, or a description of its filter step"
+        },
+        {
+          "text": "A person judged each report, with a strict or a loose definition of a bug.",
+          "resolvedBy": "The person who labeled the reports and the definition of a false positive"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "A report of a real but trivial usability matter counts as a false positive.",
+          "answer": "C",
+          "removedByText": false,
+          "resolvedBy": "The definition of a false positive in the study"
+        }
+      ],
+      "inferredObjective": "The player remembers the false positive rate of one tool. The useful idea behind it is that a person must triage the reports of an agent.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "one-defensible-answer",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "one-defensible-answer",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 39,
+      "questionKey": "pCKxw7Mn1OpH",
+      "tags": [
+        "Checking Unread Code",
+        "Delegated Back"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.92,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that vibe coders often let the AI check its own output, and can see the risk in that.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 40,
+      "questionKey": "6eYUvpat0QOA",
+      "tags": [
+        "Iteration & Repair",
+        "Gaps Between Turns"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 2,
+      "strongestCompetitor": "A",
+      "confidence": 0.5,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "A turn is all the agent work after one user message, and not one model call.",
+          "resolvedBy": "A definition of 'turn' in the setup"
+        },
+        {
+          "reason": "second-answer",
+          "text": "A: Agent traces often use 'turn' in this sense, and the setup speaks of an 'agent turn'.",
+          "resolvedBy": "A definition of 'turn' in the setup"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "A turn is all the agent work after one user message, and not one model call.",
+          "resolvedBy": "A definition of 'turn' in the setup"
+        },
+        {
+          "text": "'Usually' refers to the median and not to the mean, which long breaks increase.",
+          "resolvedBy": "The statistic that the traces report"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "A turn is one model call in the agent loop, and the gap is the tool run before the next call.",
+          "answer": "A",
+          "removedByText": false,
+          "resolvedBy": "A definition of 'turn' in the setup"
+        }
+      ],
+      "inferredObjective": "The player knows the rhythm of agent sessions: how long the agent waits before the next turn starts.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "one-defensible-answer",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "one-defensible-answer"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 41,
+      "questionKey": "SjcNZeUwFt12",
+      "tags": [
+        "Iteration & Repair",
+        "Fresh Sessions"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.93,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "To refresh the context means to add current facts to the same session.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup speaks of managing what the model could remember as projects grew, which is a limit on memory and not a lack of run output."
+        }
+      ],
+      "inferredObjective": "The player knows that a new chat session clears a crowded context window.",
+      "answerableWithoutKnowledge": false,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 42,
+      "questionKey": "hL8bBkSW9XCW",
+      "tags": [
+        "Iteration & Repair",
+        "Repeated Intent"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.9,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The measured share for this group was large but below half.",
+          "resolvedBy": "The result of the study, or a fact in the setup from which the size of the share follows."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The measured share for this group was large but below half.",
+          "resolvedBy": "The result of the study, or a fact in the setup from which the size of the share follows."
+        }
+      ],
+      "otherReadings": [],
+      "inferredObjective": "The player recalls one percentage from a study of live-streamed vibe coding.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 43,
+      "questionKey": "9ZKQ/uu1fwAe",
+      "tags": [
+        "Prototype to Production",
+        "Shipped Sites"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.98,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that AI-generated sites are not accessible by default and need an accessibility check.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "guess-resistance"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 44,
+      "questionKey": "FpyrtOKdrO/g",
+      "tags": [
+        "Prototype to Production",
+        "Service Readiness"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.93,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that generated deployment files often parse correctly while the services do not come up healthy.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "guess-resistance"
+      ],
+      "seriousCategories": [
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 45,
+      "questionKey": "2nTQw6EYQ/I8",
+      "tags": [
+        "Prototype to Production",
+        "Maintenance Dependence"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.98,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that a vibe-coded prototype still needs engineering skill to run in production.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "guess-resistance"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 46,
+      "questionKey": "IQExipanti9X",
+      "tags": [
+        "Prototype to Production",
+        "Concurrency"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.85,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The score was close to zero and not only below half.",
+          "resolvedBy": "The published score of the test."
+        },
+        {
+          "reason": "comparison-undecided",
+          "text": "How low: The size of the concurrency score in percent.",
+          "resolvedBy": "What the percentage counts, and if it is an average or the worst builder."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The score was close to zero and not only below half.",
+          "resolvedBy": "The published score of the test."
+        },
+        {
+          "text": "The percentage is a pass rate or a share of the available points.",
+          "resolvedBy": "A definition of the score in the setup."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks for the average over all six builders.",
+          "answer": "C",
+          "removedByText": false,
+          "resolvedBy": "A statement that the score is the average or the lowest result of the builders."
+        }
+      ],
+      "inferredObjective": "The player recalls one benchmark score. The idea behind it is that generated apps handle parallel users badly.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "guess-resistance",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 47,
+      "questionKey": "EaB3fmOF40Ps",
+      "tags": [
+        "Builders & Skills",
+        "Tool Era"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.93,
+      "verdict": "replace",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The studies used a chat interface and not a custom prompt form or an editor completion.",
+          "resolvedBy": "The names of the studies or a description of their interface."
+        }
+      ],
+      "otherReadings": [],
+      "inferredObjective": "The player recalls the method of some studies. A possible aim is to show that the evidence is older than coding agents.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "guess-resistance",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "guess-resistance",
+        "practical-relevance"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 48,
+      "questionKey": "8LKWG+PPta3d",
+      "tags": [
+        "Builders & Skills",
+        "Programming Terms"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.88,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "'Solved' means only that the students attempted the problems.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The plain meaning of 'solved' is that they reached a solution."
+        }
+      ],
+      "inferredObjective": "The player knows that technical vocabulary is the weak point of a prompt in a language other than English.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 49,
+      "questionKey": "FyS9EzD9p57t",
+      "tags": [
+        "Builders & Skills",
+        "Describe Versus Write"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.8,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The study measured the difficulty of handwritten code for the same problems.",
+          "resolvedBy": "A statement of the baseline: how the same coders did when they wrote the programs."
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "Harder means a lower rate of success, and not more time or a feeling of effort.",
+          "resolvedBy": "The measure of difficulty in the setup or the question."
+        },
+        {
+          "reason": "comparison-undecided",
+          "text": "compare: The difficulty of a description against the difficulty of handwritten code.",
+          "resolvedBy": "The measure, such as the rate of correct programs, and the result for handwritten code."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The study measured the difficulty of handwritten code for the same problems.",
+          "resolvedBy": "A statement of the baseline: how the same coders did when they wrote the programs."
+        },
+        {
+          "text": "Harder means a lower rate of success, and not more time or a feeling of effort.",
+          "resolvedBy": "The measure of difficulty in the setup or the question."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The comparison is about the effort that the coders felt or the time that they used.",
+          "answer": "A",
+          "removedByText": false,
+          "resolvedBy": "A statement that success at a correct program decides the comparison."
+        }
+      ],
+      "inferredObjective": "The player knows that a precise description of a program is a skill of its own, and that beginners do not get it for free.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "distractor-quality",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 50,
+      "questionKey": "hK0HhxP0GU97",
+      "tags": [
+        "Builders & Skills",
+        "Across Models"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.82,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The effect had no exception among the tested models.",
+          "resolvedBy": "The result for each model, or the names and strength of the models."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The effect had no exception among the tested models.",
+          "resolvedBy": "The result for each model, or the names and strength of the models."
+        }
+      ],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that the language quality of a prompt affects the generated code, and that a change of model does not remove the effect.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 51,
+      "questionKey": "/GIAsMiHcft4",
+      "tags": [
+        "Whole-App Generation",
+        "Resource Handling"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that agent-built projects can work at a basic level and still handle resources such as memory badly.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "distractor-quality"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 52,
+      "questionKey": "Rozq+z2nZFHU",
+      "tags": [
+        "Whole-App Generation",
+        "No Model Passed"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.93,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player has a realistic expectation of one-shot generation of a whole application: even the best models stay under half.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "practical-relevance"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 53,
+      "questionKey": "aEgtFSGb4NUS",
+      "tags": [
+        "Whole-App Generation",
+        "Domain Testing"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.99,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that a general benchmark rank does not transfer to a niche domain, so a team must evaluate models on its own kind of task.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "distractor-quality"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 54,
+      "questionKey": "a3DvJe6bP01K",
+      "tags": [
+        "Checking Unread Code",
+        "Beginners Too"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The study included the listed group as participants or as subjects of its accounts.",
+          "resolvedBy": "The name of the study and the groups that it covered"
+        }
+      ],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that the ability to verify generated code depends on programming skill, so beginners share the gap of non-technical staff.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 55,
+      "questionKey": "gj/rFIG860aP",
+      "tags": [
+        "Checking Unread Code",
+        "Pasted Tasks"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.72,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The rate counts students who pasted a full task, and not tasks or prompts.",
+          "resolvedBy": "The unit that the study counted: students, tasks or prompts"
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "The students were free to use ChatGPT as they liked.",
+          "resolvedBy": "The instructions that the students received about ChatGPT"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The rate counts students who pasted a full task, and not tasks or prompts.",
+          "resolvedBy": "The unit that the study counted: students, tasks or prompts"
+        },
+        {
+          "text": "The students were free to use ChatGPT as they liked.",
+          "resolvedBy": "The instructions that the students received about ChatGPT"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The share of prompts that held the full task text, where follow-up prompts lower the rate.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "A statement that the rate counts students, tasks or prompts"
+        }
+      ],
+      "inferredObjective": "The player recalls one rate from one small study of student behavior.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "guess-resistance",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "guess-resistance",
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 56,
+      "questionKey": "MGP9byn55d6u",
+      "tags": [
+        "Checking Unread Code",
+        "Survey Population"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 2,
+      "strongestCompetitor": "D",
+      "confidence": 0.72,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The survey sampled people who code for research.",
+          "resolvedBy": "The population that the survey sampled"
+        },
+        {
+          "reason": "second-answer",
+          "text": "D: Each given fact fits these teams as well, and nothing in the setup excludes them.",
+          "resolvedBy": "The population that the survey sampled"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The survey sampled people who code for research.",
+          "resolvedBy": "The population that the survey sampled"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The setup already names the population, 'people who code with AI', and the question asks which listed group behaves most like that.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "A fact about who answered the survey"
+        }
+      ],
+      "inferredObjective": "The player recalls the sample of a survey, or sees that its result holds for one population only.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "one-defensible-answer",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "one-defensible-answer",
+        "practical-relevance"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 57,
+      "questionKey": "0/TLfDyn8Skz",
+      "tags": [
+        "Checking Unread Code",
+        "Earlier Methods"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.93,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The comparison is about how accurately users complete or repair queries.",
+          "resolvedBy": "The measure of the test, such as task accuracy or time"
+        },
+        {
+          "reason": "comparison-undecided",
+          "text": "compare with: The outcome that the test measured, such as accuracy, time or confidence",
+          "resolvedBy": "The name of the measured outcome"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The comparison is about how accurately users complete or repair queries.",
+          "resolvedBy": "The measure of the test, such as task accuracy or time"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The comparison is about the time to finish, where the reading of explanations costs time.",
+          "answer": "B",
+          "removedByText": false,
+          "resolvedBy": "The measure that the test used"
+        }
+      ],
+      "inferredObjective": "The player knows that step-by-step explanations help people to find and repair errors in generated queries.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 58,
+      "questionKey": "5rslhZU3qFKz",
+      "tags": [
+        "Iteration & Repair",
+        "Course Decision"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.88,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "'The 2024 evidence' is the study that measured time to fix with GPT-4 messages.",
+          "resolvedBy": "The study, or its design and measure"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "'The 2024 evidence' is the study that measured time to fix with GPT-4 messages.",
+          "resolvedBy": "The study, or its design and measure"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The evidence is a large 2024 course trial in which model-written error messages reduced repeated errors and attempts.",
+          "answer": "C",
+          "removedByText": false,
+          "resolvedBy": "A statement of which study or which measure the question means"
+        }
+      ],
+      "inferredObjective": "The player knows that better-worded error explanations from a model do not by themselves make beginners much faster.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "distractor-quality",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 59,
+      "questionKey": "0rQ2SmEQk6UQ",
+      "tags": [
+        "Iteration & Repair",
+        "Untested Models"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The study used one model or did not compare models.",
+          "resolvedBy": "The number of models that the students used"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The study used one model or did not compare models.",
+          "resolvedBy": "The number of models that the students used"
+        }
+      ],
+      "otherReadings": [],
+      "inferredObjective": "The player can see the limit of a single study: the result can depend on the model that the students used.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "distractor-quality",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 60,
+      "questionKey": "O1WOrBUC/CH2",
+      "tags": [
+        "Iteration & Repair",
+        "Coursework Scope"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.95,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The evidence was collected from students in a programming course.",
+          "resolvedBy": "The source of the requests, such as the logs of a course assistant"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The evidence was collected from students in a programming course.",
+          "resolvedBy": "The source of the requests, such as the logs of a course assistant"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "Novices are people without programming experience who build complete applications with an AI.",
+          "answer": "C",
+          "removedByText": false,
+          "resolvedBy": "Where the requests were collected"
+        }
+      ],
+      "inferredObjective": "The player knows that the evidence on novice debugging requests comes from courses, so it does not automatically hold for other users.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 61,
+      "questionKey": "jRlWNijzMdwC",
+      "tags": [
+        "Iteration & Repair",
+        "Revision Passes"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.97,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that AI-generated features usually need several rounds of correction, and plans effort for them.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 62,
+      "questionKey": "eWzvfRtAbkdk",
+      "tags": [
+        "Prototype to Production",
+        "Narrow Scope"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.99,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows the scope of software that a domain expert can build alone with AI: small and narrow.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 63,
+      "questionKey": "oUIFB1rsmzjz",
+      "tags": [
+        "Prototype to Production",
+        "Owner Changes"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.9,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The comparison is between custom changes and the first generation of the site.",
+          "resolvedBy": "The baseline of the study: the first build, another type of tool, or novices without AI."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The comparison is between custom changes and the first generation of the site.",
+          "resolvedBy": "The baseline of the study: the first build, another type of tool, or novices without AI."
+        },
+        {
+          "text": "A failure is a change request that the tool does not complete correctly.",
+          "resolvedBy": "What the study counted as a failure."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The study compares novices who use a full-site generator with novices who use another tool or no AI.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "State what the failures are compared with."
+        }
+      ],
+      "inferredObjective": "The player knows that full-site generators help a novice at the start and become a problem when the novice needs custom changes.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "guess-resistance",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 64,
+      "questionKey": "KGiE2pPOdrTR",
+      "tags": [
+        "Prototype to Production",
+        "Cause of Failures"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.99,
+      "verdict": "replace",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "It appears to test the link between prompt habits and poor web accessibility, but the setup already states that link.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "practical-relevance"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 65,
+      "questionKey": "u7tAYDY3lsZK",
+      "tags": [
+        "Builders & Skills",
+        "Main Motives"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "\"Accessibility\" means support for users with disabilities, which few people name as a motive.",
+          "answer": "B",
+          "removedByText": false,
+          "resolvedBy": "Name the motive as access for people who do not code."
+        }
+      ],
+      "inferredObjective": "The player knows the main reasons that people give for vibe coding.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "brevity",
+        "comprehension",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "comprehension"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 66,
+      "questionKey": "m+OlYlBksURg",
+      "tags": [
+        "Builders & Skills",
+        "Human-Only Sessions"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.88,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The dataset includes sessions in which the agent only answered questions or reviewed code.",
+          "resolvedBy": "How the dataset selected sessions, and whether a session without agent code counts."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The dataset includes sessions in which the agent only answered questions or reviewed code.",
+          "resolvedBy": "How the dataset selected sessions, and whether a session without agent code counts."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The share is of all committed lines, not of sessions. Then the 41 percent does not limit it.",
+          "answer": "C",
+          "removedByText": false,
+          "resolvedBy": "Add \"of the sessions\" to the question."
+        }
+      ],
+      "inferredObjective": "The player recalls one figure of a dataset: many agent sessions still end with code that only a human wrote.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "distractor-quality",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "distractor-quality",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 67,
+      "questionKey": "wtCA2HCTfNC9",
+      "tags": [
+        "Builders & Skills",
+        "Self-Reported Use"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.97,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The study collected use through a survey and not through tool logs.",
+          "resolvedBy": "The data collection method of the study."
+        }
+      ],
+      "otherReadings": [],
+      "inferredObjective": "The player separates a measure of reported use from a measure of skill or result, and does not claim too much from a study.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 68,
+      "questionKey": "x9h4/ZsIHj3w",
+      "tags": [
+        "Builders & Skills",
+        "Interpreting Output"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.98,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that it is hard to review what an assistant produced when a person works with a screen reader or magnifier.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 69,
+      "questionKey": "35YUBr44r7yF",
+      "tags": [
+        "Whole-App Generation",
+        "Launch Plan"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.93,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The benchmarks measured complete, multi-file websites with functional tests.",
+          "resolvedBy": "The name or the task type of the benchmarks. Benchmarks with small single-feature web tasks reported high pass rates."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The benchmarks measured complete, multi-file websites with functional tests.",
+          "resolvedBy": "The name or the task type of the benchmarks. Benchmarks with small single-feature web tasks reported high pass rates."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The benchmarks are those with small web coding tasks, in which leading models of 2025 scored high.",
+          "answer": "B",
+          "removedByText": false,
+          "resolvedBy": "Say that the benchmarks ran functional tests on complete generated websites."
+        }
+      ],
+      "inferredObjective": "The player knows that agents of 2025 were weak at complete websites, and that such a site needs tests before launch.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "distractor-quality",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 70,
+      "questionKey": "H5NIK6/kWdkN",
+      "tags": [
+        "Whole-App Generation",
+        "Framework Conventions"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 2,
+      "strongestCompetitor": "D",
+      "confidence": 0.85,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The evidence is a study that gave the same backend tasks to agents in several frameworks and found lower scores with more conventions.",
+          "resolvedBy": "The study, its tasks and what it counted as a failure."
+        },
+        {
+          "reason": "second-answer",
+          "text": "D: Experienced developers often recommend opinionated frameworks for AI work for this reason, and no given fact contradicts it.",
+          "resolvedBy": "The result of the study, or the fact that its scoring requires each framework convention."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The evidence is a study that gave the same backend tasks to agents in several frameworks and found lower scores with more conventions.",
+          "resolvedBy": "The study, its tasks and what it counted as a failure."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The evidence is the general experience that conventions and built-in parts guide a model and leave less code to invent.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "Say what the study tested and how it scored the code."
+        }
+      ],
+      "inferredObjective": "The player knows that AI agents do worse when a framework has many implicit conventions than when it is minimal and explicit.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "one-defensible-answer",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "one-defensible-answer",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 71,
+      "questionKey": "8agLpYBZXD4p",
+      "tags": [
+        "Whole-App Generation",
+        "Element Errors"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.97,
+      "verdict": "replace",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player recalls that screenshot-to-code output can lack elements that the screenshot shows.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "practical-relevance"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 72,
+      "questionKey": "C3iQCYxXVoCb",
+      "tags": [
+        "Whole-App Generation",
+        "Self-Verification"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.94,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The authors of RepoZero named verification and not context size.",
+          "resolvedBy": "The conclusion of the RepoZero paper, or a described failure that only one approach addresses"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The authors of RepoZero named verification and not context size.",
+          "resolvedBy": "The conclusion of the RepoZero paper, or a described failure that only one approach addresses"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The direction is the model capability that limits work on a whole repository.",
+          "answer": "C",
+          "removedByText": false,
+          "resolvedBy": "A statement of what went wrong in the generated repositories"
+        }
+      ],
+      "inferredObjective": "The player recalls that a named benchmark recommends that agents test their own output.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "guess-resistance",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "guess-resistance",
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 73,
+      "questionKey": "JYWiutes/SGc",
+      "tags": [
+        "Whole-App Generation",
+        "Data Layer"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": false,
+      "defensibleCount": 0,
+      "strongestCompetitor": "C",
+      "confidence": 0.5,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The benchmark listed the data layer as a weak area.",
+          "resolvedBy": "The list of weak areas in the ProjDevBench paper"
+        },
+        {
+          "reason": "no-answer",
+          "text": "D: It is the most plausible of the four, but as I recall the paper, the third weak area is time complexity optimization, and basic functions and data structures were the parts that agents handled.",
+          "resolvedBy": "The list of weak areas in the ProjDevBench paper"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The benchmark listed the data layer as a weak area.",
+          "resolvedBy": "The list of weak areas in the ProjDevBench paper"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The surprise of the finding is that even the simple functions failed.",
+          "answer": "C",
+          "removedByText": false,
+          "resolvedBy": "A statement of how the projects did on simple functions"
+        }
+      ],
+      "inferredObjective": "The player recalls the third item of a list of weak areas from one benchmark.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "distractor-quality",
+        "factual-correctness",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "factual-correctness",
+        "practical-relevance"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 74,
+      "questionKey": "LknW0RgY7IlA",
+      "tags": [
+        "Checking Unread Code",
+        "Code Ownership"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.75,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The researchers prepared the code, and the students did not prompt for it.",
+          "resolvedBy": "A sentence that says who generated the code"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The researchers prepared the code, and the students did not prompt for it.",
+          "resolvedBy": "A sentence that says who generated the code"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The students generated the code with an LLM during their course and were then tested on it.",
+          "answer": "C",
+          "removedByText": false,
+          "resolvedBy": "A sentence that says who generated the code"
+        },
+        {
+          "reading": "The question asks for the type of task that the code solved.",
+          "answer": "A",
+          "removedByText": false,
+          "resolvedBy": "A question that asks who generated the code"
+        }
+      ],
+      "inferredObjective": "The player knows the limit of a study: it covers code that the students received, not code that they made with AI.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 75,
+      "questionKey": "snqrzI/U5roq",
+      "tags": [
+        "Checking Unread Code",
+        "Violation Count"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The fault is a generic text that repeats on many images.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup shows one text on one chart, and the fault is that it does not describe the prices"
+        }
+      ],
+      "inferredObjective": "The player knows that automated rules find missing alt text, and that a person must judge if the text conveys the content.",
+      "answerableWithoutKnowledge": false,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 76,
+      "questionKey": "0P1PHbUdnhCL",
+      "tags": [
+        "Checking Unread Code",
+        "Platform Gap"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.65,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The best mobile score in VISTA was below the best web score.",
+          "resolvedBy": "The two top scores from the VISTA results"
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "The tasks on the two platforms had similar difficulty.",
+          "resolvedBy": "A description of the web tasks and the mobile tasks"
+        },
+        {
+          "reason": "comparison-undecided",
+          "text": "lower: The value of the joint score on each platform",
+          "resolvedBy": "The two scores and the parts that the joint score combines"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The best mobile score in VISTA was below the best web score.",
+          "resolvedBy": "The two top scores from the VISTA results"
+        },
+        {
+          "text": "The tasks on the two platforms had similar difficulty.",
+          "resolvedBy": "A description of the web tasks and the mobile tasks"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The web tasks were larger or had stricter checks, so the web score was lower.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "The scores or the task descriptions"
+        }
+      ],
+      "inferredObjective": "The player recalls which platform had the lower top score in one benchmark.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "distractor-quality",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "distractor-quality",
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 77,
+      "questionKey": "q4NIYlDNOaV8",
+      "tags": [
+        "Iteration & Repair",
+        "Study Design"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.96,
+      "verdict": "replace",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "Each student saw both types of help.",
+          "resolvedBy": "A sentence that says how the students were assigned to the types of help"
+        }
+      ],
+      "otherReadings": [],
+      "inferredObjective": "The player can name the design in which each participant gets both conditions.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "distractor-quality",
+        "guess-resistance",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "guess-resistance",
+        "practical-relevance"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 78,
+      "questionKey": "O72r9u9SOria",
+      "tags": [
+        "Iteration & Repair",
+        "Skipped Step"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.7,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The students could see the tests that failed.",
+          "resolvedBy": "A sentence that says what the students saw after a failure"
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "The study recorded that students edited their prompts and did not trace.",
+          "resolvedBy": "The observed behavior of the students after a failure"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The students could see the tests that failed.",
+          "resolvedBy": "A sentence that says what the students saw after a failure"
+        },
+        {
+          "text": "The study recorded that students edited their prompts and did not trace.",
+          "resolvedBy": "The observed behavior of the students after a failure"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The students patched details of the prompt and did not go back to state the full goal.",
+          "answer": "C",
+          "removedByText": false,
+          "resolvedBy": "A description of the edits that the students made"
+        }
+      ],
+      "inferredObjective": "The player knows that people who get bad generated code tend to change the prompt and do not examine why the code failed.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 79,
+      "questionKey": "LZnu2a6FVXJ9",
+      "tags": [
+        "Iteration & Repair",
+        "Opening Turns"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.95,
+      "verdict": "replace",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks for the type of work that sessions start with, such as repair or test work.",
+          "answer": "A",
+          "removedByText": false,
+          "resolvedBy": "A question that asks for the role of the first messages in the session"
+        }
+      ],
+      "inferredObjective": "The player knows that the start of an assistant session sets out the work, and that later messages refine it.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "one-defensible-answer",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "practical-relevance"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 80,
+      "questionKey": "eBGQAJgZrMaz",
+      "tags": [
+        "Prototype to Production",
+        "Limited Evidence"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "replace",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that research supports fast prototypes but says little about the upkeep of vibe-coded software.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "distractor-quality",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "practical-relevance"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 81,
+      "questionKey": "9svAMa6rk/OA",
+      "tags": [
+        "Prototype to Production",
+        "Team Evidence"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.9,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The unnamed research asked team members and did not measure tool usage.",
+          "resolvedBy": "The name of the studies, or a statement of what the researchers collected."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The unnamed research asked team members and did not measure tool usage.",
+          "resolvedBy": "The name of the studies, or a statement of what the researchers collected."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The research measured real usage, because the claim is about how often teams use a tool in each phase.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "A statement that the finding is what teams said about their own work."
+        }
+      ],
+      "inferredObjective": "The player recalls, or infers, that the claim about product teams rests on self-reported data.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 82,
+      "questionKey": "v9v/7b97tQUZ",
+      "tags": [
+        "Prototype to Production",
+        "Screen Types"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "e",
+      "agreesWithKey": false,
+      "keyIsDefensible": false,
+      "defensibleCount": 0,
+      "strongestCompetitor": "B",
+      "confidence": 0.45,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The paper sampled ten kinds of screen and not another number.",
+          "resolvedBy": "The title of the paper and its sampling method."
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "'UI type' means a kind of screen, such as login or list, and not a UI technology.",
+          "resolvedBy": "A definition of 'UI type' in the setup."
+        },
+        {
+          "reason": "no-answer",
+          "text": "A: Nothing in the text or in the trade makes ten more correct than seven. Only the paper settles it.",
+          "resolvedBy": "The sample that the paper reports."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The paper sampled ten kinds of screen and not another number.",
+          "resolvedBy": "The title of the paper and its sampling method."
+        },
+        {
+          "text": "'UI type' means a kind of screen, such as login or list, and not a UI technology.",
+          "resolvedBy": "A definition of 'UI type' in the setup."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "'UI types' means the ways to build an Android interface, such as XML views and Jetpack Compose.",
+          "answer": "C",
+          "removedByText": false,
+          "resolvedBy": "An example of a UI type, such as 'login screen'."
+        },
+        {
+          "reading": "All screens are Android screens, so the studies cover one type of mobile UI.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "A statement that a type is a kind of screen and not a platform."
+        }
+      ],
+      "inferredObjective": "The player remembers a sample detail of one paper. No skill is visible.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "brevity",
+        "comprehension",
+        "one-defensible-answer",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "one-defensible-answer",
+        "practical-relevance"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 83,
+      "questionKey": "yl0rvmkuIByB",
+      "tags": [
+        "Builders & Skills",
+        "Survey Size"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": false,
+      "defensibleCount": 0,
+      "strongestCompetitor": "D",
+      "confidence": 0.65,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The survey was a small academic study and not a vendor or community survey.",
+          "resolvedBy": "Who ran the survey and how it recruited people."
+        },
+        {
+          "reason": "no-answer",
+          "text": "A: It fits the usual size, but the text does not say who ran the survey, so it does not beat 1,600 on the facts.",
+          "resolvedBy": "The organizer and the recruitment method, or the published respondent count."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The survey was a small academic study and not a vendor or community survey.",
+          "resolvedBy": "Who ran the survey and how it recruited people."
+        }
+      ],
+      "otherReadings": [],
+      "inferredObjective": "The player recalls the number of respondents of one survey, or estimates the usual size of an academic survey.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "one-defensible-answer",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "one-defensible-answer",
+        "practical-relevance"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 84,
+      "questionKey": "iBT8iVGOVqfa",
+      "tags": [
+        "Builders & Skills",
+        "Continuum Ends"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.96,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The continuum orders developers by their attitude to agents.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup says 'how they work with coding agents', which is behavior and not attitude."
+        }
+      ],
+      "inferredObjective": "The player knows that work with agents ranges from a handover of the task to close joint work.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "guess-resistance"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 85,
+      "questionKey": "zPzivJ34spgg",
+      "tags": [
+        "Builders & Skills",
+        "Team Scope"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.98,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player notices which population a finding comes from, so that the player does not apply it too widely.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "distractor-quality"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 86,
+      "questionKey": "5ItPaa0+fI2S",
+      "tags": [
+        "Whole-App Generation",
+        "Spec Input"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.96,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player links success of agents on large builds to a precise specification as input.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "distractor-quality",
+        "guess-resistance"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 87,
+      "questionKey": "kYqh5wV7Ht/v",
+      "tags": [
+        "Whole-App Generation",
+        "Domain Count"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.96,
+      "verdict": "replace",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player recalls the number of application domains in one named benchmark.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "distractor-quality",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "practical-relevance"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 88,
+      "questionKey": "dncqiTC0gYB1",
+      "tags": [
+        "Whole-App Generation",
+        "Task Sequences"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.97,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that Web-Bench makes each task build on earlier tasks, as real projects do.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "brevity",
+        "distractor-quality",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "practical-relevance"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 89,
+      "questionKey": "Dd9533Wn90va",
+      "tags": [
+        "Checking Unread Code",
+        "Warning Effect"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.96,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "Protection was measured as the detection of wrong code, and the measured effect was small.",
+          "resolvedBy": "What the study measured, such as the share of wrong outputs that users accepted with and without the warning."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "Protection was measured as the detection of wrong code, and the measured effect was small.",
+          "resolvedBy": "What the study measured, such as the share of wrong outputs that users accepted with and without the warning."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "Protection means that the users became more careful and relied less on the AI, not that they found the errors.",
+          "answer": "C",
+          "removedByText": false,
+          "resolvedBy": "A statement that protection means that users found the wrong code."
+        }
+      ],
+      "inferredObjective": "The player knows that a general warning does not give people the skill to find errors in generated code.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "distractor-quality",
+        "guess-resistance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "guess-resistance",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 90,
+      "questionKey": "aqtGNLUKdORx",
+      "tags": [
+        "Checking Unread Code",
+        "Reporting Verdicts"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.98,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that a pass depends on the evaluator, so the claim has no clear meaning unless the report names it.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 91,
+      "questionKey": "TGsf/W80R1i6",
+      "tags": [
+        "Checking Unread Code",
+        "Accuracy Gain"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 2,
+      "strongestCompetitor": "B",
+      "confidence": 0.65,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The comparison is with an interface that gives non-experts little help, so the baseline accuracy is low.",
+          "resolvedBy": "The baseline condition and its accuracy"
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "Accuracy means the share of query tasks that the participants completed correctly.",
+          "resolvedBy": "The definition of the accuracy measure in the study"
+        },
+        {
+          "reason": "comparison-undecided",
+          "text": "rise: The accuracy with SQLucid compared with the accuracy in a baseline condition",
+          "resolvedBy": "The baseline condition of the study"
+        },
+        {
+          "reason": "second-answer",
+          "text": "B: The text gives no baseline, and a gain of 10 points agrees with every stated fact.",
+          "resolvedBy": "The baseline condition and its accuracy"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The comparison is with an interface that gives non-experts little help, so the baseline accuracy is low.",
+          "resolvedBy": "The baseline condition and its accuracy"
+        },
+        {
+          "text": "Accuracy means the share of query tasks that the participants completed correctly.",
+          "resolvedBy": "The definition of the accuracy measure in the study"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The gain is measured against a strong existing tool that already explains queries.",
+          "answer": "B",
+          "removedByText": false,
+          "resolvedBy": "The name or the type of the baseline tool"
+        }
+      ],
+      "inferredObjective": "The player recalls the size of the accuracy gain that one 2024 study reported for one tool.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "one-defensible-answer",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "one-defensible-answer",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 92,
+      "questionKey": "lRuiAmsc1/Wk",
+      "tags": [
+        "Checking Unread Code",
+        "Group Sizes"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.88,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The four studies are supervised user studies of a tool, not surveys or online experiments.",
+          "resolvedBy": "The type of the studies"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The four studies are supervised user studies of a tool, not surveys or online experiments.",
+          "resolvedBy": "The type of the studies"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The studies are online experiments with recruited crowd workers.",
+          "answer": "B",
+          "removedByText": false,
+          "resolvedBy": "A statement that the participants worked in observed sessions"
+        }
+      ],
+      "inferredObjective": "The player knows that this evidence comes from small laboratory studies.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 93,
+      "questionKey": "hJQiY9R9PimV",
+      "tags": [
+        "Iteration & Repair",
+        "Shifted Waits"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "a",
+      "agreesWithKey": false,
+      "keyIsDefensible": false,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.8,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "\"Long waits\" means the duration of the longest agent runs, not the share of session time.",
+          "resolvedBy": "The measure of the 2026 source"
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "The 2026 data covers autonomous agents and not only chat tools.",
+          "resolvedBy": "The tool and the population of the 2026 data"
+        },
+        {
+          "reason": "comparison-undecided",
+          "text": "changed: The duration of a single long run or the share of session time in the two years",
+          "resolvedBy": "The measure that both years share"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "\"Long waits\" means the duration of the longest agent runs, not the share of session time.",
+          "resolvedBy": "The measure of the 2026 source"
+        },
+        {
+          "text": "The 2026 data covers autonomous agents and not only chat tools.",
+          "resolvedBy": "The tool and the population of the 2026 data"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks if the share of time that a builder spends on waits changed.",
+          "answer": "B",
+          "removedByText": false,
+          "resolvedBy": "A statement that the question is about the duration of one run"
+        }
+      ],
+      "inferredObjective": "The player knows the trend in the duration of model runs as coding agents took on longer tasks.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 94,
+      "questionKey": "Amy+5RdVYndb",
+      "tags": [
+        "Iteration & Repair",
+        "Bug Origin"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 2,
+      "strongestCompetitor": "C",
+      "confidence": 0.8,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The course staff or its tool added bugs to the generated code as an exercise.",
+          "resolvedBy": "The design of the course"
+        },
+        {
+          "reason": "second-answer",
+          "text": "C: This is the normal cause of bugs in generated code, and the setup says nothing against it.",
+          "resolvedBy": "The design of the course"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The course staff or its tool added bugs to the generated code as an exercise.",
+          "resolvedBy": "The design of the course"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks for the usual cause of bugs in generated code.",
+          "answer": "C",
+          "removedByText": false,
+          "resolvedBy": "A statement that the course wanted every student to meet the same bugs"
+        }
+      ],
+      "inferredObjective": "The player knows that one course placed bugs in generated code on purpose so that students practice debugging.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "distractor-quality",
+        "one-defensible-answer",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "one-defensible-answer"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 95,
+      "questionKey": "BttKh5oXf8d4",
+      "tags": [
+        "Iteration & Repair",
+        "Student Count"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 2,
+      "strongestCompetitor": "B",
+      "confidence": 0.75,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The deployment was in one ordinary class and not in a large lecture course.",
+          "resolvedBy": "The type of the course or the number of questions for each student"
+        },
+        {
+          "reason": "second-answer",
+          "text": "B: Five questions for each student in a semester agrees with the facts and with known light use of optional tools.",
+          "resolvedBy": "The average number of questions for each student"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The deployment was in one ordinary class and not in a large lecture course.",
+          "resolvedBy": "The type of the course or the number of questions for each student"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The assistant served a large introductory course where most students asked only a few questions.",
+          "answer": "B",
+          "removedByText": false,
+          "resolvedBy": "The average number of questions for each student"
+        }
+      ],
+      "inferredObjective": "The player recalls the class size of one deployment, or estimates how often one student asks an AI assistant.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "distractor-quality",
+        "one-defensible-answer",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "one-defensible-answer"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 96,
+      "questionKey": "MSc5ThRtR6qH",
+      "tags": [
+        "Iteration & Repair",
+        "Loop Trigger"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "\"Tasks beyond AI\" means tasks with no AI in them, such as work on paper.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the novices used the AI during the task."
+        }
+      ],
+      "inferredObjective": "The player recognizes that the paste-and-fix loop starts when the task is too hard for the AI to solve.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "distractor-quality",
+        "guess-resistance"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 97,
+      "questionKey": "Klek2QjpmCkU",
+      "tags": [
+        "Prototype to Production",
+        "Thin Evidence"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.96,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "Weak evidence means little support that vibe coding works, not a small number of papers.",
+          "resolvedBy": "The definition of evidence strength in the review"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "Weakest means the area with the fewest formal studies, and researchers seldom study private tools.",
+          "answer": "A",
+          "removedByText": false,
+          "resolvedBy": "A statement that weak means little support for good results"
+        }
+      ],
+      "inferredObjective": "The player knows which types of software lack evidence that vibe coding works for them.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "distractor-quality",
+        "guess-resistance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 98,
+      "questionKey": "GQTVSfvhPPxq",
+      "tags": [
+        "Prototype to Production",
+        "Human Gap"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 2,
+      "strongestCompetitor": "B",
+      "confidence": 0.65,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The points are percentage points of the share of requests solved correctly.",
+          "resolvedBy": "The score that the comparison used"
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "The requests were small enough for GPT-4o to solve many of them.",
+          "resolvedBy": "The type and the size of the requests, or the human score"
+        },
+        {
+          "reason": "comparison-undecided",
+          "text": "behind: The score of each side on the same requests",
+          "resolvedBy": "The name of the score and its scale"
+        },
+        {
+          "reason": "second-answer",
+          "text": "B: A large gap agrees with the results of GPT-4o on realistic long tasks, and the setup does not exclude such tasks.",
+          "resolvedBy": "The type of the requests and the score"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The points are percentage points of the share of requests solved correctly.",
+          "resolvedBy": "The score that the comparison used"
+        },
+        {
+          "text": "The requests were small enough for GPT-4o to solve many of them.",
+          "resolvedBy": "The type and the size of the requests, or the human score"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The requests were complete freelance jobs, where models of that time failed most of the time.",
+          "answer": "B",
+          "removedByText": false,
+          "resolvedBy": "The type and the size of the requests"
+        }
+      ],
+      "inferredObjective": "The player recalls the gap between one model and humans on one 2025 comparison.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "one-defensible-answer",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "one-defensible-answer",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 99,
+      "questionKey": "rTux3IoOc3Jd",
+      "tags": [
+        "Prototype to Production",
+        "Model Era"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.98,
+      "verdict": "replace",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows which OpenAI model was available in ChatGPT in 2024.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "distractor-quality",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "practical-relevance"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 100,
+      "questionKey": "ZxZQa0ps3O1X",
+      "tags": [
+        "Prototype to Production",
+        "Sample Sizes"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.9,
+      "verdict": "replace",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The researchers observed developers during coding tasks and did not use a survey or product logs.",
+          "resolvedBy": "The method of the two studies"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The researchers observed developers during coding tasks and did not use a survey or product logs.",
+          "resolvedBy": "The method of the two studies"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The studies were surveys that asked developers how they prompt Copilot.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "A statement that the group watched developers code"
+        }
+      ],
+      "inferredObjective": "The player knows that the evidence about Copilot and accessible code comes from small studies.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "sufficient-information"
+      ]
+    }
+  ]
+}

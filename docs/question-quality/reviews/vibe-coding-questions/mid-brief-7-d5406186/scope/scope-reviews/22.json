@@ -1,0 +1,100 @@
+{
+  "questionKey": "1wt5NE7GrdHU",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students of a course, some with web experience and some beginners.",
+      "inEvidence": "Students with different prior knowledge.",
+      "standing": "match",
+      "explanation": "The question stays with students and has the same split by prior knowledge.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Students build a web page, only an LLM writes the code, and errors occur.",
+      "inEvidence": "\"Students restricted to LLM-written code on a frontend framework\".",
+      "standing": "match",
+      "explanation": "The course has the same restriction and the same kind of product.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A page that runs at the end.",
+      "inEvidence": "Students were \"more likely to end with runnable code\".",
+      "standing": "match",
+      "explanation": "The goal in the setup is the measured result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Beginners who ask for fixes also get running pages more often.",
+      "inEvidence": "Queries that asked to fix errors went with more runnable code, \"regardless of prior knowledge\".",
+      "standing": "match",
+      "explanation": "The answer states the same positive link for both groups.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names a course and an LLM as the only author of the code.",
+      "inEvidence": "One study, students only, models not compared.",
+      "standing": "match",
+      "explanation": "The setup carries the two main limits, students and LLM-only code. The other limits do not change to whom the tip applies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"More often\".",
+      "inEvidence": "\"More likely\", moderate grade.",
+      "standing": "match",
+      "explanation": "The answer uses a comparison of frequency and promises no running page.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Were more likely to end with runnable code when their queries asked it to fix errors\". The students wrote their own queries, and the claim names no assigned condition for them"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A teacher gives the tip so that pages run at the end, thus the tip is expected to help.",
+      "inEvidence": "An association between the queries of students and runnable code.",
+      "severity": "minor",
+      "explanation": "The answer words the finding as an association, but advice to ask implies an effect. The tip has little risk and fits the finding, so a player would act the same with the exact finding.",
+      "suggestedFix": "Ask: \"For which students did requests to fix errors go together with running pages?\""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Two groups of students.",
+      "inEvidence": "A likelihood for students in a study.",
+      "severity": "none",
+      "explanation": "The answer speaks about groups and promises nothing for one student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Running pages \"more often\".",
+      "inEvidence": "\"More likely\".",
+      "severity": "none",
+      "explanation": "The strength of the two expressions is equal.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No cause of an error on a page is given.",
+      "inEvidence": "No benchmark difference.",
+      "severity": "none",
+      "explanation": "The question selects who gets a tip and explains no failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students in a course.",
+      "inEvidence": "Students in one study.",
+      "severity": "none",
+      "explanation": "The question does not extend the result to professionals or to work outside a course.",
+      "suggestedFix": ""
+    }
+  ]
+}

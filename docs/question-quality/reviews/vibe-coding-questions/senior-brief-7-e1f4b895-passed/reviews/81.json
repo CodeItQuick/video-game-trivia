@@ -1,0 +1,34 @@
+{
+  "questionKey": "XltlKutKjM0A",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A tool now makes the same screens twice as fast. Does the later stretch, from a demo version with sample data to a live app inside the company systems, also become shorter?",
+  "inferredObjective": "The player knows that faster generation of the front part does not shorten the integration work that follows it.",
+  "givenInformation": [
+    "Screens are vibe coded with sample data, up to the minimum viable product",
+    "After that, each app must work with existing backends, APIs and the deployment pipeline",
+    "The new version generates the same screens in half the time and changes nothing else",
+    "The manager expects the later stage to halve too"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "The saving falls before the minimum viable product. The stage in question consists of the connection to company systems, and the tool does not change that work.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The screens are finished before the measured stage starts", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Integration with company systems takes more of this stage than review of the screens", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Screens are the bulk of the code, so work on them fills every stage, and faster generation helps throughout.", "assumptions": ["Time follows the amount of code"], "contradictsScenario": true, "standing": "wrong", "reason": "The screens are made before this stage, and the stage is about backends, APIs and deployment.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Real data, authentication, API contracts and deployment take the time after the demo, and none of them became faster.", "assumptions": ["The tool does not do the integration"], "contradictsScenario": false, "standing": "defensible", "reason": "It names the work that the setup places in this stage, and the tool leaves that work as it was.", "resolvedBy": "" },
+    { "answer": "C", "argument": "People must read all generated code before production, and the amount of code is the same, so review sets the pace.", "assumptions": ["Review happens after the minimum viable product and takes longer than integration"], "contradictsScenario": false, "standing": "edge-case", "reason": "The forecast is right, but the setup names integration as the work of this stage and does not mention a review.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Speed often costs quality, and the faults appear later as extra work.", "assumptions": ["The faster version produces worse screens"], "contradictsScenario": true, "standing": "wrong", "reason": "The new version generates the same screens and changes nothing else, so there are no extra faults.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

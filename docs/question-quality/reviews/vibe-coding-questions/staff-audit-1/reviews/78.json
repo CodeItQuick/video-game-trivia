@@ -1,0 +1,51 @@
+{
+  "questionKey": "zHrMo/8mA2z3",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A 2026 study saw that students changed the code for one type of bug and the prompt for another type. Where did the study take place?",
+  "inferredObjective": "The player remembers the place of the study, or matches the words \"students\" and \"prompts\" with a course.",
+  "givenInformation": ["The subjects are students.", "They edited code for runnable bugs.", "They refined prompts for bugs that the prompt caused.", "The study is from 2026."],
+  "explanationOnly": ["The two repair strategies, which the answer does not need."],
+  "selectedAnswer": "D",
+  "selectedReason": "Students are in a course, and the work with prompts fits a course that centers on prompts. The other places do not match the subjects or the observed behavior.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The students did the work as part of a course.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The subjects are students who wrote and refined prompts.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Students contribute to open projects, and the commit history shows their edits.", "assumptions": ["The projects recorded prompts and marked student authors."], "contradictsScenario": false, "standing": "edge-case", "reason": "Commits do not normally show prompt changes, so this source needs unusual records.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Bootcamp participants are students, and an interview can ask how they repair each kind of bug.", "assumptions": ["The result came from what students said."], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup reports what students did, and interviews report what they remember.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A hackathon produces many quick bugs and many prompts in a short time.", "assumptions": ["Students took part in an industry event."], "contradictsScenario": true, "standing": "wrong", "reason": "An industry event has mainly professionals, and the setup says students.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A course on prompts gives researchers both the code edits and the prompt changes of each student.", "assumptions": ["The course collected both."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only place that matches the subjects and both observed activities without added facts.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["runnable bugs"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"runnable bugs\" is not a known term. It can mean bugs in code that still runs, or bugs that a run of the code reveals.",
+      "recommendation": "Write \"bugs in code that still ran\", if that is the meaning."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"In what setting was this found?\" asks for the place of a study. The useful content, when to edit the code and when to refine the prompt, is in the setup and is not tested.",
+      "recommendation": "Ask which repair fits a given bug."
+    },
+    {
+      "part": "answer D",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "\"Prompt-centered course\" repeats \"prompts\" and \"prompt-caused\" from the setup and is the natural place for \"students\". A careful reader matches the words without knowledge.",
+      "recommendation": "Make each answer a place where students write prompts."
+    }
+  ],
+  "verdict": "replace"
+}

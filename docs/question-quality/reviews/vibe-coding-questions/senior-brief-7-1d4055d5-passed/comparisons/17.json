@@ -1,0 +1,13 @@
+{
+  "questionKey": "2bQX5O4EWj8O",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both separate a check that a developer hands to the AI from a review that a person does. The reviewer adds that the report must claim no more than the log shows, which is the same act of interpretation. The player says what the messages support, so evidence-interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup quotes \"Is this correct?\" as a message to an AI chat, and the key \"handed a check to the AI\" describes that message. The other answers claim acts that the setup does not show: \"reviewed\", \"found possible faults\" and \"held back\". A careful reader removes them without knowledge of code review.",
+      "suggestedFix": "Ask which further record the lead needs before he can report a review by a person, so that the player must know what a code review adds to a question to the AI."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "y+Tyu3KjpO3E",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that common accessibility faults survive a change of AI website builder. The reviewer adds the consequence that a check is still necessary. The question gives a start state and a change and asks for the next result, so prediction fits. The player must know that these faults are shared by such tools, which the setup does not say.",
+  "flags": []
+}

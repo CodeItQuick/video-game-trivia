@@ -1,0 +1,39 @@
+{
+  "questionKey": "AfuLMf0jlNLt",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "One chat tool repeatedly builds about 12 of 16 requested functions and another only about 2, from the same request. Which difference between the tools explains that best?",
+  "inferredObjective": "The player knows that the capability of the underlying model causes large, stable differences in results, and can exclude chance from repeated runs.",
+  "givenInformation": [
+    "Both users cannot program and send the same request.",
+    "The app has 16 functions.",
+    "Each tool gets three attempts.",
+    "The results are 12, 13 and 12 against 2, 3 and 2."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The gap is large and stable over three attempts, and the request and the skill of the users are equal. The strength of the model is the difference between chat tools that usually has an effect of this size.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A paid model of a higher tier is considerably more capable at code than a free or lower one.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A visible plan alone improves completeness less than a stronger model does.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The three attempts of each tool are a fair picture of its normal result.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Three attempts are too few, so the gap can be random.", "answer": "B", "removedByText": true, "resolvedBy": "The results of each tool differ by one function at most, while the tools differ by about ten." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A plan lists all functions first, so the tool forgets fewer of the 16.", "assumptions": ["The second tool fails because it forgets functions and not because it cannot build them"], "contradictsScenario": false, "standing": "wrong", "reason": "A plan helps, but a weak model with a plan still fails to build most of it. A step from 2 to 12 functions fits a difference in capability better.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Model output varies between runs, so one tool can have good runs by chance.", "assumptions": ["The variation between runs is as large as the gap"], "contradictsScenario": true, "standing": "wrong", "reason": "The spread within each tool is one function, which rules out luck as the likely cause.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Higher tiers give a stronger model with a larger output budget, which builds long multi-part apps much more completely.", "assumptions": ["The tier reflects capability"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the known main factor for stable differences when the request is the same.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Memory of the earlier attempts lets the tool improve on them.", "assumptions": ["The later attempts use the content of the first one"], "contradictsScenario": true, "standing": "wrong", "reason": "The first attempt already gives 12 against 2, and the results do not rise from one attempt to the next.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "Which difference usually has an effect that is this large and this stable", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

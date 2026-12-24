@@ -1,0 +1,100 @@
+{
+  "questionKey": "5Mp0xauxd6/L",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two groups that improve web pages through one coding model, with people or a writer model as the source of the instructions.",
+      "inEvidence": "Human-led and AI-led instruction in vibe coding, in 20 experiments with 737 participants.",
+      "standing": "match",
+      "explanation": "The two groups are one case of the studied contrast between 'human-led instruction' and 'AI-led instruction'. The web pages are a scenario detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Eight rounds, one new instruction in each round, the same coding model and the same target pictures. Only the source of the instructions differs.",
+      "inEvidence": "Experiments on vibe coding that compare who gives the instructions. The claim does not name the number of rounds or the target.",
+      "standing": "match",
+      "explanation": "The setup keeps the studied difference, the source of the instructions. The rounds and the pictures are added details that do not move the case to another situation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The quality of the pages against the pictures, which improves in one group and declines in the other.",
+      "inEvidence": "Performance: 'AI-provided instructions often collapsed performance'.",
+      "standing": "match",
+      "explanation": "The match with a picture is a concrete form of the performance of the result. The decline after round four is a concrete form of a collapse.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The group with human instructions keeps its improvement, and the group with AI instructions gets worse. Thus the coding model alone is not the cause.",
+      "inEvidence": "'Human-led instruction beats AI-led instruction', and AI-provided instructions collapsed performance.",
+      "standing": "match",
+      "explanation": "Both place the difference with the source of the instructions and not with the coding step that the groups share.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No limit is named. The answer excludes one cause and does not select the true cause among the others.",
+      "inEvidence": "'Models not named in the abstract'. The claim gives no mechanism for the collapse.",
+      "standing": "match",
+      "explanation": "The unnamed models do not change the answer, because it uses the comparison in the setup. The question does not claim a mechanism that the evidence omits.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Rule out' is firm, but it applies to the pages in the setup, where all group 1 pages improve until round eight.",
+      "inEvidence": "Moderate grade, with 'often collapsed performance'.",
+      "standing": "match",
+      "explanation": "The firm words rest on the given results of the comparison group. For the decline itself the setup says 'many pages', which agrees with 'often'.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "'20 experiments with 737 participants', with human-led, AI-led and hybrid instruction compared"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The shared coding model does not by itself damage each page after several rounds.",
+      "inEvidence": "Experiments that compared the source of the instructions.",
+      "severity": "none",
+      "explanation": "The answer removes a cause through a comparison group. An experimental design supports that step, and the question asserts no positive cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The conclusion is about the two described groups of pages.",
+      "inEvidence": "Results for groups of participants across experiments.",
+      "severity": "none",
+      "explanation": "The question works at the level of groups and predicts nothing for one person or one page.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Many pages of group 2 get worse after round four.'",
+      "inEvidence": "AI-provided instructions 'often collapsed performance'.",
+      "severity": "none",
+      "explanation": "'Many pages' keeps the frequency of 'often' and does not say that AI instructions always fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player excludes one cause of a decline with the results of a parallel group.",
+      "inEvidence": "An experimental comparison, and not a benchmark difference.",
+      "severity": "none",
+      "explanation": "The exclusion comes from the control group in the setup. No benchmark score explains one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One unnamed coding model and one unnamed writer model in one comparison.",
+      "inEvidence": "The boundary says that the models are not named in the abstract.",
+      "severity": "none",
+      "explanation": "The question asks only about the pages of these groups and makes no statement about all models.",
+      "suggestedFix": ""
+    }
+  ]
+}

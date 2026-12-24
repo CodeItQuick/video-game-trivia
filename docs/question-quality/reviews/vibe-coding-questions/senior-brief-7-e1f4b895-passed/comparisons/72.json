@@ -1,0 +1,13 @@
+{
+  "questionKey": "BmuC1ItUS0TE",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate a pattern between models from a pattern between runs of one model. The question asks where the benchmark result stops, so conceptual-understanding fits, although evidence-interpretation is also possible.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says that the benchmark \"compared 16 AI models\" and that \"Your coding agent uses one model\", and the key only puts these two statements side by side.",
+      "suggestedFix": "Remove the sentence \"Your coding agent uses one model\" and say only that your agent built both apps, so that the player must find the difference."
+    }
+  ]
+}

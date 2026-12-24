@@ -1,0 +1,15 @@
+{
+  "explanationKey": "9+66i4zr22iq",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Two groups with equal teamwork, one with AI and one without, isolate that effect\" describes the marked pair of strong teams.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "\"The first comparison\" is the experiment in the setup, and the pairs that it discusses are all displayed. The 47 students belong to a cited finding.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that the original comparison \"changes the teamwork and the AI together\", so only a pair with equal teamwork shows the effect of AI.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For strong and weak teams that all have AI, it says \"Groups that both have AI, or both have none, show the effect of teamwork\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is one sentence, \"strong teamwork beat access to AI\". The text then says what the result does not say: \"It does not say that AI has no effect\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 47 students, and \"The experiments were small and studied teams, and not solo builders\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns a method for use on any tool claim: hold the other factor equal and change only the AI.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup states the teamwork and the AI access of both groups. The confounded comparison is visible before the explanation.", "suggestedFix": "" }
+  ]
+}

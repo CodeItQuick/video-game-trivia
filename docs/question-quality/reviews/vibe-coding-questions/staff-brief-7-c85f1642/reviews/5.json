@@ -1,0 +1,95 @@
+{
+  "questionKey": "j/uN/ivHn7++",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A founder has an AI-built order app that loses orders when two people save at once. She plans to build it again from the same description with a different AI app builder. The question asks if the second app will have such faults, and why.",
+  "inferredObjective": "The player knows that AI app builders as a group are weak in backend behavior, so a change of builder does not repair a concurrency fault.",
+  "givenInformation": [
+    "The app came from an AI app builder.",
+    "The screens look finished.",
+    "Orders disappear when two people save at the same time.",
+    "The second build uses another builder and the same description.",
+    "No developer will check the result.",
+    "A 2026 study scored both builders and four others."
+  ],
+  "explanationOnly": [
+    "The year of the study.",
+    "The scores of the six builders."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Lost orders at simultaneous saves are a backend fault. App builders in general produce good screens and weak backend logic, and neither the description nor a reviewer will catch the fault. Answer A gives the same forecast with a false reason, because generation from one description gives different code each time.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "AI app builders as a group perform poorly on backend work such as simultaneous writes.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The same description gives different code in a different builder.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The description does not mention simultaneous saves.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "One sentence that says what the description tells about two users who save at once."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The input does not change, and it does not name the concurrency problem, so the output has the same gap.",
+      "assumptions": ["Two builders turn one description into the same code."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The forecast is right, but the reason is false. Different builders use different models, templates and stacks, and even one model varies between runs.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The fault is in the part that users do not see, all measured builders are weak there, and nobody will check the new app.",
+      "assumptions": ["The study measured backend quality and found all six builders weak."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The reason agrees with common experience of app builders and applies to both builders in the scenario.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A second attempt at a system often improves on the first, because the owner learned from it.",
+      "assumptions": ["The new builder receives knowledge of the first faults."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The description is the same, so the second builder gets no information about the earlier errors.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Tools differ in quality, so a serious data fault can show that the founder chose a poor tool.",
+      "assumptions": ["The second builder handles simultaneous writes well."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "One fault in one app does not show that the other builder is better, and this fault is common to the whole class of tools.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["behind the screens"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "The setup says that a study \"scored both builders and four others\", but it does not say what the study scored. The only result is in answer B. A player who knows app builders still reaches B, because the reasons in the other answers fail.",
+      "recommendation": "Say in the setup what the study scored, for example the screens and the server side of each app, without the result."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,97 @@
+{
+  "questionKey": "HpApBpmSLOkT",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A teammate who changes invoice code with an AI assistant.",
+      "inEvidence": "899 developers in Cursor and GitHub Copilot sessions.",
+      "standing": "match",
+      "explanation": "The teammate is one developer who works with a coding assistant.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The teammate did not read the code or the output, and the assistant checked its own work.",
+      "inEvidence": "Developers delegate validation to the AI 'rather than checking code and outputs themselves'.",
+      "standing": "match",
+      "explanation": "The setup repeats the delegated validation of the claim almost word for word.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which record gives the strongest evidence that the rewritten discounts are correct.",
+      "inEvidence": "How developers behave in chat sessions, namely what they delegate.",
+      "standing": "different",
+      "explanation": "The claim counts a behavior and does not compare the strength of checks. The missing fact is that a comparison with trusted old results shows more faults than tests or explanations from the same assistant.",
+      "suggestedFix": "Link a claim that compares independent checks of output with checks by the assistant, or ask which record does not depend on the assistant or on a check of form only."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A check of real output is better than trust in the report of the assistant.",
+      "inEvidence": "Delegation replaces the checks that developers do themselves.",
+      "standing": "match",
+      "explanation": "The question asks for the check of outputs that the claim says is absent, and the claim supports no opposite view.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Work on invoices in a team, with no tool named.",
+      "inEvidence": "Sessions that developers committed to public repositories, from two tools.",
+      "standing": "match",
+      "explanation": "The public source of the sessions limits how common the behavior is, and the question does not say how common it is.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One record is 'the strongest evidence'.",
+      "inEvidence": "Moderate grade for the delegation, with no rank of evidence.",
+      "standing": "wider",
+      "explanation": "The superlative needs a comparison of the four records, and the claim does not give one.",
+      "suggestedFix": "Ask which record compares the new discounts with results that are known to be correct."
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'11,579 Cursor and GitHub Copilot sessions from 899 developers' and 'a 2025 grey literature review'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The player ranks records as evidence.",
+      "inEvidence": "Logs that show what developers delegate.",
+      "severity": "none",
+      "explanation": "The question does not say that delegation causes wrong discounts.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One teammate did not check the work.",
+      "inEvidence": "A pattern across 899 developers.",
+      "severity": "none",
+      "explanation": "The setup states what this teammate did, so the pattern is not used as a prediction.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The assistant 'says that the discounts are correct', with no statement that it is wrong.",
+      "inEvidence": "Developers delegate validation.",
+      "severity": "none",
+      "explanation": "The question does not present a frequent behavior or a frequent fault as certain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No fault is found in the discount code.",
+      "inEvidence": "A corpus of chat sessions.",
+      "severity": "none",
+      "explanation": "There is no failure to explain, so the corpus is not used for a diagnosis.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A developer with an unnamed assistant on business code.",
+      "inEvidence": "Real sessions of developers with two assistants.",
+      "severity": "none",
+      "explanation": "The setup is one case of the studied work and makes no statement about all assistants.",
+      "suggestedFix": ""
+    }
+  ]
+}

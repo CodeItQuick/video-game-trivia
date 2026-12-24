@@ -1,0 +1,100 @@
+{
+  "questionKey": "TjZLHAYl1out",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A web shop that an AI agent built from requirements.",
+      "inEvidence": "'Generated projects', from 'ProjDevBench with six agents' and a backend study.",
+      "standing": "match",
+      "explanation": "A web shop with a database is one example of a complete project that an agent generated.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Every feature has tests with valid and invalid input, and all of them pass. One part of the code can be read.",
+      "inEvidence": "Projects 'pass basic functionality and fail on system design, the data layer and resource management'.",
+      "standing": "match",
+      "explanation": "Passed feature tests correspond to passed basic functionality. The limited reading time is a scenario detail that does not affect where the failures occur.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The part where agent-built projects are known to fail, with 'transactions and connections'.",
+      "inEvidence": "Failures in 'the data layer and resource management', and 'data-layer defects the leading root cause'.",
+      "standing": "match",
+      "explanation": "Database code is the data layer. The claim does not name transactions or connections, but they are examples of data-layer and resource work.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The database code is a better place to look than the features that pass their tests.",
+      "inEvidence": "Basic functionality passes, and the data layer fails.",
+      "standing": "match",
+      "explanation": "The order of the parts is the same. The claim names no failures in business rules, form checks or page layout, so it supports no wrong answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question names no agent and no kind of project outside a web shop.",
+      "inEvidence": "Six agents in 2026, and a study of backends.",
+      "standing": "match",
+      "explanation": "The backend limit fits the chosen part of the shop. A player who learns to look at the data layer in such a project stays inside the evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'to look where agent-built projects are known to fail'",
+      "inEvidence": "Grade moderate, with two studies that agree on the data layer.",
+      "standing": "match",
+      "explanation": "The words report a known weak place for such projects. They do not say that this shop has a defect there.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'ProjDevBench with six agents in 2026', together with a 'backend constraint study' that names the leading root cause."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question selects a part to read and gives no cause.",
+      "inEvidence": "Data-layer defects are 'the leading root cause' in one study.",
+      "severity": "none",
+      "explanation": "The answer only names a place, which is less than the root cause words of the boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The pattern of many projects guides the review of one shop.",
+      "inEvidence": "Failure patterns across generated projects.",
+      "severity": "none",
+      "explanation": "The choice of where to look first uses the pattern as a guide. It does not state that the database code of this shop is wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Agent-built projects are 'known to fail' in this part.",
+      "inEvidence": "Projects 'fail on system design, the data layer and resource management'.",
+      "severity": "none",
+      "explanation": "The question keeps the general form of the claim, and it adds no 'always'.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The shop has no observed failure.",
+      "inEvidence": "Failure types across benchmark tasks.",
+      "severity": "none",
+      "explanation": "The question looks for a possible defect before the launch, and does not explain one that occurred.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'agent-built projects' in general.",
+      "inEvidence": "Six agents, and a second independent study of generated backends.",
+      "severity": "none",
+      "explanation": "The claim itself speaks of generated projects, and it does not rest on one agent or one model.",
+      "suggestedFix": ""
+    }
+  ]
+}

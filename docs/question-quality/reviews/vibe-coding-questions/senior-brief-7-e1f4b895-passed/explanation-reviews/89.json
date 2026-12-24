@@ -1,0 +1,15 @@
+{
+  "explanationKey": "K5iCoUI+J2aO",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"you plant them and count the reports\" is the marked measurement in other words, and no sentence supports a rival answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the claim of the vendor, planted errors, rejected analyses, the effect of the warning and opened code. All of them are on the screen. The survey study is a supporting finding.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason: \"To see whether users catch errors, you must know which errors are present\". Only planted errors give that knowledge.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the count of rejections reads that it \"does not show if those analyses were wrong\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is introduced with \"In a 2025 survey study\" and matches the claim. The test design starts with \"To see whether users catch errors, you must\", which reads as the reasoning of the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year, the survey method and the population \"marketing and sales professionals\" are given. The consistent results for beginners would not change the choice of a measurement.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to plant known errors and to count the reports, and not to trust a rejection count or a sign of activity.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The warning, the users who cannot program, the claim and the test with 40 users are all in the setup. The explanation adds only a finding and test logic.", "suggestedFix": "" }
+  ]
+}

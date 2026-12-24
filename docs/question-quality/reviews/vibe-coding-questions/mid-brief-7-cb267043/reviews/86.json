@@ -1,0 +1,40 @@
+{
+  "questionKey": "FwoZT7RfUnwx",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A manager turns a pass rate of 60 percent over all workflows into three finished apps out of five. What makes the true number of finished apps possibly far smaller?",
+  "inferredObjective": "The player can tell a pass rate over pooled workflows from the share of apps that work completely.",
+  "givenInformation": [
+    "There are five apps, each from its own specification.",
+    "Testers tried every user workflow.",
+    "60 percent of all workflows passed in total.",
+    "The manager concludes that three of the five apps are ready for customers."
+  ],
+  "explanationOnly": [
+    "Sign-up and checkout as examples of a workflow"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The 40 percent of failed workflows can be spread over all five apps. Then no app is free of failures and the number of ready apps can be zero.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "An app with failed user workflows is not ready for customers.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The 60 percent is a total over the workflows of all apps.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks only why the conclusion of the manager is unreliable, in either direction.", "answer": "D", "removedByText": true, "resolvedBy": "The question says \"much lower than three\", and a concentration of failures in one app gives more ready apps." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "If a build needs several runs, one run per app is not enough for a finished product.", "assumptions": ["The five apps come from a single run each"], "contradictsScenario": false, "standing": "wrong", "reason": "The number of runs does not change how the measured failures are distributed over the finished apps.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Bad specifications produce failures, and failures reduce the number of ready apps.", "assumptions": ["The cause of a failure affects the count"], "contradictsScenario": false, "standing": "wrong", "reason": "It explains why workflows fail, but the 60 percent already includes those failures. It does not explain a count below three.", "resolvedBy": "" },
+    { "answer": "C", "argument": "If each app has some failures, no app is ready, although 60 percent of the workflows pass.", "assumptions": ["A failed workflow keeps an app from release"], "contradictsScenario": false, "standing": "defensible", "reason": "It gives a distribution that agrees with the total and leads to a count far below three.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The failures do not have to be divided evenly, so the calculation of the manager is not valid.", "assumptions": ["Any uneven distribution lowers the count"], "contradictsScenario": true, "standing": "wrong", "reason": "If one app holds most failures, the other apps are nearly clean, which moves the count up and not down.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "much lower than three", "decidedBy": "The count of apps without failed workflows, against the count of the manager", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

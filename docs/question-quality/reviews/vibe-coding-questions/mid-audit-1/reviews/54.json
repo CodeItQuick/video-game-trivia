@@ -1,0 +1,93 @@
+{
+  "questionKey": "ezx/AOvrH00c",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "GPT models received short problem descriptions and built spreadsheets from them. What was the quality or the character of the spreadsheets?",
+  "inferredObjective": "The player knows that the spreadsheets that an LLM builds vary in quality, so each one needs a check.",
+  "givenInformation": [
+    "GPT models built spreadsheet models",
+    "The inputs were small problem statements and the Wall task"
+  ],
+  "explanationOnly": [
+    "The name of the Wall task",
+    "The year 2026"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "LLM output varies between runs and prompts, so a mixed result is what a person expects. The other three claim perfection or total uniformity.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "LLM output is not deterministic and its quality varies from task to task.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The problems were small, and current models know the usual spreadsheet conventions.",
+      "assumptions": ["Small problems leave no room for poor structure"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Experts expect separate inputs, documentation and checks, which generated spreadsheets do not supply reliably.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The same request can give a correct sheet once and a sheet with hardcoded values the next time.",
+      "assumptions": ["The study used several runs or several problems"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the known variation of LLM output, and the plural 'models' and 'problem statements' permit it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A well-known task with one accepted solution can lead each model to the same sheet.",
+      "assumptions": ["The settings remove the randomness"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Layouts and formulas differ between models and runs, even when the final number agrees.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Formulas for a small problem are simple arithmetic, which a model writes without difficulty.",
+      "assumptions": ["Every formula was correct in every output"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "One wrong reference or omitted factor disproves 'perfect', and such errors are common.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["the Wall task", "GPT models build spreadsheet models"],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Identical results' and 'Perfect formulas' are not credible for a person who used an LLM once. At most 'Expert quality' attracts a player.",
+      "recommendation": "Use specific and plausible weaknesses as wrong answers, such as a consistent failure to use formulas or correct logic with poor layout."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "'Expert', 'Identical' and 'Perfect' are absolute claims. 'Inconsistent results' is the only moderate and the only negative answer, so the form shows it.",
+      "recommendation": "Give each answer the same strength, with at least two that describe a defect."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'the Wall task' has no definition, and a player looks for a meaning that the question needs. The word 'models' also has two meanings in 'GPT models build spreadsheet models'.",
+      "recommendation": "Delete 'and the Wall task', and write 'spreadsheets' in place of 'spreadsheet models'."
+    }
+  ],
+  "verdict": "reword"
+}

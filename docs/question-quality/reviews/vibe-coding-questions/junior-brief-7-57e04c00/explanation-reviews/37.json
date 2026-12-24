@@ -1,0 +1,15 @@
+{
+  "explanationKey": "nqtJ/MjAvtfP",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"It can see that the text exists, but it cannot judge if the words fit the picture\" says the same as the marked answer: the report shows existence only.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats the checker, the images and the descriptions of the setup. The text \"product image\" is presented as an example of a poor description and not as one from the shop page.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains how the tool works: it \"tests the code against rules, and one rule says that an image needs a description\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The answer about blind customers is tempting because the purpose of the rules is true. The explanation accepts the purpose and shows the gap: \"product image\" \"passes them and helps nobody\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The 300 interfaces, the three commercial models and the 541 faults match the evidence. The advice starts with \"So read the new descriptions\", which reads as a conclusion of the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the sample and the kind of models (\"In a 2026 analysis, 300 generated interfaces from three commercial models\"). What a rule checker can see does not depend on more of the boundary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It ends with a direct action after a clean report: \"read the new descriptions beside the images\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the checker found missing descriptions and later reported no faults. That a checker applies rules to code is subject knowledge.", "suggestedFix": "" }
+  ]
+}

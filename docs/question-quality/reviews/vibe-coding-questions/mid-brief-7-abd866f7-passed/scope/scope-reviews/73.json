@@ -1,0 +1,100 @@
+{
+  "questionKey": "pNWANTIU0ASN",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Web apps that two AI models built, and AI agents that judge the apps.",
+      "inEvidence": "Generated web applications by frontier models, and the evaluators that check them.",
+      "standing": "match",
+      "explanation": "The boundary names \"end-to-end web application benchmarks\", and the setup shows a small case of the same kind.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Evaluators mark each step in an app, and each model has a different evaluator.",
+      "inEvidence": "Step-level judgments of different evaluators in end-to-end tests.",
+      "standing": "match",
+      "explanation": "The setup uses judgments per step, the level at which the claim compares evaluators.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of steps that pass, which depends on the evaluator.",
+      "inEvidence": "\"pairwise step-level agreement between evaluators ranged from 31.8 to 93.6 percent\".",
+      "standing": "match",
+      "explanation": "If evaluators disagree on steps, the shares from two evaluators are not on one scale. The claim says so: whether an app counts as working \"depends on who checks\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A difference between evaluators can produce a difference in scores, so one evaluator must judge both sets.",
+      "inEvidence": "The verdict depends on the evaluator.",
+      "standing": "match",
+      "explanation": "The change removes the factor that the claim identifies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The same evaluator is the first change for a fair comparison.",
+      "inEvidence": "Only a purpose-built evaluator reached 99 percent agreement with human experts.",
+      "standing": "match",
+      "explanation": "The question does not say that X is accurate. It asks only for what to change \"first\" to make the comparison fair, so the open question of accuracy does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The comparison is not fair with two evaluators.",
+      "inEvidence": "Moderate grade, with a wide range of agreement in two benchmarks.",
+      "standing": "match",
+      "explanation": "The question does not say that model B is better or that the 15 points come from the evaluators. It asks only for a repair of the method.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Two 2026 end-to-end web application benchmarks with frontier models\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The two evaluators make the comparison unfair.",
+      "inEvidence": "Different evaluators gave different verdicts on steps.",
+      "severity": "none",
+      "explanation": "The dependence on the evaluator is in the words of the claim, and the question does not name a cause for the gap of 15 points.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "X and Y are one pair of evaluators.",
+      "inEvidence": "Agreement varied between pairs, up to 93.6 percent.",
+      "severity": "none",
+      "explanation": "The question does not say that X and Y disagree. The unknown agreement is the reason to use one of them for both models.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No rate of disagreement is given.",
+      "inEvidence": "A range of agreement.",
+      "severity": "none",
+      "explanation": "No sentence converts the range into a certain result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question asks for a better comparison and not for the reason of a failed step.",
+      "inEvidence": "Differences across many steps of two benchmarks.",
+      "severity": "none",
+      "explanation": "The benchmark result supports a rule for measurement here, and nobody uses it to explain model B's score.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Unnamed evaluators and unnamed models for web apps.",
+      "inEvidence": "Several evaluators and frontier models on web apps.",
+      "severity": "none",
+      "explanation": "The evidence covers many pairs of evaluators, and the question stays with generated web apps.",
+      "suggestedFix": ""
+    }
+  ]
+}

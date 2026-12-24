@@ -1,0 +1,100 @@
+{
+  "questionKey": "MSNJRjzkNHuY",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Developers who use a coding agent on a platform in 2026.",
+      "inEvidence": "3.2 million GitHub Copilot users in June 2026, and 4,300 Claude Code and Codex sessions in 2026.",
+      "standing": "match",
+      "explanation": "The traces come from coding agents in the same year, across three products.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A turn ends with the last agent reply, and the next message of the developer comes after a gap.",
+      "inEvidence": "\"the gaps between turns are user idle periods\".",
+      "standing": "match",
+      "explanation": "The setup defines the turn so that the gap is the idle time of the user, which is the gap that the claim describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The idle time between turns is longer than 20 seconds, so the copy is gone.",
+      "inEvidence": "The idle periods last minutes.",
+      "standing": "match",
+      "explanation": "The measured quantity is the length of the gap. The miss follows from the 20-second rule in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The long wait is at the developer, not inside the agent turn.",
+      "inEvidence": "\"the long waits sit at the user: agent turns complete quickly\".",
+      "standing": "match",
+      "explanation": "The answer puts the long wait on the same side as the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says \"It is 2026\" and names a coding agent.",
+      "inEvidence": "The finding bounds an older one about 2025 streamed chat sessions.",
+      "standing": "match",
+      "explanation": "The year and the type of workload keep the player away from the chat sessions that gave another result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"do you expect in a typical session\", with \"most messages\".",
+      "inEvidence": "Moderate grade, large production traces.",
+      "standing": "match",
+      "explanation": "An expectation for a typical session is not stronger than a finding from production traces of this size.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Production GitHub Copilot traces of 3.2 million users\" and \"4,300 Claude Code and Codex sessions\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Messages miss the copy \"because developers stay idle for longer between two turns\".",
+      "inEvidence": "Measured gaps of minutes.",
+      "severity": "none",
+      "explanation": "The \"because\" joins a measured gap to the deletion rule of the setup. It is arithmetic on two durations, not a cause taken from a correlation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The effect that you expect in a typical session on your platform.",
+      "inEvidence": "Patterns across many users and sessions.",
+      "severity": "none",
+      "explanation": "The words \"expect\" and \"typical\" ask for the likely pattern, not for a fact about one session.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Most messages miss the copy\".",
+      "inEvidence": "The gaps between turns are periods of minutes.",
+      "severity": "none",
+      "explanation": "The answer says \"most\" and leaves room for quick replies.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of a system on one task is explained.",
+      "inEvidence": "Usage traces, not task scores.",
+      "severity": "none",
+      "explanation": "The question predicts cache misses from user idle time.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed coding agent platform for developers.",
+      "inEvidence": "GitHub Copilot, Claude Code and Codex.",
+      "severity": "none",
+      "explanation": "Three production coding agents carry the result, and the platform in the setup is one more of the same type.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "zdiiVAnC+Rkg",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two shop owners who cannot program.",
+      "inEvidence": "Non-technical users, from a survey, interviews, a hackathon and an account of a health educator.",
+      "standing": "match",
+      "explanation": "A shop owner \"who cannot program\" is an example of a non-technical user.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A cloud tool, a complete prototype after a week, then a release with outages and updates that break stored data.",
+      "inEvidence": "High-fidelity prototypes in cloud development environments, then deployment and long-term maintenance.",
+      "standing": "match",
+      "explanation": "The setup goes through the same two stages as the claim: an easy prototype, and then trouble in operation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The app is still in use after a year.",
+      "inEvidence": "Deployment and long-term maintenance \"stay dependent on technical expertise\".",
+      "standing": "match",
+      "explanation": "The outages and the broken connection are problems of deployment and maintenance, and continued use shows that they were solved.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The app with a developer after the release survives.",
+      "inEvidence": "Technical expertise is what later stages depend on.",
+      "standing": "match",
+      "explanation": "Presence of expertise goes with success after the release in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Two apps in the same cloud tool.",
+      "inEvidence": "\"Cloud development environments of 2025 to 2026\".",
+      "standing": "match",
+      "explanation": "The setup names a cloud tool, so it stays in the studied environment.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Which difference \"most likely explains\" the result.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The words \"most likely\" agree with a moderate finding.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2026 survey of 85 users with 39 interviews, a 2025 hackathon, and a 2026 first-person account\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The help of a developer most likely explains why app A is still in use.",
+      "inEvidence": "Maintenance stays \"dependent on technical expertise\", from a survey, interviews and an account.",
+      "severity": "none",
+      "explanation": "The claim itself states a dependence, and the question offers the best explanation of the four and not a proven effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One pair of owners.",
+      "inEvidence": "Findings over many non-technical users.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely explanation of the case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"most likely\".",
+      "inEvidence": "Later stages depend on expertise.",
+      "severity": "none",
+      "explanation": "It does not say that an app without a developer always ends.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The reason why app B ended.",
+      "inEvidence": "No benchmark, but reports of users.",
+      "severity": "none",
+      "explanation": "The setup gives the symptoms of a maintenance problem, and the question asks only for the most likely reason.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Shop owners with a cloud tool.",
+      "inEvidence": "Non-technical users in cloud development environments.",
+      "severity": "none",
+      "explanation": "The people and the type of tool are those of the evidence.",
+      "suggestedFix": ""
+    }
+  ]
+}

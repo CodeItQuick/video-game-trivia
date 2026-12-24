@@ -1,0 +1,85 @@
+{
+  "questionKey": "dxSQrXEE15TQ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners approved nearly all functions of a model that is nearly always correct. How do you find out whether they understood what they approved?",
+  "inferredObjective": "The player can select a direct measure of code comprehension and reject proxies such as approval rates, defect counts and self-ratings.",
+  "givenInformation": [
+    "Beginners approve or reject functions from an AI model.",
+    "The model rarely makes a fault in such functions.",
+    "They approved 97 of 100 functions in one month.",
+    "The manager claims that they understand the code that they approve."
+  ],
+  "explanationOnly": [
+    "The exact count of 97 of 100. A high approval rate is sufficient."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Only this test makes the beginners show their understanding, and somebody compares it with the real behavior of the code. The other results can look good while nobody understands anything.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "A person who can say correctly what a function does understands it sufficiently for the claim.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Few faults in the approved code come from the model and not from the reviewers.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The manager means that the approvals are reliable, so the quality of the approved code is the measure.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The quote says 'understand the code', and the question asks for a test of that statement."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Faults that slip through show that the reviewers did not understand the function that they approved.",
+      "assumptions": ["The number of faults depends on the skill of the reviewers."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The model rarely makes a fault, so the count stays low even if the beginners approve without reading.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The beginners know best which functions confused them, and a rating is cheap to collect.",
+      "assumptions": ["Beginners judge their own understanding accurately."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A rating records confidence. Beginners often do not notice what they misunderstood, so the rating cannot confirm the claim.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Agreement between two independent groups shows that the approvals are not random.",
+      "assumptions": ["Agreement comes from understanding."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Two groups that approve almost everything agree without any understanding.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A written explanation that somebody checks is direct evidence of what the beginner knows about the function.",
+      "assumptions": ["A competent person checks the answers."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It measures the property in the claim itself, and it can fail when the claim is false.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

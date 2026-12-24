@@ -1,0 +1,110 @@
+{
+  "questionKey": "3k96Pmn7nsdL",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "How many users of Copilot were in the dataset of a June 2026 study about agent workloads?",
+  "inferredObjective": "The player recalls the size of a dataset. No skill of software work is visible.",
+  "givenInformation": [
+    "The study dates from June 2026.",
+    "It examined agent workloads.",
+    "The long waits came from users and not from models.",
+    "Its data covered Copilot users."
+  ],
+  "explanationOnly": [
+    "The month of the study",
+    "The number of users in the data"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "I do not know this study. A workload study from production traces of a product with many millions of users can plausibly cover a few million, and 300 million is above the user base.",
+  "confidence": 0.4,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The data came from broad production telemetry and not from a small sample.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The source and the sample method of the data"
+    },
+    {
+      "text": "Copilot is the GitHub coding product and not another Microsoft product with that name.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "The full product name"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The authors took a sample of traces from a limited group of users.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "A statement of how the authors collected the data"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Researchers often release or analyze a sample of traces, and tens of thousands of users is a usual size for one.",
+      "assumptions": ["The dataset is a sample"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Nothing in the text separates a sample from complete telemetry, so this size is as credible as millions.",
+      "resolvedBy": "The source and the sample method of the data"
+    },
+    {
+      "answer": "B",
+      "argument": "An internal trial with a few hundred developers can give detailed traces of agent sessions.",
+      "assumptions": ["The study is an internal trial"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "A workload study usually needs broader data, and the text does not mention a trial.",
+      "resolvedBy": "The source of the data"
+    },
+    {
+      "answer": "C",
+      "argument": "The vendor can study all agent sessions of a period, and that reaches millions of users.",
+      "assumptions": ["The authors had complete production telemetry"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It fits a production workload study of a product at this scale, but the text does not confirm it.",
+      "resolvedBy": "The source and the sample method of the data"
+    },
+    {
+      "answer": "D",
+      "argument": "A count of all Microsoft accounts with any Copilot feature can reach hundreds of millions.",
+      "assumptions": ["Any exposure to a Copilot feature counts as use"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The study is about agent workloads, and far fewer people run coding agents.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [
+    "the long waits sat with users"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "Both 'About 30,000' and 'About 3 million' fit a study of Copilot traces. The text gives no fact about the source or the sample, so an expert can only guess.",
+      "recommendation": "Do not ask for the size of the dataset. A hint about the sample leaves only a recall item."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "'How many Copilot users did its data cover' supports no decision at work. The setup gives away the useful finding, that waits sit with users, and the question ignores it.",
+      "recommendation": "Test the finding about waits and its consequence for how a person works with an agent."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'The long waits sat with users, not models' needs a second read. It can mean that users suffered the waits or that users caused them.",
+      "recommendation": "Say that the agent waited longest for the user to reply."
+    }
+  ],
+  "verdict": "replace"
+}

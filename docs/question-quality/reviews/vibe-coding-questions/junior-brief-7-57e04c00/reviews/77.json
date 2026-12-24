@@ -1,0 +1,38 @@
+{
+  "questionKey": "C90fI5hPFBv7",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Which experiment shows whether AI explanations of compiler errors make beginners repair their code in less time?",
+  "inferredObjective": "The player can choose a randomized comparison on equal tasks over a before-and-after comparison, self-estimates or ratings.",
+  "givenInformation": [
+    "The course is for beginners",
+    "The AI explanation is added to each compiler error",
+    "The teachers want to know if repairs become faster",
+    "The teachers can time each repair"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "Equal programs and assignment by chance leave the explanation as the only systematic difference between the groups, and the teachers can time the repairs.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Beginners become faster within a month of a course, with or without explanations", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The teachers time the repairs in the trial of answer D", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "There are enough students for groups made by chance to be similar", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The same students are measured in both conditions, so differences between persons cancel out.", "assumptions": ["Students do not improve during the month"], "contradictsScenario": true, "standing": "wrong", "reason": "The students are beginners in a course, so a month of practice also makes them faster and mixes with the effect.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A month of normal use is realistic, and the students know their own work best.", "assumptions": ["People estimate saved time accurately"], "contradictsScenario": false, "standing": "wrong", "reason": "Estimates of saved time are unreliable and have no comparison group, while measured times are available.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It compares both forms side by side, and a clearer message plausibly leads to a quicker repair.", "assumptions": ["Rated clarity predicts repair time"], "contradictsScenario": false, "standing": "wrong", "reason": "It measures an opinion on clarity, not the speed that the teachers ask about.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Timed repairs of identical programs in two random groups isolate the effect of the explanation.", "assumptions": ["The repairs are timed"], "contradictsScenario": false, "standing": "defensible", "reason": "It removes differences in task, skill and practice from the comparison.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "best", "decidedBy": "Which trial shows if the explanations cause faster repairs", "isStated": true, "changesAnswer": false, "resolvedBy": "" },
+    { "word": "faster", "decidedBy": "The measured time of each repair, with explanations against without", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

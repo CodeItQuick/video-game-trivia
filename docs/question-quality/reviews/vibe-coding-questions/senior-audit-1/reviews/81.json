@@ -1,0 +1,107 @@
+{
+  "questionKey": "9svAMa6rk/OA",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Some research says that product teams use vibe coding for prototypes and seldom for production. Which research method produced that finding?",
+  "inferredObjective": "The player recalls, or infers, that the claim about product teams rests on self-reported data.",
+  "givenInformation": [
+    "Product teams use vibe coding for early prototypes.",
+    "Product teams rarely use it for production.",
+    "The source is research from 2025 and 2026."
+  ],
+  "explanationOnly": [
+    "The years of the research.",
+    "The names and sample sizes of the studies."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The claim describes the habits of teams at work. Researchers usually learn such habits when they ask the people, and benchmarks or trials do not measure habits.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The unnamed research asked team members and did not measure tool usage.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The name of the studies, or a statement of what the researchers collected."
+    },
+    {
+      "text": "Benchmarks measure model output and not the habits of teams.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The research measured real usage, because the claim is about how often teams use a tool in each phase.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A statement that the finding is what teams said about their own work."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Practice and intent, such as 'this is only a prototype', are things that people report. Interviews and surveys are the normal method for research on work practice.",
+      "assumptions": ["The studies are qualitative or survey work."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the usual method for a claim about work practice, and it captures the purpose of the code, which other methods do not.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Much published evidence on AI code comes from benchmarks, so a reader can expect the same here.",
+      "assumptions": ["A benchmark can show where teams use a tool."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A benchmark scores models on fixed tasks. It cannot show what product teams do.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Controlled trials give the strongest evidence, and trials of AI coding tools exist.",
+      "assumptions": ["The researchers assigned teams to conditions."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A trial sets the conditions of use, so it does not observe which use teams choose.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "'Rarely' is a frequency, and logs from tools or repositories count frequency better than memory does.",
+      "assumptions": ["The researchers had access to usage data that separates prototype code from production code."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "A tool vendor can do this, but logs seldom tell if the code was a prototype, and the text does not suggest vendor data.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["that product team evidence"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'Per 2025 and 2026 research' names no study and does not say what was collected. The claim is a frequency ('rarely'), so 'Telemetry logs' stays possible and the player must guess the method.",
+      "recommendation": "Say in the setup that the finding is what teams told the researchers, and ask what that limits."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "'How was that product team evidence gathered?' asks for the method of unnamed studies. The useful decision, how far to trust self-reported use, is not asked.",
+      "recommendation": "Ask what a team can or cannot conclude from self-reported evidence."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'That product team evidence' is a noun chain that needs a second read.",
+      "recommendation": "Write 'the evidence about product teams'."
+    }
+  ],
+  "verdict": "replace"
+}

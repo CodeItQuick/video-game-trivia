@@ -1,0 +1,827 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 11,
+      "questionKey": "hBYp2krlDHze",
+      "setup": "You build a coding agent for experienced professional developers. They will use it for new features in the products of their companies. The agent needs one default way to start on a feature. You want the default to match how most of these developers already work with agents.",
+      "question": "Which default do you give the agent for the start of a feature?",
+      "correctAnswer": "Propose a design, and let the developer change it before the code",
+      "wrongAnswers": [
+        "Build the whole feature, run the tests, and open a pull request",
+        "Build three versions of the feature, and let the developer pick one",
+        "Build a rough version, and improve it from the comments of the developer"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-39",
+          "claim": "Experienced professional developers mostly do not vibe code with agents: they keep control of design and implementation, and use their expertise to steer the agent",
+          "grade": "moderate",
+          "boundary": "Field observations of 13 and a survey of 99 experienced developers using agents in 2025, with a 2025 interview study placing developers on a continuum from delegation to co-creation. Models not named"
+        }
+      ]
+    },
+    {
+      "position": 12,
+      "questionKey": "Q/7AwLA9MnAi",
+      "setup": "All students of a course took an AI test with six sections. One section covers how AI models work. The others cover AI tools, uses, risks, laws and history. You need five students who are likely to write good prompts. A good prompt here states a clear task and gives the model the necessary context.",
+      "question": "Which information about the students do you use to select the five?",
+      "correctAnswer": "The score in the section on how models work",
+      "wrongAnswers": [
+        "The total score of all six sections",
+        "The number of AI tools they use each week",
+        "The score in the section on uses of AI"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-84",
+          "claim": "General AI familiarity does not predict success with LLM tools, but knowing how the models work does: knowledge of AI technology predicted prompt quality where overall AI literacy did not, and the students who best understood the models used them most deliberately and scored highest",
+          "grade": "moderate",
+          "boundary": "Three small studies: 45 students with ChatGPT on non-coding tasks in 2024, 36 non-major students analyzing data with an LLM in 2025, and a 2026 randomized pilot of 33 master's students in data analytics, a preprint. `prompting-134` holds prompt skill predicting output quality"
+        }
+      ]
+    },
+    {
+      "position": 13,
+      "questionKey": "ri1FvrbY8vSG",
+      "setup": "Student teams have four weeks to build a product with generative AI. Judges then score how well each product works. Each team has some members who can program. You have one hour with each team before the start. You want to spend it on the factor that decides most between such teams.",
+      "question": "How do you use the hour with each team?",
+      "correctAnswer": "Help the team to agree on roles and on regular talks",
+      "wrongAnswers": [
+        "Teach the team to read and repair the generated code",
+        "Give the team access to a stronger AI model and set it up",
+        "Teach the team to write exact prompts for its product"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-94",
+          "claim": "In teams that build with generative AI, how the team works decides the result more than technical expertise or access to AI: hackathon success depended on team structure and communication, not computational expertise, and strong teamwork beat AI access in team experiments",
+          "grade": "moderate",
+          "boundary": "A four-week student hackathon in 2025, a 2026 multi-institution study with team experiments of 47 students, and ten design teams of 40 students in 2026, where the technically stronger teams used AI for technical support. Models mostly not named. Teams, not solo builders"
+        }
+      ]
+    },
+    {
+      "position": 14,
+      "questionKey": "0gJsSy/o+RWt",
+      "setup": "An AI model wrote 20 small backends in a popular, minimal web framework, each from one prompt. Of the 20, 14 passed their functional tests. Your company uses a framework that few developers know. It supplies login, storage and page addresses through its own naming conventions. The same model will write similar backends in this framework, again from one prompt each.",
+      "question": "How do you read the 14 of 20 as an estimate for the framework of your company?",
+      "correctAnswer": "It is probably too high, because generated backends fail more in such frameworks",
+      "wrongAnswers": [
+        "It is a fair estimate, because the tests check behavior and not the framework",
+        "It is probably too low, because the framework leaves less code to write",
+        "It is probably too low, because conventions leave the model fewer wrong choices"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-42",
+          "claim": "Generated backends fail more in less popular or convention-heavy frameworks than in minimal ones",
+          "grade": "moderate",
+          "boundary": "BaxBench, 392 backend tasks in 2025 with OpenAI o1 best at 62 percent correct, and the 2026 constraint study in eight frameworks. BaxBench's exploit rates belong to `security`"
+        }
+      ]
+    },
+    {
+      "position": 15,
+      "questionKey": "sEFFJoHXuXtJ",
+      "setup": "It is 2025. An agency wrote one request for an app with 16 functions. A leading paid AI model built 13 of them from this request. The agency now gives the request to 200 clients who cannot program. Each client sends it once to the free model of a chat tool. The agency writes one help page, for the problem that most clients meet first.",
+      "question": "Which topic do you give to the help page?",
+      "correctAnswer": "How to add functions that the model did not build",
+      "wrongAnswers": [
+        "How to improve the look of an app that works",
+        "How to find faults that only rare input causes",
+        "How to adapt functions that work to a business"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-62",
+          "claim": "The model tier decides much of a whole-app outcome: across 13 frontier models in 2026, whole-repository pass@1 ran from 11.7 to 67.7 percent, and in 2025 paid models built 11 to 14 of 16 requested functions where free ones built 0 to 4",
+          "grade": "moderate",
+          "boundary": "E2E-SWE with 13 models in 2026, ViBench in 2026 where no open-weight model passed 12 percent first time, and a 2025 non-technical prompting study with Gemini Pro and GPT-5"
+        }
+      ]
+    },
+    {
+      "position": 16,
+      "questionKey": "pz1bCgwSY0+w",
+      "setup": "An AI agent built ten small finance sheets from short requests. Each sheet has two calculations. An accountant checked the sheets, and all results are correct. You now ask the same agent for one whole finance model with 30 calculations. Each calculation uses the result of an earlier one. None of them is harder than those in the small sheets.",
+      "question": "How reliable do you expect the results of the whole model to be, compared with the small sheets?",
+      "correctAnswer": "Less reliable, because the calculations now form a long chain",
+      "wrongAnswers": [
+        "As reliable, because each calculation is as simple as before",
+        "As reliable, because the agent applies the same finance rules",
+        "More reliable, because the agent sees the whole business at once"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-99",
+          "claim": "Agents that build a whole spreadsheet model from a request fall short of professional modeling standards, and the result degrades once the model chains more than a few calculations",
+          "grade": "moderate",
+          "boundary": "WorkstreamBench, 18 agents on end-to-end finance spreadsheet tasks in 2026. A 2026 study of GPT models on small problem statements and the Wall task, with inconsistent models. A 2025 evaluation of ChatGPT on spreadsheet modeling assessments"
+        }
+      ]
+    },
+    {
+      "position": 17,
+      "questionKey": "2bQX5O4EWj8O",
+      "setup": "Your developers write code with an AI chat in their editor. A lead searches the saved chats of one month. He finds 300 messages such as \"Is this correct?\" and \"Does this handle refunds?\". He wants to report to management how the team checks the code of the AI.",
+      "question": "Which sentence about the 300 messages can the lead defend in his report?",
+      "correctAnswer": "The developers handed a check to the AI 300 times",
+      "wrongAnswers": [
+        "The developers found possible faults in 300 pieces of code",
+        "The developers reviewed code of the AI 300 times",
+        "The developers held back 300 changes for a second look"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-46",
+          "claim": "Developers in real IDE chat sessions delegate diagnosis, comprehension and validation to the AI rather than checking code and outputs themselves",
+          "grade": "moderate",
+          "boundary": "11,579 Cursor and GitHub Copilot sessions from 899 developers committed to public repositories, 2025 to 2026, with a 2025 grey literature review of checks delegated back to the AI"
+        }
+      ]
+    },
+    {
+      "position": 18,
+      "questionKey": "y3/+Ff4/GPbH",
+      "setup": "An AI tool analyzes sales data for business users. It showed its finished code in a chat reply. Since May, it shows the same code as a list of operations, each with its intermediate table. The model, the data and the weekly questions are the same. Since May, users report twice as many wrong analyses, and an analyst confirms that the reports are correct.",
+      "question": "What do you tell a manager who asks why the reports doubled in May?",
+      "correctAnswer": "The users probably notice errors that they did not see before",
+      "wrongAnswers": [
+        "The split into operations probably adds errors to the analyses",
+        "The users probably mistake intermediate tables for final results",
+        "The model probably writes weaker code for the new display"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-71",
+          "claim": "Breaking AI-generated data analysis into visible steps helps people check it: step-wise or phase-wise decomposition, helper columns and visual traces of the code made errors easier to find than a chat reply with raw code",
+          "grade": "moderate",
+          "boundary": "Four small within-subjects studies from 2023 to 2025 (n=18, 24, 12 and 18) with code generators of those years, and a 2025 survey in which step formatting helped business users only partly (`-21`). Research prototypes, not commercial builders"
+        }
+      ]
+    },
+    {
+      "position": 19,
+      "questionKey": "uSxr1e0fNqL7",
+      "setup": "Several leading AI models each wrote scripts for a simulator of molecules. The task was complex: a simulation with several stages. The parser of the simulator accepted nine of ten scripts. Nobody repaired a script. A physicist now reads the accepted scripts and checks the science in them.",
+      "question": "What do you expect the physicist to report about most of the accepted scripts?",
+      "correctAnswer": "They are wrong, because some settings do not fit the task",
+      "wrongAnswers": [
+        "They are correct, but the simulation runs slower than necessary",
+        "They are correct, but they are difficult for a person to read",
+        "They are wrong, because some commands break the rules of the syntax"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-74",
+          "claim": "Generated code that runs can still be scientifically wrong: LAMMPS input scripts from eight LLMs passed the parser 91 percent of the time, yet only 1 of 80 scripts for the most complex prompt was fully correct",
+          "grade": "moderate",
+          "boundary": "One 2026 molecular dynamics evaluation of eight state-of-the-art models, a 2025 benchmark of open-source LLMs writing scientific analysis code that found frequent failures and misleading results, and a 2026 chart study in which many failures showed only after rendering. Domain-specific scientific code"
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "questionKey": "PqR/m0PHoTGl",
+      "setup": "Two AI models deliver the same five shop features. Model A adds them to your shop codebase, which is stable, small and documented. Model B builds the whole shop from zero, with the five features in it. The same tests score the five features over many runs. Both models pass 60 percent.",
+      "question": "Which model most likely showed the greater skill in this comparison?",
+      "correctAnswer": "Model B, because a build from zero is harder for a model",
+      "wrongAnswers": [
+        "Model A, because work in existing code is harder for a model",
+        "Neither model, because the same tests scored the same features",
+        "Neither model, because the two starts are equally hard for a model"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-16",
+          "claim": "Extending a stable reference codebase is easier for a model than building the same application from zero",
+          "grade": "moderate",
+          "boundary": "The same 2026 ViBench study as `-15`"
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "questionKey": "bi9yVrPuaJT0",
+      "setup": "It is 2024. A group builds a complex web app with ChatGPT, and each person can also use other sources. In most chats, one unhelpful reply follows another. The people already reworded their requests and split them into smaller ones. You plan the support for the rest of the project.",
+      "question": "How do you expect most of this group to finish the project?",
+      "correctAnswer": "Without ChatGPT, because the unhelpful replies make them give it up",
+      "wrongAnswers": [
+        "With ChatGPT, because they learn which requests it answers well",
+        "With ChatGPT, because a search in other sources takes more time",
+        "Without ChatGPT, because they soon know enough to write the code alone"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-25",
+          "claim": "Persistent unhelpful responses drive builders to give up: 17 of 26 participants abandoned ChatGPT in a complex web task, and unhelpful responses raised the likelihood of abandonment by a factor of 11",
+          "grade": "moderate",
+          "boundary": "One 2024 study with ChatGPT of that year"
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "questionKey": "pFGkM7pdKXkt",
+      "setup": "Office staff who cannot program build short scripts with an AI tool. For each fault, they send the tool the whole script, the exact fault and the full error text. Some faults go away after one prompt, and others stay after ten. You plan one training day for the faults that stay.",
+      "question": "Which topic addresses what the staff need for these faults?",
+      "correctAnswer": "How to follow a value through the steps of a script",
+      "wrongAnswers": [
+        "How to compare several repairs that the AI tool proposes",
+        "How to test a script with more inputs after each repair",
+        "How to give the fault to a second AI tool"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-23",
+          "claim": "Fixing a vibe-coded app by prompting alone is a roll of the dice, and debugging pulls the builder back into programming concepts and manual practice",
+          "grade": "moderate",
+          "boundary": "A 2025 grounded-theory study, a 2025 framework analysis of 8 hours of sessions, and a 2025 case of a non-programmer building a 3D simulator with Cursor. Models not named"
+        }
+      ]
+    },
+    {
+      "position": 7,
+      "questionKey": "hCXkEOK4SUjW",
+      "setup": "A security team makes a list of internal apps. The list must hold only apps with code that the builder never read. In a form, each builder chose one label for the app: \"written by hand\" or \"vibe coded\". A colleague wants to select the apps by this label.",
+      "question": "Does the label \"vibe coded\" alone show that a builder never read the code?",
+      "correctAnswer": "No, because some vibe coders read and adapt the generated code",
+      "wrongAnswers": [
+        "Yes, because builders who read some of the code choose the other label",
+        "Yes, because builders who prompt work only with the running app",
+        "No, because vibe coders must read the code to repair its faults"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-01",
+          "claim": "Vibe coding is a spectrum of practice, not one practice: some builders rely on the AI almost entirely without inspecting code, while others read and adapt what it generates",
+          "grade": "moderate",
+          "boundary": "Three qualitative studies of 2025 sessions, videos, interviews and forum posts. The models behind the tools are not named in the abstracts"
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "Qo4EjC4KNP17",
+      "setup": "Office staff wrote 100 requests for small tools. GPT-4o wrote the code, a platform deployed it automatically, and 71 tools worked. In a separate test, developers coded the same requests by hand on the same platform, and 89 tools worked. You now have time for the 29 requests that failed with GPT-4o.",
+      "question": "Which work on the 29 requests does the test with the developers support?",
+      "correctAnswer": "Give the requests to a developer without GPT-4o",
+      "wrongAnswers": [
+        "Send the same requests to GPT-4o several more times",
+        "Add the missing details to the requests for GPT-4o",
+        "Repair the automatic deployment for the requests"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-35",
+          "claim": "Even with deployment abstracted away, an LLM built and deployed working code for 71.47 percent of real prompts from non-technical users, against 88.99 percent for humans",
+          "grade": "moderate",
+          "boundary": "One 2025 study with GPT-4o on a function-as-a-service platform. An existing LLM app platform reached 14.55 percent on the same prompts"
+        }
+      ]
+    },
+    {
+      "position": 40,
+      "questionKey": "QaYadTQjqtMW",
+      "setup": "In 2026, your company runs its own AI model server for 200 developers. You plan its capacity for a busy hour. In this hour, each developer has one conversation with a coding agent open. The developer sends a short request, looks at the result and then sends the next request.",
+      "question": "Which state do you expect in most of the 200 open conversations at a random moment?",
+      "correctAnswer": "The agent waits for its developer",
+      "wrongAnswers": [
+        "The model writes code or text",
+        "The agent runs tests or other tools",
+        "The agent reads files of the project"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-49",
+          "claim": "In 2026 agent workloads the long waits sit at the user: agent turns complete quickly, and the gaps between turns are user idle periods of minutes",
+          "grade": "moderate",
+          "boundary": "Production GitHub Copilot traces of 3.2 million users in June 2026, and 4,300 Claude Code and Codex sessions in 2026. Bounds `-07`, which measured waiting for the model in 2025 streamed chat sessions"
+        }
+      ]
+    },
+    {
+      "position": 44,
+      "questionKey": "bW+WPdwkdoff",
+      "setup": "A leading AI model of 2026 writes the Docker and Kubernetes files for 100 apps. Each app has few packages, and its services call each other at the start. Your pipeline has four stages in this order: file validation, image build, image transfer to the cluster, and readiness check. The readiness check waits until each service answers requests. An app stops at the first stage that fails. You can add detailed logs to only one stage. You want these logs for as many failed apps as possible.",
+      "question": "To which stage of the pipeline do you add the detailed logs?",
+      "correctAnswer": "The readiness check, because one wrong connection stops an app",
+      "wrongAnswers": [
+        "The file validation, because one wrong field stops an app",
+        "The image build, because one missing package stops an app",
+        "The image transfer, because one wrong image name stops an app"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-80",
+          "claim": "Deployment configuration is a weak step in going live: six LLMs produced deployable infrastructure templates on the first attempt 20.8 to 30.2 percent of the time, and seven models later resolved 52.9 to 75 percent of deployment tasks, with service readiness the largest failure stage",
+          "grade": "moderate",
+          "boundary": "DPIaC-Eval with 153 cloud scenarios in 2025, and FDE-Bench with 136 Docker, Compose and Kubernetes tasks in 2026. The security compliance rate of the templates belongs to `security`"
+        }
+      ]
+    },
+    {
+      "position": 20,
+      "questionKey": "C16EtqBy8gCP",
+      "setup": "An AI model built a web app. Two AI agents follow the same 200 test steps in the app and mark each step \"works\" or \"fails\". Their marks are equal on 188 steps. A colleague says: \"So in this run, each agent has at most 12 wrong marks.\"",
+      "question": "Which case shows that the conclusion about the 12 marks is false?",
+      "correctAnswer": "Both agents accept the same 20 steps where the app loses the data",
+      "wrongAnswers": [
+        "One agent is wrong on all 12 steps where the marks differ",
+        "On a second run, the marks of the agents differ on 20 steps",
+        "The app has 20 faults in parts that none of the 200 steps covers"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-36",
+          "claim": "Whether a generated app counts as working depends on who checks: pairwise step-level agreement between evaluators ranged from 31.8 to 93.6 percent, and only a purpose-built evaluator reached 99 percent agreement with human experts",
+          "grade": "moderate",
+          "boundary": "Two 2026 end-to-end web application benchmarks with frontier models"
+        }
+      ]
+    },
+    {
+      "position": 21,
+      "questionKey": "E1Orm1xLGed7",
+      "setup": "In a first programming course, students write prompts, and an AI model writes the code. The page has a prompt box and a code editor. The task is to print the average of the positive numbers in a list. After a wrong result, one group mostly edited the code, and many passed at the next attempt.",
+      "question": "Which wrong program did this group most likely have?",
+      "correctAnswer": "The prompt said \"each positive number\", and the program skips the last one",
+      "wrongAnswers": [
+        "The prompt said \"the numbers\", and the program averages negative numbers too",
+        "The prompt said \"add the positive numbers\", and the program prints the sum",
+        "The prompt said \"the first positive number\", and the program prints only that number"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-61",
+          "claim": "Learners who meet a runnable bug in generated code tend to edit the code directly and succeed more often next attempt, while a wrong program caused by the prompt leads them to refine the prompt",
+          "grade": "moderate",
+          "boundary": "2,636 sessions from 917 introductory students in a 2026 prompt-centered course with injected bugs. Models not named"
+        }
+      ]
+    },
+    {
+      "position": 22,
+      "questionKey": "MMOXReHkJZVP",
+      "setup": "An AI model explains each error to the beginners in your programming course. The explanations are correct, and the beginners say that they are clear. But the beginners do not repair their programs faster than with the compiler messages alone. You have time for one trial.",
+      "question": "Which change to the explanations do you test to get faster repairs?",
+      "correctAnswer": "Copy the style of explanations that experienced programmers wrote by hand",
+      "wrongAnswers": [
+        "Use simpler words, so that beginners understand each explanation at once",
+        "Let each beginner choose the style that feels the most helpful",
+        "Use a larger model, so that each explanation describes the error exactly"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-83",
+          "claim": "Error help shaped like an expert's explanation speeds novice repair where a stock LLM explanation does not: handwritten expert explanations beat GPT-4 in 2024, and GPT-4o tuned to the expert style beat baseline GPT-4o in 2025, although students preferred the baseline",
+          "grade": "moderate",
+          "boundary": "Two within-subjects studies of CS1 students on six debugging tasks each, 106 students with GPT-4 in 2024 and 80 with GPT-4o in 2025. The task itself affected reruns and failures more than the message style did. Extends `-27`. Learning effects of error feedback belong to `ai_workflow`"
+        }
+      ]
+    },
+    {
+      "position": 23,
+      "questionKey": "9YLghMr0R791",
+      "setup": "A teacher, who is an experienced programmer, wants small homework exercises that the AI model of the school cannot solve. The teacher sends each of 40 clear exercises to the model once and keeps the 18 that fail. The teacher then works on these 18 with the model for several more attempts.",
+      "question": "What do you expect the teacher to find with the 18 exercises?",
+      "correctAnswer": "The model solves most of them after the teacher changes the request",
+      "wrongAnswers": [
+        "The model fails most of them again, because they are above its ability",
+        "The model solves most of them only when it sees part of the solution",
+        "The model repairs the first fault in most of them and adds another"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-90",
+          "claim": "On small, well-specified exercises, a person who rewords the request or gives feedback recovers most first-attempt failures: Copilot solved about half of 166 CS1 problems first time and 60 percent of the rest after natural-language changes, and ChatGPT went from 75.5 to 97.3 percent of 184 bioinformatics exercises within seven attempts",
+          "grade": "moderate",
+          "boundary": "Codex-based Copilot in 2022 and ChatGPT in 2023, with the researchers, not novices, writing the feedback. Bounds the folklore `-26`: the gain holds for small exercises, not for whole apps or complex web tasks (`-25`)"
+        }
+      ]
+    },
+    {
+      "position": 24,
+      "questionKey": "ZWP6eU6kXvzQ",
+      "setup": "A first programming course teaches students to build programs with prompts. The teacher removes points for each edit by hand, because \"a good prompt needs no edit\". On harder tasks, many students send prompts that state each requirement. They then change one or two lines by hand, and the tests pass.",
+      "question": "How do you explain these edits to the teacher?",
+      "correctAnswer": "They choose when to edit, which is a part of vibe coding",
+      "wrongAnswers": [
+        "They describe hard tasks badly, which is a weakness in their prompts",
+        "They distrust the model and edit its code, which is an old habit",
+        "They reach the limit of the model, which ends the vibe coding"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-24",
+          "claim": "Builders move from prompting to manual editing as tasks get harder, and most of those edits are short last-mile repairs, often a single line",
+          "grade": "moderate",
+          "boundary": "13,305 interactions from 355 introductory students in 2025, and a 2025 framework analysis naming the decision of when to edit by hand as a core vibe coding skill"
+        }
+      ]
+    },
+    {
+      "position": 25,
+      "questionKey": "wyjEvMDknKrY",
+      "setup": "A group of people learned to program with AI tools. Each person built a small app and let the AI write the code freely. All apps pass your tests. Tomorrow, each person must change one function of their own app in a room without AI access.",
+      "question": "Which preparation fits what you expect from this group tomorrow?",
+      "correctAnswer": "A helper for the code, because most of them fail to make the change alone",
+      "wrongAnswers": [
+        "No support, because they know the structure of the app that they built",
+        "A syntax guide, because they know the logic but forget the exact commands",
+        "A code cleanup today, because code that an AI writes freely works less well"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-50",
+          "claim": "Builders who let the AI write freely produce code that works as well as scaffolded builders' code, but most of them cannot maintain it without the AI: 77 percent failed a maintenance task during an AI blackout, against 39 percent with an explanation gate",
+          "grade": "moderate",
+          "boundary": "A 2026 between-subjects experiment with 78 AI-native learners, Cursor on Claude 3.5 Sonnet, with a 2026 mixed-methods study finding non-technical users blocked at maintenance. Short tasks, not months of upkeep"
+        }
+      ]
+    },
+    {
+      "position": 26,
+      "questionKey": "HP0SOU4MoQJL",
+      "setup": "Your team takes a vibe-coded app toward production. The AI tool builds each change that the team requests, and the change works. But each week brings a new surprise. One customer sees the data of another customer, a long export blocks the page, and new orders never reach the accounting system.",
+      "question": "Which extra person fits the cause of these surprises?",
+      "correctAnswer": "An engineer who knows what a system like this must guarantee",
+      "wrongAnswers": [
+        "A developer who writes the difficult parts of the code by hand",
+        "A prompt specialist who words the requests of the team more exactly",
+        "A tester who compares each finished screen with its request"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-52",
+          "claim": "Taking vibe-coded software toward production moves the effort from writing code to stating and auditing constraints the generator leaves out, such as tenant isolation, background processing and integration",
+          "grade": "moderate",
+          "boundary": "A 2026 experience report from one full-stack team on two systems, and the 2025 product team interviews. Small samples, and access control as a vulnerability belongs to `security`"
+        }
+      ]
+    },
+    {
+      "position": 27,
+      "questionKey": "hYAXecFupqnR",
+      "setup": "Your team adds \"make this page accessible\" to each prompt for a chat model. An audit against WCAG, the standard for web accessibility, then finds fewer faults on the pages than before. Some faults remain, and the launch is in two weeks.",
+      "question": "What do you do about the faults that remain?",
+      "correctAnswer": "Review the roles and labels, because their meaning can still be wrong",
+      "wrongAnswers": [
+        "Repeat the request in stronger words, because the model followed it only partly",
+        "Launch with them, because the request removed the faults that block users",
+        "Change to an AI design tool, because it applies the request to the layout"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-78",
+          "claim": "Asking for accessibility in the prompt does not make a generated site accessible: with ChatGPT and Claude it reduced violations but semantic barriers persisted, and across five AI design tools it did not improve compliance",
+          "grade": "moderate",
+          "boundary": "Two 2025 evaluations against WCAG 2.1, of chat models and of AI design tools of that year"
+        }
+      ]
+    },
+    {
+      "position": 28,
+      "questionKey": "j9HnPu9rHyGP",
+      "setup": "An AI model generated a web service that passed its functional tests. You then sent normal traffic to it for two days without a restart. The service did not stop, and no request failed. In production, the service must run for a month between restarts.",
+      "question": "Which record from the two days can warn you about a problem later in the month?",
+      "correctAnswer": "The memory use in each hour of the run",
+      "wrongAnswers": [
+        "The share of correct replies in each hour of the run",
+        "The processor use in the hour with the most requests",
+        "The average reply time over the whole run"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-79",
+          "claim": "Generated service applications that pass their functional tests degrade under sustained load: in 48- to 50-hour runs, memory grew steadily in most application and environment combinations",
+          "grade": "moderate",
+          "boundary": "Two studies from one group, 2025 and 2026, with Bolt and other LLM generation platforms on BaxBench backend scenarios. The 2026 study found the same aging patterns in human-written implementations, so the finding is that functional tests miss it, not that generated code ages worse"
+        }
+      ]
+    },
+    {
+      "position": 29,
+      "questionKey": "gAwZIrUNu34t",
+      "setup": "Students from outside computer science will each build a small web app with ChatGPT. The teacher can coach only half of them. Before the course, the teacher wants to find the students who are likely to fail without a coach. There is time for one short entry task.",
+      "question": "Which entry task fits the goal of the teacher?",
+      "correctAnswer": "Split the work on a library app into small ordered steps",
+      "wrongAnswers": [
+        "Explain a hobby in clear words to a person who does not know it",
+        "Show three earlier ChatGPT chats that gave a useful result",
+        "Describe the users of a library app and the problems they have"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-68",
+          "claim": "The ability to break a task into parts predicts success when building with an LLM: a computational thinking score predicted who could develop software with ChatGPT, and learners without programming knowledge could not turn a task into requests the model could act on",
+          "grade": "moderate",
+          "boundary": "A 2023 experiment with ChatGPT of that year, which its authors call limited, a 2024 quasi-experiment with 50 learners and ChatGPT, and a 2025 study of 36 non-major students in which technical expertise, not AI familiarity or communication skill, predicted success. Complements `-04`"
+        }
+      ]
+    },
+    {
+      "position": 30,
+      "questionKey": "FVWFuxTbvj+6",
+      "setup": "Two students each build a quiz program with an AI coding assistant. Both programs work. Student A sent 30 prompts, such as \"What does this function do with an empty list?\" Student B sent eight prompts, such as \"It fails again. Give me the correct code.\"",
+      "question": "Which student works more like the students who succeed with a coding assistant, and why?",
+      "correctAnswer": "Student A, because the prompts aim to understand the code",
+      "wrongAnswers": [
+        "Student B, because few prompts show good control of the assistant",
+        "Student B, because each prompt aims directly at a working program",
+        "Student A, because many prompts give more practice with the assistant"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-85",
+          "claim": "Planning before prompting marks the students who succeed with an AI coding assistant: high-resilience students planned significantly more and worked in a reflective cycle, high computational-thinking students used the assistant to understand code, and struggling students used it reactively for answers",
+          "grade": "moderate",
+          "boundary": "50 senior students in 2025, 52 eighth graders with an AI coding assistant in 2026, and 21 observed novices with 2023 tools. A 2025 log study of 2,376 ChatGPT interactions from 120 students found reflection and evaluation rare. Models mostly not named. Complements `-68`"
+        }
+      ]
+    },
+    {
+      "position": 31,
+      "questionKey": "e54sfRrNk5vz",
+      "setup": "In your company, non-coders and professional developers vibe code small internal tools. Each builder rates the quality of their own tool. The average rating of the two groups is nearly equal. Your manager concludes that the non-coders can release their tools without help from a developer.",
+      "question": "Which further measurement tests the conclusion of your manager?",
+      "correctAnswer": "The faults that each group finds in the same faulty tool",
+      "wrongAnswers": [
+        "The average rating in a second survey with many more builders",
+        "The time that each group needs to build the same tool",
+        "The first impressions that users have of the tools of each group"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-02",
+          "claim": "Non-coders, novices and professional developers perceive the quality of vibe-coded software similarly, but their capacity to evaluate, debug and verify it differs with experience",
+          "grade": "moderate",
+          "boundary": "A 2026 survey of 162 vibe coders, and a 2025 think-aloud study in which advanced students gave far more codebase context than introductory students on Replit"
+        }
+      ]
+    },
+    {
+      "position": 32,
+      "questionKey": "IDO1OYz5RhgG",
+      "setup": "Your team vibe codes a web page that must match a picture. In each round, an AI model compares the page with the picture and writes the next instruction. A coding model changes the page, and people score it. The first pages come closer to the picture. The later pages move away from it.",
+      "question": "Which change addresses the most likely cause of the worse pages?",
+      "correctAnswer": "A person writes the instruction for each round",
+      "wrongAnswers": [
+        "People score each part of the page separately",
+        "A second AI model corrects each instruction",
+        "The coding model gets the pages of all rounds"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-29",
+          "claim": "Human-led instruction beats AI-led instruction in vibe coding: AI-provided instructions often collapsed performance, and hybrids did best when humans gave the instructions and the AI evaluated",
+          "grade": "moderate",
+          "boundary": "20 experiments with 737 participants, 2026. Models not named in the abstract"
+        }
+      ]
+    },
+    {
+      "position": 33,
+      "questionKey": "aZXxJDabXQiq",
+      "setup": "An AI agent built an online shop from one request. You clicked through each page on your laptop. The animations are smooth, and the last page thanks you for the order. You did not read the code. The owner wants to take real orders tomorrow.",
+      "question": "Which property of the shop do you check first, before it takes real orders?",
+      "correctAnswer": "The server saves an order with all its items",
+      "wrongAnswers": [
+        "The order form rejects an address that does not exist",
+        "A customer cannot open the order of another customer",
+        "The order pages work on a phone with a slow connection"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-44",
+          "claim": "Agents asked to build a website tend to generate the frontend only, and fancy visual effects mask missing data processing and storage",
+          "grade": "moderate",
+          "boundary": "FullStack-Bench with frontend, backend and database tests, 2026, and six app builder platforms in 2026. Models of 2026"
+        }
+      ]
+    },
+    {
+      "position": 34,
+      "questionKey": "e8KJh5Ucmvx6",
+      "setup": "You can give one job to a strong AI agent of 2026. It works alone for several days, and nobody answers its questions. After that, strict tests check the complete behavior that the users need.",
+      "question": "Which job gives the agent the best basis to pass the strict tests?",
+      "correctAnswer": "An 8,000-line reader for a file format, from its official standard",
+      "wrongAnswers": [
+        "A 500-line planner for sales visits, from a one-page wish list",
+        "A 1,000-line invoice tool, from a recorded talk with the accountant",
+        "A 2,000-line chat tool, from screenshots of a similar product"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-63",
+          "claim": "Given a precise authoritative specification, 2026 frontier agents built large whole systems: the best solved 19 of 22 standards-driven tasks of 1,000 to 10,000 lines, and the best reimplemented programs from behavior alone at 56 percent",
+          "grade": "moderate",
+          "boundary": "SWE-AGI with gpt-5.3-codex and claude-opus-4.6, and MirrorCode, both 2026. Large budgets, up to 19 days for one attempt. How to write the specification belongs to `agent_specs`"
+        }
+      ]
+    },
+    {
+      "position": 35,
+      "questionKey": "ExBQQDFaonh4",
+      "setup": "Each week, an AI model generates new board games for two players from written rules. You can write one automatic check for each game. The check loads one situation, makes a few moves and compares the result with the written rules. You want to find games that break their rules.",
+      "question": "Which situation do you load in the check?",
+      "correctAnswer": "A game near its end, one move before a win or a draw",
+      "wrongAnswers": [
+        "A new game, just before the first move of each player",
+        "A game in the middle, with most of the pieces on the board",
+        "A game with a very large board and many more pieces"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-97",
+          "claim": "A generated game that runs is often not the game that was asked for: whether the project executes runs well ahead of whether it meets the specification, and game rules and ending conditions are the hardest parts",
+          "grade": "moderate",
+          "boundary": "Spec2Game, 14 LLMs and 3,330 generated projects in 2026. GameXpert-Bench, 97 games across 11 genres in 2026, where coding agents built playable foundations better than they verified runtime behavior. Boardwalk, where Claude 3.7 Sonnet produced 55.6 percent of board games with no errors in 2025"
+        }
+      ]
+    },
+    {
+      "position": 36,
+      "questionKey": "LFnXSk1dqaxK",
+      "setup": "An AI wrote a script that reads 12 monthly order files and prints the average delivery time of each city. You read the code and found no error. The script runs without a warning. Your invoices list each order of the year.",
+      "question": "Which check tells you if the averages rest on the complete data?",
+      "correctAnswer": "Compare the loaded rows of each month with the invoices",
+      "wrongAnswers": [
+        "Run the script on a small test file with known averages",
+        "Run the script again, and compare the two sets of averages",
+        "Ask a second AI model to look for errors in the script"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-72",
+          "claim": "People checking an AI-generated data analysis check the data as much as the code: they compare results with values they already know and inspect intermediate tables, and experienced analysts plan their checks systematically",
+          "grade": "moderate",
+          "boundary": "A 2024 qualitative study of 22 analysts with Code Interpreter output of 2023, and a 2024 formative study of 8 users of ChatGPT data analysis. Small qualitative samples"
+        }
+      ]
+    },
+    {
+      "position": 38,
+      "questionKey": "2m2oC6WlTOWy",
+      "setup": "You try two AI testing agents on the same generated web app. Agent A files 90 bug reports, and agent B files 20. Each report describes a different fault. A colleague wants to buy agent A, because it finds more bugs.",
+      "question": "Which count do you need before you accept the reason of your colleague?",
+      "correctAnswer": "The reports of each agent that a person can reproduce",
+      "wrongAnswers": [
+        "The reports that each agent marks as severe",
+        "The reports that describe a fault which both agents found",
+        "The pages of the app that each agent opened in its test"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-76",
+          "claim": "Handing the check of a generated web app to an AI testing agent is not yet reliable: every vision-language model tested performed poorly at finding the annotated bugs in 102 AI-generated web apps, and an agent tester's bug reports on 120 websites were 85 percent false positives",
+          "grade": "moderate",
+          "boundary": "A 2026 benchmark of 102 AI-generated web applications with mainstream vision-language models, and a 2025 agent-based tester on 120 human-built academic websites. The builder's delegation of a check stays here; model self-verification belongs to `llm_fundamentals`"
+        }
+      ]
+    },
+    {
+      "position": 46,
+      "questionKey": "bWjYtkYdVL1z",
+      "setup": "A customer made an order app with an AI app builder. The builder generated the screens and also the server part, which stores the orders and controls access. Your team takes over the app and prepares it for 200 staff and managers. You write the first work plan before you see the code.",
+      "question": "Which assumption about the screens and the server part goes into this first plan?",
+      "correctAnswer": "The server part needs the most work, and the screens need small repairs",
+      "wrongAnswers": [
+        "The screens need the most work, and the server part needs small repairs",
+        "The tests need the most work, and both parts need small repairs",
+        "The link between the parts needs the most work, and both parts need small repairs"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-12",
+          "claim": "AI app builder platforms produce polished user interfaces over absent or broken backends, and none scored above 60 percent on engineering quality",
+          "grade": "moderate",
+          "boundary": "Six platforms, three domains and 18 evaluation cells in 2026, with concurrency handling as low as 6 percent. The authors call it descriptive of the sample. The same study's security scores belong to `security`"
+        }
+      ]
+    },
+    {
+      "position": 50,
+      "questionKey": "zfMvsve44bBO",
+      "setup": "You write 160 short programming tasks as prompts in two versions. The fluent version uses exact terms. The simple version asks for the same programs in the basic words of a person who learns English. You run both versions on several AI models. Even the strongest model fails many of the tasks.",
+      "question": "How do the two versions compare in the number of correct programs?",
+      "correctAnswer": "The fluent version leads on each of the models",
+      "wrongAnswers": [
+        "The two versions are about equal on each of the models",
+        "The fluent version leads on the weaker models only",
+        "The simple version leads on each of the models"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-95",
+          "claim": "Of the two skills that predict vibe coding performance, programming knowledge outweighs writing: CS achievement correlated at r = .39 and writing skill at r = .29, with CS adding about twice the unique variance, and prompts written at a higher English proficiency gave more correct code with every model tested",
+          "grade": "moderate",
+          "boundary": "The preregistered 2026 study of 100 tertiary students behind `-04`, and a 2025 study that rewrote 164 HumanEval prompts at CEFR levels across several models. Extends `-04` with the order of the effects. `-69` holds prompts in other languages"
+        }
+      ]
+    },
+    {
+      "position": 63,
+      "questionKey": "H6qeSS5VUhpZ",
+      "setup": "You test an AI tool like Wix ADI, which generates whole websites. The testers have no web experience and get no help. In task 1, a start wizard makes a site. In tasks 2 and 3, the testers customize it by hand in an editor. Task 3 asks for more changes than task 2.",
+      "question": "Which share of the testers do you expect to complete each task?",
+      "correctAnswer": "High at the wizard, lower at task 2, lowest at task 3",
+      "wrongAnswers": [
+        "Low at the wizard, higher at task 2, highest at task 3",
+        "High at the wizard, still high at task 2 and at task 3",
+        "High at the wizard, lower at task 2, higher again at task 3"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-67",
+          "claim": "Novices in an AI full-site generator finish onboarding but fail more as the work moves to customization: task completion fell to 67 and then 33 percent",
+          "grade": "moderate",
+          "boundary": "Twelve novices with Wix ADI and eye tracking in 2025, with a 2026 mixed-methods study finding non-technical users blocked past prototyping"
+        }
+      ]
+    },
+    {
+      "position": 66,
+      "questionKey": "c4ZiMdGWaiOR",
+      "setup": "An open-source project compares 1,000 changes from sessions with a coding agent and 1,000 changes from sessions without one. The same developers made both groups. The tasks and the sizes of the changes are similar. Both groups have about the same number of faults. A lead says: \"Agent code is as reliable as human code.\"",
+      "question": "Which choice in this comparison can hide a difference between agent code and human code?",
+      "correctAnswer": "It groups the changes by agent use and not by code author",
+      "wrongAnswers": [
+        "It counts the faults for each change and not for each line",
+        "It takes both groups from the same developers and not from separate ones",
+        "It gives both groups the same size and not their real shares"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-40",
+          "claim": "Real coding agent use is bimodal: in 41 percent of sessions the agent wrote virtually all committed code, and in 25 percent the human wrote all of it",
+          "grade": "moderate",
+          "boundary": "One 2026 dataset of almost 18,000 open-source sessions, about 85 percent of them Claude Code. Open-source developers only. The same study's vulnerability and code-survival findings belong to `security` and `code_quality`"
+        }
+      ]
+    },
+    {
+      "position": 67,
+      "questionKey": "tE+5FMBPQvev",
+      "setup": "At the past events of a large hackathon, men did most of the technical building. Women and men worked equally on the ideas. This year, each participant gets the same generative AI tools. A survey then asks how much each person used the tools for coding and for brainstorming.",
+      "question": "Which pattern do you expect when the survey compares the women with the men?",
+      "correctAnswer": "Women used the tools less for coding and about equally for brainstorming",
+      "wrongAnswers": [
+        "Women used the tools less for coding and less for brainstorming",
+        "Women used the tools equally for coding and equally for brainstorming",
+        "Women used the tools more for coding and about equally for brainstorming"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-70",
+          "claim": "Generative AI has not evened out who does the technical building: in a large hackathon, women used it less than men for coding, prototyping and API integration, with minimal or reversed gaps for brainstorming and market research",
+          "grade": "moderate",
+          "boundary": "A 2025 quantitative study of one of the largest hackathons, and a 2024 survey of 2,692 Norwegian students in which men used chatbots more often and for more kinds of task. Models not named. Self-reported use, not build outcomes"
+        }
+      ]
+    },
+    {
+      "position": 68,
+      "questionKey": "1CbcmMtzlug5",
+      "setup": "Blind and sighted programmers in your company get the same AI code assistant. It sometimes invents functions that do not exist. It shows its output in the editor, a chat panel and a terminal. The blind programmers use a screen reader, which reads the screen aloud, and they know their tools well.",
+      "question": "What do you expect for the speed of the blind programmers and their risk from invented functions?",
+      "correctAnswer": "Faster work than before, and a higher risk than sighted colleagues",
+      "wrongAnswers": [
+        "Slower work than before, and the same risk as sighted colleagues",
+        "Faster work than before, and the same risk as sighted colleagues",
+        "Slower work than before, and a higher risk than sighted colleagues"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-93",
+          "claim": "Blind and low-vision programmers gain speed and access from AI code assistants but meet new barriers: they struggle to convey intent and to interpret output across views, are flooded by suggestions, and are more exposed to hallucinations than sighted colleagues",
+          "grade": "moderate",
+          "boundary": "A 2025 task study of developers with visual impairments using an AI coding assistant, a two-week 2025 study of 16 screen reader programmers with GitHub Copilot, and 39 interviews with blind and low-vision software professionals in 2025"
+        }
+      ]
+    },
+    {
+      "position": 69,
+      "questionKey": "bu6nVq5u8s0i",
+      "setup": "It is early 2025. A mid-ranked AI agent built a web shop from scratch in one run. The shop starts, but it fails most of your functional tests for accounts, search, cart and checkout. A colleague gives the same full description to the leading agent, which also works from scratch in one run.",
+      "question": "Which result do you expect when you run the same tests on the second shop?",
+      "correctAnswer": "Most tests fail, because a whole website is too hard for both agents",
+      "wrongAnswers": [
+        "Most tests pass, because the leading agent corrects its errors during the run",
+        "Most tests pass, because a shop is a common type of website",
+        "Most tests fail, because each agent needs a description in its own style"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-41",
+          "claim": "Building a working website from scratch failed most functional tests for the leading 2025 pairings: the best agent and model passed 27.8 percent of test cases, and Claude 3.7 Sonnet solved 25.1 percent of sequential project tasks first time",
+          "grade": "moderate",
+          "boundary": "WebGen-Bench with Bolt.diy on DeepSeek-R1, and Web-Bench with 50 projects of 20 tasks each, both 2025. `-13` holds the 2026 frontier rates"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "questionKey": "CNuzZit5j4Eq",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The best AI agent of 2025 produced a complete website in one run and nobody tested it yet. What will take the largest part of the week before the launch?",
+  "inferredObjective": "The player knows that in 2025 even the best agent failed most functional tests on a website built from scratch, and plans the time for that.",
+  "givenInformation": [
+    "The year is 2025.",
+    "The leading AI agent builds the website from scratch in one run.",
+    "A functional test exists for each feature, and no test was run.",
+    "One week lies between the run and the launch."
+  ],
+  "explanationOnly": [
+    "The benchmark that measured the pass rate of agents on websites from scratch"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "On benchmarks of websites built from scratch in 2025, the best agents passed well under half of the functional tests. Broken features also block a launch, while repeated code, rare inputs and looks do not.",
+  "confidence": 0.86,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "In 2025 the best agent failed most functional tests of a website that it built from scratch.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The website has several features with real logic, such as accounts, search or data storage, and is not a few static pages with a contact form.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A sentence in the setup that names the kind of website or its main functions"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The website is a simple company site, which a 2025 agent builds with working features, so the week goes to the look and the texts.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "The kind of website and its functions"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "One run without feedback from tests leaves most features incomplete or broken. The tests will show this, and a site cannot launch with broken functions.",
+      "assumptions": ["The website has features with real logic"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the measured results of 2025 agents on multi-feature websites, and functional repairs come before all other work.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Agents repeat code across features, and a cleanup before the launch prevents later cost.",
+      "assumptions": ["The features already work"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Repeated code does not block a launch, and untested features are the larger risk.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Agents build the normal path and forget rare inputs, so the forms need the attention.",
+      "assumptions": ["The normal path of each feature works"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "In 2025 the normal path itself often failed, and messages for rare inputs do not fill most of a week.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "For a small site with few functions, the agent gets the functions right, and the generic look and texts take the time.",
+      "assumptions": ["The website is small and mostly static"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a small static site. The setup does not exclude it, but a functional test for each feature suggests a site with more functions.",
+      "resolvedBy": "The kind of website"
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "leading",
+      "decidedBy": "The strongest agent available in 2025",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "word": "most",
+      "decidedBy": "The share of the week that the work needs before the launch",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says only 'a website'. For a small, mostly static site, a 2025 agent gets the majority of the features right in one run, and answer A is then false. The player must guess that the site has many functions with real logic.",
+      "recommendation": "Name the kind of website in the first sentences, for example a shop with accounts, search and orders."
+    }
+  ],
+  "verdict": "reword"
+}

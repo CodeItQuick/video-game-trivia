@@ -1,0 +1,35 @@
+{
+  "questionKey": "+4bFGC6i44Dj",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A clinic wants to run a non-programmer's AI-built prototype for three years with nobody else on it. Which one purchase covers what is missing most?",
+  "inferredObjective": "The player knows that a prototype in long-term use needs continuous engineering skill for maintenance, security and faults, and that better prompts, hosting or models do not supply it.",
+  "givenInformation": ["The nurse cannot program", "The app is a realistic prototype", "The use must last three years", "The nurse works alone", "Only one addition is possible"],
+  "explanationOnly": ["The app came from a cloud AI tool"],
+  "selectedAnswer": "A",
+  "selectedReason": "Three years of real use bring updates, faults, patient data risks and changes that need someone who can read and judge the code. A regular developer is the only option that adds that skill.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A live app needs maintenance by someone who understands the code.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Nobody with programming skill is available now.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The gap is only the first step from prototype to a live app.", "answer": "C", "removedByText": true, "resolvedBy": "The setup says that the use lasts three years" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Regular help covers security updates, faults and review for the whole period, and removes the dependence on one untrained person.", "assumptions": ["Two days each month suffice for a small app"], "contradictsScenario": false, "standing": "defensible", "reason": "It supplies the missing skill, and it recurs for as long as the app is in use.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The nurse already gets results from prompts, and better ones let the nurse maintain the app without outside help.", "assumptions": ["Prompts can replace the judgment of code"], "contradictsScenario": false, "standing": "wrong", "reason": "The nurse still cannot verify a fix, data protection or a failed update.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A prototype must reach its users, and simple deployment removes a step that a nurse cannot do.", "assumptions": ["Deployment is the only obstacle"], "contradictsScenario": false, "standing": "wrong", "reason": "It solves one moment and leaves the maintenance over three years open.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A stronger model writes better code and can repair more faults.", "assumptions": ["Model quality limits this project"], "contradictsScenario": false, "standing": "wrong", "reason": "The prototype already works well. The lack is a person who can judge and support it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "largest", "decidedBy": "The effect of the gap on three years of real use by a lone non-programmer", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "setup", "category": "guess-resistance", "severity": "minor", "explanation": "'A nurse who cannot program' and 'the only person who works on it' name the missing skill directly, so a reader without software experience matches them to 'A developer'.", "recommendation": "Delete the sentence 'The nurse is the only person who works on it.'" }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,33 @@
+{
+  "questionKey": "IUBPFdh1wXnx",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A team expects to spend most of its prompts on new features. Among students who vibe coded on Replit, what percentage of the prompts went to debugging?",
+  "inferredObjective": "The player knows that repair work takes most of the prompts in a vibe coding project, so a budget for features alone is too small.",
+  "givenInformation": ["A team plans a prompt budget", "The plan is mostly for new features", "The comparison data comes from students on Replit"],
+  "explanationOnly": ["The platform name Replit"],
+  "selectedAnswer": "C",
+  "selectedReason": "Vibe coders find faults in the running app and prompt for repairs, so debugging takes the majority of prompts. New requests still exist, so it is not nearly all.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Debugging took more than half of the prompts in the observed group, and not a quarter.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The study result, or counts of prompt types in the setup" },
+    { "text": "Requests to test or fix the app count as debugging prompts.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The definition of a debugging prompt in the study" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Modern tools repair many of their own errors, so students seldom need to ask.", "assumptions": ["The agent fixes faults without a prompt"], "contradictsScenario": false, "standing": "wrong", "reason": "Behavior faults need a person to report them, and beginners meet many of them.", "resolvedBy": "" },
+    { "answer": "B", "argument": "After the first prompt creates the app, all that follows is repair.", "assumptions": ["Students asked for no additions after the first version"], "contradictsScenario": false, "standing": "wrong", "reason": "Projects also need prompts for features and for design, so the share cannot be close to the total.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One feature request often leads to several repair prompts, which puts repair above half.", "assumptions": ["Each feature needs more than one fix on average"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the usual loop of run, report and repair, and it is the figure that upsets the team's plan.", "resolvedBy": "The study result" },
+    { "answer": "D", "argument": "Short class projects are mostly new work, and one repair for every three requests is realistic.", "assumptions": ["The tasks were small and the tool was reliable"], "contradictsScenario": false, "standing": "edge-case", "reason": "It fits simple tasks only, and the text gives no sign of them.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["student prompts on Replit"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "question", "category": "sufficient-information", "severity": "major", "explanation": "'What share of student prompts on Replit' refers to an unnamed sample with no definition of 'debugging'. A practitioner who thinks of small tasks has a reason for 'About 25 percent' and must guess between it and 'About 60 percent'.", "recommendation": "Ask which kind of work took the most prompts, or put the count of feature prompts in the setup so that the share follows." },
+    { "part": "setup", "category": "practical-relevance", "severity": "minor", "explanation": "The setup is about a team and its budget, but the question leaves it for a statistic about students. The player does not decide anything about the budget.", "recommendation": "Ask what the team must add to its budget, and keep the student figure for the explanation." },
+    { "part": "answer B", "category": "consistent-style", "severity": "minor", "explanation": "'Nearly all' is a phrase, while the other three answers are percentages.", "recommendation": "Write it as 'About 95 percent'." }
+  ],
+  "verdict": "reword"
+}

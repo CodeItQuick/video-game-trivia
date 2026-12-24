@@ -1,0 +1,100 @@
+{
+  "questionKey": "EDRA1lwsLbQQ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Blind developers at a company who use a screen reader.",
+      "inEvidence": "Developers with visual impairments, 16 screen reader programmers and 39 blind and low-vision software professionals.",
+      "standing": "match",
+      "explanation": "The evidence includes blind professionals and screen reader users.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "They work on tasks with an AI code assistant, and need less time than before.",
+      "inEvidence": "Studies with an AI coding assistant and GitHub Copilot, in which programmers 'gain speed and access'.",
+      "standing": "match",
+      "explanation": "The faster work with an assistant is the situation that the claim describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Calls to invented functions that stay in the finished code, as a count beside time.",
+      "inEvidence": "The programmers are 'more exposed to hallucinations'. The claim gives no count of hallucinations that stay in the code.",
+      "standing": "match",
+      "explanation": "An invented function is an example of a hallucination. The question proposes a count and does not state its result, so it adds no finding about the number that stays.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Speed improves, but a problem can stay out of sight.",
+      "inEvidence": "Gains in speed and access, 'but' new barriers.",
+      "standing": "match",
+      "explanation": "Both put a benefit in time beside a risk from the assistant.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One company adds one count to its own measurement.",
+      "inEvidence": "One task study, one two-week study and interviews.",
+      "standing": "match",
+      "explanation": "The short studies do not change the advice to count something that task time cannot show.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The count 'shows a problem' that time does not include.",
+      "inEvidence": "Grade moderate, for barriers of several kinds.",
+      "standing": "match",
+      "explanation": "The answer follows from what the time covers: retries, view changes and rejected suggestions occur before the commit. It makes no claim about how frequent the problem is.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'A 2025 task study', 'a two-week 2025 study of 16 screen reader programmers' and '39 interviews', with no assigned conditions named"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The time is 'now shorter' for developers who use the assistant.",
+      "inEvidence": "Programmers 'gain speed and access from AI code assistants'.",
+      "severity": "none",
+      "explanation": "The setup reports the shorter time, and the answer selects a measure without a causal statement.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The developers of one company, with a measured time.",
+      "inEvidence": "Results across study participants.",
+      "severity": "none",
+      "explanation": "The question does not predict that these developers have more invented calls. It asks what to count.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "A count of invented calls would show a hidden problem.",
+      "inEvidence": "Higher exposure to hallucinations.",
+      "severity": "none",
+      "explanation": "The count can also be zero, so the higher exposure does not become a certain result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task is explained.",
+      "inEvidence": "Studies of people, with no benchmark.",
+      "severity": "none",
+      "explanation": "The question is about a choice of measure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI code assistant with a screen reader, at a company.",
+      "inEvidence": "GitHub Copilot, another AI coding assistant, and interviews with software professionals.",
+      "severity": "none",
+      "explanation": "More than one source covers assistants, and professionals are part of the sample.",
+      "suggestedFix": ""
+    }
+  ]
+}

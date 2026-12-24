@@ -1,0 +1,15 @@
+{
+  "explanationKey": "8B5r6BsH0/A8",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A preference does not say what the students believed about their speed\" shows that the marked conclusion goes beyond the trial.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed facts: correct explanations, random order and bugs, faster repairs and the preference for the normal style. \"The other three conclusions\" refers to them by content and not by position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives another cause for the preference, \"for its tone or its detail\", so the belief about speed does not follow.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The conclusion about correct content is covered: all explanations were correct and the speeds still differed, so \"correct content alone did not decide it\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The faster repairs and the preference are reported as the 2025 result and match the evidence. The tone and detail reasons are worded as a possibility (\"They can prefer\") and not as a finding.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names 80 beginning students, GPT-4o, 2025 and \"beginners on six debugging tasks each\". The stronger effect of the task concerned reruns and failures, which the question does not use.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to expect that users can prefer the slower help, and that a stated preference is no evidence about speed or about beliefs on speed.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Correctness, random assignment, speed and preference are all in the setup. The number of students and the model name are study details that the answer does not need.", "suggestedFix": "" }
+  ]
+}

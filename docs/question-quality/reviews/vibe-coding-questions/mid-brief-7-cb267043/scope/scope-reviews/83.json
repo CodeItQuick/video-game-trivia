@@ -1,0 +1,100 @@
+{
+  "questionKey": "v9PIS+kD+TBJ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Developers of open-source projects who use a coding agent.",
+      "inEvidence": "Almost 18,000 open-source sessions, \"Open-source developers only\".",
+      "standing": "match",
+      "explanation": "The setup names the one group that the dataset covers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Real sessions that end in committed code, measured for each session.",
+      "inEvidence": "\"Real coding agent use\", counted by session.",
+      "standing": "match",
+      "explanation": "The unit is the session in both, and the work is ordinary project work.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The split of the committed code between the agent and the developer.",
+      "inEvidence": "Who \"wrote virtually all committed code\" and who \"wrote all of it\".",
+      "standing": "match",
+      "explanation": "Authorship of committed code is the measure on both sides.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Most sessions sit at one of the two extremes.",
+      "inEvidence": "Use is \"bimodal\": 41 percent at the agent end and 25 percent at the human end.",
+      "standing": "match",
+      "explanation": "The two shares add up to 66 percent, which is most sessions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Open-source work with an unnamed agent.",
+      "inEvidence": "One 2026 dataset, about 85 percent Claude Code.",
+      "standing": "match",
+      "explanation": "The open-source limit is in the setup. The share of one agent does not change the expected answer for a player.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "What \"do you expect in most sessions\".",
+      "inEvidence": "Moderate grade, one large dataset.",
+      "standing": "match",
+      "explanation": "An expectation before the first results is as careful as the grade requires.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"One 2026 dataset of almost 18,000 open-source sessions\", \"Real coding agent use\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Only a distribution is asked for.",
+      "inEvidence": "Observed shares of sessions.",
+      "severity": "none",
+      "explanation": "No factor is said to produce the split.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "An expectation for most sessions of these developers.",
+      "inEvidence": "Shares over the whole dataset.",
+      "severity": "none",
+      "explanation": "The question asks what to expect and does not promise a result for one session.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"In most sessions\".",
+      "inEvidence": "41 plus 25 percent.",
+      "severity": "none",
+      "explanation": "\"Most\" is the correct word for about two thirds.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is described.",
+      "inEvidence": "The claim is about authorship.",
+      "severity": "none",
+      "explanation": "There is nothing to diagnose in this scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"A coding agent\" in open-source projects.",
+      "inEvidence": "Several agents, mostly Claude Code, in open-source projects.",
+      "severity": "none",
+      "explanation": "The question does not carry the result to company teams, and the dataset holds more than one agent.",
+      "suggestedFix": ""
+    }
+  ]
+}

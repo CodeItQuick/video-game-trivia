@@ -1,0 +1,336 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 4,
+      "questionKey": "ysnk/aS+NnP/",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The words \"they send fewer prompts\" do not help to select an exercise. The moment of the edits and the passed tests decide the answer."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 15,
+      "questionKey": "CNuzZit5j4Eq",
+      "score": 97,
+      "verdict": "keep",
+      "why": "The score is 97 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Sufficient context: minor: answer B: \"The majority of the features\" claims more than half. In 2025 the results of leading agents rose quickly, so the exact share depends on the month. No other answer becomes better, but a careful player can doubt the word \"majority\"."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 18,
+      "questionKey": "YyO+/UwGi3aB",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 23,
+      "questionKey": "Jy3XjzMHfu+1",
+      "score": 98,
+      "verdict": "keep",
+      "why": "The score is 98 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: minor: answers: Answers A and D describe almost the same act. In both, the student studies the code and finds \"the wrong line\". A player who doubts one of them drops both."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 24,
+      "questionKey": "FdIKcV5wf3fn",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 26,
+      "questionKey": "fdKK3cK7N7Wx",
+      "score": 93,
+      "verdict": "keep",
+      "why": "The score is 93 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: answers: In A and B, \"finds open manual steps\" uses \"open\" for work that is not done. A player can stop at the word for a moment.",
+        "Evidence alignment: minor: The question overstates the evidence a little (generalization): One tool stands for all assistants. The habits belong to the people, and the plan is the same for a player who knows the exact tool."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 27,
+      "questionKey": "2shC02y2rIIN",
+      "score": 97,
+      "verdict": "keep",
+      "why": "The score is 97 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: minor: The question overstates the evidence a little (generalization): The question leaves the tool open, although few tools were reported. The test by another person keeps the risk of a weaker tool small, so the action stays the same."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 28,
+      "questionKey": "MBrLOquev8pM",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 29,
+      "questionKey": "T18jTFlkfuPe",
+      "score": 97,
+      "verdict": "keep",
+      "why": "The score is 97 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: minor: The question overstates the evidence a little (generalization): The question drops the model and the period. A player still learns to help the user name the part, which is what the exact finding suggests."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 30,
+      "questionKey": "4IwtauD8BrlL",
+      "score": 98,
+      "verdict": "keep",
+      "why": "The score is 98 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: minor: answer D: \"She tests the agent before she hands it complete features\" conflicts with \"has used a coding agent each day for a year\", so few players consider it. A and B remain as wrong answers that a player can pick."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 31,
+      "questionKey": "DeOKoHiO+P7O",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 35,
+      "questionKey": "m57alUXSFMs2",
+      "score": 98,
+      "verdict": "keep",
+      "why": "The score is 98 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Practical relevance: minor: question: The question asks for a prediction of student behavior, and the text names nobody who acts on it. The link to a decision, such as how a teacher sets the exercise, stays implicit."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 37,
+      "questionKey": "tO0iD5i+kI22",
+      "score": 97,
+      "verdict": "keep",
+      "why": "The score is 97 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Sufficient context: minor: setup: Answer B says that the experts \"understand the query itself\", but the setup does not say if the tool shows the query or only its steps. A player who assumes that the query is visible gives B more weight than the scenario intends."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 38,
+      "questionKey": "qyaF2mNiQ7RU",
+      "score": 98,
+      "verdict": "keep",
+      "why": "The score is 98 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: minor: answer D: The question asks for a \"check\", and \"A second start of the run when the first one fails\" is a retry. A player can drop it because of its type, with no thought about the fault. Answers B and C remain believable."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 39,
+      "questionKey": "TF9V8EudAyze",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 42,
+      "questionKey": "+dlYnr0MbuFE",
+      "score": 99,
+      "verdict": "keep",
+      "why": "The score is 99 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Resistance to guesses: minor: setup: The last sentence, \"each contain one request in three different wordings\", almost states answer C. A careful reader finds the answer from this clue and needs no experience with AI tools."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 50,
+      "questionKey": "jbjqC+izK27s",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 57,
+      "questionKey": "PV7JC5oWC71P",
+      "score": 98,
+      "verdict": "keep",
+      "why": "The score is 98 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Natural language: minor: question: \"Which mistake\" asks for one mistake, but two of the answers are \"Neither\" and \"Both\".",
+        "Resistance to guesses: minor: setup: The sentence \"This rule can make two mistakes: delay a version that works, or release a version with a bug\" almost states the marked answer. A reader with no knowledge of testing agents can pick \"Both\" from it."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 64,
+      "questionKey": "dwmhgaKBLMXq",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 65,
+      "questionKey": "mFKzq0QnC471",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 69,
+      "questionKey": "U6k5RKlv/vFa",
+      "score": 98,
+      "verdict": "keep",
+      "why": "The score is 98 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Practical relevance: minor: question: The choice between A and B rests on the recalled pass rate of agents \"In 2025\". The question names no decision that follows from it, such as a second run, a new agent or smaller steps."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 73,
+      "questionKey": "pNWANTIU0ASN",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 76,
+      "questionKey": "5HA3gwXS69Ft",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 77,
+      "questionKey": "6ZgQ3WrzzeI4",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 85,
+      "questionKey": "Qczz8owrIni9",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 94,
+      "questionKey": "/lI7aTplr+8l",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 95,
+      "questionKey": "OvQu83dbQ+Pg",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 97,
+      "questionKey": "9fGUeW029N7i",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 99,
+      "questionKey": "oTj6HuHrj6Bo",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 100,
+      "questionKey": "nJPP1PtyzaDs",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    }
+  ]
+}

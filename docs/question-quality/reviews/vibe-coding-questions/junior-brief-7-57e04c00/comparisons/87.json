@@ -1,0 +1,7 @@
+{
+  "questionKey": "ffgTzO5UJS4X",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Data that lives only in one browser and never reaches a server is the concept in both objectives. The question asks for the cause of the empty list, so it is a diagnosis. The player must know that a browser can keep data through a reload, which the setup does not say.",
+  "flags": []
+}

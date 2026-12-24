@@ -1,0 +1,94 @@
+{
+  "questionKey": "6OUKMFnemjPv",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Satisfaction in a weekly survey of active users rose from 50 to 80 percent. Which number tells you first whether better replies, or something else, caused the rise?",
+  "inferredObjective": "The player sees that a survey of current users drops the people who quit, so a rise can come from a changed group and not from a better tool.",
+  "givenInformation": [
+    "The team tries ChatGPT on complex web tasks.",
+    "The survey goes only to people who used ChatGPT in that week.",
+    "50 percent found the replies helpful in week one, and 80 percent in week eight.",
+    "A colleague concludes that the replies became better."
+  ],
+  "explanationOnly": [
+    "The name for this effect is survivorship bias.",
+    "People who find a tool unhelpful tend to stop using it."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The survey reaches only active users. If many week-one users are gone, the unhappy ones probably left, and the percentage rises without any change in the replies.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Only people who used the tool in the week get the survey.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Dissatisfied users stop using a tool more often than satisfied users.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for evidence that users learned to write better prompts, which is another cause of the rise.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup stresses that the survey goes only to the users of that week, so the first doubt is about who answers."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Before you explain a change in a percentage, you make sure that the same people are behind both numbers.",
+      "assumptions": ["Membership of the surveyed group can change from week to week"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The survey rule lets the group change, and this number shows directly how much of the first group is left.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Longer prompts can mean that users learned to give more context, so the users improved and not the model.",
+      "assumptions": ["Prompt length tracks prompt quality", "The same people answered both surveys"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Length is a weak sign of quality, and the comparison has no value until you know that the groups are the same.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Faster replies can feel more helpful, so speed can explain the higher score.",
+      "assumptions": ["Users mix speed with helpfulness"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The survey asks if replies are helpful, and the reply time says little about their content or about who answered.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "More prompts from each user can show growing trust, which supports the colleague.",
+      "assumptions": ["Use grows because quality grows"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The average use also rises when only the fans remain, so this number does not separate the two explanations.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "first",
+      "decidedBy": "The number that tests the most direct threat to the claim. The survey rule in the setup points to a change of the group.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

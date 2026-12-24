@@ -1,0 +1,119 @@
+{
+  "questionKey": "oQtDe6il7lyw",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In some trial, human developers took app requests from non-technical users on a platform where deployment was out of sight. What fraction of the requests did they finish?",
+  "inferredObjective": "Recall of one completion rate for a human baseline.",
+  "givenInformation": [
+    "Human developers did the work.",
+    "The requests were real and came from non-technical users.",
+    "The platform hid deployment."
+  ],
+  "explanationOnly": [
+    "The name of the study and the completion rate of AI agents on the same requests."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Skilled people who do not have to handle deployment probably finish most small app requests, and a human baseline is usually high. This is an estimate, not knowledge.",
+  "confidence": 0.4,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The requests were small enough for a developer to finish in the time allowed.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The size of the requests and the time limit for each developer."
+    },
+    {
+      "text": "A request counts as complete when the app works, and not when every acceptance test passes.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The rule that the study used to count a request as complete."
+    },
+    {
+      "text": "The developers knew the platform.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The experience of the developers with the platform."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The hidden deployment is an obstacle, because the developers cannot see or correct it, so the rate is low.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A statement that the platform did the deployment for the developers, or that it blocked their access to it."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Requests from non-technical users are vague, so a developer without a chance to ask questions satisfies about half of them.",
+      "assumptions": ["The developers could not clarify the requests.", "The acceptance rule was moderately strict."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a limit on clarification that the setup does not mention.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Professional developers finish most ordinary app requests, and the platform removes the deployment work.",
+      "assumptions": ["The requests were small.", "The platform did the deployment."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Under the most ordinary reading, nothing in the setup stops a competent developer.",
+      "resolvedBy": "The size of the requests, the time limit and the completion rule."
+    },
+    {
+      "answer": "C",
+      "argument": "A strict end-to-end acceptance test with a short time limit leaves few complete apps.",
+      "assumptions": ["The time limit was very short.", "The acceptance rule was very strict."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup suggests no such limits.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A platform that hides deployment stops developers from the diagnosis of failures, so most requests stay unfinished.",
+      "assumptions": ["Hidden deployment was an obstacle.", "Many requests needed deployment changes."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The words 'hid deployment' support an obstacle as well as a convenience, and the text gives no other clue to the rate.",
+      "resolvedBy": "A statement of the effect of the hidden deployment on the developers."
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["a platform that hid deployment", "handled"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "The setup supports a high rate, because the platform removes work, and a low rate, because the platform removes control. A developer cannot reason to one number.",
+      "recommendation": "Ask what the human result shows about the cause of agent failures, and give the rate in the setup."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The text does not give the size of the requests, the time limit, the experience of the developers or the rule for 'complete'. Each one moves the rate.",
+      "recommendation": "State the completion rule and the time limit, or do not ask for the rate."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'Hid deployment' does not say if the platform did the deployment or kept the developers away from it.",
+      "recommendation": "Write 'a platform that did the deployment for them', if that is the fact."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The question asks for one percentage from an unnamed trial, and no decision at work depends on that number.",
+      "recommendation": "Test the conclusion that a developer draws from the number."
+    }
+  ],
+  "verdict": "replace"
+}

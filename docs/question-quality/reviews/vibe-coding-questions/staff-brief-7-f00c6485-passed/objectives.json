@@ -1,0 +1,153 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 51,
+      "questionKey": "AojnoJ8Uy0mP",
+      "setup": "A coding agent built 100 small web apps. You started each app on its own new virtual machine with the start steps of the agent, and 68 apps started. The maker of the agent reports that 85 of the same 100 apps started. The maker used the same code and the same start steps.",
+      "question": "Which detail of the test by the maker most likely explains the 17 additional apps?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The maker gave each app a faster processor and more memory"
+        },
+        {
+          "label": "B",
+          "text": "The maker started the apps on the machines where the agent built them"
+        },
+        {
+          "label": "C",
+          "text": "The maker started each app in a new and separate container"
+        },
+        {
+          "label": "D",
+          "text": "The maker tried each app three times and counted the best attempt"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose why the same generated apps start more often in one test than in a test on new machines.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "what a virtual machine and a container are",
+          "that installed packages belong to the machine and not to the code"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a build machine holds undeclared packages, files and settings, so a start on that machine hides missing dependencies that a clean machine shows.",
+        "selectedReason": "With equal code and equal steps, the environment is the variable that remains. The machine where the agent worked already holds packages, files and settings that the start steps do not mention, so apps with incomplete steps still start there.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 64,
+      "questionKey": "eWyDnPZuet1S",
+      "setup": "Twelve nurses who cannot program took part in a hackathon. In one day, each nurse built a realistic prototype from prompts in a cloud AI tool. The prototypes use invented patient data, and no developer helped. The hospital director now has four plans for the nurses and the same tool. No plan includes a developer.",
+      "question": "Which plan of the director goes further than the result of the hackathon supports?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The nurses build a new prototype for each idea from the wards"
+        },
+        {
+          "label": "B",
+          "text": "The nurses keep the best prototype in daily use on the wards"
+        },
+        {
+          "label": "C",
+          "text": "The nurses build a second version of a prototype after comments from colleagues"
+        },
+        {
+          "label": "D",
+          "text": "The nurses build three rival prototypes before the hospital buys an app"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish plans that need only prototypes from a plan that needs deployment and maintenance.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a prototype is",
+          "which work an app needs while people use it each day"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player separates evidence that non-programmers can prototype from evidence that their prototype is safe and dependable in real use.",
+        "selectedReason": "Daily use on wards needs real patient data, reliability, security and support. The event showed only the build of prototypes with invented data.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 92,
+      "questionKey": "+Ebq4QiVp0SY",
+      "setup": "An AI testing agent used your generated web app for one night. The agent is a vision-language model, which looks at the screens and clicks like a visitor. It filed 40 bug reports about 12 of the 30 screens. For the other 18 screens, it wrote \"no bugs found\". Nobody measured how well this agent works. Your team has enough time for each check, but it wants to skip work that the agent made unnecessary.",
+      "question": "Which plan for the 40 reports and the other 18 screens fits an agent of this type?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Reproduce the 40 reported bugs first, and accept the other 18 screens"
+        },
+        {
+          "label": "B",
+          "text": "Repair the 40 reported bugs directly, and accept the other 18 screens"
+        },
+        {
+          "label": "C",
+          "text": "Reproduce the 40 reported bugs first, and test the other 18 screens"
+        },
+        {
+          "label": "D",
+          "text": "Repair the 40 reported bugs directly, and test the other 18 screens"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a plan that checks both the reports and the silence of an AI testing agent.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what it means to reproduce a bug"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a vision-language testing agent both reports bugs that do not exist and misses real ones, so neither of its outputs replaces a check.",
+        "selectedReason": "Agents of this type give false reports and miss many defects. A reproduction removes the false reports, and silence about a screen is no evidence that it works.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 100,
+      "questionKey": "dbvsFAyC+uds",
+      "setup": "An AI model will generate all screens of your new Android app. The first version of each screen must be as accessible as possible, before any correction. Your team can use Jetpack Compose, a newer layout toolkit, or XML layouts, the older method. The team knows both equally well.",
+      "question": "Which layout method do you choose for the generated screens of the new app?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Either method, because the words of the prompt decide the accessibility"
+        },
+        {
+          "label": "B",
+          "text": "Jetpack Compose, because models generate more accessible screens with it"
+        },
+        {
+          "label": "C",
+          "text": "XML layouts, because the models saw more examples of them in training"
+        },
+        {
+          "label": "D",
+          "text": "Either method, because the model repeats the same accessibility faults in both"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the layout method for generated Android screens when the accessibility of the first version decides.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what accessibility faults in an app are"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that the choice of the UI toolkit changes the accessibility of generated screens, and that Compose gives the better first output.",
+        "selectedReason": "Compose makes the author state a content description for an icon or image, and Material components set touch sizes and semantics by default. A generated first version thus has fewer faults than XML, where an omitted attribute only gives a lint warning.",
+        "answerableWithoutKnowledge": false
+      }
+    }
+  ],
+  "withoutIntent": []
+}

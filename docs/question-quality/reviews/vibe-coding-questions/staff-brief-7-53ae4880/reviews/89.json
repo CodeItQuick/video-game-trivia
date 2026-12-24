@@ -1,0 +1,84 @@
+{
+  "questionKey": "f8uhMqKWrEd5",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners with an AI assistant hand in programs that run but are wrong. Which single feature detects those programs, also for students who use the assistant in the usual beginner way?",
+  "inferredObjective": "The player knows that beginners often accept AI output without a check, so a control must run without an action from the student.",
+  "givenInformation": [
+    "The students are in a first programming course and can use an AI assistant.",
+    "Some programs run but give wrong results.",
+    "Only one feature can be added.",
+    "The feature must work for students with the typical habits of beginners."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "Beginners tend to accept the output of the assistant and skip voluntary checks. Only the test run at the hand-in starts for each program without a decision of the student.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The typical habit is that beginners accept generated code and do not test it on their own.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The tests at the hand-in compare the results with the correct results of the exercise.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The tests arrive with the program, so the student has them at hand without extra work.",
+      "assumptions": ["Students run the tests and read the results.", "The assistant writes correct expected values."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Tests that only stand below a program find nothing until somebody runs them. The assistant can also repeat its own error in the tests.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "One click gives reliable tests from the course, which is a very small effort.",
+      "assumptions": ["Students press the button before they hand in."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A program that runs looks finished to a beginner, so the students who need the button most do not press it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Each program that is handed in goes through the tests, whatever the student does before.",
+      "assumptions": ["The exercises have tests with known results."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only feature that covers each program and needs no extra action.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Students who learn to test can find errors in all later work too.",
+      "assumptions": ["Students read the page and apply it."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A page gives knowledge but finds no wrong program, and it depends on the initiative of the student.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["typical habits with an AI assistant"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Many beginners have typical habits with an AI assistant\" does not say what kind of habits it means. The reader looks for the habits in the text and does not find them. The answer does not change, because answer C works for each likely habit.",
+      "recommendation": "Narrow the phrase, for example to the habits of beginners when the assistant gives them a finished program."
+    }
+  ],
+  "verdict": "keep"
+}

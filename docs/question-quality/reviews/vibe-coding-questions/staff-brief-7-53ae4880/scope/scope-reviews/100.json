@@ -1,0 +1,100 @@
+{
+  "questionKey": "Jj58Nff7x8y2",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Android screens in Jetpack Compose that an AI model generated.",
+      "inEvidence": "Generated native Android screens of seven mobile UI types, with Jetpack Compose and other layout methods.",
+      "standing": "match",
+      "explanation": "The platform, the toolkit and the generated origin of the screens are those of the paper.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A colleague sends finished screens back to the model with \"improve the accessibility\", and the answer speaks of \"changes for accessibility\" in general.",
+      "inEvidence": "\"Explicit requests for accessibility often added problems\". The boundary does not say if the request was part of the first prompt or a later request to change a finished screen.",
+      "standing": "wider",
+      "explanation": "The request to the model fits the finding. But the answer names all changes for accessibility, also those of a developer after an audit, and the evidence covers only explicit requests to AI models. The missing fact is whether the paper studied requests to revise existing screens.",
+      "suggestedFix": "Change the answer to \"It is an outdated number, because a request to an AI model for accessibility often adds faults\"."
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of accessibility faults on the screens.",
+      "inEvidence": "702 accessibility issues, and problems that explicit requests added.",
+      "standing": "match",
+      "explanation": "Both count accessibility faults on generated screens.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The changes often add faults, so the old count is not an upper limit.",
+      "inEvidence": "Explicit requests \"often added problems\".",
+      "standing": "match",
+      "explanation": "The direction is the same. The answer does not say that the total always rises.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A wrong answer says that the toolkit decides the number of faults.",
+      "inEvidence": "The toolkit \"matters\", and Compose screens were more accessible than others.",
+      "standing": "match",
+      "explanation": "The evidence shows an effect of the toolkit, but not that it fixes the number after a change. The wrong answer stays wrong, and no other limit changes the correct one.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The number is \"outdated\", and changes \"often\" add faults.",
+      "inEvidence": "Moderate grade, one paper, with the word \"often\".",
+      "standing": "match",
+      "explanation": "The answer uses the same \"often\" and gives no new count.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "unknown",
+    "basis": "\"One 2026 paper with four studies of seven mobile UI types, with ChatGPT, Sabiá and GitHub Copilot\" does not say how the conditions were assigned."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Changes for accessibility \"often add faults\".",
+      "inEvidence": "Explicit requests for accessibility \"often added problems\".",
+      "severity": "none",
+      "explanation": "The boundary itself says that the requests added problems, so the question uses the causal words of the evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The old count is outdated for these screens.",
+      "inEvidence": "A frequent result across four studies.",
+      "severity": "none",
+      "explanation": "The answer does not say that these screens have more faults now. It says that the old number is no longer reliable.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Often add faults\".",
+      "inEvidence": "\"Often added problems\".",
+      "severity": "none",
+      "explanation": "The frequency word is the same in both.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No fault on a screen gets an explanation.",
+      "inEvidence": "Issues counted across generated screens.",
+      "severity": "none",
+      "explanation": "The question is about the value of an old count, and not about why a screen failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"Changes for accessibility often add faults\", without the agent of the change.",
+      "inEvidence": "Explicit requests to ChatGPT, Sabiá and GitHub Copilot.",
+      "severity": "minor",
+      "explanation": "The words include changes by people, which the evidence did not study. The setup shows a change by a model, so most players read it that way and still repeat the audit.",
+      "suggestedFix": "Name the model in the answer: \"because a request to an AI model for accessibility often adds faults\"."
+    }
+  ]
+}

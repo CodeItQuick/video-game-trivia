@@ -1,0 +1,39 @@
+{
+  "questionKey": "w2kJzuYSTmqL",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A baker with a drawing gets wrong results from a vague prompt, and a developer gets the right result from a precise one. What held the baker back?",
+  "inferredObjective": "The player can tell a gap in vocabulary from a gap in intent, in the tool or in the code.",
+  "givenInformation": [
+    "The baker cannot program and typed \"Make the order list better.\"",
+    "Each reply gave code that runs but not the list on the drawing.",
+    "The baker had drawn the list on paper.",
+    "The developer saw the drawing and named the grouping and the filter.",
+    "The first reply to the developer was correct."
+  ],
+  "explanationOnly": [
+    "Terms such as group, filter and sort let a person state a requirement precisely"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The drawing shows that the baker knew the goal, and the success of the developer shows that the tool can build it. The words of the prompt are what changed.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The drawing shows the grouping and the hidden orders that the developer named.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The baker used a vague prompt because precise terms were not at hand, and not from haste.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Code that runs can still hold faults, and a baker cannot find them.", "assumptions": ["The wrong list comes from a fault in the code"], "contradictsScenario": false, "standing": "wrong", "reason": "A precise request gave the right list at once, so the request and not a hidden fault was the obstacle.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Several failed replies suggest a limit of the tool.", "assumptions": ["The tool cannot group or hide orders"], "contradictsScenario": true, "standing": "wrong", "reason": "The tool built the list for the developer.", "resolvedBy": "" },
+    { "answer": "C", "argument": "\"Better\" names no change. The developer turned the same drawing into two exact instructions.", "assumptions": ["The baker did not know how to phrase the drawing"], "contradictsScenario": false, "standing": "defensible", "reason": "The wording is the only element that differs between failure and success.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A prompt as vague as \"better\" often comes from a person who has not decided what to build.", "assumptions": ["The drawing is only a rough idea"], "contradictsScenario": true, "standing": "wrong", "reason": "The drawing was clear enough for the developer to derive the exact request from it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "What differs between the failed attempts of the baker and the success of the developer", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

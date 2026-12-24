@@ -1,0 +1,118 @@
+{
+  "questionKey": "4cl6HDOukVYL",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Is a model more likely to build an app successfully from an existing stable codebase or from nothing?",
+  "inferredObjective": "The player knows that a working example gives a model structure and conventions to follow, which improves the generated app.",
+  "givenInformation": [
+    "The goal is an app that a model builds.",
+    "There are two possible starts: a stable reference codebase or an empty folder."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "A working codebase supplies structure, configuration and patterns, so the model makes fewer open decisions and fewer setup errors.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The reference codebase is similar to the planned app in stack and purpose.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement that the reference uses the same stack and the same kind of app."
+    },
+    {
+      "text": "Better odds means a higher chance of a working app.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The reference is stable but built for something else, so its patterns pull the model in the wrong direction.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "A statement that the reference resembles the app to build."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The model copies proven structure and extends it, which is easier than the invention of an architecture.",
+      "assumptions": ["The reference fits the app."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "A reference is normally chosen because it fits, and models follow examples well.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A model that first writes a draft can improve it in later passes and knows its own structure.",
+      "assumptions": ["A third start is available."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup offers two starts, and a draft by the model is neither of them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "An empty folder has no legacy constraints and uses no context on irrelevant code.",
+      "assumptions": ["The app is small, or the reference is unrelated to it."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It wins for a tiny app or a poor reference. The word \"reference\" suggests a codebase that is worth imitation.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Current models know common frameworks so well that the start does not matter for a standard app.",
+      "assumptions": ["The app is fully standard."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Examples in the context change the output even for common frameworks, because they fix the open choices.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "better",
+      "decidedBy": "The chance that the model produces a working app.",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": ["better odds"],
+  "answerShownByForm": "A",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says \"a stable reference codebase\" and does not say that it resembles the app. With an unrelated reference, \"Empty folder\" is the better start.",
+      "recommendation": "Add that the reference uses the same stack and is a similar kind of app."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Its own draft\" is not one of the two starts that the setup offers, so a careful player drops it at once. \"Either, equally\" is a filler. Only \"Empty folder\" competes.",
+      "recommendation": "Offer several real starts in the setup, such as a written specification or a list of libraries, and use them as the wrong answers."
+    },
+    {
+      "part": "answer A",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The word \"Stable\" praises this answer, and no other answer has a quality word. It points to the marked answer without the question.",
+      "recommendation": "Write \"Reference codebase\" and leave the quality word out of the answer."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"the better odds\" does not say odds of what.",
+      "recommendation": "Write \"the better chance of a working app\"."
+    }
+  ],
+  "verdict": "reword"
+}

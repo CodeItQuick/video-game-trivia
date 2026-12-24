@@ -1,0 +1,108 @@
+{
+  "questionKey": "KEZM6ozRHtAY",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A tool explains generated SQL step by step. When experts and non-experts used it to find errors, how much did their results differ?",
+  "inferredObjective": "The player knows that a good explanation of generated code can let non-experts check it about as well as experts.",
+  "givenInformation": [
+    "SQLucid explains generated queries in interactive steps.",
+    "Experts and non-experts used it.",
+    "The purpose was to catch errors."
+  ],
+  "explanationOnly": [
+    "The year 2024",
+    "The tool name SQLucid"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A step-by-step explanation in plain language removes much of the need to read SQL, so the tool closes most of the distance between the groups.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The gap is the difference in task accuracy while both groups used the tool.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The measure, and the condition with or without the tool."
+    },
+    {
+      "text": "The explanations use language that a person without SQL knowledge can follow.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The gap is the usual difference in SQL skill between the groups, before the tool helped.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "The words \"with the tool\" and the measured outcome in the question."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Only a person who knows SQL can judge if a step is correct.",
+      "assumptions": ["The explanations need SQL knowledge."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The purpose of plain step-by-step explanations is help for people who cannot read the query.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Both groups judge the same readable steps and results, so SQL skill matters less.",
+      "assumptions": ["The gap is measured with the tool in use."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It follows from the design of the tool that the setup describes.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Experts bring knowledge of joins and filters, and the tool adds to that knowledge.",
+      "assumptions": ["Prior skill still dominates the result."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is likely for work without the tool, and the setup describes work with it.",
+      "resolvedBy": "The condition in which the gap was measured."
+    },
+    {
+      "answer": "D",
+      "argument": "Experts can trust their quick reading of the SQL and skip the explanation.",
+      "assumptions": ["Experts ignored the tool."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that experts used the tool, and their knowledge does not hurt them.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "how big",
+      "decidedBy": "The difference between the groups on a measure that the text does not name.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The measured outcome, such as accuracy with the tool."
+    }
+  ],
+  "secondReadWords": ["the gap"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"How big was the gap\" does not say a gap in what, or if it is the gap with the tool. Accuracy with the tool gives \"Gap not significant\", and general SQL skill gives \"Experts far ahead\".",
+      "recommendation": "Name the outcome and the condition: the gap in accuracy between the groups when both used the tool."
+    },
+    {
+      "part": "answer A",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "\"Only experts improved\" states a change over time. It does not answer \"How big was the gap\", which the other three answers do.",
+      "recommendation": "Replace it with a size of gap, such as a small lead for experts that is still significant."
+    }
+  ],
+  "verdict": "reword"
+}

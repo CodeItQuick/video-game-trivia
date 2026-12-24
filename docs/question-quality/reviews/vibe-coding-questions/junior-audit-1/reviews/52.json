@@ -1,0 +1,35 @@
+{
+  "questionKey": "miBeOI38qN0Q",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A benchmark compared how much 16 models tested their own work with how well their web apps worked. Was the relation strong, weak, causal or absent?",
+  "inferredObjective": "Either the player recalls that self-testing goes closely with success, or the player knows that such a comparison shows correlation and not cause. The question does not make clear which one.",
+  "givenInformation": ["The benchmark is from 2026.", "It covered 16 frontier models.", "It linked self-testing during generation with whether the web apps worked."],
+  "explanationOnly": ["The year 2026"],
+  "selectedAnswer": "A",
+  "selectedReason": "The setup says that a link exists, which removes D. An observation across models does not prove a cause, which removes C. A model that tests its work finds more defects, so a strong relation is more plausible than a weak one.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The benchmark observed how much each model tested, and did not control it.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The measured correlation was large.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The correlation coefficient, or a description of how closely the two values moved together." }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for the type of evidence, correlation or cause, and not for its strength.", "answer": "B", "removedByText": false, "resolvedBy": "A coefficient or a description of the pattern in the setup, so that only one correlation answer fits." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Models that run and check their own app repair defects before delivery, so the two values rise together across the 16 models.", "assumptions": ["The coefficient is large."], "contradictsScenario": false, "standing": "defensible", "reason": "It respects the observational design and fits the expected benefit of tests.", "resolvedBy": "" },
+    { "answer": "B", "argument": "With only 16 models and many other differences between them, a modest correlation is an ordinary result.", "assumptions": ["The coefficient is small."], "contradictsScenario": false, "standing": "defensible", "reason": "Nothing in the text gives the strength, so a person who understands correlation cannot exclude it.", "resolvedBy": "The size of the correlation in the setup." },
+    { "answer": "C", "argument": "Self-testing has a clear mechanism: it reveals defects that the model then repairs.", "assumptions": ["The benchmark switched self-testing on and off for the same model."], "contradictsScenario": false, "standing": "wrong", "reason": "A comparison across different models does not isolate one behavior, because a better model can both test more and build better.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Model skill can decide success, whatever the model tests.", "assumptions": ["No relation was found."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the benchmark linked the two.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["linked self-testing during generation with whether"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "setup", "category": "one-defensible-answer", "severity": "blocker", "explanation": "'Strong correlation' and 'Weak correlation' both agree with a benchmark that 'linked' the two. The strength is absent, so a player who knows statistics must guess between them.", "recommendation": "Give the pattern in the setup, for example the coefficient, or say that the models that tested most were nearly always the models that succeeded most." },
+    { "part": "question", "category": "comprehension", "severity": "minor", "explanation": "'What kind of link' suggests a choice between correlation and cause, but the answers also differ in strength.", "recommendation": "Ask what the result shows about self-testing, and keep only one correlation answer." },
+    { "part": "setup", "category": "comprehension", "severity": "major", "explanation": "'linked self-testing during generation with whether 16 frontier models built working web apps' needs a second read, because the second linked item is a clause.", "recommendation": "Write that the benchmark compared how often each of 16 models tested its own app with how often the app worked." }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,102 @@
+{
+  "questionKey": "IDO1OYz5RhgG",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A loop of two AI models first improves a page and then makes it worse against a target picture. Which change to the loop removes the probable cause of the decline?",
+  "inferredObjective": "The player knows that a loop in which an AI writes the instructions tends to drift, and that human direction in each round prevents the drift.",
+  "givenInformation": [
+    "The page must match a picture.",
+    "An AI model compares the page with the picture and writes the next instruction.",
+    "A coding model changes the page.",
+    "People score the page.",
+    "Early pages come closer, and later pages move away."
+  ],
+  "explanationOnly": [
+    "Experiments on repeated vibe coding compared rounds that a human led with rounds that an AI led."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The AI that writes the instructions steers the loop, and errors in its comparison add up over the rounds. A person who sees the picture and writes the instruction brings the page back to the goal.",
+  "confidence": 0.77,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The instructions of the AI cause the decline, and not the way in which the coding model carries them out.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement of what the later instructions ask for, for example that they no longer name the visible differences from the picture."
+    },
+    {
+      "text": "A person gives better direction for a visual match than an AI model over many rounds.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The coding model breaks parts that were correct in earlier rounds, because it does not see the earlier pages.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "A fact that the coding model carries out each instruction correctly, or that it already gets the earlier pages."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The loop had a better page before and lost it. With all earlier pages, the coding model can see what was correct and avoid a regression.",
+      "assumptions": ["The coding model now sees only the current page.", "The instructions are good enough."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The scenario does not say that the coding model lacks history. More pages also do not correct a wrong instruction.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A second model reviews each instruction and catches the errors of the first model.",
+      "assumptions": ["The second model makes different errors from the first."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "An AI still steers the loop, and a second model often shares the same weakness in the comparison of images.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A score for each part shows which part gets worse, so the next step can aim at it.",
+      "assumptions": ["The scores go back into the next instruction."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup does not send the scores to a model. Finer scores measure the decline and do not stop it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A person holds the goal steady, sees the largest visible difference and names it in each round.",
+      "assumptions": ["The drift starts in the instructions."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It replaces the part that decides the direction, and known results show better progress under human direction.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The evidence about which of the two models causes the decline",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "One fact about the later instructions or about the work of the coding model on them"
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The question asks for the \"most likely cause of the worse pages\", but the setup gives only the result: \"The later pages move away from it.\" The instruction model or the coding model can cause this. A player who suspects lost history in the coding model picks A, and no fact removes that reading.",
+      "recommendation": "Add one fact that puts the fault in the instructions, for example that the coding model does what each instruction says."
+    }
+  ],
+  "verdict": "reword"
+}

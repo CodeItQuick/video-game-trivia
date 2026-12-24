@@ -1,0 +1,97 @@
+{
+  "questionKey": "nIDsHiBLv4Fa",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a first programming course",
+      "inEvidence": "120 beginning coders and more than 900 CS1 students",
+      "standing": "match",
+      "explanation": "The setup uses the group that was studied: 'Programming students, not non-programmers'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "They describe small programs at their skill level, see a failed test and then edit the prompt",
+      "inEvidence": "They 'struggled to write and edit working prompts for problems at their own skill level'",
+      "standing": "match",
+      "explanation": "The write step, the edit step and the skill level are all in the claim. The claim does not say if a failed test was shown, and the setup adds that as a detail of the lesson.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A correction in words is difficult, so the students need help with it",
+      "inEvidence": "Students struggled to edit working prompts",
+      "standing": "match",
+      "explanation": "The reason in the answer is the measured difficulty. The studies did not measure the effect of help, and the answer does not promise one.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The edit is difficult, as the first prompt was",
+      "inEvidence": "Both 'write and edit' were a struggle",
+      "standing": "match",
+      "explanation": "The word 'also' in the answer puts the edit next to the first prompt, as the claim does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "An unnamed AI model with which many first prompts fail",
+      "inEvidence": "'a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini'",
+      "standing": "match",
+      "explanation": "The setup states that many first prompts give a wrong program. The player thus applies the result only where the difficulty is already visible.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Which plan for the edit of the prompt fits these students?'",
+      "inEvidence": "Moderate grade, a controlled study and a course",
+      "standing": "match",
+      "explanation": "The answer calls the correction 'difficult' and not impossible, which agrees with 'struggled'.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "mixed", "basis": "'A 2024 controlled study with a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Help is needed 'because a correction in words is also difficult'",
+      "inEvidence": "Students struggled to edit prompts",
+      "severity": "none",
+      "explanation": "The word 'because' gives the reason for the plan of the teacher. It does not say that help raises the success by a known effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A plan for the students of one course",
+      "inEvidence": "A result about groups of beginners",
+      "severity": "none",
+      "explanation": "The plan is for the class, and the setup says that many of its prompts failed. No single student is judged.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The correction 'is also difficult'",
+      "inEvidence": "Beginners 'cannot reliably' describe the program",
+      "severity": "none",
+      "explanation": "A difficult task can still succeed at times, so the answer does not turn the struggle into constant failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The next teaching step after a failed test",
+      "inEvidence": "Studies of students, not a comparison of systems",
+      "severity": "none",
+      "explanation": "The correct answer does not say why one program was wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "First-course programming students only",
+      "inEvidence": "Beginning coders and CS1 students",
+      "severity": "none",
+      "explanation": "The result about students is applied to students and not to professional developers.",
+      "suggestedFix": ""
+    }
+  ]
+}

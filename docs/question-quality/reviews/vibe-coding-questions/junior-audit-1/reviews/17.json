@@ -1,0 +1,100 @@
+{
+  "questionKey": "R3Fp3WT4dQd/",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Of 300 complete apps from three coding agents, what fraction started in a fresh environment with no repair?",
+  "inferredObjective": "The player recalls the measured rate at which generated apps run in a clean environment.",
+  "givenInformation": [
+    "Three coding agents generated the apps.",
+    "The total was 300 apps.",
+    "Researchers tried to run each app in a clean environment."
+  ],
+  "explanationOnly": [
+    "The names of the agents",
+    "The rate for each programming language",
+    "The usual cause of a failure, such as an undeclared dependency"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Agents usually produce code that starts, but a clean environment exposes undeclared dependencies in a large minority of apps. I also recall a study of 300 generated projects with a rate of about 68 percent.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The apps were small enough, and the agents good enough, that most of them ran.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The year, the agents and the size of the apps"
+    },
+    {
+      "text": "\"Out of the box\" means that the researchers used only the dependencies and the steps that the agent declared.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A clean environment exposes dependencies that the agent did not declare.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A complete app has many parts, and one absent package or variable stops it in a clean environment.",
+      "assumptions": ["Almost each app has at least one absent item."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs large apps or weak agents, and the setup mentions neither.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Current agents run their own code and correct errors before they stop, so the result starts.",
+      "assumptions": ["The agents declared each dependency."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "An agent that tests in its own environment does not see an undeclared dependency, so a rate near 100 percent needs special conditions.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The clean environment is a strict test, and generated projects often have wrong versions and absent files.",
+      "assumptions": ["The apps are complex, with services and configuration."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The rate is possible for complex apps, but the setup does not say that the apps were complex.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Agents do well on small complete apps, but dependency errors stop a significant part of them in a clean environment.",
+      "assumptions": ["The apps are of moderate size."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the usual experience with agents and with the reported rate that I recall.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The share depends on the agents, the year and the size of the apps, and the setup gives none of them. An experienced player can estimate one tenth or almost all with good reasons.",
+      "recommendation": "Do not ask for the rate. Give the rate in the setup, and ask what most often stopped the other apps."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"What share of the apps ran\" asks for one number from one study. The useful skill is to test a generated app in a clean environment, and the question does not test it.",
+      "recommendation": "Test the cause of the failures or the check that finds them."
+    }
+  ],
+  "verdict": "replace"
+}

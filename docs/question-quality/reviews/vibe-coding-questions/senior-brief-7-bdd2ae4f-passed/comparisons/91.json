@@ -1,0 +1,13 @@
+{
+  "questionKey": "B6ArzFpLN0De",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate a good result with the explained steps from the ability to check without them. The reviewer adds that the player names the test that shows this ability, and the question asks for exactly that missing result. The type evidence-interpretation fits, because the player decides what the shown result does not support and which result is absent.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The manager says that the group \"can work without the steps\", and only \"The share of errors that the second group finds with SQL text and result\" has this group without the steps. A match of the plan with the answers gives the key, with no knowledge of queries or of AI output.",
+      "suggestedFix": "Change one wrong answer so that it also measures work without the steps, but in a group or a task that does not support the plan. The player must then judge the evidence and not only find the answer without steps."
+    }
+  ]
+}

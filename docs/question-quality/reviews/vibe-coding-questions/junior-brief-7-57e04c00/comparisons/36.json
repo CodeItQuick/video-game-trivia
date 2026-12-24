@@ -1,0 +1,13 @@
+{
+  "questionKey": "F4Sh/vVYzJ5/",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives are about intermediate values as the way to check a generated calculation. The written one adds the purpose, to find the wrong stage, and the question asks for that with \"where the calculation goes wrong\".",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The question asks \"where the calculation goes wrong\", and only \"Extra columns with the values between sales and bonus\" names something inside the calculation. The other outputs show only final bonuses or a description.",
+      "suggestedFix": "Replace one weak output, such as the chart, with one that also shows a part of the calculation but cannot locate the fault, such as the rule that the code used for each salesperson without its values."
+    }
+  ]
+}

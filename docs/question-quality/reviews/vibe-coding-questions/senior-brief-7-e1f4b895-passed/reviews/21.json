@@ -1,0 +1,99 @@
+{
+  "questionKey": "vpj61wfYgUjm",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Students of one group repaired the code and left the prompt alone, often with success. Which of four pairs of prompt and faulty program fits that behavior?",
+  "inferredObjective": "The player can tell a fault that comes from the prompt from a small fault that the model made in spite of a correct prompt, and knows that a direct edit suits the second one.",
+  "givenInformation": [
+    "The task is to print the average of the positive numbers in a list.",
+    "Students write prompts, and the model writes the code.",
+    "Groups are formed by the kind of wrong program.",
+    "Most students of group 1 edited the code and not the prompt, and many passed."
+  ],
+  "explanationOnly": [
+    "The course is a first programming course."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The words \"each positive number\" ask for the right thing, so the prompt has no fault to correct. The program has one small boundary fault, which a short edit removes. In the other three cases the prompt itself asks for the wrong thing.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Students correct the place where the fault is: the prompt for a wrong request and the code for a slip of the model.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The quoted words are the part of the prompt that matters, and the rest of the prompt in D is correct.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A program that skips the last item needs only a small change, such as a loop limit.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The group is the one whose code is easiest for a beginner to complete, whatever the prompt said.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "Each answer quotes the prompt, and the setup contrasts an edit of the code with an edit of the prompt, so the state of the prompt matters."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The program already computes an average, and one condition for positive numbers completes it.",
+      "assumptions": ["Students see the missing condition in the code before they see the missing word in the prompt"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The prompt omits \"positive\". One word in the prompt repairs it, so an edit of the prompt is the natural step.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The sum is half of the work, and a student can add a count and a division by hand.",
+      "assumptions": ["Beginners prefer to write the missing step over a better request"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The program does what the prompt asked. The request for the average is missing, and the edit needs a counter and a division, which is more than the change of a limit.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The student sees one number on the screen and can change the program to continue through the list.",
+      "assumptions": ["A beginner can rewrite the logic by hand"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Both the prompt and the logic are far from the task, so a new prompt is much easier than an edit.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The prompt is right and the code is almost right, so the student has nothing to add to the prompt and one line to correct.",
+      "assumptions": ["The student sees that the last number is absent from the result"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only case in which the fault is in the code alone, which explains both the choice of the edit and its success.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The fit with the observed behavior: an edit of the code and not of the prompt, with frequent success",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,202 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 1,
+      "questionKey": "16ESCuCubLU+",
+      "claimIds": [
+        "vibe_coding-04"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"both writing skill and computer-science achievement predicted performance\" and \"A 2025 case study found\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 2,
+      "questionKey": "y0tAour74mEQ",
+      "claimIds": [
+        "vibe_coding-06"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"grey literature review of 101 practitioner sources\", \"think-aloud study with students\" and \"hackathon observing limited engagement\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "A check by use most likely misses passwords stored as readable text.",
+          "inEvidence": "How builders check their apps. No result about which faults that check finds or misses.",
+          "standing": "wider",
+          "explanation": "The claim supports the setup, but the answer is about the faults that stay hidden. The missing fact is that use of an app shows faults in its visible behavior and not faults in how it stores data. The claim does not give that fact.",
+          "suggestedFix": "Add a ledger claim that a check by use leaves security or storage faults undetected, and cite it with this one."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 3,
+      "questionKey": "z4zK96cq5/oa",
+      "claimIds": [
+        "vibe_coding-25"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"17 of 26 participants abandoned ChatGPT in a complex web task\". The text reports what happened and names no assigned condition."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "The pattern holds for \"an AI chat tool\".",
+          "inEvidence": "ChatGPT of 2024 only.",
+          "severity": "minor",
+          "explanation": "The question drops the name and the year of the single tool that was studied. A helper who knows the exact finding still goes first to the person with four useless replies.",
+          "suggestedFix": "Replace \"an AI chat tool\" with \"ChatGPT\"."
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "/uC85iePiZnu",
+      "claimIds": [
+        "vibe_coding-19"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"Two 2026 single-case reports\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 6,
+      "questionKey": "SrgvG8zp2c2G",
+      "claimIds": [
+        "vibe_coding-22"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"understood what LLM-generated code does in only 32.5 percent of task instances\" and \"32 CS1 students on 160 task instances\". No assigned condition is named."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 7,
+      "questionKey": "1g7RcpRbwJXq",
+      "claimIds": [
+        "vibe_coding-07"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"One 2025 grounded-theory study of 7 live-streamed sessions and 254 prompts\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 8,
+      "questionKey": "jGjToK9ha1Oq",
+      "claimIds": [
+        "vibe_coding-10"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2026 survey of 85 users with 39 interviews, a 2025 hackathon, and a 2026 first-person account\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 9,
+      "questionKey": "/tKBOBawkzYv",
+      "claimIds": [
+        "vibe_coding-31"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"2026 case reports written by the builders\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 10,
+      "questionKey": "zku4Ipi9qw0W",
+      "claimIds": [
+        "vibe_coding-03"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"The same 2026 survey as `-02`, with a 2025 grey literature review of 518 first-hand accounts\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "People who do not program want a product and not a lesson.",
+          "inEvidence": "Non-developers \"come for accessibility\". Speed and accessibility are the main motives.",
+          "standing": "different",
+          "explanation": "The motive that was found is accessibility, and the answer names the wish for a product. The claim does not say that non-developers want a finished product or that they reject learning. That is the missing fact.",
+          "suggestedFix": "Change the correct answer to \"They want easy access to building, not a lesson\"."
+        },
+        {
+          "aspect": "certainty",
+          "inQuestion": "The wish for a product is \"the most likely reason\".",
+          "inEvidence": "Accessibility is the motive of this group, with a moderate grade.",
+          "standing": "wider",
+          "explanation": "The evidence does not make this reason the most likely one. A group that comes for accessibility can also stay away because a page about programming looks too difficult, which is a wrong answer. The success of those who sign up does not show what the others expect.",
+          "suggestedFix": "Replace the wrong answer \"They find the tool too difficult\" with one that accessibility does not support, for example \"They already know how to program\"."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "cause",
+          "inQuestion": "The mismatch between the motive and the page is the reason for few sign-ups.",
+          "inEvidence": "Reported motives by experience group. No sign-ups and no page texts were measured.",
+          "severity": "minor",
+          "explanation": "The step from reported motives to the effect of a page text is not measured. A player who knows the exact finding would also write a different message for each group, so the practice stays the same.",
+          "suggestedFix": "Ask \"Which motive does the start page not address for people who do not program?\""
+        }
+      ]
+    },
+    {
+      "position": 11,
+      "questionKey": "w2kJzuYSTmqL",
+      "claimIds": [
+        "vibe_coding-38"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"A 2024 controlled study of 67 non-programmers, and a 2024 user study of 10 low-code customers\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

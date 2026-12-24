@@ -1,0 +1,7 @@
+{
+  "questionKey": "zDfgUqh2yV9x",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate faults of markup or contrast, which a checker reports, from a text alternative whose meaning it cannot judge. The question asks for that limit, and the player must know what automated accessibility rules can test.",
+  "flags": []
+}

@@ -1,0 +1,104 @@
+{
+  "questionKey": "RbflxhBSRMPG",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "You need a model that generates complete internal apps. You have only close scores on single functions. Which small experiment gives the best evidence for the choice?",
+  "inferredObjective": "The player can design an evaluation that matches the real task, and does not trust a benchmark of a smaller task.",
+  "givenInformation": [
+    "The selected model will generate whole internal apps from a description.",
+    "Model A solves 99 percent and model B solves 96 percent of single-function tasks.",
+    "RAL-Bench tested 16 other models on whole applications.",
+    "No model in RAL-Bench got a functional score above 45 percent."
+  ],
+  "explanationOnly": [
+    "The name RAL-Bench",
+    "The year 2026",
+    "The number of models in RAL-Bench"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "This trial is the only one that measures the job itself: a whole app from a description. The scores on whole applications show that function scores do not predict that job.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The models will do the work that the trial copies: whole apps from a description.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "You can judge the result for a past app, because you know what it must do.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The trial has the same input and the same output as the real work. The past apps give a known target, so you can check what each model missed.",
+      "assumptions": [
+        "The past apps resemble the future ones."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only trial that includes the design and the integration of a whole app.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "To find faults in a full app, a model must understand many files, so the trial goes beyond single functions.",
+      "assumptions": [
+        "Skill at review predicts skill at generation."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup says that the models will generate apps. Review of existing code is another task.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "It uses your own domain code, and a fault is easy to assign to one function.",
+      "assumptions": [
+        "An app is the sum of its functions."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "You do the decomposition and the integration yourself, so the trial hides the part where whole apps fail.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Scores of 99 and 96 percent are near the ceiling. A harder set separates the two models more clearly.",
+      "assumptions": [
+        "A larger difference on functions carries over to whole apps."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It gives a clearer score for the wrong task.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "How well the trial predicts the quality of whole apps from a description",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "'from a description' repeats the words of the first sentence of the setup, and no other answer does. A reader can match the words and skip the reasoning about the benchmarks.",
+      "recommendation": "Delete 'from a description' from answer A, or use other words for it."
+    }
+  ],
+  "verdict": "keep"
+}

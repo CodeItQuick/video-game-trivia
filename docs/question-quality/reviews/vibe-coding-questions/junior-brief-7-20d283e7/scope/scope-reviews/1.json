@@ -1,0 +1,100 @@
+{
+  "questionKey": "16ESCuCubLU+",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The result is about students. The manager's workshop is for office staff.",
+      "inEvidence": "100 tertiary students in a preregistered study.",
+      "standing": "match",
+      "explanation": "The setup says openly that the study \"tested students in vibe coding\", and the answer keeps the word \"Students\". The office staff are the case to which the player applies the result as an argument, not a group that the result claims to cover.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A person builds software from prompts and does not edit the code.",
+      "inEvidence": "A vibe coding environment that mirrors commercial tools.",
+      "standing": "match",
+      "explanation": "Both describe vibe coding with a tool, so the plan to drop programming basics concerns the studied situation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Students with better computer science results built better software.",
+      "inEvidence": "Computer-science achievement predicted vibe coding performance.",
+      "standing": "match",
+      "explanation": "\"Computer science results\" restates \"CS achievement\", and \"built better software\" is a plain form of better performance in the vibe coding task.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Better computer science results go with better software.",
+      "inEvidence": "CS achievement was a positive predictor and \"stayed significant after controlling for general cognitive skills\".",
+      "standing": "match",
+      "explanation": "The direction is the same. The writing-skill option is also a true result, but it is no argument for lessons on programming basics, so the evidence does not make it a second correct answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One study of students is named as the source.",
+      "inEvidence": "One study with 100 students, plus a case study in which debugging demanded programming concepts.",
+      "standing": "match",
+      "explanation": "The sample size is absent, but the player knows that this is one study of students. The case study points the same way.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The result is the \"strongest argument\" against the plan, not a proof.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question ranks arguments and does not say that the plan will fail.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"both writing skill and computer-science achievement predicted performance\" and \"A 2025 case study found\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Students with better computer science results built better software.",
+      "inEvidence": "A prediction with a control for general cognitive skills.",
+      "severity": "none",
+      "explanation": "The answer reports the association as a result of the study. It does not say that the lessons produce better software.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The result is about students as a group.",
+      "inEvidence": "A result across 100 students.",
+      "severity": "none",
+      "explanation": "No single member of the office staff gets a prediction.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Students with better results built better software.",
+      "inEvidence": "Achievement predicted performance.",
+      "severity": "none",
+      "explanation": "The sentence is a group comparison in the past tense and has no word such as \"always\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task is explained.",
+      "inEvidence": "The claim is about people, not about system scores.",
+      "severity": "none",
+      "explanation": "The question asks for an argument, not for the cause of a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A student result is used in a decision about office staff.",
+      "inEvidence": "Tertiary students only.",
+      "severity": "none",
+      "explanation": "The transfer is visible to the player, because both the setup and the answer name students. The result is offered as an argument and not as a finding about staff.",
+      "suggestedFix": ""
+    }
+  ]
+}

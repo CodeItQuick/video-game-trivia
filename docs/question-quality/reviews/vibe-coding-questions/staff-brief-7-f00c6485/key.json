@@ -1,0 +1,287 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798128691289",
+  "questions": [
+    {
+      "position": 51,
+      "questionKey": "AojnoJ8Uy0mP",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Whole-App Generation",
+        "Clean Machine Start"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose why the same generated apps start more often in one test than in a test on new machines.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a staff engineer who compares coding agents for a team",
+        "requiredKnowledge": [
+          "what a virtual machine and a container are",
+          "that installed packages belong to the machine and not to the code"
+        ],
+        "essentialContext": [
+          "both tests used the same code and the same start steps",
+          "your test used a new virtual machine for each app",
+          "the apps are small web apps"
+        ],
+        "misconceptionTested": "a generated app that starts in one test also starts on a clean machine, if the code is the same",
+        "evidenceClaimIds": [
+          "vibe_coding-65"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Generated apps fail to start by chance, so more attempts give more successes.",
+            "whyPlausible": "The output of an AI model varies, and some starts do fail one time only.",
+            "whyIncorrect": "The code is fixed here, and a missing package or setting stops each attempt in the same way.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Generated apps fail to start because the machine is too weak for them.",
+            "whyPlausible": "A large app does stop when the memory is too small.",
+            "whyIncorrect": "The apps are small, and more memory does not add a missing dependency.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "An app starts more often when nothing else is installed beside it.",
+            "whyPlausible": "A separate container does prevent conflicts between the packages of two apps.",
+            "whyIncorrect": "Your new virtual machines were also separate and clean, so this detail gives no difference.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 64,
+      "questionKey": "eWyDnPZuet1S",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Prototype to Production",
+        "Deployment Gap"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish plans that need only prototypes from a plan that needs deployment and maintenance.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a staff developer who advises colleagues without technical skills",
+        "requiredKnowledge": [
+          "what a prototype is",
+          "which work an app needs while people use it each day"
+        ],
+        "essentialContext": [
+          "the nurses cannot program",
+          "each nurse built a realistic prototype in one day without help",
+          "the prototypes use invented data",
+          "no plan includes a developer"
+        ],
+        "misconceptionTested": "after a realistic prototype exists, it is a small step to keep it in use",
+        "evidenceClaimIds": [
+          "vibe_coding-10"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The success of one day does not repeat with other ideas.",
+            "whyPlausible": "A hackathon has a special energy, and new ideas can be harder.",
+            "whyIncorrect": "All twelve nurses built a prototype of their own, so this plan asks for the same kind of work again.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Each change to a generated app is maintenance and needs a developer.",
+            "whyPlausible": "Changes to a released app do often need technical skills.",
+            "whyIncorrect": "A second version of a prototype is one more prototype, and no person depends on it in daily work.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A prototype that helps with a purchase must have the quality of a product.",
+            "whyPlausible": "A purchase costs much money, so the plan sounds serious.",
+            "whyIncorrect": "The prototypes only show what the hospital wants, and the hospital does not deploy them.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 81,
+      "questionKey": "3aFHLl6K5wiK",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Prototype to Production",
+        "Service Readiness"
+      ],
+      "intent": {
+        "learningObjective": "Predict the stage at which the largest group of generated deployments fails.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a staff engineer who is responsible for deployments",
+        "requiredKnowledge": [
+          "what an image build is",
+          "that a container can run before its service answers requests"
+        ],
+        "essentialContext": [
+          "strong AI models of 2026 write Docker and Kubernetes files",
+          "the four stages and their order",
+          "a deployment stops at the first stage that fails"
+        ],
+        "misconceptionTested": "generated deployment files fail mainly at an early stage with a visible error",
+        "evidenceClaimIds": [
+          "vibe_coding-80"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Models mostly invent fields that the platform rejects.",
+            "whyPlausible": "Models do invent names, and Kubernetes files have many fields.",
+            "whyIncorrect": "The largest group of failures came at service readiness, after the files were accepted.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The build of the image is the hardest part for a model.",
+            "whyPlausible": "Missing packages are a frequent fault in generated projects, and build errors are easy to see.",
+            "whyIncorrect": "Service readiness, and not the build, was the largest failure stage.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A service that does not work also stops its container.",
+            "whyPlausible": "A container that exits again and again is a well-known picture in Kubernetes.",
+            "whyIncorrect": "A container can run while its service does not answer, and this stage held the largest group.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 92,
+      "questionKey": "+Ebq4QiVp0SY",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Checking Unread Code",
+        "Agent Reports"
+      ],
+      "intent": {
+        "learningObjective": "Choose a plan that checks both the reports and the silence of an AI testing agent.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a staff engineer who sets up checks for generated apps",
+        "requiredKnowledge": [
+          "what it means to reproduce a bug"
+        ],
+        "essentialContext": [
+          "the agent is a vision-language model",
+          "it filed reports for some screens and found no bugs on the others",
+          "nobody measured the agent",
+          "the team wants to skip only unnecessary work"
+        ],
+        "misconceptionTested": "an AI testing agent is reliable in at least one direction: its reports are true, or its silence means that no bugs exist",
+        "evidenceClaimIds": [
+          "vibe_coding-76"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The agent misses bugs, but the bugs that it reports are real.",
+            "whyPlausible": "A report describes a concrete screen, so it looks like proof.",
+            "whyIncorrect": "Most reports of such an agent were false, so a direct repair can damage correct behavior.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The agent reports too much, so it misses little.",
+            "whyPlausible": "A more sensitive setting of one detector does give more false alarms and fewer missed cases.",
+            "whyIncorrect": "Vision-language models were also poor at finding known bugs, so a screen without a report is still unchecked.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A full night of tests by an agent replaces the check by the team.",
+            "whyPlausible": "The agent visited each screen, and it works longer than a person.",
+            "whyIncorrect": "Such agents file many false reports and also miss many real bugs.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 100,
+      "questionKey": "dbvsFAyC+uds",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Prototype to Production",
+        "Layout Toolkit"
+      ],
+      "intent": {
+        "learningObjective": "Choose the layout method for generated Android screens when the accessibility of the first version decides.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a staff engineer who is responsible for a mobile app",
+        "requiredKnowledge": [
+          "what accessibility faults in an app are"
+        ],
+        "essentialContext": [
+          "an AI model generates all screens",
+          "the accessibility of the first version decides",
+          "the team knows both layout methods equally well"
+        ],
+        "misconceptionTested": "the layout method does not matter for the accessibility of generated screens, or the older method is the safer one",
+        "evidenceClaimIds": [
+          "vibe_coding-103"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A model writes better screens with the method that has more public examples.",
+            "whyPlausible": "Models do often make fewer mistakes with older and well-known libraries.",
+            "whyIncorrect": "Generated Compose screens were more accessible than screens with other layout methods.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A clear request for accessibility gives the same result with each layout method.",
+            "whyPlausible": "A clear prompt does improve many other results of a model.",
+            "whyIncorrect": "The layout method made a difference, and explicit requests for accessibility often added problems.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Accessibility faults come only from the model, so they do not depend on the toolkit.",
+            "whyPlausible": "Generated screens have accessibility faults with each layout method.",
+            "whyIncorrect": "The faults were not equal, because the Compose screens were more accessible.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

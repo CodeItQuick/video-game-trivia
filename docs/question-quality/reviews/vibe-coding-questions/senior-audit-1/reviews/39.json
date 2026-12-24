@@ -1,0 +1,37 @@
+{
+  "questionKey": "pCKxw7Mn1OpH",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "According to reports from practitioners, who frequently ended up as the checker of vibe-coded output?",
+  "inferredObjective": "The player knows that vibe coders often let the AI check its own output, and can see the risk in that.",
+  "givenInformation": ["The subject is who checks the output of vibe coding", "The sources come from practitioners", "Somebody often took over the checks"],
+  "explanationOnly": ["The review covered 101 sources", "The year 2025"],
+  "selectedAnswer": "A",
+  "selectedReason": "Vibe coders often work alone and do not read the code. They ask the same tool to test and fix its output. A separate human role is often absent.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Vibe coding often takes place without a team that has testers or reviewers.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The checks pass from the person who prompts to somebody else.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The person pastes the error back or asks the model if the code is correct, so the model becomes the checker.", "assumptions": ["The person does not inspect the code"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the way that people vibe code, which is to delegate everything to the tool.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A company that ships generated features sends them through its normal test staff.", "assumptions": ["The company has test staff"], "contradictsScenario": false, "standing": "wrong", "reason": "Most vibe coding is for prototypes and personal tools, which have no paid testers.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Generated code has known vulnerabilities, so security staff inspect it.", "assumptions": ["The organization has a security team"], "contradictsScenario": false, "standing": "wrong", "reason": "A security team sees a small part of the output and does not do the general checks.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The author does not read the code, so the burden moves to the colleague who reviews the pull request.", "assumptions": ["The code enters a shared repository with a review"], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds in a professional team with pull requests. The setup speaks of vibe coding in general, where this step is often absent.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["took over"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'Took over the checking' does not say from whom. A player infers that it is the person who writes the prompts.",
+      "recommendation": "Write 'Who often did the checks instead of the vibe coder?'."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,37 @@
+{
+  "questionKey": "Ew2kWt1nVmZy",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The AI wrote both the dose app and its tests, and all tests pass. How can a medical reviewer discover doses that are wrong although the tests call them right?",
+  "inferredObjective": "The player knows that tests from the same source as the code can hold the same error, so the expected values need an independent source.",
+  "givenInformation": [
+    "An AI tool built the dose app and also wrote 78 tests.",
+    "Each test compares a calculated dose with an expected dose.",
+    "All 78 tests pass.",
+    "The reviewer is a doctor with one day."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "A test accepts a wrong dose when its expected dose is wrong too. Only a comparison of the expected doses with an independent source, the guideline, shows that.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The AI tool can put the same wrong rule into the app and into the expected doses.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A doctor can work out 78 doses in one day.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A medical guideline gives the correct doses.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The wrong doses are those that no test covers.", "answer": "A", "removedByText": true, "resolvedBy": "The question asks for doses that \"these 78 tests accept\", so the tests did compare them." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Code that never runs in a test can hold a wrong formula, and coverage shows where to look.", "assumptions": ["The wrong doses come from code without a test"], "contradictsScenario": true, "standing": "wrong", "reason": "Coverage shows code that the tests skip. It does not show a wrong dose that a test accepted.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A doctor has a sense for normal doses and can notice an odd one quickly.", "assumptions": ["Wrong doses look strange"], "contradictsScenario": false, "standing": "wrong", "reason": "A dose can be wrong and still look plausible, and typical patients do not reach the unusual cases. An exact calculation is stronger.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The guideline does not depend on the AI tool, so each difference reveals a wrong expected dose.", "assumptions": ["The guideline covers the 78 cases"], "contradictsScenario": false, "standing": "defensible", "reason": "It checks exactly the values that the tests accept, against an independent source, within the available day.", "resolvedBy": "" },
+    { "answer": "D", "argument": "More tests cover more inputs and can expose a fault that the first set missed.", "assumptions": ["The tool does not repeat its error"], "contradictsScenario": false, "standing": "wrong", "reason": "The new expected doses come from the same source, so they can hold the same error.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

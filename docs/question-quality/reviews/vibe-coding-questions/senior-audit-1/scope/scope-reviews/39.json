@@ -1,0 +1,100 @@
+{
+  "questionKey": "pCKxw7Mn1OpH",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Vibe coding as 101 practitioner sources describe it.",
+      "inEvidence": "\"A 2025 grey literature review of 101 practitioner sources\".",
+      "standing": "match",
+      "explanation": "The setup names the same review and the same sources.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The check of output from vibe coding.",
+      "inEvidence": "How vibe coders verify what they build.",
+      "standing": "match",
+      "explanation": "The situation is the studied one, with no added event.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Who took over the checks.",
+      "inEvidence": "\"checks are delegated back to the AI\".",
+      "standing": "match",
+      "explanation": "Delegation of the checks is a behavior that the claim reports.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The checks went from the person to the AI.",
+      "inEvidence": "Checks go \"back to the AI\".",
+      "standing": "match",
+      "explanation": "The handover has the same giver and the same receiver.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question does not say that checks were also skipped or done by a run of the app.",
+      "inEvidence": "Vibe coders \"mostly verify by running the app\", and quality assurance is \"often skipped\".",
+      "standing": "match",
+      "explanation": "The question asks only who took over the checks. The other habits do not change that answer, and no wrong answer names one of them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The AI \"often\" took over.",
+      "inEvidence": "\"often skipped, outputs are kept unmodified, or checks are delegated back to the AI\", at moderate grade.",
+      "standing": "match",
+      "explanation": "The natural reading applies \"often\" to the full list. The claim gives no separate rate for delegation, and the question gives none.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"grey literature review of 101 practitioner sources\", \"think-aloud study with students\", \"hackathon observing limited engagement\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Reports who did the checks.",
+      "inEvidence": "Describes a practice.",
+      "severity": "none",
+      "explanation": "Neither text gives a reason for the practice or an effect of it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A pattern across the reviewed sources.",
+      "inEvidence": "A pattern among vibe coders.",
+      "severity": "none",
+      "explanation": "The question makes no statement about one builder or one team.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"often took over\"",
+      "inEvidence": "\"often\" at the start of a list that includes delegation to the AI.",
+      "severity": "none",
+      "explanation": "\"Often\" leaves room for the cases with another check or with no check.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is described.",
+      "inEvidence": "No scores across tasks are used.",
+      "severity": "none",
+      "explanation": "The question is about a work habit and not about the cause of a fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Limited to vibe coding in one review of practitioner sources.",
+      "inEvidence": "The practitioner review holds this subject. The students are in a separate study.",
+      "severity": "none",
+      "explanation": "The question does not extend the habit to software development in general.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "questionKey": "YDUnKgOu7ufT",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "AI-generated services that passed their tests ran under load for two days. How did their memory use change in that time?",
+  "inferredObjective": "The player knows that functional tests do not reveal slow leaks, and that a long load test does.",
+  "givenInformation": ["The apps passed functional tests.", "The load was sustained.", "The run was about 48 hours."],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "A long soak test exists to find slow resource leaks that short functional tests miss. Steady growth is the typical fault that it shows.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The long run was reported because it revealed a fault that the functional tests missed.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A supervisor that restarts workers on a schedule returns memory to its base level each hour.", "assumptions": ["A scheduled restart was configured."], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup mentions no restart schedule.", "resolvedBy": "" },
+    { "answer": "B", "argument": "After the start, caches settle and the runtime returns unused memory to the system.", "assumptions": ["Startup use was higher than use under load."], "contradictsScenario": false, "standing": "wrong", "reason": "Sustained load normally keeps or raises memory use.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The services passed their tests, and a garbage-collected runtime with stateless handlers reaches a plateau.", "assumptions": ["The generated code releases each resource."], "contradictsScenario": false, "standing": "wrong", "reason": "Functional tests say nothing about resource release, and the contrast in the setup points to a fault that appears with time.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Unbounded caches, listeners and unclosed connections add a little memory with each request, and two days of load make the trend visible.", "assumptions": ["The generated code has such a leak."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the known result of a slow leak and the reason to run a soak test.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "\"It reset hourly\" and \"It shrank\" have no cause in the setup, and a person who knows services drops both at once. Only \"It held flat\" competes.", "recommendation": "Replace A and B with patterns that a service under load can show, such as a rise at the start and then a plateau, or a rise that follows traffic." }
+  ],
+  "verdict": "reword"
+}

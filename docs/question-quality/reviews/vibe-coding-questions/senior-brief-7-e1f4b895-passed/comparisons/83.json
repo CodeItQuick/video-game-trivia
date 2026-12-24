@@ -1,0 +1,7 @@
+{
+  "questionKey": "eK1AMv3B2Pq+",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask how self-ratings of quality divide the reviews between non-coders and professionals, and whether that filter reaches the right builders. The reviewer expected a different direction and picked a wrong answer, but the concept and the task are the same. The question asks for the result of a stated rule, so prediction fits. The finding is a direction and not a number, and the manager's choice of a review rule depends on it, so it is not trivia.",
+  "flags": []
+}

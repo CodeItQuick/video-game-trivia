@@ -1,0 +1,52 @@
+{
+  "questionKey": "NFyPD20zdVH9",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A generated arcade game seems to run. With one short check left, which check looks at the place where generated games often fail?",
+  "inferredObjective": "The player knows that generated games often look complete while their rules, such as the end of the game, do not work.",
+  "givenInformation": [
+    "An agent made a small arcade game from a written description.",
+    "The game starts, the figure moves and no error message appears.",
+    "There is time for one short check before the customer sees the game."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Start, movement and the absence of errors do not show that the rules work. A round to its end tests collisions, score and the win or lose condition, which are often incomplete in generated games.",
+  "confidence": 0.86,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Rules and end conditions fail silently in generated games more often than display or input does.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The \"known weak part\" is the game logic and not the reset of state at a new start.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement of the kind of defect that the check must find, for example rules of the game that do not work." }
+  ],
+  "otherReadings": [
+    { "reading": "The known weak part is state that a new start does not reset, such as an old score or a second game loop that doubles the speed.", "answer": "C", "removedByText": false, "resolvedBy": "The question names the kind of defect or the criterion for the check." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The end of a round exercises most rules in one short run, and a missing end condition gives no error message.", "assumptions": ["A round is short"], "contradictsScenario": false, "standing": "defensible", "reason": "It covers the core behavior that the observations in the setup leave open, and the customer will see it at once.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Generated layouts often have fixed sizes and break when the window changes.", "assumptions": ["The customer changes the window during play"], "contradictsScenario": false, "standing": "wrong", "reason": "A layout fault at a new size matters less than rules that do not work, and few players change the window in a round.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Generated games often leave timers and variables alive at a restart, so the second round is faster or starts with an old score.", "assumptions": ["The start happens inside the running program and not through a new launch"], "contradictsScenario": false, "standing": "edge-case", "reason": "The fault is real, but a fresh launch does not show it, and the check says nothing about the rules within a round.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Simple key handlers lose input when a player moves and shoots together.", "assumptions": ["The game needs two keys at the same time"], "contradictsScenario": false, "standing": "wrong", "reason": "Movement already works, and the description does not say that the game needs combined keys.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [
+    "until the player must win or lose"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The question refers to \"a known weak part of generated games\" but does not say what kind of weakness or who found it. State that survives a restart is also a familiar fault of such games, so a player with experience can defend C.",
+      "recommendation": "Name the aim of the check, for example to find out if the rules of the game work, or change answer C to a check that finds no common fault."
+    },
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The phrase \"until the player must win or lose\" needs a second read. \"Must\" can mean that the player is forced to an end, or that the rules say that the round ends at this point.",
+      "recommendation": "Say that the tester plays to the point where the round has to end by the rules."
+    }
+  ],
+  "verdict": "reword"
+}

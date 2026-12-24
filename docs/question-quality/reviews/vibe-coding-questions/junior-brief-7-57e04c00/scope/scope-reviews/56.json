@@ -1,0 +1,100 @@
+{
+  "questionKey": "VkJp9U0IOo7K",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An automated evaluator that clicks through generated web apps",
+      "inEvidence": "Evaluators of generated apps in two end-to-end web application benchmarks",
+      "standing": "match",
+      "explanation": "The evaluator and the web apps are the objects that the benchmarks compared.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The evaluator marks each step as \"works\" or \"fails\", and the team did not check it yet",
+      "inEvidence": "\"pairwise step-level agreement between evaluators\"",
+      "standing": "match",
+      "explanation": "Verdicts for each step are the unit in both. The team that wants to rely on the number is an application of the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Correct verdicts, checked by comparison with experts",
+      "inEvidence": "Agreement of an evaluator with human experts",
+      "standing": "match",
+      "explanation": "The claim uses agreement with human experts as the reference for an evaluator, and the answer uses the same reference.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Expert verdicts test the evaluator, and a second evaluator is a weaker reference",
+      "inEvidence": "Evaluators agreed with each other in 31.8 to 93.6 percent of cases, and one reached 99 percent with experts",
+      "standing": "match",
+      "explanation": "The wide spread between evaluators shows why another automated evaluator does not settle the matter.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Generated web apps only",
+      "inEvidence": "Two 2026 web application benchmarks with frontier models",
+      "standing": "match",
+      "explanation": "The setup stays with web apps and does not extend the check to another kind of software.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Which comparison \"best shows\" if the verdicts are correct",
+      "inEvidence": "Moderate grade, with expert agreement as the strongest reference named",
+      "standing": "match",
+      "explanation": "The wording ranks the options and does not call the experts perfect.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Two 2026 end-to-end web application benchmarks with frontier models\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No causal statement",
+      "inEvidence": "Agreement rates",
+      "severity": "none",
+      "explanation": "The player selects a method of validation, and nothing is said to produce an effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The evaluator of one team needs a check",
+      "inEvidence": "Agreement differs much from evaluator to evaluator",
+      "severity": "none",
+      "explanation": "The question leaves open if this evaluator is good or bad, which is what a wide range supports.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No statement that evaluators are usually wrong",
+      "inEvidence": "A range of agreement rates",
+      "severity": "none",
+      "explanation": "The 95 percent in the setup is a number to verify and not a frequency that the player learns.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task is explained",
+      "inEvidence": "Differences between evaluators across benchmark steps",
+      "severity": "none",
+      "explanation": "The question is about validation before use, so it does not explain one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed evaluator in a software team",
+      "inEvidence": "Several evaluators on two benchmarks",
+      "severity": "none",
+      "explanation": "The advice to compare with experts does not carry a score of one tool over to another tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

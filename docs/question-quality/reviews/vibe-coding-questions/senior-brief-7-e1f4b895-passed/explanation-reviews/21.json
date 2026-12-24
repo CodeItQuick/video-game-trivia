@@ -1,0 +1,15 @@
+{
+  "explanationKey": "+Z9TM7IS3l24",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A program that skips the last number does not do what its prompt asked\" puts the fault in the code, which fits a group that edited the code.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The skipped last number and \"the other three cases\" match the displayed programs. The 2,636 sessions belong to a named 2026 study and not to the course in the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why this program leads to a code edit: \"the prompt is good, and the fault is in the code\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The program that prints the sum \"does what the prompt said, and the prompt describes a different task\". The text also meets the objection that one short edit repairs it: \"the size of the repair does not separate them\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The analysis of the four programs comes first and has no study label. The study sentences use \"tended to\" and repeat the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year, the 917 introductory students and the course about prompts are stated. The injected bugs are not named, but this does not change how a player separates a code fault from a prompt fault.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player can expect that a direct edit works well when the prompt is right and the code is wrong: such students \"succeeded more often at the next attempt\". A fault from the prompt goes with a better prompt.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the task and the behavior of group 1, and each answer gives its prompt and its program. The explanation only compares them.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "questionKey": "LoHakYwO6ema",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Women and men who take part in a large hackathon",
+      "inEvidence": "Women and men \"in a large hackathon\"",
+      "standing": "match",
+      "explanation": "The event and the two compared groups are those of the 2025 study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Every participant gets the same generative AI tools",
+      "inEvidence": "Use of generative AI at the hackathon, with \"Models not named\"",
+      "standing": "match",
+      "explanation": "The evidence does not say if the access was equal. The setup adds this detail to show the hope of the organizer, and nothing in the claim ties the gap to access.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How much the participants say they used the tools for coding and for brainstorming",
+      "inEvidence": "\"Self-reported use, not build outcomes\"",
+      "standing": "match",
+      "explanation": "The question uses a survey about use, and the answer says \"report\". It makes no statement about what the women built.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Less use by women for coding, but not for brainstorming",
+      "inEvidence": "Women used it less for coding, with \"minimal or reversed gaps for brainstorming\"",
+      "standing": "match",
+      "explanation": "\"Not for brainstorming\" covers a minimal gap and also a reversed gap.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The scene stays a large hackathon with self-reports",
+      "inEvidence": "One hackathon, and a survey of Norwegian students in which men used chatbots for more kinds of task",
+      "standing": "match",
+      "explanation": "The student survey is about general chatbot use and gives no gap for brainstorming, so it does not support the answer that women use the tools less for both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which difference do you expect\"",
+      "inEvidence": "Moderate grade, a quantitative study of one event",
+      "standing": "match",
+      "explanation": "The player makes a forecast for a similar event, which is as far as one event can carry.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"A 2025 quantitative study of one of the largest hackathons, and a 2024 survey of 2,692 Norwegian students\" with \"self-reported use\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A difference between two groups in a survey",
+      "inEvidence": "A measured gap in use",
+      "severity": "none",
+      "explanation": "The question gives no reason for the gap and does not say that the tools produce it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"Women report less use\"",
+      "inEvidence": "A group difference between women and men",
+      "severity": "none",
+      "explanation": "The question asks for a \"difference between women and men\" in a survey, so the plural names the group result and not each woman.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The expected pattern at another hackathon",
+      "inEvidence": "The pattern at one of the largest hackathons",
+      "severity": "none",
+      "explanation": "The word \"expect\" asks for the most probable pattern and does not promise it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Tool use by participants",
+      "inEvidence": "Reported use for each type of task",
+      "severity": "none",
+      "explanation": "The question does not evaluate a model or a failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Generative AI tools at a large hackathon",
+      "inEvidence": "Generative AI at a large hackathon",
+      "severity": "none",
+      "explanation": "The finding is not moved to workplaces or to professional teams.",
+      "suggestedFix": ""
+    }
+  ]
+}

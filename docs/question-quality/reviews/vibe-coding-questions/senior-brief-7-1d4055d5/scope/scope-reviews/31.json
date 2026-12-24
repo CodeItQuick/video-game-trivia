@@ -1,0 +1,97 @@
+{
+  "questionKey": "e54sfRrNk5vz",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Non-coders and professional developers who vibe code small internal tools.",
+      "inEvidence": "Non-coders, novices and professional developers in a survey of 162 vibe coders, plus advanced and introductory students.",
+      "standing": "match",
+      "explanation": "The two groups of the setup are named in the claim. A company with internal tools is one case of them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each builder rates the quality of their own vibe-coded tool, and the averages are nearly equal.",
+      "inEvidence": "The groups \"perceive the quality of vibe-coded software similarly\".",
+      "standing": "match",
+      "explanation": "The nearly equal ratings of the setup are an instance of the similar perception in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The ability to find faults, measured apart from the rating of quality.",
+      "inEvidence": "The \"capacity to evaluate, debug and verify\" differs, apart from perceived quality.",
+      "standing": "match",
+      "explanation": "Faults found in the same faulty tool are a direct measure of the capacity to evaluate and verify. This is the measure that the claim separates from perception.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Equal ratings do not show that non-coders can work without a developer.",
+      "inEvidence": "Perception is similar, but capacity \"differs with experience\".",
+      "standing": "match",
+      "explanation": "The question implies that the capacity can differ behind equal ratings, which is the contrast in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The answer proposes a measurement and gives no size of a difference.",
+      "inEvidence": "One survey of 162 people, and a think-aloud study with students on Replit.",
+      "standing": "match",
+      "explanation": "The small samples limit how large a gap one can assume. The question assumes no gap and asks to measure it in the company.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which further measurement tests the conclusion of your manager?\"",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "A test can support or refute the manager, so the question does not state the result in advance.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"A 2026 survey of 162 vibe coders, and a 2025 think-aloud study\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No statement that missing experience causes missed faults.",
+      "inEvidence": "Capacity differs with experience, as an association.",
+      "severity": "none",
+      "explanation": "The question only asks what to measure in each group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The comparison is between \"the two groups\".",
+      "inEvidence": "Differences between groups.",
+      "severity": "none",
+      "explanation": "The question stays at group level and predicts nothing about one builder.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The outcome of the measurement stays open.",
+      "inEvidence": "A difference with experience, at moderate grade.",
+      "severity": "none",
+      "explanation": "The word \"tests\" leaves both results possible.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task or system is explained.",
+      "inEvidence": "The studies are a survey and a think-aloud study.",
+      "severity": "none",
+      "explanation": "There is no benchmark difference and no failure in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Employees of a company, with no tool named.",
+      "inEvidence": "The survey includes professional developers and non-coders. The students used Replit.",
+      "severity": "none",
+      "explanation": "The student result is only one part of the basis, and the question asks for a new measurement in the company instead of a transfer of the student result.",
+      "suggestedFix": ""
+    }
+  ]
+}

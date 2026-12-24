@@ -1,0 +1,15 @@
+{
+  "explanationKey": "QEea2Nft6YSn",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "Students who \"wrote brief prompts to ChatGPT and rarely refined them\" give about as little context as before.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of introductory students, debugging requests, the poor first answer and the designer, all of them displayed. The two studies are presented as research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It supports the prediction with observed behavior in a course log and a lab study, and adds that a poor answer does not teach these students to write a better request.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It covers a report of earlier attempts: this is one of the things that \"an experienced developer adds after a poor answer\", not a beginner.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The findings carry their year and sample. \"So do not expect\" and \"The designer must plan\" are phrased as the conclusions of the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives 52 students in 2023 and 20 students in 2025, and says that the studies cover \"students on course tasks, and not builders of whole apps\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives the designer a task: \"plan for messages that stay brief\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The first course, the message \"It does not work\" and the missed first answer are in the setup. The explanation adds only research and knowledge about beginners.", "suggestedFix": "" }
+  ]
+}

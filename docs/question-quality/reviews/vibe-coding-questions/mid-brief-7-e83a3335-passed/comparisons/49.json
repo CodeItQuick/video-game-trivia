@@ -1,0 +1,18 @@
+{
+  "questionKey": "1TvDXqbzhO0m",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate the authorship of committed code from the help that the agent gave. The question asks for a session where the two differ, so the text tests the written objective, and the written type fits a question on what a measure does not cover.",
+  "flags": [
+    {
+      "kind": "reading",
+      "explanation": "The setup says \"the person wrote all of it\", and each wrong answer says that the agent wrote something: \"The agent wrote the fix\", \"The agent wrote a first version\", \"The agent wrote the code\". A careful reader matches these words and never needs to think about how much the agent helped.",
+      "suggestedFix": "Change at least one wrong answer to a session where the person wrote all the committed code but the agent gave no help, so that the second condition, \"speaks against the colleague\", also decides."
+    },
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind review marks the question as answerable without knowledge. Only \"the person wrote the fix\" satisfies the definition of the 25 percent in the setup, so elimination alone gives the answer.",
+      "suggestedFix": "The same change of a wrong answer removes the elimination by one condition."
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "mlOK7Ri+2hon",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A blind colleague who programs with a screen reader.",
+      "inEvidence": "Developers with visual impairments, 16 screen reader programmers, and blind and low-vision professionals.",
+      "standing": "match",
+      "explanation": "The colleague belongs to the group that all three studies examined.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The colleague does tasks with an AI code assistant in a team test.",
+      "inEvidence": "Tasks with an AI coding assistant, and two weeks with GitHub Copilot.",
+      "standing": "match",
+      "explanation": "Programming tasks with an assistant were studied. The time record of the lead is an added detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Of four barriers, invented functions are the hardest to see in the minutes, and they stay in the code.",
+      "inEvidence": "The barriers exist, and these programmers are \"more exposed to hallucinations than sighted colleagues\".",
+      "standing": "wider",
+      "explanation": "The claim lists the barriers but does not compare their effect on task time. It also does not say that hallucinations stay in finished code. The missing fact is that interruptions, scattered output and repeated requests add minutes, while an unnoticed invention does not.",
+      "suggestedFix": "Add to the setup: \"Interruptions, searches and repeated requests all add minutes.\" The ranking then follows from the setup and not from the research."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The minutes fall while barriers remain.",
+      "inEvidence": "Programmers \"gain speed and access\" but \"meet new barriers\".",
+      "standing": "match",
+      "explanation": "Speed and barriers occur together in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One colleague and one assistant.",
+      "inEvidence": "Small studies, one of them with GitHub Copilot only.",
+      "standing": "match",
+      "explanation": "The sample size does not change which barriers a team must look for.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which barrier is the hardest to see\" in a given record.",
+      "inEvidence": "Moderate grade for the existence of the barriers.",
+      "standing": "match",
+      "explanation": "The question does not say that the colleague met each barrier, and it gives no rate.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2025 task study\", \"a two-week 2025 study of 16 screen reader programmers\" and \"39 interviews\". The text names no assigned conditions."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No effect of the assistant is predicted.",
+      "inEvidence": "Speed gains and barriers that the studies saw.",
+      "severity": "none",
+      "explanation": "The question asks what a measure hides and does not say what makes the minutes fall.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Types of barrier that one blind colleague can meet.",
+      "inEvidence": "Barriers of the group.",
+      "severity": "none",
+      "explanation": "The question does not state that this colleague accepted an invented function.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No frequency is stated for invented functions.",
+      "inEvidence": "Higher exposure to hallucinations.",
+      "severity": "none",
+      "explanation": "The answer describes a kind of barrier and does not say that it always occurs.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task is explained.",
+      "inEvidence": "No benchmark is in the claim.",
+      "severity": "none",
+      "explanation": "The subject is a blind spot of a time record, not the reason for a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A working programmer with an AI code assistant.",
+      "inEvidence": "Developers and software professionals with an AI coding assistant or GitHub Copilot.",
+      "severity": "none",
+      "explanation": "The studies include professionals and more than one setting, so the case is inside their reach.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "V0cE3rqj6p4b",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Sales staff who cannot program and who approve sales analyses from an AI tool",
+      "inEvidence": "People who cannot program, in a survey study of marketing and sales professionals who judged AI-generated code",
+      "standing": "match",
+      "explanation": "The staff are the studied group. The setup says \"analyses\" and not \"code\", but \"cannot program\" points to analyses that rest on code, and the advice to measure missed flaws does not depend on the difference.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Staff read a warning that the AI errs, and the tool shows its work in steps",
+      "inEvidence": "Business users warned that the AI errs, with step-by-step reformatting",
+      "standing": "match",
+      "explanation": "Both safeguards of the setup are the two safeguards that the claim names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "If serious flaws pass the check of the staff",
+      "inEvidence": "Users still missed critical flaws",
+      "standing": "match",
+      "explanation": "The share of planted flaws that the staff find measures missed flaws directly. A count of reports does not show what was missed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The trust in the check needs a test, because reports alone do not show that it works",
+      "inEvidence": "Non-programmers cannot reliably verify, and the safeguards helped only partly",
+      "standing": "match",
+      "explanation": "The question casts doubt on the check, and the claim gives the reason for that doubt.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The staff do find some flaws each week",
+      "inEvidence": "Step-by-step reformatting \"helped only partly\", in a survey study",
+      "standing": "match",
+      "explanation": "The setup leaves room for partial success, and the answer asks for a local measurement and not for a transfer of the survey result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"You want to know if serious flaws still pass\"",
+      "inEvidence": "Moderate grade: verification is not reliable",
+      "standing": "match",
+      "explanation": "The question keeps the result open and only selects the measurement.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "unknown",
+    "basis": "\"A 2025 survey study of marketing and sales professionals, with consistent results for beginners\" does not say if the researchers assigned the warning and the step-by-step format"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No effect of the warning or of the steps is stated",
+      "inEvidence": "Warned users still missed flaws, and reformatting helped partly",
+      "severity": "none",
+      "explanation": "The question names both safeguards as facts of the case and asks for a measurement.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The quality of this staff's check is unknown and must be tested",
+      "inEvidence": "A result about groups of professionals and beginners",
+      "severity": "none",
+      "explanation": "The question does not say that these staff members miss flaws. It tests them.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Serious flaws may or may not pass",
+      "inEvidence": "Users cannot \"reliably\" verify",
+      "severity": "none",
+      "explanation": "\"If serious flaws still pass\" states no certain failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No system failure is explained",
+      "inEvidence": "Data on people who verify AI output",
+      "severity": "none",
+      "explanation": "The question has no failed task that a study difference is used to explain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Sales staff at work with one AI tool",
+      "inEvidence": "Marketing and sales professionals, plus beginners",
+      "severity": "none",
+      "explanation": "The staff are business professionals as in the main study, so there is no transfer from students to another group.",
+      "suggestedFix": ""
+    }
+  ]
+}

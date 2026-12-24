@@ -1,0 +1,15 @@
+{
+  "explanationKey": "5u85YwJm4XEQ",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"an empty function fits as well as a complete one\" says that the build accepts the save button with a function that does nothing.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Kotlin, the button that must save, the undefined function, the wrong type and the absent library all match displayed words. The OpenHarmony and Android numbers are given as benchmark results, not as facts about this app.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says what a build examines and what it cannot see: \"The build cannot know that the button must save something.\"", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expected the missing library to appear only at run time learns that \"an absent library\" is one of the faults that \"stop the build\" in Kotlin.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The compiler facts carry no study. Each percentage has its benchmark year and platform and equals the evidence, and the advice \"use each function of the app on a device\" is visibly the conclusion of the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The years, the eight and the 12 models, the 101 apps and the platforms are stated. The agent configurations of the third benchmark are not used, so their limit is not needed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns that a clean build is not proof of behavior, and what to do next: \"use each function of the app on a device after the build.\"", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the language and the build without errors, and the answer needs nothing more. The rest is knowledge of compilers.", "suggestedFix": "" }
+  ]
+}

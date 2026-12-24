@@ -1,0 +1,85 @@
+{
+  "questionKey": "JnlfwICRfx9r",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "When experienced developers worked with coding agents under observation, who made the main design decisions?",
+  "inferredObjective": "The player knows that experienced developers keep control of the design and give agents bounded work.",
+  "givenInformation": [
+    "The observed people were experienced professional developers.",
+    "They used coding agents in their daily work.",
+    "The observation was in 2025."
+  ],
+  "explanationOnly": [
+    "The year of the study"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Experienced developers usually decide the structure and use the agent to implement it. The setup also describes only the developers and the agents, and it stresses the experience of the developers.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Experienced developers keep design decisions when they delegate code to an agent.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Design work means software design, not visual design.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Agents can propose a plan and an architecture before they write code, and a busy developer can simply accept it.",
+      "assumptions": ["The developers accepted the plans of the agents without large changes."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Experienced professionals are responsible for the system and usually direct the plan themselves.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Project managers set scope and priorities, which influence the design.",
+      "assumptions": ["Managers were present in the sessions."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The sessions observed developers, and scope is not software design.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Some companies buy architecture work from external specialists.",
+      "assumptions": ["The observed teams had consultants."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup mentions no consultants, and daily development does not usually include them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The developers know the system and its limits, so they decide the design and check what the agent makes.",
+      "assumptions": [],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It fits the experience that the setup stresses and the normal division of work with an agent.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Project managers\" and \"Outside consultants\" are not in the observed sessions, so a reader drops them at once. The question becomes a choice between \"The agents\" and \"The developers\".",
+      "recommendation": "Make all answers different divisions of the design work between developer and agent, for example the agent proposes and the developer only accepts."
+    }
+  ],
+  "verdict": "reword"
+}

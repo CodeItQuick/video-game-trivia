@@ -1,0 +1,93 @@
+{
+  "questionKey": "xrfBx04wAGHS",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two 2025 evaluations checked whether a request for accessibility in a prompt gives accessible websites. The question asks which standard they used to measure that.",
+  "inferredObjective": "The player recognizes WCAG as the accessibility standard for the web. The effect of the prompt is not tested.",
+  "givenInformation": [
+    "There were two evaluations in 2025.",
+    "They tested the effect of an accessibility request in the prompt.",
+    "The output was generated sites.",
+    "Both used the same standard."
+  ],
+  "explanationOnly": [
+    "The number of evaluations and their year are not necessary to recognize the standard."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "WCAG is the standard for web accessibility. The other three cover security risks, quality management and payment card data.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "WCAG is the web accessibility standard, and the other three names cover other subjects.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Both evaluations used version 2.1 and not 2.2.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "The names of the two evaluations. The answer stays the same because no other version is an option."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "An accessibility test of a website needs accessibility criteria, and WCAG supplies them.",
+      "assumptions": ["The evaluations used a recognized accessibility standard."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only accessibility standard among the four answers.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Evaluations of generated sites often check for common web weaknesses, and OWASP Top 10 is the known list.",
+      "assumptions": ["The evaluations also measured security."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "OWASP Top 10 lists security risks. The setup says that the tests were about accessibility.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "ISO 9001 is a general quality standard, and accessibility is a part of quality.",
+      "assumptions": ["A process standard can score a website."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "ISO 9001 certifies the management system of an organization. It has no criteria for a web page.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Generated sites can include payment pages, for which PCI DSS applies.",
+      "assumptions": ["The evaluations covered card payments."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "PCI DSS protects card data and says nothing about accessible pages.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'OWASP Top 10', 'ISO 9001' and 'PCI DSS 4.0' belong to other subjects. A person who knows any of these names removes them at once, so no wrong answer competes.",
+      "recommendation": "Use only accessibility references as answers, such as Section 508, EN 301 549 and the ARIA specification."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "'Which standard did both evaluations test against?' asks for a detail of two studies. With plausible answers, the player must memorize that detail. The useful point, whether the request in the prompt works, is not asked.",
+      "recommendation": "Replace the question with one about what the request in the prompt changes, and which check the team still needs."
+    }
+  ],
+  "verdict": "replace"
+}

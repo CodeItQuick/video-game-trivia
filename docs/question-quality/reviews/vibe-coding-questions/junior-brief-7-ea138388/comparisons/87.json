@@ -1,0 +1,7 @@
+{
+  "questionKey": "ffgTzO5UJS4X",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to recognize a note that lives in one browser only, on a site that looks as if it saves to an account. The answers are causes of a symptom, so diagnosis fits. The player must know that a page can keep data in the browser after a reload, and the text does not say it.",
+  "flags": []
+}

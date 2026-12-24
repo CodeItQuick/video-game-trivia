@@ -1,0 +1,93 @@
+{
+  "questionKey": "2m2oC6WlTOWy",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "One testing agent files 90 reports and the other 20 on the same app. Which number shows whether the first agent really finds more bugs?",
+  "inferredObjective": "The player knows that a report of an AI tester is a claim, and that only confirmed reports count as bugs.",
+  "givenInformation": [
+    "Both agents tested the same generated web app.",
+    "Agent A filed 90 reports, and agent B filed 20.",
+    "No two reports describe the same fault.",
+    "The reason of the colleague is that agent A finds more bugs."
+  ],
+  "explanationOnly": [
+    "AI testing agents often file false reports."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The reason is a claim about the number of real bugs. A report that a person cannot reproduce is not yet a bug, so the confirmed count of each agent decides.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "An AI testing agent can report faults that do not exist.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Duplicate reports do not explain the difference.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Each report describes a real and different fault, so agent A already finds more bugs and only the weight of the bugs is open.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The question asks for a count that is necessary before you accept the reason, so the number of real bugs is still open."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It turns two counts of claims into two counts of confirmed bugs, which is exactly what the colleague asserts.",
+      "assumptions": ["A person can try each report."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Only this count can confirm or refute that agent A finds more bugs.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A fault that two independent agents find is probably real.",
+      "assumptions": ["Agreement stands for truth."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The shared count is the same for both agents, so it cannot show which one finds more. The setup also says that the faults differ.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A few severe bugs matter more to a buyer than many small ones.",
+      "assumptions": ["The label of the agent is reliable."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The agent gives the label itself, so a false report can be marked as severe. The reason is also about number and not about severity.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "More opened pages explain why one agent finds more, and coverage is a measure of test quality.",
+      "assumptions": ["Coverage leads to real bugs."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Coverage shows where the agent looked. It does not show whether its reports are true.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["Each report describes a different fault"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The sentence \"Each report describes a different fault\" is there to exclude duplicates, but it can sound as if each fault is real. It also makes answer B empty, because no fault can then appear in the reports of both agents.",
+      "recommendation": "Write that no agent files the same report two times."
+    }
+  ],
+  "verdict": "keep"
+}

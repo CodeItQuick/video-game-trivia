@@ -1,0 +1,15 @@
+{
+  "explanationKey": "Brwiin8x+bGU",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A button that calls no code sends no request and throws no exception, so the server has nothing to record\" supports the sort button. No sentence says that a different fault leaves the log empty.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The button, the missing route, the expired key and the missing column are the four displayed faults, and all are named by content. The audit numbers are presented as research, not as part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: the log holds exceptions and failed requests, and the dead button produces neither.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who thinks that the mail fault stays hidden reads that \"a missing route and an expired key each give a failed request\", which the setup says is logged.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The 90.1 percent and the four-app result are tied to \"2026 audits\" and \"a separate 2026 study\", and both match the claim. The advice comes after them in a sentence that starts with \"So\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year of both sources and the small size of the second one, \"four apps from three vibe coding systems\". The omitted joint scores and the script study do not change how a player uses the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Use the controls and compare the result with the request, also when the log is empty\" tells the player what to do with a clean log.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the log records \"each exception and each request that fails\". The explanation adds only knowledge of how each fault behaves.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "wxbgrILxqCVj",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives concern a general benchmark leader that loses in a specialized framework, and what the loss means. The inferred objective states the lesson more fully. The player judges a claim about shown trials, so evidence-interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The colleague says that the trials \"must contain a mistake\", which is an overclaim, and the cautious key \"does not reliably reach specialized frameworks\" fits the two wins and two losses in the setup.",
+      "suggestedFix": "Give the colleague a moderate claim, such as that a mistake is the most likely cause, so that the strong wording does not reveal that the claim is weak."
+    }
+  ]
+}

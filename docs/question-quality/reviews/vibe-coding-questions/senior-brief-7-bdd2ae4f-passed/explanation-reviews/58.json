@@ -1,0 +1,15 @@
+{
+  "explanationKey": "L7JSHKMNBYHx",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It ends with \"Plan the same time, and measure it in the second class\", and it rejects both less time and more time.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats the displayed swap of compiler messages for GPT-4 explanations, and the displayed reasons: a clearer cause, fewer attempts and longer text. The 106 students and the six tasks are given as study facts.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a reason for the same time: the same swap \"gave faster repairs in only one of six tasks\", so a clearer error does not reliably shorten a repair. It does not repeat the setup fact that most time went to the choice of a change, but the marked answer already states that link.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expects that plain words save time reads that the explanation \"makes an error feel clearer\" without a reliable gain in speed, and that \"This is true for a clearer cause\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The two results are tied to \"a 2024 study\" and \"a 2026 study\", and they match the evidence. \"So a plan for less time counts on a gain that these studies do not support\" is visibly a conclusion, and \"not reliably\" leaves room for the one task with a gain.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives both years, both sample sizes, the student population and the model GPT-4. The crowdsourced origin of the second sample does not change the plan.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to keep the time plan and to \"measure it in the second class\" before a cut.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the level of the class, the programs, the swap and the fact that no change is suggested. The explanation adds only study results.", "suggestedFix": "" }
+  ]
+}

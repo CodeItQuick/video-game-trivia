@@ -1,0 +1,9 @@
+{
+  "questionKey": "eWfY3srdMEX7",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives read a short edit after a complete prompt as a sound decision in work with an AI model, and not as a failure of the prompt. Diagnosis is also a possible type, because the player explains a behavior, but evidence-interpretation fits too: the setup shows the prompts, the edits and the test results, and the player says what they mean.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The blind reviewer marked the question as answerable without knowledge. \"Send prompts that state each requirement\" removes the answer about weak prompts, and \"change one or two lines by hand\" removes the answers about distrust and replacement. The key is also the only answer that speaks well of the students, beside \"weakness\", \"old habit\" and \"too hard\".", "suggestedFix": "Give one or two wrong answers a favorable reading of the students too, so that the tone does not show the key." }
+  ]
+}

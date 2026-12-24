@@ -1,0 +1,15 @@
+{
+  "explanationKey": "ZyV4E7NmH0TF",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The best mixed groups had people who instructed and an AI that evaluated\" is exactly the marked division.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats the reversed division, the exchange and the start by the player. \"Half of the instructions\" and \"nine of ten\" follow from the ten rounds in the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives an observed ground for the division: instructions from an AI \"often led to a collapse of the performance\", and human instructions did better.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It names the attraction, \"to keep the judgment and to let the AI write the prompts\", and says that this \"gives away the job where people helped most\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The first three sentences report the experiments within the evidence. The arithmetic about the other divisions is clearly the application by the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says that the results are \"from one set of experiments\" and tells the player to compare with their own model, which also covers the unnamed models.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to keep the instructions and to delegate the evaluation when there is time for only one of them.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The two jobs, the ten rounds, the shared picture and the limit of one job are stated before the question.", "suggestedFix": "" }
+  ]
+}

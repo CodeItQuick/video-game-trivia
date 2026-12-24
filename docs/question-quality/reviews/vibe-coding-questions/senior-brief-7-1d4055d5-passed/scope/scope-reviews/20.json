@@ -1,0 +1,100 @@
+{
+  "questionKey": "C16EtqBy8gCP",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two AI agents that test a web app that an AI model built.",
+      "inEvidence": "Evaluators of generated apps in two end-to-end web application benchmarks.",
+      "standing": "match",
+      "explanation": "The agents have the role of the evaluators, and the app is a generated web application.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Both agents mark the same 200 steps, and 188 marks are equal.",
+      "inEvidence": "\"Pairwise step-level agreement between evaluators\" from 31.8 to 93.6 percent.",
+      "standing": "match",
+      "explanation": "The setup is one pair with step-level agreement of 94 percent, near the top of the measured range.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Equal marks do not limit the number of wrong marks, because both agents can accept the same broken steps.",
+      "inEvidence": "Agreement between evaluators and agreement with human experts are two measures, and only a purpose-built evaluator reached 99 percent on the second.",
+      "standing": "match",
+      "explanation": "The question depends on the difference between agreement and correctness, which the claim keeps apart. The claim does not report how often two evaluators share an error, but the answer needs only a possible case and gives no rate.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "High agreement between two agents does not prove that their marks are right.",
+      "inEvidence": "The verdict \"depends on who checks\", and most evaluators did not reach the 99 percent with experts.",
+      "standing": "match",
+      "explanation": "Both warn against trust in the verdict of an evaluator without a comparison with the truth.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The conclusion is about \"this run\" only.",
+      "inEvidence": "Two 2026 benchmarks with frontier models.",
+      "standing": "match",
+      "explanation": "A counterexample for one run does not depend on the year or the models, so the limits do not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The case \"shows that the conclusion is false\".",
+      "inEvidence": "Moderate grade for the measured agreement ranges.",
+      "standing": "match",
+      "explanation": "The certainty comes from the numbers in the setup: 20 shared wrong marks are more than 12. It is not certainty about how evaluators behave.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Two 2026 end-to-end web application benchmarks with frontier models\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question asks for a counterexample and names no cause.",
+      "inEvidence": "Measured agreement between evaluators.",
+      "severity": "none",
+      "explanation": "No text says that one thing leads to another.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A hypothetical case for one pair of agents.",
+      "inEvidence": "Ranges across pairs of evaluators.",
+      "severity": "none",
+      "explanation": "\"Which case shows\" introduces a possible case and does not claim that this pair made the errors.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Shared errors are possible.",
+      "inEvidence": "No rate of shared errors is given.",
+      "severity": "none",
+      "explanation": "The question never says that shared errors are frequent, so the missing rate is not hidden from the player.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question tests a conclusion and does not explain a failed task.",
+      "inEvidence": "Benchmark agreement values.",
+      "severity": "none",
+      "explanation": "No benchmark number serves as the reason for a fault in the app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Two unnamed agents on one app.",
+      "inEvidence": "Several evaluators in two benchmarks.",
+      "severity": "none",
+      "explanation": "The lesson about equal marks is valid for each pair of evaluators, and the question makes no statement about the quality of all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "E5YHAR/7QvPH",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective predicts an almost unchanged share of working apps after selection by build success. The reviewer names the mechanism behind that prediction: a build does not see wrong behavior, so more attempts do not help. The question asks for the result of a stated change, so the type prediction fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says \"Almost every app builds, but only about half of the apps complete the described task\", so a player can deduce that the first version that builds is nearly always the first version, without knowledge of what a build checks.",
+      "suggestedFix": "Remove \"Almost every app builds\" from the setup and keep the share of apps that complete the task, so that the player must know how little a build filters."
+    }
+  ]
+}

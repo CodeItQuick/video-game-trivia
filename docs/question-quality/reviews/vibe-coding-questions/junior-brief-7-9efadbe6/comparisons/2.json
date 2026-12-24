@@ -1,0 +1,9 @@
+{
+  "questionKey": "K8loKWDBK/Ct",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both statements say that a check of the running app cannot show wrong stored data. The written objective goes from the missed fault to the check, and the inferred one states the lesson from it. The question text asks for that cause, and the answers are four causes, so diagnosis fits.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The setup says \"Each page shows the correct price with tax\" and \"The database stores each order without the tax\". The answer \"only saw its pages\" names the one place that the setup calls correct, so elimination gives the answer without experience of how such apps are checked.", "suggestedFix": "Replace the answer about a few database orders, which \"from the first order\" rules out at once, with a check that a junior person trusts and that also misses stored values." }
+  ]
+}

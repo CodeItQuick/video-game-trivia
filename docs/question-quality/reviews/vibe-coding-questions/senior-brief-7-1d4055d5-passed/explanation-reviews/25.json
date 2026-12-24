@@ -1,0 +1,15 @@
+{
+  "explanationKey": "QDUL5NCOG1p4",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So plan for a group that mostly cannot do the change alone\" is the expectation behind the helper.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats free AI writing, a change without the AI, knowledge of structure and logic, and the cleanup, which are all displayed. Cursor and the explaining group belong to the reported experiment.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the 77 percent failure rate and the cause: the builders \"asked for the app and did not write it\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A syntax guide assumes that the builders know the logic. The explanation says that they \"do not have to know its structure or its logic\", so the gap is larger than commands.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The experiment is introduced as one 2026 experiment, and the advice follows with \"So plan for\". The percentages match the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It states 78 learners, the year, the tool and a \"short maintenance task\", which matches the one-function change here.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns that a working app \"does not show that its builder can change it without the AI\" and must plan help.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the AI wrote the code freely, that the apps pass the tests and that the room has no AI access.", "suggestedFix": "" }
+  ]
+}

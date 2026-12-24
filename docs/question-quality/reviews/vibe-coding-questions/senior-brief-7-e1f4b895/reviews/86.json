@@ -1,0 +1,95 @@
+{
+  "questionKey": "kXwBFbMelCtc",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An agent succeeds with a large program from a full standard and fails on business rules in a smaller program from meeting notes. What caused the wrong prices and deadlines?",
+  "inferredObjective": "The player diagnoses an incomplete specification as the cause of wrong behavior and does not blame program size, time or crashes.",
+  "givenInformation": [
+    "The file reader has 8,000 lines, comes from a published standard and passes almost all independent tests.",
+    "The booking tool has 3,000 lines and comes from notes of two meetings.",
+    "Both jobs end well before the time limit.",
+    "The booking tool runs without errors.",
+    "In 40 percent of the test bookings it uses a price or a deadline that the company does not use."
+  ],
+  "explanationOnly": [
+    "The study that compares specified and underspecified tasks"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The input is the important difference between the jobs. Meeting notes seldom contain every price and deadline rule, and an agent tends to invent a plausible rule without a question to the user.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The notes of two meetings leave out some price and deadline rules.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The agent does not ask about a missing rule and selects one itself.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The tool works technically, but it follows rules that are foreign to the company. That is the trace of an agent that had to guess.",
+      "assumptions": [
+        "The notes are incomplete"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains why the rules are wrong while the program runs, and why the job with a full standard went well.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The agent finished early, so it possibly declared success while mistakes remained.",
+      "assumptions": [
+        "The agent had a signal that a rule was wrong"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The tool runs without errors, so the agent saw nothing to repair. More time does not reveal an unknown company rule.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A model that saw few booking systems can have a weak idea of how prices and deadlines work.",
+      "assumptions": [
+        "Booking software is rare in the training data"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Booking software is common, and training on other tools does not supply the private rules of this company.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Agents can lose consistency in long work, and rules in different modules can then disagree.",
+      "assumptions": [
+        "3,000 lines are too many for this agent"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The same agent handled 8,000 lines with almost no failures.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "Agreement with the facts on size, time, errors and source of the two jobs",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

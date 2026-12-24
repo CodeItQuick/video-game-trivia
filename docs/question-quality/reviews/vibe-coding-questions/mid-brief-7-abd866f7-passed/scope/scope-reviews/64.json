@@ -1,0 +1,100 @@
+{
+  "questionKey": "dwmhgaKBLMXq",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Ten professional web developers, each with a website that an AI model built.",
+      "inEvidence": "\"the LLM-built sites of 20 professional developers in 2026\" and the ChatGPT-built sites of 88 developers.",
+      "standing": "match",
+      "explanation": "The boundary names professional developers and LLM-built sites, which is the group in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The developers work alone with their own prompts, and one check runs on all the sites.",
+      "inEvidence": "\"Websites built from prompts\" by separate developers, checked for violations.",
+      "standing": "match",
+      "explanation": "Separate prompts by separate developers are the normal reading of the studied sites. The setup adds detail and does not change the situation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Accessibility faults that are similar from site to site.",
+      "inEvidence": "\"consistent structural failures\" on the professional sites, and violations on 84 percent of the ChatGPT-built sites.",
+      "standing": "match",
+      "explanation": "\"Similar faults\" restates \"consistent\", and \"most developers\" agrees with \"mostly ship with accessibility failures\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Faults are shared and do not depend on the developer.",
+      "inEvidence": "Failures were consistent across the sites of the professionals.",
+      "standing": "match",
+      "explanation": "The claim gives a shared pattern and names no effect of experience or site size.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"An AI model\", with no year.",
+      "inEvidence": "GPT-3.5 in 2024, design tools in 2025, and professional sites in 2026.",
+      "standing": "match",
+      "explanation": "The 2026 study covers recent models with professionals, so the old GPT-3.5 result is not the only support.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which result do you expect\", with an answer about \"most developers\".",
+      "inEvidence": "Moderate grade, with several studies that agree.",
+      "standing": "match",
+      "explanation": "An expectation about most of the sites fits a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"84 percent of ChatGPT-built sites from 88 developers had violations\" and \"three generative website builders tested with a screen reader\": the researchers checked built sites"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question predicts a pattern of faults and gives no reason for it.",
+      "inEvidence": "Measured violations on sites built from prompts.",
+      "severity": "none",
+      "explanation": "The text does not say that the AI model causes the faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The answer is about most of ten websites.",
+      "inEvidence": "Rates and consistent failures across groups of sites.",
+      "severity": "none",
+      "explanation": "The question stays at the level of the group and asks what to expect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"most developers\" and \"do you expect\".",
+      "inEvidence": "84 percent of sites had violations in one study.",
+      "severity": "none",
+      "explanation": "\"Most\" leaves room for sites without the faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No single failed site is explained.",
+      "inEvidence": "Failure patterns across many sites.",
+      "severity": "none",
+      "explanation": "The question predicts results and does not look for the reason of one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Professional developers at an agency with one unnamed AI model.",
+      "inEvidence": "20 professional developers, 88 further developers, and several design tools and builders.",
+      "severity": "none",
+      "explanation": "The evidence includes professionals and more than one tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

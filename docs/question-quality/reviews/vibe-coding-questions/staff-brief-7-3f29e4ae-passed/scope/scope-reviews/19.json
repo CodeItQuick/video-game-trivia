@@ -1,0 +1,100 @@
+{
+  "questionKey": "mlfQTRm5OR7h",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI testing agent that checks a generated web shop.",
+      "inEvidence": "Models on 102 AI-generated web apps, and an agent tester on 120 human-built academic websites.",
+      "standing": "match",
+      "explanation": "The false reports were counted on human-built sites, but the claim uses them for \"the check of a generated web app\". The question gives no rate, and its answer follows from the facts of the case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The agent uses the site and reports bugs, and a coding agent repairs each reported bug.",
+      "inEvidence": "An agent tester that writes bug reports on websites.",
+      "standing": "match",
+      "explanation": "The report step is the studied one. The repair is an added detail that shows the consequence of a false report, and the setup says that it did exactly what the report asked.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A bug report about behavior that was correct.",
+      "inEvidence": "\"bug reports on 120 websites were 85 percent false positives\".",
+      "standing": "match",
+      "explanation": "A report of correct behavior as a bug is a false positive.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The error comes from the tester and not from the filter.",
+      "inEvidence": "The check by the testing agent \"is not yet reliable\".",
+      "standing": "match",
+      "explanation": "Both place the weakness in the report of the testing agent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One filter that fulfilled its requirements before the repair.",
+      "inEvidence": "One agent tester from 2025, and mainstream vision-language models in 2026.",
+      "standing": "match",
+      "explanation": "The limits affect how frequent false reports are. The question does not state a frequency, so they do not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"the most likely cause\".",
+      "inEvidence": "Grade moderate, with a high share of false reports.",
+      "standing": "match",
+      "explanation": "The question asks for a likelihood, and the correct filter before the repair makes this cause the best fit.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2026 benchmark of 102 AI-generated web applications\" and \"a 2025 agent-based tester on 120 human-built academic websites\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A false bug report led to the faulty filter.",
+      "inEvidence": "A share of false positives in the reports.",
+      "severity": "none",
+      "explanation": "The setup supplies the causal chain itself: a correct filter, a report, and a repair that did what the report asked.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The most likely cause in one case.",
+      "inEvidence": "A rate over the reports on 120 websites.",
+      "severity": "none",
+      "explanation": "The words \"most likely\" keep the step from the rate to the case open.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "One false report, with no statement about the other reports.",
+      "inEvidence": "85 percent false positives.",
+      "severity": "none",
+      "explanation": "The question does not say that testing agents always report correct behavior as a bug.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The cause of the fault in one filter.",
+      "inEvidence": "Results across many apps and websites.",
+      "severity": "none",
+      "explanation": "The diagnosis rests on the facts in the setup, and the question asks for the most likely cause that the evidence also supports.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An AI testing agent\" in one web shop.",
+      "inEvidence": "One agent tester, and every vision-language model in a benchmark.",
+      "severity": "none",
+      "explanation": "The question describes what one agent did and does not extend the rate to all testing agents.",
+      "suggestedFix": ""
+    }
+  ]
+}

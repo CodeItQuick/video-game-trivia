@@ -1,0 +1,78 @@
+{
+  "questionKey": "vDWhoeMmyiYP",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "You have only pictures of the screens. Which pair of accessibility faults is visible in a picture, so that you can find both before development?",
+  "inferredObjective": "The player separates visual accessibility faults from faults that exist only in the code or the behavior of a page.",
+  "givenInformation": [
+    "The design tool exports only pictures",
+    "Developers write the code later",
+    "The one planned accessibility check comes after the code",
+    "The proposed extra check examines the pictures"
+  ],
+  "explanationOnly": [
+    "An AI design tool makes the screens"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Color contrast and the size of a button are visible and measurable in a picture. Text alternatives, heading levels, reading order for screen readers and keyboard behavior exist only in the code.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The scale of the pictures is known, so that a size on the picture gives the size on the screen",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Both faults of an answer must be visible for the answer to be correct",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The reviewer sees each image and each heading in the picture and can note what they need.",
+      "assumptions": ["A note for later counts as a found fault"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A text alternative and a heading level are properties of the code, and the code does not exist.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A contrast tool reads the colors of the pixels, and a ruler gives the size of each button.",
+      "assumptions": ["The pictures have a known scale"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Both faults are purely visual, so the picture contains the necessary evidence.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Contrast is visible, and a confusing layout warns about the order in which content is read.",
+      "assumptions": ["The visual order is the same as the order for a screen reader"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A screen reader follows the order in the code. The picture does not show it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The size of the buttons is visible, and the picture shows which menus need keyboard support.",
+      "assumptions": ["A need for keyboard support is the same as a missing support"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The reaction of a menu to the keyboard is behavior, and a picture has no behavior.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

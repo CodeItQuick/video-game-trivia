@@ -1,0 +1,108 @@
+{
+  "questionKey": "qu/INyLvhVfQ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "On the 392 backend tasks of BaxBench, what share of tasks did the strongest model solve with functionally correct code?",
+  "inferredObjective": "The player has a calibrated idea of how often a strong 2025 model writes a working backend in one benchmark.",
+  "givenInformation": [
+    "The benchmark is BaxBench, in 2025.",
+    "It has 392 backend tasks.",
+    "The tasks span several web frameworks."
+  ],
+  "explanationOnly": [
+    "The exact task count of 392",
+    "The security result of the same benchmark"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "BaxBench reported about 62 percent functional correctness for its best model at release. Complete backends were hard but not hopeless for 2025 models, which fits a middle value.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Correct means that the code passes the functional tests, without the security exploits.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": "The words 'passed the functional tests' in the question"
+    },
+    {
+      "text": "The best model is the best one in the original 2025 paper, not on a later leaderboard.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Correct means both functional and secure, which gives a share well below 60 percent.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "A statement that only functional tests count"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Strong models already scored above 90 percent on short function benchmarks, so a backend task can look routine.",
+      "assumptions": ["Backend tasks are as easy as short function tasks"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A complete backend with an API and storage is much harder than one function, and 2025 models failed a large share.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Several frameworks, some of them rare, can break most generated backends.",
+      "assumptions": ["Most tasks use frameworks that the model does not know"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The best model solved more than half of the tasks. The specifications were small and self-contained.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The published figure for the best model was near 62 percent on functional tests.",
+      "assumptions": ["Correct refers to the functional tests"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It matches the published result, and it is the closest option even for a stricter count.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A complete backend can fail on any one test, so almost no output passes.",
+      "assumptions": ["The tests demand production quality in all aspects"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Models in 2025 regularly wrote small working backends, so a rate near zero is not credible.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "The highest rate of correct solutions in the benchmark",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The word 'correct' does not say if insecure code counts. BaxBench measures function and security apart, and the two rates differ much. The closest option stays the same.",
+      "recommendation": "Replace 'correct' with a phrase that names the functional tests."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for one benchmark score. The wide gaps between the options make it a test of calibration, but no decision depends on it in the text.",
+      "recommendation": "Tie the rate to a decision, such as how much testing a generated backend needs."
+    }
+  ],
+  "verdict": "reword"
+}

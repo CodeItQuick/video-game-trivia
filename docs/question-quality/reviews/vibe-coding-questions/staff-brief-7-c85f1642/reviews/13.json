@@ -1,0 +1,85 @@
+{
+  "questionKey": "LvRyxdJ+0r4w",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A colleague turns two correlations into a claim that one course improves prompt-based software work more than another. The question asks which new result can test that causal claim.",
+  "inferredObjective": "The player can separate correlation from cause and knows that random assignment tests the effect of a course.",
+  "givenInformation": [
+    "One hundred students built software through prompts.",
+    "Performance correlates .39 with computer science results.",
+    "Performance correlates .29 with writing results.",
+    "The colleague claims that a computer science course improves performance more than a writing course."
+  ],
+  "explanationOnly": [
+    "The year of the study."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The claim is about the effect of a course. Assignment by lot makes the two groups alike before the course, so a later difference in performance comes from the course.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The performance is measured after the students complete the course.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Assignment by lot removes earlier differences between the groups.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks if the difference between .39 and .29 is real or chance.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The words \"what your colleague concludes about the two courses\"."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It compares students who really took each course, so it is closer to the claim than a correlation with grades.",
+      "assumptions": ["Students who choose different courses are alike in all else."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Students with more interest or skill in programming choose the computer science course, so the choice itself can cause the difference.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "It compares the two courses directly, and chance decides who gets which one.",
+      "assumptions": ["The groups are large enough to show a difference."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only result that isolates the effect of the course.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "If the two results overlap strongly, the separate correlations say less about each subject.",
+      "assumptions": ["The overlap between the subjects decides the claim."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It refines the statistics of the present group, but it says nothing about the effect of a course.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "With 100 students, .39 and .29 can differ by chance, and a larger group settles that.",
+      "assumptions": ["A stable difference in correlation is a difference in effect."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A larger group gives a more exact correlation, and a correlation still does not show that a course causes better performance.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

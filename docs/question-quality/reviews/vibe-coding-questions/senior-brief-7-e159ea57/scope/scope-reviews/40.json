@@ -1,0 +1,97 @@
+{
+  "questionKey": "doO9rS2wtLqT",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "200 company developers who each work with one coding agent in 2026",
+      "inEvidence": "Production GitHub Copilot traces of 3.2 million users and 4,300 Claude Code and Codex sessions, all in 2026",
+      "standing": "match",
+      "explanation": "Developers with a coding agent in 2026 are a specific case of the users and sessions that were traced.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A busy hour on a company model server, with all 200 conversations in use",
+      "inEvidence": "'2026 agent workloads' in production use, with turns and the gaps between turns",
+      "standing": "match",
+      "explanation": "Open conversations with turns and gaps are the situation that was traced. The own server is an added detail. The claim gives no speed for such a server, but the setup does not say that it is slow.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The state of most conversations at a random moment",
+      "inEvidence": "'agent turns complete quickly, and the gaps between turns are user idle periods of minutes'",
+      "standing": "match",
+      "explanation": "The state at a random moment follows from the time that each state takes. Quick turns and idle gaps of minutes make the wait for the user the most common state.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The agent waits for the developer, not the developer for the agent",
+      "inEvidence": "'the long waits sit at the user'",
+      "standing": "match",
+      "explanation": "Both place the long wait on the side of the user.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names 2026 and coding agents",
+      "inEvidence": "The boundary separates this result from 2025 streamed chat sessions, where the wait was for the model",
+      "standing": "match",
+      "explanation": "The year and the agent in the setup keep the player on the correct side of the limit in the boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Which state do you expect in most of the 200 conversations'",
+      "inEvidence": "Moderate grade, with very large production traces",
+      "standing": "match",
+      "explanation": "The words 'expect' and 'most' ask for the likely state and leave room for other states.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'Production GitHub Copilot traces of 3.2 million users in June 2026, and 4,300 Claude Code and Codex sessions'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Names a state, with no cause",
+      "inEvidence": "Traces that describe where the wait time sits",
+      "severity": "none",
+      "explanation": "The answer 'The agent waits for its developer' describes a state and does not predict the effect of a change.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Most of 200 conversations",
+      "inEvidence": "A pattern across many sessions",
+      "severity": "none",
+      "explanation": "The question asks about a group of conversations and not about one of them.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The state that the player expects in most conversations",
+      "inEvidence": "Quick turns, and idle gaps of minutes",
+      "severity": "none",
+      "explanation": "The word 'most' does not turn the pattern into a rule without exceptions.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained",
+      "inEvidence": "Usage traces, not a benchmark",
+      "severity": "none",
+      "explanation": "The question plans capacity and does not say why a system failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Coding agents of one company on its own model server",
+      "inEvidence": "Three agent products in production use",
+      "severity": "none",
+      "explanation": "The evidence covers Copilot, Claude Code and Codex, so the expectation does not rest on one tool or on students.",
+      "suggestedFix": ""
+    }
+  ]
+}

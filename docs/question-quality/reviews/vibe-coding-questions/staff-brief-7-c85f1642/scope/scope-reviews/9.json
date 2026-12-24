@@ -1,0 +1,100 @@
+{
+  "questionKey": "GjZgABecevPb",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A team that vibe codes web pages with a coding model and an AI scorer.",
+      "inEvidence": "737 participants in 20 vibe coding experiments.",
+      "standing": "match",
+      "explanation": "The team is one example of people who instruct a model in vibe coding. The boundary does not describe the participants further.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Many rounds, first with human instructions and AI scores, then with AI instructions and AI scores.",
+      "inEvidence": "Human-led instruction, AI-led instruction, and hybrids in which humans instruct and the AI evaluates.",
+      "standing": "match",
+      "explanation": "The team moves from the best hybrid of the claim to AI-led instruction. Both states are conditions that the experiments compared.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How closely the final page matches its picture.",
+      "inEvidence": "Performance in vibe coding. The claim does not name the exact task or measure.",
+      "standing": "match",
+      "explanation": "The match with a given picture is the performance on the task of this scenario. The claim does not say that the experiments used pictures, but the setup can add such a detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The result gets worse when the AI writes the instructions.",
+      "inEvidence": "\"Human-led instruction beats AI-led instruction\", and AI instructions \"often collapsed performance\".",
+      "standing": "match",
+      "explanation": "The change from human to AI instruction lowers performance in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The coding model and the instructing model have no names.",
+      "inEvidence": "\"Models not named in the abstract\".",
+      "standing": "match",
+      "explanation": "The missing model names do not change the answer, because the question also makes no claim about a specific model.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Most likely\" the pages match less closely.",
+      "inEvidence": "Moderate grade, and a collapse that occurred \"often\".",
+      "standing": "match",
+      "explanation": "The question asks for the most likely result, which agrees with \"often\".",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"20 experiments with 737 participants\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The pages get worse because the direction no longer comes from a person.",
+      "inEvidence": "Experiments that compared human-led, AI-led and hybrid instruction.",
+      "severity": "none",
+      "explanation": "The experiments varied who instructs, so they support the source of the instructions as the cause. The answer adds no deeper mechanism.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The result for one team is predicted as most likely.",
+      "inEvidence": "Results across 20 experiments.",
+      "severity": "none",
+      "explanation": "The question asks what is most likely and not what is certain for the team.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "A less close match is the most likely result.",
+      "inEvidence": "AI instructions \"often\" collapsed performance.",
+      "severity": "none",
+      "explanation": "\"Most likely\" does not turn the frequent result into a rule without exceptions.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question looks forward to a planned change.",
+      "inEvidence": "Experimental comparisons, not a benchmark or a corpus.",
+      "severity": "none",
+      "explanation": "No past failure of a system is explained.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The finding is used for a team with unnamed models.",
+      "inEvidence": "20 experiments, with models that the abstract does not name.",
+      "severity": "none",
+      "explanation": "The answer is a likely result for a case with the same roles. It does not say that the finding holds for all models.",
+      "suggestedFix": ""
+    }
+  ]
+}

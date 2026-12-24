@@ -1,0 +1,52 @@
+{
+  "questionKey": "mwDHd31QZzKa",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A beginner sends many repair requests to an LLM. The teacher predicts failure. Is that prediction sound, and why?",
+  "inferredObjective": "The player knows that persistent repair requests are linked with a working result, and that low experience does not by itself predict failure.",
+  "givenInformation": [
+    "Only an LLM writes the code.",
+    "The first version of each page has errors.",
+    "The student has little web experience.",
+    "The student sends many requests to fix errors.",
+    "The teacher predicts that the page will not run."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "Each first version has errors, so a page runs only after repairs. A student who asks for repairs does the work that leads to a page that runs.",
+  "confidence": 0.77,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Each first version has errors, so repairs are necessary for all students.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The requests remove errors, and the student does not repeat a request for the same error.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A fact about the effect of the requests, for example that the errors change or become fewer." }
+  ],
+  "otherReadings": [
+    { "reading": "\"Many requests to fix errors\" means a loop in which the same error returns.", "answer": "C", "removedByText": false, "resolvedBy": "A statement that the requests are about different errors." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A person with web experience describes a fault precisely and knows what a correct page needs.", "assumptions": ["Experience is the main factor"], "contradictsScenario": false, "standing": "wrong", "reason": "Experience helps, but beginners often get a simple page to run with an LLM, so \"mostly\" is too strong.", "resolvedBy": "" },
+    { "answer": "B", "argument": "All pages start broken. Those that run at the end got there through repair requests, whoever sent them.", "assumptions": ["The requests make progress"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the errors in each first version and the fact that only the LLM changes the code.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Practitioners know the loop in which a model repairs one fault and makes another. A high count of requests is the usual sign of it.", "assumptions": ["The requests do not make progress"], "contradictsScenario": false, "standing": "defensible", "reason": "The setup gives a high count and no sign of progress, so a practitioner has as much reason for this answer as for B.", "resolvedBy": "A fact that the errors become fewer, or that each request is about a new error." },
+    { "answer": "D", "argument": "A count of requests without their content does not tell if the page improves.", "assumptions": ["The count has no link with the result"], "contradictsScenario": false, "standing": "edge-case", "reason": "Caution is fair, but \"nothing\" is absolute. Repairs are necessary here, so the requests say something.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["fix requests go with pages that run"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "\"Sends many requests to fix errors\" fits steady progress (answer B) and also a loop with no progress (answer C). Experienced users know both patterns, so a player who knows the subject can pick C with a good reason.",
+      "recommendation": "Add one fact that shows progress, for example that each request is about a different error."
+    },
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Fix requests go with pages that run, also for beginners\" needs a second read. \"Go with\" can mean a correlation, a match or a cause.",
+      "recommendation": "Say it directly: \"students who ask for more fixes more often get a page that runs\"."
+    }
+  ],
+  "verdict": "reword"
+}

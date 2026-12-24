@@ -1,0 +1,117 @@
+{
+  "questionKey": "njkqrpGFT4cL",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Twelve beginners tried an AI website generator from Wix, and its onboarding came first. Did they get through that first part?",
+  "inferredObjective": "Recall of one result of a usability study: the onboarding of an AI site generator was manageable for novices.",
+  "givenInformation": [
+    "The study is from 2025",
+    "There were twelve novices",
+    "The tool was Wix ADI, an AI generator of full sites",
+    "The novices began with the onboarding tasks"
+  ],
+  "explanationOnly": [
+    "The year",
+    "The number of participants",
+    "The product name"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Onboarding in such a tool is a guided set of simple questions, so most beginners complete it. Difficulty usually comes later, when they customize the site.",
+  "confidence": 0.77,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The onboarding tasks were easy enough for most of the twelve novices.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The completion rate of the onboarding tasks, or a description of them"
+    },
+    {
+      "text": "Consumer site builders design onboarding for people without skills.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The study reports a usability problem, so the notable result is that novices failed even at the first step.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "A fact about the difficulty or the completion of the onboarding tasks"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Some beginners freeze in front of a new tool and do nothing.",
+      "assumptions": ["The novices refused the session"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that they used the tool and started with onboarding.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Users often dismiss onboarding to reach the product sooner.",
+      "assumptions": ["The tool permitted a skip"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that the use began with the onboarding tasks.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Novices lack the vocabulary for design choices, and usability studies often report failures at the first steps.",
+      "assumptions": ["The onboarding asked for decisions beyond the skill of a novice"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs unusually hard onboarding, while a commercial generator guides beginners through simple prompts.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The generator asks a few guided questions and does the rest, so a beginner can complete the step.",
+      "assumptions": ["The tasks followed the normal guided flow"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Guided onboarding for a mass-market product is made for exactly this group.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "mostly (in answers C and D)",
+      "decidedBy": "The share of onboarding tasks or novices that succeeded",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": "A statement that the measure is task completion"
+    }
+  ],
+  "secondReadWords": ["Wix ADI", "onboarding tasks"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup gives no fact about the difficulty of the onboarding tasks. The player must guess between \"Mostly failed\" and \"Mostly finished\".",
+      "recommendation": "Describe what the onboarding asked, or give the result and ask about the later steps."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Never started\" and \"Skipped it\" contradict \"starting with its onboarding tasks\". One credible wrong answer remains, so the question is a coin toss.",
+      "recommendation": "Replace answers A and B with outcomes that agree with the setup."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"How did the novices do at onboarding?\" asks for a result of twelve people on one product. It leads to no decision for a person who builds software.",
+      "recommendation": "Ask where a novice gets stuck after the generator delivers the site, and why."
+    }
+  ],
+  "verdict": "replace"
+}

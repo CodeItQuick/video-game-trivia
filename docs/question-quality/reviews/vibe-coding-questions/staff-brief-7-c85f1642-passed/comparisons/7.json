@@ -1,0 +1,13 @@
+{
+  "questionKey": "cyjMqxQYcHnH",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives use a flaw that is visible in plain text to reject missing programming knowledge as the cause. The question shows an observation and asks which explanation it speaks against, so evidence interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says \"they requested five regions, and the summary listed four\", and general reasoning shows that a person needs no code to count regions.",
+      "suggestedFix": "Accept the flag if the inference itself is the target, because the written objective asks only for this inference. If not, show the typical case as the request and the summary text, and let the player find that the flaw is visible without code."
+    }
+  ]
+}

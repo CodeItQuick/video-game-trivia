@@ -1,0 +1,100 @@
+{
+  "questionKey": "mgpsw6Eghx6G",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One person and an AI model that improve generated code together.",
+      "inEvidence": "737 participants in vibe coding experiments with people and AI.",
+      "standing": "match",
+      "explanation": "A person who works with an AI on a generated page is a case of the studied pairs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Ten rounds, each with an instruction job and a score job, for a web page that must match a picture.",
+      "inEvidence": "Vibe coding in which humans or the AI gave the instructions, and hybrids in which the AI evaluated.",
+      "standing": "match",
+      "explanation": "The two jobs are the two roles in the claim. The claim does not name the task or the number of rounds, so these are details of the example.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The closest match to the picture.",
+      "inEvidence": "\"Performance\", and which hybrids \"did best\".",
+      "standing": "match",
+      "explanation": "The match to the target is the performance in this example. The claim does not give the exact measure, but nothing in it conflicts with this one.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The person instructs and the AI scores.",
+      "inEvidence": "\"Hybrids did best when humans gave the instructions and the AI evaluated\".",
+      "standing": "match",
+      "explanation": "The roles in the answer are the roles of the best hybrid. The opposite division agrees with \"AI-provided instructions often collapsed performance\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The AI model has no name in the setup.",
+      "inEvidence": "\"Models not named in the abstract\".",
+      "standing": "match",
+      "explanation": "The question makes no claim about a specific model. It also limits the player to one job in each round, so it asks for a hybrid and not for a fully human process.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The player picks a division of work to get the best result.",
+      "inEvidence": "Grade moderate, 20 experiments.",
+      "standing": "match",
+      "explanation": "The answer is a choice between four divisions and promises no result. The evidence favors this choice.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"20 experiments with 737 participants, 2026\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The division of the jobs changes how close the page comes to the picture.",
+      "inEvidence": "Experiments that compared who instructs and who evaluates.",
+      "severity": "none",
+      "explanation": "An experimental design supports an effect of the roles on the performance.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A choice for one person and one page.",
+      "inEvidence": "Results over groups of participants.",
+      "severity": "none",
+      "explanation": "The question asks for the best decision before the work starts, and the answer does not say that this person is certain to get the closest page.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The answer gives only the division of the jobs.",
+      "inEvidence": "AI instructions \"often\" collapsed performance.",
+      "severity": "none",
+      "explanation": "The question does not say that AI instructions always fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question plans work and reports no failure.",
+      "inEvidence": "Experiments on roles, not a corpus of failures.",
+      "severity": "none",
+      "explanation": "No failed round needs an explanation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI model and a web page task.",
+      "inEvidence": "Vibe coding in general, over 20 experiments.",
+      "severity": "none",
+      "explanation": "The question applies the result to one vibe coding example. It does not extend it to all tools or to other work.",
+      "suggestedFix": ""
+    }
+  ]
+}

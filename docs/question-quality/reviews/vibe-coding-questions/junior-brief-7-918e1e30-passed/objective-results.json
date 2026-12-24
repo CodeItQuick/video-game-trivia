@@ -1,0 +1,84 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 13,
+      "questionKey": "lQbuMFLsdKor",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to choose an exercise that repairs the missing vocabulary of a non-programmer who prompts a model. The reviewer adds the step of isolating the variable, which is a wider statement of the same idea. The answers are exercises to choose, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup makes the wishes and the length equal (\"the same things in your own words, also in one short sentence each\"), so elimination leaves only the words, and \"Name the parts and the functions of an app\" is the one answer about words.",
+          "suggestedFix": "Replace \"in your own words\" with one example wish of the florist and your version of it, so that the player must recognize the missing names of app parts."
+        }
+      ]
+    },
+    {
+      "position": 20,
+      "questionKey": "y45umecvDXyo",
+      "sameConcept": true,
+      "reason": "Both objectives ask for a view of concrete data that lets people check a script that they cannot read. The reviewer also names the rejected views, which does not change the concept. The player selects one view to add to a tool, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says \"The model that wrote the script does not notice the fault\", which removes the summary and the score by the model. Of the two views that remain, only \"values before and after\" shows a wrong value.",
+          "suggestedFix": "Delete the sentence \"The model that wrote the script does not notice the fault\", so that the player must know that a model describes its script from its own understanding."
+        }
+      ]
+    },
+    {
+      "position": 38,
+      "questionKey": "7B6xvamVUsHz",
+      "sameConcept": true,
+      "reason": "Both objectives separate a silent, incomplete result from reactions that make the problem visible. The question asks for the harmful consequence of one reaction among four, so the written type conceptual-understanding fits, although a choice of proposal is also close to practical-application.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. Three answers name their own signal (\"shows an error\", \"warns about a low total\", \"the names of unread scans\"), and only \"continues with the next invoice and shows the total\" has none, so a comparison of the answers gives the key.",
+          "suggestedFix": "Give one wrong answer a signal that the sales team is less certain to notice or understand, so that the player must judge if the reaction shows the incomplete result."
+        }
+      ]
+    },
+    {
+      "position": 59,
+      "questionKey": "TDiAHGxm2WDM",
+      "sameConcept": true,
+      "reason": "Both objectives name the full series of prompts as the record of what the builder wanted, in contrast to code and generated descriptions. The player picks a record for a handover, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "reading",
+          "explanation": "The question asks for the record of \"all that you asked the AI for\", and the setup says that the app was built \"with requests to an AI\". The key \"The prompts from the first version to the last version\" is that phrase in other words, so a careful reader matches \"all\" and \"asked\" to it.",
+          "suggestedFix": "Ask which record best answers the question of the colleague, and remove \"all that you asked the AI for\".",
+          "rule": "QQ030"
+        },
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. A person who knows only that a prompt is a request can see that \"The first prompt\" is a part of the complete series, and that the two records from the code are not requests.",
+          "suggestedFix": "Use the same change of the question, so that the player must know that code shows the behavior and not who chose it."
+        }
+      ]
+    },
+    {
+      "position": 65,
+      "questionKey": "/uYCI0aFHNjY",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to pick a question about how a team coordinates, and not about skill or tool use, to find the teams that need help. The mentor chooses one action under a limit of one question, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "reading",
+          "explanation": "The setup gives the cause: weak teams \"had as much practice with code and prompts as the strong teams\", and their members \"often built things that did not fit together\". The first part removes the questions about code and prompts, and the second part points to \"How do you decide together who builds what?\".",
+          "suggestedFix": "Delete the sentence \"Members of weak teams often built things that did not fit together\", so that the player must supply the importance of teamwork.",
+          "rule": "QQ030"
+        },
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. \"How do you decide together who builds what?\" is also the only answer about the team as a group, and general reasoning about parts that do not fit selects it.",
+          "suggestedFix": "Apply the same deletion, and make one wrong answer ask about another group habit, so that the key is not the only answer about teamwork."
+        }
+      ]
+    }
+  ]
+}

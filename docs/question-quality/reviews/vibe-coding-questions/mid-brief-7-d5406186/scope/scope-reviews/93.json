@@ -1,0 +1,100 @@
+{
+  "questionKey": "0WKTk05o7h9o",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A person who builds an app live from prompts, compared with 'other builders'",
+      "inEvidence": "Builders in 7 live-streamed vibe coding sessions",
+      "standing": "match",
+      "explanation": "A live show with prompts is close to the live streams that were studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One hour, 30 prompts, and no time planned for waits",
+      "inEvidence": "Live-streamed sessions with 254 prompts in total",
+      "standing": "match",
+      "explanation": "254 prompts over 7 sessions is about 36 for each session, so the plan is of a similar size.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Total wait time and the share of prompts that repeat a request",
+      "inEvidence": "Over 20 percent of session time spent on waits, and prompts that 'repeated an earlier intent'",
+      "standing": "match",
+      "explanation": "Over 20 percent of 60 minutes is over 12 minutes, which agrees with 'over ten minutes'. The repeated prompts are the same measure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "More waits and more repetition than the schedule allows",
+      "inEvidence": "'Much of a vibe coding session is waiting and repetition'",
+      "standing": "match",
+      "explanation": "Both parts of the forecast point the same way as the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Many prompts 'can' repeat requests",
+      "inEvidence": "Nearly 40 percent only 'for some participants', in a small sample",
+      "standing": "match",
+      "explanation": "'Can' keeps the limit that the high repetition did not hold for each builder.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "A forecast that 'fits the recorded sessions'",
+      "inEvidence": "Moderate grade, one study of 7 sessions",
+      "standing": "match",
+      "explanation": "The question ties the forecast to the recordings and does not present it as a sure result.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'One 2025 grounded-theory study of 7 live-streamed sessions and 254 prompts'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A forecast of waits and repeats",
+      "inEvidence": "Measured shares of time and prompts",
+      "severity": "none",
+      "explanation": "The question gives no reason for the waits or the repeats.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A forecast for the hour of one colleague",
+      "inEvidence": "Shares across a few builders",
+      "severity": "none",
+      "explanation": "The question asks which forecast fits the sessions of others, which is an expectation and not a certain result for her.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'many prompts can repeat requests'",
+      "inEvidence": "'for some participants nearly 40 percent'",
+      "severity": "none",
+      "explanation": "The modal 'can' presents the repetition as possible.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The show is still a plan",
+      "inEvidence": "Observed sessions, not benchmark tasks",
+      "severity": "none",
+      "explanation": "Nothing failed yet, so the question explains no failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI coding tool at a live show",
+      "inEvidence": "Tools that the streamers chose in 2025",
+      "severity": "none",
+      "explanation": "The question refers to the recorded sessions as its base and makes no statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

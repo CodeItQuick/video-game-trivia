@@ -1,0 +1,7 @@
+{
+  "questionKey": "PWNTLAJuOil7",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives concern the weak design and resource handling that remain in an agent-built project after its function tests pass. The reviewer states the knowledge and the author states the choice that follows from it. The player selects what to read in two days, so practical application fits. The player needs to know where such projects usually fail, and that knowledge directs a real reading decision.",
+  "flags": []
+}

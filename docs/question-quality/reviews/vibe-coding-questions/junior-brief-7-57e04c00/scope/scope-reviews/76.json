@@ -1,0 +1,100 @@
+{
+  "questionKey": "NgXHlin0J2QU",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI testing agent that uses generated web apps.",
+      "inEvidence": "Vision-language models on 102 AI-generated web apps, and an agent tester on 120 websites.",
+      "standing": "match",
+      "explanation": "The agent and the apps are of the kind that the benchmark tested.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A builder wants to hand over the check of an app and first tries the agent.",
+      "inEvidence": "\"Handing the check of a generated web app to an AI testing agent\".",
+      "standing": "match",
+      "explanation": "The builder's delegation of a check is the situation that the boundary keeps in this claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of known bugs that the agent finds.",
+      "inEvidence": "Performance \"at finding the annotated bugs\".",
+      "standing": "match",
+      "explanation": "Annotated bugs are bugs that are known in advance, so the trial repeats the benchmark measure on a small scale.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Missed known bugs make a report of \"no bugs found\" worth less.",
+      "inEvidence": "Poor detection of annotated bugs is the ground for \"not yet reliable\".",
+      "standing": "match",
+      "explanation": "Both go from the missed bugs to less trust in the agent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Tells the builder to test the agent, and gives no result for it.",
+      "inEvidence": "Mainstream models in a 2026 benchmark, and a 2025 tester on human-built academic sites.",
+      "standing": "match",
+      "explanation": "A trial of the builder's own agent avoids a transfer of the scores to an agent that nobody tested.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which trial of the agent answers this best?\"",
+      "inEvidence": "Moderate grade, with poor results for every model tested.",
+      "standing": "match",
+      "explanation": "The question claims only that one trial is the best of four, and it does not say how the agent will score.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"A 2026 benchmark of 102 AI-generated web applications\" and an agent-based tester scored on 120 websites"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Chooses a way to measure the agent.",
+      "inEvidence": "Scores of models on annotated bugs.",
+      "severity": "none",
+      "explanation": "No cause and no effect of a change is stated.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The agent of one builder, with an open result.",
+      "inEvidence": "Results across the tested models.",
+      "severity": "none",
+      "explanation": "The builder measures this agent and does not assume that it scores as the tested models did.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Asks how much a clean report is worth.",
+      "inEvidence": "Poor detection, and 85 percent false positives.",
+      "severity": "none",
+      "explanation": "The question does not say that the agent always misses bugs.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of the agent is described.",
+      "inEvidence": "Benchmark scores across 102 apps.",
+      "severity": "none",
+      "explanation": "The scores are not used to explain why one check failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One unnamed testing agent that the builder puts to a trial.",
+      "inEvidence": "Mainstream vision-language models and one agent tester.",
+      "severity": "none",
+      "explanation": "The answer is a trial of the specific agent, so no result is applied to all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

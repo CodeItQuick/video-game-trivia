@@ -1,0 +1,92 @@
+{
+  "questionKey": "Dcpfedo/IgNQ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A booking page shows a success animation, but the restaurant never gets the booking, and the browser sent nothing to a server on the click. What explains the missing booking?",
+  "inferredObjective": "The player uses the evidence of the browser network tools to place a fault in the page and not in the server or the database.",
+  "givenInformation": [
+    "An AI agent built the booking website.",
+    "The page confirms the booking with an animation.",
+    "The restaurant does not see the booking in its list.",
+    "The click on \"Book\" sent no request to a server."
+  ],
+  "explanationOnly": ["The year 2026"],
+  "selectedAnswer": "C",
+  "selectedReason": "Without a request, the booking never left the browser. The server, the database and the list of the restaurant had nothing to handle, so the page only displays a confirmation.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "A website stores a booking for another person only through a request to a server.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The click sent no request.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Required fields that stay empty are a common reason for a lost form entry.",
+      "assumptions": ["The booking data reached the database."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The database cannot reject data that the browser never sent.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A time zone error can move a booking to another day, where the restaurant does not look.",
+      "assumptions": ["The server received the booking."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The server got no request, so it saved nothing under any date.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Generated interfaces often contain a finished success screen with no connection to a backend, and the empty network log agrees with that.",
+      "assumptions": ["No other mechanism sends the booking later."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only cause that agrees with both the confirmation and the missing request.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A cached list hides new entries until somebody refreshes it.",
+      "assumptions": ["The booking exists in the stored data."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A fresh list also lacks the booking, because nothing was sent for storage.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "Agreement with the evidence, above all with the missing request.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"The server saves the booking\" directly contradicts \"sent no request to a server\" with the same word. A reader drops it by a match of words. Answers A and D still attract a person who does not connect the request to the storage.",
+      "recommendation": "Replace answer B with a cause that does not name the server, so that the reader must reason from the missing request."
+    }
+  ],
+  "verdict": "keep"
+}

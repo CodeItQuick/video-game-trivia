@@ -1,0 +1,108 @@
+{
+  "questionKey": "+hosHvzir8Q2",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In early studies where Copilot and ChatGPT often solved small exercises after a reworded request, which people or system produced the new wording and the feedback?",
+  "inferredObjective": "The player knows that experts, not beginners, wrote the follow-up prompts, so the recovery rate does not transfer directly to beginners.",
+  "givenInformation": [
+    "The exercises were small.",
+    "The studies date from 2022 and 2023.",
+    "The tools were Copilot and ChatGPT.",
+    "Reworded requests recovered most first-attempt failures."
+  ],
+  "explanationOnly": [
+    "The years of the studies",
+    "The names of the tools"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The early evaluations of these tools on programming exercises were mostly run by the authors, who edited the prompts by hand after a failure. The question also makes most sense as a caution that the successful prompts came from experts.",
+  "confidence": 0.77,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The unnamed studies are the ones where the authors edited the prompts, not classroom studies where students did.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A description of the study method, for example that no students took part."
+    },
+    {
+      "text": "Early evaluations of code assistants on introductory exercises were often done by the authors alone.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The studies are classroom studies of students who use the tools on course exercises.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "A statement of who took part in the studies."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Small exercises are typical of introductory courses, and many studies of that period observed students with Copilot and ChatGPT.",
+      "assumptions": ["The studies had student participants."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Student studies exist, but a high recovery rate over a set of exercises is typical of an evaluation that the authors did themselves.",
+      "resolvedBy": "A statement of who took part in the studies."
+    },
+    {
+      "answer": "B",
+      "argument": "The authors ran each exercise, saw the failure and changed the wording by hand, which was the usual method for these evaluations.",
+      "assumptions": ["The studies were author-run evaluations."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It fits the method of the known early evaluations and the result that the setup reports.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A model can criticize its own output and write a new prompt, and self-repair research started in 2023.",
+      "assumptions": ["The studies used an automatic self-repair loop."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Copilot in 2022 completed code and did not rewrite requests, so this does not fit both tools.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Tutors know the exercises and can give the feedback that a tool needs.",
+      "assumptions": ["The studies took place in a staffed course."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Nothing in the setup describes a course, and evaluations of that type did not usually use tutors for the prompts.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["rewording and feedback"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"These studies\" have no name and no method in the text. Studies of the period with student participants also exist, so a player must guess which type the setup means, and the guess selects between A and B.",
+      "recommendation": "Add one fact about the method, for example that the studies measured the tools and had no student participants."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"Who wrote the rewording\" asks for a detail of a study method. The useful conclusion, that the rate does not apply directly to a beginner, is not asked.",
+      "recommendation": "State that the researchers wrote the prompts, and ask what that means for a beginner who expects the same recovery rate."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The question adds \"feedback\", but the setup speaks only of \"reworded requests\". The reader looks back for the feedback.",
+      "recommendation": "Use one term in both parts, for example \"reworded requests\"."
+    }
+  ],
+  "verdict": "reword"
+}

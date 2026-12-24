@@ -1,0 +1,39 @@
+{
+  "questionKey": "mokwsPuGfgVr",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An AI model builds a booking app from a specification in one run and nobody corrects it. You can put one acceptance check in the contract. Which check has the best chance to expose a broken feature?",
+  "inferredObjective": "The player knows that only end-to-end use of the running app against the specification shows if the features work, and that a build, a code review by AI or the model's own tests are weaker evidence.",
+  "givenInformation": [
+    "A strong AI model builds the booking app from a written specification in one run",
+    "The agency delivers the app without changes",
+    "The contract can name only one acceptance condition",
+    "The goal is to find a feature that does not work"
+  ],
+  "explanationOnly": [
+    "How often strong models of 2026 deliver whole apps with broken features",
+    "Tests that a model writes can repeat the wrong assumptions of its code"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A person who does each specified task in the running app exercises the real behavior from the interface to the stored data. The other checks can all pass while a feature fails.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The specification describes tasks that a person can do in the app", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Tests from the same model can miss or repeat its own errors", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An app that does not start or lacks a screen fails at once, and the check is cheap and objective.", "assumptions": ["Most broken features show as a missing screen or a failed start"], "contradictsScenario": false, "standing": "wrong", "reason": "A screen can appear while its buttons do nothing or save wrong data, so this check misses most functional faults.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An independent model compares every requirement with the code and finds requirements that nobody implemented.", "assumptions": ["Code that exists for a requirement also works"], "contradictsScenario": false, "standing": "wrong", "reason": "The presence of code finds an absent feature, but not a feature with code that fails when it runs.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Each specified task runs from start to end in the real app, so a feature that fails stops the task in front of a person.", "assumptions": ["The tasks cover the features"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only condition that observes the behavior of each feature against the specification.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Automated tests execute the code and cover more cases than a person can do by hand.", "assumptions": ["The model wrote tests that check the specification and not its own code"], "contradictsScenario": false, "standing": "wrong", "reason": "The author of the code also wrote the tests, so a wrong assumption or an untested feature stays hidden while all tests pass.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The chance that the condition exposes a feature that does not work", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

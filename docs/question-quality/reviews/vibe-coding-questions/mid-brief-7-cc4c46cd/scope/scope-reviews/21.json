@@ -1,0 +1,100 @@
+{
+  "questionKey": "7Jk3vzcNLWCu",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A sales manager who cannot read SQL judges two queries that an AI model wrote.",
+      "inEvidence": "Non-programmers judged candidate SQL programs that Codex generated.",
+      "standing": "match",
+      "explanation": "The manager is a non-programmer, and queries A and B are candidate SQL programs from a model.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The manager compares the output of each query on ten real orders with a list written by hand.",
+      "inEvidence": "People chose between the outputs of candidate SQL programs on chosen inputs.",
+      "standing": "match",
+      "explanation": "In both cases the person judges the behavior on concrete inputs and does not read the code. The list written by hand is a scenario detail that keeps the same mechanism.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The check shows which query gives a wrong result.",
+      "inEvidence": "The measure was agreement with expert annotators on the correct program, at 75 percent.",
+      "standing": "match",
+      "explanation": "Both concern the judgment of whether a program is correct from its output.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A check on concrete orders lets a person who cannot read SQL rule out a query.",
+      "inEvidence": "Checking behavior on concrete inputs lets people judge programs they cannot read.",
+      "standing": "match",
+      "explanation": "The question and the claim both say that the check helps the judgment.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Query B still needs a check on other orders.",
+      "inEvidence": "The judgments matched the experts at 75 percent, on chosen inputs only.",
+      "standing": "match",
+      "explanation": "The answer keeps the limit of a check on a few inputs, because it does not call query B correct.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Query A is wrong. Query B is not yet proven.",
+      "inEvidence": "Moderate grade, with 75 percent accuracy for the human judgments.",
+      "standing": "match",
+      "explanation": "The setup states that the manager writes the correct list, so a different list from query A shows an error by definition. The answer stays careful about query B, where the evidence is incomplete.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2022 text-to-SQL study with Codex candidates\" that compared choices with expert annotators, and \"a 2025 study of 18 users in which tests ... improved detection of issues\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A different list shows that query A is wrong.",
+      "inEvidence": "Outputs on concrete inputs let people judge a program.",
+      "severity": "none",
+      "explanation": "The question draws a conclusion from a mismatch with a correct list. It states no causal effect that was only a correlation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One manager reaches a verdict on two queries.",
+      "inEvidence": "The 75 percent is a rate over many judgments.",
+      "severity": "none",
+      "explanation": "The verdict on query A rests on the correct list that the setup gives, and not on the group rate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Query A \"is wrong\", and query B \"needs a check on other orders\".",
+      "inEvidence": "Checks on chosen inputs give a judgment that is often, but not always, correct.",
+      "severity": "none",
+      "explanation": "The question does not say that such a check always finds the correct query. It leaves query B open.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Query A gives a wrong list for these orders.",
+      "inEvidence": "The claim reports agreement with experts across tasks.",
+      "severity": "none",
+      "explanation": "The question does not say why the model wrote a wrong query, and it uses no corpus difference to explain the failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI model wrote the queries for a manager in sales.",
+      "inEvidence": "Codex candidates in 2022, and LLM data-wrangling scripts in 2025.",
+      "severity": "none",
+      "explanation": "The answer depends on the outputs of the queries and not on the model, so a different model does not change what the player learns.",
+      "suggestedFix": ""
+    }
+  ]
+}

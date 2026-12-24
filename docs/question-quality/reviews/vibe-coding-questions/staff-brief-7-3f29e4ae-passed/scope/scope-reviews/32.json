@@ -1,0 +1,100 @@
+{
+  "questionKey": "yeD3tupGI1Gc",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Student teams.",
+      "inEvidence": "Student hackathon teams, team experiments of 47 students and ten design teams of 40 students.",
+      "standing": "match",
+      "explanation": "The question names student teams, and the boundary says 'Teams, not solo builders'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An experiment on one task compares teams by strength of teamwork and by access to generative AI.",
+      "inEvidence": "'Strong teamwork beat AI access in team experiments'.",
+      "standing": "match",
+      "explanation": "The comparison in the setup is a concrete form of the team experiments in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The scores of the teams on the task.",
+      "inEvidence": "The result of the team, such as hackathon success and the outcome of team experiments.",
+      "standing": "match",
+      "explanation": "A task score is one form of the team result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Strong teamwork without AI scored above weak teamwork with AI, and this does not show that AI gives no help.",
+      "inEvidence": "Teamwork decides the result 'more than' technical expertise or access to AI.",
+      "standing": "match",
+      "explanation": "The claim ranks two factors and does not say that AI has no effect. The question protects that difference.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The player requests a comparison that changes only the access to AI.",
+      "inEvidence": "Small student samples, with models mostly not named.",
+      "standing": "match",
+      "explanation": "The answer is a test, not a result, so the sample limits do not change it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The two groups that test the conclusion 'best'.",
+      "inEvidence": "Grade moderate.",
+      "standing": "match",
+      "explanation": "'Best' describes the comparison with teamwork held equal. The question does not predict how that comparison ends.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "'Team experiments of 47 students' beside a 'four-week student hackathon' in which success 'depended on team structure and communication'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question rejects a causal conclusion that the first comparison cannot support.",
+      "inEvidence": "Team experiments in which strong teamwork beat AI access.",
+      "severity": "none",
+      "explanation": "The setup reports scores, and the answer only selects a cleaner comparison.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Groups of teams are compared.",
+      "inEvidence": "Results across groups of teams.",
+      "severity": "none",
+      "explanation": "Nothing is stated about one team.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "In this experiment, one group 'scored higher' than the other.",
+      "inEvidence": "Strong teamwork beat AI access.",
+      "severity": "none",
+      "explanation": "The past tense and 'in an experiment' limit the result to one study.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No system failure occurs in the setup.",
+      "inEvidence": "Experiments with teams, not a benchmark.",
+      "severity": "none",
+      "explanation": "There is no failed task to explain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The conclusion concerns 'a student team with this task'.",
+      "inEvidence": "Student teams.",
+      "severity": "none",
+      "explanation": "The question stays with students and with one task.",
+      "suggestedFix": ""
+    }
+  ]
+}

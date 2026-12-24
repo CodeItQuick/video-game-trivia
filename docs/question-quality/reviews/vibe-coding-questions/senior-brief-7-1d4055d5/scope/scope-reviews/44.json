@@ -1,0 +1,100 @@
+{
+  "questionKey": "bW+WPdwkdoff",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Docker and Kubernetes files that a leading AI model of 2026 writes for 100 apps.",
+      "inEvidence": "Seven models on 136 Docker, Compose and Kubernetes tasks in FDE-Bench in 2026.",
+      "standing": "match",
+      "explanation": "The model period and the file types are those of FDE-Bench, and the 100 apps are an example of its tasks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A pipeline with file validation, image build, image transfer and a readiness check. The apps have few packages and services that call each other at the start.",
+      "inEvidence": "Deployment tasks with failure stages, of which service readiness is one.",
+      "standing": "match",
+      "explanation": "The staged pipeline is a specific case of a deployment task. The few packages and the calls between services are added details that do not take the case out of the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The stage at which the most failed apps stop.",
+      "inEvidence": "\"service readiness the largest failure stage\".",
+      "standing": "match",
+      "explanation": "The question asks for the stage that covers \"as many failed apps as possible\", which is the largest failure stage.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The readiness check catches the most failures \"because one wrong connection stops an app\".",
+      "inEvidence": "The claim ranks the failure stages and gives no reason for the rank.",
+      "standing": "wider",
+      "explanation": "The choice of the stage is supported, but the reason needs a fact that the claim does not give: that wrong connections between services cause the readiness failures.",
+      "suggestedFix": "Change the reason to the finding, for example \"The readiness check, because the most apps stop there\", and give the wrong answers the same form."
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup limits the case to a 2026 model and to Docker and Kubernetes files.",
+      "inEvidence": "136 Docker, Compose and Kubernetes tasks in 2026. Security compliance is out of the claim.",
+      "standing": "match",
+      "explanation": "The date and the file types keep the player inside the benchmark, and the question says nothing on security.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The player selects one stage for logs before the results are known.",
+      "inEvidence": "Moderate grade, one benchmark that gives the stage ranking.",
+      "standing": "match",
+      "explanation": "A choice of the best place for logs is a bet on the most likely stage and not a promise about each app.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"DPIaC-Eval with 153 cloud scenarios in 2025, and FDE-Bench with 136 Docker, Compose and Kubernetes tasks in 2026\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The readiness stage is the right one \"because one wrong connection stops an app\".",
+      "inEvidence": "The benchmark counts failures at each stage and does not name their causes.",
+      "severity": "minor",
+      "explanation": "The word \"because\" adds a mechanism that the claim does not hold. The player still puts the logs at the stage that the finding supports, so the action is the same.",
+      "suggestedFix": "Replace the reason with \"because the most apps stop there\"."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The question is about 100 apps as a group.",
+      "inEvidence": "Failure stages across 136 tasks.",
+      "severity": "none",
+      "explanation": "The question predicts the largest share of a group and not the result of one app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The logs go where they cover \"as many failed apps as possible\".",
+      "inEvidence": "Readiness is the largest failure stage, not the only one.",
+      "severity": "none",
+      "explanation": "The wording leaves room for failures at the other stages.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No single failed app is explained.",
+      "inEvidence": "A ranking of stages across many tasks.",
+      "severity": "none",
+      "explanation": "The question uses the ranking for a choice across many apps, which is how it was measured.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One leading model of 2026.",
+      "inEvidence": "Seven models in the 2026 benchmark.",
+      "severity": "none",
+      "explanation": "The question goes from several models to one of the same period and does not speak of all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

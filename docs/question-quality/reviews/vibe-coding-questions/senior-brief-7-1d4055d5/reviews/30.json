@@ -1,0 +1,55 @@
+{
+  "questionKey": "FVWFuxTbvj+6",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "One student asks many questions about how the code behaves, and another asks a few times for corrected code. Which pattern is typical of successful students, and what is the reason?",
+  "inferredObjective": "The player knows that the purpose of the prompts, understanding against a ready solution, matters and that their number does not.",
+  "givenInformation": [
+    "Both students built a working quiz program with an assistant",
+    "Student A sent 30 prompts, with an example that asks about the behavior of a function",
+    "Student B sent eight prompts, with an example that only demands correct code"
+  ],
+  "explanationOnly": [
+    "Studies of student chat logs that relate prompt types to course results"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The prompt of Student A examines the behavior of the code in an edge case, which builds the ability to control and repair it. The prompt of Student B passes the whole problem back with no diagnosis.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The quoted prompts are typical of each student", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Questions about the code go together with better results than repeated demands for a solution", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Success means more than one working program, for example learning or later work", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Success is a working program with the smallest number of prompts", "answer": "C", "removedByText": true, "resolvedBy": "The words \"It fails again\" show repeated failure and not control" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The goal is a program that works, and Student B asks for precisely that and gets it.", "assumptions": ["A direct demand for code is an effective method"], "contradictsScenario": false, "standing": "wrong", "reason": "The demand contains no information about the fault, and the quoted words show that the approach failed more than once.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Practice improves the use of any tool, and 30 prompts are more practice.", "assumptions": ["The number of prompts causes success"], "contradictsScenario": false, "standing": "wrong", "reason": "It names the right student with the wrong cause. Thirty demands for a fix teach little.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An expert needs few prompts because each one is precise.", "assumptions": ["The eight prompts are precise"], "contradictsScenario": true, "standing": "wrong", "reason": "The example is vague and reports a repeated failure, so the low number is not a sign of control.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A question about an empty list shows that the student thinks about behavior and tests an understanding of the code.", "assumptions": ["The example represents the other prompts"], "contradictsScenario": false, "standing": "defensible", "reason": "It uses the content of the quoted prompt, which is the difference that matters between the two students.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "more like", "decidedBy": "The similarity of the prompt habits to the habits of students who succeed. The type of success is not defined", "isStated": false, "changesAnswer": false, "resolvedBy": "A statement of what success is, such as a good result in a later test" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"The students who succeed\" has no stated measure, and both programs already work. The better answer does not change, but the player must supply the measure.",
+      "recommendation": "Name the success, for example \"succeed in later work on their code\"."
+    },
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The quote \"It fails again. Give me the correct code.\" shows Student B as careless, so a reader with no software experience selects the thoughtful question of Student A and the reason that repeats it.",
+      "recommendation": "Give Student B a more competent prompt that still asks only for finished code."
+    }
+  ],
+  "verdict": "keep"
+}

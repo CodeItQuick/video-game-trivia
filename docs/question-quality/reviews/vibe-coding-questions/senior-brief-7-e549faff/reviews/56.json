@@ -1,0 +1,47 @@
+{
+  "questionKey": "7t15xu4u1Ro3",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A random half of the researchers adds automated tests, and both halves feel equally sure of their scripts. Why does this not show that the tests found nothing?",
+  "inferredObjective": "The player knows that the confidence of an author is not a measure of defects found or of correctness.",
+  "givenInformation": [
+    "Researchers write scripts with an AI tool and check them by running them.",
+    "A half that was chosen by lot also uses automated tests.",
+    "Both halves are later equally sure that their scripts are correct.",
+    "The manager concludes that the tests found nothing useful."
+  ],
+  "explanationOnly": [
+    "Studies in which users of AI tools feel sure of incorrect code.",
+    "A test that finds a fault can leave the confidence the same after the repair."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The manager uses a feeling as the measure for what the tests found. D is the only answer that attacks this measure. The others offer causes that the setup does not support or keep confidence as the measure.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Only the confidence was compared, not the faults in the scripts.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The lot made the two halves similar in their work.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The weak point is a hidden difference between the halves.", "answer": "B", "removedByText": true, "resolvedBy": "The setup says that the half was chosen by lot." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Extra runs in the half without tests can raise its confidence to the same level and hide the effect.", "assumptions": ["That half changed its habits"], "contradictsScenario": false, "standing": "wrong", "reason": "Nothing in the setup suggests extra runs, and the argument still treats confidence as the correct measure.", "resolvedBy": "" },
+    { "answer": "B", "argument": "More difficult scripts lower confidence and cancel a gain from the tests.", "assumptions": ["The halves had different work"], "contradictsScenario": true, "standing": "wrong", "reason": "The choice by lot makes a systematic difference in difficulty improbable.", "resolvedBy": "" },
+    { "answer": "C", "argument": "New practice needs time, so an early comparison can miss the effect.", "assumptions": ["Confidence follows the value of tests after enough time"], "contradictsScenario": false, "standing": "wrong", "reason": "Even after more time, confidence does not count the faults that tests found.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A feeling of certainty is not evidence about the checks, so equal feelings prove nothing about the tests.", "assumptions": ["'How they checked' stands for the result of the checks"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that names the wrong measure.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["does not show how they checked"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The manager concludes something about what the tests found. The answer says that confidence 'does not show how they checked'. The setup already tells how each half checked, so the phrase misses the point and needs a second read before the player connects it with the conclusion.",
+      "recommendation": "Change the end of the answer to 'does not show what the tests found'."
+    }
+  ],
+  "verdict": "reword"
+}

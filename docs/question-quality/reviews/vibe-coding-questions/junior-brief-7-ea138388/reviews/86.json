@@ -1,0 +1,102 @@
+{
+  "questionKey": "mWh9M3TrvdR/",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Three later features show the same ten bookings one day too early, and emails from before those features show the same error. Where does the error come from?",
+  "inferredObjective": "The player can use the time order of the evidence to place a fault in the original code and not in the features that show it.",
+  "givenInformation": [
+    "The same model wrote the app and then three features in sequence.",
+    "All three features show the same ten bookings one day early.",
+    "All other bookings are correct.",
+    "Confirmation emails for the ten bookings left before the first added feature.",
+    "The emails show the early date."
+  ],
+  "explanationOnly": [
+    "The same model wrote all parts."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The emails had the wrong date before any added feature existed. The cause is thus in the first version, and the three features repeat its wrong data.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The first version of the app sent the confirmation emails.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The features read the same stored bookings.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "One added feature damaged the stored dates, and the others show the damage.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The emails with the early date are older than the first addition."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "One write to shared data explains why exactly the same ten records are wrong in every view.",
+      "assumptions": [
+        "The dates were correct before the newest feature."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The emails were already wrong before any feature was added.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A single early fault explains the emails, the shared set of ten bookings and the equal error in three features.",
+      "assumptions": [
+        "The features use the data or date code of the first version."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that explains the wrong emails.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Models lose context between sessions, and a mix of date conventions is a usual result.",
+      "assumptions": [
+        "The error started with a later prompt."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The error existed before the later prompts. A wrong format also affects more than ten fixed bookings.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "One model can write the same time zone error three times, because it repeats its habits.",
+      "assumptions": [
+        "The stored dates are correct."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Separate faults do not explain the emails that came before all three features.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The evidence: the date of the emails and the equal set of ten bookings.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

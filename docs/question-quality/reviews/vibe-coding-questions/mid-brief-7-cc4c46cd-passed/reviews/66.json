@@ -1,0 +1,39 @@
+{
+  "questionKey": "7USWPKooW0vF",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A bilingual team changes from a recent commercial model, where the request language made no difference, to a 2024 code model. Which request language is the better choice for the older model?",
+  "inferredObjective": "The player knows that the effect of the request language depends on the model, and that code models of about 2024 did better with English requests.",
+  "givenInformation": [
+    "The developers write Chinese and English equally well",
+    "Chinese is their language at work",
+    "The 2026 commercial model gave equally good code for short functions in both languages",
+    "The team moves to a code model from 2024"
+  ],
+  "explanationOnly": [
+    "The reason for the move is to save money"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Models of that period were trained mostly on English instructions, and measurements of code generation showed fewer solved tasks from Chinese requests. The developers lose nothing with English, because they write both languages equally well.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The developers can express a request in English as precisely as in Chinese", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Code models of 2024 solved more tasks from English requests than from Chinese requests", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The 2024 model is not an exception with equal results in both languages. The text does not name the model, but the gap was also measured on code models from Chinese companies, so English stays the better default", "kind": "missing", "changesAnswer": false, "resolvedBy": "The name of the 2024 model or a test of it in both languages" }
+  ],
+  "otherReadings": [
+    { "reading": "The equal results of the first model apply to all code models", "answer": "D", "removedByText": true, "resolvedBy": "The setup ties the equal results to a commercial model of 2026 and says that the team changes the model" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Older code models saw mostly English text, so English is the only safe input.", "assumptions": ["A 2024 model cannot process Chinese"], "contradictsScenario": false, "standing": "wrong", "reason": "Models of 2024 did read Chinese requests and produced code from them. The loss was in the rate of solved tasks, not in the ability to read.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A request in the language of daily work carries more detail and fewer misunderstandings.", "assumptions": ["The developers write weaker requests in English"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that they write both languages equally well, so Chinese gives no gain on the human side.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The older generation of code models performed better from English, and English costs these developers nothing.", "assumptions": ["The language gap of that generation applies to this model"], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the known behavior of code models of that time, and the setup removes the usual cost of English.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The team has its own measurement, and it showed no difference between the languages.", "assumptions": ["A result for one model transfers to an older one"], "contradictsScenario": false, "standing": "wrong", "reason": "The measurement belongs to a different and newer model. Language coverage is one of the things that changed between model generations.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

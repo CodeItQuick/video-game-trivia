@@ -1,0 +1,100 @@
+{
+  "questionKey": "OamTxBapqlAq",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A team that vibe codes web pages with a coding model.",
+      "inEvidence": "737 participants in 20 vibe coding experiments.",
+      "standing": "match",
+      "explanation": "The team is one example of people who do vibe coding. The claim does not name the artifacts, and it does not limit the result to a type of artifact.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Many rounds with a human writer and an AI evaluator change to rounds with an AI writer and an AI evaluator.",
+      "inEvidence": "Human-led, AI-led and hybrid arrangements were compared, also with humans who instruct and an AI that evaluates.",
+      "standing": "match",
+      "explanation": "The present process is the best hybrid of the claim, and the new process has AI-provided instructions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The quality of the final pages.",
+      "inEvidence": "Performance in vibe coding, which \"often collapsed\" with AI-provided instructions.",
+      "standing": "match",
+      "explanation": "Worse final pages are lower performance in this scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The pages become worse when an AI model writes the instructions.",
+      "inEvidence": "\"Human-led instruction beats AI-led instruction\".",
+      "standing": "match",
+      "explanation": "The person as the source of instructions gives the better result in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "An unnamed AI model writes the instructions.",
+      "inEvidence": "\"Models not named in the abstract\".",
+      "standing": "match",
+      "explanation": "The question names no model and makes no statement about a specific or later model, so the unknown models do not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "How the pages \"most likely\" compare.",
+      "inEvidence": "Moderate grade, with a collapse that occurred \"often\".",
+      "standing": "match",
+      "explanation": "\"Most likely\" agrees with a frequent result and leaves room for exceptions.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"20 experiments with 737 participants, 2026\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The pages are worse \"because the direction of the work no longer comes from a person\".",
+      "inEvidence": "Experiments compared instructions from humans with instructions from an AI.",
+      "severity": "none",
+      "explanation": "The reason names the factor that the experiments compared, and an experimental design can support this cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The most likely result for one team.",
+      "inEvidence": "Results over 20 experiments.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely result, which is what the group result supports.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Most likely\" worse.",
+      "inEvidence": "AI-provided instructions \"often\" collapsed performance.",
+      "severity": "none",
+      "explanation": "The question keeps the result as a likelihood and does not promise a collapse.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The change has not occurred, and no page has failed.",
+      "inEvidence": "Experimental comparisons of who gives the instructions.",
+      "severity": "none",
+      "explanation": "The question predicts a result and does not explain a failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A team that makes web pages, with unnamed models.",
+      "inEvidence": "737 participants and unnamed models, with a claim about vibe coding in general.",
+      "severity": "none",
+      "explanation": "The evidence covers many experiments and is not limited to one tool or to students in its boundary. The scenario is one case of vibe coding.",
+      "suggestedFix": ""
+    }
+  ]
+}

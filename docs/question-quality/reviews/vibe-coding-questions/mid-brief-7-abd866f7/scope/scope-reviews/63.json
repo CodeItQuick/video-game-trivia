@@ -1,0 +1,100 @@
+{
+  "questionKey": "TENFaMDc42lJ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A product team with a product manager and a vibe coded prototype.",
+      "inEvidence": "\"Interviews with 22 product team members\" and a study of 85 surveyed users.",
+      "standing": "match",
+      "explanation": "The team in the setup is the type of team that the claim names: \"Product teams use vibe coding for early front-end prototypes\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The screens of the prototype are complete, and the team now thinks about production.",
+      "inEvidence": "The stage \"after the minimum viable product\", when a front-end prototype must go to production.",
+      "standing": "match",
+      "explanation": "Complete screens and a claim about production put the app at the stage that the finding describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Readiness for production, measured by the connection to the live calendar and login systems.",
+      "inEvidence": "\"integration with backends, APIs and deployment pipelines is the main bottleneck\".",
+      "standing": "match",
+      "explanation": "The live calendar and login systems are examples of backends and APIs, so the count looks at the named bottleneck.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Missing integration makes the 90 percent doubtful.",
+      "inEvidence": "Integration holds back the step from prototype to production.",
+      "standing": "match",
+      "explanation": "Both treat integration as the work that remains after the front end is done.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question gives no tool and no year.",
+      "inEvidence": "Tools of 2025, with models not named.",
+      "standing": "match",
+      "explanation": "The advice is to count the integrated screens. A count shows the true state with any tool, so the year does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "This count tests the statement \"best\" of four counts.",
+      "inEvidence": "Moderate grade, with integration as \"the main bottleneck\".",
+      "standing": "match",
+      "explanation": "A comparison of four counts needs only that integration is the main obstacle, and the claim says that.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Interviews with 22 product team members in 2025, and a 2026 mixed-methods study of 85 surveyed users\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question asks which count is the best test of a statement.",
+      "inEvidence": "Team members report integration as the main bottleneck.",
+      "severity": "none",
+      "explanation": "No effect of a change is predicted and no cause is stated.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team must check its own integration.",
+      "inEvidence": "A pattern across the interviewed and surveyed users.",
+      "severity": "none",
+      "explanation": "The question does not say that this team has the bottleneck. It gives the count that shows it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No statement says that prototypes always lack integration.",
+      "inEvidence": "Vibe coding is used \"rarely for production\".",
+      "severity": "none",
+      "explanation": "The result of the count stays open.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained.",
+      "inEvidence": "Interviews and a survey, not a benchmark.",
+      "severity": "none",
+      "explanation": "The question asks for a measure of readiness, not for the reason that a system failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An internal room booking app of a company.",
+      "inEvidence": "Product team members and their prototypes.",
+      "severity": "none",
+      "explanation": "The studied people work in product teams, and the case is such a team.",
+      "suggestedFix": ""
+    }
+  ]
+}

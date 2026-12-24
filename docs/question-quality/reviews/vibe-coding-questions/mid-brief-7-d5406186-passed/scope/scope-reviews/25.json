@@ -1,0 +1,100 @@
+{
+  "questionKey": "mY16egjeUEZH",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Shop owners with no web experience.",
+      "inEvidence": "Twelve novices, and non-technical users in a second study.",
+      "standing": "match",
+      "explanation": "Owners without web experience are novices in the sense of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A tool generates a whole site after a start wizard, then the owner adapts the site in several steps.",
+      "inEvidence": "Novices in an AI full-site generator go through onboarding and then customization.",
+      "standing": "match",
+      "explanation": "The wizard is the onboarding and the adaptation is the customization, in the same order.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Owners who fail to finish the steps.",
+      "inEvidence": "\"Task completion fell to 67 and then 33 percent\".",
+      "standing": "match",
+      "explanation": "Both are about completion of the steps. The placement of the help follows from where the failures are.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "More owners fail as the customization continues.",
+      "inEvidence": "Novices finish onboarding \"but fail more as the work moves to customization\".",
+      "standing": "match",
+      "explanation": "Failure rises along the work in both, from the start to the later changes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No tool name and no percentages.",
+      "inEvidence": "Twelve novices with Wix ADI.",
+      "standing": "match",
+      "explanation": "The answer uses only the order of the difficulty and no rate from the small sample. A second study also found that such users stop at later work.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Spend most of the help on the later changes.",
+      "inEvidence": "Moderate grade, with a large fall in completion.",
+      "standing": "match",
+      "explanation": "\"Most of your help\" is a priority and not a claim that each owner will fail there.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Twelve novices with Wix ADI and eye tracking in 2025, with a 2026 mixed-methods study\". The claim compares completion across tasks and names no assigned groups"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "\"Because more owners fail as the customization continues\".",
+      "inEvidence": "Completion fell from one part of the work to the next.",
+      "severity": "none",
+      "explanation": "The reason restates the observed pattern. The question does not predict how much the help raises completion.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A group of thirty owners.",
+      "inEvidence": "Completion rates of a group.",
+      "severity": "none",
+      "explanation": "The answer divides time for a group and says nothing certain about one owner.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"More owners fail\".",
+      "inEvidence": "67 percent and then 33 percent completed the tasks.",
+      "severity": "none",
+      "explanation": "The comparative form leaves room for owners who finish.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of the tool on one task is explained.",
+      "inEvidence": "No benchmark or corpus.",
+      "severity": "none",
+      "explanation": "The question is about where people need help.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An AI tool that generates whole sites\".",
+      "inEvidence": "The completion rates come from Wix ADI only.",
+      "severity": "minor",
+      "explanation": "The pattern of one tool stands for the whole kind of tool. The second study points the same way, so the priority of a player would not change.",
+      "suggestedFix": "Describe the tool as a site builder such as Wix ADI."
+    }
+  ]
+}

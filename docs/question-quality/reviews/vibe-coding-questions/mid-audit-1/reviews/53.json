@@ -1,0 +1,121 @@
+{
+  "questionKey": "sXUHcEz32bZN",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A benchmark had agents build many games and looked at their behavior. In which aspect of the work were the agents strongest?",
+  "inferredObjective": "The player knows that an agent quickly gives a game that starts and plays, but is weaker on complete rules, end states and the verification of behavior.",
+  "givenInformation": [
+    "Coding agents built 97 games in 11 genres",
+    "The behavior of the games was verified"
+  ],
+  "explanationOnly": [
+    "The benchmark name",
+    "The number of games and genres",
+    "The year 2026"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Agents are usually good at a first version that runs. Complete rules, correct end states and checks at runtime need deeper work, so they lag behind.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Agents produce a runnable first version more easily than a complete and verified one.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "'Playable foundations' means the basic loop: the game starts, draws and accepts input.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A definition of the term, with what it excludes"
+    },
+    {
+      "text": "The benchmark scored the four parts separately on a comparable scale.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The measure that ranks the parts, such as the pass rate for each part"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "A playable foundation already includes the rules, so the question looks for the separate part that agents code most exactly.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "An answer text that limits the foundation to start, display and input"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Agents can run a build, read the output and repeat, so the verification loop is their natural strength.",
+      "assumptions": ["The agents had tools to run and observe the games"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A game needs visual and timed interaction, which agents observe poorly. A check of that kind is harder than the first build.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A window, a loop, movement and a score appear in thousands of tutorials, so an agent reproduces them with ease.",
+      "assumptions": ["The foundation is the basic loop only"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the least demanding part of the four and agrees with the common experience of a fast demo and a slow finish.",
+      "resolvedBy": "A definition of the term"
+    },
+    {
+      "answer": "C",
+      "argument": "Rules are explicit logic in text, and agents convert written logic to code well.",
+      "assumptions": ["The prompt states every rule"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It holds for simple games with full specifications. Across 11 genres, interacting rules are where omissions occur.",
+      "resolvedBy": "The pass rate for rules"
+    },
+    {
+      "answer": "D",
+      "argument": "A win or loss check is often one condition, so it is easy to write.",
+      "assumptions": ["Each game has one simple end state"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "End states appear late in play, so an agent that tests only the start leaves them incomplete.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "The success rate of the agents on each part",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The criterion in the question, such as 'Which part did the agents complete most often?'"
+    }
+  ],
+  "secondReadWords": ["Playable foundations", "verify how they behaved"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'Playable foundations' is a term of the study and has no definition. A player can think that it includes 'Game rules' and 'Ending conditions', because a playable game needs both.",
+      "recommendation": "Use plain words that exclude the rest, such as 'A game that starts and accepts input'."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'handle best' has no criterion. The setup does not say how the benchmark scored the parts, so a player must guess between completeness, correctness and frequency.",
+      "recommendation": "State the measure, such as 'Which part did the agents complete most often?'."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'verify how they behaved' has a pronoun with two referents, the games and the agents. It is also a second read to see that the agents did the verification.",
+      "recommendation": "Write 'and then test the behavior of those games'."
+    }
+  ],
+  "verdict": "reword"
+}

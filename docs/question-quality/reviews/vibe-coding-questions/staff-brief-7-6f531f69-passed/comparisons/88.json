@@ -1,0 +1,13 @@
+{
+  "questionKey": "49XmiB9azv/O",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective separates another cause from facts that weaken or support a link. The reviewer describes the same act as finding a confounding factor and telling it from a supporting mechanism. The four discoveries in the text are exactly these kinds of facts.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The question asks for \"a cause other than the tests\", and only \"write better code before the first test\" names something that acts before the tests and can improve the apps. General reasoning removes the other three.",
+      "suggestedFix": "Remove the words \"a cause other than the tests\" from the question and ask which discovery most weakens the colleague's conclusion, so that the player must see the need for another cause."
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "22jkwAKu8VLW",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Android screens that two AI models generated, one in Jetpack Compose and one in an older toolkit.",
+      "inEvidence": "Generated native Android screens, in Jetpack Compose and in other layout methods.",
+      "standing": "match",
+      "explanation": "The artifacts and the toolkit contrast are the ones that the claim names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The same prompts, but the model and the toolkit change together.",
+      "inEvidence": "Several AI tools generated screens, and the layout toolkit made a difference to accessibility.",
+      "standing": "match",
+      "explanation": "The setup is a specific case in which the toolkit effect of the claim can explain the scan result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of accessibility faults that a scanner finds.",
+      "inEvidence": "702 accessibility issues across four studies.",
+      "standing": "match",
+      "explanation": "Both count accessibility faults in the generated screens.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The Compose screens have fewer faults, so the toolkit is a rival explanation for the model.",
+      "inEvidence": "\"Jetpack Compose screens were more accessible than screens built with other layout methods\".",
+      "standing": "match",
+      "explanation": "The advantage of Compose has the same direction in the setup and the claim, and it justifies a test in one toolkit.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The test puts both models in one toolkit and scans again.",
+      "inEvidence": "One paper, seven UI types, three AI tools. Explicit requests for accessibility often added problems.",
+      "standing": "match",
+      "explanation": "The limits do not change the need to hold the toolkit constant. The limit on explicit requests also gives no support to the wrong answer that asks for accessible screens.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The new test shows \"whether\" the model explains the difference.",
+      "inEvidence": "Moderate grade for the toolkit difference.",
+      "standing": "match",
+      "explanation": "The question leaves the result of the test open and does not say that the toolkit is the cause.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "unknown",
+    "basis": "\"One 2026 paper with four studies of seven mobile UI types\" does not say if the researchers assigned the toolkit or compared the screens after generation."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The toolkit is a possible explanation that a test must exclude.",
+      "inEvidence": "The toolkit \"matters\", and Compose screens were more accessible.",
+      "severity": "none",
+      "explanation": "The question asks for a test of a cause. It does not state one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One comparison of two models needs a further test.",
+      "inEvidence": "A difference across 702 issues.",
+      "severity": "none",
+      "explanation": "The answer does not claim that the general difference holds for these 100 screens.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The question gives no rate and no fixed result.",
+      "inEvidence": "Compose screens were more accessible across the studies.",
+      "severity": "none",
+      "explanation": "The word \"whether\" keeps both results possible.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The draft conclusion about model A is put to a test.",
+      "inEvidence": "A toolkit difference across four studies.",
+      "severity": "none",
+      "explanation": "The answer asks for new data and does not use the corpus difference as the explanation of this case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Two unnamed AI models that generate Android screens.",
+      "inEvidence": "ChatGPT, Sabiá and GitHub Copilot.",
+      "severity": "none",
+      "explanation": "The need to hold the toolkit constant does not depend on a result that applies to all models.",
+      "suggestedFix": ""
+    }
+  ]
+}

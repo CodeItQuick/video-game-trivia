@@ -1,0 +1,7 @@
+{
+  "questionKey": "iGKp42nnp3n/",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate the faults that a build or compiler catches from wrong behavior that it accepts. The question asks for the limit of a clean build in a case, so conceptual-understanding fits. The player must know what a Kotlin build checks, and the setup does not tell it.",
+  "flags": []
+}

@@ -1,0 +1,9 @@
+{
+  "questionKey": "JbawZZHhHZ1h",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to see that a tie on short functions does not rank models for whole apps. The question puts this into a choice by price, and the answers are judgments of what the scores support, so the type fits.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The blind review marks the question as answerable without knowledge. The setup puts \"one short function\" beside \"whole web apps\", and the key names the same contrast, so general reasoning about unlike tasks gives the answer.", "suggestedFix": "Remove the contrast from the key, for example ask which further result the team needs before it compares prices, with several plausible benchmarks as the answers." }
+  ]
+}

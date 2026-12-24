@@ -1,0 +1,20 @@
+{
+  "questionKey": "INmKiWUJx7Im",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    { "aspect": "population", "inQuestion": "A person who does not understand the code of two generated scripts", "inEvidence": "\"non-programmers\" and \"programs they cannot read\"", "standing": "match", "explanation": "The setup states the same lack of code knowledge.", "suggestedFix": "" },
+    { "aspect": "conditions", "inQuestion": "Two candidate scripts that clean phone numbers, judged on selected inputs", "inEvidence": "Candidate SQL programs on \"chosen inputs\", and LLM data-wrangling scripts", "standing": "match", "explanation": "The person selects between candidates by their outputs, as in the first study, and phone number cleaning is data wrangling, as in the second. The claim does not say how the inputs were chosen, but a choice between outputs needs outputs that differ.", "suggestedFix": "" },
+    { "aspect": "outcome", "inQuestion": "Which script to prefer", "inEvidence": "Selections between candidates that matched expert annotators at 75 percent accuracy", "standing": "match", "explanation": "The measured result is the quality of a choice between candidates, which is what the question asks for.", "suggestedFix": "" },
+    { "aspect": "direction", "inQuestion": "Outputs on concrete inputs help the person choose", "inEvidence": "\"Checking behavior on concrete inputs lets people judge programs they cannot read\"", "standing": "match", "explanation": "Observed behavior supports the judgment in both.", "suggestedFix": "" },
+    { "aspect": "limits", "inQuestion": "The outputs are phone numbers, which a person can judge by eye", "inEvidence": "75 percent accuracy in one study, 18 users in the other", "standing": "match", "explanation": "The accuracy is not perfect, but the question calls this a next step and not a proof that the script is correct.", "suggestedFix": "" },
+    { "aspect": "certainty", "inQuestion": "\"Which next step best shows you\"", "inEvidence": "Moderate grade", "standing": "match", "explanation": "\"Best\" ranks four options. The ten equal outputs in the setup already show that more similar rows tell little, and the claim supports the use of behavior.", "suggestedFix": "" }
+  ],
+  "design": { "kind": "unknown", "basis": "\"A 2022 text-to-SQL study\" and \"a 2025 study of 18 users\": the words do not say if the researchers assigned conditions" },
+  "overstatements": [
+    { "kind": "cause", "inQuestion": "A run on unusual inputs shows which script to prefer", "inEvidence": "A check on concrete inputs \"lets people judge\" programs", "severity": "none", "explanation": "The question repeats the enabling relation of the claim and adds no stronger effect.", "suggestedFix": "" },
+    { "kind": "individual", "inQuestion": "The best next step for one person", "inEvidence": "75 percent accuracy across non-programmers", "severity": "none", "explanation": "The question does not promise that this person selects the correct script.", "suggestedFix": "" },
+    { "kind": "likelihood", "inQuestion": "The step that \"best shows\" the preference", "inEvidence": "A match with experts in most cases", "severity": "none", "explanation": "\"Best\" compares the options and does not say that the step always works.", "suggestedFix": "" },
+    { "kind": "diagnosis", "inQuestion": "No script failed yet", "inEvidence": "Studies of people who judge programs", "severity": "none", "explanation": "There is no failure that the question explains.", "suggestedFix": "" },
+    { "kind": "generalization", "inQuestion": "Two scripts from \"a model\"", "inEvidence": "Codex candidates for SQL, and LLM data-wrangling scripts", "severity": "none", "explanation": "The case stays with small data scripts, which the second study covers.", "suggestedFix": "" }
+  ]
+}

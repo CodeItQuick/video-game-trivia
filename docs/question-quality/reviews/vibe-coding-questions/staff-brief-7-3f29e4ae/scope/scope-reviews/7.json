@@ -1,0 +1,100 @@
+{
+  "questionKey": "lPb59GZwruYc",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Sales staff who cannot program and who approve AI-written analyses.",
+      "inEvidence": "Marketing and sales professionals, described as people who cannot program.",
+      "standing": "match",
+      "explanation": "The staff in the setup are a part of the group that was studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A warning says that the tool often errs, and the staff judge code with a plain summary.",
+      "inEvidence": "Business users were \"warned that the AI errs\" and judged AI-generated output.",
+      "standing": "match",
+      "explanation": "The warning and the task to verify AI work are both in the studied situation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The staff approve analyses with serious flaws, such as a region that is absent from the summary.",
+      "inEvidence": "Users \"still missed critical flaws, many needing no technical knowledge\".",
+      "standing": "match",
+      "explanation": "Four regions in place of five is a flaw that a person can see without technical knowledge.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The case speaks against a lack of programming knowledge as the explanation.",
+      "inEvidence": "Many of the missed flaws needed no technical knowledge.",
+      "standing": "match",
+      "explanation": "A missed flaw that needs no technical knowledge is evidence against that explanation, as the answer says.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The conclusion is about \"this typical case\".",
+      "inEvidence": "\"Many\" of the flaws needed no technical knowledge, so some did.",
+      "standing": "match",
+      "explanation": "The question limits the conclusion to flaws of this type and does not say that programming knowledge never helps.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The case \"speaks against\" one explanation.",
+      "inEvidence": "Moderate grade, with consistent results for beginners in other studies.",
+      "standing": "match",
+      "explanation": "\"Speaks against\" is weaker than \"excludes\", and the question does not select the true explanation.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2025 survey study of marketing and sales professionals\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "One explanation of the approvals does not fit the case.",
+      "inEvidence": "The survey found missed flaws that needed no technical knowledge.",
+      "severity": "none",
+      "explanation": "The question weakens a causal explanation and puts no other cause in its place.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The staff of one company approved most of the flawed analyses in a test.",
+      "inEvidence": "A group of business users missed critical flaws.",
+      "severity": "none",
+      "explanation": "The approvals are a given fact of the scenario and not a forecast from the group result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The case is \"typical\" of the approvals in this test.",
+      "inEvidence": "\"Many\" missed flaws needed no technical knowledge.",
+      "severity": "none",
+      "explanation": "\"Typical\" is close to \"many\", and it describes the test in the setup and not all users.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player judges an explanation from the details of the case.",
+      "inEvidence": "A survey study, with no benchmark or corpus difference.",
+      "severity": "none",
+      "explanation": "The visible flaw supports the answer, and no benchmark score is used to explain it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Sales staff who check AI analyses at work.",
+      "inEvidence": "Marketing and sales professionals who judged AI output.",
+      "severity": "none",
+      "explanation": "The question stays with the professional group that the survey studied.",
+      "suggestedFix": ""
+    }
+  ]
+}

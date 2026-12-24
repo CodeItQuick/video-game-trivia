@@ -1,0 +1,100 @@
+{
+  "questionKey": "2kRDV8qmddNW",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A shop app that a founder made with an AI app builder.",
+      "inEvidence": "Apps from six AI app builder platforms in three domains.",
+      "standing": "match",
+      "explanation": "The app comes from the type of platform that was studied. The claim does not name the three domains, and the shop is only an example.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The screens look finished, and nobody inspected the code yet.",
+      "inEvidence": "Polished user interfaces over absent or broken backends.",
+      "standing": "match",
+      "explanation": "Finished screens with an unknown backend are the situation in which the finding is useful.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The state of the backend compared with the screens.",
+      "inEvidence": "The backend is absent or broken, and no platform scored above 60 percent on engineering quality.",
+      "standing": "match",
+      "explanation": "\"Needs parts built or repaired\" corresponds to \"absent or broken\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The backend is behind the screens.",
+      "inEvidence": "The interface is polished and the backend is not.",
+      "standing": "match",
+      "explanation": "The same side is weaker in the answer and in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "An assumption for a first estimate, before a look at the code.",
+      "inEvidence": "18 evaluation cells, which the authors call descriptive of the sample.",
+      "standing": "match",
+      "explanation": "The sample limit asks for caution about other platforms. The question keeps that caution, because the assumption is temporary and the code is still to be seen.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"do you assume for your first estimate\".",
+      "inEvidence": "Moderate grade, from a small descriptive sample.",
+      "standing": "match",
+      "explanation": "An assumption is weaker than a statement of fact, and it fits the grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Six platforms, three domains and 18 evaluation cells\", with scores such as \"none scored above 60 percent on engineering quality\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question names a probable state of the backend.",
+      "inEvidence": "Scores that describe the output of the platforms.",
+      "severity": "none",
+      "explanation": "The question does not say why the backend is behind.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A starting assumption about one shop app.",
+      "inEvidence": "A pattern across six platforms.",
+      "severity": "none",
+      "explanation": "The words \"assume\" and \"first estimate\" ask what to expect, and they do not give the state of this app as known.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The backend is assumed to be incomplete.",
+      "inEvidence": "Platforms produce polished interfaces over absent or broken backends.",
+      "severity": "none",
+      "explanation": "The answer is a planning assumption and does not say that each such app has this fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question estimates the remaining work. It explains no failure.",
+      "inEvidence": "Scores across 18 evaluation cells.",
+      "severity": "none",
+      "explanation": "No fault of this app is explained with the platform scores.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One unnamed AI app builder.",
+      "inEvidence": "Six platforms, descriptive of the sample.",
+      "severity": "none",
+      "explanation": "The question uses the pattern as a first assumption for one builder and makes no statement about all builders.",
+      "suggestedFix": ""
+    }
+  ]
+}

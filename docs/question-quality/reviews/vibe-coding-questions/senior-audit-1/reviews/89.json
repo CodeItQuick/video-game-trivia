@@ -1,0 +1,106 @@
+{
+  "questionKey": "Dd9533Wn90va",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Business users heard that the AI makes many errors, and then they reviewed its code. Did the warning help them to avoid its errors?",
+  "inferredObjective": "The player knows that a general warning does not give people the skill to find errors in generated code.",
+  "givenInformation": [
+    "The users were business users.",
+    "They were told that the AI often errs.",
+    "The warning came before they checked the generated code."
+  ],
+  "explanationOnly": [
+    "The study that measured the effect, which the setup does not name."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A warning raises caution, but business users usually cannot read code well enough to find the error. Research on automation bias also finds that general warnings have a weak effect.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The business users could not read code well.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Protection was measured as the detection of wrong code, and the measured effect was small.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "What the study measured, such as the share of wrong outputs that users accepted with and without the warning."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Protection means that the users became more careful and relied less on the AI, not that they found the errors.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "A statement that protection means that users found the wrong code."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A clear warning just before the check makes people look closely, so they catch most errors.",
+      "assumptions": ["The users have the skill to find errors when they look."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Business users usually lack that skill, so more attention does not find most errors.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A user who believes the warning can refuse all generated code and so avoid every error.",
+      "assumptions": ["All users stop use of the AI."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The users did check the code, and no warning removes all errors.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Warnings can lower blind trust, so users reject more bad output than they do without one.",
+      "assumptions": ["Protection means lower reliance on the AI."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It holds only if lower reliance counts as protection. The scenario is about a check of code, where skill is the limit.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The warning says that errors exist but not where they are, and a person who cannot read code cannot find them.",
+      "assumptions": ["The users are not programmers."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It follows from the usual skill of business users and from the known weak effect of general warnings.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["protect them"],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The question asks 'How much did that warning protect them?' as if a result was measured, but the setup names no study, no measure and no comparison group. 'Protect' can mean lower trust or more errors found, and the first meaning supports 'Quite well'.",
+      "recommendation": "Say that a study measured how often the users accepted wrong code, with the warning and without it."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "'Mostly well', 'Completely' and 'Quite well' all say that the warning worked. 'Very little' is the only answer that says that it did not, so it stands out.",
+      "recommendation": "Use answers with different outcomes, such as 'It made them reject good code' or 'It helped only on short code'."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Mostly well' and 'Quite well' mean almost the same, so neither can be the one correct answer. 'Completely' is not believable. Fewer than two wrong answers are a separate, real choice.",
+      "recommendation": "Replace one of the two near synonyms and 'Completely' with other effects that a warning can have."
+    }
+  ],
+  "verdict": "reword"
+}

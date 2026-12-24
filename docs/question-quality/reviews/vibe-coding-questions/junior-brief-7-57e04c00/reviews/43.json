@@ -1,0 +1,100 @@
+{
+  "questionKey": "JyFSzgmhFCpo",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Before a hotel buys an AI site generator for staff without web skills, which test task best reveals if those staff will reach a point where they cannot continue?",
+  "inferredObjective": "The player knows that a first generated site is the easy part and that specific changes afterward are where people without experience fail.",
+  "givenInformation": [
+    "Office staff without web experience will manage the site.",
+    "The demo already showed a complete site from a short description.",
+    "The hotel wants to know the risk that the staff get stuck."
+  ],
+  "explanationOnly": [
+    "Generators do well on usual pages and less well on unusual requirements."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The demo already covered generation. Management of the site means specific changes that the tool does not expect, and this task puts the real staff in that situation.",
+  "confidence": 0.86,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The staff will change the site after it is generated.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Specific changes are harder with such tools than setup or first generation.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The staff can get stuck before the site is live, in the setup of the tool.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the staff will manage the site, which is continuous work after the setup."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A requirement that is particular to this hotel forces the staff beyond the standard output, where a person without web knowledge has no fallback.",
+      "assumptions": ["Such changes occur in normal management."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It tests the actual users on the continuous work, and the demo gave no evidence about it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "People without web experience often fail at accounts, domains and publication, and the words \"without any help\" make the test strict.",
+      "assumptions": ["The staff do the setup themselves, and it is the hardest moment."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Setup has written steps and occurs one time, often with vendor support. Success there tells little about months of changes.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The seller gave the demo description, so a test with the staff's own words is fairer.",
+      "assumptions": ["The first description is the difficult skill."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It mostly repeats the demo. A complete first site is the thing that the tool does well.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Several designs show how reliable the generator is and if the staff can judge the output.",
+      "assumptions": ["The choice of a design is a likely obstacle."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A choice between finished designs needs no change of the site, so nobody meets an obstacle.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "How much the task reveals about the risk that the staff get stuck while they manage the site.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": ["fit the room page to a special hotel rule"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Fit the room page to a special hotel rule\" is unclear on the first read. The rule can be a law, a house rule or a booking condition, and \"fit\" does not say if staff change text or behavior. The player must guess that it means a specific change of the generated site.",
+      "recommendation": "Name a concrete rule and the change, for example: \"The staff change the room page to require two nights on weekends\"."
+    }
+  ],
+  "verdict": "reword"
+}

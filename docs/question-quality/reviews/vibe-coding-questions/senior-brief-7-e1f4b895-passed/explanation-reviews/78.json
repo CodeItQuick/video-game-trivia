@@ -1,0 +1,15 @@
+{
+  "explanationKey": "neU8Hjcv1H7u",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"They kept extending a failing prompt even in cases where a fresh one was the better choice\" is the reason in the marked answer, and \"Keep the button\" is its decision.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the button \"that nobody clicks\", the added detail, the lost text and the practice, which are all in the setup or the answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains why low use is poor evidence: the button \"shows a habit, and it does not show that nobody needs it\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The answer about practice gets a direct reply: \"Practice alone is a weak reason to keep the button, because the prompting of these beginners did not improve during the study\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"One study observed\" introduces the finding, and \"So a button that nobody clicks shows a habit\" marks the conclusion. \"Sometimes the better choice\" does not overstate the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the size, the population and the age of the model: \"120 beginning coders with a code model of 2023\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It ends with an action: \"Keep the button, and tell beginners when to use it\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that prompts extend earlier ones, that many programs fail and that the button is almost never clicked. The rest is a study result.", "suggestedFix": "" }
+  ]
+}

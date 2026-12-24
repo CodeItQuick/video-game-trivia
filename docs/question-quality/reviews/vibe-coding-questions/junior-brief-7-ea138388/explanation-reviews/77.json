@@ -1,0 +1,15 @@
+{
+  "explanationKey": "yJnTqePrOej6",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"the trial must measure the time from the error to the working program\" is the marked result in other words.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The clarity rating, the time estimate and the frequent use are the displayed alternatives, and the goal about time is in the setup. The two studies are cited as research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It derives the measure from the goal: \"The goal is about time\", so a measured time is the direct evidence.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the estimated half time reads that \"an estimate of time\" records \"what the students feel\", and that \"Feeling and speed can differ\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The rule about the measure comes from the goal and is not credited to a study. Both study sentences stay with the claim: one of six tasks, and perceived gains that did not reach measured performance.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year and sample of each study are given, and GPT-4 is named. The crowdsourced recruitment does not change which trial result the player needs.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to measure the outcome that the goal names, and not to accept ratings, estimates or use counts in its place.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup states the goal of less lost time and the comparison with and without the explanation. The explanation adds no other fact of the course.", "suggestedFix": "" }
+  ]
+}

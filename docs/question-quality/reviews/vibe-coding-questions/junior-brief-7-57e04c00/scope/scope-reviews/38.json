@@ -1,0 +1,97 @@
+{
+  "questionKey": "1xOMmOMuSZa1",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Marketing staff who check AI output.",
+      "inEvidence": "'marketing and sales professionals' in a 2025 survey study.",
+      "standing": "match",
+      "explanation": "The staff in the setup are the group that was studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Staff who saw a warning approve a report whose text contradicts its own table.",
+      "inEvidence": "Business users 'warned that the AI errs still missed critical flaws, many needing no technical knowledge'.",
+      "standing": "match",
+      "explanation": "The warning, the missed flaw and the lack of a need for technical knowledge are all in the claim. The claim speaks of generated code and the setup of a report, but the missed flaw is of the studied kind.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A checklist that pairs each statement with its numbers addresses the missed error.",
+      "inEvidence": "The studies measured how often people miss flaws. The only aid in the claim is step-by-step reformatting, which 'helped only partly'.",
+      "standing": "wider",
+      "explanation": "The claim shows that a warning is not sufficient, which rules out one wrong answer. It gives no result for a checklist. The missing fact is that a paired checklist makes such reviewers find more flaws.",
+      "suggestedFix": "Ask what the missed error shows about the warning, with the answer that staff can miss a flaw that needs no technical knowledge although they were warned."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The checklist improves detection.",
+      "inEvidence": "Warned users still missed flaws, and no result for a checklist is given.",
+      "standing": "match",
+      "explanation": "No part of the claim points the other way. The gap is that the aid was not measured, and the outcome aspect holds it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The change 'addresses' the error, with no limit.",
+      "inEvidence": "The aid that was studied 'helped only partly'.",
+      "standing": "wider",
+      "explanation": "A player learns that a better review format solves the problem, but the nearest tested format left many flaws unseen.",
+      "suggestedFix": "Say that the change can reduce this kind of error and does not remove it."
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One change is the correct remedy.",
+      "inEvidence": "Moderate grade for the failure to verify, and no evidence for this remedy.",
+      "standing": "wider",
+      "explanation": "The question presents an untested remedy as firmly as the measured failure.",
+      "suggestedFix": "Ask for the reason why the larger warning is not sufficient, which the claim supports."
+    }
+  ],
+  "design": { "kind": "observational", "basis": "A 2025 survey study of marketing and sales professionals, with consistent results for beginners" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The introduction of a checklist 'addresses this kind of missed error'.",
+      "inEvidence": "A survey study that shows missed flaws after a warning and a partial benefit of another aid.",
+      "severity": "material",
+      "explanation": "The question predicts the effect of a change that the claim does not report. The correct answer depends on that effect.",
+      "suggestedFix": "Ask what the finding shows about a warning as a protection, and do not ask for a remedy."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team missed one error last week.",
+      "inEvidence": "Business users as a group missed critical flaws.",
+      "severity": "none",
+      "explanation": "The missed error is a given event of the scenario and not a prediction from the group result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The change addresses this kind of error.",
+      "inEvidence": "Reformatting helped only partly.",
+      "severity": "minor",
+      "explanation": "'Addresses' has no sign that some errors remain, but a player does not read it as a promise that no error passes.",
+      "suggestedFix": "Use 'is most likely to reduce' in place of 'addresses'."
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The setup reports the contradiction directly.",
+      "inEvidence": "No benchmark is used.",
+      "severity": "none",
+      "explanation": "No difference across tasks explains this failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Marketing staff at one company.",
+      "inEvidence": "Marketing and sales professionals, with consistent results for beginners.",
+      "severity": "none",
+      "explanation": "The question stays with the professionals that the survey studied.",
+      "suggestedFix": ""
+    }
+  ]
+}

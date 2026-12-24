@@ -1,0 +1,44 @@
+{
+  "questionKey": "My7YKhrb+OO9",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "When students asked an AI teaching assistant for help with a bug, how much background did they usually give?",
+  "inferredObjective": "The player knows that people tend to ask for debugging help without the code, the error or the steps that a helper needs.",
+  "givenInformation": ["An AI teaching assistant logged the questions", "There were more than 2,500 questions in one semester", "Many questions were about debugging"],
+  "explanationOnly": ["The count of 2,500 questions", "The length of one semester"],
+  "selectedAnswer": "B",
+  "selectedReason": "Novices often send only a short complaint or an error line. It is also the only answer that states an amount, which is what 'how much' asks for.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Students usually omit useful detail when they ask for debugging help.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Context means what the student typed, not what the assistant collected by itself.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A course can require design notes, and a student can paste them into a request.", "assumptions": ["The course required design notes"], "contradictsScenario": false, "standing": "wrong", "reason": "Students with a bug rarely write design notes, and nothing in the setup suggests them.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A stuck student wants a fast answer and does not know which details matter, so the request is short and vague.", "assumptions": ["The assistant did not force a template"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the common behavior of novices who ask for help.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Course assignments often come with tests, so a student can paste the failed ones.", "assumptions": ["Tests were supplied and students pasted all of them"], "contradictsScenario": false, "standing": "edge-case", "reason": "It depends on a course format that the setup does not mention, and complete cases are rare even then.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Students who learned to write bug reports list the steps that cause the fault.", "assumptions": ["Students had training in bug reports"], "contradictsScenario": false, "standing": "wrong", "reason": "Full steps are a professional habit that novices seldom have.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "'How much context' asks for an amount, and only 'Very little' is an amount. The other three name kinds of material with a strong qualifier: 'Detailed', 'Complete', 'Full'. The one modest answer stands out with the question covered.",
+      "recommendation": "Give the four answers one form. For example, ask what the typical request contained, and make each answer a concrete item."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Detailed design notes', 'Complete test cases' and 'Full reproduction steps' all describe an ideal request. A person who knows students drops all three at once.",
+      "recommendation": "Replace at least two of them with partial context that a student plausibly sends, such as an error message alone or a code file with no error."
+    }
+  ],
+  "verdict": "reword"
+}

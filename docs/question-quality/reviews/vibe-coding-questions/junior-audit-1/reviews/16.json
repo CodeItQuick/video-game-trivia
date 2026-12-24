@@ -1,0 +1,115 @@
+{
+  "questionKey": "eHk1BrYZp0oS",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "LLMs wrote games from specifications, and a benchmark ran the games. Did more games start, or did more games do what the specification says?",
+  "inferredObjective": "The player knows that a generated program that runs is not yet a program that meets its specification.",
+  "givenInformation": [
+    "The benchmark is from 2026 and used 14 LLMs.",
+    "The input for each game was a written specification.",
+    "The benchmark ran each project."
+  ],
+  "explanationOnly": [
+    "The number of models",
+    "The rates for a start and for a match with the specification"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A game must run before it can show the specified behavior, so a start is the lower bar. Models usually produce code that starts more easily than code that meets each requirement.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The benchmark judged the match with the specification from the game as it ran.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement of how the benchmark measured the match with the specification"
+    },
+    {
+      "text": "Some games that ran did not meet the specification.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The benchmark compared the source code with the specification, apart from the run. Code can then contain each specified feature and still fail to start.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "A statement that the match was judged during the run"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A start needs only valid code and assets. A match needs a start and also the correct rules, controls and content.",
+      "assumptions": ["The match is judged on the game as it runs."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "A game that does not start cannot show a match, so the start is at least as frequent, and real programs miss some requirements.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Models follow written text well, but a game project fails on an engine setting or an absent asset.",
+      "assumptions": ["The match is judged from the code, not from the run."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a separate check of the code, and the setup mentions only that the benchmark ran each project.",
+      "resolvedBy": "How the benchmark judged the match"
+    },
+    {
+      "answer": "C",
+      "argument": "Complete games are hard to generate, so most projects fail on both measures.",
+      "assumptions": ["The question asks if the games succeeded, not which success was more frequent."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The question compares two rates, and low rates can still differ.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "If each game that starts also meets its specification, the two rates are the same.",
+      "assumptions": ["No game that runs misses a requirement."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Generated programs that run commonly miss requirements, so equal rates are not realistic.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "more often",
+      "decidedBy": "The share of games that started against the share that met the specification",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The method that measured the match with the specification"
+    }
+  ],
+  "secondReadWords": ["Neither one"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says that the benchmark \"ran each project\", but not how it judged a match with the specification. A check of the code apart from the run can make \"Matching the spec\" the more frequent result.",
+      "recommendation": "Add that the benchmark compared the behavior of each game as it ran with its specification."
+    },
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Neither one\" has two meanings after \"Which did the games manage more often?\": the games failed at both, or no difference exists. The second meaning is the same as \"Both equally\".",
+      "recommendation": "Remove \"Neither one\" and use a third property of a game that the benchmark can measure."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Neither one\" and \"Both equally\" only fill the set around a choice of two. A person with some knowledge considers \"Matching the spec\" and no other wrong answer.",
+      "recommendation": "Replace both fillers with specific results, such as good visuals or correct game rules."
+    }
+  ],
+  "verdict": "reword"
+}

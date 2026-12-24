@@ -1,0 +1,13 @@
+{
+  "questionKey": "P2DUuMCS7FK6",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to weigh a reported success by who judged it. The text tests this, because the key is that the builder was the only judge. The type evidence-interpretation fits: the setup shows a result, and the player names the fact that limits it.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. \"The clinician was the only person who judged the app\" is the only answer about the judgment behind \"all eight\". The other three are about the code, the corrections and the help during the build, so general caution about self-assessment gives the answer.",
+      "suggestedFix": "Replace the answer about many corrections with one that is also about the evaluation but leaves the count intact, such as that the clinician chose the eight requirements without other users."
+    }
+  ]
+}

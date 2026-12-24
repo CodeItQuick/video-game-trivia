@@ -1,0 +1,108 @@
+{
+  "questionKey": "QVm1zlr+cSk8",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In one benchmark from 2025, agents had to add features to real repositories from plain-language requests. What percentage did the top agent complete?",
+  "inferredObjective": "The player recalls the top score of one feature benchmark, or has a rough sense that agents failed most such requests in 2025.",
+  "givenInformation": [
+    "The benchmark is from 2025.",
+    "The requests are in plain language with no code hints.",
+    "The work happens in real repositories."
+  ],
+  "explanationOnly": [
+    "The name of the benchmark and the exact top score.",
+    "Common failures, such as regressions in existing features."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "I recall a 2025 feature benchmark for vibe coding with a top score just below 30 percent. The value also fits work that is harder than bug fixes with detailed issues.",
+  "confidence": 0.83,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The benchmark is the one with a top score near 30 percent, and not another feature benchmark with a lower or higher top score.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The name of the benchmark, or its models and the size of its tasks."
+    },
+    {
+      "text": "Success means that the tests for the new feature and the existing tests pass.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The benchmark is similar to the popular issue-fixing benchmarks, where top agents of 2025 solved about 70 percent or more.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "The name of the benchmark, or a comparison with the score on issue fixes."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Whole features in real repositories, with no hint about files or signatures, are very hard. Some feature benchmarks report top scores near 10 percent.",
+      "assumptions": ["The tasks are large features that touch many files."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It holds only for very large tasks. The setup does not give the size of the tasks.",
+      "resolvedBy": "The size of the tasks or the name of the benchmark."
+    },
+    {
+      "answer": "B",
+      "argument": "The question asks for the best score, and top models look nearly perfect on small coding tests.",
+      "assumptions": ["The tasks are as easy as single-function exercises."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Real repositories and requests without hints are far from single-function exercises.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Top agents of 2025 solved about this share of curated real issues in open-source repositories.",
+      "assumptions": ["Feature requests are as tractable as curated bug reports."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Features need new behavior with no failing code to locate, and the setup removes the hints that issue texts often hold.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Agents are capable enough to finish some features but break or misread most of them without technical guidance.",
+      "assumptions": ["The features are of moderate size."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It fits the known gap between issue fixes and feature work in 2025, and the result that I recall.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "The highest success rate among the tested agents and models.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": ["code hints"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'A 2025 benchmark' can be one of several, and their top scores differ by a large factor. The setup gives no task size, models or name, so an expert must guess which one is meant.",
+      "recommendation": "Name the benchmark, or give a fact that places the score, such as the size of the tasks and the best model."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "'What was the best success rate?' asks for one published percentage. The figure belongs to the models of one year, and a player makes no decision with it.",
+      "recommendation": "Ask what the low rate means for how a team accepts agent-built features, or why most attempts failed."
+    }
+  ],
+  "verdict": "replace"
+}

@@ -1,0 +1,98 @@
+{
+  "questionKey": "H+nu8ot22kGf",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "I made an app only through requests to an AI. My successor wants to know, detail by detail, if I asked for a behavior or if the AI decided it alone. Which material shows that?",
+  "inferredObjective": "The player knows that the full prompt history is the record of human intent in a vibe coded app, and that the code shows only the result.",
+  "givenInformation": [
+    "You built the app with requests to an AI and wrote no code.",
+    "A colleague takes over the app.",
+    "The colleague asks about many small details, and wants to know if you or the AI chose each one."
+  ],
+  "explanationOnly": [
+    "The app is for room bookings."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Everything that you asked for went through a prompt. A detail that appears in one of the prompts was your wish, and a detail that appears in none was a choice of the AI. Only the full series covers the later requests.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "All your wishes reached the app through the prompts.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "You asked for some details after the first prompt.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Code changes do not say who chose a detail.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The colleague wants to know what the app does now and how each detail came into the code.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The quoted question asks if you wanted the detail or the AI chose it."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The prompts are the only channel for your decisions. The colleague searches them for a detail and finds it or does not find it.",
+      "assumptions": [
+        "The complete series of prompts is available."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It separates requested details from unrequested ones for the complete life of the app.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A version history is the usual handover record. It shows when each detail appeared and with which other changes.",
+      "assumptions": [
+        "The change messages repeat what you requested."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The AI wrote every change, so requested and unrequested details look the same in the code.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A readable description covers all the details of the current app, and the colleague need not read code or many prompts.",
+      "assumptions": [
+        "The AI can infer your intent from the code."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The source is the code, which holds behavior and not the origin of a decision.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The first prompt states the original intent in one place, so anything outside it looks like a choice of the AI.",
+      "assumptions": [
+        "You made no further decision after the first prompt."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup speaks of several requests. Details from later requests would wrongly count as choices of the AI.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

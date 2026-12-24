@@ -1,0 +1,33 @@
+{
+  "questionKey": "W5IxiesswvoV",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Several evaluators judged the same generated web apps. Which factor changed the judgment that an app works?",
+  "inferredObjective": "The player knows that a pass result for a generated app depends on the evaluator, so one automated judge is weak evidence.",
+  "givenInformation": ["There were two benchmarks in 2026.", "They judged whether generated web apps work.", "Several different evaluators judged the same apps."],
+  "explanationOnly": ["The year 2026", "The count of two benchmarks"],
+  "selectedAnswer": "C",
+  "selectedReason": "The apps stayed the same and the evaluators changed, so the evaluator is the only factor in the setup that can move the verdict.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The evaluators varied while the apps stayed the same.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The evaluators disagreed to a notable degree.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An app with more pages has more places for a defect, so it fails more often.", "assumptions": ["The benchmarks compared apps by size."], "contradictsScenario": false, "standing": "wrong", "reason": "The setup describes a change of evaluator on the same apps, and page count is constant for one app.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A large bundle loads slowly, and a slow app can time out in a test.", "assumptions": ["Load time decided the verdict."], "contradictsScenario": false, "standing": "wrong", "reason": "File size does not decide if an app works, and it does not vary between evaluators.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One evaluator checks the screen, another runs a workflow, so the same app passes with one and fails with the other.", "assumptions": ["The evaluators use different methods or models."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer about the factor that the benchmarks varied.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A visual judge can prefer an attractive page.", "assumptions": ["The judge scores appearance."], "contradictsScenario": true, "standing": "wrong", "reason": "The verdict is about whether the app works, and a color theme has no part in that.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["verdict of working"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "'File size' and 'Color theme' have no relation to whether an app works, and 'Page count' is weak. A person with some knowledge rejects all three at once.", "recommendation": "Use factors that an engineer can suspect, for example the framework of the app, the length of the prompt, or the model that wrote the app." },
+    { "part": "setup", "category": "guess-resistance", "severity": "minor", "explanation": "'using several different evaluators on the same apps' gives the answer 'Evaluator choice' almost word for word.", "recommendation": "Ask for the consequence instead, for example what a team must do before it trusts one automated pass result." },
+    { "part": "question", "category": "comprehension", "severity": "major", "explanation": "'the verdict of working' is not natural English and needs a second read.", "recommendation": "Write 'What did the verdict that an app works depend on?'" }
+  ],
+  "verdict": "reword"
+}

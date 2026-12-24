@@ -1,0 +1,15 @@
+{
+  "explanationKey": "gIBEDXhMvODM",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"expect that most of the 20 features do not pass, and keep developer time for them\" is the plan in the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 20 features, the plain language, the existing repository and the check of old functions agree with the setup. \"The other three plans\" names no letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The best pair \"succeeded on 29.94 percent of the tasks\", so a failure of most requests follows.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A plan for a quarter of the features means that three quarters pass. The success rate and \"assume that the agent completes most of the features\" show the error.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The rate belongs to \"FeatBench, a 2025 benchmark\", and \"So expect\" opens the forecast for the shop system. The rate is given for the best pair only, as in the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"two agent frameworks with four models of 2025, so measure newer agents\" gives the limit that matters most, because agents change.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to reserve developer time for most of the delivered features and to measure in the own system.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The year, the everyday words, the existing system and the rule \"pass its tests and break nothing\" stand in the setup. The demo of a small app is a comment on a common belief and not a scenario fact.", "suggestedFix": "" }
+  ]
+}

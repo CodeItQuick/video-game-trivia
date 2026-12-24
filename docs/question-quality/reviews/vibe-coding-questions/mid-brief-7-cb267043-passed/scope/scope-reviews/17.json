@@ -1,0 +1,100 @@
+{
+  "questionKey": "9dI8CBkyrXVk",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI model that builds a booking app.",
+      "inEvidence": "A model that builds an application, in the 2026 ViBench study.",
+      "standing": "match",
+      "explanation": "The booking app is one case of the 'application' in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A stable app with the same functions exists, and the new app needs three more functions.",
+      "inEvidence": "'Extending a stable reference codebase' against a build 'from zero'.",
+      "standing": "match",
+      "explanation": "The setup says 'That app is stable' and 'the same functions and three more', so the work is an extension of a stable codebase. The change from restaurant to hotel does not alter this, because the functions stay the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "'the best chance of a working hotel app'.",
+      "inEvidence": "The extension 'is easier for a model'.",
+      "standing": "match",
+      "explanation": "For a model, an easier task is a task with a better chance of success. The claim does not name the exact measure, but no other reading fits a comparison of models on builds.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The copy of the existing app is better than an empty folder.",
+      "inEvidence": "Extension is easier than the build of 'the same application from zero'.",
+      "standing": "match",
+      "explanation": "The order is the same. The option with a draft by the model gives no stable codebase, so the claim does not support it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The advice applies when a stable app with the same functions exists.",
+      "inEvidence": "The boundary only points to the ViBench study of another claim, which is not given here.",
+      "standing": "match",
+      "explanation": "The one limit that the claim shows is the word 'stable', and the setup repeats it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The start that gives 'the best chance'.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "'Best chance' is a comparison and does not promise a working app.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'The same 2026 ViBench study as `-15`'. The name and the comparison of tasks for a model show a benchmark, and the boundary gives no more detail."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The start with the existing app gives a better chance.",
+      "inEvidence": "A comparison of the same application with two starts, where the extension is easier.",
+      "severity": "none",
+      "explanation": "The claim compares the two starts for 'the same application', so the start is the thing that differs, and the question says no more than that.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The best start for one hotel app.",
+      "inEvidence": "A general result for models.",
+      "severity": "none",
+      "explanation": "The words 'best chance' keep the result for this one app open.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "A better chance and not a sure success.",
+      "inEvidence": "Extension is 'easier'.",
+      "severity": "none",
+      "explanation": "The question asks about a chance, which agrees with a relative finding.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed build is part of the setup.",
+      "inEvidence": "A difference between two kinds of task.",
+      "severity": "none",
+      "explanation": "The player chooses a start and does not explain a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'An AI model' and a company app.",
+      "inEvidence": "The claim says 'a model' and names no single product.",
+      "severity": "none",
+      "explanation": "The question uses the same general subject as the claim, and the boundary does not restrict the finding to one model.",
+      "suggestedFix": ""
+    }
+  ]
+}

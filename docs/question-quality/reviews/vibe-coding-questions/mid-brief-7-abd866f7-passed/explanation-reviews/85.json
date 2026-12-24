@@ -1,0 +1,15 @@
+{
+  "explanationKey": "7Lj76edK5/CL",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the most common failure was \"a prompt without key details\", which is the reason in the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats the ideas in the displayed answers: words against code, the few details of a small program, and the terms of experienced programmers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "Two studies of beginners show that skill to solve a problem did not give a working prompt, and they name the missing detail as the usual fault.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The player who blamed expert terms reads that this is \"the wrong reason\", because the students already write these programs and \"the usual fault was a missing detail\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study results carry their year and sample, and the last sentence labels practice before the test as \"practical advice that follows from this\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the beginner population, both years, both sample sizes and the 2023 code model. The omitted name of the course model does not change the decision of the teacher.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to plan practice with prompts, and to expect missing details even from people who can write the code.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the students write small programs without help and that no practice is planned. Nothing further about this class is introduced.", "suggestedFix": "" }
+  ]
+}

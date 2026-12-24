@@ -1,0 +1,100 @@
+{
+  "questionKey": "vOQV9w4iYaXG",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a first programming course.",
+      "inEvidence": "52 students with an LLM teaching assistant, and 20 introductory students with ChatGPT.",
+      "standing": "match",
+      "explanation": "The boundary says \"Students on course tasks\", and the setup describes such students.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Students ask an AI assistant for help with faults in their programs.",
+      "inEvidence": "\"Novices who ask an AI for debugging help\".",
+      "standing": "match",
+      "explanation": "Help with faults is debugging help, and the helper is an AI assistant on both sides.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A common habit is a request with code and without the expected result.",
+      "inEvidence": "\"many debugging queries gave no description of the problem or the intended behavior\".",
+      "standing": "match",
+      "explanation": "The expected result is the intended behavior. A request of only code is an example of a query with neither description.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Students give too little context. They do not write too much or refine too often.",
+      "inEvidence": "\"short requests with little context\" and prompts that students \"rarely refined\".",
+      "standing": "match",
+      "explanation": "The exercise adds what is absent. The wrong answers about long requests and many new versions address the opposite habits.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The exercise is for course students and for faults in their programs.",
+      "inEvidence": "\"not builders of whole apps\", and partly the GPT-3.5 era of 2023.",
+      "standing": "match",
+      "explanation": "The scenario stays with course tasks. The older queries describe student behavior, and the 2025 lab study found brief prompts again.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The habit is \"common among such students\".",
+      "inEvidence": "Moderate grade, \"mostly\" and \"many\".",
+      "standing": "match",
+      "explanation": "\"Common\" is not stronger than \"many debugging queries\", and the setup says that the teacher did not read requests from this class.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"More than 2,500 queries from 52 students to an LLM teaching assistant over a 2023 semester\" and \"a 2025 lab study of 20 introductory students\", with no assigned conditions named."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The exercise \"addresses\" a habit.",
+      "inEvidence": "A description of what students wrote.",
+      "severity": "none",
+      "explanation": "The question asks which exercise fits the habit. It does not promise better answers or better grades after the exercise.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One class, whose requests nobody read yet.",
+      "inEvidence": "Queries from two groups of students.",
+      "severity": "none",
+      "explanation": "The question asks for what is common among \"such students\" and not for a fact about this class.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"common\".",
+      "inEvidence": "\"mostly\" and \"many\".",
+      "severity": "none",
+      "explanation": "The frequency word of the question has the same strength as the words of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No bad reply of the assistant is explained.",
+      "inEvidence": "A corpus of student queries.",
+      "severity": "none",
+      "explanation": "The corpus supports the choice of an exercise for a group and not the cause of one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students and an unnamed AI assistant.",
+      "inEvidence": "Students with an LLM teaching assistant and with ChatGPT.",
+      "severity": "none",
+      "explanation": "The result about introductory students is used for introductory students, and two different assistants showed the habit.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "lUbW/AAFMG+O",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives find the human time between turns as the bottleneck of the session. The reviewer adds the multiplication that leads there. The question goes from a symptom to a cause, so diagnosis fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup defines a turn and gives \"40 seconds\", \"80\", \"about 12 turns\" and \"about two hours\". A multiplication shows that the turns fill 16 minutes at most, so a person who never used a coding agent finds the answer.",
+      "suggestedFix": "Remove the definition of a turn from the setup, so that the player must know that the tool calls run inside the turn time. The calculation can stay, because it is the diagnosis."
+    }
+  ]
+}

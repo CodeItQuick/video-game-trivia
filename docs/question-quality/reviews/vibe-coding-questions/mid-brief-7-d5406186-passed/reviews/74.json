@@ -1,0 +1,37 @@
+{
+  "questionKey": "z+KS/py3pOi0",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Three LLMs are equal in how often the simulator can parse their scripts. Which further measure tells them apart by scientific correctness?",
+  "inferredObjective": "The player knows that valid syntax and a clean run do not prove correct content, and chooses a measure of domain correctness.",
+  "givenInformation": [
+    "Three LLMs write input scripts for a physics simulator",
+    "The parser accepts about 90 percent from each LLM",
+    "The goal is the LLM with the most scientifically correct results"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Forces and units that suit the material decide if the simulation describes the real physics. The other measures can all be high for a script that models the wrong thing.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The goal is scientific correctness and not only a successful run.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A simulator runs a script with unsuitable forces or units without a complaint.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "\"Next\" means the next stage of the pipeline after the parser, which is execution.", "answer": "D", "removedByText": true, "resolvedBy": "The question measures in order to choose the LLM, and the setup defines the choice by scientifically correct results." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The physical model and its units are the content of the script, and an error there makes each result wrong.", "assumptions": ["An expert or a reference can judge the forces and units"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only share that measures the stated goal directly.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A script without a required section cannot describe a complete experiment.", "assumptions": ["Missing sections are the main source of wrong science"], "contradictsScenario": false, "standing": "wrong", "reason": "Section presence is a check of form, near to what the parser already covers. The values inside can still be wrong.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Science needs results that repeat, so unstable output is a warning.", "assumptions": ["Repeatable output is correct output"], "contradictsScenario": false, "standing": "wrong", "reason": "A wrong script gives the same wrong output each time.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A script that crashes gives no result, so execution is the natural next filter after parsing.", "assumptions": ["Scripts that finish are mostly correct"], "contradictsScenario": false, "standing": "wrong", "reason": "A clean finish shows that the numbers were computed, not that the physics is right.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "next", "decidedBy": "The goal of the choice: the most scientifically correct results", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

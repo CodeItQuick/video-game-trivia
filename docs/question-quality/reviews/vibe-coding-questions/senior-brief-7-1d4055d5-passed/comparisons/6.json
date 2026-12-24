@@ -1,0 +1,7 @@
+{
+  "questionKey": "pFGkM7pdKXkt",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective picks a programming concept as training for faults that good prompts do not remove. The reviewer names the same gap as the skill to trace the code and find the cause. The player selects a topic under a stated goal and one day of time, so practical-application fits.",
+  "flags": []
+}

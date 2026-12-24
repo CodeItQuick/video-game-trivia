@@ -1,0 +1,33 @@
+{
+  "questionKey": "FpyrtOKdrO/g",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "When models did container deployment tasks, at which point did most of the failed attempts break?",
+  "inferredObjective": "The player knows that generated deployment files often parse correctly while the services do not come up healthy.",
+  "givenInformation": ["Seven models did the tasks.", "The tasks are Docker, Compose and Kubernetes deployments.", "There were 136 tasks."],
+  "explanationOnly": ["The year is 2026.", "The number of models and the number of tasks."],
+  "selectedAnswer": "A",
+  "selectedReason": "Models write valid YAML and Dockerfiles with ease. The hard part is that all services start, find each other and pass their health checks.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Current models seldom make syntax errors in common configuration formats.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The tasks ran the deployment and did not only inspect the files.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Readiness needs correct dependencies, environment, probes and network together, so each hidden mistake shows up there.", "assumptions": ["The deployment was run."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the runtime step where errors that a file check does not see become failures.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Models invent image tags that do not exist, and the pull then fails.", "assumptions": ["The tasks use images that the model must name from memory."], "contradictsScenario": false, "standing": "wrong", "reason": "Common images have well-known names, and a wrong tag is one narrow cause among many runtime causes.", "resolvedBy": "" },
+    { "answer": "C", "argument": "YAML depends on indentation, and Kubernetes manifests are long.", "assumptions": ["The models often break the format."], "contradictsScenario": false, "standing": "wrong", "reason": "Models are strong at the format of common files, so syntax is seldom the main cause.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A mismatch between the container port and the service port is a classic error.", "assumptions": ["Port errors are counted apart from readiness."], "contradictsScenario": false, "standing": "wrong", "reason": "A port mismatch is one of several causes that end as a service that is not ready.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most", "decidedBy": "The number of failed attempts at each stage.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["stage"],
+  "answerShownByForm": "A",
+  "findings": [
+    { "part": "answers", "category": "guess-resistance", "severity": "major", "explanation": "The question asks 'Which stage', but 'Image naming', 'File syntax' and 'Port numbering' are details of a file. Only 'Service readiness' is a stage of a deployment, so the grammar of the question points to it.", "recommendation": "Make each wrong answer a stage, such as the image build, the image pull and the file validation." }
+  ],
+  "verdict": "reword"
+}

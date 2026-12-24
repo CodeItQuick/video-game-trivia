@@ -1,0 +1,92 @@
+{
+  "questionKey": "uB78uVJdI0K+",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The research on vibe coding covers some kinds of work better than others. Which of these four projects is outside the kinds of work with good published results?",
+  "inferredObjective": "The player knows that the evidence for vibe coding comes mainly from prototypes, demos and interface work, and does not extend it to production back-end data jobs.",
+  "givenInformation": [
+    "The time is early 2026",
+    "Vibe coding means that people describe the software and accept the code with little review",
+    "The manager says that published studies show good results"
+  ],
+  "explanationOnly": [
+    "The company plans four projects"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The studies mostly report on prototypes, first versions and user interfaces. A nightly merge of sales data is a production back-end job where errors stay hidden, and it is the only project outside those kinds of work.",
+  "confidence": 0.87,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The studies up to early 2026 look mainly at prototypes, demos and interface work",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The support depends on the kind of software and not on the industry",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The project with the most critical industry has the least support",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "Answer D says 'a first demo', so the ambulance drivers do not depend on it, and the question asks about support from studies and not about risk"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The job runs in production each night, joins many sources and has no screen that shows an error. Studies of vibe coding rarely examine such work.",
+      "assumptions": ["The research concentrates on prototypes and interfaces"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only project that is neither early nor visual, and those are the types with published good results.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A hospital page has rules for privacy and accessibility that general studies do not test.",
+      "assumptions": ["The industry decides the support"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The project is a screen layout, and interface work is a common subject of the studies.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A payment app for a bank needs strong security, and studies report security faults in generated code.",
+      "assumptions": ["The prototype handles real payments"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A clickable prototype has no real payments, and prototypes are the best supported use.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A route planner contains hard algorithms and serves emergency work, which the studies do not cover.",
+      "assumptions": ["The demo must give reliable routes"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It is a first demo, so quick exploration is the aim, and the studies support that.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "least",
+      "decidedBy": "How well the kinds of work in the published studies match the project",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

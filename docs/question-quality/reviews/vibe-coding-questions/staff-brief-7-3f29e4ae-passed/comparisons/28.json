@@ -1,0 +1,13 @@
+{
+  "questionKey": "jTJTgf+TrqCG",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives use the success of one platform to show that most of the requests that failed elsewhere were usable. The reviewer also names the limit on a claim about the cause, which is the other side of the same reading. The type evidence-interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The \"same 100 requests\" with \"71 successes\" and \"15\" give an overlap of at least 56 of the 85 failures. This is arithmetic on two counts, and the other three answers name causes that the setup never measures. No knowledge of AI platforms is necessary.",
+      "suggestedFix": "The written objective is the weak part, because it asks only for a reading of two counts. State the overlap of the two results in requiredKnowledge, and accept the question as a test of data reading."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "questionKey": "CT8Qx9vtUqXE",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A hospital scales 13 hours for 8 requirements to 130 hours for 80 requirements. What is the biggest flaw in that linear scaling?",
+  "inferredObjective": "The player sees that effort does not grow in proportion to the requirement count when a small tool becomes an integrated system.",
+  "givenInformation": [
+    "The clinician has no coding experience",
+    "The inventory app met eight requirements after 13 hours",
+    "The new system covers stock, orders and staff accounts, with 80 requirements",
+    "The plan is 130 hours for the same clinician"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "The estimate multiplies hours by ten because the requirements grow by ten. The new system joins several domains and adds accounts, so interactions, permissions and shared data add work that the first pace does not contain.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The 130 hours come from a linear scale of 13 hours for eight requirements", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Integration of several domains costs more for each requirement than a single-purpose app", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Requirements differ in size, and in AI-assisted work the time goes into prompt rounds, so a requirement count is a crude unit.", "assumptions": ["The prompt count is known or can be predicted before the work"], "contradictsScenario": false, "standing": "wrong", "reason": "The prompt count is a result of the difficulty and not its cause. It also gives no better estimate beforehand.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One small inventory tool says little about a system with orders, stock and accounts that must work together.", "assumptions": ["Complexity grows faster than the requirement count"], "contradictsScenario": false, "standing": "defensible", "reason": "It names the exact change between the two projects that the proportional calculation ignores.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Tools improve fast, so an old pace can be out of date.", "assumptions": ["The second project uses a newer and much faster model"], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup mentions no change of model, and the effect is small beside a tenfold broader system.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The clinician learned to prompt in the first project and will likely be faster in the second.", "assumptions": ["The learning effect outweighs the added complexity"], "contradictsScenario": false, "standing": "wrong", "reason": "The learning effect is real, but 13 hours of practice does not balance the new breadth.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "main", "decidedBy": "The size of the error that the weakness puts into the estimate", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The setup contrasts \"an inventory app\" with \"one system for stock, orders and staff accounts\", and answer B restates that contrast as \"a single-purpose tool\" and \"a much broader system\". A careful reader finds it without knowledge of software work.",
+      "recommendation": "Shorten answer B to the scale assumption, for example that the hours for each requirement stay the same."
+    }
+  ],
+  "verdict": "keep"
+}

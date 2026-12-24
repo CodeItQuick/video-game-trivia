@@ -1,0 +1,45 @@
+{
+  "questionKey": "+swkPyYVzUQe",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The chat of an assistant reports one changed file, but the editor marks two. A sighted person sees the mismatch and a screen reader user does not. What property of the screen reader explains it?",
+  "inferredObjective": "The player knows that a screen reader gives a serial view of one place, so information that appears only in another panel goes unnoticed.",
+  "givenInformation": [
+    "The chat says that one file changed",
+    "The editor marks changes in two files",
+    "The sighted colleague notices the second file at once",
+    "The blind colleague uses a screen reader and misses it",
+    "Both check each change before they accept it"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Speech output follows the focus. A user in the chat hears 'one file' and gets no signal from the marks in the editor, while a sighted person sees both panels together.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The chat and the editor marks are in separate views of the tool", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The tool does not announce the second changed file", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The false count is in one view and the correction in another, and speech presents them one after the other.", "assumptions": ["The user stays in the chat after the message"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains why the sighted colleague sees the mismatch at once and why a careful blind colleague does not.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Some editors have poor support for screen readers, so the marked code can stay silent.", "assumptions": ["This editor exposes no text to the screen reader"], "contradictsScenario": true, "standing": "wrong", "reason": "The blind colleague checks each change before acceptance, so he can read code in the tool. Common editors support screen readers.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Speech can drop punctuation or formatting, and a listener can then misunderstand a message.", "assumptions": ["The message is correct and only its speech is wrong"], "contradictsScenario": true, "standing": "wrong", "reason": "The message itself says one file, so a correct reading of it already gives the wrong count.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Many people meet screen readers only in the context of web accessibility.", "assumptions": ["The tool is a desktop program outside the reach of the screen reader"], "contradictsScenario": true, "standing": "wrong", "reason": "Screen readers work with desktop programs, and this colleague uses one to do reviews in the tool.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The cause that explains the difference between two colleagues who both check each change", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup says that the blind colleague checks each change in this tool. That excludes 'cannot read the code in an editor' and 'works only with the text of websites', because he then could not check anything. 'Changes the meaning of the chat message' fails too, because the message itself says one file. At most one wrong answer stays tempting after the setup.",
+      "recommendation": "Replace answers C and D with causes that agree with a colleague who reviews code in the tool, for example that he skips the list of files or that the speech was too fast."
+    }
+  ],
+  "verdict": "reword"
+}

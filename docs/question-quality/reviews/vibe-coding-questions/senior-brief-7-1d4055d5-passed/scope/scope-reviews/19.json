@@ -1,0 +1,100 @@
+{
+  "questionKey": "uSxr1e0fNqL7",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Scripts for a molecule simulator from several leading AI models.",
+      "inEvidence": "LAMMPS input scripts from eight state-of-the-art LLMs in a molecular dynamics evaluation.",
+      "standing": "match",
+      "explanation": "\"Simulator of molecules\" and \"leading AI models\" describe the studied scripts and models without their names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A complex task with several stages, where the parser accepts nine of ten scripts and nobody repairs them.",
+      "inEvidence": "91 percent of scripts passed the parser, and the low count of correct scripts is for \"the most complex prompt\".",
+      "standing": "match",
+      "explanation": "The setup keeps the two conditions that matter: a complex task and a high rate of accepted scripts. The missing repair is a detail that the claim does not mention and that does not oppose it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The scientific correctness of accepted scripts, with settings that do not fit the task.",
+      "inEvidence": "Code that runs can be \"scientifically wrong\", and 1 of 80 scripts was fully correct.",
+      "standing": "match",
+      "explanation": "The physicist checks the science, which is the measure of the claim. The claim does not list the faults, but settings that do not fit the task are a plain description of an input script that parses and is scientifically wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Acceptance by the parser goes together with wrong science in most scripts.",
+      "inEvidence": "A 91 percent parser pass rate, \"yet only 1 of 80\" fully correct for the most complex prompt.",
+      "standing": "match",
+      "explanation": "Both show a high syntax result beside a low scientific result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says that the task was complex and stays with a scientific simulator.",
+      "inEvidence": "One evaluation, limited to domain-specific scientific code.",
+      "standing": "match",
+      "explanation": "The question states the condition that produces the very low count, and it does not extend the result to simple tasks or to other software.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "What the player expects about \"most of the accepted scripts\".",
+      "inEvidence": "Moderate grade, with 79 of 80 scripts not fully correct.",
+      "standing": "match",
+      "explanation": "\"Expect\" and \"most\" are weaker than the measured share, so the question does not exceed the evidence.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"One 2026 molecular dynamics evaluation of eight state-of-the-art models, a 2025 benchmark of open-source LLMs\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The scripts are wrong \"because some settings do not fit the task\".",
+      "inEvidence": "Scripts passed the parser and were still scientifically wrong.",
+      "severity": "none",
+      "explanation": "The \"because\" says in what way the scripts are wrong. It does not turn an association between two factors into an effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A report about most scripts in a set.",
+      "inEvidence": "A count over 80 scripts.",
+      "severity": "none",
+      "explanation": "The answer stays at the level of the set and says nothing certain about one script.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Most accepted scripts are expected to be wrong.",
+      "inEvidence": "Only 1 of 80 scripts was fully correct for the most complex prompt.",
+      "severity": "none",
+      "explanation": "The question keeps \"most\" and does not say that every script is wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player forecasts the type of fault in a group of scripts.",
+      "inEvidence": "Results for a full set of generated scripts.",
+      "severity": "none",
+      "explanation": "The accepted syntax rules out the other type of fault, and no single failure is explained with a score.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Several leading models and one type of simulator.",
+      "inEvidence": "Eight models with scripts for LAMMPS.",
+      "severity": "none",
+      "explanation": "The scenario describes the studied case and does not make a statement about code in general.",
+      "suggestedFix": ""
+    }
+  ]
+}

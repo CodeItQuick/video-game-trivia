@@ -1,0 +1,116 @@
+{
+  "questionKey": "3EUSaXUVW5Y4",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "One group of learners let Cursor write code without limits, and another group had to explain each change first. While both groups still had the AI, how good was the code of the first group next to that of the second?",
+  "inferredObjective": "The player knows that unrestricted AI use can hide a lack of understanding, because the product looks the same while the AI is present.",
+  "givenInformation": [
+    "The learners built with Cursor.",
+    "One group used the AI without limits.",
+    "The other group explained each change before it went in.",
+    "The comparison applies while the AI is available."
+  ],
+  "explanationOnly": [
+    "The year 2026",
+    "The product name Cursor"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The same AI writes the code in both groups, so the working result is similar. The words \"With the AI available\" suggest that the difference appears only when the AI is gone.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The comparison is about working function, and not about maintainability or understanding.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The outcome that the study measured."
+    },
+    {
+      "text": "The same model produced the code in both groups.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The comparison is about code quality in a wide sense, such as structure and ease of maintenance.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "The measured outcome, such as the number of working features."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The explanation step changes what the learner understands, but the AI writes the code for both groups.",
+      "assumptions": ["The measure is how well the product works."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It follows from the shared tool, and the condition in the question fits it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Code that nobody explained can hold duplicate logic and hidden faults that a forced explanation would catch.",
+      "assumptions": ["The measure is maintainability."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a quality measure that the text does not name, and \"far\" is strong while the AI still helps.",
+      "resolvedBy": "The measured outcome."
+    },
+    {
+      "answer": "C",
+      "argument": "Learners without the extra step have more time to build and to repeat attempts.",
+      "assumptions": ["The time limit was tight."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "More speed gives more output, and it does not by itself give far better code.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Learners who accept each change can end with parts that do not fit together.",
+      "assumptions": ["The AI could not repair its own errors."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The AI was available and can repair most faults that stop the app.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "compare",
+      "decidedBy": "A measure of the code that the text does not name.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The measured outcome, such as working function."
+    }
+  ],
+  "secondReadWords": ["the free code"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"How did the free code compare?\" names no measure. Working function gives \"Equally well\", and maintainability can give \"Far worse\".",
+      "recommendation": "Name the measure, for example how well the finished apps worked."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"The free code\" reads first as code without a price or a license. The player must go back to \"let the AI write freely\" to find that it means the code of the unrestricted group.",
+      "recommendation": "Write \"the code of the unrestricted group\" in place of \"the free code\"."
+    },
+    {
+      "part": "answers",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "\"Equally well\" does not fit \"how did the code compare\", and \"Barely ran\" states a condition of the code and not a comparison.",
+      "recommendation": "Give all four answers the form of a comparison, such as \"About equal\" and \"Slightly worse\"."
+    }
+  ],
+  "verdict": "reword"
+}

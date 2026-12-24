@@ -1,0 +1,49 @@
+{
+  "questionKey": "Ueec2r1YSNqg",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Four vibe-coded apps had their screens in days and users liked them, but production took months. Which feature of a fifth app gives the strongest reason to think that it gets to production faster?",
+  "inferredObjective": "The player knows that the slow part after a vibe-coded prototype is the work behind the screens, mainly integration with existing systems, and not the screens or user approval.",
+  "givenInformation": [
+    "Four product teams of the company each vibe coded an app.",
+    "The AI tool generated all screens in a few days.",
+    "Users liked the screens.",
+    "Each app then needed months to reach production.",
+    "Your team plans its own vibe-coded app."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "Screens and user approval were already fast for the four teams, so A, C and D improve a part that was not slow. Integration with company systems is a typical cause of the months after the prototype, and B removes it.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The screens and the approval of the users were not the slow part.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Integration with existing systems takes a large part of the time from prototype to production.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The four apps did depend on other systems of the company, so that independence is a difference.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement in the setup that the four apps exchange data with other systems of the company." }
+  ],
+  "otherReadings": [
+    { "reading": "The four apps also worked alone, and the months went to tests and security work that grows with the size of the app. Then a smaller app is the better reason.", "answer": "C", "removedByText": false, "resolvedBy": "The setup must say that the four apps were connected to other systems of the company." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Approval by the future users before the build prevents late changes of the requirements, which often delay a release.", "assumptions": ["Late user feedback caused the delay of the four apps"], "contradictsScenario": true, "standing": "wrong", "reason": "Users liked the screens of the four apps too, and those apps still needed months.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An app without connections needs no shared login, no data contracts and no coordination with other teams, and that work is what a prototype hides.", "assumptions": ["The four apps had such connections"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only property that removes work after the screens, which is where the months went.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Fewer screens mean a smaller app, with less to test, to secure and to review before production.", "assumptions": ["The work after the prototype grows with the number of screens"], "contradictsScenario": false, "standing": "edge-case", "reason": "The number of screens is a weak measure of the work behind them. It becomes the better reason only if the four apps also had no connections.", "resolvedBy": "A statement that the four apps were connected to other systems." },
+    { "answer": "D", "argument": "A stronger model writes better code, so less repair is necessary before production.", "assumptions": ["The model also does the work behind the screens"], "contradictsScenario": true, "standing": "wrong", "reason": "The answer gives the model the screens only, and those took a few days already.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best reason", "decidedBy": "How much of the months after the screens the property removes", "isStated": false, "changesAnswer": false, "resolvedBy": "" },
+    { "word": "shorter", "decidedBy": "The months that the four apps needed to reach production", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The question asks for a reason to expect a \"shorter way\" than the four apps had. The setup does not say if those apps used \"the other systems of the company\". If they also worked alone, answer B is no difference, and answer C, which compares itself with the four teams, becomes the better reason.",
+      "recommendation": "Add one fact to the setup: the four apps exchange data with other systems of the company."
+    }
+  ],
+  "verdict": "reword"
+}

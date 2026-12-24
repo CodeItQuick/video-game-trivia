@@ -1,0 +1,35 @@
+{
+  "questionKey": "L8T4IS1/6nEW",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Chat logs show few messages where students evaluate replies. The teacher infers that students do not check. What data must the teacher get to find out if that is true?",
+  "inferredObjective": "The player sees that a log records only what happens in the tool, so a rare trace in the log does not prove that the behavior is absent.",
+  "givenInformation": [
+    "The teacher has the ChatGPT logs of 120 students.",
+    "Messages with an evaluation or a reflection are rare.",
+    "The teacher concludes that most students use the replies without a check."
+  ],
+  "explanationOnly": ["The number of students, 120."],
+  "selectedAnswer": "B",
+  "selectedReason": "A student can test, edit or reject a reply without a message about it. Only their actions outside the chat show if they checked.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A check of a reply can happen outside the chat and leave no message.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The teacher sees only the logs.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "If many replies had errors and nobody objected, the lack of a check becomes more credible.", "assumptions": ["A student who finds an error reports it in the chat"], "contradictsScenario": false, "standing": "wrong", "reason": "The error count describes the replies. A student can correct an error silently, so the count does not show who checked.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The conclusion is about use and checks, and both take place after the student leaves the chat.", "assumptions": ["Checks outside the chat are possible"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only option that observes the behavior in the conclusion.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Low grades can point to replies that students copied with their errors.", "assumptions": ["Grades follow from checks"], "contradictsScenario": false, "standing": "wrong", "reason": "Grades depend on many things, and a good unchecked reply also earns a good grade.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A few very active students can distort the share of evaluation messages, and the conclusion is about most students.", "assumptions": ["The logs do not already show the count"], "contradictsScenario": true, "standing": "wrong", "reason": "The teacher holds the logs and can count the messages, so this information is not missing. It also does not show a check.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most (need most)", "decidedBy": "Which information tests the conclusion that students use replies without a check.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

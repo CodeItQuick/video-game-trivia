@@ -1,0 +1,100 @@
+{
+  "questionKey": "fOsbdzVE1m63",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Beginners in a class who use an AI coding tool.",
+      "inEvidence": "Novices: 37 students with ChatGPT, 30 novices with GPT-4o, and engineering students with generated MATLAB code.",
+      "standing": "match",
+      "explanation": "\"Beginners\" with a teacher are the same kind of people as the \"novices\" and \"students\" of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The AI tool cannot solve the task, and the students return wrong code and ask for a fix.",
+      "inEvidence": "Novices were \"given a task that the AI cannot solve outright\" and submitted the wrong generated code again.",
+      "standing": "match",
+      "explanation": "The setup repeats both the unsolvable task and the resubmission loop that the studies saw.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The practice of debugging: the student finds the line where a value becomes wrong.",
+      "inEvidence": "The behavior of novices: they ask for a fix \"instead of diagnosing the fault\".",
+      "standing": "match",
+      "explanation": "To locate the wrong line is the diagnosis that the loop leaves out. The question asks which rule contains that activity, and it does not claim a learning gain.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Repeated fix requests leave out debugging, so the student must diagnose before the request.",
+      "inEvidence": "The loop takes the place of the diagnosis.",
+      "standing": "match",
+      "explanation": "\"Instead of diagnosing\" gives the same relation: the request replaces the student's own search for the fault.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question speaks only of practice, for a task that the tool cannot solve.",
+      "inEvidence": "The learning outcomes of the studies are recorded under another topic, and the tasks were ones that the AI could not solve directly.",
+      "standing": "match",
+      "explanation": "The question keeps the unsolvable task as its condition and promises no better learning outcome.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One rule gives the practice that the teacher wants.",
+      "inEvidence": "Moderate grade, with three small studies that agree on the missing diagnosis.",
+      "standing": "match",
+      "explanation": "The certainty is about what the rule makes the student do, which follows from its content. It is not a forecast of results.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"fall into a loop of submitting the wrong generated code\" and \"relied on repeated prompting instead of independent debugging\" describe watched behavior, and no assigned comparison is named"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The rule gives the students practice in debugging.",
+      "inEvidence": "Observed novices skipped the diagnosis when they asked for repeated fixes.",
+      "severity": "none",
+      "explanation": "The rule is itself the debugging activity, so \"gives that practice\" is true by content and is not an effect that a study must show.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A group of beginners behaves in this way in the setup.",
+      "inEvidence": "Groups of novices behaved in this way.",
+      "severity": "none",
+      "explanation": "The setup states the behavior as a fact of the example. It does not derive it for one person from a group rate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "These students return wrong code and ask for a fix.",
+      "inEvidence": "Novices fall into this loop on such tasks.",
+      "severity": "none",
+      "explanation": "The question does not say that all beginners always do this.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No cause of one failed system is asked.",
+      "inEvidence": "The claim is about the behavior of novices, not a benchmark score.",
+      "severity": "none",
+      "explanation": "The question asks for a study rule and explains no failure of the tool.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"Their AI tool\", used by beginners in a class.",
+      "inEvidence": "Students with ChatGPT and GPT-4o.",
+      "severity": "none",
+      "explanation": "The tool has no name in the setup, but the people stay students and the rule does not depend on the product.",
+      "suggestedFix": ""
+    }
+  ]
+}

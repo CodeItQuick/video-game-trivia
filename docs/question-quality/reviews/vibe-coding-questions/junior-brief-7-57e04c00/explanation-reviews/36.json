@@ -1,0 +1,15 @@
+{
+  "explanationKey": "O1luPYhU++nr",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Extra columns show what the code calculated at each stage\" supports the marked output. The last sentence limits its effect but does not make it a worse choice than the others.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The new calculation, the summary and the chart are all displayed answers, and \"you know that already\" refers to the setup words \"Some bonuses look too high\".", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: the player can \"compare each value with the rules and see where the first wrong one appears\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The plain summary attracts a player who cannot read code. The explanation answers that it \"says what the method is, and the code can still do something else\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The reasoning about the four outputs comes first and names no study. The findings then have their own sentences (\"Four small studies\", \"In a 2025 survey\") and match the evidence. The word \"so\" marks the final caution as a conclusion.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It states the size, the years and the setting (\"Four small studies from 2023 to 2025 tested research prototypes\") and that a step format helped business users \"only partly\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to request intermediate values, to compare them with the known rules, and to expect that this comparison remains their own work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the high bonuses, the known rules and the unreadable code. The explanation relies on these facts and supplies no new one.", "suggestedFix": "" }
+  ]
+}

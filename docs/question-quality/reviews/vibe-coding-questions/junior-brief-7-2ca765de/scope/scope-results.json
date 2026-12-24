@@ -1,0 +1,146 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 13,
+      "questionKey": "xufXZIm/yorJ",
+      "claimIds": [
+        "vibe_coding-38"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"A 2024 controlled study of 67 non-programmers, and a 2024 user study of 10 low-code customers\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "certainty",
+          "inQuestion": "\"addresses the cause of the wrong results\" states one known cause for this florist",
+          "inEvidence": "A moderate grade, from 67 non-programmers and 10 customers, about a barrier that such people meet",
+          "standing": "wider",
+          "explanation": "The words \"the cause\" are more certain than a group finding allows for one person. The comparison with your prompts makes the cause probable, but does not prove that vocabulary is the difference.",
+          "suggestedFix": "Ask \"Which exercise for the florist addresses the most likely cause of the wrong results?\""
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "individual",
+          "inQuestion": "The cause for this one florist is treated as known",
+          "inEvidence": "A barrier found across groups of non-programmers",
+          "severity": "minor",
+          "explanation": "\"The cause\" is certain for one person. The setup holds the length of the wishes and the model equal, so a player who learns the exact finding picks the same exercise.",
+          "suggestedFix": "Ask for \"the most likely cause\"."
+        }
+      ]
+    },
+    {
+      "position": 20,
+      "questionKey": "bgLim/6qX9ru",
+      "claimIds": [
+        "vibe_coding-75"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "The researchers gave the participants the material to judge: \"candidate SQL programs on chosen inputs\" and \"tests generated from prompt constraints and shown visually improved detection\". The boundary does not describe the assignment of participants."
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "limits",
+          "inQuestion": "\"Example rows\", with no word about how the tool selects them",
+          "inEvidence": "The outputs were shown \"on chosen inputs\", and the tests were \"generated from prompt constraints\"",
+          "standing": "wider",
+          "explanation": "The inputs in both studies were selected or generated for the check. A player can learn that any sample of rows is enough, although the setup has scripts that change only \"a value\" wrongly. The claim does not cover arbitrary rows.",
+          "suggestedFix": "Change the answer to \"Rows chosen to test the script, with values before and after\"."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "likelihood",
+          "inQuestion": "The view lets workers judge what a script does",
+          "inEvidence": "Non-programmers agreed with experts in 75 percent of the cases",
+          "severity": "minor",
+          "explanation": "The question has no sign that some faults stay hidden from the workers. The choice of the view stays the same for a player who knows the 75 percent.",
+          "suggestedFix": "Ask \"Which view best helps the workers judge what a script does to their table?\""
+        }
+      ]
+    },
+    {
+      "position": 38,
+      "questionKey": "1J4pAfWGqH4O",
+      "claimIds": [
+        "vibe_coding-19"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"Two 2026 single-case reports\", in which an \"independent review corrected 17 expected results\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 59,
+      "questionKey": "H+nu8ot22kGf",
+      "claimIds": [
+        "vibe_coding-33"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A multivocal review of 47 sources to October 2025 and two 2025 qualitative studies of recorded sessions\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "The full set of prompts shows which details the person wanted and which the AI chose",
+          "inEvidence": "The shape of the work: a loop, \"not a single prompt\"",
+          "standing": "wider",
+          "explanation": "The claim supports that the first prompt alone is incomplete. It does not report that prompts separate the wishes of the person from the choices of the AI, and it does not compare prompts with code changes as a record. That fact is missing from the claim and comes only from the logic of the setup.",
+          "suggestedFix": "Ask \"Which record shows all that you asked the AI for?\", so that the answer rests on the loop of many prompts."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 65,
+      "questionKey": "xDEfIBvLEMst",
+      "claimIds": [
+        "vibe_coding-94"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"A four-week student hackathon in 2025\" and \"ten design teams of 40 students\" are field cases, and \"a 2026 multi-institution study with team experiments of 47 students\" is an experiment"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "certainty",
+          "inQuestion": "One question can \"find the teams that most need your help\"",
+          "inEvidence": "A moderate grade for a relation between teamwork and results across teams",
+          "standing": "wider",
+          "explanation": "The studies did not test a mentor question as a way to identify weak teams after one week. The word \"find\" sounds as if the answer of a team shows its need reliably.",
+          "suggestedFix": "Ask \"Which question is most likely to show you the teams that need your help?\""
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "individual",
+          "inQuestion": "The answer of one team tells the mentor that this team needs help",
+          "inEvidence": "A relation across the teams of a hackathon and of experiments",
+          "severity": "minor",
+          "explanation": "A pattern across teams is used to sort single teams with no sign of doubt. The mentor who knows the exact finding asks the same question, because teamwork is still the best supported sign.",
+          "suggestedFix": "Add \"most likely\" to the question."
+        }
+      ]
+    }
+  ]
+}

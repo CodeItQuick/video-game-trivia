@@ -1,0 +1,15 @@
+{
+  "explanationKey": "oYXsLYYZiKEX",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"This is a difference between models\" is the point of the marked answer, that the benchmark compares models and one model built both apps.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 16 models, the tests during the build, app A and the forecast are displayed. The correlation of 0.72 is given as a result of the benchmark.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows why the pattern does not transfer to two runs: \"App A can be the larger app, or the agent can repeat its tests because they fail.\"", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "To a player who asked for a cause it says: \"A forecast does not need a cause, so a link is enough to expect more from a model that tests often.\"", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study gets only the correlation. The next sentences say what it \"does not say\", and the possible reasons for 40 tests use \"can\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It states 16 frontier models, the year 2026 and a correlation, and it restricts the result to differences between models, which is the limit that matters here.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to \"check both apps before you trust one of them\" and not to rely on the test count.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the benchmark compared models and that the agent uses one model. The size of app A is offered as a possibility, not as a fact.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "questionKey": "Hc2jg0mk0wJS",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Blind programmers with a screen reader, compared with the rest of the team",
+      "inEvidence": "Blind and low-vision programmers, among them 16 screen reader programmers, compared with \"sighted colleagues\"",
+      "standing": "match",
+      "explanation": "Blind screen reader users are part of the studied group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The whole team uses the same AI code assistant at work",
+      "inEvidence": "Programmers with an AI coding assistant, one study with GitHub Copilot over two weeks",
+      "standing": "match",
+      "explanation": "Everyday work with a code assistant is the studied situation. That all use the same one is a detail that supports the argument of the lead.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Trouble to interpret the output across views, and the risk from invented functions",
+      "inEvidence": "\"Struggle to convey intent and to interpret output across views\" and \"more exposed to hallucinations\"",
+      "standing": "match",
+      "explanation": "Both parts occur in the claim. An invented function is an example of a hallucination.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The trouble with the views speaks against an equal risk, so it raises the risk from invented functions",
+      "inEvidence": "The interpretation barrier and the higher exposure to hallucinations stand side by side in one list",
+      "standing": "wider",
+      "explanation": "The claim joins the two with \"and\". It does not say that the trouble with the views leads to the higher exposure. The missing fact is a finding that connects them.",
+      "suggestedFix": "Change the correct answer to \"They are more exposed to hallucinations than their sighted colleagues, and they struggle to interpret output across views\"."
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Blind programmers in one team, with no limit named",
+      "inEvidence": "A task study, a two-week study of 16 people and 39 interviews, all in 2025",
+      "standing": "match",
+      "explanation": "The small studies do not reverse the point against the lead. The gains in speed and access are not mentioned, but the question is only about the risk.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"They have more trouble\", as a fact that speaks against the lead",
+      "inEvidence": "Moderate grade, \"struggle\" and \"are more exposed\"",
+      "standing": "match",
+      "explanation": "The barrier itself is stated as plainly in the claim. The unsupported step is the link, which the direction covers.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"A 2025 task study\", \"a two-week 2025 study of 16 screen reader programmers\" and \"39 interviews\". No assigned conditions are named" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The trouble to interpret output makes the risk from invented functions unequal",
+      "inEvidence": "Two barriers in one list, with no stated link",
+      "severity": "material",
+      "explanation": "The answer counts against the lead only if the trouble with the views raises the risk. The claim gives the higher exposure as a separate finding, so the correct answer depends on a cause that the evidence does not state.",
+      "suggestedFix": "Let the correct answer state the finding on the risk itself: \"They are more exposed to hallucinations than their sighted colleagues\"."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The blind programmers in this team have more trouble",
+      "inEvidence": "Barriers found in groups of blind and low-vision programmers",
+      "severity": "minor",
+      "explanation": "The question asks for a \"fact about the blind programmers\" of one team and gives a group result as that fact. A player would still take the same care with the team, because the finding makes the barrier probable.",
+      "suggestedFix": "Ask \"Which finding about blind programmers speaks against the lead?\""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "More trouble than others",
+      "inEvidence": "They \"struggle\" and meet \"new barriers\"",
+      "severity": "none",
+      "explanation": "The answer compares the amount of trouble. It does not say that each output is misread.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "A general risk in the team",
+      "inEvidence": "Studies of people, no benchmark",
+      "severity": "none",
+      "explanation": "The question does not explain one failed task of one assistant.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"The same AI code assistant\", not named",
+      "inEvidence": "GitHub Copilot in one study, an AI coding assistant in another, and interviews with professionals",
+      "severity": "none",
+      "explanation": "The evidence covers more than one source on assistants and includes software professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

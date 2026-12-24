@@ -1,0 +1,97 @@
+{
+  "questionKey": "001VbVM0vvvR",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Beginners in a course who get error explanations.",
+      "inEvidence": "CS1 students, 106 in 2024 and 80 in 2025.",
+      "standing": "match",
+      "explanation": "CS1 students are beginners in a course.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The normal style of the model against a style that copies expert explanations.",
+      "inEvidence": "Baseline GPT-4o against \"GPT-4o tuned to the expert style\".",
+      "standing": "match",
+      "explanation": "The two styles are the two conditions of the 2025 study. The weekly rule is an added detail that uses the preference.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Likes for a style, and the speed of the repair.",
+      "inEvidence": "Repair speed, and which version students preferred.",
+      "standing": "match",
+      "explanation": "Likes are a form of preference, and \"faster repairs\" is the measure in \"speeds novice repair\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The style with fewer likes gives the faster repairs.",
+      "inEvidence": "The expert style was faster, \"although students preferred the baseline\".",
+      "standing": "match",
+      "explanation": "Preference and speed point to opposite styles in both texts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The size of the speed gain is not given.",
+      "inEvidence": "The task affected reruns and failures more than the message style did, and learning effects are out of scope.",
+      "standing": "match",
+      "explanation": "The goal in the setup is repair speed and not learning. A small effect of the style still makes a rule based on likes a risk.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What is the main risk\" of the rule.",
+      "inEvidence": "Moderate grade, two within-subjects studies.",
+      "standing": "match",
+      "explanation": "The word \"risk\" presents the loss of the faster style as possible, which fits two moderate studies.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "experimental", "basis": "\"Two within-subjects studies of CS1 students on six debugging tasks each\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The style of the explanation gives faster repairs.",
+      "inEvidence": "Within-subjects comparisons in which the expert style \"speeds novice repair\".",
+      "severity": "none",
+      "explanation": "The experimental design and the verb \"speeds\" support an effect of the style.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A risk for one course tool.",
+      "inEvidence": "Results for groups of 106 and 80 students.",
+      "severity": "none",
+      "explanation": "The question asks for a risk of the rule and not for a sure result in this course.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The less liked style is the faster one, named as the main risk.",
+      "inEvidence": "Students preferred the baseline, and the expert style was faster.",
+      "severity": "none",
+      "explanation": "The correct answer uses plain present tense, but \"main risk\" in the question keeps it a possibility.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "A forecast about a selection rule.",
+      "inEvidence": "Studies with students and no benchmark.",
+      "severity": "none",
+      "explanation": "The question does not say why a system failed a task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A tool for beginners in a course.",
+      "inEvidence": "CS1 students with GPT-4 and GPT-4o.",
+      "severity": "none",
+      "explanation": "The question stays in the setting of the studies and does not move to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

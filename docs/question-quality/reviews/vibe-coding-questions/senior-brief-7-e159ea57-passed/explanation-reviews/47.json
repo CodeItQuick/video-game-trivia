@@ -1,0 +1,15 @@
+{
+  "explanationKey": "32SyLO2x0Ch5",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"They lack the shared vocabulary and the technical understanding to say what they want in terms that the model can act on\" supports the marked answer, and no sentence supports another cause.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The ten sentences, the developers with the same tool and the colleagues who understand each wish all occur in the setup. The two 2024 studies are findings, and no answer is named by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "\"Ten sentences in everyday words are still everyday words, so the rule does not remove the barrier\" says why more text leaves the lack of terms in place.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who thinks that the workers do not know their needs reads \"Colleagues understand each wish, so the workers know what they want\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The studies are credited only with the communication barrier (\"showed this with chat tools\"), which the evidence says. The verdict on the ten-sentence rule comes after that, with its own argument, and does not read as a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year 2024, the 67 non-programmers, the 10 low-code customers and \"with chat tools\". These are the limits that matter to a player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns that a demand for longer prompts does not help people who lack the terms: \"the rule does not remove the barrier\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the success of the developers, the understanding of the colleagues and the length rule. That non-programmers write in everyday words is knowledge of the subject.", "suggestedFix": "" }
+  ]
+}

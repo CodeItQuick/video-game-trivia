@@ -1,0 +1,15 @@
+{
+  "explanationKey": "9eOOtoa7YfO9",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Coding experience tells you which builders are more likely to miss a fault\" supports the experience record directly.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats the ratings, the error counts and the prompt counts, which are the three other records on the screen.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that the capacity to \"evaluate, debug and verify\" differs with experience, while the view of the quality does not.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"A low error count can mean a good tool, or a builder who did not see the errors\" shows why the reported errors are ambiguous.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Two sentences report the survey in the terms of the evidence. The step to missed faults starts with \"So\" and says only \"more likely\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names one 2026 survey of 162 vibe coders and its three groups, which are the same kinds of builder as in the setup.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to direct scarce test time by the experience of the builder, and not by the reports of the builder.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The range from non-coders to professional developers, the self-tests and the search for missed faults are all in the setup.", "suggestedFix": "" }
+  ]
+}

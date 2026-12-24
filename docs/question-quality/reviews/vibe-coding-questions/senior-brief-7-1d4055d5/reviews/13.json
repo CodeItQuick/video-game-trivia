@@ -1,0 +1,64 @@
+{
+  "questionKey": "ri1FvrbY8vSG",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "With one hour for each student team before a four-week AI-assisted build, which help has the most effect on how well the product works?",
+  "inferredObjective": "The player knows that, among teams with similar AI access and some programming skill, teamwork separates the good results from the poor ones more than prompts or models do.",
+  "givenInformation": [
+    "Student teams have four weeks to build a product with generative AI",
+    "Judges score how well each product works",
+    "Each team has some members who can program",
+    "One hour with each team is available before the start",
+    "The hour must go to the factor that decides most between the teams"
+  ],
+  "explanationOnly": [
+    "The study of student teams that compared teamwork, technical skill and AI use"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Four weeks of joint work with mixed skills fails often because of unclear roles and poor contact. One hour is enough to agree on roles and meetings, while it is too short to teach code repair. Programming skill is already in each team.",
+  "confidence": 0.7,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Teamwork differs between these teams more than the skill to repair code does", "kind": "missing", "changesAnswer": true, "resolvedBy": "A fact about earlier teams, such as similar technical skill in all teams, or products that failed because the parts of the members did not fit together" },
+    { "text": "One hour is too short to teach people to read and repair code", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The teams already have access to a similar AI model", "kind": "missing", "changesAnswer": false, "resolvedBy": "A statement about the model that the teams use" }
+  ],
+  "otherReadings": [
+    { "reading": "The judges score only if the product works, so the technical quality of the generated code decides", "answer": "B", "removedByText": false, "resolvedBy": "A statement that the programmers in each team can already read and repair the generated code" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A stronger model gives better code from the same prompts, and setup fits in one hour.", "assumptions": ["The teams have a weak model now"], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup does not suggest a weak model, and equal access for all teams does not separate them.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The score is about a product that works. Generated code has faults, and a team that cannot repair them ends with a broken product.", "assumptions": ["The members who can program cannot yet repair generated code"], "contradictsScenario": false, "standing": "defensible", "reason": "\"Some members who can program\" does not say how well they read generated code, so the need for this skill stays possible, and it is the closest factor to the score.", "resolvedBy": "A statement that the programmers in each team already repair generated code without help" },
+    { "answer": "C", "argument": "Exact prompts give better code from the start, and one hour can teach the basics.", "assumptions": ["Prompt skill is the limit of the teams"], "contradictsScenario": false, "standing": "edge-case", "reason": "Teams get better at prompts during four weeks of use, so an early lesson has a small effect on the final difference.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Teams with mixed skills need clear roles and regular contact, and an early agreement works for all four weeks.", "assumptions": ["Poor cooperation is a common cause of weak products in student teams"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the time that is available and a common reason for failure of student projects.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "decides most", "decidedBy": "The factor with the largest effect on the score of the judges", "isStated": false, "changesAnswer": true, "resolvedBy": "A fact that shows where such teams differ, for example equal technical skill or the reason for earlier failures" }
+  ],
+  "secondReadWords": ["regular talks", "the factor that decides most between such teams"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "The score is \"how well each product works\", which points to code quality and to B. \"Some members who can program\" does not say that they can repair generated code. An experienced player can defend B as well as D.",
+      "recommendation": "Say that the programmers in each team already read and repair generated code, and that all teams have the same model."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"The factor that decides most between such teams\" is the thing that the player must find, but the setup gives no evidence about where the teams differ. The player must guess the result of a study.",
+      "recommendation": "Add one observation from earlier teams, for example that members built parts that did not fit together."
+    },
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Regular talks\" can mean presentations or meetings of the team.",
+      "recommendation": "Write \"regular team meetings\"."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,20 @@
+{
+  "questionKey": "uTmlMu3vJlrs",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    { "aspect": "population", "inQuestion": "A developer in a session with a coding agent", "inEvidence": "GitHub Copilot traces of 3.2 million users, and 4,300 Claude Code and Codex sessions", "standing": "match", "explanation": "A coding agent session is exactly the type of workload in the traces.", "suggestedFix": "" },
+    { "aspect": "conditions", "inQuestion": "Two hours, 12 agent turns of about one minute, so about 108 minutes lie between turns", "inEvidence": "\"agent turns complete quickly, and the gaps between turns are user idle periods of minutes\"", "standing": "match", "explanation": "Short turns with gaps of roughly nine minutes are the pattern that the traces show.", "suggestedFix": "" },
+    { "aspect": "outcome", "inQuestion": "Where the session time went", "inEvidence": "Where the long waits sit in agent workloads", "standing": "match", "explanation": "Both are about the split of elapsed time between the agent and the user.", "suggestedFix": "" },
+    { "aspect": "direction", "inQuestion": "The time is on the side of the developer, after each reply", "inEvidence": "\"the long waits sit at the user\"", "standing": "match", "explanation": "The answer points at the user side, as the claim does, and the wrong answers point at the agent side.", "suggestedFix": "" },
+    { "aspect": "limits", "inQuestion": "An agent session, with a turn defined from the message to the end of the reply", "inEvidence": "The boundary separates this from 2025 streamed chat sessions, where the wait was for the model", "standing": "match", "explanation": "The setup names a coding agent and gives the turn lengths, so a player does not carry the result to streamed chat.", "suggestedFix": "" },
+    { "aspect": "certainty", "inQuestion": "\"Which information helps you most\"", "inEvidence": "Moderate grade from large production traces", "standing": "match", "explanation": "The log figures already place most of the time outside the turns. The question asks only what to look at next.", "suggestedFix": "" }
+  ],
+  "design": { "kind": "observational", "basis": "\"Production GitHub Copilot traces of 3.2 million users in June 2026, and 4,300 Claude Code and Codex sessions\"" },
+  "overstatements": [
+    { "kind": "cause", "inQuestion": "Asks for information about the gaps, and does not say why the developer paused", "inEvidence": "Measured idle periods between turns", "severity": "none", "explanation": "No effect of a change is predicted, and no reason for the pauses is stated.", "suggestedFix": "" },
+    { "kind": "individual", "inQuestion": "One session of two hours", "inEvidence": "A pattern across many sessions", "severity": "none", "explanation": "The log of this session supplies its own numbers, so the group pattern is not forced on it.", "suggestedFix": "" },
+    { "kind": "likelihood", "inQuestion": "Which information helps most", "inEvidence": "Long waits sit at the user", "severity": "none", "explanation": "The wording does not say that sessions always lose their time this way.", "suggestedFix": "" },
+    { "kind": "diagnosis", "inQuestion": "Finds where the time went from the log", "inEvidence": "Production traces, not a benchmark", "severity": "none", "explanation": "The question explains no failed task with a corpus difference.", "suggestedFix": "" },
+    { "kind": "generalization", "inQuestion": "\"A coding agent\", in one team", "inEvidence": "Three agent products in production use", "severity": "none", "explanation": "The evidence covers several agent products and real users, and the question speaks of one such agent.", "suggestedFix": "" }
+  ]
+}

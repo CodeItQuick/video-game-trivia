@@ -1,0 +1,15 @@
+{
+  "explanationKey": "v9bkTU22GsRj",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"we expect that some workflows of a first version fail\" agrees with the marked mix of passes and wrong results. The 61.8 percent figure shows a partial pass, and the 46 percent figure means that more than half of the apps were not fully correct.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The small tasks, the whole app, the workflows, the \"unfinished look\" and the \"code that is hard to change\" are all displayed. \"those answers\" points to them by content, not by letter or position. The benchmark numbers are presented as research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a cause, a whole app \"where many parts must work together\", and then measured workflow pass rates that show a partial result.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expected working workflows with code that is hard to change reads that this \"can also occur, but those answers assume that all the workflows pass\". The benchmark rates show why that assumption is weak.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Each number is tied to its named benchmark and matches the evidence. \"From these numbers, we expect\" marks the conclusion of the author. The opening sentence about small tasks is broad, but it is not attributed to a study, and the final advice is a plain instruction.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year and the population are visible: \"a 2026 benchmark\", \"the best of 16 frontier models\" and \"Claude Opus 4.6\". The setup also limits the case to a strong model of 2026. The two benchmarks that are not named change nothing for the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Plan a test of each workflow, and time for repair\" tells the player what to do with a first version.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already states the strong model, the success on small tasks, the single run with no help and the test of each workflow. The explanation adds benchmark findings and general knowledge, and no new fact about this app.", "suggestedFix": "" }
+  ]
+}

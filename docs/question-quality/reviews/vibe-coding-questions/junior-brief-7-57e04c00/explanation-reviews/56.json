@@ -1,0 +1,15 @@
+{
+  "explanationKey": "g6f2pHQMIW6j",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Human experts who test the same steps give you a reference\" supports the comparison with experts, and each other comparison is rejected.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The second run, the second automated evaluator, the newer apps and the experts are the displayed comparisons. The agreement rates are presented as benchmark results.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that experts supply a reference, and contrasts this with a second run that shows \"only that it is consistent\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "On a second automated evaluator it covers both outcomes: if they disagree \"you do not know which one is correct\", and they \"can also share an error\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The range 31.8 to 93.6 percent and the 99 percent agreement match the claim and are tied to the two benchmarks. The reasoning on consistency and shared errors is not credited to them.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"In two 2026 benchmarks of generated web apps\" gives the number of sources, the year and the domain, which is the full useful boundary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to use expert verdicts on the same steps as the reference for an evaluator. The last sentence adds a second habit: \"say who judged an app\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the evaluator, its step verdicts and the aim to check it. The explanation adds no fact about this team or its apps.", "suggestedFix": "" }
+  ]
+}

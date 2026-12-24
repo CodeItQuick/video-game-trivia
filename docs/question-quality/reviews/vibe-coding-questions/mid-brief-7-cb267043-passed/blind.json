@@ -1,0 +1,439 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798122957620",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "jiePAY6rqS5q",
+      "setup": "One of the strongest AI models of 2026 built a booking app from your specification in one run. The specification has 20 user workflows, such as a booking or a refund. You tested two workflows, and both work. The launch is in two weeks.",
+      "question": "For which state of the other 18 workflows do you plan the two weeks?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "They work in normal use, and some fail with rare input"
+        },
+        {
+          "label": "B",
+          "text": "They work in normal use, and some screens need a better layout"
+        },
+        {
+          "label": "C",
+          "text": "Several of them fail in normal use, and they need repairs"
+        },
+        {
+          "label": "D",
+          "text": "Nearly all of them fail, and the app needs a new build"
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "questionKey": "ViLkym6APWLL",
+      "setup": "An AI model has a high score in a benchmark for new features. Each benchmark task starts from a tested app that the benchmark supplies. Your team wants the model to build an app from zero and then to add a feature each month.",
+      "question": "How well does the benchmark score describe the monthly features of your app?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It is probably too high, because errors in its own code add up"
+        },
+        {
+          "label": "B",
+          "text": "It is probably too low, because a new app has less code to break"
+        },
+        {
+          "label": "C",
+          "text": "It is probably too low, because the model knows its own code"
+        },
+        {
+          "label": "D",
+          "text": "It is probably about right, because the type of work is equal"
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "2GjS7A953l2g",
+      "setup": "Two new AI models each built whole web apps. In the logs, model A often runs and tests its app during a build. Model B seldom does. Nobody checked the apps yet. You want the model whose apps are more likely to work.",
+      "question": "Which of the two models do you try first, and for which reason?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Model A, because an app that passes its own tests meets the specification"
+        },
+        {
+          "label": "B",
+          "text": "Model A, because more tests in the build go with more working apps"
+        },
+        {
+          "label": "C",
+          "text": "Either model, because a model repeats its mistakes in its own tests"
+        },
+        {
+          "label": "D",
+          "text": "Model B, because frequent tests are a sign of weak code"
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "7DPf08iIzJ0T",
+      "setup": "An AI tool writes code that analyzes sales data. Sales staff who cannot program check each analysis, after a warning that the AI often errs. No serious flaw must reach the management. A colleague says: \"Let a developer check only the code. The staff find the other flaws.\"",
+      "question": "How do you answer the proposal of your colleague about the two checks?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Disagree, because the staff can miss serious flaws outside the code too"
+        },
+        {
+          "label": "B",
+          "text": "Disagree, because the staff can reject correct analyses after the warning"
+        },
+        {
+          "label": "C",
+          "text": "Agree, because the staff know the sales business better than a developer"
+        },
+        {
+          "label": "D",
+          "text": "Agree, because the staff look for flaws carefully after the warning"
+        }
+      ]
+    },
+    {
+      "position": 7,
+      "questionKey": "mgpsw6Eghx6G",
+      "setup": "You and an AI model improve a generated web page in ten rounds. The page must match a picture that you both have. Each round has two jobs: write the next instruction, and score the new page. The score only decides if the new page replaces the old one. You have time for one job in each round.",
+      "question": "How do you divide the two jobs to get the closest match to the picture?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The AI writes each instruction, and you score each page"
+        },
+        {
+          "label": "B",
+          "text": "You write the first instruction, and the AI writes the others"
+        },
+        {
+          "label": "C",
+          "text": "You write each instruction, and the AI scores each page"
+        },
+        {
+          "label": "D",
+          "text": "You and the AI exchange the two jobs after each round"
+        }
+      ]
+    },
+    {
+      "position": 12,
+      "questionKey": "0EM1Ak5T9T//",
+      "setup": "Four senior students build the same app, each with an AI coding assistant. After one hour, the teacher can help one student. The teacher looks for the way of work that is typical of students who struggle with such an assistant.",
+      "question": "Which student does the teacher help first?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The student who asks the assistant for a fix right after each error"
+        },
+        {
+          "label": "B",
+          "text": "The student who writes notes for twenty minutes before the first prompt"
+        },
+        {
+          "label": "C",
+          "text": "The student who stops after a good result and changes the plan"
+        },
+        {
+          "label": "D",
+          "text": "The student who asks the assistant to explain code that already works"
+        }
+      ]
+    },
+    {
+      "position": 13,
+      "questionKey": "lwbJTG3VB7yE",
+      "setup": "Nine colleagues, from non-coders to professional developers, each vibe coded a small tool for your company. Each builder tested their own tool, reported its errors and rated its quality. You have time to test three tools for faults that the builder missed.",
+      "question": "Which record do you use to pick the three tools?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The prompt counts that the builders needed"
+        },
+        {
+          "label": "B",
+          "text": "The error counts that the builders reported"
+        },
+        {
+          "label": "C",
+          "text": "The coding experience that the builders have"
+        },
+        {
+          "label": "D",
+          "text": "The quality ratings that the builders gave"
+        }
+      ]
+    },
+    {
+      "position": 14,
+      "questionKey": "osECvn4S2Cc/",
+      "setup": "At a large hackathon, women used generative AI less than men for coding, prototyping and API integration. For brainstorming and market research, the gap was very small, or women used it more. The organizer collects explanations for the gap in the technical tasks.",
+      "question": "Which explanation does this pattern weaken most?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Women had less interest in the use of generative AI"
+        },
+        {
+          "label": "B",
+          "text": "Women had less practice with AI tools for code"
+        },
+        {
+          "label": "C",
+          "text": "Women had fewer of the technical roles in their teams"
+        },
+        {
+          "label": "D",
+          "text": "Women had less trust in code that an AI writes"
+        }
+      ]
+    },
+    {
+      "position": 17,
+      "questionKey": "9dI8CBkyrXVk",
+      "setup": "An AI model must build a booking app for your hotel. Your company already has a booking app for its restaurant, which developers wrote years ago. That app is stable. The hotel app needs the same functions and three more.",
+      "question": "Which start gives the model the best chance of a working hotel app?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A first draft by the model and a list of its errors"
+        },
+        {
+          "label": "B",
+          "text": "A copy of the restaurant app and a list of the three functions"
+        },
+        {
+          "label": "C",
+          "text": "An empty folder and the automated tests of the restaurant app"
+        },
+        {
+          "label": "D",
+          "text": "An empty folder and a complete specification of the hotel app"
+        }
+      ]
+    },
+    {
+      "position": 19,
+      "questionKey": "26hrEWInEq2+",
+      "setup": "In a study, beginning programmers understood AI-generated code in about one third of the task attempts. A teacher of beginners concludes that one third of the class understands such code. The teacher plans to find these students and to excuse them from all code reading exercises.",
+      "question": "Which possibility breaks the step from the study result to this plan?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Students can understand the code today and forget it next month"
+        },
+        {
+          "label": "B",
+          "text": "Students can feel sure about the code and still misread it"
+        },
+        {
+          "label": "C",
+          "text": "Students can understand the code in one task and misread the next"
+        },
+        {
+          "label": "D",
+          "text": "Students can understand the code and still write bad code"
+        }
+      ]
+    },
+    {
+      "position": 45,
+      "questionKey": "22jkwAKu8VLW",
+      "setup": "Two AI models generate the same 50 Android screens from the same prompts. Model A uses Jetpack Compose, a newer layout toolkit. Model B uses an older one. A scanner finds fewer accessibility faults in the screens of model A. Your draft report says: \"Model A is better at accessibility.\"",
+      "question": "Which new test shows whether the choice of model explains the difference?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Generate 50 other screens in the same way and scan them"
+        },
+        {
+          "label": "B",
+          "text": "Generate the screens with both models in one toolkit and scan them"
+        },
+        {
+          "label": "C",
+          "text": "Ask both models for accessible screens and scan the new versions"
+        },
+        {
+          "label": "D",
+          "text": "Scan the same 100 screens with a second accessibility scanner"
+        }
+      ]
+    },
+    {
+      "position": 53,
+      "questionKey": "te6YkPlktf8a",
+      "setup": "An AI model generated 40 small browser games, each from a written specification. A script starts each game, and 36 games run without an error message. Your lead lists these 36 games as finished. The customer accepts a game only if it does what its specification says.",
+      "question": "Which further test do you expect to remove the most games from the list?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Leave each game open for an hour and record each error message"
+        },
+        {
+          "label": "B",
+          "text": "Play a full match of each game and check the rules and the winner"
+        },
+        {
+          "label": "C",
+          "text": "Press each button of each game once and check that it responds"
+        },
+        {
+          "label": "D",
+          "text": "Start each game in three other browsers and on a phone"
+        }
+      ]
+    },
+    {
+      "position": 54,
+      "questionKey": "Hz3l2GPJc3O4",
+      "setup": "An AI agent built four finance spreadsheets, each from one short request. All four use formulas and open without an error message. You have time to check only one of them before a meeting.",
+      "question": "Which spreadsheet most likely contains a wrong result?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A loan sheet that goes from interest to profit, tax, cash and new balance"
+        },
+        {
+          "label": "B",
+          "text": "A price sheet that converts 800 prices into three currencies at fixed rates"
+        },
+        {
+          "label": "C",
+          "text": "A sales sheet that adds 5,000 orders for each region, month and product"
+        },
+        {
+          "label": "D",
+          "text": "A cost sheet that compares the costs of 60 departments with their budgets"
+        }
+      ]
+    },
+    {
+      "position": 79,
+      "questionKey": "2kRDV8qmddNW",
+      "setup": "A founder made a shop app with an AI app builder. She shows you the screens, and they look finished. She asks how much work remains before the launch. You did not see the code yet.",
+      "question": "Which state of the backend do you assume for your first estimate?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It is complete, and needs a larger server for the launch"
+        },
+        {
+          "label": "B",
+          "text": "It is as complete as the screens, and needs small corrections"
+        },
+        {
+          "label": "C",
+          "text": "It is complete, and needs a connection to the screens"
+        },
+        {
+          "label": "D",
+          "text": "It is behind the screens, and needs parts built or repaired"
+        }
+      ]
+    },
+    {
+      "position": 80,
+      "questionKey": "cM8RNBQeoPF4",
+      "setup": "An AI model builds small apps from the written requests of office staff. A platform deploys each app automatically. About 71 percent of the apps work. Developers then built apps from the same requests on the same platform, and about 89 percent worked.",
+      "question": "Which explanation for most of the failed AI apps does the result of the developers weaken?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The staff leave necessary facts out of the requests"
+        },
+        {
+          "label": "B",
+          "text": "The model misreads what the staff ask for"
+        },
+        {
+          "label": "C",
+          "text": "The model writes code that contains errors"
+        },
+        {
+          "label": "D",
+          "text": "The model knows too little about the platform"
+        }
+      ]
+    },
+    {
+      "position": 83,
+      "questionKey": "v9PIS+kD+TBJ",
+      "setup": "Developers of open-source projects use a coding agent. A script will measure, for each session, which part of the committed code came from the agent and which part from the developer. You plan the review rules for the usual kind of session before the first results arrive.",
+      "question": "Which split of the committed code do you expect in most sessions?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The developer wrote about two thirds of it"
+        },
+        {
+          "label": "B",
+          "text": "The agent wrote about two thirds of it"
+        },
+        {
+          "label": "C",
+          "text": "Each of the two wrote about half of it"
+        },
+        {
+          "label": "D",
+          "text": "One of the two wrote nearly all of it"
+        }
+      ]
+    },
+    {
+      "position": 86,
+      "questionKey": "FwoZT7RfUnwx",
+      "setup": "An AI model built five web apps, each from its own specification. Testers tried every user workflow, such as sign-up or checkout. In total, 60 percent of the workflows passed. A sales manager concludes: \"Three of the five apps are ready for customers.\"",
+      "question": "Why can the number of ready apps be much lower than three?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The model can need several runs to build one app"
+        },
+        {
+          "label": "B",
+          "text": "Unclear specifications can cause many of the failed workflows"
+        },
+        {
+          "label": "C",
+          "text": "Each of the five apps can contain failed workflows"
+        },
+        {
+          "label": "D",
+          "text": "One app can contain most of the failed workflows"
+        }
+      ]
+    },
+    {
+      "position": 87,
+      "questionKey": "AfuLMf0jlNLt",
+      "setup": "Two colleagues who cannot program want the same app with 16 functions. They send the same request to two AI chat tools, three times each. The first tool builds 12, 13 and 12 of the functions. The second tool builds 2, 3 and 2.",
+      "question": "Which difference between the two tools is the most likely cause of this gap?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The first tool shows a plan before it writes code"
+        },
+        {
+          "label": "B",
+          "text": "The first tool had more luck in these attempts"
+        },
+        {
+          "label": "C",
+          "text": "The first tool runs a paid model of a higher tier"
+        },
+        {
+          "label": "D",
+          "text": "The first tool remembers more of the earlier chats"
+        }
+      ]
+    }
+  ]
+}

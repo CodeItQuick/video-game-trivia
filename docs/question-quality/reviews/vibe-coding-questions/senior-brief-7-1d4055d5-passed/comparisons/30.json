@@ -1,0 +1,13 @@
+{
+  "questionKey": "FVWFuxTbvj+6",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives judge the prompts of the two students by purpose and not by number. The answers cross the two students with a reason about number or purpose, so the text tests that distinction.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The prompt \"Give me the correct code.\" sounds like a poor student, and \"the prompts aim to understand the code\" is the approved attitude to learning, so general reasoning gives the answer.",
+      "suggestedFix": "Make the prompts of student B sound equally diligent, for example a careful and detailed request for finished code, so that the player must identify the purpose."
+    }
+  ]
+}

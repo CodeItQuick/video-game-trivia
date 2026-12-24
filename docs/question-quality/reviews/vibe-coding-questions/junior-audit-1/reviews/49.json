@@ -1,0 +1,57 @@
+{
+  "questionKey": "TSnicLwhhR21",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Some students understood how language models work and some did not. In what manner did the students with the most understanding use the models?",
+  "inferredObjective": "The player knows that an understanding of language models leads to more careful and purposeful use.",
+  "givenInformation": [
+    "The studies compared students with and without an understanding of language models.",
+    "The studies are from 2024 to 2026."
+  ],
+  "explanationOnly": [
+    "The years of the studies."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A person who knows the limits of a tool chooses when and how to use it. The other three answers all describe careless use.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Knowledge of how a model works includes knowledge of its limits.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Students who know the models well can explore many uses without a plan.", "assumptions": ["Exploration has no purpose."], "contradictsScenario": false, "standing": "wrong", "reason": "Understanding gives a person a reason for each use, which is the opposite of random use.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Skilled users are quick, because they know what to type.", "assumptions": ["Quick and hasty mean the same thing."], "contradictsScenario": false, "standing": "wrong", "reason": "Hasty means without sufficient care, and a person who knows that models make errors takes more care.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Familiar tools become an ordinary part of the day, so expert students use them without ceremony.", "assumptions": ["Casual means frequent and relaxed."], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds for low-risk tasks only, and it does not describe what the understanding changes.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Students who know why a model invents facts select the tasks for it and check its output.", "assumptions": ["Students act on what they understand."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer in which understanding improves the use.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "The level of understanding of how language models work.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["use them"],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Most randomly\", \"Most hastily\" and \"Most casually\" all mean careless use. Nobody expects careless use from the students with the best understanding, so there is no real wrong choice.",
+      "recommendation": "Replace two of them with credible effects of understanding, such as the most frequent use or use for the largest number of tasks."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Without the question, three answers are negative near-synonyms and \"Most deliberately\" is the only positive one. The set shows the answer.",
+      "recommendation": "Give the four answers the same tone, so that each one can describe a good student."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Use them\" has \"students\" as the nearest noun in the question. The player goes back to the setup to find that \"them\" is the language models.",
+      "recommendation": "Write \"use language models\" in place of \"use them\"."
+    }
+  ],
+  "verdict": "reword"
+}

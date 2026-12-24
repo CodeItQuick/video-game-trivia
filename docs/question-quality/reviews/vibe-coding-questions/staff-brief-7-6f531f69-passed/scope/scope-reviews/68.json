@@ -1,0 +1,100 @@
+{
+  "questionKey": "/4Z0aNIK6vZG",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a first programming course",
+      "inEvidence": "120 beginning coders and more than 900 CS1 students, \"Programming students, not non-programmers\"",
+      "standing": "match",
+      "explanation": "A class in a first programming course is the CS1 population that the claim names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One class writes programs by hand, and the next class describes each program in one prompt for an AI model",
+      "inEvidence": "Beginners wrote and edited prompts for code models on problems \"at their own skill level\"",
+      "standing": "match",
+      "explanation": "The problems are the same exam problems that a class solved by hand, so they fit the skill level of the course. The prompt task is the task that was studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A score from prompts does not measure the skill to write a program, so handwritten scores are necessary",
+      "inEvidence": "Beginners \"cannot reliably describe in words a program that they could write\"",
+      "standing": "match",
+      "explanation": "The claim separates the skill to describe a program from the skill to write it. The correct answer rests on that separation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Prompt scores can be lower than the programming skill of the class",
+      "inEvidence": "Beginners struggled to write working prompts for programs that they could write",
+      "standing": "match",
+      "explanation": "Both put the description skill below the writing skill. The setup shows 55 percent for prompts and 80 percent for handwritten programs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "An exam with an AI model that is not named",
+      "inEvidence": "A code model of 2023 on 48 problems, and a course with GPT-4o mini",
+      "standing": "match",
+      "explanation": "The model limit can change the size of the gap. It does not change the advice to measure handwritten programs directly.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question asks which measurement tells if the class really programs worse, and it does not say that the class programs equally well",
+      "inEvidence": "Grade moderate, \"cannot reliably describe\"",
+      "standing": "match",
+      "explanation": "The question leaves the skill of the class open and asks only for the measurement that settles it.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2024 controlled study with a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The switch to prompts is a possible reason for the lower average",
+      "inEvidence": "A controlled study and a course show that beginners struggle with prompts for problems at their level",
+      "severity": "none",
+      "explanation": "The question does not say that the prompts caused the drop. It asks for a measurement that separates the two explanations.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Average scores of two classes",
+      "inEvidence": "Results of groups of beginners",
+      "severity": "none",
+      "explanation": "The question stays at the level of a class and makes no statement about one student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "A prompt score is not a safe measure of the skill to program",
+      "inEvidence": "\"cannot reliably describe\"",
+      "severity": "none",
+      "explanation": "The question does not say that a beginner always fails with a prompt. An unreliable measure is sufficient for the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question gives no reason for the failure of one program",
+      "inEvidence": "The most common failure was that students left out key details",
+      "severity": "none",
+      "explanation": "The question does not use the common failure to explain a specific wrong program.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An AI model\" in a first programming course",
+      "inEvidence": "Two code models with programming students",
+      "severity": "none",
+      "explanation": "The scenario stays with the students that were studied, and it makes no statement about all models.",
+      "suggestedFix": ""
+    }
+  ]
+}

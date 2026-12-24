@@ -1,0 +1,15 @@
+{
+  "explanationKey": "UT1LYX1J1ecn",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The shares support the marked answer: Copilot \"solved 60 percent of the rest\" after changes in natural language, and \"New words and feedback were enough for most of them.\" No sentence supports a different answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses a failed attempt on a \"small, clear exercise\" and \"the experienced teacher\", which the setup shows. The sentences about a part of the solution and about an added fault match displayed answers. The other numbers are research findings, and no answer has a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a reason: one failed attempt \"says little about what the model can solve\", and two studies show that most first failures were solved after new words or feedback.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The strongest wrong answer says that the exercises are above the ability of the model. The text answers it directly: \"So the first failures do not mark a fixed limit.\"", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The findings have a tool, a year and a number, and they match the evidence. The conclusion starts with \"So the first failures do not mark a fixed limit\", so the player sees that it follows from the numbers.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the years 2022 and 2023, the two tools, the type of exercise, that \"researchers and not beginners wrote the new requests\", and that the result \"does not hold for whole apps\". These are the limits in the boundary that matter to the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns what to expect: one failed attempt is weak proof that a model cannot do a small task, and a changed request or feedback usually solves it.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The facts that the answer needs are in the setup: small clear exercises, one attempt for each, an experienced teacher and several more attempts. The explanation adds only research findings.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "0noimveV9Vap",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Developers who say that they vibe code.",
+      "inEvidence": "\"builders\" in sessions, videos, interviews and forum posts about vibe coding.",
+      "standing": "match",
+      "explanation": "Developers who vibe code are a case of the builders that the studies describe.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A survey that asks about vibe coding and gives no definition.",
+      "inEvidence": "Three qualitative studies of how people vibe code.",
+      "standing": "match",
+      "explanation": "The survey is an invented case. The missing definition leaves open the whole spectrum that the claim describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "People who read the code \"also use the term\" vibe coding for their own work.",
+      "inEvidence": "Vibe coding as a practice includes builders who \"read and adapt what it generates\".",
+      "standing": "wider",
+      "explanation": "The claim reports what builders do inside the practice. It does not report that the builders who read the code call their own work vibe coding. That is the missing fact, and the answer states it.",
+      "suggestedFix": "Change the correct answer to \"Their habits, because vibe coding also includes people who read the code\"."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The word \"yes\" does not show that a developer skips the code.",
+      "inEvidence": "\"a spectrum of practice, not one practice\".",
+      "standing": "match",
+      "explanation": "The question rejects the single meaning that the security lead assumes, as the claim does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The habits of the 300 developers are unknown.",
+      "inEvidence": "Qualitative studies, with no share of builders for each habit.",
+      "standing": "match",
+      "explanation": "The question gives no share of readers and asks for the missing data, so the qualitative limit does no harm.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "More knowledge is necessary before anyone judges the sentence.",
+      "inEvidence": "Grade moderate, three studies that show both habits.",
+      "standing": "match",
+      "explanation": "That both habits exist is enough to doubt the word \"never\", and the question claims no more certainty than that.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Three qualitative studies of 2025 sessions, videos, interviews and forum posts\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "\"because\" gives the reason to ask about habits.",
+      "inEvidence": "A description of different habits.",
+      "severity": "none",
+      "explanation": "The word supports a step of reasoning and names no cause of a behavior.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The habits of the 300 developers stay open.",
+      "inEvidence": "Habits differ between builders.",
+      "severity": "none",
+      "explanation": "The answer refuses to assign one habit to each developer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Some people who vibe code read the code.",
+      "inEvidence": "\"some builders\" and \"others\".",
+      "severity": "none",
+      "explanation": "The answer gives no frequency and does not say that all of them read it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of a system is discussed.",
+      "inEvidence": "No benchmark and no corpus score.",
+      "severity": "none",
+      "explanation": "The subject is the meaning of a survey answer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Vibe coding covers more than one habit, without a limit to a tool.",
+      "inEvidence": "Three studies with several sources, and tools with unnamed models.",
+      "severity": "none",
+      "explanation": "The claim itself speaks of the practice in general and not of one tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

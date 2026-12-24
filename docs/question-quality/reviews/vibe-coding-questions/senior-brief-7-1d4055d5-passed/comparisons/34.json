@@ -1,0 +1,13 @@
+{
+  "questionKey": "e8KJh5Ucmvx6",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives put the precision of the specification above the size of the code for an agent that works alone. The four jobs vary size and source together, so the player must make that choice.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup says that \"nobody answers its questions\" and that tests check \"the complete behavior\". Beside \"its official standard\", the sources \"one-page wish list\", \"recorded talk\" and \"screenshots\" are visibly incomplete, so the answers alone show the key.",
+      "suggestedFix": "Give one smaller job a source that looks complete but leaves behavior open, such as a detailed list of user stories, in place of the \"one-page wish list\"."
+    }
+  ]
+}

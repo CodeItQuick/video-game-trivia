@@ -1,0 +1,38 @@
+{
+  "questionKey": "0noimveV9Vap",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A survey used 'vibe code' without a definition, and 300 people said yes. What must you learn about them before you accept that they never look at generated code?",
+  "inferredObjective": "The player sees that a yes to an undefined term does not show a specific behavior, and asks about the behavior itself.",
+  "givenInformation": [
+    "The survey asked 500 developers one question with an undefined term.",
+    "300 developers said yes.",
+    "The security lead concludes that the 300 never look at their generated code."
+  ],
+  "explanationOnly": [
+    "The origin of the term and its strict first definition",
+    "Research about how loosely developers use the term"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The sentence is a claim about behavior. The yes answers show only that people apply the term to themselves, and many people use it for all work with an AI model, also when they read the code.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The survey gave no definition, so each person used a personal one.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Developers use the term loosely, also for work in which they review the code.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The strict definition of the term applies, whatever the people meant.", "answer": "D", "removedByText": true, "resolvedBy": "The setup says that the survey does not define the term." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A person in an app builder rarely sees code, and a person in an editor sees each change, so the tool indicates who looks.", "assumptions": ["The tool decides if a person reads the code."], "contradictsScenario": false, "standing": "wrong", "reason": "A visible diff is not a read diff. The tool is an indirect sign, and a question about the habit gives the fact itself.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Experienced developers tend to review output, so the mix of experience shows how far the sentence can hold.", "assumptions": ["Experience predicts review without exceptions."], "contradictsScenario": false, "standing": "wrong", "reason": "It replaces one generalization with another one. Experts also skip review for throwaway work.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The lead makes a claim about what people do, and only information about what they do can support or refute it.", "assumptions": ["Some people who read code also say that they vibe code."], "contradictsScenario": false, "standing": "defensible", "reason": "It addresses the undefined term and measures the exact behavior in the claim.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The first definition of vibe coding includes that the person ignores the code, so a yes implies the behavior.", "assumptions": ["All 300 people used the strict definition."], "contradictsScenario": true, "standing": "wrong", "reason": "The survey did not give that definition, so nobody knows which meaning each person used.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

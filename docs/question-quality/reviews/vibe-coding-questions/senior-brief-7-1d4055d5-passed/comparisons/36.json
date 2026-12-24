@@ -1,0 +1,13 @@
+{
+  "questionKey": "LFnXSk1dqaxK",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The author wants the player to separate a check of the data from checks of the code. The reviewer names the same separation in a narrower form: verify the loaded data against an independent source and do not trust clean code. The question asks what each check can show, so conceptual-understanding is one of the types that fit.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The question asks about 'the complete data', and the setup says 'Your invoices list each order of the year'. Only one answer mentions the invoices or the loaded rows, so a careful reader matches the words and does not need to know that a script can skip rows.",
+      "suggestedFix": "Remove the goal 'complete data' from the question. Ask which error the code review and the clean run can still miss, so that the player must supply the idea of skipped rows."
+    }
+  ]
+}

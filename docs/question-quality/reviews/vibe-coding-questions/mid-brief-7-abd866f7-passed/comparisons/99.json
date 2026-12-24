@@ -1,0 +1,18 @@
+{
+  "questionKey": "oTj6HuHrj6Bo",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate integration behavior, such as recovery from an outage, from the features that prompts about screens describe. The type and the need for knowledge are weak, but the concept is the same.",
+  "flags": [
+    {
+      "kind": "different-type",
+      "explanation": "The question asks \"Which requirement did these prompts most likely leave out?\" The four answers are requirements and not actions, so the player does not say \"I do this\". The player shows where prompts about screens stop, and the written objective starts with \"Distinguish\".",
+      "suggestedFix": "Change the written type to `conceptual-understanding`."
+    },
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says that each prompt describes \"one screen and what a user does there\". Three answers start with \"A guest\" or \"A manager\" and a user action or view, and only \"A failed transfer runs again after an outage\" has no user, so the odd answer shows itself.",
+      "suggestedFix": "Give at least two wrong answers that also have no user as the subject, but that a prompt about a screen normally covers."
+    }
+  ]
+}

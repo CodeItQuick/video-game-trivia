@@ -1,0 +1,48 @@
+{
+  "questionKey": "rAQqydasNdgx",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A survey says that professionals vibe code mostly at work. A manager sees no AI tool in any commit message and doubts it. What probably explains the silent messages?",
+  "inferredObjective": "The player knows that absent AI mentions in commit messages are not evidence of absent AI use, above all when no rule asks for disclosure.",
+  "givenInformation": [
+    "Surveyed professional developers used vibe coding most in work contexts",
+    "The manager has 40 professional developers and doubts the result",
+    "No commit message names an AI tool",
+    "No company rule covers AI tools"
+  ],
+  "explanationOnly": [
+    "The definition of vibe coding helps a newcomer and does not decide the answer"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The survey makes use at work the default expectation. With no rule, nobody has a reason to record the tool, so silent messages are normal.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Developers usually do not name their tools in a commit message unless a rule asks for it", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The 40 developers are similar to the developers in the survey", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Most of the surveyed developers vibe code at work, not that work is the most common context", "answer": "B", "removedByText": false, "resolvedBy": "A clear position for the word 'most' in the first sentence" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Rejected code never reaches the company code, so its messages are not there either.", "assumptions": ["Reviewers recognize and reject all of the AI code"], "contradictsScenario": false, "standing": "wrong", "reason": "It needs a consistent rejection by reviewers although no rule covers the tools. An omitted mention needs nothing special.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The survey predicts use at work, and a message describes the change and not the tool.", "assumptions": ["No rule means no habit of disclosure"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the survey, with the missing rule and with the silent messages, and adds no unusual event.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Careful professionals can use the tools for practice and still write production code by hand.", "assumptions": ["All 40 separate practice from work"], "contradictsScenario": false, "standing": "wrong", "reason": "The survey names work as the main context, and nothing in the scenario suggests that this group differs.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A survey average does not have to hold for one company, and the messages agree with the manager.", "assumptions": ["The company is an exception"], "contradictsScenario": false, "standing": "wrong", "reason": "It treats silence as evidence. The messages look the same when the developers use the tools at work, so they give no reason to expect an exception.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The agreement with the survey, the missing rule and the silent messages, with the fewest extra events", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["used vibe coding, which is to build software from prompts, most in work contexts"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "In 'used vibe coding, which is to build software from prompts, most in work contexts', the definition separates 'used' from 'most'. The reader takes 'most in work contexts' as part of the definition, or as 'most developers', and must read the sentence again. This sentence carries the survey result that decides the answer.",
+      "recommendation": "Move the definition to its own sentence, and write that the developers used vibe coding more often at work than in other contexts."
+    }
+  ],
+  "verdict": "reword"
+}

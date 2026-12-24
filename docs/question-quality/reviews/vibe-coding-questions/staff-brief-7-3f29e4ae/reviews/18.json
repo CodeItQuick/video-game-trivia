@@ -1,0 +1,48 @@
+{
+  "questionKey": "Nu3bkf9CkwDH",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Almost all generated apps build, but only about half do what was asked. Which one automatic check finds the most of the apps that do not?",
+  "inferredObjective": "The player matches a check to the kind of failure: wrong behavior needs a functional test, not a build check or a crash check.",
+  "givenInformation": [
+    "The model wrote 100 mobile apps from descriptions.",
+    "97 apps build without errors.",
+    "52 apps do what their description asks.",
+    "One automatic step can follow the build.",
+    "The step must find the 48 apps that fail."
+  ],
+  "explanationOnly": [
+    "The benchmark that measured generated mobile apps",
+    "The share of failures that are crashes"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "An app fails here when it does not do what its description asks. Only a script that performs the described actions compares the app with the description. It also fails for an app that crashes or does not install.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Failure means that the app does not do what its description asks.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The script checks the result of each action.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Null values and type faults are common in generated mobile code, and a static analysis covers paths that no script visits.", "assumptions": ["Most of the 48 apps fail because of such faults."], "contradictsScenario": false, "standing": "wrong", "reason": "The analysis does not know the description, so it cannot see an absent or wrong function.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It exercises exactly the behavior that defines success in the setup, and it catches crashes on the way.", "assumptions": ["The descriptions name user actions that a script can perform."], "contradictsScenario": false, "standing": "defensible", "reason": "It measures the same criterion that separates the 52 good apps from the 48 others.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An app that builds but does not work often crashes at the start, and this check is cheap and needs no script for each app.", "assumptions": ["Most failures are crashes at the start."], "contradictsScenario": false, "standing": "edge-case", "reason": "It equals B only if each failure is a crash at the start. An app that starts and does the wrong thing passes this check.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Compiler warnings often point to real faults that a normal build ignores.", "assumptions": ["Warnings correlate with absent functions."], "contradictsScenario": false, "standing": "wrong", "reason": "The setup shows that a successful build says little about the behavior, and a stricter build has the same limit.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "largest", "decidedBy": "The number of the 48 failed apps that the step detects", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup defines failure as an app that does not do 'what their description asks', and only answer B contains 'the described user actions'. Answers A and D inspect the code without the description, and the setup already shows that a successful build does not find these failures. A person with some knowledge sees at once that A and D miss them, so only answer C competes.",
+      "recommendation": "Replace answer A or D with a check that runs the app and has a subtle limit, for example a script that opens each screen and compares its texts with the description."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "x1nLNdTPdF04",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"the first estimate needs time to build or repair parts of it\" agrees with a backend that is behind the screens.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It covers the finished screens, the backend, the first estimate and the unread code of the setup. \"The other three answers\" names no letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is a pattern of such platforms: they \"made polished screens over backends that were absent or broken\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expected small corrections learns that finished screens \"are no reason to assume a finished backend\", and that this answer assumes one that is \"nearly complete\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The result is given to \"A 2026 study\" with the same 60 percent as the evidence. \"So\" then opens the advice about the estimate.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"The study describes only its six platforms\" gives the main limit, with the year and the three domains before it.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to include backend work in the estimate, then to \"read the code and then correct the estimate\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The AI app builder, the finished look of the screens and the unseen code are all in the setup. The state of the backend is the asked assumption, and no new fact settles it.", "suggestedFix": "" }
+  ]
+}

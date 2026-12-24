@@ -1,0 +1,94 @@
+{
+  "questionKey": "pFaMtaY/mH3R",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Thirty beginners worked with GPT-4o on tasks that it did not solve in one step. When the code was wrong, what did they do in place of finding the fault themselves?",
+  "inferredObjective": "The player knows that novices tend to send another prompt to the model when generated code fails, and do not debug the code.",
+  "givenInformation": [
+    "The participants were 30 novices.",
+    "They used GPT-4o.",
+    "GPT-4o was not able to solve the tasks directly.",
+    "They relied on something other than debugging."
+  ],
+  "explanationOnly": [
+    "The year 2024.",
+    "The number of participants."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A novice with a chat model at hand usually asks the model again when its code fails, because that costs less effort than a search for the fault. It is also the only answer that uses the tool of the setup.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The novices worked with GPT-4o as their main source of help.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Novices often do not have the skill to find a fault in code that they did not write.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Beginners in a class often turn to the person beside them when they are stuck.",
+      "assumptions": ["The participants worked in a room where they were free to talk."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup describes work with GPT-4o and mentions no group or class.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "When a model fails, the documentation is the next reliable source.",
+      "assumptions": ["Novices look for primary sources when the model fails."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Novices with a chat tool open seldom go to the documentation first. Another prompt is the easier step.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A test narrows down the failure and gives the model a clear target.",
+      "assumptions": ["The novices know how to write tests."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Tests are a skill that novices rarely have, and a test is a part of debugging more than a substitute for it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The model is one message away, so the novice describes the failure and asks for new code.",
+      "assumptions": ["The novices were able to send more than one prompt."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It fits both the tool in use and the known habit of novices.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup is about people who use GPT-4o, and 'Prompting again' is the only answer that involves GPT-4o. 'Writing tests' does not fit novices, and 'Reading docs' is not a habit that a person expects from them. At most 'Asking peers' stays tempting.",
+      "recommendation": "Replace at least two wrong answers with other things that a novice does with the model, for example a manual rewrite of the output or acceptance of the code as it is."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "'What did they rely on' asks for the observation of one study. No decision at work depends on the reply.",
+      "recommendation": "Ask what a mentor must teach or watch for when novices work this way."
+    }
+  ],
+  "verdict": "reword"
+}

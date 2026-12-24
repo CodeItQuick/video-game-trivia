@@ -1,0 +1,9 @@
+{
+  "questionKey": "cM8RNBQeoPF4",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective uses the result of the developers on the same requests as evidence about the cause of the failures. The reviewer calls this a human baseline that separates a fault in the input from a fault in the model. The setup shows the result and the player says what it weakens, so evidence interpretation fits.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The blind reviewer marked the question as answerable without knowledge. Three answers start with \"The model\" and one starts with \"The staff\". The setup says \"from the same requests\", so the one answer about the requests stands apart, and logic alone confirms it.", "suggestedFix": "Replace one answer about the model with another cause that both groups share, such as a fault of the platform, and make sure that the numbers separate it from the key." }
+  ]
+}

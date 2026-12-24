@@ -1,0 +1,122 @@
+{
+  "questionKey": "2QJ1oS3q3aqr",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In a 2026 survey about vibe coding, in which setting did the professional developers do most of it?",
+  "inferredObjective": "The player recalls one result of one survey: the setting in which professionals vibe code.",
+  "givenInformation": [
+    "The survey is from 2026.",
+    "It had three groups: non-developers, novices and professional developers.",
+    "It asked the groups why they vibe code."
+  ],
+  "explanationOnly": [
+    "The motives of the non-developers and the novices",
+    "The number of people in the survey"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Professionals spend most of their coding time at work, and AI tools were common at work in 2026. The contrast of the three groups also suggests that work separates the professionals from the others.",
+  "confidence": 0.7,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The professionals in the survey reported work, not personal projects, as their main setting.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The share of professionals in the survey that named each setting"
+    },
+    {
+      "text": "The survey defines vibe coding broadly enough to include AI-assisted work on production code.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The definition of vibe coding that the survey gave to its participants"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Vibe coding means to accept generated code without review, which a professional does for low-risk personal projects.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "The survey's definition of vibe coding"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Some professionals study part-time and use AI for assignments.",
+      "assumptions": ["Many of the professionals are also students."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "School is the setting of the novices, not of professional developers.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The term started as a name for throwaway weekend projects. A professional who must maintain and review code at work keeps the loose style for hobby code.",
+      "assumptions": ["Vibe coding means code that the person does not review."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Under the original meaning of the term, a hobby project is the natural place for it, and the text does not exclude this.",
+      "resolvedBy": "The survey's definition of the term, or its result for each setting"
+    },
+    {
+      "answer": "C",
+      "argument": "Professionals write most of their code at work, and their employers supply the AI tools.",
+      "assumptions": ["The survey counts all AI-led coding as vibe coding."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Under the broad meaning of the term, the setting with the most coding hours is the most common one.",
+      "resolvedBy": "The survey's definition of the term, or its result for each setting"
+    },
+    {
+      "answer": "D",
+      "argument": "A game jam rewards speed and accepts poor code.",
+      "assumptions": ["Many professionals join game jams."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Only a small part of professional developers join game jams, so it cannot be the main setting.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "mostly",
+      "decidedBy": "The share of professionals that named each setting, or the time that they spent in each setting",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The survey item and its count for each setting"
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "\"Where do the professionals mostly vibe code?\" supports \"Work contexts\" and \"Hobby projects\". The choice depends on a survey result and on a definition of vibe coding that the text does not give.",
+      "recommendation": "Ask about a decision that follows from the setup instead of the unreported result. A definition alone does not settle the survey count."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Mostly\" has no criterion. It can mean the share of people or the share of time, and the two can give different settings.",
+      "recommendation": "State what the survey counted."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for a survey result to recall. No decision at work depends on the setting that other professionals reported.",
+      "recommendation": "Test what the different settings require, such as the level of review for work code."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The setup says that the survey asked \"why they vibe code\", but the question asks \"where\".",
+      "recommendation": "Make the setup name the topic that the question uses."
+    }
+  ],
+  "verdict": "replace"
+}

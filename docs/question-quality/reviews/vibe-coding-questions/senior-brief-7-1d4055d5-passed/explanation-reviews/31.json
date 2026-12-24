@@ -1,0 +1,15 @@
+{
+  "explanationKey": "kNqG5aV4viw4",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that release without help depends on the skill to notice faults, and that \"a tool with known faults measures it for both groups\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Equal ratings, release without help, a larger survey, build time and first impressions are all in the displayed text.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The chain is complete: equal ratings do not show equal fault detection, the release needs fault detection, and the common faulty tool measures it.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "First impressions of users are \"one more opinion on how a tool looks, and a hidden fault does not change them\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The survey result is attributed in the first two sentences, and \"So equal ratings do not show\" marks the start of the conclusion. The wording stays within the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives one 2026 survey with 162 vibe coders. The measurement holds for the company of the player without a further limit.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to test the skill to find faults before a release, and not to trust self-ratings.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The nearly equal self-ratings and the plan of the manager are in the setup. The \"known faults\" only restate the faulty tool of the answer.", "suggestedFix": "" }
+  ]
+}

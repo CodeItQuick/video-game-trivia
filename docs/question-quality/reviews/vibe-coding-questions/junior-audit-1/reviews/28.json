@@ -1,0 +1,45 @@
+{
+  "questionKey": "yPJDyvIbDXOD",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People who vibe code to move fast named their worries about the resulting apps. What came up most?",
+  "inferredObjective": "The player knows the trade that fast generated code makes: speed now against trust and upkeep later.",
+  "givenInformation": ["The respondents are vibe coders", "They build for speed", "They were asked for worries about their own apps"],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "People who trade care for speed have code that they do not fully understand, so they doubt that it holds up and that they can change it later.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Fast generated code is often fragile and hard to change.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The author of a fast build knows what was skipped: tests, structure and review.", "assumptions": ["The respondents are aware of the shortcuts"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the direct cost of the stated priority.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A builder who competes on speed can fear that the app does too little.", "assumptions": ["Features are hard to add"], "contradictsScenario": false, "standing": "wrong", "reason": "Vibe coding makes more features easy, so their number is the least of the worries.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Generated interfaces look alike, and a builder can worry that the app seems generic.", "assumptions": ["The apps compete on looks"], "contradictsScenario": false, "standing": "edge-case", "reason": "It applies to apps where brand matters, which the setup does not mention.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Speed is what these people care about, so they can worry that they are still too slow.", "assumptions": ["Speed is a property of the finished app"], "contradictsScenario": true, "standing": "wrong", "reason": "Speed is the benefit that they already chose, and the question is about the apps and not the process.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most", "decidedBy": "How many respondents named the concern", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "A",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The question asks 'Which concerns', in the plural, and only 'Reliability, maintainability' lists two. The other three name one thing each, so the grammar points to answer A.",
+      "recommendation": "Give each answer a pair of concerns, or reduce answer A to one concern and ask 'Which concern'."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Feature count' is not a natural worry, and 'Build speed' is the advantage that the setup gives these people. Only 'Visual design' remains as a wrong answer that a player can consider.",
+      "recommendation": "Replace answers B and D with worries that a fast builder can have, such as the cost of the tool or ownership of the code."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "7XUtVJUxgyHE",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So a long series of changes does not damage each page\" rejects the cause that the marked answer names, which is what the question asks for.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed scenario: group 1, eight rounds, one coding model and the writer model. The 737 participants belong to the study, and no answer is named by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason: \"The coding model also changed the pages of group 1 for eight rounds, and those pages improved.\"", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The style answer is tempting because it also blames the shared coding model. The text says that the coding model \"can follow its style badly\" and that \"Group 1 never received such instructions\", so group 1 cannot exclude it.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding stands in the first two sentences and matches the claim, with \"often\" kept. \"The two groups here\" then moves to the scenario, and the last sentence is plain advice that is not credited to the study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"A 2026 study ran 20 vibe coding experiments with 737 participants\" gives the year and the size. The missing model names do not change the elimination that the player makes.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Look at the instructions before you replace the coding model or cut the number of rounds\" tells the player where to look first.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the same coding model, the same pictures, the eight rounds, the two sources of instructions and the improvement of all group 1 pages.", "suggestedFix": "" }
+  ]
+}

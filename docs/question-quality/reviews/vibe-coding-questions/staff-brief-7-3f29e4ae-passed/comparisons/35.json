@@ -1,0 +1,13 @@
+{
+  "questionKey": "JhBV5uB8uuuT",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to keep the work of the agent in small dependent parts and to check each part before an error spreads. The answers are actions under stated limits, which fits practical application.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind review marks the question as answerable without knowledge. The setup says that the agent does \"two or three calculations correctly\", that \"Nobody knows the correct final figure\", and that the goal is to \"find each wrong calculation\". These facts point to \"check each one before the next uses it\" by general reasoning.",
+      "suggestedFix": "Remove the sentence about two or three correct calculations from the setup, so that the player must know that results degrade in long chains of calculations."
+    }
+  ]
+}

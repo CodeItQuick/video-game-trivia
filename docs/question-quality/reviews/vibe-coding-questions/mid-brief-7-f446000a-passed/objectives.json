@@ -1,0 +1,44 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 43,
+      "questionKey": "Ueec2r1YSNqg",
+      "setup": "Four product teams of your company each vibe coded an app. In each team, the AI tool generated all screens in a few days, and users liked them. Each app also had to use the customer and order systems of the company. Each app needed months to reach production. Your team now plans its own vibe-coded app.",
+      "question": "Which property of your app is the best reason to expect a shorter way to production?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It has fewer screens than the apps of the four teams"
+        },
+        {
+          "label": "B",
+          "text": "It gets its screens from a newer and stronger AI model"
+        },
+        {
+          "label": "C",
+          "text": "It has a clickable prototype that its future users already approved"
+        },
+        {
+          "label": "D",
+          "text": "It works without the other systems of the company"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict which property of a vibe-coded app shortens the way from its screens to production.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what production means for an app",
+          "that company apps often use data and login from other systems"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can find the bottleneck between a vibe-coded prototype and production: integration with existing company systems, not screen generation or user approval. The player then uses it to predict the delivery time of a new app.",
+        "selectedReason": "The screens took only days and users already liked them, so neither explains the months. The remaining stated work is the connection to the customer and order systems, which brings access rights, data mapping, security review and tests against live systems. An app without those connections removes that work.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

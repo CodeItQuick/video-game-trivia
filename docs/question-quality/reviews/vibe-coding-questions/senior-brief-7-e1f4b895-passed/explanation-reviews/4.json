@@ -1,0 +1,15 @@
+{
+  "explanationKey": "nRqgXB27s0rB",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Two groups of new developers do this\" names the marked comparison, and no sentence supports another pair of groups.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the displayed groups by their words, not by a letter. The numbers 17 of 26 and 11 belong to \"a 2024 study\", and the last sentence separates that study from the trial in the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason of the design: \"compare people who differ in the replies and not in experience\". Experience stays equal, so a difference in abandonment points to the replies.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The comparison of all developers looks like a direct test of the replies. The explanation shows the hidden mix: it \"has the same problem, because the new developers got more unhelpful replies\". The two other wrong pairs also get a reason.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study sentences repeat the evidence: 17 of 26 abandoned ChatGPT, and a factor of 11. The advice starts with \"So do not drop the replies\", and the text says that the results for new developers \"do not come from the study\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"In a 2024 study of a complex web task, 17 of 26 participants abandoned ChatGPT\" shows the year, the tool, the single study and its small size.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to compare groups that differ in one factor only, and to \"not drop the replies as a factor without a test\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The fact that the reasoning needs, \"the new developers got more unhelpful replies\", is already in the setup. The other statements are test design or a research finding.", "suggestedFix": "" }
+  ]
+}

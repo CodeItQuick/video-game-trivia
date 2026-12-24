@@ -1,0 +1,64 @@
+{
+  "questionKey": "HJn2e+7b9rRE",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People without technical skill asked for apps. A new platform and an older LLM platform both received the requests. How good was the result of the older one?",
+  "inferredObjective": "The player remembers that an older app builder failed on the requests of non-technical users in one comparison.",
+  "givenInformation": [
+    "Non-technical users sent app requests in 2025.",
+    "One platform deploys code.",
+    "An existing LLM app platform received the same requests."
+  ],
+  "explanationOnly": ["The year 2025."],
+  "selectedAnswer": "B",
+  "selectedReason": "A paper that presents a new platform normally shows that the existing one falls short, and platforms without real code deployment cannot satisfy many open app requests.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The existing platform could not build most of the requested apps.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The name or the abilities of the existing platform, and its success rate." },
+    { "text": "Success means that a working app came out of the request.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The criterion by which each result was judged." }
+  ],
+  "otherReadings": [
+    { "reading": "\"Tried them\" means that the platform tested the users, or that the users tried the platform.", "answer": "B", "removedByText": false, "resolvedBy": "Write that the same requests were given to the existing platform." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "App builders give good results for simple forms and lists, as a human developer does.", "assumptions": ["The requests were simple.", "Human developers also did them."], "contradictsScenario": false, "standing": "wrong", "reason": "The setup has no human baseline, so there is nothing to match.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An older platform with fixed building blocks cannot do requests that need custom code, and lay users describe their needs loosely.", "assumptions": ["The requests go past the fixed blocks."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that needs no participant from outside the setup and that fits the contrast with a platform that deploys code.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The platform calls an LLM, so its result is that of the model below it.", "assumptions": ["\"The model\" is the LLM that the platform uses."], "contradictsScenario": false, "standing": "wrong", "reason": "The setup reports no result for a bare model, so the answer has no referent.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A mature product can be ahead of a new research platform.", "assumptions": ["The existing platform is more mature."], "contradictsScenario": false, "standing": "wrong", "reason": "\"Everyone\" names competitors that the setup does not have, and nothing points to such a lead.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["also tried them", "that existing platform", "the model"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"That existing platform\" has no name, no abilities and no success criterion. A person who knows app builders cannot derive its result and must guess it from the tone of the setup.",
+      "recommendation": "Describe what the platform can and cannot do, and what counted as a success."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"An existing LLM app platform also tried them\" needs a second read. \"Them\" can be the requests or the users, and it is not clear how the two platforms differ.",
+      "recommendation": "Write that the same requests were given to an older platform, and state the difference."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Matched humans\" and \"Matched the model\" refer to baselines that the setup does not mention, and \"Beat everyone\" is not serious. No wrong answer is a real choice.",
+      "recommendation": "Use results that this platform can plausibly have, such as success on one class of request only."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The result of one unnamed product in 2025 is a fact to recall. It does not help a player to choose a platform.",
+      "recommendation": "Test which kinds of request exceed a platform of fixed blocks."
+    }
+  ],
+  "verdict": "replace"
+}

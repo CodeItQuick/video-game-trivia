@@ -1,0 +1,85 @@
+{
+  "questionKey": "wTaeLSskmsNC",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two agents had different program sets and different source material, and the one with written standards did better. The question asks which experiment shows if the written standard is the cause.",
+  "inferredObjective": "The player can design a controlled comparison: change the source material only, and keep the agent and the programs the same.",
+  "givenInformation": [
+    "Agent A built 19 of 22 programs in set 1 from published standards.",
+    "Agent B rebuilt 56 percent of set 2 and saw only the behavior.",
+    "Strict tests scored both agents.",
+    "The colleague says that a written standard gives more success than the behavior alone."
+  ],
+  "explanationOnly": [
+    "The exact success rates of the two agents."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The first results differ in agent, program set and source. Only answer A keeps the agent and the set the same and changes the source.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The programs of set 1 have a working version whose behavior an agent can observe.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The two builds of set 1 are independent, so the agent does not carry knowledge from one to the other.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The trial must show if agent A is better than agent B.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The words \"about the written standard\" in the question."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "One agent and one set leave the source as the only difference, so a gap in the score belongs to the source.",
+      "assumptions": ["The two runs do not share memory."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It removes both other differences of the first results.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "One agent does both kinds of work, so the difference between agent A and agent B is gone.",
+      "assumptions": ["The two sets are equally difficult."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The sets still differ, so an easier set 1 can explain a better score.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A repeat on new programs shows if the high success with standards was luck.",
+      "assumptions": ["A second high score proves the benefit of the standard."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It has no build from behavior, so it compares nothing.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "If agent B rises from 56 percent to a high score when it gets standards, the standards look like the cause.",
+      "assumptions": ["Set 1 is as difficult as set 2."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Agent B then changes both the source and the set, so the cause of a better score stays unknown.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

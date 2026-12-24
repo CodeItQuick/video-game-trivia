@@ -1,0 +1,62 @@
+{
+  "questionKey": "/kSinfBGPX0k",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A vendor wants to claim that output split into steps lets business users check an AI data analysis. How large was the benefit of that format for those users?",
+  "inferredObjective": "The player knows that a step layout helps nontechnical users only to a degree, so it is not a complete fix.",
+  "givenInformation": ["A vendor plans to sell step formatting as the fix.", "The target users are business users who check AI data analysis."],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The setup presents a claim that is too strong, and a layout can make an analysis easier to follow without the skill to find an error in it. A partial benefit is the usual result.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A study measured the effect of step formatting on business users and found a partial benefit.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The study, its measure and its comparison format." },
+    { "text": "A clear layout does not give a user the knowledge to judge the analysis.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for the effect on the number of errors found, which can be zero even when users feel more confident.", "answer": "B", "removedByText": false, "resolvedBy": "The outcome that the study measured." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Neat steps can create false trust, so users accept wrong results more often.", "assumptions": ["The measure is the rate of accepted errors."], "contradictsScenario": false, "standing": "edge-case", "reason": "The effect is possible, but the text gives no sign of harm.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Users who cannot read the logic gain nothing from a new layout of the same logic.", "assumptions": ["The measure is errors found, and the users have no analysis skill."], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs a specific measure that the text does not name.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Steps let a user examine one small claim at a time, which removes the difficulty.", "assumptions": ["Layout was the only obstacle."], "contradictsScenario": false, "standing": "wrong", "reason": "Business users also lack knowledge of the data and the method, which a format does not supply.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Steps make the analysis easier to follow, but the user still must know what a correct step looks like.", "assumptions": ["The study found some benefit that was not complete."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with what is known about explanations for nontechnical users and with the doubt about the vendor's claim.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "How much", "decidedBy": "The measured benefit of the step format against another format.", "isStated": false, "changesAnswer": true, "resolvedBy": "The outcome that was measured, such as errors found or ease of reading, and the baseline format." }
+  ],
+  "secondReadWords": ["step formatting", "did step formatting help"],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The question says \"How much did step formatting help\", in the past tense, but the setup describes only a plan of a vendor. No study, measure or baseline is given, and \"Zero effect\" is correct for some measures.",
+      "recommendation": "Add one clause that says who tested the format with business users and what the test measured."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"step formatting\" has no definition. It can mean numbered instructions, separate code cells or a model that shows its reasoning.",
+      "recommendation": "Say what the format does, for example \"output that splits the analysis into numbered steps\"."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "\"Only partly\" is the one moderate answer. \"Made worse\", \"Zero effect\" and \"Fully solved\" are extremes, so a player picks the middle without knowledge.",
+      "recommendation": "Use answers that name different results, such as which part of the check became easier and which part did not."
+    },
+    {
+      "part": "answers",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "\"Made worse\" and \"Fully solved\" do not answer \"How much did it help\" in the same grammar as \"Only partly\".",
+      "recommendation": "Give all four answers one grammar."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,44 @@
+{
+  "questionKey": "yuGI9U24hbcC",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A prompt-built app for repair reports looks complete. Which expert covers the part that such builders usually do badly?",
+  "inferredObjective": "The player knows that prompt-to-app platforms make good screens and weak server logic, storage and access control, and spends scarce review time there.",
+  "givenInformation": [
+    "The platform makes a whole app from prompts.",
+    "Tenants use the app to report repairs.",
+    "The screens look finished.",
+    "There is money for one specialist for two days before first use."
+  ],
+  "explanationOnly": ["The limit of two days"],
+  "selectedAnswer": "D",
+  "selectedReason": "Apps from these platforms often have a polished interface over a server side that does not store, validate or protect data correctly. A backend developer checks that part.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The usual weakness of such platforms is the server side and not the interface.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The app has a server that receives the reports.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Tenants report repairs from phones, and a layout that breaks there stops them.", "assumptions": ["The platform makes poor phone layouts"], "contradictsScenario": false, "standing": "wrong", "reason": "Layout is a strong point of these platforms, and the screens already look finished.", "resolvedBy": "" },
+    { "answer": "B", "argument": "No real tenant tried the app, so nobody knows if they find the report page.", "assumptions": ["Navigation is the typical weak point"], "contradictsScenario": false, "standing": "wrong", "reason": "A repair app has few pages, and navigation is not the known gap of generated apps.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Finished screens can hide forms that accept bad input or do nothing on submit.", "assumptions": ["The faults are in the browser part"], "contradictsScenario": false, "standing": "edge-case", "reason": "Form faults occur, but the larger and more usual gap is behind the form, in storage and access rules.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The visible part looks done, and lost or exposed reports do not show on a screen.", "assumptions": ["Generated server code is the usual weak part"], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the known pattern of these platforms and the part that the setup leaves unproven.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "usual", "decidedBy": "The frequent failure pattern of apps from prompt-based builders", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "\"The screens look finished\" points away from three answers about pages and forms. Only answer D is about something behind the screens, so a reader can find it by contrast.",
+      "recommendation": "Delete the sentence \"The screens look finished.\""
+    }
+  ],
+  "verdict": "keep"
+}

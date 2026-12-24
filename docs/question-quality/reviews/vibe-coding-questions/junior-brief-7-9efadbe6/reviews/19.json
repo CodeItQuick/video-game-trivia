@@ -1,0 +1,98 @@
+{
+  "questionKey": "kP1UOjcOMVy+",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners take exercise solutions from an AI assistant and seldom test them. Which habit for each exercise makes them best able to see that a solution is wrong?",
+  "inferredObjective": "The player knows that an expected result, decided independently before the run, is what exposes a wrong solution.",
+  "givenInformation": [
+    "You mentor beginners who use an AI assistant for exercises.",
+    "Students in a study often pasted the full exercise and rarely verified the solution.",
+    "Your aim is that the beginners notice a wrong solution."
+  ],
+  "explanationOnly": ["The study, its year 2024, its first-year students and the name ChatGPT"],
+  "selectedAnswer": "B",
+  "selectedReason": "Results that the beginner works out alone give a reference that does not come from the assistant. A difference between the reference and the output shows the error.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The beginners can work out a result by hand for a small input.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The aim is the detection of wrong solutions, not fewer wrong solutions.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The rule must help the beginners to learn the code in general.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The last sentence of the setup limits the aim to the detection of a wrong solution."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A comment for each line forces slow reading, and a line that nobody can explain is suspect.",
+      "assumptions": ["Beginners read code well enough to see a logic error."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A beginner can describe each line correctly and still miss that the whole gives a wrong result. The assistant can also write the comments.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The beginner commits to an outcome first, so the run becomes a real test with a pass or a fail.",
+      "assumptions": ["The two chosen cases touch the faulty behavior often enough."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only rule that gives the beginner independent evidence about the correctness.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A second pass by the assistant sometimes finds its first error and costs little effort.",
+      "assumptions": ["The assistant judges its own work reliably."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The judgment stays with the assistant, so the beginners do not learn to notice an error.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "More detail in the prompt produces fewer wrong solutions.",
+      "assumptions": ["Prevention is as good as detection for this aim."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It can improve the solution, but it gives no way to see that a solution is wrong.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "How well the beginners notice a wrong solution.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"In a 2024 study, first-year students often pasted the full exercise into ChatGPT and rarely verified the solution\" is not necessary for the answer. The aim in the last sentence is sufficient.",
+      "recommendation": "Move the study to the explanation, and say directly that your beginners rarely verify a solution."
+    }
+  ],
+  "verdict": "keep"
+}

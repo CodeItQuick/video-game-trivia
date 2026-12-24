@@ -1,0 +1,15 @@
+{
+  "explanationKey": "DYY3KC+fbkmZ",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So an exercise with one wrong line is close to their real work\" supports the marked answer, a correction of one wrong line.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The difficult part, the missing function and the division into short functions are the three displayed wrong answers. The 13,305 interactions are a study finding.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a reason: most edits were \"short repairs near the end of the work, often of one line\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the missing function reads that it seems natural, but is \"larger than most of the edits\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study sentences match the claim, and the word \"So\" starts the author's conclusion about the exercise.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year 2025, the 355 introductory students, and the limit \"not professional developers\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A person who prepares an exercise learns to use a small repair of generated code instead of new code or a new structure.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the late edits, the harder tasks and the failed tests that then pass. The one-line size is a research finding.", "suggestedFix": "" }
+  ]
+}

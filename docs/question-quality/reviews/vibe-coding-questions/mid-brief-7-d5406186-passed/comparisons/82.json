@@ -1,0 +1,13 @@
+{
+  "questionKey": "ZhYhapX67fhb",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both ask for the comparison with human-written code that tests a claim about generated code. The setup shows a result and the player picks the comparison that decides, which is evidence interpretation.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The claim is \"a special weakness of generated code\", and only \"a version that a developer wrote\" is not generated code. General reasoning about a control group gives the answer without knowledge of load tests or memory growth.",
+      "suggestedFix": "Change one wrong answer to a check that also uses developer code but differs in the load or the specification, so that the player must judge which comparison is fair."
+    }
+  ]
+}

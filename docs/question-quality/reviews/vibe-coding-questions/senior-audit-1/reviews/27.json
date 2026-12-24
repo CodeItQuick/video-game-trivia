@@ -1,0 +1,32 @@
+{
+  "questionKey": "ernj7bCTio+7",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "If a prompt tells an AI tool to make a site accessible, is the resulting site accessible?",
+  "inferredObjective": "The player knows that an accessibility request in a prompt helps but does not replace an accessibility check.",
+  "givenInformation": ["The prompts asked explicitly for accessibility.", "The tools were ChatGPT, Claude and AI design tools."],
+  "explanationOnly": ["The names of the tools."],
+  "selectedAnswer": "B",
+  "selectedReason": "Models add the visible items, such as alternative text and labels, and still leave faults in contrast, focus order and keyboard use. A partial gain is the expected result.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Accessibility was judged against a full standard and not against one or two items.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The models know the WCAG rules, so an explicit request is all that they need to apply them.", "assumptions": ["Knowledge of a rule gives correct use of it."], "contradictsScenario": false, "standing": "wrong", "reason": "Many criteria need a test in the browser and human judgment, which a prompt does not supply.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The request adds semantic tags and alternative text, but faults that need a test remain.", "assumptions": ["The sites were checked beyond the simple items."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the usual experience of generated pages that need an audit after the prompt.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Mobile layouts are simpler, so they can meet more criteria than desktop layouts.", "assumptions": ["The tools make separate mobile pages."], "contradictsScenario": false, "standing": "wrong", "reason": "One responsive page serves both sizes, so its accessibility does not divide by device in this way.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Models can add incorrect ARIA attributes, and bad ARIA is worse for a screen reader than none.", "assumptions": ["The errors outweigh the correct additions."], "contradictsScenario": false, "standing": "edge-case", "reason": "This occurs on single components, but nothing suggests that it was the overall result.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "B",
+  "findings": [
+    { "part": "answers", "category": "guess-resistance", "severity": "major", "explanation": "\"Only partly\" is the single moderate answer between the extremes \"Yes, fully\" and \"Made worse\". A player who covers the question still picks it.", "recommendation": "Make the answers name specific results at one level, such as which accessibility faults remained." },
+    { "part": "answer C", "category": "distractor-quality", "severity": "minor", "explanation": "\"Mobile only\" has no link to the setup, which says nothing about devices, and no known mechanism supports it.", "recommendation": "Replace it with a result that builders believe, such as a pass on automated checks only." },
+    { "part": "answers", "category": "consistent-style", "severity": "minor", "explanation": "\"Yes, fully\" and \"Only partly\" answer the yes-or-no question. \"Made worse\" is a verb phrase that does not fit it.", "recommendation": "Give all four answers the same grammar." }
+  ],
+  "verdict": "reword"
+}

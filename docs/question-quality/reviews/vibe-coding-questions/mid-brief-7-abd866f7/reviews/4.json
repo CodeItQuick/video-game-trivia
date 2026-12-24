@@ -1,0 +1,46 @@
+{
+  "questionKey": "ysnk/aS+NnP/",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners edit AI code by hand late in a hard task, and the tests then pass. Which practice exercise resembles those edits most?",
+  "inferredObjective": "The player recognizes that late manual edits of beginners are small, local repairs of code that almost works, and matches an exercise to them.",
+  "givenInformation": [
+    "The students are in a first programming course and use an AI model.",
+    "On harder tasks they send fewer prompts and edit by hand more often.",
+    "Most of the edits come in the last minutes of a task.",
+    "The failed tests pass after the edits."
+  ],
+  "explanationOnly": ["The students send fewer prompts on the harder tasks."],
+  "selectedAnswer": "C",
+  "selectedReason": "An edit in the last minutes that turns failed tests into passed tests is a small repair of existing code. One wrong line in a generated function is that repair.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The hand edits are small, because beginners make them in the last minutes.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The edits repair behavior, because failed tests pass after them.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The exercise must prepare students for harder tasks in general, not copy the edits.", "answer": "D", "removedByText": true, "resolvedBy": "The question asks for the exercise that is closest to the hand edits." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A missing function also makes tests fail, and its addition makes them pass.", "assumptions": ["The model left out a whole function", "A beginner writes a function in the last minutes"], "contradictsScenario": false, "standing": "edge-case", "reason": "The text speaks of edits and gives no sign of absent parts. A new function is a large step for a beginner with minutes left.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Generated functions are often long, and students tidy them at the end.", "assumptions": ["The edits improve structure"], "contradictsScenario": true, "standing": "wrong", "reason": "A division of a function keeps its behavior, so it does not make a failed test pass.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The code nearly works, time is short, and one corrected line makes the tests pass.", "assumptions": ["The edits are small"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the moment of the edits, their effect on the tests and the level of the students.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The tasks are hard and the students use fewer prompts, so they write more themselves.", "assumptions": ["The students drop the generated code"], "contradictsScenario": true, "standing": "wrong", "reason": "The students edit code that exists, and they do it at the end of the task.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "closest", "decidedBy": "Similarity to the described edits in moment, size and effect on the tests", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The words \"they send fewer prompts\" do not help to select an exercise. The moment of the edits and the passed tests decide the answer.",
+      "recommendation": "Delete \"they send fewer prompts and\"."
+    }
+  ],
+  "verdict": "keep"
+}

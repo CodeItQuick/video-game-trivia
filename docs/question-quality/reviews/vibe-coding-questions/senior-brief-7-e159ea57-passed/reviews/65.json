@@ -1,0 +1,36 @@
+{
+  "questionKey": "KDkrlVmeAl9a",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People who cannot program and people who program a little both say why they vibe code. Which motive is more typical of the second group?",
+  "inferredObjective": "The player can match the motives for vibe coding to the skill level of the users: beginners seek learning and experiment, and non-programmers seek a result that they cannot build.",
+  "givenInformation": [
+    "Non-developers do not program at all",
+    "Novices already write small programs of their own",
+    "Both groups vibe code",
+    "A survey asks for the reasons"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "Novices are in the course of learning to program, so learning and experiment fit them. A lack of skill and the price of a developer fit people who cannot program at all.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "People who write their first small programs usually want to improve", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Novices are mostly not paid programmers with a daily coding workload", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Novices have limited skill too, so they can want an app that is beyond their own ability.", "assumptions": ["Novices feel the skill gap more than people with no skill"], "contradictsScenario": true, "standing": "wrong", "reason": "The gap is larger for people who do not program at all, so this reason belongs more to the other group.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A novice who writes small scripts at work can speed them up with AI, and a non-developer has no such scripts.", "assumptions": ["The novices use their small programs in daily work"], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup gives no job context for the novices, and non-developers also automate their daily work.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A person who has started to program has a reason to study how generated code works and to play with it.", "assumptions": ["Beginners are interested in the craft"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the one stated difference between the groups.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Novices do not have the budget for a professional and can save it with AI.", "assumptions": ["Novices would otherwise hire a developer"], "contradictsScenario": false, "standing": "wrong", "reason": "The person who cannot build anything is the one who would pay a developer.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "more often", "decidedBy": "The share of each group that names the reason in the survey", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

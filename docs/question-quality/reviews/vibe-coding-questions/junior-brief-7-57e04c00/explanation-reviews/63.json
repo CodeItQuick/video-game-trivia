@@ -1,0 +1,15 @@
+{
+  "explanationKey": "7yS8sSfPIgbV",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A page that reads from the database uses the complete path\" supports the marked check directly.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats the status \"running\", the second status check, the second build and the model review, all of which the player sees. The 136 tasks belong to a benchmark.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says what the status leaves open, that the app \"answers requests or reaches its database\", and that the page exercises both.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the build on a clean computer it says that this \"shows only that the build works in another place\", so the running app stays untested.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The 52.9 to 75 percent and the readiness stage match the evidence for the 2026 benchmark. The recommendation to send a real request is worded as advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year, the number of tasks and the tools (Docker, Compose and Kubernetes). The boundary has no other limit that alters the check before a release.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"send a real request to a generated deployment before a release\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup states that there is an app with a database, that both containers run and that a release is near. The meaning of the status is subject knowledge.", "suggestedFix": "" }
+  ]
+}

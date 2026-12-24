@@ -1,0 +1,42 @@
+{
+  "questionKey": "grrgzFntooaT",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An AI tool swaps one booking fault for the other at each repair, although it received exact steps for both. What must the founder do next to get out of this cycle?",
+  "inferredObjective": "The player sees that two faults that alternate share a cause in the data handling, and that more prompts do not replace an understanding of it.",
+  "givenInformation": [
+    "The founder has no coding experience and built the app with prompts",
+    "Users report double bookings and lost changes",
+    "The tool received the exact steps that cause each fault",
+    "Each repair removes one fault and returns the other"
+  ],
+  "explanationOnly": [
+    "Both faults are typical of simultaneous writes to the same record",
+    "AI tools make a local change and do not see the shared design"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Double bookings and lost changes both come from the way that the app reads and writes a booking when users act at the same time. The repairs already had good fault reports, so the missing part is a view of that shared mechanism.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The two faults have a common cause in the storage and update of a booking", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The fault reports given to the tool were already precise", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The founder continues without a hired developer", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The founder wants the cheapest next attempt and not a way out of the cycle", "answer": "B", "removedByText": true, "resolvedBy": "The question asks what the pattern of the repairs demands, and the pattern shows a cycle" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Small prompts limit each change, so the tool has less room to damage a part that works.", "assumptions": ["The size of the request causes the return of the other fault"], "contradictsScenario": true, "standing": "wrong", "reason": "The faults were already handled one by one, and that isolation is what let each repair undo the other.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A new version that knows both requirements from the start can get a design that covers both, and the patches disappear.", "assumptions": ["The tool finds a correct design for simultaneous bookings when it reads both symptoms"], "contradictsScenario": false, "standing": "edge-case", "reason": "It can succeed by luck, but the founder cannot judge the new design, and a new app brings new faults.", "resolvedBy": "" },
+    { "answer": "C", "argument": "With a view of how a booking is stored and changed, the founder can name the conflict and ask for one repair that covers both faults.", "assumptions": ["The founder can learn this one part of the app"], "contradictsScenario": false, "standing": "defensible", "reason": "It addresses the shared mechanism that the alternation of the faults points to.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Models differ in skill, and a stronger one can see that both faults belong together.", "assumptions": ["The model is the limit and not the direction that it receives"], "contradictsScenario": false, "standing": "edge-case", "reason": "Nothing in the scenario points to a weak model, and the founder has no means to judge a repair beyond the two known symptoms.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The pattern in which each repair returns the other fault in spite of exact reports", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

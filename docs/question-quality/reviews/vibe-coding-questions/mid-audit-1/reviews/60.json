@@ -1,0 +1,101 @@
+{
+  "questionKey": "cmOC3buf/sUX",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Agents worked on a single big codebase in 283 separate sessions. The question asks at which point they stopped being consistent with the earlier work.",
+  "inferredObjective": "The player knows that an agent does not carry its context from one session to the next, so a long project needs written, persistent context.",
+  "givenInformation": [
+    "The source is an experience report of 2026.",
+    "Coding agents did the work.",
+    "There was one large project.",
+    "The work took 283 sessions."
+  ],
+  "explanationOnly": [
+    "The exact number of sessions",
+    "The year of the report"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "An agent starts each session without the memory of the previous one, so conventions and decisions are lost at the session boundary.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The agents lost coherence at some point.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A new session starts with an empty context unless the project supplies one.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A long generated reply can contradict itself when the model edits many files at the same time.",
+      "assumptions": ["The replies were very long."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Inside one reply the model still has its full context, so this is the place where coherence is strongest.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The project survived 283 sessions, which suggests that good documentation kept the agents consistent.",
+      "assumptions": ["The report describes a complete success."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question states that the agents did lose coherence.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "At the start no conventions exist, so the first session is the least orderly one, and later sessions follow the established code.",
+      "assumptions": ["Later sessions read and follow the code of the first."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "In the first session there is no earlier work to forget, and the risk increases as the project grows.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Session memory ends with the session. The next one repeats old mistakes and forgets decisions, and 283 sessions give 282 such boundaries.",
+      "assumptions": ["No complete memory passes between sessions by default."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the known limit of coding agents and the only answer that uses the many sessions of the setup.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["lose their coherence"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The question says that coherence was lost, so 'Nowhere at all' contradicts it. 'First session only' ignores the other 282 sessions, and 'Within one reply' does not fit a project of this length. No wrong answer attracts a person with some knowledge.",
+      "recommendation": "Use real competitors, such as 'Late in long sessions' or 'Between parallel agents', after a check that the report rules them out."
+    },
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The setup stresses '283 sessions', and only answer D speaks of many sessions. A reader without software knowledge connects the two.",
+      "recommendation": "Say that the project was long, and leave the count of sessions for the explanation."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'Lose their coherence' is abstract. It does not say that the agents forgot conventions and earlier decisions.",
+      "recommendation": "Ask where the agents forgot the conventions and decisions of the project."
+    }
+  ],
+  "verdict": "reword"
+}

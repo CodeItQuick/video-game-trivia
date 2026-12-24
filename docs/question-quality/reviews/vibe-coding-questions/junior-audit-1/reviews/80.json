@@ -1,0 +1,67 @@
+{
+  "questionKey": "PHuG5j2ri1KK",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In the study where learners had to maintain code with the AI switched off, how much time did that maintenance part take?",
+  "inferredObjective": "The player notices a limit of the study: a short exercise does not show the effect on long-term maintenance.",
+  "givenInformation": ["The year is 2026.", "The participants were learners.", "Some of them let the AI write freely.", "Most of those failed a maintenance task.", "The AI was not available during the task."],
+  "explanationOnly": ["The year"],
+  "selectedAnswer": "C",
+  "selectedReason": "The setup speaks of \"a maintenance task\" during a blackout, which is one bounded exercise. The three other answers all describe very long periods.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The maintenance work was one bounded task.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Controlled studies with learners normally use exercises of minutes or hours.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks how long the complete study or course ran.", "answer": "B", "removedByText": true, "resolvedBy": "The question names the maintenance work and not the study." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Real maintenance continues for years, so a realistic study follows it for years.", "assumptions": ["The study followed the learners for a long time."], "contradictsScenario": true, "standing": "wrong", "reason": "One task without AI does not continue for years, and a 2026 study of these tools had no such time.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Learners work in courses, so the maintenance part can fill a semester.", "assumptions": ["The task was a course project."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup names a single task during a blackout and not a course.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An experiment removes the AI for a limited time and gives each learner a small change to make.", "assumptions": ["The study was a controlled experiment."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that agrees with \"a maintenance task\".", "resolvedBy": "" },
+    { "answer": "D", "argument": "The loss of understanding appears only after some months of upkeep.", "assumptions": ["The study measured continued upkeep."], "contradictsScenario": true, "standing": "wrong", "reason": "Months of upkeep hold many tasks, and the setup describes one.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["AI blackout", "let the AI write freely"],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"How long was the maintenance work in that study?\" asks for a detail of the method. The useful result, that these learners failed without the AI, is only background.",
+      "recommendation": "Ask what a learner does during generation to be able to maintain the code later, or ask what a short task cannot show."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "\"Short tasks\" is the only short period and repeats the word \"task\" of the setup. \"Whole years\", \"Full semesters\" and \"Months of upkeep\" form one group of long periods.",
+      "recommendation": "Give four periods of the same form that all fit one task, such as minutes and hours."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup says \"a maintenance task\", so a person with some knowledge drops years, semesters and months at once. No wrong answer remains.",
+      "recommendation": "Replace the long periods with periods that a single exercise can have."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"AI blackout\" is not a common term, and the player must infer that the researchers switched the assistant off.",
+      "recommendation": "Write \"when the AI was switched off\"."
+    },
+    {
+      "part": "answers",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "\"Short tasks\" names a type of work, but the question asks for a length and the other answers give periods.",
+      "recommendation": "Write each answer as a period of time."
+    }
+  ],
+  "verdict": "replace"
+}

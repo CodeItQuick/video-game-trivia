@@ -1,0 +1,34 @@
+{
+  "questionKey": "SKk+eTeO5bi8",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A general benchmark prefers model A, and a test on the team's own robot framework prefers model B. Which conclusion do both facts permit?",
+  "inferredObjective": "The player draws a conclusion of the correct size: a test on your own work can reverse a general rank without proof that the general rank is wrong.",
+  "givenInformation": [
+    "Model A is above model B on a public benchmark of general coding tasks.",
+    "The team tested both models on 60 tasks in its robot control framework.",
+    "Model B solved clearly more of those tasks."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The two tests measure different work, so both results can be true. The public order did not predict the order on the tasks that this team does.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The 60 tasks represent the work of the team.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The difference on the 60 tasks is too large to be chance.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The order of models can differ between kinds of code.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "For the framework that the team uses, the public order pointed to the weaker model.", "assumptions": ["The robot framework is the relevant work of the team."], "contradictsScenario": false, "standing": "defensible", "reason": "It uses both results and claims nothing beyond the team.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A careful test gave the opposite order, so the public order looks wrong.", "assumptions": ["Both tests measure the same ability."], "contradictsScenario": true, "standing": "wrong", "reason": "The benchmark covers general tasks and the team test covers one special framework. A different order in the second does not refute the first.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Model B won the only test with real work, so it is the stronger tool in practice.", "assumptions": ["Success in the robot framework transfers to other code."], "contradictsScenario": true, "standing": "wrong", "reason": "For general coding tasks the only evidence in the setup prefers model A.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Hosted models change over time, so model A can be worse now than at the time of the benchmark.", "assumptions": ["The provider changed model A between the two tests."], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup mentions no change and no second run of the public benchmark. The different tasks already explain the results.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

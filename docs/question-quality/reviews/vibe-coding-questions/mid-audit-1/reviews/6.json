@@ -1,0 +1,95 @@
+{
+  "questionKey": "+sUN9ECJPzYG",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Six AI app builders each made business apps with several user roles. The question asks what problem was behind screens that looked finished.",
+  "inferredObjective": "The player knows that a finished look does not show that the server side of a generated app works.",
+  "givenInformation": [
+    "The evaluation covered six AI app builder platforms.",
+    "Each platform built business apps with more than one role.",
+    "The user interfaces looked polished.",
+    "The interfaces often hid something."
+  ],
+  "explanationOnly": [
+    "The count of six platforms."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Something that a polished screen hides is a defect behind the screen. Roles need permissions, stored data and server logic, and generated apps often fail there.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "An app with several roles depends on server logic for permissions and data.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Generators produce much code, and a user of the app never sees test files.",
+      "assumptions": [
+        "The platforms wrote large test suites."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "App builders usually write few tests, and extra tests are not a problem that a polished screen disguises.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The screen is only the surface, and the good engineering below it is not visible.",
+      "assumptions": [
+        "\"Hide\" has a neutral meaning."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The contrast between \"polished\" and \"hide\" points to a fault. Code that is ready for production is not a fault.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The screens render and the buttons respond, but the data is not saved or the role checks are missing.",
+      "assumptions": [
+        "The evaluation tested the behavior behind the screens."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that names a serious fault behind the screen, and it is a common failure of generated apps.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Builders add menus and pages that no one asked for, and a clean design makes them less visible.",
+      "assumptions": [
+        "The platforms added features beyond the request."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "An unused feature is normally visible in the interface, so the interface does not hide it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Production-ready code\" is not something that a person hides, and \"Excess test code\" is not a believable failure of an app builder. At most \"Unused features\" stays as a wrong choice.",
+      "recommendation": "Use other real faults of generated apps as wrong answers, such as slow page loads or poor accessibility."
+    },
+    {
+      "part": "question",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "\"What did the polished user interfaces often hide?\" asks for something bad, and \"Broken\" is the only word in the answers that names a defect. The words alone give C.",
+      "recommendation": "Ask which part of the apps failed most often, and let each answer name a part that can fail."
+    }
+  ],
+  "verdict": "reword"
+}

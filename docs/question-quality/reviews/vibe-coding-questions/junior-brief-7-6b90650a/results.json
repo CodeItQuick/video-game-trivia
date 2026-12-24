@@ -1,0 +1,359 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798116839730",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-24T12:56:43.927Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 33,
+      "questionKey": "HOvwNRFZpkD7",
+      "tags": [
+        "Whole-App Generation",
+        "Framework Choice"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Many conventions mean less code to write, so fewer places for an error.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup says that most failures were about behavior that no line showed."
+        }
+      ],
+      "inferredObjective": "The player can choose a framework for generated code from two properties: how much the model saw of it, and how much of its behavior is visible in the code.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 38,
+      "questionKey": "NfbXr2xBM3iu",
+      "tags": [
+        "Checking Unread Code",
+        "Warned Users"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 2,
+      "strongestCompetitor": "D",
+      "confidence": 0.72,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The normal check is a quick look and not a step-by-step comparison with the source data.",
+          "resolvedBy": "A sentence that says what the staff do in their normal check."
+        },
+        {
+          "reason": "comparison-undecided",
+          "text": "most likely: How often such staff find each kind of error, which depends on the thoroughness of the normal check.",
+          "resolvedBy": "A description of the normal check."
+        },
+        {
+          "reason": "second-answer",
+          "text": "D: No given fact says that the check of the figures is weak, and the split of the errors by knowledge supports this result.",
+          "resolvedBy": "A fact about the normal check, for example that the staff read each report quickly and compare no figure with its source."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The normal check is a quick look and not a step-by-step comparison with the source data.",
+          "resolvedBy": "A sentence that says what the staff do in their normal check."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "Errors that need no technical knowledge are easy to see, and the staff are warned, so they catch most of them.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "A fact about how thorough the normal check is."
+        }
+      ],
+      "inferredObjective": "The player knows that review by people without technical skill misses errors of both kinds, also the ones that need no technical skill.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "one-defensible-answer"
+      ],
+      "seriousCategories": [
+        "one-defensible-answer"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 40,
+      "questionKey": "oPzvTjdKS0g2",
+      "tags": [
+        "Iteration & Repair",
+        "Reading the Code"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.88,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The teacher wants the hint that repairs the program fastest.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The setup states the wish: a step that most beginners do not take without help."
+        }
+      ],
+      "inferredObjective": "The player knows that beginners who prompt for code react to a failure with a new prompt, and rarely trace the generated code.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "distractor-quality"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 50,
+      "questionKey": "0klChPSqCJjq",
+      "tags": [
+        "Builders & Skills",
+        "Team Communication"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.93,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player recognizes that late integration of separate work is a larger risk than little experience, free tools or another field of study.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 59,
+      "questionKey": "VKdxY/5su7Qp",
+      "tags": [
+        "Iteration & Repair",
+        "Source of the Bug"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Which edit makes the program correct with the least work?",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The question asks for the source of each fault."
+        }
+      ],
+      "inferredObjective": "The player can separate a fault of the specification from a fault of the implementation in generated code.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 65,
+      "questionKey": "8Jv09RiSUobf",
+      "tags": [
+        "Builders & Skills",
+        "Who Instructs"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.87,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The weakness is general for chat models and not a limit of this one model.",
+          "resolvedBy": "A fact that other or larger chat models gave the same decline in this role."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The weakness is general for chat models and not a limit of this one model.",
+          "resolvedBy": "A fact that other or larger chat models gave the same decline in this role."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The chat model is too weak for the long history, so a stronger model or a second check repairs the instructions.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "A fact that a stronger chat model showed the same decline."
+        }
+      ],
+      "inferredObjective": "The player can find the weak role in a human and AI loop, and knows that a person must keep the direction of the work.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 74,
+      "questionKey": "zNYo3qlnWrsJ",
+      "tags": [
+        "Checking Unread Code",
+        "Intermediate Tables"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Each table that the script loads is an intermediate table.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "Answer D itself calls the files \"input files\", and the setup puts the added region after the read."
+        }
+      ],
+      "inferredObjective": "The player can identify the joined table as the intermediate result, and knows to look there for rows without a match.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 80,
+      "questionKey": "q/iLMgk+qAk7",
+      "tags": [
+        "Prototype to Production",
+        "Task Length"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Which habit keeps the tool safest when a change is made?",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The question asks what prepares \"you\", and not what protects the tool."
+        }
+      ],
+      "inferredObjective": "The player knows that active explanation of generated code builds the understanding that later work without the assistant needs.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 89,
+      "questionKey": "+fQXfAIWw9xV",
+      "tags": [
+        "Checking Unread Code",
+        "Skipped Assurance"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.85,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows the usual practice of vibe coding: people try the app and accept the code, but they do not study it.",
+      "answerableWithoutKnowledge": false,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 96,
+      "questionKey": "4o0KZOcBhDPu",
+      "tags": [
+        "Iteration & Repair",
+        "Fix Requests"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Which other factor usually explains the success of students?",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the pattern is true for little and for much prior knowledge."
+        }
+      ],
+      "inferredObjective": "The player can find a confounder that agrees with the direction of a correlation and with a control that was already made.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

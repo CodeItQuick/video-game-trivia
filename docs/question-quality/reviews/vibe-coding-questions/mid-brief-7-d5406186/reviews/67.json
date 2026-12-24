@@ -1,0 +1,36 @@
+{
+  "questionKey": "Dm8lruzGI5i6",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Knowledge of language models and prompt quality went together in one group at one time. Which course plan uses only that association and adds no claim about cause?",
+  "inferredObjective": "The player separates a correlation, which supports an estimate, from a causal claim, which supports an intervention.",
+  "givenInformation": [
+    "40 students took a knowledge test about language models",
+    "Their prompts were rated in the same week",
+    "More knowledge went with better prompts",
+    "The next course has new students"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The result is an association from a single point in time. It supports the use of one measure to estimate the other, and it does not show that a change of one changes the other.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Both measures come from the same week, without an intervention.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The new students are similar enough to the first group for an estimate.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for the most useful plan for a teacher.", "answer": "D", "removedByText": true, "resolvedBy": "The question says that the plan rests only on what this result shows." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Scores and prompt ratings moved together, so a score gives information about the likely prompt quality of a new student.", "assumptions": ["The association holds for similar students"], "contradictsScenario": false, "standing": "defensible", "reason": "An estimate needs an association only, and the result shows an association.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Students who write many prompts can learn how models react, and that can explain the link.", "assumptions": ["Prompt practice causes model knowledge"], "contradictsScenario": false, "standing": "wrong", "reason": "It needs a causal direction that a comparison in one week cannot show.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Frequent users usually have more experience, so frequency can predict good prompts.", "assumptions": ["Frequency of use was linked to prompt quality"], "contradictsScenario": false, "standing": "wrong", "reason": "The setup measures knowledge and prompts. It has no data about frequency of use.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The better informed students wrote better prompts, so a lesson about models is the natural next step.", "assumptions": ["Knowledge causes the better prompts"], "contradictsScenario": false, "standing": "wrong", "reason": "A third factor, such as general ability or experience, can cause both. The plan claims more than the result shows.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

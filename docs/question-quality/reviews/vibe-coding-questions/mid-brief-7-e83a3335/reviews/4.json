@@ -1,0 +1,38 @@
+{
+  "questionKey": "tcI6GEFP0f6S",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "You know the one wrong operator in a generated script, and the tool rewrites everything on each request. Which repair carries the smallest risk for the rest of the script?",
+  "inferredObjective": "The player chooses a minimal manual edit over regeneration when the fault is known and local.",
+  "givenInformation": [
+    "The script has 300 lines and an AI tool wrote it",
+    "Only the totals for the last day of each month are wrong",
+    "The cause is one comparison with < in place of <=",
+    "The tool generates the whole script again for each request"
+  ],
+  "explanationOnly": [
+    "Generated output can differ between runs, even for lines that the request does not mention"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The edit changes one operator and leaves all other lines as they are. A request to the tool replaces all 300 lines, and a rewrite by hand replaces more code than necessary.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The identified comparison is the full cause of the wrong totals", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "A new generation can change lines that were correct", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "One operator changes, the difference is easy to inspect, and every other line stays identical.", "assumptions": ["You can edit the file"], "contradictsScenario": false, "standing": "defensible", "reason": "No other option changes so little of a script that is otherwise correct.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The request is exact, so the tool has no reason to alter anything else, and you avoid a typing error.", "assumptions": ["The tool reproduces the other lines without a change"], "contradictsScenario": true, "standing": "wrong", "reason": "The tool generates all 300 lines again, so even an exact request exposes correct parts to change.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Manual code stays under your control and the tool does not touch the script.", "assumptions": ["Your new calculation repeats all correct behavior"], "contradictsScenario": false, "standing": "wrong", "reason": "It replaces a calculation that is right for all other days, so it adds risk without need.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Correct totals give the tool a target that it can check its repair against.", "assumptions": ["The tool finds the same cause and keeps the rest"], "contradictsScenario": true, "standing": "wrong", "reason": "It triggers a full regeneration and also withholds the cause that you already know.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "least likely", "decidedBy": "The risk of a change in a correct part of the script", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

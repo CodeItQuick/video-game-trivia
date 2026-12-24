@@ -1,0 +1,7 @@
+{
+  "questionKey": "HP0SOU4MoQJL",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives diagnose unstated constraints as the common cause of the surprises. The answers name persons, but the question asks who \"fits the cause\", so the player must first go from the three symptoms to that cause.",
+  "flags": []
+}

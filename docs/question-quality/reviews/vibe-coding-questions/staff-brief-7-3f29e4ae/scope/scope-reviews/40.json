@@ -1,0 +1,100 @@
+{
+  "questionKey": "/ufDvv6HBSeM",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students of a first programming course who get error explanations from an AI model.",
+      "inEvidence": "CS1 students, 80 of them with GPT-4o in 2025.",
+      "standing": "match",
+      "explanation": "The setup names the same group as the boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each student used the normal style and a style that copies expert explanations, on bugs assigned at random.",
+      "inEvidence": "\"GPT-4o tuned to the expert style\" against \"baseline GPT-4o\", in a within-subjects study with six debugging tasks each.",
+      "standing": "match",
+      "explanation": "The two styles and the use of both by each student agree with the study. The correctness of all explanations is an added detail that does not change the correct answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The speed of the repairs and the stated preference. A belief of the students about their speed was not measured.",
+      "inEvidence": "The speed of novice repair, and \"students preferred the baseline\".",
+      "standing": "match",
+      "explanation": "The evidence has a preference and no belief about speed. The correct answer names exactly this unmeasured point as the step too far.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Faster repairs with the tuned style, and a preference for the normal style.",
+      "inEvidence": "The tuned model \"beat baseline GPT-4o in 2025, although students preferred the baseline\".",
+      "standing": "match",
+      "explanation": "Both directions are the same as in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Conclusions are limited to \"this trial of two styles\". No size of the effect and no learning effect is given.",
+      "inEvidence": "The task affected reruns and failures more than the style did, and learning effects are outside the claim.",
+      "standing": "match",
+      "explanation": "The option about style says only that it \"affected\" the speed, which leaves room for a larger effect of the task. The question makes no statement about learning.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The setup reports results of one trial, and the question asks which conclusion exceeds them.",
+      "inEvidence": "Moderate grade, two studies.",
+      "standing": "match",
+      "explanation": "The question teaches caution about a conclusion and adds no certainty to the finding.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"Two within-subjects studies of CS1 students on six debugging tasks each\", with a tuned and a baseline condition."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The style of the explanations affected the repair speed.",
+      "inEvidence": "A within-subjects comparison of two styles in which the expert style \"speeds novice repair\".",
+      "severity": "none",
+      "explanation": "The design assigned the styles, so it supports a causal reading of the style effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Results for the students as a group, and \"most students\" for the preference.",
+      "inEvidence": "Group results of 80 and 106 students.",
+      "severity": "none",
+      "explanation": "No sentence predicts the speed or the preference of one student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Repairs were faster\" and \"most students said\", in the past tense for one trial.",
+      "inEvidence": "Faster repair, and a preference for the baseline.",
+      "severity": "none",
+      "explanation": "The setup reports what the trial found and does not say that it always happens.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task of a system is explained.",
+      "inEvidence": "Results of students, not scores of systems.",
+      "severity": "none",
+      "explanation": "The subject is the reach of a conclusion about students.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The question keeps to the students and the two styles of the trial.",
+      "inEvidence": "CS1 students with GPT-4 and GPT-4o.",
+      "severity": "none",
+      "explanation": "No option applies the result to professionals or to other tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

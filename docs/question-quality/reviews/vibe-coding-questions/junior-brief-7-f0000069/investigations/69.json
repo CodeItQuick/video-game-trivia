@@ -1,0 +1,7 @@
+{
+  "questionKey": "n0ORtP/+efMH",
+  "cause": "odd-review",
+  "sameObjective": true,
+  "explanation": "The first review calls the key too general, because a small new project is often easy for a model. The setup states the case: \"build the whole shop app again from an empty folder\". The claim compares the same application, extended from a stable reference or built from zero, so the key holds for that case. Both reviewers chose the key, and the evidence review passed it.",
+  "fix": ""
+}

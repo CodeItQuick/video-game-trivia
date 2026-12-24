@@ -1,0 +1,90 @@
+{
+  "questionKey": "7IDHg3fxcPXX",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An automated AI tester produced a large number of bug reports for a generated web app. The question asks how the builder must handle them.",
+  "inferredObjective": "The player knows that an AI tester reports false bugs, so a person must triage the reports before any fix.",
+  "givenInformation": [
+    "An AI testing agent filed the reports.",
+    "There are dozens of reports.",
+    "The app is a generated web app that belongs to a builder."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "Reports from an AI tester include false positives and duplicates. The builder must confirm that each one is real before the builder spends work on it.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Some of the reports are false or duplicate.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Some of the reports describe real bugs.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "AI testers create so much noise that the time spent on the reports costs more than the bugs do.",
+      "assumptions": ["Almost all of the reports are false."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Nothing says that the reports are worthless, and generated apps often hold real defects.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Triage separates real defects from false alarms and keeps the fix work on the bugs that exist.",
+      "assumptions": ["The reports are a mix of true and false."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is correct for any proportion of true reports, because the builder learns which reports are real.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Dozens of bugs show a base so poor that a new start is cheaper.",
+      "assumptions": ["The reports are true and the defects are structural."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Unconfirmed reports are no evidence for the removal of an app.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A reported bug is a quality problem, and an AI can also write the fixes at low cost.",
+      "assumptions": ["Every report is a true defect that is worth a fix."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A fix for a false report changes correct code and can add a defect. The reports need confirmation first.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only 'Fix every one' attracts a person with some knowledge. 'Delete the app' is a joke, and 'Ignore them all' leaves possible bugs in the app in an obvious way.",
+      "recommendation": "Replace 'Delete the app' and 'Ignore them all' with real triage shortcuts, such as a fix for only the reports that the agent marks as severe."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "'Ignore them all', 'Delete the app' and 'Fix every one' are extreme actions. 'Check each one' is the one moderate action, so the form shows it.",
+      "recommendation": "Give all four answers a moderate and plausible triage policy."
+    }
+  ],
+  "verdict": "reword"
+}

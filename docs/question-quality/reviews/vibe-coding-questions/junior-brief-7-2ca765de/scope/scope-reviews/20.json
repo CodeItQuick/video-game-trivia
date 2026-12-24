@@ -1,0 +1,100 @@
+{
+  "questionKey": "bgLim/6qX9ru",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Office workers who know their customers well but \"cannot read code\"",
+      "inEvidence": "Non-programmers who judged SQL programs, and 18 users who examined LLM data-wrangling scripts",
+      "standing": "match",
+      "explanation": "The workers are people who judge \"programs they cannot read\", which is the group of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An AI tool writes scripts that clean customer tables, and some scripts change a value wrongly without an error",
+      "inEvidence": "Candidate SQL programs from Codex, and issues in LLM data-wrangling scripts",
+      "standing": "match",
+      "explanation": "A script that cleans a table is a data-wrangling script from a model. The hidden wrong value is an example of an issue that users must detect.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The workers can judge what a script does to their table",
+      "inEvidence": "Agreement with expert annotators at 75 percent, and better detection of issues in scripts",
+      "standing": "match",
+      "explanation": "Both measures are about the judgment of program behavior, and the question asks for a view that lets workers \"judge what a script does\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The view of concrete values before and after the script makes the judgment possible",
+      "inEvidence": "\"Checking behavior on concrete inputs lets people judge programs they cannot read\"",
+      "standing": "match",
+      "explanation": "In both, the concrete input and output come first and the ability to judge follows.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"Example rows\", with no word about how the tool selects them",
+      "inEvidence": "The outputs were shown \"on chosen inputs\", and the tests were \"generated from prompt constraints\"",
+      "standing": "wider",
+      "explanation": "The inputs in both studies were selected or generated for the check. A player can learn that any sample of rows is enough, although the setup has scripts that change only \"a value\" wrongly. The claim does not cover arbitrary rows.",
+      "suggestedFix": "Change the answer to \"Rows chosen to test the script, with values before and after\"."
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The view \"lets the workers judge\" the script",
+      "inEvidence": "\"lets people judge programs they cannot read\", with 75 percent accuracy and a moderate grade",
+      "standing": "match",
+      "explanation": "The question uses the same verb as the claim. It does not say that the workers find each fault.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "The researchers gave the participants the material to judge: \"candidate SQL programs on chosen inputs\" and \"tests generated from prompt constraints and shown visually improved detection\". The boundary does not describe the assignment of participants."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The added view enables the judgment of the workers",
+      "inEvidence": "Tests shown visually \"improved detection of issues\", and concrete inputs let people judge",
+      "severity": "none",
+      "explanation": "The words \"improved\" and \"lets\" in the evidence state an effect of the presentation, so the question does not go further.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The workers as a group can judge the scripts",
+      "inEvidence": "A group accuracy of 75 percent and a result from 18 users",
+      "severity": "none",
+      "explanation": "The question speaks of \"the workers\" together, and promises no correct judgment by one worker.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The view lets workers judge what a script does",
+      "inEvidence": "Non-programmers agreed with experts in 75 percent of the cases",
+      "severity": "minor",
+      "explanation": "The question has no sign that some faults stay hidden from the workers. The choice of the view stays the same for a player who knows the 75 percent.",
+      "suggestedFix": "Ask \"Which view best helps the workers judge what a script does to their table?\""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question asks for a view and does not explain why a script failed",
+      "inEvidence": "Studies of how people judge programs",
+      "severity": "none",
+      "explanation": "The fault in the setup has no stated reason, so no measured difference is used to explain it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One AI tool that writes scripts for tables",
+      "inEvidence": "Codex candidates for SQL, and LLM data-wrangling scripts",
+      "severity": "none",
+      "explanation": "The scenario stays with programs from a model that transform tabular data. It does not extend the result to all software.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1798126787435",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-24T15:42:24.134Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 56,
+      "questionKey": "UHJ49mnxorP/",
+      "tags": [
+        "Checking Unread Code",
+        "Confidence in Checks"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "A result of no link is only absence of evidence, so a claim of about equal confidence goes too far.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup states flatly that confidence has no link with the way of checking, and B repeats that for one way."
+        }
+      ],
+      "inferredObjective": "The player can separate a link that a survey reports (trust with confidence) from a link that it does not report (trust with the way of checking).",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 58,
+      "questionKey": "l+QkBHwdMi+z",
+      "tags": [
+        "Iteration & Repair",
+        "Error Explanations"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.93,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The second class still sees the file and line of each error, which a compiler message normally gives.",
+          "resolvedBy": "A statement that the explanation keeps the line number of the error."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks for any difference at all, so the small part of the time that went to the meaning of the error becomes shorter.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the beginners could usually say what was wrong, and the question asks for a planned time, not for a difference of seconds."
+        }
+      ],
+      "inferredObjective": "The player can find the slow step of a task and see that help with a different step does not shorten the task by much.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "sufficient-information"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 73,
+      "questionKey": "TZIeCM12nDAE",
+      "tags": [
+        "Whole-App Generation",
+        "Data Layer"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The test is weakest where one example for each rule leaves the most limit values unchecked.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The rules are separate and each was called, so only its limit values stay open. The booking service has the same gap and also shared state."
+        }
+      ],
+      "inferredObjective": "The player knows that a single-pass functional test does not show faults that come from many users who change shared data at the same time.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 80,
+      "questionKey": "uquGxxShowHg",
+      "tags": [
+        "Prototype to Production",
+        "Limited Evidence"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The exact measurement must be absent from the literature, and perhaps no study timed three versions of one screen.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The text asks for a question that studies mostly leave open. Fast early exploration is a part of the speed question that they do treat."
+        }
+      ],
+      "inferredObjective": "The player knows that research on vibe coding covers early speed, and that evidence on long-term maintenance is scarce.",
+      "answerableWithoutKnowledge": false,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 91,
+      "questionKey": "B6ArzFpLN0De",
+      "tags": [
+        "Checking Unread Code",
+        "Query Display"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The result in C is a score from before the group saw the steps, so it shows no learning.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The plan concerns next month, and the similar first group already gives the level without the steps."
+        }
+      ],
+      "inferredObjective": "The player separates performance with an aid from learning that remains after the aid is gone, and names the test that shows the second.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 98,
+      "questionKey": "C7P7WvAGwja7",
+      "tags": [
+        "Prototype to Production",
+        "Automatic Deployment"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.82,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "GPT-4o writes a working version for more than half of such small requests.",
+          "resolvedBy": "The share of earlier requests for which the code of GPT-4o did what the staff asked, for example when a developer deployed it"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "GPT-4o writes a working version for more than half of such small requests.",
+          "resolvedBy": "The share of earlier requests for which the code of GPT-4o did what the staff asked, for example when a developer deployed it"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The requests are office tools with unstated rules and links to other systems, so code without correction rarely does what the person meant.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "An example of the requests, or the share of the generated code that worked before the platform"
+        }
+      ],
+      "inferredObjective": "The player sees that automatic deployment removes one obstacle and leaves the errors of the model, and can estimate how often GPT-4o gets a small tool right.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "sufficient-information"
+      ]
+    }
+  ]
+}

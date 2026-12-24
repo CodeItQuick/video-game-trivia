@@ -1,0 +1,48 @@
+{
+  "questionKey": "fdKK3cK7N7Wx",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Developers without accessibility training use an AI assistant that writes accessible code only when asked and leaves some manual steps. Which process works given what such developers usually do and forget?",
+  "inferredObjective": "The player can design a process that does not depend on untrained developers to remember accessibility, neither in the prompt nor in the manual follow-up.",
+  "givenInformation": [
+    "The developers have no accessibility training",
+    "The assistant can write accessible code on request",
+    "The assistant then names manual steps, such as real alt text"
+  ],
+  "explanationOnly": [
+    "Studies in which untrained developers did not ask for accessibility and left placeholder alt text in place"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Untrained developers tend not to ask for accessibility and tend to skip the named manual steps. Only B removes both dependencies on memory.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Untrained developers seldom ask for accessible code by themselves", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Untrained developers often leave the manual steps undone", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A check before the merge, by a tool or a reviewer, can find manual steps that are not done", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "\"Fits the usual habits\" means the plan that changes the daily routine of the developers least", "answer": "D", "removedByText": true, "resolvedBy": "The question asks for a plan for accessible pages, so the plan must also give accessible pages" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The merge check catches what a developer forgot, so a personal request is enough.", "assumptions": ["Developers without training remember to request accessibility"], "contradictsScenario": false, "standing": "wrong", "reason": "The request itself is the step that untrained developers omit, and without it the assistant names no manual steps.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The request is always present, and a gate finds the work that the assistant cannot do.", "assumptions": ["The team can keep shared instructions for the assistant", "The gate can see unfinished steps"], "contradictsScenario": false, "standing": "defensible", "reason": "It covers both points where a habit fails and asks for no accessibility expertise at the prompt.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The assistant lists the manual steps, so a developer only has to follow the list.", "assumptions": ["Developers act on each reminder in the reply of the assistant"], "contradictsScenario": false, "standing": "wrong", "reason": "Follow-up notes in an AI reply are easily skipped, and this plan has nothing that notices it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The assistant knows the subject, so personal responsibility keeps the process light.", "assumptions": ["Developers remember both the request and the follow-up"], "contradictsScenario": false, "standing": "wrong", "reason": "It relies on memory at both points, and the developers have no training that prompts them.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "fits", "decidedBy": "Whether the plan still gives accessible pages when developers forget the request and the manual steps", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["open manual steps"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In A and B, \"finds open manual steps\" uses \"open\" for work that is not done. A player can stop at the word for a moment.",
+      "recommendation": "Write \"finds manual steps that are not done\" in A and B."
+    }
+  ],
+  "verdict": "keep"
+}

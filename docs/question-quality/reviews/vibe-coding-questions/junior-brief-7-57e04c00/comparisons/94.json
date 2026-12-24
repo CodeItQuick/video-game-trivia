@@ -1,0 +1,13 @@
+{
+  "questionKey": "kKetFB+S3VLI",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to change the kind of help after clearer explanations did not shorten the repair. The reviewer states the principle and the author states the decision. The answers are actions toward a stated goal, so practical-application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup shows clarity of 5 and 9 with \"about 12 minutes with either one\". Three answers keep the explanations of the error, and only \"Hints that point to the repair and not to the error\" changes the help and repeats the goal word \"repair\". A player can choose it by elimination.",
+      "suggestedFix": "Remove \"and not to the error\" from the hints answer, and let one wrong answer also change the kind of help without a link to the repair step."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "+dlYnr0MbuFE",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives go from the reworded request in the last chats back to the reason why people left ChatGPT. The reviewer also names the cause, a run of failed replies. The answers are causes of an observed event, so diagnosis fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. \"one request in three different wordings\" shows by everyday reasoning that the replies did not help, and no symptom in the setup points to speed, security or a finished learning process.",
+      "suggestedFix": "Add one observation to the setup that makes a wrong cause tempting, such as a remark of a colleague about slow replies, and keep the chats as the evidence that decides."
+    }
+  ]
+}

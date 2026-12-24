@@ -1,0 +1,49 @@
+{
+  "questionKey": "1CbcmMtzlug5",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Blind programmers with screen readers get an AI code assistant that sometimes invents functions. Do they become faster or slower than before, and does the invented code endanger them more than sighted colleagues or equally?",
+  "inferredObjective": "The player knows that an assistant can speed up blind programmers, while the check of its output through a screen reader costs more and lets more errors through.",
+  "givenInformation": [
+    "Blind and sighted programmers get the same assistant",
+    "The assistant sometimes invents functions",
+    "The output appears in the editor, a chat panel and a terminal",
+    "The blind programmers use a screen reader",
+    "The blind programmers know their tools well"
+  ],
+  "explanationOnly": [
+    "The study with blind programmers and its measures",
+    "The reason that speech output is linear, so a scan of code takes longer"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Generated code saves navigation and typing, and skilled users can profit from that. A review by ear is slow and spread over three places, so an invented function is easier to miss than for a person who scans the screen.",
+  "confidence": 0.7,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The time that generated code saves is more than the time that the screen reader needs for the output in three places.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A fact about the tasks or the working method that shows a net gain, for example that the assistant replaces long navigation through files." },
+    { "text": "A check of generated code by ear finds fewer faults than a check by eye.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The blind programmers are skilled with the screen reader and the editor.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The output in three places is given as an obstacle that costs more time than the assistant saves.", "answer": "B", "removedByText": false, "resolvedBy": "A fact that shows how the saved time compares with the time for the change between the three places." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The assistant removes much navigation and typing, which are costly with a screen reader. The review of the result stays harder than for a sighted person.", "assumptions": ["The saved time is more than the extra listening time"], "contradictsScenario": false, "standing": "defensible", "reason": "The good tool skills support the gain in speed, and the linear speech output supports the higher risk.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The user must follow an editor, a chat panel and a terminal by ear, and must listen to long suggestions. This load can cost more than the generated code saves.", "assumptions": ["The extra listening time is more than the saved time"], "contradictsScenario": false, "standing": "defensible", "reason": "The setup stresses three output places and invented functions, and it gives no fact that shows a net gain in time.", "resolvedBy": "A fact that shows a net gain or a net loss of time for the blind programmers." },
+    { "answer": "C", "argument": "The listening load slows the work, and the compiler or the tests report an invented function to each person in the same way.", "assumptions": ["Automatic checks find each invented function"], "contradictsScenario": false, "standing": "wrong", "reason": "The setup names no automatic check, and a manual review by ear is weaker.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Skilled users profit from the assistant, and a call to a function that does not exist fails for all users in the same way.", "assumptions": ["Automatic checks find each invented function"], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds only when a compiler or a full test suite removes the need for a review, and the setup does not say this.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "major",
+      "explanation": "Nothing in the setup decides between \"Faster work\" and \"Slower work\". The phrase \"in the editor, a chat panel and a terminal\" points to extra time with a screen reader, and \"they know their tools well\" points to a gain only in a weak way. Answers A and B are both reasonable, so the player must guess the net effect.",
+      "recommendation": "Add one fact that decides the speed, for example that the assistant now writes code for which the blind programmers had to move through many files."
+    }
+  ],
+  "verdict": "reword"
+}

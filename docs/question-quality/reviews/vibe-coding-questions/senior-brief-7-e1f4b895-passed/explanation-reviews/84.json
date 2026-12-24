@@ -1,0 +1,15 @@
+{
+  "explanationKey": "EiKflh3jWRWc",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The stops of agent A give them this control\" connects the choice to the wish to decide the design during the work.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Agent A and agent B are names from the setup and not answer positions. The stops, the review and the three other wishes are all displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: at each stop \"they can change the plan and each step\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The wish to understand the code fails because the developers \"can verify and understand the code of agent B equally well in the review\", so it does not separate the agents.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study result stops at control of design and steering. The link to the stops of agent A is argued from the scenario, and no sentence says that the study compared such agents.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the methods, the sizes, the population and the year: \"Observations of 13 and a survey of 99 experienced developers in 2025\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to expect that experienced developers value points where they can steer an agent, even when the time and the review results are equal.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup states the stops, the equal time, the equal understanding and the equal number of faults. A stop as a chance to intervene is general knowledge of agents.", "suggestedFix": "" }
+  ]
+}

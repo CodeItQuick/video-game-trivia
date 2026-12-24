@@ -1,0 +1,13 @@
+{
+  "questionKey": "uTmlMu3vJlrs",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives place the lost time of the session between the agent turns and not in slow turns. The answers are places to look for the cause, so diagnosis fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "\"12 agent turns of about one minute each\" in a session of \"two hours\" gives 12 minutes of agent time by multiplication. Only \"What the developer did after each reply\" is outside the turns, so arithmetic gives the answer without knowledge of agent sessions.",
+      "suggestedFix": "Replace the count and the duration of the turns with a short log extract of start and end times, so that the player must notice the gaps before the calculation is possible."
+    }
+  ]
+}

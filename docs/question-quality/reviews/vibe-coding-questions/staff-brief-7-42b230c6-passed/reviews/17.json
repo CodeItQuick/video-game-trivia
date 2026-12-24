@@ -1,0 +1,77 @@
+{
+  "questionKey": "V8KnqQp9QlAF",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Your own test on your own kind of work chose model A by a clear margin. A refreshed public test of general coding now puts model B first. Nothing about the models or your work is different. Do you change, retest, combine or stay?",
+  "inferredObjective": "The player can weigh a small test on the team's real work against a large general benchmark, and knows which events make an earlier evaluation out of date.",
+  "givenInformation": [
+    "The team tested six models on 100 tasks in its specialized robot control framework in March.",
+    "Model A won clearly and is in use. Model B came third.",
+    "A public benchmark of general coding received 2,000 new tasks in May, and model B now leads model A there.",
+    "The models and the work of the team did not change since March."
+  ],
+  "explanationOnly": [
+    "The exact number of models in the team test."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The March test measured the work that the team does, and its result was clear. The only new event is a change of the tasks in a general benchmark, which says little about a specialized framework. With the same models and the same work, the March evidence still applies.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The models are the same versions that the team tested.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The work of the team is still the work that the 100 tasks represent.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The rank of a model on general coding does not reliably predict its rank in a specialized framework.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A clear win on 100 tasks is more than chance.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Model B moved up because it became better, so the March result is old.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the models did not change and that the benchmark got new tasks."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A test of 100 tasks is cheap to repeat, and a surprising outside result is a normal reason to check an earlier choice.",
+      "assumptions": ["The new public order is evidence about performance in the framework."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The answer rests on the claim that the new order puts the old result in doubt. The order changed because the general tasks changed, while the models and the work stayed the same, so the clear March result is not in doubt.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Each model has a strength, and a team can route general code to B and framework code to A.",
+      "assumptions": ["The team has a large quantity of general coding work outside the framework."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The scenario describes only work in the specialized framework. A second model adds cost there and has no shown benefit, because it came third on that work.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A sample of 2,000 tasks gives a much more precise estimate than a sample of 100, and the public result is newer.",
+      "assumptions": ["Both task sets measure the same ability."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "More tasks give more precision about general coding only. The team needs the order in its own framework, and there model B came third.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The direct test on the real work had a clear winner, and nothing that affects that test changed. The public result answers a different question.",
+      "assumptions": ["The March tasks represent the work of the team."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It uses the evidence that is nearest to the decision, and the setup removes the usual reasons to distrust that evidence: new versions, different work and a narrow margin.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

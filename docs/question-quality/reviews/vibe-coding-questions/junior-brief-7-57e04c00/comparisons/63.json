@@ -1,0 +1,13 @@
+{
+  "questionKey": "IZmOFV8vOoLz",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for a check of the full path from the page to the database, because a running container does not prove a working app. The player chooses an action before a release, so practical-application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The question asks if the app is \"ready for users\", and only \"Open an app page that reads from the database\" uses the app as a user does. The other answers repeat the status, repeat the build or read the files, so general reasoning is sufficient.",
+      "suggestedFix": "Replace one wrong answer with a request that reaches only a part of the app, for example a page with fixed text, so that the player must know which request covers the complete path."
+    }
+  ]
+}

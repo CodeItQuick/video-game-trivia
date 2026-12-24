@@ -1,0 +1,100 @@
+{
+  "questionKey": "2bQX5O4EWj8O",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Developers of one company who use an AI chat in their editor.",
+      "inEvidence": "899 developers in 11,579 Cursor and GitHub Copilot sessions.",
+      "standing": "match",
+      "explanation": "Both are developers in real chat sessions inside an editor. The company team is one example.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Saved chats of one month contain messages such as \"Is this correct?\" and \"Does this handle refunds?\".",
+      "inEvidence": "Chat sessions in which developers hand validation to the AI.",
+      "standing": "match",
+      "explanation": "The sample messages ask the AI to validate code, which is the behavior that the claim calls delegated validation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "What a message of this type shows: a check that went to the AI.",
+      "inEvidence": "Developers \"delegate diagnosis, comprehension and validation to the AI\".",
+      "standing": "match",
+      "explanation": "\"Handed a check to the AI\" is delegation of validation in simple words. The answer does not add a result for code quality.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The check goes from the developer to the AI, and the message is not a review by the developer.",
+      "inEvidence": "Delegation to the AI \"rather than checking code and outputs themselves\".",
+      "standing": "match",
+      "explanation": "The wrong answer that counts the messages as reviews is the reading that the claim opposes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The report covers only the 300 messages of this team.",
+      "inEvidence": "Sessions that were committed to public repositories.",
+      "standing": "match",
+      "explanation": "The lead counts his own messages and takes no rate from the study, so the public source of the sessions does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The sentence that the lead \"can defend\".",
+      "inEvidence": "Moderate grade, from session records and a literature review.",
+      "standing": "match",
+      "explanation": "The defended sentence says only what the text of the messages shows. It does not say that nobody did a check by hand.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"11,579 Cursor and GitHub Copilot sessions from 899 developers\" and \"a 2025 grey literature review\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The answer describes an action and names no effect.",
+      "inEvidence": "A description of behavior in chat sessions.",
+      "severity": "none",
+      "explanation": "\"Handed a check to the AI 300 times\" is a count and contains no cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A count for one team.",
+      "inEvidence": "A pattern across 899 developers.",
+      "severity": "none",
+      "explanation": "The count comes from the messages of the team itself, not from the average of the study.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Each of the 300 messages is one check given to the AI.",
+      "inEvidence": "Developers delegate validation in real sessions.",
+      "severity": "none",
+      "explanation": "The setup selects messages that ask for a check, so the statement about them follows from their content.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure appears in the question.",
+      "inEvidence": "Session data about delegation.",
+      "severity": "none",
+      "explanation": "The lead classifies messages and does not explain a fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI chat in an editor at a company.",
+      "inEvidence": "Two editor tools, Cursor and GitHub Copilot, with real developers.",
+      "severity": "none",
+      "explanation": "The scenario keeps the same type of tool and user, and it makes no statement about all teams.",
+      "suggestedFix": ""
+    }
+  ]
+}

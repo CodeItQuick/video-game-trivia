@@ -1,0 +1,49 @@
+{
+  "questionKey": "x+g8R1tKO+GV",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A hotel tests an AI site generator before it buys. Which test shows best if office staff without web skills can still cope after the site exists?",
+  "inferredObjective": "The player knows that the first generation is the easy part, and that a specific change to an existing site shows the limits of the tool for its users.",
+  "givenInformation": [
+    "The hotel wants to buy an AI site generator",
+    "Office staff without web experience will manage the site alone",
+    "The demo already showed a complete site from a short description",
+    "The risk of interest is that the staff get stuck later"
+  ],
+  "explanationOnly": [
+    "Generators often do the first large part of the work fast and leave the last specific part hard"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Later work consists of precise changes to a site that exists. The rule for one room is the only task of that type. The others repeat setup or first generation.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Management of the site consists mostly of specific changes after launch", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The site handles room bookings, so a stay rule belongs to it", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The staff do the trial task themselves", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The risk is that the staff cannot begin without the seller", "answer": "A", "removedByText": true, "resolvedBy": "The question says that the staff get stuck later" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The staff work alone, so a test without help from the seller copies the real condition.", "assumptions": ["Trouble in setup predicts trouble in daily work"], "contradictsScenario": true, "standing": "wrong", "reason": "Setup happens one time at the start, and the question is about a later moment.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It asks for one exact behavior in one place of a finished site, which is where a person without web skills meets the limits of the generator.", "assumptions": ["The trial site has rooms that guests can book"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only task that resembles the maintenance work that the staff must do alone.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It replaces the prepared example of the seller with real content and real users, so it removes the polish of the demo.", "assumptions": ["Success at generation predicts success at later changes"], "contradictsScenario": false, "standing": "wrong", "reason": "It repeats the strength that the demo already showed and does not touch a change to an existing site.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Three attempts show how stable the output is and let the staff practice with the tool.", "assumptions": ["Variation in design is the main risk"], "contradictsScenario": false, "standing": "wrong", "reason": "A choice between fresh designs asks for taste and shows nothing about later maintenance.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most", "decidedBy": "How much the task shows about the staff and a later point of blockage", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"a two-night weekend rule\" is a compressed form of a minimum stay of two nights on weekends. The player must supply the word \"minimum\". The answer stays clear as a specific change, so the choice does not depend on it.",
+      "recommendation": "Name the rule in full, for example as a two-night minimum for weekends."
+    }
+  ],
+  "verdict": "keep"
+}

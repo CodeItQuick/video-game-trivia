@@ -1,0 +1,13 @@
+{
+  "questionKey": "3xBwO961EKIz",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to separate what a small trial supports from a claim about a request that nobody tested. The text tests this, because 'a more detailed request' was not a part of the trial.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind review says that no knowledge is necessary. The setup names only the request 'make this page accessible', so general reasoning shows that 'A more detailed request removes the faults' has no data. The other three answers follow from the stated results.",
+      "suggestedFix": "Take the hint 'some menus still have no name for screen readers' out of the plain statement and show it as a symptom, so that the player must know what a nameless menu does to a blind user before the answer about blind users can be judged."
+    }
+  ]
+}

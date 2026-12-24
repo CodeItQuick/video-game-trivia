@@ -1,0 +1,100 @@
+{
+  "questionKey": "l+QkBHwdMi+z",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two classes of beginners at the same level.",
+      "inEvidence": "Novices: 106 students in the 2024 study, and 103 crowdsourced participants in the 2026 study.",
+      "standing": "match",
+      "explanation": "A class of beginners is a direct example of the novices in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Short programs with compiler errors, and a GPT-4 explanation in plain words in place of the compiler message.",
+      "inEvidence": "GPT-4 plain-language explanations compared with compiler messages on six tasks.",
+      "standing": "match",
+      "explanation": "The compared conditions are the same. The details that the first class understood the errors and that the explanation suggests no change are case details, and the claim still applies with them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The time for the repairs.",
+      "inEvidence": "Whether novices \"fix it faster\", apart from how clear the error feels.",
+      "standing": "match",
+      "explanation": "Repair time is the measure that the claim reports, and the answer keeps it apart from clarity.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The explanation makes the error clearer and leaves the repair time the same.",
+      "inEvidence": "The error feels clearer \"without making them fix it faster\".",
+      "standing": "match",
+      "explanation": "The gain in clarity and the missing gain in speed are both in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "GPT-4 is named, and the programs are short.",
+      "inEvidence": "GPT-4 in 2024, and explanations beat compiler messages in 1 of 6 tasks.",
+      "standing": "match",
+      "explanation": "The model is stated. One task in six with a gain does not change the best plan for a set of 20 programs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"How much time do you plan\", with the answer \"The same time\".",
+      "inEvidence": "Moderate grade, with a gain in 1 of 6 tasks.",
+      "standing": "match",
+      "explanation": "The player makes a plan, which is an expectation and not a promise, and the evidence makes no gain the most likely result.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"A 2024 within-subjects study of 106 students with GPT-4\", in which explanations and compiler messages were compared across 6 tasks"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The time stays the same \"because a clearer error still leaves the repair to find\".",
+      "inEvidence": "The studies support the missing effect on speed. The claim does not name the reason for it.",
+      "severity": "minor",
+      "explanation": "The reason after \"because\" comes from the setup, where most time went to the choice of a change, and not from the claim. A player who learns the exact finding still makes the same plan.",
+      "suggestedFix": "Change the answer to \"The same time, because an error that feels clearer is not repaired faster\"."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A time plan for one class.",
+      "inEvidence": "Group results for novices.",
+      "severity": "none",
+      "explanation": "The question asks for a plan, and the key is what the evidence makes most likely for a group of beginners.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The planned time is the same.",
+      "inEvidence": "No gain in 5 of 6 tasks.",
+      "severity": "none",
+      "explanation": "A plan for the usual result does not say that a gain never occurs.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task of a system is explained.",
+      "inEvidence": "Studies of people, not a score of systems.",
+      "severity": "none",
+      "explanation": "The question predicts time and does not explain a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "GPT-4 explanations for a class of beginners.",
+      "inEvidence": "GPT-4 with students and other novices.",
+      "severity": "none",
+      "explanation": "The model and the learner level are those of the studies, and no professional is mentioned.",
+      "suggestedFix": ""
+    }
+  ]
+}

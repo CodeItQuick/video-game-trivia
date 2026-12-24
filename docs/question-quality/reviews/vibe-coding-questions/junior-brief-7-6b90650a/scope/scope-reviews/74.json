@@ -1,0 +1,97 @@
+{
+  "questionKey": "zNYo3qlnWrsJ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Analysts who check a data script from an AI.",
+      "inEvidence": "22 analysts with Code Interpreter output and 8 users of ChatGPT data analysis.",
+      "standing": "match",
+      "explanation": "The setup speaks of \"analysts who check such scripts\", which is the studied group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A script joins two files and prints totals by region.",
+      "inEvidence": "Checks of \"an AI-generated data analysis\".",
+      "standing": "match",
+      "explanation": "A join with totals is an ordinary data analysis, so it is a fair example.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which check looks at an intermediate table.",
+      "inEvidence": "The kinds of checks that people use, with \"inspect intermediate tables\" as one of them.",
+      "standing": "match",
+      "explanation": "The question asks the player to recognize one of the observed checks. It does not say how many errors the check finds.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The table after the join is the intermediate table. Totals, code and input files are not.",
+      "inEvidence": "Comparison with known values, reading of code and inspection of intermediate tables are separate checks.",
+      "standing": "match",
+      "explanation": "The wrong answers about the published total and the line of code are the other checks of the claim, so the claim keeps them apart from the correct one.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No statement about how frequent or how useful the check is.",
+      "inEvidence": "\"Small qualitative samples\" with output of 2023.",
+      "standing": "match",
+      "explanation": "A small sample limits statements about frequency. The question makes none.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Analysts who check such scripts read the code, and they also inspect intermediate tables\".",
+      "inEvidence": "Moderate grade: people check \"the data as much as the code\" and \"inspect intermediate tables\".",
+      "standing": "match",
+      "explanation": "The sentence repeats the claim in the same plain form and adds no number.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"A 2024 qualitative study of 22 analysts\" and \"a 2024 formative study of 8 users\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A classification of checks.",
+      "inEvidence": "A description of checks.",
+      "severity": "none",
+      "explanation": "Neither the setup nor the answer states an effect of the check.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Analysts as a group, and a script as the example.",
+      "inEvidence": "Practices seen in a group of analysts.",
+      "severity": "none",
+      "explanation": "The question does not say what one analyst will do.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Analysts inspect intermediate tables.",
+      "inEvidence": "The claim has the same sentence without a rate.",
+      "severity": "none",
+      "explanation": "The setup is no stronger than the claim, and the answer does not depend on how frequent the practice is.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The script has no reported failure.",
+      "inEvidence": "A study of how people check.",
+      "severity": "none",
+      "explanation": "There is no error whose origin the question explains.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Scripts from \"an AI\".",
+      "inEvidence": "Two studies with Code Interpreter and ChatGPT data analysis.",
+      "severity": "none",
+      "explanation": "The tool is not named, but what counts as an intermediate table does not depend on the tool. The player learns nothing false about other tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

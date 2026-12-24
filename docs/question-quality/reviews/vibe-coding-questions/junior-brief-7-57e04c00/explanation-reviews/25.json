@@ -1,0 +1,15 @@
+{
+  "explanationKey": "djaOj7GMfMwk",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"No tool had to revise its app here\" names the same missing skill as the marked answer, a change after a person tries the app.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the short description, the single app per tool and the first try, which are all in the setup. \"The other three skills\" are the three displayed wrong answers, with no letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives two linked reasons: daily work is a loop in which \"the tool revises\", and \"The comparison stops after one answer\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the skill to fill gaps, it says that the team did see it, because \"A short description has gaps\". So the comparison did not leave that skill out.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The sources only \"describe vibe coding as a loop\", which matches the claim. The advice \"A better comparison gives each tool some requests for changes\" comes later and is not attributed to a source.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says that the basis is \"A review of 47 sources and two 2025 studies of recorded sessions\". The exact end month of the review changes nothing for a team that compares tools.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence tells a team what to do: give each tool some requests for changes.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that each tool \"returns one app\" and that the team picks after it tries the apps, so the absence of a revision is already visible to the player.", "suggestedFix": "" }
+  ]
+}

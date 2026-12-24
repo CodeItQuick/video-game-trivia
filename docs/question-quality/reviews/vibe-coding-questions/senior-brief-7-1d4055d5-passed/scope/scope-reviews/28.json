@@ -1,0 +1,20 @@
+{
+  "questionKey": "j9HnPu9rHyGP",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    { "aspect": "population", "inQuestion": "A web service that an AI model generated", "inEvidence": "Generated service applications from Bolt and other LLM generation platforms on backend scenarios", "standing": "match", "explanation": "One generated web service is a case of the studied service applications.", "suggestedFix": "" },
+    { "aspect": "conditions", "inQuestion": "The service passed its functional tests and then ran for two days with traffic and no restart", "inEvidence": "Applications that pass functional tests, under sustained load in 48- to 50-hour runs", "standing": "match", "explanation": "Two days of continuous traffic is the length and the type of the studied runs.", "suggestedFix": "" },
+    { "aspect": "outcome", "inQuestion": "Memory use in each hour can show a problem that grows", "inEvidence": "Memory grew steadily in most application and environment combinations", "standing": "match", "explanation": "The answer selects the measure that the studies found to change, recorded over time so that steady growth is visible.", "suggestedFix": "" },
+    { "aspect": "direction", "inQuestion": "Growth in memory comes before a later problem", "inEvidence": "Applications degrade under sustained load, seen as steady memory growth", "standing": "match", "explanation": "Both texts treat rising memory as a sign of degradation.", "suggestedFix": "" },
+    { "aspect": "limits", "inQuestion": "The setup says that an AI model generated the service, and that it must run for a month", "inEvidence": "Human-written implementations aged in the same way, and the runs lasted about two days", "standing": "match", "explanation": "The question makes no comparison with human code. It uses the two-day record only as a possible warning for the month, and it states no result for the month.", "suggestedFix": "" },
+    { "aspect": "certainty", "inQuestion": "The record 'can warn you'", "inEvidence": "Moderate grade, growth in 'most' combinations", "standing": "match", "explanation": "'Can warn' leaves open that this service has no growth.", "suggestedFix": "" }
+  ],
+  "design": { "kind": "benchmark", "basis": "'Bolt and other LLM generation platforms on BaxBench backend scenarios', measured in '48- to 50-hour runs'" },
+  "overstatements": [
+    { "kind": "cause", "inQuestion": "No cause of memory growth is given", "inEvidence": "Memory grew in runs under sustained load", "severity": "none", "explanation": "The question asks for a warning sign, and it does not blame the AI origin of the code.", "suggestedFix": "" },
+    { "kind": "individual", "inQuestion": "One service is monitored for a possible problem", "inEvidence": "A result across most combinations", "severity": "none", "explanation": "The player learns what to look at. The question does not say that this service leaks memory.", "suggestedFix": "" },
+    { "kind": "likelihood", "inQuestion": "The record 'can' warn about 'a problem'", "inEvidence": "Steady growth in most combinations", "severity": "none", "explanation": "The wording is a possibility, which is weaker than 'most'.", "suggestedFix": "" },
+    { "kind": "diagnosis", "inQuestion": "The service has not failed", "inEvidence": "Aging patterns across scenarios", "severity": "none", "explanation": "With no failure in the setup, there is nothing for the answer to diagnose.", "suggestedFix": "" },
+    { "kind": "generalization", "inQuestion": "A service from an unnamed AI model that goes to production", "inEvidence": "Several generation platforms, and human-written implementations with the same patterns", "severity": "none", "explanation": "The pattern is not tied to one tool or to one type of author, so the choice of the memory record is safe for this case.", "suggestedFix": "" }
+  ]
+}

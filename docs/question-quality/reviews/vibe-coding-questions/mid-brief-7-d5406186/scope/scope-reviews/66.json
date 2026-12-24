@@ -1,0 +1,100 @@
+{
+  "questionKey": "Gx5xumZxzNHP",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Several code models from 2024, against one current commercial model.",
+      "inEvidence": "'Nine code models in 2024', and GPT-5, Gemini 2.5 Pro and DeepSeek V3.2 as current models.",
+      "standing": "match",
+      "explanation": "Both groups of models in the question are groups that were tested.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "200 short functions, each requested in Chinese and in English.",
+      "inEvidence": "'Function-level benchmarks' with Chinese instructions against English ones.",
+      "standing": "match",
+      "explanation": "Short functions and this language pair are the studied situation. The training on mostly English text is an added detail that the claim does not give, and the answer does not need it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How often the models give correct functions in each language.",
+      "inEvidence": "The change in pass@1.",
+      "standing": "match",
+      "explanation": "pass@1 is the share of tasks that the first answer solves, which is the frequency of correct functions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The older code models do better in English.",
+      "inEvidence": "Chinese instructions 'cut pass@1 by at least 13 percent across nine code models'.",
+      "standing": "match",
+      "explanation": "The loss is on the Chinese side in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The task is short functions, and the current model shows no difference.",
+      "inEvidence": "Function level only, and 'only a slight English advantage' for current commercial models.",
+      "standing": "match",
+      "explanation": "The setup keeps the function level. Equal results for one current model on 200 tasks are a possible case of a slight advantage or near parity.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The player says what to expect, and the answer says 'most of them'.",
+      "inEvidence": "Moderate grade, with a loss of at least 13 percent across all nine models.",
+      "standing": "match",
+      "explanation": "'Most' is more careful than the result across the nine models.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'Function-level benchmarks: nine code models in 2024, three reasoning models on HumanEval-XL in 2026, and a 2026 Verilog benchmark'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The setup mentions mostly English training text beside the older models.",
+      "inEvidence": "The language of the request was changed on fixed tasks. The claim gives no reason for the loss.",
+      "severity": "none",
+      "explanation": "The question asks for the result and never says that the training text produces it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A result for most of several models.",
+      "inEvidence": "A result across nine models.",
+      "severity": "none",
+      "explanation": "The answer stays at group level and makes no promise for one model.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Which result do you expect'.",
+      "inEvidence": "A consistent loss across the tested code models.",
+      "severity": "none",
+      "explanation": "The question asks for an expectation, and the evidence makes this result the most likely one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "A forecast over 200 functions.",
+      "inEvidence": "Scores over many benchmark tasks.",
+      "severity": "none",
+      "explanation": "No single failed task is explained.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Code models of 2024 on Chinese and English requests.",
+      "inEvidence": "Nine code models of 2024 on the same two languages.",
+      "severity": "none",
+      "explanation": "The question limits the result by year, by model type and by language.",
+      "suggestedFix": ""
+    }
+  ]
+}

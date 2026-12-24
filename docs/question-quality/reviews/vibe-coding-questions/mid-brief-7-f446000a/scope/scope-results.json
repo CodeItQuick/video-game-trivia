@@ -1,0 +1,32 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 43,
+      "questionKey": "Ueec2r1YSNqg",
+      "claimIds": [
+        "vibe_coding-51"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"Interviews with 22 product team members in 2025, and a 2026 mixed-methods study of 85 surveyed users\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "cause",
+          "inQuestion": "The absence of a need for other company systems is a reason to expect a shorter way to production.",
+          "inEvidence": "Interviews and a survey report integration as the main bottleneck. No study compared the time of apps with and without integration.",
+          "severity": "minor",
+          "explanation": "The question predicts the effect of a property from observational reports. The word \"bottleneck\" already says that integration holds back the work, so a player would plan the same way with the exact finding.",
+          "suggestedFix": "Ask: \"Which property of your app avoids the main bottleneck that product teams report on the way to production?\""
+        }
+      ]
+    }
+  ]
+}

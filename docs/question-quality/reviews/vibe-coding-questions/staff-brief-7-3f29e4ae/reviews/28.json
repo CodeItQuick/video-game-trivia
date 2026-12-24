@@ -1,0 +1,44 @@
+{
+  "questionKey": "jTJTgf+TrqCG",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two platforms got the same 100 requests. One satisfied 71 and the other 15. What can you conclude about the 85 that failed on the second, from the fact that the first satisfied 71?",
+  "inferredObjective": "The player uses the overlap of two results on the same requests to show that most failures were not impossible requests, and does not claim a cause that the test did not isolate.",
+  "givenInformation": [
+    "Both platforms got the same 100 requests from office staff who cannot program.",
+    "Each platform wrote and deployed the code, with no step for the staff.",
+    "Success means that the tool did what the request asked.",
+    "The first platform, with GPT-4o, had 71 successes. The second, an older product, had 15."
+  ],
+  "explanationOnly": ["The staff cannot program", "The first platform uses GPT-4o"],
+  "selectedAnswer": "D",
+  "selectedReason": "The first platform failed on only 29 requests. So at least 56 of the 85 requests that failed on the second platform succeeded on the first. That is about two thirds, so most of the failures come from requests that AI can turn into a tool.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Both platforms got the same requests and the same definition of success.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The platforms can differ in more than the model, for example in prompts, templates and deployment.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for the most probable technical cause of the lower score.", "answer": "B", "removedByText": true, "resolvedBy": "The question asks what the result of the first platform shows, and that result does not isolate the model from the rest of the platform." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Deployment is a frequent point of failure, and an older product can handle it badly.", "assumptions": ["The failed tools had correct code."], "contradictsScenario": false, "standing": "wrong", "reason": "The setup gives no split between code faults and deployment faults, and the first platform cannot show one.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The first platform has GPT-4o and the second is older, so a weaker model is a natural explanation for 71 against 15.", "assumptions": ["The model is the only important difference between the platforms."], "contradictsScenario": false, "standing": "wrong", "reason": "The setup does not name the model of the second platform. The platforms also differ in all other parts, so the cause is not shown.", "resolvedBy": "" },
+    { "answer": "C", "argument": "People who cannot program often write requests with gaps, and a tool cannot satisfy an unclear request.", "assumptions": ["Most of the 85 requests were also impossible for the first platform."], "contradictsScenario": true, "standing": "wrong", "reason": "At most 29 of the 85 requests failed on the first platform too, and that is not most of them.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The counts force an overlap: at least 56 of the 85 requests became a working tool on the first platform.", "assumptions": ["The requests were identical."], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the two counts alone and claims no cause that the test did not isolate.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["with no step for the staff"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The words \"with no step for the staff\" are compressed. A player can stop to work out that the staff did not have to do anything after the request.",
+      "recommendation": "Say directly that the staff did nothing after they wrote the request."
+    }
+  ],
+  "verdict": "keep"
+}

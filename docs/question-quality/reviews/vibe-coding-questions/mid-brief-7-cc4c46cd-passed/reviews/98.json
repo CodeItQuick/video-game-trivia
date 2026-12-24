@@ -1,0 +1,37 @@
+{
+  "questionKey": "zXkbX6Dni9iI",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two classes built equally good apps with AI, but only one class had to explain the changes. The course goal is maintenance without AI. Is the equal app quality a reason to remove the explanations?",
+  "inferredObjective": "The player separates the quality of a product made with AI from the skill of its maker, and judges a teaching rule by the skill that the course aims at.",
+  "givenInformation": [
+    "The course prepares learners to maintain small apps without AI",
+    "The learners first build an app with an AI tool",
+    "One class accepts AI changes freely, and the other must explain each change first",
+    "The apps of both classes work equally well",
+    "The teacher wants to drop the rule"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The teacher measured the apps, and the AI did much of that work. The goal is maintenance without AI, which nobody measured yet. Learners who explained the changes probably understand the code better, so the rule stays.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The goal of the course is maintenance without AI", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A learner who explains code before accepting it understands it better later", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The rule exists to improve the apps, so equal apps make it useless", "answer": "B", "removedByText": true, "resolvedBy": "The first sentence of the setup names maintenance without AI as the purpose of the course" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An app built with AI says little about what its maker can do alone, and the course needs exactly that ability.", "assumptions": ["Explanations support understanding"], "contradictsScenario": false, "standing": "defensible", "reason": "It ties the decision to the goal of the course and claims only that equal apps can hide a difference.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Both classes reached the same result, so the extra effort gave no visible benefit.", "assumptions": ["The quality of an app built with AI measures the skill of the learner"], "contradictsScenario": false, "standing": "wrong", "reason": "The AI tool contributed to both apps, so the comparison does not measure work without AI.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A learner who explains a change catches faults before accepting it.", "assumptions": ["The class with explanations has better apps"], "contradictsScenario": true, "standing": "wrong", "reason": "The apps work equally well, so the given result does not support this reason for the rule.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Maintenance is learned by doing it, and talk about code takes time from practice.", "assumptions": ["An explanation needs no understanding of the code"], "contradictsScenario": false, "standing": "wrong", "reason": "To explain a change, a learner must read and trace it, and that is a central part of maintenance.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

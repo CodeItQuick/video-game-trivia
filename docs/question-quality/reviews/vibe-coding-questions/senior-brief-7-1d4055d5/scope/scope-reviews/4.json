@@ -1,0 +1,100 @@
+{
+  "questionKey": "bi9yVrPuaJT0",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A group of people who build a complex web app with ChatGPT.",
+      "inEvidence": "26 participants with ChatGPT in 'a complex web task'.",
+      "standing": "match",
+      "explanation": "The group, the tool and the kind of work agree. The setup claims no experience level that the evidence lacks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The year is 2024, and in most chats 'one unhelpful reply follows another'. Other sources are available.",
+      "inEvidence": "'Persistent unhelpful responses' in a 2024 study with ChatGPT of that year.",
+      "standing": "match",
+      "explanation": "A row of unhelpful replies is the persistent state of the claim. The reworded and smaller requests are added details that show the same state.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Most of the group continue the project without ChatGPT.",
+      "inEvidence": "'17 of 26 participants abandoned ChatGPT'.",
+      "standing": "match",
+      "explanation": "Both are about whether people stop with ChatGPT. The claim does not say how many completed the task afterwards, but the options differ on the use of ChatGPT and not on success.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Unhelpful replies lead people to give up ChatGPT.",
+      "inEvidence": "Unhelpful responses 'raised the likelihood of abandonment by a factor of 11'.",
+      "standing": "match",
+      "explanation": "More unhelpful replies go with more abandonment in both texts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "'It is 2024', and the tool is ChatGPT.",
+      "inEvidence": "'One 2024 study with ChatGPT of that year'.",
+      "standing": "match",
+      "explanation": "The setup states both limits, so a player does not apply the result to later models without notice.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'How do you expect most of this group to finish the project?'",
+      "inEvidence": "Grade moderate, with 17 of 26 participants who abandoned the tool.",
+      "standing": "match",
+      "explanation": "17 of 26 is a majority, and 'expect most' asks for no more than that.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'17 of 26 participants abandoned ChatGPT' and 'raised the likelihood of abandonment': counts and a likelihood ratio, with no words that show assigned conditions"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "'because the unhelpful replies make them give it up'",
+      "inEvidence": "The claim says 'drive builders to give up', but the numbers under it are a count and a higher likelihood, with no sign of assigned conditions.",
+      "severity": "minor",
+      "explanation": "'Make them' is a cause where the measured result is an association. The claim uses equal words, and the player expects the same event and plans the same support with the exact finding.",
+      "suggestedFix": "Change the correct answer to 'Without ChatGPT, because most people give it up after many unhelpful replies'."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "An expectation for 'most of this group'.",
+      "inEvidence": "A majority of 26 participants.",
+      "severity": "none",
+      "explanation": "The question asks what to expect of a majority and says nothing certain about one person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'expect most of this group'",
+      "inEvidence": "17 of 26 abandoned the tool.",
+      "severity": "none",
+      "explanation": "'Most' leaves room for the people who stay with ChatGPT, as 9 of 26 did.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question predicts what people do and does not explain why a reply was wrong.",
+      "inEvidence": "The study counted people who abandoned the tool.",
+      "severity": "none",
+      "explanation": "No failed task of a system gets a cause from a corpus difference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "ChatGPT in 2024 on a complex web app.",
+      "inEvidence": "ChatGPT of 2024 on a complex web task.",
+      "severity": "none",
+      "explanation": "The question names the tool and the year, so it does not extend the result to all assistants.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "questionKey": "BtD9vCNjALl9",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two AI models that make the same shop features",
+      "inEvidence": "\"a model\" that extends a codebase or builds the same application",
+      "standing": "match",
+      "explanation": "Both speak of AI models that produce an application, and a shop is one such application.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Model A starts from \"the stable shop codebase of your team\", model B builds the whole shop from zero",
+      "inEvidence": "A stable reference codebase against the same application from zero",
+      "standing": "match",
+      "explanation": "The two starts are the two starts of the claim, and the setup keeps the word \"stable\". The team codebase takes the role of the reference codebase.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which start gives an advantage in the test score of the features",
+      "inEvidence": "Which of the two tasks is easier for a model",
+      "standing": "match",
+      "explanation": "An easier task shows as a better score. The claim does not name the exact measure, but the question asks only which start helps.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The existing code favors model A",
+      "inEvidence": "Extending \"is easier\" than building from zero",
+      "standing": "match",
+      "explanation": "The advantage is on the same side in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The advantage applies to a stable codebase, and no size of the advantage is given",
+      "inEvidence": "The boundary only refers to the ViBench study of 2026",
+      "standing": "match",
+      "explanation": "The one limit in the text, a stable codebase, is in the setup. The boundary refers to entry -15 for details, and those details are not given here.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"most likely favor\"",
+      "inEvidence": "Moderate grade, one study",
+      "standing": "match",
+      "explanation": "The words \"most likely\" suit a moderate finding, and the question does not say which model is better.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "\"The same 2026 ViBench study\", with a comparison of a model on two forms of the same application task" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The start favors model A, because features are easier to add to existing code",
+      "inEvidence": "Extending a stable codebase is easier for a model than building from zero",
+      "severity": "none",
+      "explanation": "The reason in the answer is the finding itself, which compares two starts for the same application.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Which model the start most likely favors in one comparison",
+      "inEvidence": "A general result for a model",
+      "severity": "none",
+      "explanation": "\"Most likely\" keeps the single comparison open.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"most likely\"",
+      "inEvidence": "\"is easier\"",
+      "severity": "none",
+      "explanation": "The question sounds no surer than the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The start as a possible advantage in a 70 to 60 comparison",
+      "inEvidence": "A difference in difficulty between the starts",
+      "severity": "none",
+      "explanation": "The question does not say that the start explains the ten points. It asks only which side has the easier start.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The answer says \"existing code\" without \"stable\"",
+      "inEvidence": "\"a stable reference codebase\"",
+      "severity": "minor",
+      "explanation": "The answer alone reads as a rule for all existing code. The setup says \"stable\", so a player who reads both keeps almost the exact finding.",
+      "suggestedFix": "Change the correct answer to \"Model A, because features are easier to add to stable existing code\"."
+    }
+  ]
+}

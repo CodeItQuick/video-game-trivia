@@ -1,0 +1,15 @@
+{
+  "explanationKey": "5bSbnWo6dPSF",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Accessibility faults can start in a generated design\" and the findings on contrast and target size both point to weak contrast or small buttons.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It covers the kept colors and sizes, the skill of the developers, the public guidelines and the missing labels, which the player sees. The 2025 test is marked as a test.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains how the fault reaches the website: the developers \"must keep the colors and the sizes, so their skill does not remove such a fault\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Trust in skilled developers is answered by the same sentence, because the binding design takes the correction out of their hands.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The tested tools and their problems come first, and the sentence \"The developers here\" starts the application to the scenario. The text also says that the test \"does not say that each design has a fault\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the five tools and the 50 interfaces, and it warns that not each design has a fault. The figures on ChatGPT-built sites are not used, so their limits are not necessary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a step for work: \"Check the generated screens before the code exists, and check the website again later.\"", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the unchecked screens, the accessibility knowledge of the developers and the duty to keep each color and size. That labels belong to the code is subject knowledge.", "suggestedFix": "" }
+  ]
+}

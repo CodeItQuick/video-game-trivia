@@ -1,0 +1,46 @@
+{
+  "questionKey": "T3ftlYYF81I8",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The output of one AI request is spread over a chat, files and a terminal. What change lets a screen reader user check that output faster?",
+  "inferredObjective": "The player knows that a screen reader presents content in sequence, so scattered output is slow to review and one combined text helps.",
+  "givenInformation": [
+    "The output of a request goes to a chat panel, to several files and to a terminal",
+    "The colleague is blind and hears the screen through a screen reader",
+    "The colleague writes code faster with the assistant",
+    "The slow part is the check of what one request changed"
+  ],
+  "explanationOnly": [
+    "A sighted person can glance between panels, and a screen reader user must move to each one and listen"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The time goes into the collection of facts from three places by ear. One text that joins each edit with its reason and test result removes the moves between views.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The slow check comes from the spread of the information over three views.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A screen reader reads one part of the screen at a time.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The problem is that the colleague does not notice when output arrives.", "answer": "C", "removedByText": true, "resolvedBy": "The setup says that the check of the changes takes long, not that the colleague misses them." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "All the information is visible at once, so nobody switches windows.", "assumptions": ["The user takes in the layout by sight"], "contradictsScenario": true, "standing": "wrong", "reason": "A side-by-side layout helps only eyes. The screen reader still goes through three separate areas.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The colleague listens to one ordered text and gets what changed, why, and whether it passed.", "assumptions": ["The text is complete and correct"], "contradictsScenario": false, "standing": "defensible", "reason": "It removes the search across views, which is the cause of the slow check.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Sound is a channel that a blind user can use, and it tells the user where new output is.", "assumptions": ["The delay comes from unnoticed updates"], "contradictsScenario": false, "standing": "wrong", "reason": "A sound tells that something changed but not what changed, so the slow part stays.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A fuller explanation in the chat can save visits to the files.", "assumptions": ["The added detail covers each edit and the test results"], "contradictsScenario": false, "standing": "wrong", "reason": "More detail is more to listen to, and the files and the terminal stay separate. The answer that joins the edits with the results does this job better.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["needs long to check"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The phrase \"needs long to check what one request changed\" is not idiomatic English, and a reader stops at \"needs long\".",
+      "recommendation": "Write \"needs a long time to check what one request changed\"."
+    }
+  ],
+  "verdict": "keep"
+}

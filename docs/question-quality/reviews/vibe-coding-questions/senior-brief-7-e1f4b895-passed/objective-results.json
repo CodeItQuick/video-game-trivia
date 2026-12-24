@@ -1,0 +1,416 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 4,
+      "questionKey": "0/WVoFCTDkux",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to separate two mixed causes, the replies and the experience, with a comparison that keeps experience equal. The question \"Which two groups do you compare\" tests this. The type evidence-interpretation fits, because the player picks the comparison that decides between two readings of a result.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup names both factors, and only \"New developers with many unhelpful replies, and new developers with few\" changes the replies and keeps the experience the same by its words. General reasoning about a fair comparison is enough, and no knowledge of AI tools is necessary.",
+          "suggestedFix": "Remove the sentence \"The new developers got more unhelpful replies, and they also gave up more often\" from the setup and show the counts of each group, so that the player must find the mixed factors."
+        }
+      ]
+    },
+    {
+      "position": 7,
+      "questionKey": "WvB0nWj8AwkV",
+      "sameConcept": true,
+      "reason": "Both objectives separate a builder who touches the generated code from builders who see only its output, its errors or a summary. The reviewer adds the strict definition, which is the frame that the question uses for the same distinction. The type conceptual-understanding fits, because the player shows where a definition stops.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup gives the test, \"never inspect the generated code\", and only Cem's answer names \"the generated files\". A player can match these words and does not have to think about what a summary or an error message shows.",
+          "suggestedFix": "Describe Cem's contact without the words \"generated files\", for example by the result of his work in the editor, so that the player must decide if it is contact with the code."
+        }
+      ]
+    },
+    {
+      "position": 12,
+      "questionKey": "D3Af+KVsfNxr",
+      "sameConcept": true,
+      "reason": "Both objectives say that knowledge of how language models work is a better guide to good prompts than general AI knowledge. The reviewer also names frequent use, which is one of the wrong answers and a part of the same contrast. The player needs to know why a request needs context, which the author expects, and the study result is not necessary. The type conceptual-understanding fits the distinction between two kinds of knowledge.",
+      "flags": []
+    },
+    {
+      "position": 13,
+      "questionKey": "5TmUjOL1zfp0",
+      "sameConcept": true,
+      "reason": "Both objectives ask if a stronger model acts on the factor that goes with the gap, and both name teamwork as that factor. The type evidence-interpretation fits, because the setup shows the scores and the player says what they mean for the plan.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says that \"Teams with clear roles and regular meetings did\" get higher scores, and the key says that \"the gap goes with the way the teams work\". The key repeats the result in other words, and the other answers name effects that the setup does not show.",
+          "suggestedFix": "Show the scores of the teams by skill and by roles in place of the two sentences that state the result, so that the player must find what the gap goes with."
+        }
+      ]
+    },
+    {
+      "position": 18,
+      "questionKey": "y3/+Ff4/GPbH",
+      "sameConcept": true,
+      "reason": "Both objectives separate a rise in detected errors from a rise in errors after the steps became visible. The type diagnosis fits, because the player goes from the doubled reports back to their cause.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup removes each wrong cause in plain words: \"the same code\" and \"The model, the data and the weekly questions are the same\" remove two answers, and \"an analyst confirms that the reports are correct\" removes the third. A player can find the key by elimination.",
+          "suggestedFix": "Replace \"it shows the same code as a list of operations\" with \"it shows its finished code as a list of operations\", so that the player must know that a new display does not change the code."
+        }
+      ]
+    },
+    {
+      "position": 21,
+      "questionKey": "vpj61wfYgUjm",
+      "sameConcept": true,
+      "reason": "Both objectives separate a fault in the code from a fault in the prompt and connect the first one to a direct edit. The question goes from the edits of group 1 back to the wrong program, so the type diagnosis fits. The player must compare each prompt with the task and with its program, and does not need the numbers of a study.",
+      "flags": []
+    },
+    {
+      "position": 24,
+      "questionKey": "eWfY3srdMEX7",
+      "sameConcept": true,
+      "reason": "Both objectives read a short edit after a complete prompt as a sound decision in work with an AI model, and not as a failure of the prompt. Diagnosis is also a possible type, because the player explains a behavior, but evidence-interpretation fits too: the setup shows the prompts, the edits and the test results, and the player says what they mean.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. \"Send prompts that state each requirement\" removes the answer about weak prompts, and \"change one or two lines by hand\" removes the answers about distrust and replacement. The key is also the only answer that speaks well of the students, beside \"weakness\", \"old habit\" and \"too hard\".",
+          "suggestedFix": "Give one or two wrong answers a favorable reading of the students too, so that the tone does not show the key."
+        }
+      ]
+    },
+    {
+      "position": 29,
+      "questionKey": "lBgUOdvJycQs",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the entry task that finds the students who will need help. The reviewer names the missing skill, the division of a project into ordered steps, and the written objective leaves it unnamed, so one statement is only narrower. The type practical-application fits, because the player chooses an action for the goal of the teacher.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup gives the weakness, \"they did not know what to request next\", and only \"small ordered parts\" speaks of an order of steps. The setup also removes the complete description with \"described their app clearly\", so a player matches the task to the stated weakness.",
+          "suggestedFix": "Replace \"they did not know what to request next\" with a symptom that the player must interpret, such as chats that stop after the first request."
+        }
+      ]
+    },
+    {
+      "position": 33,
+      "questionKey": "YxApeOxxrU0/",
+      "sameConcept": true,
+      "reason": "Both objectives separate proof of stored orders on a server from behavior that a browser can produce alone. The player must know that a browser can keep a cart, create a number and check the digits of a card, which is the knowledge that the author expects. The type conceptual-understanding fits, because the player shows where the work of the frontend stops.",
+      "flags": []
+    },
+    {
+      "position": 44,
+      "questionKey": "6o+X9UbJO+S6",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to see that success rates on two kinds of deployment task do not measure progress. The question text asks for that objection, and evidence-interpretation fits a shown result with a claim that goes past it.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup names \"cloud templates\" and \"Docker and Kubernetes tasks\", and general reasoning about unequal tests then leads to \"The kinds of files were not the same\".",
+          "suggestedFix": "Name the two sets only by their tools, without the words that show two kinds of work, so that the player must know that the tasks differ."
+        }
+      ]
+    },
+    {
+      "position": 50,
+      "questionKey": "eGFEfUoDl8j8",
+      "sameConcept": true,
+      "reason": "The written objective leaves the comparison undecided because the English of the prompts differs. The reviewer names the same thing as a confounder in prompt quality. The player draws a conclusion from shown counts, so evidence-interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup contrasts \"writes fluent English\" with \"still learns English\", so a person who looks for the one uncontrolled difference finds the answer without knowing that English level affects generated code.",
+          "suggestedFix": "Make the difference between the prompt writers less prominent, for example as one detail among several about the two teams."
+        }
+      ]
+    },
+    {
+      "position": 51,
+      "questionKey": "fKtHerzVIa0W",
+      "sameConcept": true,
+      "reason": "A resource leak in the written objective and a slow connection leak in the inferred one are the same fault, and both ask for a diagnosis. The answers are causes, and the player must know how a pool, a lock and a missing index behave over time and after a restart.",
+      "flags": []
+    },
+    {
+      "position": 53,
+      "questionKey": "wxbgrILxqCVj",
+      "sameConcept": true,
+      "reason": "Both objectives concern a general benchmark leader that loses in a specialized framework, and what the loss means. The inferred objective states the lesson more fully. The player judges a claim about shown trials, so evidence-interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The colleague says that the trials \"must contain a mistake\", which is an overclaim, and the cautious key \"does not reliably reach specialized frameworks\" fits the two wins and two losses in the setup.",
+          "suggestedFix": "Give the colleague a moderate claim, such as that a mistake is the most likely cause, so that the strong wording does not reveal that the claim is weak."
+        }
+      ]
+    },
+    {
+      "position": 57,
+      "questionKey": "9mi9FYohx+f0",
+      "sameConcept": true,
+      "reason": "Both objectives say that query explanations remove no errors when no person checks them. The setup gives a change and the question asks for its result, so prediction fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says that staff \"catch\" the wrong queries and that \"nobody reads\" the night reports, so plain logic gives \"the steps help a reader to find errors\".",
+          "suggestedFix": "Describe the night run without the words \"that nobody reads before they are sent\", for example as reports that go to customers by a timer, so that the player must notice the missing reader."
+        }
+      ]
+    },
+    {
+      "position": 60,
+      "questionKey": "UYfD1Nbfp7aD",
+      "sameConcept": true,
+      "reason": "Both objectives say that beginners do not improve a vague debugging request by themselves. The reviewer adds the consequence for the tool, which only widens it. The question asks what comes next, so prediction fits, and the design of the chat depends on the answer.",
+      "flags": []
+    },
+    {
+      "position": 68,
+      "questionKey": "50/pg6DoMjJC",
+      "sameConcept": true,
+      "reason": "Both objectives have the player expect a higher risk from hallucinations for blind programmers. The reviewer adds the mechanism, the cost of verification. The answers are outcomes under stated conditions, so prediction fits.",
+      "flags": [
+        {
+          "kind": "reading",
+          "explanation": "The setup says of the blind programmers that \"they struggle to interpret its output across the editor, the chat and the terminal\". A careful reader sees a disadvantage for one group only and picks that group.",
+          "suggestedFix": "Remove the clause about the struggle to interpret the output, and keep the screen reader and the three views as neutral facts.",
+          "rule": "QQ030"
+        },
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. With equal experience and the same assistant, the stated struggle is the only difference that bears on invented functions, so general reasoning gives the answer.",
+          "suggestedFix": "Let the player supply the difficulty of checking output with a screen reader, and do not state it in the setup."
+        }
+      ]
+    },
+    {
+      "position": 71,
+      "questionKey": "pYvVkZ4Rvr1e",
+      "sameConcept": true,
+      "reason": "The written objective interprets two scores from static and interactive parts, and the inferred one refuses a ranking from tasks of different difficulty. These are one concept. The player says what two shown results support, so evidence-interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup shows that A got only \"static parts\" and B only \"interactive parts\", and general reasoning about unequal tests gives \"The choice is open, because B had the harder parts\".",
+          "suggestedFix": "Add a wrong answer that also keeps the choice open but names the static parts as the harder ones, so that the player must know which kind is harder."
+        }
+      ]
+    },
+    {
+      "position": 72,
+      "questionKey": "BmuC1ItUS0TE",
+      "sameConcept": true,
+      "reason": "Both objectives separate a pattern between models from a pattern between runs of one model. The question asks where the benchmark result stops, so conceptual-understanding fits, although evidence-interpretation is also possible.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says that the benchmark \"compared 16 AI models\" and that \"Your coding agent uses one model\", and the key only puts these two statements side by side.",
+          "suggestedFix": "Remove the sentence \"Your coding agent uses one model\" and say only that your agent built both apps, so that the player must find the difference."
+        }
+      ]
+    },
+    {
+      "position": 74,
+      "questionKey": "08cDS0pbzC/x",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the comparison of the same beginners on code by a person. The answers are measurements that could decide a claim about a shown result, which is a use of evidence-interpretation in the type file.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The claim is about \"the style of AI code\", and \"programs by their teacher\" is the only answer with code that no AI wrote, so general reasoning about a comparison finds it.",
+          "suggestedFix": "Replace one wrong answer with a measurement that also uses human code but changes the readers, so that the player must decide what to keep equal."
+        }
+      ]
+    },
+    {
+      "position": 77,
+      "questionKey": "rs3exzdZXXZy",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to separate repair speed with a tool from the skill that remains without it. The reviewer adds the confounds that the crossed design controls, which is the written required knowledge. The type fits, because the player finds the limit of a trial design, although evidence-interpretation fits too.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The setup states the facts that close the three other questions: \"Each beginner used both styles\", \"half of them started with each style\" and \"Each debugging task appeared equally often with each style\". The plan to \"replace the debugging lessons with this tool\" then points to skill without the tool.",
+          "suggestedFix": "Describe the design in fewer words, for example that the trial was a balanced crossover, so that the player must know which questions such a design closes."
+        }
+      ]
+    },
+    {
+      "position": 78,
+      "questionKey": "V4cCZEzKFM7V",
+      "sameConcept": true,
+      "reason": "Both objectives read the low use of \"Start over\" as a habit and not as a lack of need. The reviewer also names the value of a fresh prompt, which is the reason inside the marked answer. The player interprets a usage result that the manager reads too far, so evidence-interpretation fits. The answer needs knowledge of how beginners prompt, because two answers disagree with the manager for different reasons.",
+      "flags": []
+    },
+    {
+      "position": 79,
+      "questionKey": "TFo2+2qSgdTv",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to see that first messages are the wrong sample for repairs and to prefer a count over complete sessions. The player picks the comparison that tests a conclusion from shown data, which is evidence-interpretation. The choice uses the knowledge that repair requests follow generated code later in a chat, and the written required knowledge asks for that.",
+      "flags": []
+    },
+    {
+      "position": 81,
+      "questionKey": "XltlKutKjM0A",
+      "sameConcept": true,
+      "reason": "Both objectives say that faster generation of screens does not shorten the integration work after the minimum viable product. The question gives a change and asks for its result, so prediction fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The setup names the work of the next phase, \"each app must work with the existing backends, APIs and deployment pipeline of the company\", and says that the new version \"changes nothing else\". The marked answer names the same work as \"the connection to company systems\".",
+          "suggestedFix": "Remove the sentence that starts with \"Next, each app must work with\", and say only that the apps then go to production in the company. The player must then know which work slows that phase."
+        }
+      ]
+    },
+    {
+      "position": 82,
+      "questionKey": "nh21MyAoNuJx",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the decision to scan generated native screens, with the reason that accessibility faults are not limited to the web. The reviewer adds that a toolkit or a prompt does not replace the scan, which the wrong answers cover. The answers are actions with reasons, so practical-application fits. A player needs some knowledge of Compose and of generated screens to reject the claims about them.",
+      "flags": []
+    },
+    {
+      "position": 83,
+      "questionKey": "eK1AMv3B2Pq+",
+      "sameConcept": true,
+      "reason": "Both objectives ask how self-ratings of quality divide the reviews between non-coders and professionals, and whether that filter reaches the right builders. The reviewer expected a different direction and picked a wrong answer, but the concept and the task are the same. The question asks for the result of a stated rule, so prediction fits. The finding is a direction and not a number, and the manager's choice of a review rule depends on it, so it is not trivia.",
+      "flags": []
+    },
+    {
+      "position": 84,
+      "questionKey": "U5Rywoskyvia",
+      "sameConcept": true,
+      "reason": "Both objectives identify the wish to steer the design during the work as the cause of the choice, and separate it from the wishes to understand and to verify. The player goes from an observed choice back to its cause, so diagnosis fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The setup removes the wishes to understand and to verify with \"explain the code of both agents equally well and find equally many faults\". The one difference that remains, \"stops after its plan and after each change\", matches \"while the feature takes shape\" in the marked answer.",
+          "suggestedFix": "Replace the sentence about the reviews with an observation that the player must interpret, for example what the developers do at the stops of agent A, so that the setup does not remove two answers directly."
+        }
+      ]
+    },
+    {
+      "position": 85,
+      "questionKey": "UKf2j8EKncE7",
+      "sameConcept": true,
+      "reason": "Both objectives limit the result to the range of teams that took part and reject its use for a team with no programmer. The player names the fact that shows if a conclusion goes past the data, so evidence-interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The conclusion is about \"a team with no programmer\", and only one answer, \"The number of programmers in the team with the fewest\", can show if such a team took part. General reasoning about ranges gives it, and no knowledge of hackathons or AI models is necessary.",
+          "suggestedFix": "The written required knowledge is the weak part, because the question does not use it. Replace it with the rule that a result holds only in the observed range, or replace one wrong answer with a fact that needs knowledge of AI-assisted teams to reject."
+        }
+      ]
+    },
+    {
+      "position": 88,
+      "questionKey": "rXUmtQP9ZvJF",
+      "sameConcept": true,
+      "reason": "Both objectives separate the pass rate of test cases from the success rate of complete applications. The colleague uses a wrong denominator for a shown result, and that is a standard case of evidence-interpretation.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The setup says that the agent \"passed 28 percent of the test cases\" and that \"a shop works when it passes all its tests\". The marked answer puts these two sentences together, so careful reasoning about the unit is enough.",
+          "suggestedFix": "Remove \"For you, a shop works when it passes all its tests\" from the setup, so that the player must bring the link between test cases and a complete shop."
+        }
+      ]
+    },
+    {
+      "position": 89,
+      "questionKey": "ZVjFH3NXbr5+",
+      "sameConcept": true,
+      "reason": "Both objectives ask for a measurement that shows found errors and not caution or activity. The question asks \"Which measurement tests the claim\", and the player needs to know that a detection rate requires known errors. The choice of a measurement in a case fits practical-application.",
+      "flags": []
+    },
+    {
+      "position": 90,
+      "questionKey": "XbYZjABd7ZJh",
+      "sameConcept": true,
+      "reason": "The written objective wants a contract rule that fixes who judges the app. The reviewer inferred one agreed judge that was compared with humans. This is the same decision with the reason stated in more detail. The player chooses a contract change, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says that \"Each side lets its own AI agent\" mark the steps and that \"Repeated runs give almost the same two numbers\". Two judges are thus the visible cause, and only \"One agent for both sides\" removes the second judge.",
+          "suggestedFix": "Give one more answer a single shared judge, but without the comparison with human marks, so that the player must know why a shared judge also needs calibration."
+        }
+      ]
+    },
+    {
+      "position": 92,
+      "questionKey": "zmuOAtX9VcPX",
+      "sameConcept": true,
+      "reason": "Both objectives separate a relative gain from the absolute quality that the end of the review needs. The reviewer calls that quality the residual errors, and the author calls it proof that the check can replace a review. The player shows what a comparison does not cover, so conceptual-understanding fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The condition \"no more wrong analyses reach the managers than today\" almost repeats the marked answer \"How many wrong analyses the users accept by mistake\". A player can match the two phrases by general reasoning.",
+          "suggestedFix": "State the condition in the words of the business, for example that the managers must be able to trust the reports as much as today, so that the player must work out which number it limits."
+        }
+      ]
+    },
+    {
+      "position": 93,
+      "questionKey": "MSNJRjzkNHuY",
+      "sameConcept": true,
+      "reason": "The rhythm of work with a coding agent, in the words of the reviewer, is the long idle period between turns in the written objective. Both use it to judge the 20-second lifetime. The question \"Which effect of the 20-second limit do you expect\" asks for a result, so prediction fits. The setup does not say how long the gaps are, so the player must know it, and the decision on a cache lifetime depends on it.",
+      "flags": []
+    },
+    {
+      "position": 94,
+      "questionKey": "PC1hTUkCWPcT",
+      "sameConcept": true,
+      "reason": "Both objectives explain the higher share of code edits by the type of fault and not by the confidence of the students. The word confounder of the reviewer names the same role. The player goes from the rise back to a possible cause, so diagnosis fits. The player must connect a bug in the code with an edit and a fault of the prompt with a new prompt, which the setup does not state.",
+      "flags": []
+    },
+    {
+      "position": 95,
+      "questionKey": "BZwyDSdh3Ab5",
+      "sameConcept": true,
+      "reason": "Both objectives build a test set from the way beginners really ask for help. The reviewer only adds that these requests are short and vague, which is the expected knowledge. The player selects the content of a test set, so practical-application fits. The answers include a short precise request and two long ones, so the player must know the habit of beginners, and no study number is necessary.",
+      "flags": []
+    },
+    {
+      "position": 96,
+      "questionKey": "GoWHf+QuwP3c",
+      "sameConcept": true,
+      "reason": "Both objectives separate a diagnosis by the student from other content of a chat log. The author names repeated requests as the contrast, and the reviewer names activity, symptoms and a final result, which is a wider form of the same contrast. The player says which data supports a statement, so evidence-interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The teacher says that the students \"diagnosed many faults\", and only one answer, \"which line fails and for what reason\", describes a diagnosis in everyday language. The meaning of the word is enough.",
+          "suggestedFix": "Make one wrong answer look like a diagnosis, for example messages that name the failing line but repeat a reason that ChatGPT gave, so that the player must decide who did the diagnosis."
+        }
+      ]
+    },
+    {
+      "position": 97,
+      "questionKey": "uB78uVJdI0K+",
+      "sameConcept": true,
+      "reason": "Both objectives ask where the evidence for vibe coding stops: it covers prototypes, demos and interface work, and not a production data job. The author adds the trap of projects that sound critical, and the answers with a bank, a hospital and ambulances carry it. The player finds the limit of a body of evidence, so conceptual-understanding fits. The player needs the general pattern and no number, and the choice of a project depends on it.",
+      "flags": []
+    },
+    {
+      "position": 100,
+      "questionKey": "uSgZcYPVo8GE",
+      "sameConcept": true,
+      "reason": "Both objectives look for the fault that stays because the assistant leaves a step to a person. The author stresses the untrained developers who skip the step, and the reviewer stresses the content that depends on an image. These are two parts of one mechanism. The player says which fault \"still reaches the users\", so prediction fits.",
+      "flags": [
+        {
+          "kind": "reading",
+          "explanation": "The setup says that the assistant \"reads only code and no images\", and \"Product photos\" is the only answer about an image. A careful reader can join the two without the knowledge that developers skip manual steps.",
+          "suggestedFix": "Remove \"but it reads only code and no images\" from the setup, so that the player must know which fault needs a manual step.",
+          "rule": "QQ030"
+        },
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The three other faults are in the code, and the setup says that the assistant \"now writes accessible code\" and \"follows the instruction well\". Elimination leaves only the photos.",
+          "suggestedFix": "Replace one wrong answer with a fault that also seems to need a person but that the assistant can repair in the code, so that elimination is not enough."
+        }
+      ]
+    }
+  ]
+}

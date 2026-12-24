@@ -1,0 +1,100 @@
+{
+  "questionKey": "rAQqydasNdgx",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "40 professional developers of one company. The setup does not say that any of them vibe codes.",
+      "inEvidence": "Professionals who are drawn to vibe coding: \"What draws people to vibe coding differs by experience\".",
+      "standing": "wider",
+      "explanation": "The claim describes professionals who use vibe coding. The question applies it to a team whose use is unknown.",
+      "suggestedFix": "Say in the setup that the 40 developers told the manager that they vibe code."
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Work in a company, with no rule for AI tools and no commit message that names one.",
+      "inEvidence": "\"professionals use it most in work contexts\"",
+      "standing": "match",
+      "explanation": "The work context is the studied one. The commit messages and the missing rule are added details that do not remove the case from the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The 40 developers do vibe code at work.",
+      "inEvidence": "The context in which professionals use vibe coding most.",
+      "standing": "wider",
+      "explanation": "The claim gives where the use occurs, not how many professionals use it. The answer needs the share of professional developers who vibe code, and the claim does not give that fact.",
+      "suggestedFix": "Give the use as a fact of the scenario, so that the question asks only where the developers use it."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Professional use points to work and not to home or to learning.",
+      "inEvidence": "Professionals use it \"most in work contexts\", and novices come for learning.",
+      "standing": "match",
+      "explanation": "The answer prefers work over home and over learning, as the claim does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One survey is applied to one company.",
+      "inEvidence": "A 2026 survey and a grey literature review of 518 first-hand accounts.",
+      "standing": "match",
+      "explanation": "The setup names the survey as the source. The boundary gives no further limit that changes the choice between the options.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The most likely explanation is that \"The 40 vibe code at work\".",
+      "inEvidence": "Moderate grade, a statement about the main context of use.",
+      "standing": "wider",
+      "explanation": "The words \"most likely\" are careful, but the answer includes all 40 developers. The claim does not make use by a complete team likely.",
+      "suggestedFix": "Change the answer to \"Some of the 40 vibe code at work, but the messages omit it\"."
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"The same 2026 survey as `-02`, with a 2025 grey literature review of 518 first-hand accounts\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The messages do not name an AI tool because the developers omit it.",
+      "inEvidence": "The survey gives a context of use and no effect.",
+      "severity": "none",
+      "explanation": "The question does not turn an association of the survey into a cause. It explains a missing record in the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"The 40 vibe code at work\"",
+      "inEvidence": "A result about professionals as a group who use vibe coding.",
+      "severity": "material",
+      "explanation": "The correct answer gives the group result to every developer of one team, with no sign in the scenario that they vibe code. A manager who learns this would conclude that a team uses AI tools from a survey of other people.",
+      "suggestedFix": "Add to the setup that the 40 developers say that they vibe code, or change the answer to \"Some of the 40 vibe code at work, but the messages omit it\"."
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Professional developers used vibe coding \"most in work contexts\", and the question asks what is \"most likely\".",
+      "inEvidence": "\"professionals use it most in work contexts\"",
+      "severity": "none",
+      "explanation": "The frequency words are those of the claim. The problem with the 40 developers is given under `individual`.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No system fails a task.",
+      "inEvidence": "The claim has no benchmark result.",
+      "severity": "none",
+      "explanation": "The question explains commit messages and not a failure of a tool.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Professional developers and vibe coding with no named tool.",
+      "inEvidence": "Professionals and vibe coding in general.",
+      "severity": "none",
+      "explanation": "The finding already covers professionals and is not about one tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

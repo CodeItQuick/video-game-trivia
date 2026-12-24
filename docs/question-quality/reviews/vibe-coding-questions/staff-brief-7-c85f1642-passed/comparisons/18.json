@@ -1,0 +1,13 @@
+{
+  "questionKey": "nGquY66n1lxj",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives select a check of the described behavior because a build, a crash check and a static analysis miss wrong behavior. The player chooses one step to add for a stated goal, so practical application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup defines success as \"do what their description asks\", and the key repeats this idea with \"performs the described user actions and checks each result\", so a player can match the words.",
+      "suggestedFix": "Remove the word \"described\" from the key, for example \"A script that performs typical user actions and checks each result\", so that the player must know what each check can see."
+    }
+  ]
+}

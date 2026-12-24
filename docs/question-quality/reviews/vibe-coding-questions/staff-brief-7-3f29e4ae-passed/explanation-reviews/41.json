@@ -1,0 +1,15 @@
+{
+  "explanationKey": "BdLKiEb694Sc",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Only a task on which the newer model fails at first shows what the students do with wrong AI code\" is the marked exercise.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The newer model, the few messages, the line explanations, the two-message limit and the work without a model all appear in the question.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that correct code at once means that \"the students meet no fault to find\", so a test of diagnosis needs a task with wrong code.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the written explanation of each line, it says \"An explanation of correct code tests how they read it\". The player sees that this is not fault finding.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study part ends with \"did not diagnose the fault\". The text then moves to \"This year, the newer model\", which is plainly reasoning about the scenario.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the years, the beginners and the type of task, \"tasks that the AI did not solve directly\". The group sizes do not change which exercise tests the statement.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns that \"few messages then say nothing about diagnosis\" and that a test of this skill needs AI code with a fault.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the newer model \"solves the same task at the first request\" and that few messages follow.", "suggestedFix": "" }
+  ]
+}

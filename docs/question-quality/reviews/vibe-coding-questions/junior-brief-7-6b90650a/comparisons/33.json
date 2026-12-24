@@ -1,0 +1,9 @@
+{
+  "questionKey": "HOvwNRFZpkD7",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives use the popularity of a framework and its number of conventions to judge which one suits generated code. The reviewer says \"choose\" and the author says \"predict\", but the player does the same comparison.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The setup defines a convention as behavior that comes from names or file locations, and then says that \"most failed tests were about behavior that no line of the code showed\". That gives \"few conventions\". A general guess that a popular thing is safer than a \"little-known one\" gives the other half.", "suggestedFix": "Delete the last sentence of the setup, so that the player must know that hidden behavior is a problem for a model." }
+  ]
+}

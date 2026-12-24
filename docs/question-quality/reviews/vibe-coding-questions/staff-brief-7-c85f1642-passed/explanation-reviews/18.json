@@ -1,0 +1,15 @@
+{
+  "explanationKey": "ZG1ghcC8DSdp",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A script that performs the actions and checks the results sees if each app does its job\" supports the marked step.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "\"Here only three apps fail the build\" follows from the displayed 97 of 100, and 45 follows from the 48 failing apps. The OpenHarmony and Android numbers are given as benchmark results.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that most failing apps build without errors and do not do their job, so the step must check the behavior itself.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The comparison of screen texts also uses the description, so it attracts a player. \"A screen can show the correct texts while its buttons do nothing useful\" shows its gap.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Each benchmark sentence reports only build and completion rates. The comparison of the four steps comes later as reasoning, and no sentence says that a benchmark compared such steps.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "Each number has its year and its platform, and the 2025 number has its 12 models and 101 apps. The gap from agent design does not affect which step finds the failures.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns that a successful build is no proof that a generated app works, and that a script of the described actions is the check to add.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the counts of 97, 52 and 48 and says that failure means that an app does not do what its description asks. The explanation only calculates with them.", "suggestedFix": "" }
+  ]
+}

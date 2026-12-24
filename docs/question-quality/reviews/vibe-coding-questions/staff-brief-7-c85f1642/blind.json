@@ -1,0 +1,415 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798128080612",
+  "questions": [
+    {
+      "position": 5,
+      "questionKey": "j/uN/ivHn7++",
+      "setup": "A founder made an order app with an AI app builder. The screens look finished, but orders disappear when two people save at the same time. She wants to generate the app again with another builder, from the same description. No developer will check it. A 2026 study scored both builders and four others.",
+      "question": "What do you expect from the second AI app builder?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It probably has such faults too, because the same description leads to the same code"
+        },
+        {
+          "label": "B",
+          "text": "It probably has such faults too, because no scored builder did well behind the screens"
+        },
+        {
+          "label": "C",
+          "text": "It probably removes such faults, because a second build avoids the earlier errors"
+        },
+        {
+          "label": "D",
+          "text": "It probably removes such faults, because lost orders point to one weaker builder"
+        }
+      ]
+    },
+    {
+      "position": 7,
+      "questionKey": "cyjMqxQYcHnH",
+      "setup": "An AI tool writes sales analyses with code and a plain summary. Sales staff who cannot program approve them. A warning says that the tool often errs. In a test, the staff approved most analyses with serious flaws. In one typical case, they requested five regions, and the summary listed four.",
+      "question": "Which explanation of the approvals does this typical case speak against?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The staff trust the tool in spite of the warning"
+        },
+        {
+          "label": "B",
+          "text": "The staff lack the programming knowledge to see the flaws"
+        },
+        {
+          "label": "C",
+          "text": "The staff look at the final numbers and skip the rest"
+        },
+        {
+          "label": "D",
+          "text": "The staff got no instruction to compare the summary with their request"
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "bON/nV0TVY27",
+      "setup": "It is early 2026. A team proposes to vibe code an order system: people describe it to an AI model and accept the code with little review. The proposal lists four tasks for the AI model. It says that published studies of vibe coding support each one.",
+      "question": "For which of the four tasks do you request other evidence, because the published studies cover it least?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Change the order rules in the live system after a year of use"
+        },
+        {
+          "label": "B",
+          "text": "Redesign the order page after the comments of the first test users"
+        },
+        {
+          "label": "C",
+          "text": "Turn a hand drawing of the order page into a working page"
+        },
+        {
+          "label": "D",
+          "text": "Turn the written idea into a first version that customers can try"
+        }
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "GjZgABecevPb",
+      "setup": "Your team vibe codes web pages in many rounds. Each page must match a picture. In each round, a person writes the next instruction, a coding model changes the page, and an AI model scores it. An AI model will now write the instructions. It sees the same picture and scores as the person.",
+      "question": "How closely do the final pages most likely match their pictures after this change?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "As closely as today, because the scores still show each bad round"
+        },
+        {
+          "label": "B",
+          "text": "More closely, because an AI model writes instructions that a model easily follows"
+        },
+        {
+          "label": "C",
+          "text": "More closely, because an AI model uses scores more consistently than people"
+        },
+        {
+          "label": "D",
+          "text": "Less closely, because the direction of the work no longer comes from a person"
+        }
+      ]
+    },
+    {
+      "position": 13,
+      "questionKey": "LvRyxdJ+0r4w",
+      "setup": "In a 2026 study, 100 students built software through prompts to an AI model. Their performance had a correlation of .39 with their computer science results and .29 with their writing results. A colleague concludes: \"For such students, a computer science course improves this performance more than a writing course.\"",
+      "question": "Which additional result tests what your colleague concludes about the two courses?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The performance of similar students who choose one of the courses themselves"
+        },
+        {
+          "label": "B",
+          "text": "The performance of similar students who get one of the courses by lot"
+        },
+        {
+          "label": "C",
+          "text": "The correlation between computer science results and writing results in this group"
+        },
+        {
+          "label": "D",
+          "text": "The same two correlations in a much larger group of similar students"
+        }
+      ]
+    },
+    {
+      "position": 14,
+      "questionKey": "AJKVyUKvv79M",
+      "setup": "A survey asks 500 developers: \"Do you vibe code?\" It does not define the term. Three hundred developers say yes. The security lead writes: \"These 300 developers never look at their generated code.\"",
+      "question": "What else do you need to know about the 300 developers to judge this sentence?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Their tools, because editors show the code and app builders hide it"
+        },
+        {
+          "label": "B",
+          "text": "Their experience, because beginners skip the code and experts read it"
+        },
+        {
+          "label": "C",
+          "text": "Nothing, because vibe coding means work without a look at the code"
+        },
+        {
+          "label": "D",
+          "text": "Their habits, because vibe coding also includes people who read the code"
+        }
+      ]
+    },
+    {
+      "position": 16,
+      "questionKey": "wTaeLSskmsNC",
+      "setup": "AI agent A built 19 of the 22 programs in set 1 from published standards. AI agent B rebuilt 56 percent of the programs in set 2, and it saw only how they behave. Strict tests scored both agents. A colleague says: \"A written standard gives an agent more success than the behavior alone.\"",
+      "question": "Which new trial tests what your colleague says about the written standard?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "One agent builds set 1 from standards, and set 1 from behavior"
+        },
+        {
+          "label": "B",
+          "text": "One agent builds set 1 from standards, and set 2 from behavior"
+        },
+        {
+          "label": "C",
+          "text": "Agent A builds a new set of programs, also from published standards"
+        },
+        {
+          "label": "D",
+          "text": "Agent B builds set 1 from published standards, as agent A did"
+        }
+      ]
+    },
+    {
+      "position": 17,
+      "questionKey": "QvEAO8cgB4lJ",
+      "setup": "AI model A leads a public benchmark of general coding tasks. Twelve teams compare A with the same nine rivals. Each team uses tasks from its own specialized framework, and careful tests score them. Model A leads in five teams. Four other models share the first places in the other seven teams.",
+      "question": "Which conclusion goes further than the results of the twelve teams?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A lost comparison is a normal result for the leader in general coding"
+        },
+        {
+          "label": "B",
+          "text": "A team with a thirteenth framework needs its own comparison of the models"
+        },
+        {
+          "label": "C",
+          "text": "The best model for one framework is often second or lower in another"
+        },
+        {
+          "label": "D",
+          "text": "The public benchmark puts the models in a wrong order for general coding"
+        }
+      ]
+    },
+    {
+      "position": 18,
+      "questionKey": "nGquY66n1lxj",
+      "setup": "An AI model wrote 100 mobile apps from descriptions. Of these apps, 97 build without errors, and 52 do what their description asks. You can add one automatic step after the build, to find the 48 apps that fail.",
+      "question": "Which step can detect the failure in the largest number of these 48 apps?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A script that performs the described user actions and checks each result"
+        },
+        {
+          "label": "B",
+          "text": "A script that starts each app on a test phone and records crashes"
+        },
+        {
+          "label": "C",
+          "text": "A static analysis that looks for type faults and null values in the code"
+        },
+        {
+          "label": "D",
+          "text": "A script that opens each screen and compares its texts with the description"
+        }
+      ]
+    },
+    {
+      "position": 20,
+      "questionKey": "3TL8kkmsMvwE",
+      "setup": "Two similar groups of sales staff without SQL knowledge looked for errors in the same generated database queries. The first group saw the SQL text and the result, and it found about half of the errors. The second group also saw each query as steps in everyday words, and it was able to open and change each step. It found most of the errors. A colleague says: \"The everyday words explain the gain. Steps as fixed text are cheaper, and our sales staff will find just as many errors.\"",
+      "question": "Which added group in the same test checks this claim of the colleague?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Similar staff who use the screen of the second group for new queries"
+        },
+        {
+          "label": "B",
+          "text": "Database experts who use the screen of the second group"
+        },
+        {
+          "label": "C",
+          "text": "Similar staff who read the steps and cannot open or change them"
+        },
+        {
+          "label": "D",
+          "text": "Similar staff who edit the SQL text and see no steps"
+        }
+      ]
+    },
+    {
+      "position": 34,
+      "questionKey": "E5YHAR/7QvPH",
+      "setup": "An AI model writes mobile apps from descriptions. Almost every app builds, but only about half of the apps complete the described task. A colleague changes the process. The model now writes five separate versions of each app, and users get the first version that builds. Nobody opens an app before the users do.",
+      "question": "What does the new process with five versions change for the users?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "More apps complete the task, because the model gets five chances"
+        },
+        {
+          "label": "B",
+          "text": "More apps complete the task, because the build removes faulty versions"
+        },
+        {
+          "label": "C",
+          "text": "Fewer apps complete the task, because the first version is the weakest"
+        },
+        {
+          "label": "D",
+          "text": "About as many apps complete the task, because faulty versions also build"
+        }
+      ]
+    },
+    {
+      "position": 36,
+      "questionKey": "Ms60EbFKflDI",
+      "setup": "In your process, the author of a change checks its behavior. A reviewer then reads the change, but judges only its design. No other check exists. The authors now write most changes in an AI chat inside the editor. The rules of the process stay the same.",
+      "question": "Which gap can the use of the AI chat open in this process?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The reviewer judges the design too late, because the AI works fast"
+        },
+        {
+          "label": "B",
+          "text": "No person checks the behavior, because the author lets the AI confirm it"
+        },
+        {
+          "label": "C",
+          "text": "No person judges the design, because the author lets the AI select it"
+        },
+        {
+          "label": "D",
+          "text": "The author checks the behavior too late, because the AI writes first"
+        }
+      ]
+    },
+    {
+      "position": 37,
+      "questionKey": "xOKRUPDICKP0",
+      "setup": "AI models wrote scripts for a physics simulator. Across all tasks, its parser accepted about nine of ten. For the most complex task, an expert examined all 80 scripts, and one had fully correct science. Your lab wants correct scripts for this task. A colleague proposes a loop that returns parser errors to the model until the parser accepts.",
+      "question": "How do you judge this loop for the goal of the lab?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It falls short, because the model repeats its parser errors in each attempt"
+        },
+        {
+          "label": "B",
+          "text": "It fits, because each new attempt also corrects some of the science"
+        },
+        {
+          "label": "C",
+          "text": "It fits, because parser errors show which scripts have wrong science"
+        },
+        {
+          "label": "D",
+          "text": "It falls short, because scripts with wrong science can pass the parser"
+        }
+      ]
+    },
+    {
+      "position": 38,
+      "questionKey": "qGQwlMMmG6m3",
+      "setup": "A small, cheap AI model wrote 100 different scripts. Each script exports customer data for one report. Nobody read or repaired the scripts. In the first run with real data, 15 scripts stopped with an error, and 85 finished without a message. Nobody opened the exports yet.",
+      "question": "What do you expect about the faults in the 85 scripts that finished?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "They concern speed and style, because the logic already produced exports"
+        },
+        {
+          "label": "B",
+          "text": "They wait in rare cases, because the normal customer data already ran"
+        },
+        {
+          "label": "C",
+          "text": "They are already in many exports, because wrong data stops no script"
+        },
+        {
+          "label": "D",
+          "text": "They appear as errors in later runs, because faulty logic stops a script"
+        }
+      ]
+    },
+    {
+      "position": 39,
+      "questionKey": "dxSQrXEE15TQ",
+      "setup": "Beginner programmers read functions from an AI model and approve or reject them. The model rarely makes a fault in such functions. In one month, the beginners approved 97 of 100 functions. Your manager says: \"The beginners understand the code that they approve.\"",
+      "question": "Which test checks the statement of your manager about the beginners?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Count the faults that users find later in the approved functions"
+        },
+        {
+          "label": "B",
+          "text": "Let the beginners rate how well they understood each approved function"
+        },
+        {
+          "label": "C",
+          "text": "Let a second group of beginners review the functions, and compare the approvals"
+        },
+        {
+          "label": "D",
+          "text": "Let the beginners write what each function does, and check their answers"
+        }
+      ]
+    },
+    {
+      "position": 40,
+      "questionKey": "/ufDvv6HBSeM",
+      "setup": "An AI model explained errors to students of a first programming course in its normal style and in an expert style. The expert style copies expert explanations. All explanations were correct. Each student used both styles, in random order and on random bugs. Repairs were faster with the expert style. Afterwards, most students said that they preferred the normal style.",
+      "question": "Which conclusion goes further than this trial of two styles?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The preference of the students did not identify the faster style"
+        },
+        {
+          "label": "B",
+          "text": "The students believed that the normal style made their repairs faster"
+        },
+        {
+          "label": "C",
+          "text": "The style of the explanations affected how fast the students repaired bugs"
+        },
+        {
+          "label": "D",
+          "text": "Correct content alone did not decide how fast the students repaired bugs"
+        }
+      ]
+    },
+    {
+      "position": 44,
+      "questionKey": "eiPFAXbF+BJR",
+      "setup": "A product team vibe codes a new app with 12 screens. The app must use the existing sign-in, order data and deployment pipeline of the company. The release is in eight weeks. After week one, the manager wants to see a first result.",
+      "question": "Which result of week one tests the part of the work that is most likely to delay the release?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "All 12 screens with sample data, after a test with users"
+        },
+        {
+          "label": "B",
+          "text": "The most complex screen with sample data, in all its states"
+        },
+        {
+          "label": "C",
+          "text": "One simple screen with real order data, deployed through the pipeline"
+        },
+        {
+          "label": "D",
+          "text": "A reviewed document that describes each call to the company systems"
+        }
+      ]
+    }
+  ]
+}

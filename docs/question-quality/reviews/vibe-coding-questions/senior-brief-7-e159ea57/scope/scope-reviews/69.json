@@ -1,0 +1,97 @@
+{
+  "questionKey": "PFll3osvzgY5",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The leading AI agent of 2025 that builds a shop website",
+      "inEvidence": "\"The leading 2025 pairings\" of agent and model that build websites",
+      "standing": "match",
+      "explanation": "The year and the rank of the agent agree with the claim. A shop is one example of a website.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A build from scratch, from a description, in one run",
+      "inEvidence": "\"Building a working website from scratch\", and project tasks solved \"first time\"",
+      "standing": "match",
+      "explanation": "The setup excludes later corrections by a person, which keeps the case close to the benchmark situation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The result of functional tests on the site",
+      "inEvidence": "The share of functional test cases that passed",
+      "standing": "match",
+      "explanation": "The setup names \"functional tests\", and the second site gets the same tests.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Most tests fail, also for the leading agent",
+      "inEvidence": "The best pairing passed 27.8 percent, so about 72 percent failed",
+      "standing": "match",
+      "explanation": "The best score is far below half, which supports \"most tests fail\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"It is 2025\"",
+      "inEvidence": "Both benchmarks are from 2025, and another entry holds the 2026 rates",
+      "standing": "match",
+      "explanation": "The date is the limit that matters most, and the setup opens with it. The word \"still\" in the answer also ties the result to that time.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which result do you expect\"",
+      "inEvidence": "Moderate grade, two benchmarks with similar low rates",
+      "standing": "match",
+      "explanation": "A pass rate near a quarter makes a majority of failures the best forecast for one more site.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "\"WebGen-Bench with Bolt.diy on DeepSeek-R1, and Web-Bench with 50 projects of 20 tasks each\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "\"Because a whole website is still too hard for the leading agent\"",
+      "inEvidence": "The leading pairing failed most functional tests of websites from scratch",
+      "severity": "none",
+      "explanation": "The reason restates the low score as difficulty. It names no separate factor, such as the model or the prompt, that the benchmarks did not isolate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The second site of one colleague",
+      "inEvidence": "Pass rates across a set of tasks",
+      "severity": "none",
+      "explanation": "The player predicts one case from the rate, and the question asks for that prediction only.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Most tests fail",
+      "inEvidence": "27.8 percent passed for the best pairing",
+      "severity": "none",
+      "explanation": "\"Most\" admits that some tests pass, and \"expect\" admits another result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "A forecast for a site that is not tested yet",
+      "inEvidence": "Low rates across many websites",
+      "severity": "none",
+      "explanation": "The reason supports a forecast from the general difficulty of the task. It does not pick out a specific fault as the source of a known failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"The leading agent\" of 2025",
+      "inEvidence": "The best pairing in one benchmark, and Claude 3.7 Sonnet in another",
+      "severity": "none",
+      "explanation": "The claim itself speaks of the \"leading 2025 pairings\", and the question does not extend the rate to later agents.",
+      "suggestedFix": ""
+    }
+  ]
+}

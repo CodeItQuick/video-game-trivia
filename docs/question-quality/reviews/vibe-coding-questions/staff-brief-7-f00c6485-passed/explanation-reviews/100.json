@@ -1,0 +1,15 @@
+{
+  "explanationKey": "YV/ZP5Ni77ll",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Screens with Jetpack Compose were more accessible than screens with other layout methods\" supports the choice of Compose, in the same direction as the finding. The note that Compose screens \"still had faults\" does not weaken a comparative answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The text discusses Compose, the older layout methods, training examples and the words of the prompt, and each one is in the displayed setup or answers. The 702 issues and the three tools are presented as facts of the paper, not of the scenario. No answer is named by letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the measured basis for the answer: a count of 702 issues across four studies in which Compose screens came out more accessible, \"so the layout method matters\". That is evidence for the choice and not only a repetition of it.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked XML because of training examples reads \"Even if the models saw more examples of the older methods, the screens with these methods were less accessible\". This accepts the premise and shows that the conclusion does not follow. The setup identifies XML as the older method, so the link is clear.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The findings are attributed to \"A 2026 paper\", and the conclusions are marked with \"so the layout method matters\", \"are no replacement for this choice, because\" and \"so scan and correct them too\". The comparison and \"often added problems\" keep the strength of the evidence. \"The paper did not count training examples\" is not in the evidence text, but it limits the claim and does not enlarge it.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It states one 2026 paper, four studies, the tools \"ChatGPT, Sabiá and GitHub Copilot\" and \"seven types of mobile screens\". It also gives the result about explicit accessibility requests. These are all the limits in the boundary that matter to the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to treat the layout method as a decision that affects accessibility, not to rely on the prompt in its place, and to \"scan and correct\" the Compose screens too.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the new Android app, the generated screens, the two toolkits, the equal team knowledge and the goal of an accessible first version. The explanation adds only research findings and advice, and no new fact about this team or app.", "suggestedFix": "" }
+  ]
+}

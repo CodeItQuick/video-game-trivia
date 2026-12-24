@@ -1,0 +1,100 @@
+{
+  "questionKey": "OvQu83dbQ+Pg",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "After a long chat you start fresh, and the agent sees only the repository. Which knowledge is not recoverable from code and tests?",
+  "inferredObjective": "The player knows that code keeps the current decisions, and that rejected ideas live only in the chat unless someone writes them down.",
+  "givenInformation": [
+    "Half of the app came from one long chat.",
+    "The repository holds current code and tests, and no notes.",
+    "The new session can read the repository."
+  ],
+  "explanationOnly": [
+    "The reason for the new session is to refresh the context."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A design that was discussed and dropped left no code, so only the old chat holds it. The other three are visible in the current code.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The new session does not get the old chat or a memory of it.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The dropped search design was never in the code.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The knowledge in B is the history of the two changes and not the rule itself.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The answer names the rule, and the setup says that the repository holds the current code."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "No note states the error format as a convention, so an agent that reads one file can miss it.",
+      "assumptions": [
+        "The agent does not look at other pages."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "All the pages use the format, so any page in the repository shows it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A rule that changed two times has a history and reasons that the code does not explain.",
+      "assumptions": [
+        "The needed knowledge is the reason for the changes."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The current rule is in the code and probably in the tests. Only its history is lost.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The agent can fall back on the more common library if nobody tells it about the switch.",
+      "assumptions": [
+        "The agent ignores the dependency list and the imports."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The dependency list and the imports name the library in use.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A rejected idea leaves no trace in the code, so the new session can propose the same design again.",
+      "assumptions": [
+        "Nobody recorded the decision."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The setup says that there are no notes, and the design was dropped, so the repository cannot show it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "Whether the repository holds a trace of the knowledge",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

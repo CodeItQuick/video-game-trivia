@@ -1,0 +1,13 @@
+{
+  "questionKey": "mFKzq0QnC471",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that qualitative studies show which habits exist, and not their share, their owners or their effects. The setup shows the methods and the result, and the player says what they support, so evidence interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. \"A set of habits to ask the developers about\" is the one modest answer beside an estimate, a ranking and a profile, and the setup says that the studies \"describe\" builders. A cautious player picks it without knowledge of study methods.",
+      "suggestedFix": "Give the answers equal strength, for example with a second modest answer that these sources also cannot support."
+    }
+  ]
+}

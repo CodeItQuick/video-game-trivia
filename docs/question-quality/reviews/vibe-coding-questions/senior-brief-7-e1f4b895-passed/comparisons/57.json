@@ -1,0 +1,13 @@
+{
+  "questionKey": "9mi9FYohx+f0",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that query explanations remove no errors when no person checks them. The setup gives a change and the question asks for its result, so prediction fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says that staff \"catch\" the wrong queries and that \"nobody reads\" the night reports, so plain logic gives \"the steps help a reader to find errors\".",
+      "suggestedFix": "Describe the night run without the words \"that nobody reads before they are sent\", for example as reports that go to customers by a timer, so that the player must notice the missing reader."
+    }
+  ]
+}

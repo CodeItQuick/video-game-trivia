@@ -1,0 +1,107 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 56,
+      "questionKey": "UHJ49mnxorP/",
+      "setup": "A survey asked researchers how they check code that an AI tool writes. Most of them only run it, and few write automated tests. Authors who trust the tool and their own skill more are also more sure of their check. How sure they are has no link with the way they check.",
+      "question": "Which conclusion of a colleague goes further than these survey results?",
+      "correctAnswer": "Authors who trust the tool more choose weaker ways to check",
+      "wrongAnswers": [
+        "Authors who only run the code can feel sure of their check",
+        "Authors with automated tests are about as sure as the other authors",
+        "Authors who feel very sure did not always check in a strong way"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-53",
+          "claim": "People who code with AI mostly check its output by running it: automated tests and review by another person are rare, and confidence in the check tracks confidence in the tool and in oneself, not the strategy used",
+          "grade": "moderate",
+          "boundary": "527 accounts from a 2025 survey of researchers who write code, with a 2025 grey literature review of skipped testing. Tools of 2025, models not named"
+        }
+      ]
+    },
+    {
+      "position": 58,
+      "questionKey": "l+QkBHwdMi+z",
+      "setup": "A class of beginners repaired 20 short programs with compiler errors in 60 minutes. These beginners could usually say what was wrong, and most of their time went to the choice of a change. A second class at the same level now gets the same programs. In place of each compiler message, it sees a correct explanation by GPT-4 in plain words. The explanation says what the error means, and it suggests no change.",
+      "question": "How much time do you plan for the repairs of the second class, compared with the first?",
+      "correctAnswer": "The same time, because a clearer error still leaves the repair to find",
+      "wrongAnswers": [
+        "Less time, because plain words show the cause of an error sooner",
+        "More time, because the explanations are longer than the compiler messages",
+        "Less time, because the beginners need fewer attempts for each repair"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-27",
+          "claim": "An LLM's plain-language explanation of an error makes novices feel the error is clearer without making them fix it faster: GPT-4 explanations beat compiler messages in 1 of 6 tasks",
+          "grade": "moderate",
+          "boundary": "A 2024 within-subjects study of 106 students with GPT-4, and a 2026 crowdsourced study of 103 participants in which perceived gains did not reach objective debugging performance"
+        }
+      ]
+    },
+    {
+      "position": 73,
+      "questionKey": "TZIeCM12nDAE",
+      "setup": "AI agents built four projects from full requirements. For each project, a test then called each function, rule and page one time with a small set of data. All four projects passed. Nobody has read the code yet.",
+      "question": "For which project does this test say the least about how it will work in daily use?",
+      "correctAnswer": "A seat booking service for 30 theaters",
+      "wrongAnswers": [
+        "A loan calculator with 30 separate fee rules",
+        "A report page with 30 charts from one fixed file",
+        "A tax form with 30 separate input checks"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-37",
+          "claim": "Generated projects pass basic functionality and fail on system design, the data layer and resource management",
+          "grade": "moderate",
+          "boundary": "ProjDevBench with six agents in 2026, and the 2026 backend constraint study naming data-layer defects the leading root cause"
+        }
+      ]
+    },
+    {
+      "position": 80,
+      "questionKey": "uquGxxShowHg",
+      "setup": "It is early 2026. Your company vibe codes an order system: people describe it to an AI model and accept the code with little review. Published studies of vibe coding guide your plan where they exist. You can pay for one measurement of your own.",
+      "question": "Which measurement covers a question that the published studies mostly leave open?",
+      "correctAnswer": "The hours for each change in the second year",
+      "wrongAnswers": [
+        "The hours from the first prompt to a working prototype",
+        "The hours to build each screen from a finished design",
+        "The hours to try three versions of one screen"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-09",
+          "claim": "The evidence for vibe coding is strongest for prototypes and user-interface work and weakest for production, data-intensive and safety-critical use, where maintainability evidence remains limited",
+          "grade": "moderate",
+          "boundary": "A multivocal review of 28 peer-reviewed and 19 grey sources to October 2025, and a 2026 mixed-methods study of 85 surveyed users and 39 interviews. Describes where evidence exists, not a measured failure rate"
+        }
+      ]
+    },
+    {
+      "position": 91,
+      "questionKey": "B6ArzFpLN0De",
+      "setup": "Two similar groups of sales staff without SQL knowledge looked for errors in generated database queries. The first group saw the SQL text and the result, and it found about half of the errors. The second group also saw each query as steps in everyday words, and it found most of them. Your manager says: \"The second group has learned to check queries. Next month it can work without the steps.\"",
+      "question": "Which missing result does your manager need to support this plan?",
+      "correctAnswer": "The share of errors that the second group finds with SQL text and result",
+      "wrongAnswers": [
+        "The share of errors that database experts find with the steps",
+        "The share of errors that the first group finds when it also gets the steps",
+        "The share of errors that the second group finds with the steps after more practice"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-101",
+          "claim": "How a generated database query is shown decides how many errors non-experts catch: with interactive step-by-step explanations, accuracy rose from 48 to 85 percent, against 56 and 67 percent for two earlier correction methods, with no significant gap by expertise",
+          "grade": "moderate",
+          "boundary": "SQLucid, a 2024 user study with text-to-SQL models of that year. A 2024 study of 26 participants that found existing error-handling mechanisms of limited help, and a 2023 study of 24 participants with editable step explanations. Research prototypes. `-71` holds data analysis, and `-75` holds checks on concrete inputs"
+        }
+      ]
+    }
+  ]
+}

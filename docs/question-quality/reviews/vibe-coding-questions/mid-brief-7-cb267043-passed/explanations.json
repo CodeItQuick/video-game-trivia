@@ -1,0 +1,402 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "jiePAY6rqS5q",
+      "explanationKey": "Z5oZ62xEWPrY",
+      "setup": "One of the strongest AI models of 2026 built a booking app from your specification in one run. The specification has 20 user workflows, such as a booking or a refund. You tested two workflows, and both work. The launch is in two weeks.",
+      "question": "For which state of the other 18 workflows do you plan the two weeks?",
+      "correctAnswer": "Several of them fail in normal use, and they need repairs",
+      "wrongAnswers": {
+        "a": "They work in normal use, and some fail with rare input",
+        "b": "They work in normal use, and some screens need a better layout",
+        "e": "Nearly all of them fail, and the app needs a new build"
+      },
+      "explanation": "Four 2026 benchmarks found that a whole app from a specification is still unreliable. The best of 16 models passed 61.8 percent of the hidden user workflows. In another benchmark, Claude Opus 4.6 built a fully correct app at the first try in 46 percent of the tasks. So two workflows that work do not show that the other 18 work, and a plan for rare input or layout alone is too hopeful. A strong model also gets many workflows right, so a plan for a new build is too dark. Reserve time to test each workflow and to repair several of them.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-13",
+          "claim": "Building a whole working application from a specification remains unreliable for frontier models: the best of 16 reached 61.8 percent of held-out workflows, Claude Opus 4.6 built a fully correct app first time in 46 percent of tasks, and project-level acceptance ran from 27.38 to 55 percent",
+          "grade": "strong",
+          "boundary": "Four independent 2026 benchmarks: Vibe Code Bench with 16 frontier models, ViBench with Opus 4.6 and GPT-5.2 leading, ProjDevBench with six agents, and RepoZero"
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "questionKey": "ViLkym6APWLL",
+      "explanationKey": "vqm03dZnewdq",
+      "setup": "An AI model has a high score in a benchmark for new features. Each benchmark task starts from a tested app that the benchmark supplies. Your team wants the model to build an app from zero and then to add a feature each month.",
+      "question": "How well does the benchmark score describe the monthly features of your app?",
+      "correctAnswer": "It is probably too high, because errors in its own code add up",
+      "wrongAnswers": {
+        "a": "It is probably too low, because the model knows its own code",
+        "b": "It is probably about right, because the type of work is equal",
+        "e": "It is probably too low, because a new app has less code to break"
+      },
+      "explanation": "The benchmark gives the model a tested base, and your app gives it a base that the model generated. ViBench, a 2026 benchmark, let nine models extend apps that they had generated themselves. Seven of the nine did worse, and complete failures rose sharply, because errors compound. It seems natural that a model works best in its own code, but this result points the other way. The type of work is equal, but the base is not. A new app is small, but an error in it can still break the features that use it. Two models did not get worse, so test your own model.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-15",
+          "claim": "Errors compound when a model extends code it generated itself: seven of nine models degraded in the Vibe-on-Vibe setting, with complete failure rates rising sharply",
+          "grade": "moderate",
+          "boundary": "ViBench, nine models including Claude Opus 4.6 and GPT-5.2, 105 artifacts, 2026"
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "2GjS7A953l2g",
+      "explanationKey": "yifj/H/sN94s",
+      "setup": "Two new AI models each built whole web apps. In the logs, model A often runs and tests its app during a build. Model B seldom does. Nobody checked the apps yet. You want the model whose apps are more likely to work.",
+      "question": "Which of the two models do you try first, and for which reason?",
+      "correctAnswer": "Model A, because more tests in the build go with more working apps",
+      "wrongAnswers": {
+        "a": "Model B, because frequent tests are a sign of weak code",
+        "b": "Either model, because a model repeats its mistakes in its own tests",
+        "e": "Model A, because an app that passes its own tests meets the specification"
+      },
+      "explanation": "Vibe Code Bench compared 16 frontier models in 2026. The models that tested their own work more during the build also had more apps that worked, with a correlation of 0.72. So the habit is a useful sign, and not a sign of weak code. A model can repeat a mistake in its own test, but the link exists in spite of that. The sign is not a proof. An app can pass the tests of its model and still miss the specification. The result is a link and shows no cause, so test the apps of model A yourself.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-14",
+          "claim": "Self-testing during generation predicts whether a generated application works, with a Pearson correlation of 0.72 against end-to-end accuracy",
+          "grade": "moderate",
+          "boundary": "Vibe Code Bench, 16 frontier models of 2026. Correlational. RepoZero independently names self-verification through generated tests as the critical direction"
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "7DPf08iIzJ0T",
+      "explanationKey": "+9Tyd6CwSG+R",
+      "setup": "An AI tool writes code that analyzes sales data. Sales staff who cannot program check each analysis, after a warning that the AI often errs. No serious flaw must reach the management. A colleague says: \"Let a developer check only the code. The staff find the other flaws.\"",
+      "question": "How do you answer the proposal of your colleague about the two checks?",
+      "correctAnswer": "Disagree, because the staff can miss serious flaws outside the code too",
+      "wrongAnswers": {
+        "a": "Agree, because the staff know the sales business better than a developer",
+        "b": "Agree, because the staff look for flaws carefully after the warning",
+        "e": "Disagree, because the staff can reject correct analyses after the warning"
+      },
+      "explanation": "In a 2025 study, marketing and sales professionals checked AI-generated analyses after a warning that the AI errs. They still missed critical flaws, and many of these flaws needed no technical knowledge. So knowledge of the business and a warning do not make the staff a safe check for the flaws outside the code. A rejected correct analysis costs time, but it brings no flaw to the management. Give the flaws outside the code a second check too, such as a comparison with a known result.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-21",
+          "claim": "People who cannot program cannot reliably verify AI-generated code: business users warned that the AI errs still missed critical flaws, many needing no technical knowledge, and step-by-step reformatting helped only partly",
+          "grade": "moderate",
+          "boundary": "A 2025 survey study of marketing and sales professionals, with consistent results for beginners judging generated code and editing prompts in 2024 and 2025"
+        }
+      ]
+    },
+    {
+      "position": 7,
+      "questionKey": "mgpsw6Eghx6G",
+      "explanationKey": "ZyV4E7NmH0TF",
+      "setup": "You and an AI model improve a generated web page in ten rounds. The page must match a picture that you both have. Each round has two jobs: write the next instruction, and score the new page. The score only decides if the new page replaces the old one. You have time for one job in each round.",
+      "question": "How do you divide the two jobs to get the closest match to the picture?",
+      "correctAnswer": "You write each instruction, and the AI scores each page",
+      "wrongAnswers": {
+        "a": "The AI writes each instruction, and you score each page",
+        "b": "You and the AI exchange the two jobs after each round",
+        "e": "You write the first instruction, and the AI writes the others"
+      },
+      "explanation": "In 20 experiments with 737 participants in 2026, groups did better when people gave the instructions. Instructions from an AI often led to a collapse of the performance. The best mixed groups had people who instructed and an AI that evaluated. It seems natural to keep the judgment and to let the AI write the prompts, but that gives away the job where people helped most. An exchange gives the AI half of the instructions, and a start by you gives it nine of ten. These results are from one set of experiments, so compare the divisions with your own model.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-29",
+          "claim": "Human-led instruction beats AI-led instruction in vibe coding: AI-provided instructions often collapsed performance, and hybrids did best when humans gave the instructions and the AI evaluated",
+          "grade": "moderate",
+          "boundary": "20 experiments with 737 participants, 2026. Models not named in the abstract"
+        }
+      ]
+    },
+    {
+      "position": 12,
+      "questionKey": "0EM1Ak5T9T//",
+      "explanationKey": "qHmMPwB9vH2+",
+      "setup": "Four senior students build the same app, each with an AI coding assistant. After one hour, the teacher can help one student. The teacher looks for the way of work that is typical of students who struggle with such an assistant.",
+      "question": "Which student does the teacher help first?",
+      "correctAnswer": "The student who asks the assistant for a fix right after each error",
+      "wrongAnswers": {
+        "a": "The student who asks the assistant to explain code that already works",
+        "b": "The student who writes notes for twenty minutes before the first prompt",
+        "e": "The student who stops after a good result and changes the plan"
+      },
+      "explanation": "Studies of students with AI coding assistants, one of them with 21 novices and tools of 2023, found that the struggling students used the assistant reactively, to get answers. A request for a fix right after each error is this pattern, although it looks fast. Among 50 senior students in 2025, those with high resilience planned significantly more and worked in a reflective cycle. So notes before the first prompt and a changed plan are typical of students who do well. In a 2026 study of 52 eighth graders, students with high computational thinking used the assistant to understand code. So a request for an explanation is not a sign of trouble. These studies show a link and not a cause.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-85",
+          "claim": "Planning before prompting marks the students who succeed with an AI coding assistant: high-resilience students planned significantly more and worked in a reflective cycle, high computational-thinking students used the assistant to understand code, and struggling students used it reactively for answers",
+          "grade": "moderate",
+          "boundary": "50 senior students in 2025, 52 eighth graders with an AI coding assistant in 2026, and 21 observed novices with 2023 tools. A 2025 log study of 2,376 ChatGPT interactions from 120 students found reflection and evaluation rare. Models mostly not named. Complements `-68`"
+        }
+      ]
+    },
+    {
+      "position": 13,
+      "questionKey": "lwbJTG3VB7yE",
+      "explanationKey": "9eOOtoa7YfO9",
+      "setup": "Nine colleagues, from non-coders to professional developers, each vibe coded a small tool for your company. Each builder tested their own tool, reported its errors and rated its quality. You have time to test three tools for faults that the builder missed.",
+      "question": "Which record do you use to pick the three tools?",
+      "correctAnswer": "The coding experience that the builders have",
+      "wrongAnswers": {
+        "a": "The quality ratings that the builders gave",
+        "b": "The error counts that the builders reported",
+        "e": "The prompt counts that the builders needed"
+      },
+      "explanation": "A 2026 survey of 162 vibe coders found that non-coders, novices and professional developers see the quality of vibe-coded software similarly. Their capacity to evaluate, debug and verify it differs with experience. So coding experience tells you which builders are more likely to miss a fault. A quality rating does not show this difference, because the groups rate alike. A low error count can mean a good tool, or a builder who did not see the errors. The number of prompts tells you how long the builder worked, and not how well the builder checked the result.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-02",
+          "claim": "Non-coders, novices and professional developers perceive the quality of vibe-coded software similarly, but their capacity to evaluate, debug and verify it differs with experience",
+          "grade": "moderate",
+          "boundary": "A 2026 survey of 162 vibe coders, and a 2025 think-aloud study in which advanced students gave far more codebase context than introductory students on Replit"
+        }
+      ]
+    },
+    {
+      "position": 14,
+      "questionKey": "osECvn4S2Cc/",
+      "explanationKey": "a1keN4rcAPVX",
+      "setup": "At a large hackathon, women used generative AI less than men for coding, prototyping and API integration. For brainstorming and market research, the gap was very small, or women used it more. The organizer collects explanations for the gap in the technical tasks.",
+      "question": "Which explanation does this pattern weaken most?",
+      "correctAnswer": "Women had less interest in the use of generative AI",
+      "wrongAnswers": {
+        "a": "Women had fewer of the technical roles in their teams",
+        "b": "Women had less practice with AI tools for code",
+        "e": "Women had less trust in code that an AI writes"
+      },
+      "explanation": "This is the pattern of a 2025 study of one of the largest hackathons. Less interest in generative AI predicts a gap in each kind of task. But for brainstorming and market research, the gap was minimal or reversed, so this explanation does not fit. Technical roles, practice with AI tools for code and trust in AI code all concern only the technical tasks. The pattern agrees with each of these three, but the study does not show which one is true. It measured self-reported use, and not who built what.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-70",
+          "claim": "Generative AI has not evened out who does the technical building: in a large hackathon, women used it less than men for coding, prototyping and API integration, with minimal or reversed gaps for brainstorming and market research",
+          "grade": "moderate",
+          "boundary": "A 2025 quantitative study of one of the largest hackathons, and a 2024 survey of 2,692 Norwegian students in which men used chatbots more often and for more kinds of task. Models not named. Self-reported use, not build outcomes"
+        }
+      ]
+    },
+    {
+      "position": 17,
+      "questionKey": "9dI8CBkyrXVk",
+      "explanationKey": "Sigv1keKpM1u",
+      "setup": "An AI model must build a booking app for your hotel. Your company already has a booking app for its restaurant, which developers wrote years ago. That app is stable. The hotel app needs the same functions and three more.",
+      "question": "Which start gives the model the best chance of a working hotel app?",
+      "correctAnswer": "A copy of the restaurant app and a list of the three functions",
+      "wrongAnswers": {
+        "a": "An empty folder and a complete specification of the hotel app",
+        "b": "An empty folder and the automated tests of the restaurant app",
+        "e": "A first draft by the model and a list of its errors"
+      },
+      "explanation": "ViBench, a 2026 benchmark, found that a model extends a stable reference codebase more easily than it builds the same application from zero. The copy of the restaurant app is such a codebase, and the model adds only three functions. A specification or a set of tests says what the app must do, but the model still builds each function from zero. A first draft by the model is also an app that the model built from zero, with errors to correct. The result comes from one study, so test the hotel app before you use it.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-16",
+          "claim": "Extending a stable reference codebase is easier for a model than building the same application from zero",
+          "grade": "moderate",
+          "boundary": "The same 2026 ViBench study as `-15`"
+        }
+      ]
+    },
+    {
+      "position": 19,
+      "questionKey": "26hrEWInEq2+",
+      "explanationKey": "pf9ZAVjUjqMq",
+      "setup": "In a study, beginning programmers understood AI-generated code in about one third of the task attempts. A teacher of beginners concludes that one third of the class understands such code. The teacher plans to find these students and to excuse them from all code reading exercises.",
+      "question": "Which possibility breaks the step from the study result to this plan?",
+      "correctAnswer": "Students can understand the code in one task and misread the next",
+      "wrongAnswers": {
+        "a": "Students can understand the code today and forget it next month",
+        "b": "Students can feel sure about the code and still misread it",
+        "e": "Students can understand the code and still write bad code"
+      },
+      "explanation": "The study in 2025 gave 32 beginning students a total of 160 task instances with code from a language model. They understood what the code does in 32.5 percent of the instances. This is a share of attempts, and not a share of students. If a student understands one task and misreads the next, no fixed third of the class is safe to excuse. Memory and the skill to write code are real concerns, but the study result does not depend on them. Students can also feel too sure, and too much trust in the AI was among the causes. But the 32.5 percent counts what they understood, and not how sure they felt.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-22",
+          "claim": "Beginning programmers understood what LLM-generated code does in only 32.5 percent of task instances, with automation bias among the causes",
+          "grade": "moderate",
+          "boundary": "32 CS1 students on 160 task instances, 2025. Comprehension of one's own AI-assisted code belongs to `ai_workflow`; this is comprehension of code the builder did not write"
+        }
+      ]
+    },
+    {
+      "position": 45,
+      "questionKey": "22jkwAKu8VLW",
+      "explanationKey": "CRDwmEYboEMh",
+      "setup": "Two AI models generate the same 50 Android screens from the same prompts. Model A uses Jetpack Compose, a newer layout toolkit. Model B uses an older one. A scanner finds fewer accessibility faults in the screens of model A. Your draft report says: \"Model A is better at accessibility.\"",
+      "question": "Which new test shows whether the choice of model explains the difference?",
+      "correctAnswer": "Generate the screens with both models in one toolkit and scan them",
+      "wrongAnswers": {
+        "a": "Generate 50 other screens in the same way and scan them",
+        "b": "Scan the same 100 screens with a second accessibility scanner",
+        "e": "Ask both models for accessible screens and scan the new versions"
+      },
+      "explanation": "The two sets of screens differ in the model and also in the toolkit. A 2026 paper with four studies of generated Android screens found that the toolkit matters. Across 702 issues, Jetpack Compose screens were more accessible than screens with other layout methods. So the toolkit alone can explain the result of model A. One toolkit for both models removes this difference. Other screens, a second scanner and a new prompt are useful checks of the count. But in each of them, model A still has the toolkit with the more accessible screens. The paper covers seven types of screen and three AI tools, so a different result is possible for your models.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-103",
+          "claim": "Generated native Android screens carry accessibility faults too, and the layout toolkit matters: across 702 issues in four studies, Jetpack Compose screens were more accessible than screens built with other layout methods",
+          "grade": "moderate",
+          "boundary": "One 2026 paper with four studies of seven mobile UI types, with ChatGPT, Sabiá and GitHub Copilot. The same paper found that explicit requests for accessibility often added problems, which agrees with `-78`"
+        }
+      ]
+    },
+    {
+      "position": 53,
+      "questionKey": "te6YkPlktf8a",
+      "explanationKey": "xrh4KZdzOhio",
+      "setup": "An AI model generated 40 small browser games, each from a written specification. A script starts each game, and 36 games run without an error message. Your lead lists these 36 games as finished. The customer accepts a game only if it does what its specification says.",
+      "question": "Which further test do you expect to remove the most games from the list?",
+      "correctAnswer": "Play a full match of each game and check the rules and the winner",
+      "wrongAnswers": {
+        "a": "Start each game in three other browsers and on a phone",
+        "b": "Leave each game open for an hour and record each error message",
+        "e": "Press each button of each game once and check that it responds"
+      },
+      "explanation": "A generated game that runs is often not the game that the customer asked for. In 2026 benchmarks, the share of projects that ran was well ahead of the share that met the specification. Game rules and ending conditions were the hardest parts. A full match uses the buttons and also tests the rules and the ending. Other browsers and a long wait repeat the question that the script already asked: does the game run? A button can respond and still apply a wrong rule, and one press does not reach the end of a match. The benchmarks did not compare these four tests, so let your first results correct the plan.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-97",
+          "claim": "A generated game that runs is often not the game that was asked for: whether the project executes runs well ahead of whether it meets the specification, and game rules and ending conditions are the hardest parts",
+          "grade": "moderate",
+          "boundary": "Spec2Game, 14 LLMs and 3,330 generated projects in 2026. GameXpert-Bench, 97 games across 11 genres in 2026, where coding agents built playable foundations better than they verified runtime behavior. Boardwalk, where Claude 3.7 Sonnet produced 55.6 percent of board games with no errors in 2025"
+        }
+      ]
+    },
+    {
+      "position": 54,
+      "questionKey": "Hz3l2GPJc3O4",
+      "explanationKey": "QUMOeJeRhMFq",
+      "setup": "An AI agent built four finance spreadsheets, each from one short request. All four use formulas and open without an error message. You have time to check only one of them before a meeting.",
+      "question": "Which spreadsheet most likely contains a wrong result?",
+      "correctAnswer": "A loan sheet that goes from interest to profit, tax, cash and new balance",
+      "wrongAnswers": {
+        "a": "A sales sheet that adds 5,000 orders for each region, month and product",
+        "b": "A price sheet that converts 800 prices into three currencies at fixed rates",
+        "e": "A cost sheet that compares the costs of 60 departments with their budgets"
+      },
+      "explanation": "In the loan sheet, each of the five results feeds the next calculation, so one wrong step changes everything after it. Spreadsheets from agents get worse once they chain more than a few calculations. The other three sheets hold more data, but each one repeats one short calculation many times. The number of rows is not the number of linked steps. In a 2026 benchmark, 18 agents built whole finance spreadsheets and fell short of professional standards. A 2026 study of GPT models on small problems also found inconsistent spreadsheets. So none of the four sheets is proven correct, and the check starts with the longest chain.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-99",
+          "claim": "Agents that build a whole spreadsheet model from a request fall short of professional modeling standards, and the result degrades once the model chains more than a few calculations",
+          "grade": "moderate",
+          "boundary": "WorkstreamBench, 18 agents on end-to-end finance spreadsheet tasks in 2026. A 2026 study of GPT models on small problem statements and the Wall task, with inconsistent models. A 2025 evaluation of ChatGPT on spreadsheet modeling assessments"
+        }
+      ]
+    },
+    {
+      "position": 79,
+      "questionKey": "2kRDV8qmddNW",
+      "explanationKey": "x1nLNdTPdF04",
+      "setup": "A founder made a shop app with an AI app builder. She shows you the screens, and they look finished. She asks how much work remains before the launch. You did not see the code yet.",
+      "question": "Which state of the backend do you assume for your first estimate?",
+      "correctAnswer": "It is behind the screens, and needs parts built or repaired",
+      "wrongAnswers": {
+        "a": "It is as complete as the screens, and needs small corrections",
+        "b": "It is complete, and needs a larger server for the launch",
+        "e": "It is complete, and needs a connection to the screens"
+      },
+      "explanation": "A 2026 study scored six AI app builder platforms in three domains. The platforms made polished screens over backends that were absent or broken, and none scored above 60 percent on engineering quality. So finished screens are no reason to assume a finished backend, and the first estimate needs time to build or repair parts of it. The other three answers assume a backend that is complete or nearly complete. The study describes only its six platforms, so read the code and then correct the estimate.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-12",
+          "claim": "AI app builder platforms produce polished user interfaces over absent or broken backends, and none scored above 60 percent on engineering quality",
+          "grade": "moderate",
+          "boundary": "Six platforms, three domains and 18 evaluation cells in 2026, with concurrency handling as low as 6 percent. The authors call it descriptive of the sample. The same study's security scores belong to `security`"
+        }
+      ]
+    },
+    {
+      "position": 80,
+      "questionKey": "cM8RNBQeoPF4",
+      "explanationKey": "EYLAWh0IFvNe",
+      "setup": "An AI model builds small apps from the written requests of office staff. A platform deploys each app automatically. About 71 percent of the apps work. Developers then built apps from the same requests on the same platform, and about 89 percent worked.",
+      "question": "Which explanation for most of the failed AI apps does the result of the developers weaken?",
+      "correctAnswer": "The staff leave necessary facts out of the requests",
+      "wrongAnswers": {
+        "a": "The model writes code that contains errors",
+        "b": "The model knows too little about the platform",
+        "e": "The model misreads what the staff ask for"
+      },
+      "explanation": "The developers got the same requests and failed on only about 11 percent of them. So most of the requests that the model failed on were clear enough to build from. The other three explanations are about the model, and the developers do not share its weaknesses, so their result does not weaken them. Look first at the model and at what it knows about the platform, before you ask the staff for longer requests. The numbers come from one 2025 study with GPT-4o on a function-as-a-service platform. The users had no technical background. The model built and deployed working code for 71.47 percent of their prompts, against 88.99 percent for humans.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-35",
+          "claim": "Even with deployment abstracted away, an LLM built and deployed working code for 71.47 percent of real prompts from non-technical users, against 88.99 percent for humans",
+          "grade": "moderate",
+          "boundary": "One 2025 study with GPT-4o on a function-as-a-service platform. An existing LLM app platform reached 14.55 percent on the same prompts"
+        }
+      ]
+    },
+    {
+      "position": 83,
+      "questionKey": "v9PIS+kD+TBJ",
+      "explanationKey": "BDoF7jV64ijx",
+      "setup": "Developers of open-source projects use a coding agent. A script will measure, for each session, which part of the committed code came from the agent and which part from the developer. You plan the review rules for the usual kind of session before the first results arrive.",
+      "question": "Which split of the committed code do you expect in most sessions?",
+      "correctAnswer": "One of the two wrote nearly all of it",
+      "wrongAnswers": {
+        "a": "The agent wrote about two thirds of it",
+        "b": "The developer wrote about two thirds of it",
+        "e": "Each of the two wrote about half of it"
+      },
+      "explanation": "A 2026 dataset holds almost 18,000 agent sessions of open-source developers, and about 85 percent of them used Claude Code. In 41 percent of the sessions, the agent wrote virtually all committed code. In 25 percent, the human wrote all of it. Together, these two kinds are about two thirds of the sessions. A split into halves or thirds sounds like normal teamwork, but such mixed sessions are the smaller group. So plan one rule for code from the agent and one for code from a person. Other groups of developers can differ.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-40",
+          "claim": "Real coding agent use is bimodal: in 41 percent of sessions the agent wrote virtually all committed code, and in 25 percent the human wrote all of it",
+          "grade": "moderate",
+          "boundary": "One 2026 dataset of almost 18,000 open-source sessions, about 85 percent of them Claude Code. Open-source developers only. The same study's vulnerability and code-survival findings belong to `security` and `code_quality`"
+        }
+      ]
+    },
+    {
+      "position": 86,
+      "questionKey": "FwoZT7RfUnwx",
+      "explanationKey": "j6wOa3Wlmzwj",
+      "setup": "An AI model built five web apps, each from its own specification. Testers tried every user workflow, such as sign-up or checkout. In total, 60 percent of the workflows passed. A sales manager concludes: \"Three of the five apps are ready for customers.\"",
+      "question": "Why can the number of ready apps be much lower than three?",
+      "correctAnswer": "Each of the five apps can contain failed workflows",
+      "wrongAnswers": {
+        "a": "The model can need several runs to build one app",
+        "b": "One app can contain most of the failed workflows",
+        "e": "Unclear specifications can cause many of the failed workflows"
+      },
+      "explanation": "A share of workflows is not a share of apps. If the failures are spread over all five apps, no app is ready. If most of the failures are in one app, the other apps can be ready, so this alone does not make the number lower. The number of runs and the quality of the specifications can explain why workflows fail. They do not change how many apps have a failure. The 2026 benchmarks also measure different things. The best of 16 models passed 61.8 percent of hidden workflows in one benchmark. In another, Claude Opus 4.6 built a fully correct app at the first try in 46 percent of the tasks.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-13",
+          "claim": "Building a whole working application from a specification remains unreliable for frontier models: the best of 16 reached 61.8 percent of held-out workflows, Claude Opus 4.6 built a fully correct app first time in 46 percent of tasks, and project-level acceptance ran from 27.38 to 55 percent",
+          "grade": "strong",
+          "boundary": "Four independent 2026 benchmarks: Vibe Code Bench with 16 frontier models, ViBench with Opus 4.6 and GPT-5.2 leading, ProjDevBench with six agents, and RepoZero"
+        }
+      ]
+    },
+    {
+      "position": 87,
+      "questionKey": "AfuLMf0jlNLt",
+      "explanationKey": "3kgovufZ0jAV",
+      "setup": "Two colleagues who cannot program want the same app with 16 functions. They send the same request to two AI chat tools, three times each. The first tool builds 12, 13 and 12 of the functions. The second tool builds 2, 3 and 2.",
+      "question": "Which difference between the two tools is the most likely cause of this gap?",
+      "correctAnswer": "The first tool runs a paid model of a higher tier",
+      "wrongAnswers": {
+        "a": "The first tool shows a plan before it writes code",
+        "b": "The first tool had more luck in these attempts",
+        "e": "The first tool remembers more of the earlier chats"
+      },
+      "explanation": "The model tier decides much of the result for a whole app. In a 2025 study, people without technical knowledge asked for an app with 16 functions. Paid models built 11 to 14 of the functions, and free models built 0 to 4. A 2026 benchmark of 13 frontier models also found a wide range for whole projects, from 11.7 to 67.7 percent at the first try. Luck changes single attempts, but here the results of each tool stay close together. A plan or a longer memory can help a little, but the evidence here shows no such gap for them. So check the model before you blame the request.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-62",
+          "claim": "The model tier decides much of a whole-app outcome: across 13 frontier models in 2026, whole-repository pass@1 ran from 11.7 to 67.7 percent, and in 2025 paid models built 11 to 14 of 16 requested functions where free ones built 0 to 4",
+          "grade": "moderate",
+          "boundary": "E2E-SWE with 13 models in 2026, ViBench in 2026 where no open-weight model passed 12 percent first time, and a 2025 non-technical prompting study with Gemini Pro and GPT-5"
+        }
+      ]
+    }
+  ]
+}

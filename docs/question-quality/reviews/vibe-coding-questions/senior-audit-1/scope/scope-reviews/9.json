@@ -1,0 +1,100 @@
+{
+  "questionKey": "qR1hthy6Lg/J",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "People who vibe code and gave first-hand accounts in a review.",
+      "inEvidence": "\"Vibe coders themselves\", from practitioner accounts in a grey literature review.",
+      "standing": "match",
+      "explanation": "Both are about vibe coders who report on their own work. The claim does not give the number 518, so the ledger entry cannot confirm that count.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Accounts that a review gathered from people who built something by vibe coding.",
+      "inEvidence": "Practitioner accounts from 2025 in a grey literature review, plus a multivocal review of 47 sources.",
+      "standing": "match",
+      "explanation": "The setup describes the review itself and adds no other situation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How the builders described what they built.",
+      "inEvidence": "How vibe coders \"judge the result\", by self-report.",
+      "standing": "match",
+      "explanation": "The word \"describe\" asks for an opinion, and an opinion is what the review collected.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The result was fast but flawed.",
+      "inEvidence": "\"fast but flawed\", with speed as the motive and concerns about reliability and maintainability.",
+      "standing": "match",
+      "explanation": "The correct answer repeats the judgment in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names first-hand accounts as the source.",
+      "inEvidence": "\"Self-report, not measurement\".",
+      "standing": "match",
+      "explanation": "The words \"first-hand accounts\" and \"describe\" tell the player that this is self-report.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"most of them\" described it this way.",
+      "inEvidence": "Vibe coders \"mostly\" judge it this way, at moderate grade.",
+      "standing": "match",
+      "explanation": "\"Most\" and \"mostly\" have the same strength.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Practitioner accounts from 2025 in a grey literature review, and a multivocal review of 47 sources\"; \"Self-report, not measurement\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Asks only how people described their result.",
+      "inEvidence": "A summary of self-reported judgments.",
+      "severity": "none",
+      "explanation": "The question names no cause and predicts no effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A statement about most of a group of accounts.",
+      "inEvidence": "A statement about what vibe coders mostly judge.",
+      "severity": "none",
+      "explanation": "The question stays at the level of the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"most of them\"",
+      "inEvidence": "\"mostly\"",
+      "severity": "none",
+      "explanation": "The question keeps the majority wording and does not say that all accounts agree.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task appears.",
+      "inEvidence": "No benchmark difference appears.",
+      "severity": "none",
+      "explanation": "The question explains no single failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The answer is about the accounts in this review.",
+      "inEvidence": "Accounts of vibe coders in general, not of one tool.",
+      "severity": "none",
+      "explanation": "\"most of them\" points back to the gathered accounts and to no wider group.",
+      "suggestedFix": ""
+    }
+  ]
+}

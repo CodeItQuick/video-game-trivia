@@ -1,0 +1,38 @@
+{
+  "questionKey": "RSHEJCulU/cC",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Security wants apps whose code nobody read, and uses the self-chosen label 'vibe coded' as a stand-in. Is that label a good stand-in?",
+  "inferredObjective": "The player knows that people use 'vibe coding' for different practices, so the label does not prove that the code is unread.",
+  "givenInformation": [
+    "The purpose is a list of apps with code that the builder never read",
+    "Each builder chose between only two labels",
+    "All 60 apps with the label 'vibe coded' are on the list"
+  ],
+  "explanationOnly": ["The number 60"],
+  "selectedAnswer": "B",
+  "selectedReason": "Builders use the term loosely, and a builder who prompted and then reviewed the code has no better label, so the list holds apps with code that was read.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The form offers no label for AI code that the builder reviewed", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Many people who say that they vibe code still read or edit the code", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The builders use the strict original definition, in which the code stays unread", "answer": "A", "removedByText": true, "resolvedBy": "The form has only two labels, so builders who read AI code must also choose 'vibe coded'" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The original meaning of vibe coding is that one forgets the code, so a builder who reads it does something else.", "assumptions": ["All builders know and follow the strict definition"], "contradictsScenario": true, "standing": "wrong", "reason": "The other label is 'written by hand', which is false for reviewed AI code, so those builders land under 'vibe coded'.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Practice under this name goes from blind acceptance to careful review and edits, so the label mixes read and unread code.", "assumptions": ["The number of such builders is not negligible"], "contradictsScenario": false, "standing": "defensible", "reason": "It names exactly the property that the list needs and that the label does not measure.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Automatic checks lower the risk, so not all these apps need attention.", "assumptions": ["The purpose of the list is risk and not unread code"], "contradictsScenario": true, "standing": "wrong", "reason": "A check by a tool does not mean that the builder read the code, so such an app still belongs on the list.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The benefit of prompts is that one can stay out of the code.", "assumptions": ["Faults never send the builder to the code"], "contradictsScenario": false, "standing": "wrong", "reason": "Builders open the code to find faults, adapt details or review it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "How builders commonly use the label", "isStated": false, "changesAnswer": false, "resolvedBy": "" },
+    { "word": "how well", "decidedBy": "Whether the builder never read the code of the listed apps", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

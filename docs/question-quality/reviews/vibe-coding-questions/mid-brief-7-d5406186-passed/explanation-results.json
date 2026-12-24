@@ -1,0 +1,174 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "results": [
+    {
+      "position": 67,
+      "questionKey": "Dm8lruzGI5i6",
+      "explanationKey": "3UlXv2h3ZKgp",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "a",
+      "failures": [
+        {
+          "check": "separates-inference",
+          "reason": "\"Three small studies ... agree with this\" refers to the link between knowledge of models and better prompts. The evidence reports prompt quality for one result only. The other result is that students who understood the models \"used them most deliberately and scored highest\", which is not a measure of prompts.",
+          "suggestedFix": "Say that the three studies link knowledge of the models with better results from LLM tools, and that one of them measured prompt quality."
+        }
+      ]
+    },
+    {
+      "position": 16,
+      "questionKey": "Gbya/M8qECK5",
+      "explanationKey": "fiyJjbuu6iPx",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 22,
+      "questionKey": "1wt5NE7GrdHU",
+      "explanationKey": "HL2nPaT2+jPM",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 25,
+      "questionKey": "mY16egjeUEZH",
+      "explanationKey": "GDSQp76QUETM",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 32,
+      "questionKey": "3omSXnS/9HIO",
+      "explanationKey": "gIBEDXhMvODM",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 34,
+      "questionKey": "zytryvNEBHSC",
+      "explanationKey": "FQ9b2tAB9bFZ",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 58,
+      "questionKey": "QwZEfgD2TaMZ",
+      "explanationKey": "RCKjsuJpvqJP",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 60,
+      "questionKey": "TmLpkfDII6y2",
+      "explanationKey": "N2xS1czb8x9H",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 63,
+      "questionKey": "xhgypgXlzqDc",
+      "explanationKey": "mo87shkK2I1Z",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 67,
+      "questionKey": "Dm8lruzGI5i6",
+      "explanationKey": "u3YusUktbg0p",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 71,
+      "questionKey": "z0wwRmrS5556",
+      "explanationKey": "amFrM3w9lK3Z",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 74,
+      "questionKey": "z+KS/py3pOi0",
+      "explanationKey": "z9EE6FWZNNZg",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 78,
+      "questionKey": "c6Yxskj82v6v",
+      "explanationKey": "oW5o8gbbZvtW",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 82,
+      "questionKey": "ZhYhapX67fhb",
+      "explanationKey": "MuMtsbT5XeTJ",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 84,
+      "questionKey": "N9htPIpDKvUA",
+      "explanationKey": "68oV8a0nEo1f",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 88,
+      "questionKey": "sq6ohomJsALO",
+      "explanationKey": "/LIPFSNcS4Xz",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 91,
+      "questionKey": "PScRC65inRXM",
+      "explanationKey": "SOssO0p41vvW",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 93,
+      "questionKey": "0WKTk05o7h9o",
+      "explanationKey": "i4njtd4ew7L5",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    }
+  ]
+}

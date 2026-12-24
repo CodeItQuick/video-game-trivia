@@ -1,0 +1,100 @@
+{
+  "questionKey": "x1P3GJlX6Eni",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The published studies of vibe coding at the start of 2026.",
+      "inEvidence": "A review of 28 peer-reviewed and 19 grey sources to October 2025, and a 2026 study of users.",
+      "standing": "match",
+      "explanation": "The question is about the state of the published evidence, which is what the review describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An order system that people describe to a model, with little review of the code.",
+      "inEvidence": "Evidence is weakest for \"production, data-intensive and safety-critical use\".",
+      "standing": "match",
+      "explanation": "An order system in long-term use is an example of production use that handles data.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Later changes to the order rules without a rewrite.",
+      "inEvidence": "\"Maintainability evidence remains limited\".",
+      "standing": "match",
+      "explanation": "The ability to change rules later without a rewrite is maintainability in plain words.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The studies say little about later changes, and more about early versions and screens.",
+      "inEvidence": "Evidence is strongest for prototypes and user-interface work and weakest for production use.",
+      "standing": "match",
+      "explanation": "The three wrong answers are prototype or screen work, and the correct answer is on the weak side of the evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The player requests other evidence and does not reject the promise as false.",
+      "inEvidence": "\"Describes where evidence exists, not a measured failure rate\".",
+      "standing": "match",
+      "explanation": "The question asks about missing evidence and does not say that vibe coded systems need a rewrite. \"Early 2026\" also agrees with the period of the sources.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The studies \"say little about it\".",
+      "inEvidence": "Moderate grade, and evidence that is \"limited\".",
+      "standing": "match",
+      "explanation": "\"Little\" and \"limited\" have the same strength, and neither means that no evidence exists.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A multivocal review of 28 peer-reviewed and 19 grey sources\" and \"a 2026 mixed-methods study of 85 surveyed users and 39 interviews\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The request for evidence has the reason that the studies say little.",
+      "inEvidence": "The review shows where evidence is strong or weak.",
+      "severity": "none",
+      "explanation": "\"Because\" gives the reason for the request. It does not say that vibe coding causes poor maintainability.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team must support one promise with more evidence.",
+      "inEvidence": "A gap in the literature.",
+      "severity": "none",
+      "explanation": "The question makes no forecast for the order system of this team.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No rate of rewrites or failures is given.",
+      "inEvidence": "The boundary says that it is \"not a measured failure rate\".",
+      "severity": "none",
+      "explanation": "The question does not change the evidence gap into a probability of failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The system is only a proposal.",
+      "inEvidence": "A review of sources and a study of users.",
+      "severity": "none",
+      "explanation": "Nothing has failed, so the question gives no explanation of a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Published studies of vibe coding as a whole.",
+      "inEvidence": "47 sources in the review and one more study.",
+      "severity": "none",
+      "explanation": "A review of the literature supports a statement about the literature, and the question names no single tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

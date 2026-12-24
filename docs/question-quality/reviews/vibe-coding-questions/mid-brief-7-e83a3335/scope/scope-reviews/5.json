@@ -1,0 +1,100 @@
+{
+  "questionKey": "1FD08rf+GL4A",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Sales staff who cannot program.",
+      "inEvidence": "Marketing and sales professionals who cannot program.",
+      "standing": "match",
+      "explanation": "The setup names one of the two professions that the 2025 study covered.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A text warns that the AI often makes mistakes, and the staff look for mistakes in an AI analysis of customer data before they approve it.",
+      "inEvidence": "Business users \"warned that the AI errs\" who verify AI-generated code.",
+      "standing": "match",
+      "explanation": "The warning and the check are both present. The analysis of customer data is a plausible form of generated work for sales staff, and the finding still applies to it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The missed flaws include serious errors that need no programming to see.",
+      "inEvidence": "They \"still missed critical flaws, many needing no technical knowledge\".",
+      "standing": "match",
+      "explanation": "\"Serious\" agrees with \"critical\", and \"need no programming to see\" agrees with \"needing no technical knowledge\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The staff miss flaws although they received a warning.",
+      "inEvidence": "Warned users still missed flaws.",
+      "standing": "match",
+      "explanation": "Both say that the warning is not enough.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question gives no limit and covers approved analyses of one team.",
+      "inEvidence": "One 2025 survey study, with consistent results for beginners in 2024 and 2025.",
+      "standing": "match",
+      "explanation": "The scenario stays with the studied group and task, so the absent limits do not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What do you expect\", with an answer that says \"include\".",
+      "inEvidence": "Grade moderate, and \"many\" of the flaws needed no technical knowledge.",
+      "standing": "match",
+      "explanation": "An expectation that some of the missed flaws are of this kind is weaker than \"many\", so it stays inside the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2025 survey study of marketing and sales professionals\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question describes which flaws stay after the check.",
+      "inEvidence": "Users missed critical flaws in spite of a warning.",
+      "severity": "none",
+      "explanation": "The question names no cause for the missed flaws.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "An expectation for one sales team.",
+      "inEvidence": "A result for a group of professionals.",
+      "severity": "none",
+      "explanation": "\"What do you expect\" asks for the most likely case and not for a certain one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The flaws \"include\" serious errors.",
+      "inEvidence": "\"Many needing no technical knowledge\".",
+      "severity": "none",
+      "explanation": "The answer follows from an expectation, and \"include\" does not say that all flaws are like this.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question does not say why the AI tool made an error.",
+      "inEvidence": "A study of people who verify code, not a score of systems.",
+      "severity": "none",
+      "explanation": "No benchmark or corpus difference is used for one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Sales staff with an unnamed AI tool.",
+      "inEvidence": "Sales and marketing professionals, and beginners in other studies.",
+      "severity": "none",
+      "explanation": "The staff belong to the studied group, and the claim is about their ability to verify and not about one tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

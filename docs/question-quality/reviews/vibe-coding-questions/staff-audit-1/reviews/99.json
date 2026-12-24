@@ -1,0 +1,101 @@
+{
+  "questionKey": "WRtywiMpyBnQ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Benchmarks measured LLMs on infrastructure templates and container tasks. The question asks which part of an app launch the LLMs do badly.",
+  "inferredObjective": "The question intends to test that LLMs are weak at deployment configuration. It in fact tests whether the player links Docker and Kubernetes to deployment.",
+  "givenInformation": [
+    "The benchmarks are from 2025 and 2026.",
+    "They tested LLMs on cloud templates.",
+    "They tested LLMs on Docker and Kubernetes tasks.",
+    "They showed that one step of going live is weak."
+  ],
+  "explanationOnly": [
+    "The years of the benchmarks are not necessary for the answer."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Cloud templates, Docker and Kubernetes are deployment configuration. The other answers are not things that these benchmarks measure.",
+  "confidence": 1.0,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Cloud templates and Docker and Kubernetes files are deployment configuration.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The tasks in the benchmarks are the configuration work of a deployment, so a weak result is a weak result in that step.",
+      "assumptions": ["The benchmarks report on the tasks that they tested."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that matches the tested tasks.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Generated launch text is often generic, and a launch needs good text.",
+      "assumptions": ["The benchmarks also scored text for customers."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A benchmark of container tasks says nothing about marketing text.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Language models are poor at visual design, and an app needs a logo.",
+      "assumptions": ["The benchmarks included image work."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup names infrastructure tasks only.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A name must be unique and free to register, and an LLM cannot confirm that alone.",
+      "assumptions": ["The benchmarks examined names."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Names have no connection to cloud templates or Kubernetes.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["Which step of going live did they show is weak"],
+  "answerShownByForm": "A",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Marketing copy', 'Logo design' and 'App naming' are not technical steps, and the benchmarks in the setup cannot measure them. Nobody with some knowledge picks one.",
+      "recommendation": "Use technical launch steps as wrong answers, such as database migration, secret storage and monitoring."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "'Deployment configuration' is the only technical term among the answers and the only one that restates the 'cloud templates' and 'Docker and Kubernetes tasks' of the setup.",
+      "recommendation": "Do not name the tested category in the setup and then ask for it. Ask for a consequence of the result."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The player only gives a category name to the tasks in the setup. The question does not ask how the configuration fails or what a team must check before a release.",
+      "recommendation": "Replace the question with one that gives a generated manifest or template and asks which check finds the typical fault."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'Which step of going live did they show is weak?' does not say that the weakness is that of the LLMs. A reader can think that the step itself is weak.",
+      "recommendation": "Write 'At which step of a release do LLMs perform badly?'."
+    }
+  ],
+  "verdict": "replace"
+}

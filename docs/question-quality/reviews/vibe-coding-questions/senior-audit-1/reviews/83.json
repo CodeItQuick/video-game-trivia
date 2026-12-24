@@ -1,0 +1,93 @@
+{
+  "questionKey": "yl0rvmkuIByB",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A 2026 survey compared three groups of vibe coders on how they check software. Roughly how many people responded?",
+  "inferredObjective": "The player recalls the number of respondents of one survey, or estimates the usual size of an academic survey.",
+  "givenInformation": [
+    "The survey is from 2026.",
+    "It compared non-coders, novices and professionals.",
+    "It asked how they judge and verify vibe-coded software."
+  ],
+  "explanationOnly": [
+    "The year of the survey.",
+    "What each group said about verification."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "An academic survey of a narrow population often gets one to a few hundred responses. Sixteen is too few to compare three groups, and 16,000 is the size of a large industry survey.",
+  "confidence": 0.65,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The survey was a small academic study and not a vendor or community survey.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "Who ran the survey and how it recruited people."
+    },
+    {
+      "text": "A comparison of three groups needs more than about five people in each group.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Around 50 people in each of three groups is a normal result for a university survey on a new practice.",
+      "assumptions": ["Academic recruitment with limited reach."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It fits the usual size, but the text does not say who ran the survey, so it does not beat 1,600 on the facts.",
+      "resolvedBy": "The organizer and the recruitment method, or the published respondent count."
+    },
+    {
+      "answer": "B",
+      "argument": "Early research on a new practice often starts with a very small sample.",
+      "assumptions": ["The study was in fact close to an interview study."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Sixteen responses across three groups do not support a comparison, and that is the size of an interview study, not a survey.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Large yearly developer surveys reach tens of thousands of people.",
+      "assumptions": ["A large platform ran the survey."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs the reach of a big platform, and the narrow topic does not suggest that.",
+      "resolvedBy": "The organizer of the survey."
+    },
+    {
+      "answer": "D",
+      "argument": "Vibe coding is popular in 2026, and an online panel can supply 1,600 people in three experience groups.",
+      "assumptions": ["The survey used a paid panel or a large community."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is realistic for a panel survey, and no word of the setup excludes one.",
+      "resolvedBy": "The recruitment method of the survey."
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "'About how many vibe coders answered it?' has no answer that the setup supports. 160 and 1,600 are both normal survey sizes, and a person who knows verification of generated code cannot choose between them.",
+      "recommendation": "Give the respondent count in the setup and ask what the comparison of the groups shows or can support."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The setup has a useful subject, how three groups 'judge and verify' software, and the question ignores it for a number to recall.",
+      "recommendation": "Ask about the difference in verification between the groups."
+    }
+  ],
+  "verdict": "replace"
+}

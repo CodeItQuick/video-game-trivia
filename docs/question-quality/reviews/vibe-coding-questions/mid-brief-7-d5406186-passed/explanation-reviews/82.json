@@ -1,0 +1,15 @@
+{
+  "explanationKey": "MuMtsbT5XeTJ",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So the word 'special' needs a comparison with code from a developer\" is the marked check.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It quotes \"special\" from the team lead and discusses the other AI model, the review and the longer run, which are all displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It ties the check to the claim: \"special\" says that human code differs, and the 2026 study found the same patterns in versions that people wrote.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"Another AI model gives only a second generated version\" shows that this check has no human side to compare with.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The load runs and their results are attributed to the two studies. The need for a comparison follows after \"So\", and \"most combinations of app and environment\" keeps the strength of the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says that the studies are from one group in 2025 and 2026, used backend scenarios, and found the same growth in human-written versions. The last one is the limit that decides this question.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to compare with developer code before a fault is blamed on generation, and to expect that functional tests do not show memory growth.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The passed tests, the two-day load, the growth and the conclusion of the team lead are in the setup. No new fact of this service is given later.", "suggestedFix": "" }
+  ]
+}

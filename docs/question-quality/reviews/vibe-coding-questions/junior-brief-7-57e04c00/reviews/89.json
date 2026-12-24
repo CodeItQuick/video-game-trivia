@@ -1,0 +1,55 @@
+{
+  "questionKey": "CX2RjFJSO/JJ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An owner asks the AI whether its own code matches the request. Which of four faults is that question least able to reveal?",
+  "inferredObjective": "The player knows that a self-check compares code with the written request, so it cannot reveal a wrong guess about something that the request left open.",
+  "givenInformation": [
+    "The owner does not read the code",
+    "The request: members get 10 percent off orders above 50 euros",
+    "The owner asks the same AI if the code does what was asked, and it answers yes",
+    "The owner regards all four answers as faults"
+  ],
+  "explanationOnly": [
+    "The AI that made a guess about an unclear request repeats that guess when it checks the code"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The request does not say if the 50 euros include delivery. Only the owner knows the intended meaning, so the AI finds no conflict between its code and the request. The other faults show in the code or contradict the request.",
+  "confidence": 0.75,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The AI checks the code against the words of the request and does not ask about unclear points.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The AI also looks for crashes when it answers whether the code does what was asked.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement of what the check covers, or a replacement of the crash in answer A with a fault that contradicts the request." }
+  ],
+  "otherReadings": [
+    { "reading": "The check covers only the wording of the request. The request does not mention an empty cart, so the check does not look for the crash, while the words \"orders above 50 euros\" at least lead the AI to the amount.", "answer": "A", "removedByText": false, "resolvedBy": "What the check covers, or an answer A that contradicts the request." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The owner asked only if the code does what was requested. An empty cart is no part of the request, so the AI can say yes honestly and never think of the crash. The amount of 50 euros is in the request, so the AI does look at it.", "assumptions": ["The AI limits the check to the wording of the request"], "contradictsScenario": false, "standing": "edge-case", "reason": "A crash is visible in the code without knowledge of the owner's intent, and models often report such cases. The answer is best only if the check is strictly limited to the wording.", "resolvedBy": "What the check covers." },
+    { "answer": "B", "argument": "The code matches one valid reading of the request. Nothing in the code or the request shows that the owner meant another one.", "assumptions": ["The AI does not question its own reading"], "contradictsScenario": false, "standing": "defensible", "reason": "The information that makes this a fault exists only in the head of the owner, so the AI has nothing to compare with.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An AI that wrote the wrong unit can overlook it again in its own review.", "assumptions": ["The AI repeats its slip"], "contradictsScenario": false, "standing": "wrong", "reason": "The request says \"10 percent\", so a comparison of the code with the request shows the conflict directly.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A missing condition is harder to see than a wrong one.", "assumptions": ["The AI does not go through each condition of the request"], "contradictsScenario": false, "standing": "wrong", "reason": "The request begins with \"Members\", so the absent membership test contradicts a written condition.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "smallest chance", "decidedBy": "Whether the AI has the information that shows the fault: in the request, in the code, or only with the owner", "isStated": false, "changesAnswer": true, "resolvedBy": "What the check covers: the wording of the request only, or also general faults in the code." }
+  ],
+  "secondReadWords": ["The owner counts each answer below as a fault"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "one-defensible-answer",
+      "severity": "major",
+      "explanation": "The owner asks only \"Does your code do what I asked?\". The request says nothing about an empty cart, so a player can argue that this check never looks for the crash. Answers A and B are both outside the wording of the request, and the text does not say what makes one less likely to be found.",
+      "recommendation": "Replace answer A with a fault that contradicts the written request, for example a discount that also applies to an order of 40 euros."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The sentence \"The owner counts each answer below as a fault\" speaks about the quiz and not about the shop, and it can be confused with the answer of the AI in the sentence before it.",
+      "recommendation": "Move the point into the question, for example \"Each of these is a fault for the owner. Which one ...\"."
+    }
+  ],
+  "verdict": "reword"
+}

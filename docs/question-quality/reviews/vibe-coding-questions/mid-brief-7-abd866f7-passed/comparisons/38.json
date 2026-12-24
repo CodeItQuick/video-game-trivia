@@ -1,0 +1,13 @@
+{
+  "questionKey": "qyaF2mNiQ7RU",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to pick a check of the output content when the runs finish without errors. The reviewer adds the difference between a finished job and correct data, which is the reason for the same choice. The answers are actions under the limit \"You can add one check\", so practical application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. Three answers concern the run itself (\"if the run finished\", \"takes much longer\", \"when the first one fails\"), and only one looks at the orders. After \"no alert came\", elimination gives the answer.",
+      "suggestedFix": "Replace one of the run checks with a check that looks at the table but misses wrong content, such as a count of the new orders each day."
+    }
+  ]
+}

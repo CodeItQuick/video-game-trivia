@@ -1,0 +1,38 @@
+{
+  "questionKey": "SVQUdwyuwtLb",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A workshop spends most of its time on one big prompt. Which shift of time makes it look most like the way people build apps from prompts?",
+  "inferredObjective": "The player knows that work with prompts is a loop of generate, try and ask for a change, and not one perfect prompt.",
+  "givenInformation": [
+    "Office staff each build a small app from prompts",
+    "The plan is two hours for one detailed prompt, ten minutes to generate and one hour to present",
+    "The total time is fixed",
+    "The workshop must show how people really build apps from prompts"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "People who build from prompts start with a short request, run the result, and ask for changes many times. The plan has no time for this loop, and only this change adds it.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Real practice is a repeated cycle of a request, a look at the running app and a new request", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A small app needs far less than two hours for its first prompt", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The change must give the best app at the end, not the most realistic process", "answer": "C", "removedByText": true, "resolvedBy": "The setup says that the workshop must show how people really build apps" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It replaces up-front writing with use of the app and follow-up requests, which is how such apps grow in practice.", "assumptions": ["The first prompt can be short"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only change that adds feedback from the running app to the next prompt.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A prompt that covers more cases gives the model a better specification and avoids rework later.", "assumptions": ["People specify an app completely before they generate it"], "contradictsScenario": true, "standing": "wrong", "reason": "It enlarges the one-prompt phase, which is the unrealistic part of the plan.", "resolvedBy": "" },
+    { "answer": "C", "argument": "People do generate again when a result is poor, and a choice between versions uses the low cost of generation.", "assumptions": ["Selection between versions is the main method in practice"], "contradictsScenario": false, "standing": "wrong", "reason": "New versions without tests of the app and changed requests give no step-by-step improvement. Such selection is a side technique.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Generated code can have security faults, and a responsible team gets an expert to look at it.", "assumptions": ["Office staff normally have an expert reviewer"], "contradictsScenario": false, "standing": "wrong", "reason": "A review is good advice, but it is not the usual way in which non-programmers build small apps, and the single prompt remains.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "closest", "decidedBy": "Similarity to the way in which people really build apps from prompts", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

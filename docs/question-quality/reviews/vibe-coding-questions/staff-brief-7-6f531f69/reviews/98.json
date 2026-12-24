@@ -1,0 +1,37 @@
+{
+  "questionKey": "PSb3avZlw29X",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Pages generated with a general accessibility request still have many faults, and there is no comparison without the request. Do you keep or remove the request, and why?",
+  "inferredObjective": "The player knows that a general accessibility request helps somewhat but not enough, and that remaining faults do not prove that it has no effect.",
+  "givenInformation": [
+    "The team generates web pages with ChatGPT.",
+    "Each prompt includes \"make this page accessible\".",
+    "The first audit finds many accessibility faults.",
+    "Nobody audited pages without the sentence.",
+    "The audits will continue."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Models usually produce fewer accessibility faults when the prompt asks for accessibility, although many remain. The sentence costs almost nothing, and the audits still catch the rest.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A general request for accessibility reduces the faults of ChatGPT pages on average.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The sentence does not replace the audit.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The sentence gives a false sense of safety, so its removal protects the team.", "answer": "D", "removedByText": true, "resolvedBy": "The setup says that the audits will continue." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The request pushes the model toward labels, alternative text and semantic elements, so its removal probably makes the pages worse.", "assumptions": ["The general request has some positive effect."], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the usual behavior of models, and the word \"probably\" respects the missing comparison.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The sentence is vague and names no criterion, so its effect can be close to zero.", "assumptions": ["A vague request has no effect on the output."], "contradictsScenario": false, "standing": "wrong", "reason": "Even a general request usually changes the output for the better, and with no effect there is still little reason to delete it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The request removes the obvious faults, so only details remain.", "assumptions": ["The audit found only small faults."], "contradictsScenario": false, "standing": "wrong", "reason": "The audit reports many faults and gives no severity, so nothing supports this reason.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Many faults remain although each prompt asks for accessibility, so the instruction appears to fail.", "assumptions": ["A model that follows the sentence produces few faults."], "contradictsScenario": false, "standing": "wrong", "reason": "Remaining faults show an incomplete effect, not an absent one. Without a comparison the audit cannot show that the model ignores the sentence.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "B2DR64XkmGpD",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A search button from an AI website builder.",
+      "inEvidence": "Sites from ChatGPT, AI design tools and \"three generative website builders tested with a screen reader\".",
+      "standing": "match",
+      "explanation": "The element comes from the same kind of builder that the 2024 screen reader test covered.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A blind visitor meets the element with a screen reader.",
+      "inEvidence": "Website builders \"produced contrast, target size and screen reader problems\".",
+      "standing": "match",
+      "explanation": "The use of a screen reader on a generated site is a situation that was tested.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The exact words that a screen reader says, or does not say, for a clickable div with an svg.",
+      "inEvidence": "The share of sites with violations, and the kinds of problem that occurred.",
+      "standing": "different",
+      "explanation": "The claim counts failures and does not say how a screen reader reads markup. The answer needs three facts that are not given: a div has no button role, a class name is not read, and an svg without text gives no name.",
+      "suggestedFix": "Add a claim to the question that says how a screen reader gets the role and the name of an element."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Generated markup without a role and a name leaves the visitor without information.",
+      "inEvidence": "Sites built from prompts have screen reader problems.",
+      "standing": "match",
+      "explanation": "Both show the generated site as a problem for the visitor with a screen reader.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No tool version or rate is given.",
+      "inEvidence": "GPT-3.5 in 2024, small sets of tools, and 20 professional developers in 2026.",
+      "standing": "match",
+      "explanation": "The setup shows the markup itself, so the age and the number of the tested tools do not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What does the screen reader say about this element?\" has one sure answer.",
+      "inEvidence": "Moderate grade, with rates and examples of violations.",
+      "standing": "wider",
+      "explanation": "The question states the exact behavior of a screen reader as a fact, and the claim supports only that such problems are common.",
+      "suggestedFix": "Support the answer with a claim about the behavior of screen readers on an element without a role and a name."
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"84 percent of ChatGPT-built sites from 88 developers had violations\" and builders \"tested with a screen reader\", which are analyses of finished sites"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Asks what a program says for given markup.",
+      "inEvidence": "Counts and kinds of violations.",
+      "severity": "none",
+      "explanation": "No association from the studies is told as a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One element whose full markup is visible.",
+      "inEvidence": "A rate of 84 percent across sites.",
+      "severity": "none",
+      "explanation": "The answer comes from the markup in the setup and not from the rate for the group of sites.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "One button from one builder has the problem.",
+      "inEvidence": "Sites \"mostly ship with accessibility failures\".",
+      "severity": "none",
+      "explanation": "The question does not say that AI builders always make such a button.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Asks for the spoken result and not for the reason that the builder made the fault.",
+      "inEvidence": "Failure rates across sites and tools.",
+      "severity": "none",
+      "explanation": "No measured difference is used to explain why this builder failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An AI website builder made this search button\".",
+      "inEvidence": "Three website builders, five design tools and ChatGPT.",
+      "severity": "none",
+      "explanation": "The builder is one example, and nothing is said about all builders.",
+      "suggestedFix": ""
+    }
+  ]
+}

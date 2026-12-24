@@ -1,0 +1,15 @@
+{
+  "explanationKey": "blkj/JKUAwmy",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"An invented function that stays in the commit costs its time later, so the measured time does not show it\" supports the marked count of invented calls.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "\"Repeated attempts, changes between views and rejected suggestions\" matches the three other displayed counts, and \"the shorter time\" matches the setup. No answer is named by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: the clock stops at the commit, and the cost of an invented function comes \"later\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the rejected suggestions reads that they \"cost time before the commit\" and that \"the shorter time already includes these costs\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The findings follow \"Three 2025 studies found\" and stay inside the claim. The reasoning about the commit time and the advice \"Count it beside the time\" are not attributed to the studies.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year and the population, \"blind and low-vision programmers\". The sample sizes do not change which cost falls outside the measured time.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence tells the player to count invented functions beside the time and not to \"judge the assistant by speed alone\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the time runs \"from the start of a task to the commit\" and is shorter. The explanation needs no other scenario fact.", "suggestedFix": "" }
+  ]
+}

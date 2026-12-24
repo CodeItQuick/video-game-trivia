@@ -1,0 +1,43 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 69,
+      "questionKey": "n0ORtP/+efMH",
+      "setup": "A model added five features to the stable, tested shop app of your team. The features passed 80 percent of their checks. A colleague now wants the same model to build the whole shop app again from an empty folder. The colleague plans with 80 percent again.",
+      "question": "How does the planned 80 percent most likely compare with the real pass rate?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It is too high, because a start from zero is harder for a model"
+        },
+        {
+          "label": "B",
+          "text": "It is too low, because old code limits what a model can do"
+        },
+        {
+          "label": "C",
+          "text": "It is too low, because old code fills the memory of a model"
+        },
+        {
+          "label": "D",
+          "text": "It is about right, because the model and its skills stay the same"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that a pass rate from work on a stable app is too optimistic for the same app from zero.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what a check of a feature is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a success rate from feature work in a sound codebase does not transfer to the construction of a whole system, which goes worse.",
+        "selectedReason": "The existing app supplied structure, conventions and tests. A rebuild has none of these, is much larger, and lets early errors spread, so the real rate is lower than the plan.",
+        "answerableWithoutKnowledge": false
+      }
+    }
+  ],
+  "withoutIntent": []
+}

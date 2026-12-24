@@ -1,0 +1,281 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 5,
+      "questionKey": "j/uN/ivHn7++",
+      "claimIds": [
+        "vibe_coding-12"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"none scored above 60 percent on engineering quality\" and \"Six platforms, three domains and 18 evaluation cells\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 7,
+      "questionKey": "cyjMqxQYcHnH",
+      "claimIds": [
+        "vibe_coding-21"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2025 survey study of marketing and sales professionals\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 8,
+      "questionKey": "bON/nV0TVY27",
+      "claimIds": [
+        "vibe_coding-09"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A multivocal review of 28 peer-reviewed and 19 grey sources\" and \"a 2026 mixed-methods study of 85 surveyed users and 39 interviews\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 9,
+      "questionKey": "GjZgABecevPb",
+      "claimIds": [
+        "vibe_coding-29"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"20 experiments with 737 participants\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 13,
+      "questionKey": "LvRyxdJ+0r4w",
+      "claimIds": [
+        "vibe_coding-95"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"CS achievement correlated at r = .39\" in a study of 100 students, and \"a 2025 study that rewrote 164 HumanEval prompts at CEFR levels across several models\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 14,
+      "questionKey": "AJKVyUKvv79M",
+      "claimIds": [
+        "vibe_coding-01"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"Three qualitative studies of 2025 sessions, videos, interviews and forum posts\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 16,
+      "questionKey": "wTaeLSskmsNC",
+      "claimIds": [
+        "vibe_coding-63"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"the best solved 19 of 22 standards-driven tasks\" and \"SWE-AGI with gpt-5.3-codex and claude-opus-4.6, and MirrorCode\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 17,
+      "questionKey": "QvEAO8cgB4lJ",
+      "claimIds": [
+        "vibe_coding-81"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"DomainCodeBench with ten LLMs\" and \"KOCO-BENCH in 2026\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 18,
+      "questionKey": "nGquY66n1lxj",
+      "claimIds": [
+        "vibe_coding-98"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"the best of 12 LLMs made 18.8 percent of 101 Android apps functionally correct\" and \"AppForge\", \"SWE-Bench Mobile\" and \"OpenHarmony Bench\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 20,
+      "questionKey": "3TL8kkmsMvwE",
+      "claimIds": [
+        "vibe_coding-101"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"a 2024 user study\" that compares interactive explanations \"against 56 and 67 percent for two earlier correction methods\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 34,
+      "questionKey": "E5YHAR/7QvPH",
+      "claimIds": [
+        "vibe_coding-98"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"12 LLMs\" scored on \"101 Android apps\", with \"AppForge\", \"SWE-Bench Mobile\" and \"OpenHarmony Bench\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 36,
+      "questionKey": "Ms60EbFKflDI",
+      "claimIds": [
+        "vibe_coding-46"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"11,579 Cursor and GitHub Copilot sessions from 899 developers\" and \"a 2025 grey literature review\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 37,
+      "questionKey": "xOKRUPDICKP0",
+      "claimIds": [
+        "vibe_coding-74"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"molecular dynamics evaluation of eight state-of-the-art models\" and \"a 2025 benchmark of open-source LLMs\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 38,
+      "questionKey": "qGQwlMMmG6m3",
+      "claimIds": [
+        "vibe_coding-100"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"VISTA, 14 coding systems\" with a \"joint score\" is a benchmark, and \"audited deliveries\" and \"23 failures across 4 apps\" are observations"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "certainty",
+          "inQuestion": "Faults are in \"many exports\", \"because wrong data stops no script\".",
+          "inEvidence": "About 45 percent of the scripts that ran failed silently. The evidence does not say that wrong data never stops a script.",
+          "standing": "wider",
+          "explanation": "\"Many exports\" agrees with 45 percent, and \"What do you expect\" is careful. The reason \"stops no script\" is a rule without exception, and the finding gives only a frequent result.",
+          "suggestedFix": "Change the reason to \"because wrong data often stops no script\"."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "likelihood",
+          "inQuestion": "\"Wrong data stops no script\".",
+          "inEvidence": "Silent failure in about 45 percent of the scripts that ran.",
+          "severity": "minor",
+          "explanation": "The reason has the form of a rule for all scripts. A player who learns it opens the exports and checks the data, and the exact finding leads to the same action.",
+          "suggestedFix": "Change the reason to \"because wrong data often stops no script\"."
+        }
+      ]
+    },
+    {
+      "position": 39,
+      "questionKey": "dxSQrXEE15TQ",
+      "claimIds": [
+        "vibe_coding-22"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"understood what LLM-generated code does in only 32.5 percent of task instances\", a measured rate for \"32 CS1 students\" with no assigned conditions named"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 40,
+      "questionKey": "/ufDvv6HBSeM",
+      "claimIds": [
+        "vibe_coding-83"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"Two within-subjects studies of CS1 students on six debugging tasks each\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 44,
+      "questionKey": "eiPFAXbF+BJR",
+      "claimIds": [
+        "vibe_coding-51"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"Interviews with 22 product team members in 2025, and a 2026 mixed-methods study of 85 surveyed users\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

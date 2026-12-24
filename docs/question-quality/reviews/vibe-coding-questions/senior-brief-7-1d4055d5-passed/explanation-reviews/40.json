@@ -1,0 +1,15 @@
+{
+  "explanationKey": "RxlUqSkqwhvG",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'At a random moment, a conversation is most likely between two turns, and the agent waits for its developer' is the marked state.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the 200 conversations, the random moment and the capacity plan of the setup. It covers the model, the tools and the file reads from the other answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It compares durations: turns 'completed quickly', and the gaps were user idle periods 'that lasted minutes'. A longer state is the likelier one at a random moment.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expected a writing model reads that the model works 'inside a turn, and the turns are the short part'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The trace results come first in the past tense. 'So' introduces the step to a random moment, and 'therefore probably too large' marks the capacity statement as a judgment of the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the products, the 3.2 million users, the 4,300 sessions and the year 2026. It then tells the player to measure the sessions of the own company.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns that a plan for 200 busy agents is probably too large, and to measure before the servers are bought.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the developer sends a short request, looks at the result and then sends the next one. The length of the gaps is a research finding.", "suggestedFix": "" }
+  ]
+}

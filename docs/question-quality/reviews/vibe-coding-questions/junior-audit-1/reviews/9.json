@@ -1,0 +1,121 @@
+{
+  "questionKey": "k0c5kLl+zcCc",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A scientist who hardly codes made a platform for biological data analysis with vibe coding. How much time did that take?",
+  "inferredObjective": "The player recalls the build time from one report.",
+  "givenInformation": [
+    "The builder was a domain expert with little coding experience",
+    "The builder used vibe coding",
+    "The result was an omics analysis platform",
+    "The year was 2026"
+  ],
+  "explanationOnly": [
+    "The year",
+    "The omics field"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "I recall a report of an omics analysis site that came from a few prompts in less than ten minutes. The text alone does not lead to this answer.",
+  "confidence": 0.66,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The platform was a small first version from a few prompts, not a tested product",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The features of the platform and the number of prompts"
+    },
+    {
+      "text": "The build time counts only the generation, without validation of the results",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The start and the end of the measured time"
+    },
+    {
+      "text": "The question is about the report that I recall",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The name or a clear description of the case"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The time until the platform was ready for other scientists to use",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "What the build time includes"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Current tools create a web app with upload, statistics and plots from a few prompts within minutes.",
+      "assumptions": ["The platform was a first version", "Validation is not part of the time"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is possible, but the word \"platform\" suggests more than a first version, and the text does not limit the scope.",
+      "resolvedBy": "The scope of the platform and what the time includes"
+    },
+    {
+      "answer": "B",
+      "argument": "An analysis platform has several modules, and an expert must compare the results with known data. That takes days.",
+      "assumptions": ["The time includes corrections and checks"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It fits the normal pace of a novice who builds a larger tool. The text neither supports nor excludes it over A or C.",
+      "resolvedBy": "What the time includes"
+    },
+    {
+      "answer": "C",
+      "argument": "A focused day is enough for some rounds of prompts and fixes until the main analyses work.",
+      "assumptions": ["The platform has a modest scope"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is as credible as a week, and no given fact separates them.",
+      "resolvedBy": "The scope of the platform"
+    },
+    {
+      "answer": "D",
+      "argument": "A person with little coding experience meets install, data and deployment problems that take weeks.",
+      "assumptions": ["The platform reached real use"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It holds for a product in real use, and the setup does not say that the platform was one.",
+      "resolvedBy": "The state of the platform at the end of the build"
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["omics analysis platform"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "\"How long did the build take?\" has no answer that a skilled person can derive. Each of the four durations is possible for some size of \"platform\".",
+      "recommendation": "Replace the question with one about what a fast build by a domain expert does and does not prove."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The setup does not say what the platform does, how many prompts it took, or if the time includes a check of the results.",
+      "recommendation": "State the scope of the platform and what the measured time includes."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The question asks for the duration of one build in one report. A player who knows it makes no better decision at work.",
+      "recommendation": "Move the duration to the explanation and test the risk or the benefit that it shows."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Omics\" is a term from biology that most software people do not know.",
+      "recommendation": "Write \"biological data analysis\"."
+    }
+  ],
+  "verdict": "replace"
+}

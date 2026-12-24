@@ -1,0 +1,97 @@
+{
+  "questionKey": "8CDjpWtiC4DJ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "'Most experienced professional developers' who work with agents",
+      "inEvidence": "'Experienced professional developers', 13 observed and 99 surveyed in 2025",
+      "standing": "match",
+      "explanation": "The question names the same group as the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A developer adds a feature with a coding agent",
+      "inEvidence": "Experienced developers 'using agents'",
+      "standing": "match",
+      "explanation": "Work on a feature with an agent is an ordinary example of the situation that was observed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Who decides the data model and the structure of the feature",
+      "inEvidence": "'They keep control of design and implementation, and use their expertise to steer the agent'",
+      "standing": "match",
+      "explanation": "Developer A chooses the data model and sends back changes that do not fit. That is control of design plus steering. Developer B accepts the structure of the agent for half of the code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Control of the design marks the typical experienced developer, not the share of typed code",
+      "inEvidence": "Experienced developers 'mostly do not vibe code' and 'keep control'",
+      "standing": "match",
+      "explanation": "The question and the claim both put control with the developer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No sample size or year is given",
+      "inEvidence": "Small field sample, a survey of 99, and an interview study with 'a continuum from delegation to co-creation'",
+      "standing": "match",
+      "explanation": "The continuum allows both styles, but the question asks only about 'most' developers. The missing limits do not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'More like most experienced professional developers'",
+      "inEvidence": "'Mostly', with a moderate grade",
+      "standing": "match",
+      "explanation": "The word 'most' has the same strength as 'mostly' in the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'Field observations of 13 and a survey of 99 experienced developers', 'a 2025 interview study'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "'Because she decides how the feature is built' gives the reason for the resemblance",
+      "inEvidence": "A description of how experienced developers work",
+      "severity": "none",
+      "explanation": "The 'because' explains why Developer A fits the description. It predicts no effect on quality or speed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Two fictional developers are compared with a group pattern",
+      "inEvidence": "A pattern in a group of experienced developers",
+      "severity": "none",
+      "explanation": "The question does not infer from the group what one developer does. The setup states what each one does.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Most' experienced developers",
+      "inEvidence": "'Mostly do not vibe code'",
+      "severity": "none",
+      "explanation": "The question keeps the frequency and does not say 'all' or 'always'.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No system failure is described",
+      "inEvidence": "Observations, interviews and a survey",
+      "severity": "none",
+      "explanation": "Both features can work. The question is about work style only.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Experienced professionals with 'a coding agent'",
+      "inEvidence": "Experienced professionals using agents, 'Models not named'",
+      "severity": "none",
+      "explanation": "The finding is already about professionals and is not tied to one named tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

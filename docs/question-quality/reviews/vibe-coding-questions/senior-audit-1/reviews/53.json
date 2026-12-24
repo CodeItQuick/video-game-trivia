@@ -1,0 +1,51 @@
+{
+  "questionKey": "aEgtFSGb4NUS",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A team chooses a model from a general coding leaderboard for work in an uncommon framework. The question asks for the better way to choose.",
+  "inferredObjective": "The player knows that a general benchmark rank does not transfer to a niche domain, so a team must evaluate models on its own kind of task.",
+  "givenInformation": ["The project uses a niche framework.", "The team selects by general coding benchmark rank.", "The evidence supports a different method."],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "General rankings measure common languages and tasks. Only a trial on tasks from the niche framework shows which model handles it.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Model rank changes between general tasks and niche domains.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "'Test their domain' means to test the candidate models on tasks from the team's domain.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A newer model has a later training cutoff and can know more of a small framework.", "assumptions": ["Recent training data covers the framework"], "contradictsScenario": false, "standing": "wrong", "reason": "Release date is one more indirect signal, and a direct trial shows the ability itself.", "resolvedBy": "" },
+    { "answer": "B", "argument": "If all models are weak in the niche, the low price limits the loss.", "assumptions": ["All candidates perform equally in the framework"], "contradictsScenario": false, "standing": "wrong", "reason": "Price says nothing about fit, and the team does not know that the candidates are equal.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A small set of real tasks in the framework measures exactly what the team needs.", "assumptions": ["The team can run a short trial"], "contradictsScenario": false, "standing": "defensible", "reason": "It replaces a proxy with a measurement on the actual work.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Strong general models tend to be strong in many areas, so the rank is a cheap first filter.", "assumptions": ["General rank transfers to the niche"], "contradictsScenario": true, "standing": "wrong", "reason": "The question asks what to do 'instead', and this is what the team already does.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["Test their domain", "the evidence"],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Trust the rank' repeats the current practice, which 'instead' excludes. 'Pick the cheapest' ignores the fit to the framework. Only 'Pick the newest' tempts a person with some knowledge.",
+      "recommendation": "Replace 'Trust the rank' and 'Pick the cheapest' with other selection signals that teams use, such as a second general benchmark or the choice of similar teams."
+    },
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'Test their domain' says that the domain is tested. The meaning is that the models are tested on tasks from the domain.",
+      "recommendation": "Write 'Test models on their tasks'."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'The evidence' refers to nothing in the setup.",
+      "recommendation": "Ask what the team must do instead, or state the finding in the setup."
+    }
+  ],
+  "verdict": "reword"
+}

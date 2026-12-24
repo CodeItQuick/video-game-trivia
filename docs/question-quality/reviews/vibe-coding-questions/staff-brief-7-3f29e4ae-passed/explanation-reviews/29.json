@@ -1,0 +1,15 @@
+{
+  "explanationKey": "0/IYjWaDb2Up",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Less AI use does not show less building\" supports the statement about built software as the one that goes too far.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The tasks, the shared tools and the three other conclusions are displayed. Market research appears only as part of the cited study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives two reasons: the study measured reported use and not output, and a person \"can also build software with little AI\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the total it says that a total mixes technical tasks with brainstorming, \"so it can make the technical gap look smaller\". The player sees that this conclusion follows from the survey.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The pattern is attributed to the 2025 study and agrees with the evidence. The text says directly what the study did not measure.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It states one large hackathon, the year and that the use is \"reported\" and not a build outcome, which is the decisive limit.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player can carry the rule to work: a figure for AI use does not measure who builds the software, and a total can hide a gap.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that all participants had the same tools, that the survey asked only about AI use, and how use differed by task.", "suggestedFix": "" }
+  ]
+}

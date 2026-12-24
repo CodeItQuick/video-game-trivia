@@ -1,0 +1,13 @@
+{
+  "questionKey": "V0cE3rqj6p4b",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives are about the measurement of missed flaws, and both need the idea that a report covers only what the reviewer saw. The question asks for exactly that choice of measure.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind review says that no knowledge is necessary. The last sentence, 'You want to know if serious flaws still pass', names the target, and only 'your planted flaws' gives a known total. General reasoning finds the answer.",
+      "suggestedFix": "Delete the sentence 'You want to know if serious flaws still pass', so that the player must see without help that the weekly reports hide the missed flaws."
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "TmLpkfDII6y2",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A person who builds features with a coding agent in a repository.",
+      "inEvidence": "899 developers in Cursor and GitHub Copilot sessions, and one developer who built a 108,000-line project with agents.",
+      "standing": "match",
+      "explanation": "The person in the setup is one example of the developers in 'real IDE chat sessions' who work with agents.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One long session holds two finished features and an unwritten plan for a third, and the agent mixes them.",
+      "inEvidence": "Projects that grow, where developers 'start new sessions to refresh context and keep plans in persistent files'. The boundary sends drift within one conversation to another area.",
+      "standing": "match",
+      "explanation": "The mixed details are only the reason to refresh the context. The tested decision is the move to a new session with a written plan, which is the practice that the claim describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The agent has the plan and does not have the old chat details.",
+      "inEvidence": "New sessions refresh the context, persistent files hold the plans, and written project knowledge ended the loss of coherence across sessions.",
+      "standing": "match",
+      "explanation": "The question asks what the agent receives, not how much quality improves. 'Refresh context' and 'persistent files' cover the two halves of that result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A written plan plus a new session carries the plan over and leaves the old details behind.",
+      "inEvidence": "Agents lost coherence across sessions 'until project knowledge was written down'.",
+      "standing": "match",
+      "explanation": "Both say that written knowledge survives a session change and that a new session clears the context.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The answer says to write the plan to a file and gives no advice on its form.",
+      "inEvidence": "The boundary excludes how to write the plan file, and one part rests on a single developer.",
+      "standing": "match",
+      "explanation": "The question does not enter the excluded topic, and the single-developer limit does not change the choice.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One of four steps gives the agent the plan without the old details.",
+      "inEvidence": "Moderate grade, from a large session corpus and an experience report.",
+      "standing": "match",
+      "explanation": "The sentence is about what enters the new session. It promises no error-free third feature, so it needs no stronger grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'11,579 Cursor and GitHub Copilot sessions from 899 developers' and 'a 2026 experience report of 283 sessions'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The step gives the agent the plan without the old details.",
+      "inEvidence": "Observed practice with the stated purpose 'to refresh context'.",
+      "severity": "none",
+      "explanation": "The question states what the new session contains. It predicts no measured improvement in the work of the agent.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One person selects a step in one project.",
+      "inEvidence": "A practice across many developers and one detailed project.",
+      "severity": "none",
+      "explanation": "No group rate or average is turned into a result for this person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The step separates the plan from the old details.",
+      "inEvidence": "The claim gives no rate for this practice.",
+      "severity": "none",
+      "explanation": "The question does not say that all developers do this or that it always prevents mistakes.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The setup reports that the agent mixes details, and the question asks for a step.",
+      "inEvidence": "No benchmark difference is in the claim.",
+      "severity": "none",
+      "explanation": "The question does not ask why the agent mixes the features.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed coding agent.",
+      "inEvidence": "Cursor, GitHub Copilot and the agents of one large build.",
+      "severity": "none",
+      "explanation": "The evidence covers more than one tool and working developers, so a generic coding agent is a fair example.",
+      "suggestedFix": ""
+    }
+  ]
+}

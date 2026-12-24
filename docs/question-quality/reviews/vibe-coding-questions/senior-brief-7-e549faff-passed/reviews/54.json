@@ -1,0 +1,47 @@
+{
+  "questionKey": "V0cE3rqj6p4b",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Sales staff approve analyses that an AI wrote, and the manager trusts them because they report flaws. Which measurement shows whether serious flaws get past them?",
+  "inferredObjective": "The player knows that reports of found flaws say nothing about missed flaws, and that a test with known flaws measures the misses.",
+  "givenInformation": [
+    "Sales staff who cannot program approve each AI analysis.",
+    "They see a warning and the steps of the work.",
+    "The manager trusts the check because the staff report flaws every week.",
+    "You want to know if serious flaws still pass."
+  ],
+  "explanationOnly": [
+    "The warning about errors and the display of steps do not give the staff the skill to find a flaw.",
+    "The name for this method: error seeding, or a test of recall."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Only with flaws that you placed do you know the total, so only then can you count what the staff missed. The other measures look at reported flaws or at agreement, and a missed flaw is invisible in both.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The planted flaws are serious and look like the flaws that the AI makes.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The staff do not know which analyses hold a planted flaw.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The trust of the manager rests on the reports, so test if the reports are true.", "answer": "B", "removedByText": true, "resolvedBy": "The setup says that you want to know if serious flaws still pass." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A known set of flaws gives a detection rate, and the rest of the set is what passes.", "assumptions": ["The planted flaws are realistic"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only measure that can show a miss.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The manager relies on the reports. If a developer rejects most of them, the check is noise.", "assumptions": ["False reports are the concern"], "contradictsScenario": true, "standing": "wrong", "reason": "It measures how accurate the reports are, not the flaws that nobody reported.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A steady count shows that the staff stay attentive.", "assumptions": ["The number of flaws in the analyses is known"], "contradictsScenario": true, "standing": "wrong", "reason": "The manager already uses this evidence, and without the total it does not show misses.", "resolvedBy": "" },
+    { "answer": "D", "argument": "High agreement between reviewers is a usual sign of a reliable check.", "assumptions": ["Reviewers who agree are correct"], "contradictsScenario": false, "standing": "wrong", "reason": "Two people who cannot program can miss the same flaw and agree fully.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence 'They read a warning that the AI often errs, and the tool shows its work in steps' adds nothing that the choice of a measurement needs.",
+      "recommendation": "Remove the sentence, or move it to the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "eGFEfUoDl8j8",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective leaves the comparison undecided because the English of the prompts differs. The reviewer names the same thing as a confounder in prompt quality. The player draws a conclusion from shown counts, so evidence-interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup contrasts \"writes fluent English\" with \"still learns English\", so a person who looks for the one uncontrolled difference finds the answer without knowing that English level affects generated code.",
+      "suggestedFix": "Make the difference between the prompt writers less prominent, for example as one detail among several about the two teams."
+    }
+  ]
+}

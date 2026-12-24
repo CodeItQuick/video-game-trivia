@@ -1,0 +1,93 @@
+{
+  "questionKey": "bON/nV0TVY27",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A proposal claims that vibe coding research supports four uses of an AI model in an order system. The question asks which use the research of early 2026 covers least, so that you must ask for other proof.",
+  "inferredObjective": "The player knows that vibe coding research covers prototypes and early iterations, and says little about long-term maintenance of live systems.",
+  "givenInformation": [
+    "The time is early 2026.",
+    "The team wants to vibe code an order system with little review.",
+    "The proposal lists four tasks.",
+    "The proposal says that published studies support each task."
+  ],
+  "explanationOnly": [
+    "The titles and the number of the published studies."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The term vibe coding dates from early 2025, so studies had little time to follow a live system for a year. The published work concentrates on creation, prototypes and quick changes to pages.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Vibe coding was a named practice for only about one year in early 2026.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Published studies concentrate on new builds, prototypes and page work.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the task with the highest risk for the company.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The clause \"because the published studies cover it least\"."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Evidence for a change in production after a year needs a long study, and the practice is too new for many of those.",
+      "assumptions": ["Few long-term studies of vibe coded systems exist in early 2026."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Time alone limits this evidence, while short experiments can cover the other three tasks.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Studies often measure the first output of a model and not a redesign that follows comments of real users.",
+      "assumptions": ["Research stops at the first version."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Repeated change after feedback is the center of the vibe coding loop, and studies of the practice describe it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Most vibe coding work uses text prompts, so a hand drawing as input looks like a special case.",
+      "assumptions": ["Studies of image input are rare."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The conversion of drawings and screenshots into pages has its own benchmarks and is easy to test in a short experiment.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A version for customers needs more than a demo, and many studies stop at a demo.",
+      "assumptions": ["Studies do not count a trial version as covered."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The path from an idea to a first version is the most common subject of this research.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "least",
+      "decidedBy": "How much of the published vibe coding research covers the task.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

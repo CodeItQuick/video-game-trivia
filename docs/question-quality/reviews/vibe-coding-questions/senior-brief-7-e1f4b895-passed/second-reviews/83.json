@@ -1,0 +1,89 @@
+{
+  "questionKey": "eK1AMv3B2Pq+",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two equal groups, non-coders and professional developers, build similar small tools by vibe coding and rate their own tool. Only low-rated tools get a developer review. Given what surveys of vibe coders show about self-rated quality, which group will receive more of the reviews, and why?",
+  "inferredObjective": "The player knows that professionals judge AI-generated code more critically than non-coders do, and can see that a self-rating trigger therefore sends reviews to the group that needs them less.",
+  "givenInformation": [
+    "The groups have equal size: fifty non-coders and fifty professional developers.",
+    "Both groups vibe code small tools of the same kind.",
+    "Each builder rates the quality of their own tool.",
+    "A developer reviews only the tools with a low rating.",
+    "The manager wants the reviews to reach the builders who need help with faults."
+  ],
+  "explanationOnly": [
+    "The name and the numbers of the survey.",
+    "The goal of the manager, which shows why the expected division is a problem but does not decide it."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Reviews follow low self-ratings. Professionals know what faults to look for in generated code and are more skeptical of it, while non-coders tend to judge a tool by whether it appears to work. With equal groups and similar tools, more low ratings come from the professionals.",
+  "confidence": 0.86,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The groups have equal size and build comparable tools, so the count of reviews follows the rating habits.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A review is triggered only by a low self-rating.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Professionals rate the quality of generated code lower than people without coding experience do.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Non-coders often do not see hidden faults such as weak security or poor error handling, so these faults do not lower their rating.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks which group ought to get more reviews, because the manager wants to reach those who need help.", "answer": "D", "removedByText": true, "resolvedBy": "The question asks which division the evidence leads you to expect, and the setup says that only low ratings trigger a review." }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The tools are small and of the same kind, and both groups use the same sort of AI tool, so both can see similar results and give similar ratings.",
+      "assumptions": ["Coding experience does not change how a builder judges the quality of generated code."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Coding experience changes what a builder inspects. A professional sees structural and security faults that a non-coder does not, so the ratings differ.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Professionals compare the output with the standards of their own work and read the code, so they mark it down more often. Low ratings, and thus reviews, concentrate in their group.",
+      "assumptions": ["Professionals are more critical of generated code than non-coders are.", "The difference in rating habits outweighs any real advantage in the quality of the professionals' tools."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the known pattern that experienced developers are the more skeptical users of AI code, and the review rule turns that skepticism directly into reviews.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Non-coders cannot repair faults and depend on the running tool, so they meet each failure as a user and lower the rating.",
+      "assumptions": ["Faults in small tools are visible in normal use.", "Non-coders exercise their tools more thoroughly than professionals do."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Many faults of generated code do not show in normal use, and professionals test and inspect more, so non-coders do not notice more faults.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A person without coding skill knows that they cannot verify the code, so they can be modest and give a cautious rating.",
+      "assumptions": ["Awareness of missing skill lowers the rating of the product."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "People with less experience tend to trust AI output more, not less, and a tool that appears to work pleases a builder who could not make one before.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["division of the reviews"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Which division of the reviews\" is an indirect way to ask which group gets more reviews. The phrase becomes clear only after the player looks at the answers.",
+      "recommendation": "Ask how the reviews will split between the two groups."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"The manager wants the reviews to reach the builders who need help with faults\" is not used by the question, which asks only for the expected split.",
+      "recommendation": "Remove the sentence, or let the question refer to the goal of the manager."
+    }
+  ],
+  "verdict": "keep"
+}

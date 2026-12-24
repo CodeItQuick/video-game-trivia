@@ -1,0 +1,44 @@
+{
+  "questionKey": "a3DvJe6bP01K",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A study found that marketing and sales staff cannot reliably check AI-generated code. The question asks which other group had the same problem.",
+  "inferredObjective": "The player knows that the ability to verify generated code depends on programming skill, so beginners share the gap of non-technical staff.",
+  "givenInformation": ["Marketing and sales staff could not reliably verify AI-generated code.", "One other group showed the same gap."],
+  "explanationOnly": ["The year 2025"],
+  "selectedAnswer": "B",
+  "selectedReason": "Verification needs code reading and test skill. Novice programmers are the only listed group that is defined by a lack of that skill.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Reliable verification of code needs programming experience.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The study included the listed group as participants or as subjects of its accounts.", "kind": "missing", "changesAnswer": false, "resolvedBy": "The name of the study and the groups that it covered" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Experienced engineers can over-trust plausible output and review it too fast.", "assumptions": ["The gap is one of attention and not of skill"], "contradictsScenario": false, "standing": "wrong", "reason": "The setup says 'could not reliably verify', which is a lack of ability that senior engineers do not share with sales staff.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Beginners cannot yet read unfamiliar code or design tests for it, so they accept what appears to run.", "assumptions": ["The study looked at beginners"], "contradictsScenario": false, "standing": "defensible", "reason": "Their lack of code skill is the same cause as for the staff in the setup.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Auditors look for vulnerabilities and can miss functional errors.", "assumptions": ["Verification covers functional behavior outside the audit"], "contradictsScenario": false, "standing": "wrong", "reason": "The review of code is the profession of this group.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Many data scientists write scripts without tests and have little software training.", "assumptions": ["The study sampled data scientists with weak engineering practice"], "contradictsScenario": false, "standing": "edge-case", "reason": "Data scientists write code regularly, so the same gap holds only for a weak subset.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The word 'Novice' names the lack of skill that the question asks about. 'Senior engineers' and 'Security auditors' are experts in code review, so only 'Data scientists' is a credible wrong answer.",
+      "recommendation": "Replace the two expert groups with groups that have partial code skill, and make sure that the study does not report the gap for them."
+    },
+    {
+      "part": "setup",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks which group a '2025 study' also listed. No work decision, such as who must review the code, depends on the answer as asked.",
+      "recommendation": "Ask which author's generated code needs an independent review."
+    }
+  ],
+  "verdict": "reword"
+}

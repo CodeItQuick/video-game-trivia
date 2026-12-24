@@ -1,0 +1,15 @@
+{
+  "explanationKey": "PYxVFwTwDrTf",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"It does not bring the chat of an earlier day into a new session\" supports the prediction that broken decisions continue.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats the larger window, the daily new session, the code without notes and the old chats, which are all displayed. The 108,000-line build is a cited report.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It separates the room inside one session from the transfer between sessions, which is why the size does not help.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"The whole code can fit, but the decisions are not in the code\" answers a player who thought that a fitting project keeps the decisions.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The report and the chat sessions come first and match the evidence. The statements about the window carry no study attribution, and the text says that the report \"does not measure the size of the effect\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says \"one build\" and \"The report covers one developer\", which is the limit that matters for the advice about a file.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"A file with the decisions addresses this problem\" tells the player what to do in place of a larger window.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that each morning starts a new session, that the tool has no memory feature and that the repository has no notes.", "suggestedFix": "" }
+  ]
+}

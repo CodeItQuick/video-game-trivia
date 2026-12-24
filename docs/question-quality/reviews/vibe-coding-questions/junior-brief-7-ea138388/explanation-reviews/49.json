@@ -1,0 +1,55 @@
+{
+  "explanationKey": "FcG44cP0wwOr",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"A learner who can explain this knows how a model produces text\" supports the marked question about two different answers from one prompt. The study sentence keeps the direction of the finding: knowledge of AI technology predicted prompt quality and overall AI literacy did not.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "\"The uses of chatbots, the names of new models and the reasons of companies\" matches the three displayed wrong answers, and no answer is named by a letter or a position. The study of 45 students appears as support, not as a part of the question.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the mechanism, \"A model picks each next word by chance from the likely words\", and then says that a learner who can explain it knows how a model produces text. That is the knowledge that the quiz must show.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The question about the newest language models is the strongest wrong answer because it also mentions models. The explanation says that \"the names of new models\" is general familiarity, and that overall AI literacy did not predict prompt quality.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "\"A 2024 study of 45 students with ChatGPT found\" marks the start of the research. The judgment of the four quiz questions comes before it without a claim of a study, and \"use the quiz as a hint\" is clearly advice. \"Predicted\" and \"linked\" do not claim more than the evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the population (students), the year and size of the main study, the small size of the other two studies and the preprint status of one. It also says how to use the answer: \"as a hint and not as a verdict on a person\". The missing detail that the 2024 tasks were not coding tasks changes nothing for a training on prompts.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "A player learns to test whether learners can explain how a model produces text, not whether they know products or uses, and to treat the result \"as a hint and not as a verdict on a person\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the target knowledge, \"how a language model works\", and the purpose of the quiz. The explanation adds only subject knowledge about the choice of words by chance and research findings.",
+      "suggestedFix": ""
+    }
+  ]
+}

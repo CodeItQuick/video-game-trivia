@@ -1,0 +1,15 @@
+{
+  "explanationKey": "/3WZJcX9meMk",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Novices add detail to the request when a generated program is wrong\" is the behavior in the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the page with the code and the tests, which the setup shows. The two student groups are presented as studies and not as the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The question asks for an expected behavior, and two observations of beginners who clarified or extended the prompt are the reason to expect it.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expected students to read the code learns that \"they did not trace the code or the failed tests\", and that a page with the code does not change this by itself.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Both study reports stay inside the claim. \"So a page that shows the code\" starts the conclusion, and the sentence about the teacher is clearly advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the first-course population, the year 2026, GPT-4o mini, and the 120 beginning coders of an earlier study.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"A teacher who wants these steps must ask for them\" tells the player what to do with such a page.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the students are beginners, see all three items and get no advice.", "suggestedFix": "" }
+  ]
+}

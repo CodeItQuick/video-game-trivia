@@ -1,0 +1,15 @@
+{
+  "explanationKey": "ZQJ0Qd6cpkdZ",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the results \"do not link trust with the choice of a check, so the conclusion about weaker ways to check goes too far\". That is the marked answer, and no sentence supports another one.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the displayed survey results: the check by a run, the rare automated tests, and confidence that goes with trust. The count of 527 accounts is a research detail. It names answers by content and not by position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the gap: \"These results link trust with the feeling of being sure. They do not link trust with the choice of a check.\" That is a reason and not a repetition.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who thinks that authors with automated tests must be more sure reads that \"authors with a weak check and authors with a strong check feel about equally sure\", so that conclusion follows from the survey.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The findings stay with the \"2025 survey\" and match the evidence. The advice starts with \"In practice\", so it reads as the view of the author and not as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the size and the population: \"A 2025 survey collected 527 accounts from researchers who write code with AI\". The unnamed models change nothing for the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives an action for a review: \"ask an author what was checked, and not only how sure the author is\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the link between trust and confidence, and the missing link between confidence and the way of checking. The explanation needs no other fact of the scenario.", "suggestedFix": "" }
+  ]
+}

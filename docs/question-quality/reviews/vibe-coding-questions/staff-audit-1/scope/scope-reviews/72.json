@@ -1,0 +1,97 @@
+{
+  "questionKey": "McR17a1LhGNb",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Pages that GPT-4V generated in Design2Code.",
+      "inEvidence": "'Design2Code, 484 real web pages', with a judgment on 'GPT-4V pages'.",
+      "standing": "match",
+      "explanation": "The question names the same benchmark and the same model as the figure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The model worked from screenshots of original pages.",
+      "inEvidence": "The task was to turn 'a screenshot or mockup into a web page', with real web pages as the originals.",
+      "standing": "match",
+      "explanation": "The input and the comparison with the original are the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How often judges found the pages fit to replace the originals.",
+      "inEvidence": "Judges found the pages 'fit to replace the original in 49 percent of cases'.",
+      "standing": "match",
+      "explanation": "The setup defines 'fit' as able to replace the original, which is the measure that the judges used.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A share of pages that passed the judgment.",
+      "inEvidence": "The share of pages that the judges accepted.",
+      "standing": "match",
+      "explanation": "The percentage counts accepted pages in both texts, and no effect is involved.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The year 2024, the benchmark and the model are given.",
+      "inEvidence": "Models of 2024 on 484 pages.",
+      "standing": "match",
+      "explanation": "The date and the model name stop a player from the use of the figure for a current model.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'About 50 percent'.",
+      "inEvidence": "49 percent, grade moderate.",
+      "standing": "match",
+      "explanation": "The rounded value is one point from the measured value, and 'about' marks the rounding.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "'Design2Code, 484 real web pages with GPT-4V, GPT-4o, Gemini and Claude models of 2024', and 'Interaction2Code, 127 pages and 374 interactions'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question asks for a frequency.",
+      "inEvidence": "A frequency of 49 percent.",
+      "severity": "none",
+      "explanation": "No reason for the accepted or the rejected pages is given.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The rate covers the judged pages as a set.",
+      "inEvidence": "The rate covers the judged cases.",
+      "severity": "none",
+      "explanation": "The question does not predict the judgment of one page.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Judges accepted the pages about half of the time.",
+      "inEvidence": "Judges accepted them in 49 percent of cases.",
+      "severity": "none",
+      "explanation": "The answer is the rate itself and not a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The rejected pages are not discussed.",
+      "inEvidence": "The claim lists element faults across many pages.",
+      "severity": "none",
+      "explanation": "The question does not use those faults to explain a page.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The result is for GPT-4V in 2024.",
+      "inEvidence": "The 49 percent is for GPT-4V pages.",
+      "severity": "none",
+      "explanation": "The setup names the one model and does not speak of other models or of design work in general.",
+      "suggestedFix": ""
+    }
+  ]
+}

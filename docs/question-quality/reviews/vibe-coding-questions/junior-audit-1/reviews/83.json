@@ -1,0 +1,32 @@
+{
+  "questionKey": "VoLtkyrADSCL",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A 2026 experiment compared human-led and AI-led vibe coding. How many people were in it, to the nearest power of ten?",
+  "inferredObjective": "The player remembers the sample size of one study.",
+  "givenInformation": ["The study is from 2026.", "It compared groups led by human instructions with groups led by AI instructions.", "The framework was controlled."],
+  "explanationOnly": ["The year 2026", "The controlled design of the study"],
+  "selectedAnswer": "C",
+  "selectedReason": "Online controlled experiments with several conditions often recruit some hundreds of people. Seventy is small for several groups, and 7,000 or more is rare for a coding task.",
+  "confidence": 0.7,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The study recruited at the scale of a typical multi-condition online experiment.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The recruitment method and the number of experiments or groups in the study." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A large online platform can bring thousands of people to a short prompt-writing task.", "assumptions": ["The study ran on a large crowd platform"], "contradictsScenario": false, "standing": "edge-case", "reason": "A controlled study at that scale is possible but uncommon.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A product company can run an experiment on its live users.", "assumptions": ["The framework was a product A/B test"], "contradictsScenario": false, "standing": "wrong", "reason": "Groups with assigned instruction sources do not suggest a live product test of this size.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Several conditions with enough people in each one add up to some hundreds.", "assumptions": ["Recruitment was online and had several conditions"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the usual scale for a controlled behavioral study with several groups.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Many laboratory studies of programmers have only some tens of participants.", "assumptions": ["The study ran in a laboratory with one comparison"], "contradictsScenario": false, "standing": "edge-case", "reason": "It fits a small laboratory study, which the text neither says nor excludes.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["controlled framework"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "question", "category": "sufficient-information", "severity": "blocker", "explanation": "\"About how many participants took part overall?\" has no basis in the setup. A player who knows vibe coding well cannot tell 70 from 700 without the paper.", "recommendation": "Ask about the result of the comparison between human and AI instructions, not about the head count." },
+    { "part": "question", "category": "practical-relevance", "severity": "minor", "explanation": "The number of participants is a fact to recall, and no decision at work depends on it.", "recommendation": "Move the number to the explanation." },
+    { "part": "setup", "category": "comprehension", "severity": "minor", "explanation": "\"A controlled framework compared\" is hard to read, because a framework does not compare groups. The writer appears to mean an experiment.", "recommendation": "Write \"controlled experiment\"." }
+  ],
+  "verdict": "replace"
+}

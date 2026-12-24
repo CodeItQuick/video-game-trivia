@@ -1,0 +1,7 @@
+{
+  "questionKey": "r/+2ljnpF1i4",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to choose a progress number that follows the work that remains before a generated system goes to production. The blind review is only more specific: it names the unstated requirements, such as data separation between customers, as that work. The question text tests this, because it asks for the weekly number that measures progress on the remaining work. The player chooses a measure for a team under the facts of a case, so practical-application fits. The player must infer from \"40 companies on one database\" and prompts that \"describe its screens\" that access rules are missing, and must know that approvals and coverage do not show a missing rule.",
+  "flags": []
+}

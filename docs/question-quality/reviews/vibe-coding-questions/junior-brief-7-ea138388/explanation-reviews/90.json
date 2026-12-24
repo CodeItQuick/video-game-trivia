@@ -1,0 +1,15 @@
+{
+  "explanationKey": "kdzg8dZlGWcE",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It supports the comparison with the paid totals: \"the assistant did not make them. A person can compare the numbers\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The paid totals, the assistant's tests, its explanation, the type checker and the linter are the displayed options. The 11,579 sessions are described as a study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is independence: the paid totals \"come from before the rewrite\", so an error of the assistant cannot be in them.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the twelve passed tests, it says that the assistant \"chose the expected values\" and that a misread rule can \"repeat the same mistake\" there.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The argument about the records stands before the study and does not claim its support. \"Common\" is a loose word for a claim without a rate, but the next sentences give the source and say that it \"did not measure how many faults the habit causes\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the two tools, the 899 developers, the period 2025 to 2026 and the limit \"sessions in public repositories only\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to compare rewritten code with results that existed before it, and to give less trust to tests and explanations from the same assistant.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The question says that the discounts must stay the same, and the answer itself names old invoices with paid totals. That these are older than the rewrite follows from those words.", "suggestedFix": "" }
+  ]
+}

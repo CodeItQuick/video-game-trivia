@@ -1,0 +1,100 @@
+{
+  "questionKey": "NC5APzG8889x",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Non-coders and professional developers who vibe code tools in a company.",
+      "inEvidence": "\"Non-coders, novices and professional developers\" in a survey of 162 vibe coders.",
+      "standing": "match",
+      "explanation": "The two groups of the setup are two of the groups that the claim compares.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each builder rates the quality of their own tool, and a low rating starts a review.",
+      "inEvidence": "Vibe coders report how they perceive the quality of vibe-coded software.",
+      "standing": "match",
+      "explanation": "A self-rating is a perception of quality. The review rule is a scenario detail that turns this perception into a count.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Equal review counts show equal opinions, and not equal numbers of faults.",
+      "inEvidence": "Perceived quality is similar, but the \"capacity to evaluate, debug and verify it differs\".",
+      "standing": "match",
+      "explanation": "The answer depends on the difference between perceived quality and the ability to verify it, which is the content of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The counts do not show which group makes more faults.",
+      "inEvidence": "The capacity differs with experience, and no fault count is given.",
+      "standing": "match",
+      "explanation": "\"They leave it open\" does not claim that non-coders make more faults, which the claim does not report.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The player learns not to read self-ratings as a measure of faults.",
+      "inEvidence": "A survey, and a think-aloud study with students on Replit.",
+      "standing": "match",
+      "explanation": "The student study limits the size of the difference in capacity, but the question states no size.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The counts \"leave it open\".",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The answer withholds a conclusion, so it needs no more certainty than the evidence gives.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2026 survey of 162 vibe coders, and a 2025 think-aloud study\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The conclusion stays open \"because the opinion of the builder starts each review\".",
+      "inEvidence": "Similar perceptions with different capacity to verify.",
+      "severity": "none",
+      "explanation": "The \"because\" refers to the review rule in the setup. It does not say that experience causes fewer faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A judgment about two groups of fifty.",
+      "inEvidence": "Differences between groups.",
+      "severity": "none",
+      "explanation": "No single builder receives a verdict.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No frequency of faults or missed faults is given.",
+      "inEvidence": "No rate of faults in the claim.",
+      "severity": "none",
+      "explanation": "The answer says only what the counts cannot show.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The reading of a review count.",
+      "inEvidence": "A survey and a think-aloud study, with no benchmark.",
+      "severity": "none",
+      "explanation": "No system and no failed task are part of the question.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Non-coders and professionals in a company.",
+      "inEvidence": "The survey covers both groups, and the students belong to the second study.",
+      "severity": "none",
+      "explanation": "The answer rests on the similar perceptions from the survey, and it does not carry the student result to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "GoWHf+QuwP3c",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate a diagnosis by the student from other content of a chat log. The author names repeated requests as the contrast, and the reviewer names activity, symptoms and a final result, which is a wider form of the same contrast. The player says which data supports a statement, so evidence-interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The teacher says that the students \"diagnosed many faults\", and only one answer, \"which line fails and for what reason\", describes a diagnosis in everyday language. The meaning of the word is enough.",
+      "suggestedFix": "Make one wrong answer look like a diagnosis, for example messages that name the failing line but repeat a reason that ChatGPT gave, so that the player must decide who did the diagnosis."
+    }
+  ]
+}

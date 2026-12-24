@@ -1,0 +1,100 @@
+{
+  "questionKey": "noqhUCmHTXla",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Women and men who take part in a large hackathon.",
+      "inEvidence": "Participants of 'one of the largest hackathons', plus a survey of 2,692 Norwegian students.",
+      "standing": "match",
+      "explanation": "The setup describes the same kind of event and compares the same two groups.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "All participants had the same generative AI tools, and a survey asked only about AI use.",
+      "inEvidence": "A quantitative hackathon study with 'self-reported use'. The claim does not say that all participants had the same tools.",
+      "standing": "match",
+      "explanation": "Equal access is a detail that the scenario adds. It makes one wrong answer a valid conclusion, but the correct answer does not depend on it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The survey measured AI use, so a conclusion about the amount of software built goes further.",
+      "inEvidence": "'Self-reported use, not build outcomes'.",
+      "standing": "match",
+      "explanation": "The correct answer is exactly the outcome that the boundary excludes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Women reported less use for coding, prototyping and API integration, and about equal use for brainstorming.",
+      "inEvidence": "Women used it less for the same three tasks, with 'minimal or reversed gaps for brainstorming and market research'.",
+      "standing": "match",
+      "explanation": "The gaps go the same way, and 'about equal' agrees with 'minimal'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The player must see that reported use does not show who built the software.",
+      "inEvidence": "The boundary limits the data to self-reported use.",
+      "standing": "match",
+      "explanation": "The question teaches the most important limit, and the words 'reported' and 'survey' show the self-report.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The setup gives the result of one survey, and the answer rejects a conclusion that is too strong.",
+      "inEvidence": "Grade moderate, one hackathon study and one student survey.",
+      "standing": "match",
+      "explanation": "The question makes no general statement about women and men outside the survey.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'A 2025 quantitative study of one of the largest hackathons, and a 2024 survey of 2,692 Norwegian students', with 'self-reported use'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause of the difference in use is given.",
+      "inEvidence": "An observed difference in reported use.",
+      "severity": "none",
+      "explanation": "The setup only reports the difference between the groups.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The text speaks of the women and the men as groups.",
+      "inEvidence": "Group differences in use.",
+      "severity": "none",
+      "explanation": "No statement is made about one participant.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Women 'reported less AI use than men' in this survey.",
+      "inEvidence": "Women used it less for the named tasks.",
+      "severity": "none",
+      "explanation": "The sentence reports one result and does not say that it always occurs.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No system fails in the scenario.",
+      "inEvidence": "The study measured use by people, not failures of systems.",
+      "severity": "none",
+      "explanation": "The question does not explain a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The conclusions concern 'this survey about AI use'.",
+      "inEvidence": "One large hackathon and one student survey.",
+      "severity": "none",
+      "explanation": "The question stays with one hackathon and does not extend the result to professional work.",
+      "suggestedFix": ""
+    }
+  ]
+}

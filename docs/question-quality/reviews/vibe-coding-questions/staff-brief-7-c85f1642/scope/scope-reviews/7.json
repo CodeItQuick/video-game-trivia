@@ -1,0 +1,100 @@
+{
+  "questionKey": "cyjMqxQYcHnH",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Sales staff who cannot program and who approve AI-written analyses.",
+      "inEvidence": "Marketing and sales professionals who cannot program.",
+      "standing": "match",
+      "explanation": "The sales staff of the setup are the group that the 2025 study surveyed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The staff see code and a plain summary, and a warning says that the tool often errs.",
+      "inEvidence": "\"Business users warned that the AI errs\" judged AI-generated code.",
+      "standing": "match",
+      "explanation": "The warning and the review task are the same as in the claim. The plain summary is a detail of the scenario that does not change the situation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The staff approve analyses with serious flaws, such as a summary with four of five requested regions.",
+      "inEvidence": "The users \"still missed critical flaws, many needing no technical knowledge\".",
+      "standing": "match",
+      "explanation": "A missing region is a flaw that a reader can see without code, and the claim reports many missed flaws of that kind.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The case speaks against a lack of programming knowledge as the explanation.",
+      "inEvidence": "Many of the missed flaws needed no technical knowledge.",
+      "standing": "match",
+      "explanation": "If a flaw needs no technical knowledge, a lack of that knowledge does not explain why it was missed. The answer follows directly from the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The conclusion is tied to \"this typical case\".",
+      "inEvidence": "Many flaws, not all, needed no technical knowledge.",
+      "standing": "match",
+      "explanation": "The question does not say that programming knowledge never matters. It limits the conclusion to a case with a visible flaw.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The case \"speaks against\" one explanation.",
+      "inEvidence": "Moderate grade, with consistent results for beginners in 2024 and 2025.",
+      "standing": "match",
+      "explanation": "\"Speak against\" is weaker than \"disprove\", and the visible flaw carries the reasoning.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2025 survey study of marketing and sales professionals\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question removes one explanation and leaves the others open.",
+      "inEvidence": "The claim reports missed flaws and does not name why the users missed them.",
+      "severity": "none",
+      "explanation": "The correct answer does not claim that trust, instructions or reading habits caused the approvals.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The reasoning is about one approval of a summary with four regions.",
+      "inEvidence": "Many missed flaws needed no technical knowledge.",
+      "severity": "none",
+      "explanation": "The visible flaw is given in the setup, so the conclusion about the case does not come from a group average.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The staff approved \"most\" flawed analyses in the test, and the case is \"typical\".",
+      "inEvidence": "Users \"still missed critical flaws\", and \"many\" needed no technical knowledge.",
+      "severity": "none",
+      "explanation": "The rate belongs to the test in the scenario. The question does not state that all staff always miss such flaws.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The facts of the case itself count against an explanation.",
+      "inEvidence": "A survey study, with no benchmark difference.",
+      "severity": "none",
+      "explanation": "No score across tasks is used to explain a system failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Sales staff with an AI analysis tool.",
+      "inEvidence": "Marketing and sales professionals who judged AI-generated code.",
+      "severity": "none",
+      "explanation": "The scenario stays with the professional group of the study.",
+      "suggestedFix": ""
+    }
+  ]
+}

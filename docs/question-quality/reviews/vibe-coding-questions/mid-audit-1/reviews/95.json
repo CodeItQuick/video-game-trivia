@@ -1,0 +1,34 @@
+{
+  "questionKey": "P/BP/qUtop76",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Developers who used AI chat in their editor had to control the context of the model on growing projects. In what place did they store their plans?",
+  "inferredObjective": "The player knows that a plan in a file survives a session, so the model can load it again.",
+  "givenInformation": ["The data is 11,579 IDE chat sessions.", "The developers managed what the model knew.", "Their projects grew."],
+  "explanationOnly": ["The number 11,579"],
+  "selectedAnswer": "C",
+  "selectedReason": "A chat session loses its context when it ends or fills up. A file in the project stays, and the developer can give it to the model in each new session.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A model does not keep the content of an earlier chat session.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The developers wanted the model to read the plans.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Where do most developers keep a plan by default, with no attention to the context of the model.", "answer": "A", "removedByText": true, "resolvedBy": "The setup says that the developers managed what the model knew" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The chat is where the plan is made, and the model can see it there with no extra step.", "assumptions": ["One session is long enough for the whole project."], "contradictsScenario": true, "standing": "wrong", "reason": "The projects grew over many sessions, and a plan that is only in one chat is lost to the next one.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Teams do send plans to each other by email.", "assumptions": ["The plan is for people and not for the model."], "contradictsScenario": true, "standing": "wrong", "reason": "The assistant in the IDE does not read the email, so this does not manage what the model knows.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A plan file in the repository is available in each session, can be edited, and has a version history.", "assumptions": ["The assistant can read project files."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only place that lasts across sessions and that the model can read.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Many developers never write a plan down.", "assumptions": ["The developers did not share the plan with the model."], "contradictsScenario": true, "standing": "wrong", "reason": "A plan that nobody writes cannot be part of what the model knows.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["managed what the model knew"],
+  "answerShownByForm": "C",
+  "findings": [
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "\"In email\" and \"In their heads\" cannot give the model any information, so a person with some knowledge drops them at once. Only \"In chat only\" stays as a real competitor.", "recommendation": "Replace both with places that a developer can believe in, such as code comments or the commit history." },
+    { "part": "answers", "category": "guess-resistance", "severity": "major", "explanation": "\"In persistent files\" is the only answer with a favorable adjective, and \"In chat only\" carries the limiting word \"only\". The form shows which one is the good practice.", "recommendation": "Write \"In project files\" and \"In the chat\"." }
+  ],
+  "verdict": "reword"
+}

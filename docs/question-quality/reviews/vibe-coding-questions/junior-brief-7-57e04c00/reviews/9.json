@@ -1,0 +1,40 @@
+{
+  "questionKey": "zDDLtvf5HN+o",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "One clinician without much coding skill built a small supply counter with an AI tool in about 13 hours. Which of four projects is the closest and safest match for a nurse with the same tool and two days?",
+  "inferredObjective": "The player can judge how far one success report carries, and picks a first project of similar size, data sensitivity and risk.",
+  "givenInformation": [
+    "A clinician with little coding experience built an app that counts medical supplies",
+    "An AI tool wrote the code",
+    "The app met eight requirements after about 13 hours, by the clinician's own report",
+    "The nurse has little coding experience, two days and the same tool"
+  ],
+  "explanationOnly": [
+    "The result is self-reported, so it does not show that the app is secure or correct"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A repair list for wheelchairs is a small inventory app like the supply counter. It holds no patient data, gives no medical advice and does not protect other systems, so the report says the most about it.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A good first trial resembles the reported app in size and in the harm that a fault causes", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Patient records, login and medicine advice carry security or safety risks that a novice cannot check", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which project gives the ward the most value?", "answer": "C", "removedByText": true, "resolvedBy": "The question asks for the fit with the report and for a first trial" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A chat page is one screen, and an AI tool can produce one in an hour.", "assumptions": ["Wrong medicine answers cause no harm in a trial"], "contradictsScenario": false, "standing": "wrong", "reason": "The page is quick to build, but the nurse cannot check open-ended medicine answers, and the report covers only a counting app.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A login page is one small and well-known component.", "assumptions": ["The nurse can judge if the login is secure"], "contradictsScenario": false, "standing": "wrong", "reason": "A shared login guards every ward app, so a hidden fault exposes all of them. The report has no evidence about security work.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One small ward limits the number of records, and the user knows the domain as the clinician did.", "assumptions": ["A small ward makes a record system small"], "contradictsScenario": false, "standing": "wrong", "reason": "Records need privacy, access control and an audit trail, whatever the ward size. That is far from a supply counter.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It tracks the state of equipment, as the reported app tracks supplies, and a mistake is easy to see and cheap.", "assumptions": ["The list holds no patient data"], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the reported app in type, size and risk, and it fits in two days.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "The similarity of the project to the reported app, as a first trial", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

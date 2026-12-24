@@ -1,0 +1,42 @@
+{
+  "questionKey": "TdX9nWQrHb5p",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An accessibility audit predates a model rewrite of every screen that was meant to improve accessibility. How far can you still rely on the audit?",
+  "inferredObjective": "The player knows that a general improvement request to a model can introduce new accessibility faults, so changed screens need a new audit.",
+  "givenInformation": [
+    "An AI model generated the Android screens with Jetpack Compose.",
+    "An audit counted the accessibility faults last week.",
+    "Yesterday the model received each screen with the request \"improve the accessibility\".",
+    "The model changed every screen."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "The audit describes code that no longer exists. A general request can repair some faults and create others, so the old count is neither a limit nor an estimate.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A model can add accessibility faults when it receives a request to improve accessibility.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Nobody audited the screens after the change.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The only instruction was to improve accessibility, so the old count looks like an upper limit.", "assumptions": ["The model never adds a fault during such a change."], "contradictsScenario": false, "standing": "wrong", "reason": "Model edits can break labels, roles or focus order, so the old count is not a guaranteed limit.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Every screen changed, and the direction of the change in faults is unknown until a new audit.", "assumptions": ["Such a request can have side effects."], "contradictsScenario": false, "standing": "defensible", "reason": "It claims only a possibility that people who use these tools know, and that possibility makes the old count unreliable.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A targeted request usually helps, so the real count is probably lower now.", "assumptions": ["The request succeeded on the screens."], "contradictsScenario": false, "standing": "wrong", "reason": "It states a lower count as a fact, and nobody measured the changed screens.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Compose supplies default semantics for its components, so the toolkit influences accessibility strongly.", "assumptions": ["The code of a screen has no effect on the faults."], "contradictsScenario": true, "standing": "wrong", "reason": "Labels, contrast and touch targets depend on the code of the screen, and that code changed.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Only answer B has a cautious qualifier: \"can add new faults\". The others state certain results: \"removes faults\", \"now have fewer faults\" and \"decides the number of faults\". A player who looks for the cautious statement picks B without knowledge of model edits.",
+      "recommendation": "Give the answers one level of certainty, for example with \"probably\" in answers A and C, and keep the claim of a worst case or a lower count wrong."
+    }
+  ],
+  "verdict": "reword"
+}

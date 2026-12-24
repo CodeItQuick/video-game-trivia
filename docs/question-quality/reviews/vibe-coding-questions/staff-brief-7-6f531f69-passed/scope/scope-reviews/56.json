@@ -1,0 +1,100 @@
+{
+  "questionKey": "JnyjCz8uvuoL",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Beginners in a course who write prompts for small programs.",
+      "inEvidence": "120 beginning coders and more than 900 CS1 students.",
+      "standing": "match",
+      "explanation": "\"Beginners\" in a course are the \"beginning coders\" and \"CS1 students\" of the boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A generated program fails, and the beginners add details to the same prompt.",
+      "inEvidence": "When a generated program is wrong, novices add detail to the request instead of starting over.",
+      "standing": "match",
+      "explanation": "The setup repeats the studied situation: \"they add details to the same prompt\" is \"kept extending a failing prompt\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Growth of prompt skill shows in the success of first prompts from an early to a late task, and not in the edits inside one task.",
+      "inEvidence": "The boundary reports that the prompting of the 120 beginners \"did not improve during the study\", although they kept adding detail.",
+      "standing": "match",
+      "explanation": "The evidence separates added detail from improvement over time, and the correct answer measures improvement over time. The claim does not say how the study measured improvement, but the question does not state a method of the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The claim of the teacher is open and needs a test. A more precise final prompt does not prove it.",
+      "inEvidence": "Beginners extended prompts, and their prompting did not improve.",
+      "standing": "match",
+      "explanation": "The doubt about the teacher goes the same way as the finding that detail came without improvement.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No model or year is named, and no result of the comparison is given.",
+      "inEvidence": "A code model of 2023 and GPT-4o mini in 2026.",
+      "standing": "match",
+      "explanation": "The age of the models does not change which comparison tests a claim about learning.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "It asks which comparison tests the statement, and it does not say that beginners never improve.",
+      "inEvidence": "Moderate grade, two student groups.",
+      "standing": "match",
+      "explanation": "The word \"tests\" leaves the result open, so the question claims less than the finding.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"beginners kept extending a failing prompt\" and \"students whose prompts failed clarified their intent\" describe measured behavior. No assigned conditions are named."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause of better or worse prompts is stated.",
+      "inEvidence": "The study describes what beginners did after a failure.",
+      "severity": "none",
+      "explanation": "The question asks for a comparison and not for an effect of practice.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The statement is about the group of beginners in the course.",
+      "inEvidence": "Results about groups of beginners.",
+      "severity": "none",
+      "explanation": "\"They learn to write better prompts\" is about the group, and no single student is judged.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The adding of details is a fact of this one course.",
+      "inEvidence": "Novices add detail when a program is wrong.",
+      "severity": "none",
+      "explanation": "The setup describes one case and does not say that all beginners always do this.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "It does not explain why a program failed.",
+      "inEvidence": "No benchmark difference is reported.",
+      "severity": "none",
+      "explanation": "The failure of a program is only the start of the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The scenario stays with beginners in a course.",
+      "inEvidence": "Beginning coders and CS1 students.",
+      "severity": "none",
+      "explanation": "The question does not move the result to professionals or to another kind of product.",
+      "suggestedFix": ""
+    }
+  ]
+}

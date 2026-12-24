@@ -1,0 +1,15 @@
+{
+  "explanationKey": "3kgovufZ0jAV",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The model tier decides much of the result for a whole app\" supports the paid model of a higher tier.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Luck, a plan and a longer memory are the displayed alternatives, and the close results of each tool are in the setup. The study with 16 functions is clearly marked as a 2025 study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a gap of the same size between tiers: paid models built \"11 to 14 of the functions, and free models built 0 to 4\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The player who chose the plan reads that it \"can help a little, but the evidence here shows no such gap\". That is enough for a question about the most likely cause.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Both results carry their year and their source type, and the numbers equal the evidence. The text says openly that the evidence shows no gap for a plan or memory. The advice follows after \"So\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the years 2025 and 2026, the people without technical knowledge and the 13 frontier models. These people match the colleagues of the setup.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"So check the model before you blame the request\" is a direct action.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The same request, the three attempts and the counts are in the setup. The tier is the asked cause, and the text does not claim it as a known fact of the two tools.", "suggestedFix": "" }
+  ]
+}

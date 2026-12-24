@@ -1,0 +1,47 @@
+{
+  "questionKey": "xCGiWcKGjNdY",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Students wrote code that handles an empty list, but their prompts for the same function did not mention it. Which possible reason for the omission is contradicted by the fact that their own code handled the case?",
+  "inferredObjective": "The player can use evidence to rule out a cause: a person who handles an edge case in code knows of it, so its absence from a prompt is a problem of specification and not of knowledge.",
+  "givenInformation": [
+    "Each student wrote the average function by hand, and all pass the tests.",
+    "Each student then described the same function in a prompt for an AI model.",
+    "Many AI versions fail the same tests because an empty list crashes them.",
+    "The prompts of those versions do not mention an empty list."
+  ],
+  "explanationOnly": [
+    "The students are in a first programming course."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The same tests include an empty list, and all the handwritten functions pass them. The students therefore dealt with the case themselves, which contradicts the idea that they did not know of it.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The tests that the handwritten functions pass include the empty list.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A beginner whose average function survives an empty list wrote a check for it on purpose, because the plain division by the length fails.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The students wrote the function by hand before they wrote the prompt.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks which explanation the handwritten functions support, not which one they contradict.", "answer": "A", "removedByText": true, "resolvedBy": "The words \"speak against\" say that the functions contradict the explanation." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The students had to write the check themselves in the handwritten version, so they knew that code does not get it for free.", "assumptions": ["Students expect the same from an AI model as from their own code"], "contradictsScenario": false, "standing": "wrong", "reason": "Handwritten code says nothing about what a student expects from a model. This explanation stays possible.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A student who wrote the check a short time ago must see that the prompt has no such line.", "assumptions": ["Knowledge of the case makes a person notice its absence in a text"], "contradictsScenario": false, "standing": "wrong", "reason": "A person can know a case and still not see that a description omits it. The functions do not test that.", "resolvedBy": "" },
+    { "answer": "C", "argument": "All the handwritten functions pass the tests that contain the empty list, so each student met the case and solved it.", "assumptions": ["The passing code shows knowledge of the case"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only explanation about knowledge of the case, and the working functions show that knowledge directly.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A student who can express the case in code can also express it in words.", "assumptions": ["Skill in code transfers to skill in prose"], "contradictsScenario": false, "standing": "wrong", "reason": "Code and natural language are different skills, so correct code does not rule out a problem with words.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["Which explanation for these prompts do the handwritten functions speak against?"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The sentence \"Which explanation for these prompts do the handwritten functions speak against?\" puts the object first and the verb at the end. \"Explanation for these prompts\" also does not say that the gap in the prompts is the thing to explain.",
+      "recommendation": "Name the gap and put the subject first, for example: the handwritten functions contradict which explanation for the missing case in the prompts?"
+    }
+  ],
+  "verdict": "keep"
+}

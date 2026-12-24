@@ -1,0 +1,40 @@
+{
+  "questionKey": "EDRA1lwsLbQQ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The company measures the time from task start to commit, and it fell. Which extra count reveals a cost that this time cannot contain?",
+  "inferredObjective": "The player sees that a time metric that ends at the commit already absorbs effort before the commit, and misses defects that ship in the code.",
+  "givenInformation": [
+    "Blind developers use an AI code assistant with a screen reader.",
+    "The measured time runs from the start of a task to the commit.",
+    "That time is now shorter.",
+    "The lead sees only advantages.",
+    "One more count for each task is proposed."
+  ],
+  "explanationOnly": [
+    "A screen reader reads the screen aloud."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Tool changes, repeated requests and rejected suggestions all take time before the commit, so the measured time contains them. A call to an invented function that stays in the code costs its time after the commit.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The measured time ends at the commit.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Finished code is the committed code, so its defects appear after the measured period.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "AI assistants sometimes call functions that do not exist, and such a call can pass unnoticed into a commit.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for a burden that the total time hides, such as the mental load of frequent tool changes with a screen reader.", "answer": "A", "removedByText": true, "resolvedBy": "The question asks for a problem that the time does not include. Each tool change uses time before the commit." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Movement between three places is hard with a screen reader, and one total time does not show this strain.", "assumptions": ["Strain counts as a problem apart from its time cost."], "contradictsScenario": false, "standing": "wrong", "reason": "The changes occur between start and commit, so their cost is in the measured time.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Many attempts show that the assistant understands the developer badly, which a short total can mask.", "assumptions": ["The number of attempts matters even if the task ends sooner."], "contradictsScenario": false, "standing": "wrong", "reason": "Each attempt takes place before the commit and lengthens the measured time.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A developer must listen to a whole suggestion before a rejection, which is a cost specific to this group.", "assumptions": ["The listening effort is not visible in the total."], "contradictsScenario": false, "standing": "wrong", "reason": "Listening uses minutes of the task, and the measure includes these minutes.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The clock stops at the commit, and a wrong call that remains causes failures later.", "assumptions": ["The wrong call was not found before the commit."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only count of a result that survives the end of the measured period.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

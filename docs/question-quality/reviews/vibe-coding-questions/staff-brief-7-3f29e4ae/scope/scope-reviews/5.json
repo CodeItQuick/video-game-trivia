@@ -1,0 +1,100 @@
+{
+  "questionKey": "OKTGO4KvpvIJ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Leading AI app builders in 2026, and an order app from one of them.",
+      "inEvidence": "Six AI app builder platforms in 2026, over three domains.",
+      "standing": "match",
+      "explanation": "The type of product and the year are the same. The extension from the six platforms to each leading builder is judged under limits.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A builder generates the app from a description, and no developer looks at it.",
+      "inEvidence": "The platforms produced apps that were scored on engineering quality.",
+      "standing": "match",
+      "explanation": "The question judges the output of the builder without a repair by a developer, which is what the scores describe.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Orders disappear when two people save at the same time, behind screens that look finished.",
+      "inEvidence": "\"Polished user interfaces over absent or broken backends\", with concurrency handling as low as 6 percent.",
+      "standing": "match",
+      "explanation": "Lost data at simultaneous saves is a concurrency fault in the backend, which the study scored.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The other builder probably has the same weakness.",
+      "inEvidence": "None of the platforms scored above 60 percent on engineering quality.",
+      "standing": "match",
+      "explanation": "The weakness was present in all platforms of the sample, so a move between them points to more of the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"These builders share a weak server side\", said of leading builders in general.",
+      "inEvidence": "\"The authors call it descriptive of the sample\", which is six platforms and 18 evaluation cells.",
+      "standing": "wider",
+      "explanation": "The answer states the weakness as a property of the group, and the authors limit it to the six platforms. The claim also gives only the low end of the concurrency scores (\"as low as 6 percent\"), not the score of each platform.",
+      "suggestedFix": "Say in the setup that a 2026 study tested both builders, or change the reason to \"because the builders in a 2026 study shared a weak server side\"."
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The move \"probably\" leaves such faults.",
+      "inEvidence": "Moderate grade, and no platform above 60 percent.",
+      "standing": "match",
+      "explanation": "\"Probably\" keeps the forecast open and fits a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Six platforms, three domains and 18 evaluation cells in 2026\", with scores for engineering quality"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The faults probably stay \"because these builders share a weak server side\".",
+      "inEvidence": "A descriptive score of the backends of six platforms.",
+      "severity": "minor",
+      "explanation": "The answer uses \"because\" to predict the result of a move that the study did not test. The reason only restates the measured weakness, so a player would act the same with the exact finding.",
+      "suggestedFix": "Give the finding as the reason: \"because all builders in a 2026 study had a weak server side\"."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One founder moves to one other builder and \"probably\" keeps such faults.",
+      "inEvidence": "Scores of a small group of platforms.",
+      "severity": "none",
+      "explanation": "The question asks what to expect, and \"probably\" does not make the group result certain for this app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Probably leaves such faults\".",
+      "inEvidence": "No platform scored above 60 percent, and concurrency handling was as low as 6 percent.",
+      "severity": "none",
+      "explanation": "The answer states a probability and not a certain result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The setup gives the fault, and the question asks about the next builder.",
+      "inEvidence": "Backend scores across 18 evaluation cells.",
+      "severity": "none",
+      "explanation": "The correct answer is a forecast about faults of this type and not a proof of why the first app failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Leading AI app builders share the weakness.",
+      "inEvidence": "Six platforms, with results that are \"descriptive of the sample\".",
+      "severity": "minor",
+      "explanation": "The answer goes from six platforms to the group of leading builders. The sample has several platforms and the answer says \"probably\", so the practical decision of the player stays the same.",
+      "suggestedFix": "Limit the answer to the builders that the study tested."
+    }
+  ]
+}

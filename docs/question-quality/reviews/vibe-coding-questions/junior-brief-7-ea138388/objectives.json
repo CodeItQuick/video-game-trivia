@@ -1,0 +1,1165 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 13,
+      "questionKey": "X1LNmWisMT+B",
+      "setup": "In a survey, novice programmers named learning and experimentation as their reasons to build software from prompts. Your team adds a mode for novices to its AI coding tool. The team wants to know if the mode serves the first reason.",
+      "question": "Which measure shows best if novices learn to program with the mode?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The share of novices who say that the mode teaches well"
+        },
+        {
+          "label": "B",
+          "text": "The share of novices who return to the mode each week"
+        },
+        {
+          "label": "C",
+          "text": "The share of novices who finish an app with the mode"
+        },
+        {
+          "label": "D",
+          "text": "The share of novices who later change code without the mode"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a measure that fits learning, the reason of novices, and not only the output or the use of an AI coding tool.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "that an AI coding tool can write a full app for its user"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can tell a measure of learning (skill that remains without the aid) from measures of satisfaction, retention and output.",
+        "selectedReason": "Learning is a skill that the person keeps when the aid is gone. Only D observes the novice at work on code without the mode. The others observe opinion, habit or a product that the AI can make alone.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 14,
+      "questionKey": "1ge2xMDZudA8",
+      "setup": "An AI assistant offers code while a programmer types. A blind colleague uses a screen reader, a program that reads the screen aloud. The colleague works faster with the assistant, but says: \"A new suggestion starts at almost each pause. They flood me.\"",
+      "question": "Which setting of the assistant addresses this complaint most directly?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It reads each suggestion aloud at a higher speed"
+        },
+        {
+          "label": "B",
+          "text": "It reads each suggestion aloud in a shorter form"
+        },
+        {
+          "label": "C",
+          "text": "It offers a suggestion after the programmer requests one"
+        },
+        {
+          "label": "D",
+          "text": "It offers a suggestion from a more accurate model"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a setting that reduces how often suggestions interrupt a programmer who uses a screen reader.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "that an AI assistant can offer code while a person types"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can find the cause in a user's complaint (suggestions that arrive unasked) and choose the control that acts on it, in place of one that treats a side effect.",
+        "selectedReason": "The complaint is that suggestions start by themselves at each pause. A suggestion on request ends that trigger and keeps the assistant available. The other settings leave a suggestion at each pause.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 16,
+      "questionKey": "brQjABR58vqZ",
+      "setup": "A coding agent wrote a card game for the browser from your written specification. Its report has four lines and says that each line is done. You did not open the game yet.",
+      "question": "Which line of the report is most likely wrong?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The game ends when no player can move"
+        },
+        {
+          "label": "B",
+          "text": "The player selects a card with one click"
+        },
+        {
+          "label": "C",
+          "text": "The game opens in the browser without an error"
+        },
+        {
+          "label": "D",
+          "text": "The page shows the cards of the player"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that the ending condition is the part of a generated game that most likely differs from the specification.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what a specification is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that generated code fails more often in rules that depend on game state than in display, load or simple input, and so knows what to test first.",
+        "selectedReason": "The end condition needs a correct check of all possible moves of all players in a late state of the game. It shows only after a full play, so an agent easily misses a fault there. The other three are common patterns that show at once.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 20,
+      "questionKey": "DfPgevOrqGmd",
+      "setup": "Researchers in a lab write analysis scripts with an AI tool. Each author checks the script and then scores their own confidence in it from 1 to 5. A script with a 4 or a 5 skips the review by a colleague. One such script had only a weak check.",
+      "question": "What most likely explains the high score of this script?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The author scored the research idea and not the script"
+        },
+        {
+          "label": "B",
+          "text": "The author knew that the check was weak and hid it"
+        },
+        {
+          "label": "C",
+          "text": "The author checked an older version of the script"
+        },
+        {
+          "label": "D",
+          "text": "The author trusts the AI tool and felt sure of the script"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose high confidence after a weak check as trust in the AI tool, and not as an unusual mistake or a lie.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "that a script can run and still give a wrong result"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that self-rated confidence can come from trust in the AI tool and not from the quality of the check, so it is a poor gate for review.",
+        "selectedReason": "The score is a feeling of certainty. Trust in the tool gives that feeling without a strong check, and this overconfidence is common. The others need an unusual mistake or dishonesty.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 24,
+      "questionKey": "gP2aNgHHNzdu",
+      "setup": "A student builds a web app with an AI tool for the first time. The student sends 20 prompts, and 12 of them ask the tool to fix a fault. The student asks you what went wrong in this session.",
+      "question": "What do the 12 prompts most likely show?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A student who has too little skill for the tool"
+        },
+        {
+          "label": "B",
+          "text": "A usual amount of repair for such a session"
+        },
+        {
+          "label": "C",
+          "text": "A tool that is weaker than other AI tools"
+        },
+        {
+          "label": "D",
+          "text": "A first prompt that gave too few details"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret a large share of repair prompts as usual for a vibe coding session, and not as a sign of a special fault.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "that a person builds an app with an AI tool in several prompts"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that repair prompts are a large and normal part of building with an AI tool, and does not blame the user, the tool or the first prompt from a count alone.",
+        "selectedReason": "In sessions where a person builds an app from prompts, much of the conversation is test and repair. A count of 12 in 20 fits that. The count gives no evidence on skill, other tools or the text of the first prompt.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 29,
+      "questionKey": "UdWK1vDERMhc",
+      "setup": "A report says that a coding agent wrote 60 percent of the committed code in an average session. Your team lead plans one review process for sessions in which person and agent share the code this way.",
+      "question": "Which extra data best shows whether such shared sessions are common?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The count of agent sessions for each developer"
+        },
+        {
+          "label": "B",
+          "text": "The average share of agent code in each month"
+        },
+        {
+          "label": "C",
+          "text": "The total lines from agents and from people"
+        },
+        {
+          "label": "D",
+          "text": "The count of sessions at each share of agent code"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret an average share of agent code as no proof that the typical session is mixed.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what an average is",
+          "what committed code is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that an average can hide a split distribution and asks for the distribution before a process is built on a typical case.",
+        "selectedReason": "A mean of 60 percent can come from sessions near 0 and near 100 percent. Only a count of sessions at each share shows how many are near the middle.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 33,
+      "questionKey": "HOvwNRFZpkD7",
+      "setup": "An AI model writes a small backend from one prompt, and functional tests judge the result. You choose the web framework. A convention is a default behavior that comes from names or file locations, such as a web address that comes from a file name.",
+      "question": "With which framework does the backend most likely pass the tests?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A popular one with few conventions"
+        },
+        {
+          "label": "B",
+          "text": "A little-known one with many conventions"
+        },
+        {
+          "label": "C",
+          "text": "A popular one with many conventions"
+        },
+        {
+          "label": "D",
+          "text": "A little-known one with few conventions"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that a generated backend passes its tests more often in a popular framework with few conventions.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what a web framework is",
+          "what a functional test is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that models do better with frameworks that are frequent in their training data and that state behavior explicitly in the code.",
+        "selectedReason": "A popular framework is well covered in training data. With few conventions the behavior is written in the code, so the model has fewer hidden rules to break in one attempt.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 38,
+      "questionKey": "Z8/ep6AwfOF0",
+      "setup": "Marketing staff who cannot program check data reports that an AI tool writes with code. They know that the AI often errs. For a test, you hide ten errors in one report. Five need knowledge of code, and five need only careful reading.",
+      "question": "Which result of the test is most likely?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The staff find the reading errors and miss the code errors"
+        },
+        {
+          "label": "B",
+          "text": "The staff report many errors that do not exist"
+        },
+        {
+          "label": "C",
+          "text": "The staff miss several errors of both kinds"
+        },
+        {
+          "label": "D",
+          "text": "The staff find most of the errors of both kinds"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that warned reviewers who cannot program also miss errors that need no technical knowledge.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "that an AI tool can write a report with errors"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that awareness of AI errors does not make a reviewer find them, and that people miss even errors that need no technical skill.",
+        "selectedReason": "The staff cannot find most code errors. People who check a report also seldom find all planted errors, because they skim fluent text, so some reading errors stay too. General awareness does not change this much.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 39,
+      "questionKey": "cTDgtlbxJ/qV",
+      "setup": "Students build web pages with code from an LLM only. A teacher counts how often each student asks the LLM to fix errors. A page that runs is more likely from students with many such requests, regardless of prior knowledge. The teacher wants to know if the requests cause this.",
+      "question": "Which comparison gives the teacher the best answer?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Fix requests behind pages that run against requests behind pages that fail"
+        },
+        {
+          "label": "B",
+          "text": "Students drawn by lot to request fixes against students without this instruction"
+        },
+        {
+          "label": "C",
+          "text": "Pages from before the teacher recommends fix requests against pages from after"
+        },
+        {
+          "label": "D",
+          "text": "Students with many fix requests against students with few, in a larger course"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the comparison that separates the effect of fix requests from other differences between students.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "that an LLM can change code after a request"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can tell a correlation from a cause and knows that random assignment is the comparison that isolates a cause.",
+        "selectedReason": "A draw spreads motivation, time and skill evenly over the two groups, so a difference in the number of running pages comes from the instruction to request fixes. The three other comparisons leave a different explanation open.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 40,
+      "questionKey": "rwSFx4C3hMWb",
+      "setup": "A beginner asked an AI model for a function that calculates ticket prices. The price for children is wrong. Four times, the beginner added a sentence to the prompt and ran the new function. The price is still wrong, and the beginner has no idea why.",
+      "question": "Which omission best explains why the beginner does not know the cause?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The beginner never tested the prices of other tickets"
+        },
+        {
+          "label": "B",
+          "text": "The beginner never started again with a new prompt"
+        },
+        {
+          "label": "C",
+          "text": "The beginner never followed a price through the code"
+        },
+        {
+          "label": "D",
+          "text": "The beginner never gave an example of a correct price"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose an unknown cause of a wrong result as the effect of work on the prompt without a look at the code.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "what a function is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a cause is found by a trace of a value through the code, and that prompt changes and output checks do not show it.",
+        "selectedReason": "The beginner looked only at the prompt and the result. The cause is a step in the function where the child price goes wrong, and a trace of one price shows that step.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 41,
+      "questionKey": "grrgzFntooaT",
+      "setup": "A founder without coding experience built a booking app with prompts to an AI tool. Users report double bookings and lost changes. The founder gave the tool the exact steps that cause each fault. Each repair removed one fault and brought back the other.",
+      "question": "What do these repairs most likely demand from the founder now?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "To divide each fault report into several smaller prompts"
+        },
+        {
+          "label": "B",
+          "text": "To generate the app again with both faults described"
+        },
+        {
+          "label": "C",
+          "text": "To learn how the app stores and changes a booking"
+        },
+        {
+          "label": "D",
+          "text": "To compare AI models until one repairs both faults"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that repairs of a vibe-coded app pull the builder back into programming concepts.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "that an app stores data such as bookings"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player sees that two faults that alternate share a cause in the data handling, and that more prompts do not replace an understanding of it.",
+        "selectedReason": "Double bookings and lost changes both come from the way that the app reads and writes a booking when users act at the same time. The repairs already had good fault reports, so the missing part is a view of that shared mechanism.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 43,
+      "questionKey": "x+g8R1tKO+GV",
+      "setup": "A hotel wants to buy an AI site generator. Office staff with no web experience will manage the site alone. In the sales demo, the tool made a complete site from a short description.",
+      "question": "Which trial task tells the hotel most about the risk that the staff get stuck later?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The staff finish the setup steps without help from the seller"
+        },
+        {
+          "label": "B",
+          "text": "The staff add a two-night weekend rule to one room"
+        },
+        {
+          "label": "C",
+          "text": "The staff generate a site from their own hotel description"
+        },
+        {
+          "label": "D",
+          "text": "The staff generate three designs and choose the best one"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a customization task to test if novices can manage a site from an AI site generator.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what an AI site generator does"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that the first generation is the easy part, and that a specific change to an existing site shows the limits of the tool for its users.",
+        "selectedReason": "Later work consists of precise changes to a site that exists. The rule for one room is the only task of that type. The others repeat setup or first generation.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 47,
+      "questionKey": "a2BnjMSVWw0R",
+      "setup": "Two colleagues each built an internal tool with prompts to an AI model. Each one says: \"I vibe coded this tool.\" You want to know which of them worked closely with the generated code.",
+      "question": "Which question to the two colleagues shows this difference best?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Which parts of the tool did you change by hand?"
+        },
+        {
+          "label": "B",
+          "text": "How many weeks did you work on the tool?"
+        },
+        {
+          "label": "C",
+          "text": "How many prompts did you write for the tool?"
+        },
+        {
+          "label": "D",
+          "text": "Which faults did you find in the tool?"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the question that shows if a vibe coder worked with the generated code or only with its results.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "that a person can build an app from prompts and not open its code"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that \"vibe coding\" covers different practices, and that direct edits of the code separate them better than effort or results do.",
+        "selectedReason": "A person who names parts that they changed by hand opened, read and edited the code. Time, prompt count and faults can all come from a person who never saw a line of it.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 48,
+      "questionKey": "ETkXNWKDLXfR",
+      "setup": "At your company hackathon, 90 percent of the women and 90 percent of the men used generative AI. The organizer says: \"Women and men used AI equally for technical building at this event.\" You can ask for one more table that compares women and men.",
+      "question": "Which table tests the statement of the organizer best?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The AI tools that each group chose"
+        },
+        {
+          "label": "B",
+          "text": "The number of prompts that each group sent"
+        },
+        {
+          "label": "C",
+          "text": "The hours that each group used AI"
+        },
+        {
+          "label": "D",
+          "text": "The tasks that each group gave to AI"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret equal overall use of AI as no proof of equal use for technical building.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "that people use generative AI for code and for other project work"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player sees that an equal adoption rate says nothing about the purpose of the use, and picks the data that measures the purpose in the claim.",
+        "selectedReason": "The claim is about technical building, and only the tasks show if the use was technical or, for example, for slides and text. Amount and tool choice leave the purpose open.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 49,
+      "questionKey": "T4DMxfOnGSKC",
+      "setup": "Small studies linked better results with AI chatbots to one kind of knowledge: how a language model works. You prepare a training on prompts. A quiz with one question must show you which learners already have this knowledge.",
+      "question": "Which quiz question fits this purpose best?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "How can a chatbot save time at work?"
+        },
+        {
+          "label": "B",
+          "text": "Why do companies add chatbots to their products?"
+        },
+        {
+          "label": "C",
+          "text": "Which chatbots use the newest language models?"
+        },
+        {
+          "label": "D",
+          "text": "Why does one prompt give two different answers?"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish knowledge of how a language model works from general AI familiarity.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "what a prompt to a language model is",
+          "that a language model can give different answers to one prompt"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can match a test item to the knowledge that it must measure, and knows that variation in output comes from the way a model generates text.",
+        "selectedReason": "An explanation of two different answers to one prompt needs the idea that a model samples its output. The other items ask for benefits, business motives or product news.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 50,
+      "questionKey": "e681rq/7T9d2",
+      "setup": "You mentor student teams in a four-week hackathon. Each team builds a product with generative AI. After three days, you know one fact about each of four teams and their plans. You have no other information about them.",
+      "question": "Which team is most at risk of a weak final result?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The team that works with free AI tools"
+        },
+        {
+          "label": "B",
+          "text": "The team whose members work apart until the end"
+        },
+        {
+          "label": "C",
+          "text": "The team whose members study subjects outside computing"
+        },
+        {
+          "label": "D",
+          "text": "The team that builds its first app"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that poor communication is a stronger risk for a student team with AI tools than low expertise or less access to AI.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what a hackathon is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that late integration of separate work is a larger project risk than free tools, a different subject of study or a lack of experience.",
+        "selectedReason": "A team that combines its work only at the end finds the conflicts between the parts when no time is left. The other three facts are limits that AI tools, four weeks and a mentor can reduce.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 59,
+      "questionKey": "Q/h/saBiIMeo",
+      "setup": "A learner wrote a prompt for a program that ranks students by average test score. The program runs with two faults. The prompt asks for the highest average first, but the program shows the lowest first. The prompt does not mention missed tests, and the program counts them as 0.",
+      "question": "Which edits repair each of the two faults at its source?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Order: the code. Missed tests: the code."
+        },
+        {
+          "label": "B",
+          "text": "Order: the code. Missed tests: the prompt."
+        },
+        {
+          "label": "C",
+          "text": "Order: the prompt. Missed tests: the code."
+        },
+        {
+          "label": "D",
+          "text": "Order: the prompt. Missed tests: the prompt."
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a fault that needs an edit of the code from a fault that needs an edit of the prompt.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "that an AI model writes code from a prompt",
+          "that a person can edit the prompt or the code"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can separate a fault of implementation (the prompt was right, the code disobeyed) from a fault of specification (the prompt left a case open).",
+        "selectedReason": "The prompt already states the order, so the deviation is in the code. The prompt never states a rule for missed tests, so the gap starts in the prompt.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 60,
+      "questionKey": "uTmlMu3vJlrs",
+      "setup": "A session with a coding agent lasted two hours. The log shows 12 agent turns of about one minute each. A turn runs from a message of the developer to the end of the reply. The team wants shorter sessions, and a colleague proposes a faster model.",
+      "question": "Which information helps you most to find where the two hours went?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "How long the model needed for each reply"
+        },
+        {
+          "label": "B",
+          "text": "What the developer did after each reply"
+        },
+        {
+          "label": "C",
+          "text": "What the agent did in its longest turn"
+        },
+        {
+          "label": "D",
+          "text": "How long each tool call of the agent ran"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a long coding agent session as time between the agent turns and not as slow turns.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "that a coding agent runs tools during its turn"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player adds up the logged agent time, sees that most of the session is outside the turns, and looks there before a faster model is bought.",
+        "selectedReason": "The turns account for about 12 minutes. The other 108 minutes lie between a reply and the next message, which is the time of the developer.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 65,
+      "questionKey": "BrR4peAteByh",
+      "setup": "A team builds a web page in rounds. In each round, a person scores the new version. A chat model reads all earlier versions and scores, and writes the next instruction. A coding model follows it correctly. After ten rounds, the page is worse than in round two.",
+      "question": "Which change addresses the most likely cause of the worse page?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The person and the chat model exchange their two jobs"
+        },
+        {
+          "label": "B",
+          "text": "The person scores each version on more points than before"
+        },
+        {
+          "label": "C",
+          "text": "A second chat model corrects each instruction before its use"
+        },
+        {
+          "label": "D",
+          "text": "A larger chat model writes each instruction from the scores"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose to give the instructions to the person and the evaluation to the AI when AI instructions make a result worse.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "that a coding model builds what the instruction says"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that iterated work drifts when a model gives the direction, and that a person must direct while a model can evaluate.",
+        "selectedReason": "The coding step is ruled out, so the direction is the suspect. Answer A is the only one that gives the direction to the person. Experience with such loops shows that model-written directions drift.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 69,
+      "questionKey": "n0ORtP/+efMH",
+      "setup": "A model added five features to the stable, tested shop app of your team. The features passed 80 percent of their checks. A colleague now wants the same model to build the whole shop app again from an empty folder. The colleague plans with 80 percent again.",
+      "question": "How does the planned 80 percent most likely compare with the real pass rate?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It is too high, because a start from zero is harder for a model"
+        },
+        {
+          "label": "B",
+          "text": "It is too low, because old code limits what a model can do"
+        },
+        {
+          "label": "C",
+          "text": "It is too low, because old code fills the memory of a model"
+        },
+        {
+          "label": "D",
+          "text": "It is about right, because the model and its skills stay the same"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that a pass rate from work on a stable app is too optimistic for the same app from zero.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what a check of a feature is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a success rate from feature work in a sound codebase does not transfer to the construction of a whole system, which goes worse.",
+        "selectedReason": "The existing app supplied structure, conventions and tests. A rebuild has none of these, is much larger, and lets early errors spread, so the real rate is lower than the plan.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 74,
+      "questionKey": "Ty5h36WSXHjG",
+      "setup": "An AI wrote a script that loads your sales, adds the region of each customer and prints a total for each region. The regional totals add up to 1.4 million dollars. The published total for the same sales is 1.0 million.",
+      "question": "Which check tells you most about where in the script the fault is?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Run the script on a second month with a published total"
+        },
+        {
+          "label": "B",
+          "text": "Ask a second AI for its own script and compare the totals"
+        },
+        {
+          "label": "C",
+          "text": "Compare each regional total with the total of last year"
+        },
+        {
+          "label": "D",
+          "text": "Sum the sales before and after the script adds the regions"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a check of an intermediate table against a known total to locate a fault in an AI-written analysis.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "that a script changes data in steps"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can locate a data fault with a control total on each side of a suspect step, here a join that can duplicate rows.",
+        "selectedReason": "If the sum is 1.0 million before the region step and 1.4 million after it, that step duplicates sales. If it is already 1.4 million before, the load is at fault. Each result points to a part of the script.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 75,
+      "questionKey": "INmKiWUJx7Im",
+      "setup": "A model wrote two different scripts that clean phone numbers. You do not understand the code of either script. On ten rows of your data, both scripts give the same correct output.",
+      "question": "Which next step best shows you which script to prefer?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Run both scripts on many more rows like the first ten"
+        },
+        {
+          "label": "B",
+          "text": "Compare the length of the scripts and take the shorter one"
+        },
+        {
+          "label": "C",
+          "text": "Run both scripts on unusual phone numbers until the outputs differ"
+        },
+        {
+          "label": "D",
+          "text": "Ask the model which script handles more cases, and why"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose inputs on which two unread scripts differ, so that their outputs show which one to prefer.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a script and its output are",
+          "that unusual inputs often show faults"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can choose between two opaque programs by a search for inputs on which their behavior differs, and by a judgment of those outputs.",
+        "selectedReason": "Only an input with different outputs separates the scripts, and unusual numbers are where different cleaning rules diverge. You can judge a cleaned number without knowledge of the code.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 77,
+      "questionKey": "jxHROMtlqfMa",
+      "setup": "A programming course shows beginners an AI explanation beside each compiler error. The goal is that beginners lose less time on errors. A trial compares errors with the explanation and errors without it.",
+      "question": "Which trial result best shows that the explanations meet this goal?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Students rate the explained errors as twice as clear"
+        },
+        {
+          "label": "B",
+          "text": "Students open the explanation for nearly every error"
+        },
+        {
+          "label": "C",
+          "text": "Students estimate that each repair takes half the time"
+        },
+        {
+          "label": "D",
+          "text": "Students get from an error to a working build sooner"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a measured gain in repair speed from signs that students like an explanation.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a compiler error and a working build are"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can match a metric to a goal, and prefers measured time to opinions, use counts and estimates.",
+        "selectedReason": "The time from an error to a working build is the time that the goal names, and it is an observed result and not an opinion.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 80,
+      "questionKey": "L7kEYcpYmMhw",
+      "setup": "You build a small tool with an AI assistant. Next month you must repair the tool at a customer site, where no AI assistant is available.",
+      "question": "Which habit during the build best prepares you for that repair?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Run the full set of tests before you accept each change"
+        },
+        {
+          "label": "B",
+          "text": "Ask the assistant to explain each change before you accept it"
+        },
+        {
+          "label": "C",
+          "text": "Explain each change yourself before you accept it"
+        },
+        {
+          "label": "D",
+          "text": "Ask the assistant to comment each function that it changes"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the habit during an AI-assisted build that best prepares a builder for maintenance without the AI.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what an automated test is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that an active explanation in your own words builds and tests understanding, while tests, comments and explanations from the assistant do not prove that you understand.",
+        "selectedReason": "The repair depends on what you understand without help. To explain a change yourself exposes each gap while the assistant is still there to fill it.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 82,
+      "questionKey": "nuX/t4cPg3LF",
+      "setup": "A colleague made a public site with an AI website builder and then changed some colors by hand. The colleague clicked each link and sent each form, and all of them work. Nobody checked if people with disabilities can use the site.",
+      "question": "Which result do you expect from an accessibility check of this site?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Faults in the changed colors alone, because the builder tested the rest"
+        },
+        {
+          "label": "B",
+          "text": "Faults in generated parts, because working buttons can fail screen reader users"
+        },
+        {
+          "label": "C",
+          "text": "A clean result, because each link and form works in the browser"
+        },
+        {
+          "label": "D",
+          "text": "A clean result, because the builder follows the web standards"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that a generated site that works with a mouse still has accessibility faults in its generated parts.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what a screen reader is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a functional click test does not show accessibility, and that generated markup often has accessibility faults.",
+        "selectedReason": "Generated pages often have missing labels, wrong heading order or clickable elements without a role. A mouse test does not find these faults, so a control can work and still be unusable with a screen reader.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 84,
+      "questionKey": "Gio38O4fZzg8",
+      "setup": "After each request, your AI assistant explains its work in a chat panel, edits several files and prints test results in a terminal. A blind colleague uses a screen reader, which reads the screen aloud. The colleague writes code faster with the assistant, but takes a long time to check what one request changed.",
+      "question": "Which change to the assistant targets the most likely cause of the slow checks?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Write a more detailed explanation in the chat panel"
+        },
+        {
+          "label": "B",
+          "text": "List each edit with its reason and test result in one text"
+        },
+        {
+          "label": "C",
+          "text": "Play a sound each time that one of the views changes"
+        },
+        {
+          "label": "D",
+          "text": "Show the chat, the files and the terminal side by side"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the change to AI output that targets the split across views for a screen reader user.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what an AI code assistant is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see that output spread over several places is costly for a person who hears one thing at a time, and can select one linear summary as the remedy.",
+        "selectedReason": "A screen reader gives one stream of speech. The colleague must move between three places and join the parts from memory. One text that holds the edits, reasons and results removes that work.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 86,
+      "questionKey": "mWh9M3TrvdR/",
+      "setup": "A model wrote your booking app. Later, the same model added a reminder, then a calendar view, then a monthly report. Each of the three shows the same ten bookings one day early. All other bookings are correct. The customers of these ten bookings received a confirmation email before the first addition. The emails also show the early date.",
+      "question": "What is the most likely cause of the wrong dates?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The newest feature changes the dates of some stored bookings"
+        },
+        {
+          "label": "B",
+          "text": "The new features build on a date fault in the first version"
+        },
+        {
+          "label": "C",
+          "text": "The model forgot the date format of the app between the prompts"
+        },
+        {
+          "label": "D",
+          "text": "Each new feature has its own fault in the code that reads dates"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose the same fault in several generated features as a fault in the first version that they build on.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "that an app stores data and that features read it"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can use the time order of the evidence to place a fault in the original code and not in the features that show it.",
+        "selectedReason": "The emails had the wrong date before any added feature existed. The cause is thus in the first version, and the three features repeat its wrong data.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 87,
+      "questionKey": "ffgTzO5UJS4X",
+      "setup": "An AI agent built a notes website with a login and smooth animations. You save a note and reload the page, and the note is still there. A day later, you log in to the same account from a second browser that never opened the website before. The page shows your correct name, but no notes. The first browser still shows the note.",
+      "question": "What is the most likely cause of the empty list?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The login creates a new account for each browser"
+        },
+        {
+          "label": "B",
+          "text": "The server deletes the notes when a session ends"
+        },
+        {
+          "label": "C",
+          "text": "The website never sends the notes to a server"
+        },
+        {
+          "label": "D",
+          "text": "The second browser shows an old copy of the page"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a note that exists in only one browser as data that a generated website never stored on a server.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "what a browser and a server are"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can recognize data that exists only in the local storage of one browser, although the app looks as if it saves to an account.",
+        "selectedReason": "The note is present only where the user typed it, while the account name appears in both browsers. This is the pattern of notes in browser storage that the site does not send to the server.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 89,
+      "questionKey": "Im5BczkbKIZO",
+      "setup": "The owner of a web shop builds from prompts, does not read the code and lets the AI do the checks. The request was: \"Members get 10 percent off orders above 50 euros.\" The AI compares its code with this request and reports no difference. The report is correct.",
+      "question": "Which unwanted behavior can the shop still have after this check?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A guest without a membership gets the discount on an order of 80 euros"
+        },
+        {
+          "label": "B",
+          "text": "A member gets the discount when the delivery fee lifts 45 euros above 50"
+        },
+        {
+          "label": "C",
+          "text": "A member gets 5 euros off an order of 80 euros"
+        },
+        {
+          "label": "D",
+          "text": "A member gets the discount on an order of exactly 50 euros"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a behavior that contradicts a request from a choice that the request leaves open.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "what a prompt to an AI tool is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a check against a request cannot find a gap in the request, and can find the case that the request leaves open.",
+        "selectedReason": "The request does not say if the delivery fee counts toward the 50 euros. Code that includes the fee agrees with the request and can still be against the wish of the owner. The other three behaviors conflict with the request.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 90,
+      "questionKey": "KQ27O8Hwz/R3",
+      "setup": "A teammate let an AI assistant rewrite the discount code for your invoices. The discounts must stay the same. Your teammate did not read the code or look at its output. The assistant checked its own work and says that the discounts are correct.",
+      "question": "Which extra record checks the discounts without the judgement of the assistant?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Twelve passed tests that the assistant wrote for the discounts"
+        },
+        {
+          "label": "B",
+          "text": "An explanation from the assistant of each line that changed"
+        },
+        {
+          "label": "C",
+          "text": "A clean report from the type checker and the linter"
+        },
+        {
+          "label": "D",
+          "text": "New totals for three old discounted invoices beside the paid totals"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a check of AI-written code that a person can do from checks that repeat the judgement of the assistant.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "what a test is",
+          "what a type checker and a linter examine"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can select independent evidence for a rewrite: known correct results from the past, not tests or explanations from the author of the code.",
+        "selectedReason": "The paid totals existed before the rewrite and do not come from the assistant. A comparison of new totals with them shows directly if the discounts stay the same.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 94,
+      "questionKey": "ZlPyQ/9UE2rH",
+      "setup": "A course wants beginners to repair errors faster. In a trial, 100 beginners used compiler messages for some errors and AI explanations for others. They scored the clarity of the messages 5 of 10 and the explanations 9 of 10. A repair took about 12 minutes with either one.",
+      "question": "Which assumption behind the plan of the course does this trial contradict?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Beginners repair an error faster when it is clearer to them"
+        },
+        {
+          "label": "B",
+          "text": "Beginners read the explanation of an error before they repair it"
+        },
+        {
+          "label": "C",
+          "text": "Beginners find compiler messages hard to understand"
+        },
+        {
+          "label": "D",
+          "text": "Beginners get correct explanations of their errors from an AI"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret a trial with clearer errors and equal repair times as evidence against a step from clarity to speed.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a compiler message is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can separate perceived clarity from measured performance, and can see that a better rating did not give a faster repair.",
+        "selectedReason": "Clarity increased from 5 to 9 and the repair time stayed at 12 minutes. This contradicts the belief that more clarity gives faster repairs.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 96,
+      "questionKey": "cSwBvEb+U1/q",
+      "setup": "Students build a frontend, and an LLM writes all the code. The more fix requests a student sends to the LLM, the more likely it is that the final code runs. This is true for students with little and with much prior knowledge. A teacher says: \"The fix requests cause the success.\"",
+      "question": "Which other explanation also produces this pattern?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Students whose code already runs stop asking and finish early"
+        },
+        {
+          "label": "B",
+          "text": "Students with a better first version ask less often and succeed more often"
+        },
+        {
+          "label": "C",
+          "text": "Students with more prior knowledge ask more often and succeed more often"
+        },
+        {
+          "label": "D",
+          "text": "Students who work longer ask more often and succeed more often"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret a link between fix requests and runnable code by a second explanation that fits the same pattern.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "that a third factor can move two measures together"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can find a confounder for a positive correlation, and can reject explanations with the wrong direction or with a variable that the data already controls.",
+        "selectedReason": "Time on the task can increase the number of requests and also the chance of success. This gives a positive relation at each knowledge level, without an effect of the requests.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

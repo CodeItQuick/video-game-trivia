@@ -1,0 +1,44 @@
+{
+  "questionKey": "KGiE2pPOdrTR",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Developers without accessibility training do not ask Copilot for accessible code and ignore its manual steps. The question asks which general problem follows.",
+  "inferredObjective": "It appears to test the link between prompt habits and poor web accessibility, but the setup already states that link.",
+  "givenInformation": ["The developers have no training.", "They rarely ask Copilot for accessible code.", "They skip the manual steps that Copilot suggests."],
+  "explanationOnly": ["The assistant is GitHub Copilot."],
+  "selectedAnswer": "D",
+  "selectedReason": "Code that nobody asked to be accessible, with the manual steps skipped, gives sites that are not accessible. The answer negates the word of the setup.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The developers build websites.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The assistant does not add full accessibility without a request.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Accessibility support is itself a feature, and these products lack it.", "assumptions": ["Accessibility counts as a feature."], "contradictsScenario": false, "standing": "wrong", "reason": "It is a vague form of the real effect, and the direct name of the effect is another answer.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Late accessibility repair and legal claims cost more than early work.", "assumptions": ["The organization later repairs the sites or meets a claim."], "contradictsScenario": false, "standing": "wrong", "reason": "Cost is a later effect of inaccessible sites, so the direct effect is the better answer.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Manual steps slow the work.", "assumptions": ["The developers do the manual steps."], "contradictsScenario": true, "standing": "wrong", "reason": "The developers skip the steps, so their work gets faster.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Both habits remove a chance to add accessibility, so the published sites lack it.", "assumptions": ["Nobody corrects the code later."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the direct result of both facts.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The setup says that developers do not ask for \"accessible code\", and the answer is \"Inaccessible sites\". The player only negates a word, so the question tests nothing about software work.",
+      "recommendation": "Ask for a decision, such as which change to the team's workflow corrects these two habits."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Fewer features\", \"Higher costs\" and \"Slower builds\" have no link to accessibility, so no reader of the setup picks them.",
+      "recommendation": "Use wrong answers that all concern accessibility."
+    }
+  ],
+  "verdict": "replace"
+}

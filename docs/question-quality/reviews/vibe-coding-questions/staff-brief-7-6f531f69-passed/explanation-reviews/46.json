@@ -1,0 +1,15 @@
+{
+  "explanationKey": "jaBNlKr+J8XU",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A person who judges their own app knows what it is meant to do, so a weak result can pass as a success\" supports the answer that the clinician was the only judge. The closing advice, \"Ask who judged the result\", points the same way.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The eight requirements, the 13 hours, the unread code, the many corrections and the missing developer are all in the setup or the answers. No answer is named by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a mechanism: the builder knows what the app is meant to do, so the builder can accept a weak result as a success.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the unread code it says \"these requirements are visible on the screen, so a person can judge them without the code\". It also grants that unread code is a risk for later work.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The result is attributed to \"a 2026 case report\", and the text says that the builder evaluated it. The reasoning about self-judgment and the advice to ask who judged are not presented as findings.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The limit that matters is self-evaluation, and \"The builder wrote and evaluated this report\" gives it. \"A 2026 case report\" shows that it is one case, and \"such a build is possible\" keeps the claim narrow.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Ask who judged the result before you use the number\" is a direct action for any reported success.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the clinician built the app and published the report, and that each requirement is visible on the screen. The explanation needs no other scenario fact.", "suggestedFix": "" }
+  ]
+}

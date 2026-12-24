@@ -1,0 +1,46 @@
+{
+  "questionKey": "oPzvTjdKS0g2",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "After a failed test, which hint makes a beginner do something useful that beginners rarely do by themselves?",
+  "inferredObjective": "The player knows that beginners who prompt for code react to a failure with a new prompt, and rarely trace the generated code.",
+  "givenInformation": [
+    "The course is for beginners.",
+    "An AI model writes small programs from the prompts of the students.",
+    "The page can show one hint after a failed test.",
+    "The hint must be for a step that most beginners do not take without help."
+  ],
+  "explanationOnly": [
+    "Studies of beginners who prompt for code see many rewrites of the prompt and little inspection of the code."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Beginners who get code from prompts change the prompt again when a test fails. To trace the failing input through the code is the step that they skip, because it needs them to read the code.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Most beginners edit the prompt by themselves after a failure.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The students can see the generated code.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The teacher wants the hint that repairs the program fastest.", "answer": "D", "removedByText": true, "resolvedBy": "The setup states the wish: a step that most beginners do not take without help." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Beginners write vague prompts, and a clearer goal often repairs the program.", "assumptions": ["Beginners do not rephrase by themselves."], "contradictsScenario": true, "standing": "wrong", "reason": "To rephrase the request is the usual first reaction of a beginner, so it needs no hint.", "resolvedBy": "" },
+    { "answer": "B", "argument": "More detail about the result gives the model the information that it did not have.", "assumptions": ["Beginners do not add detail by themselves."], "contradictsScenario": true, "standing": "wrong", "reason": "To add detail is also a common reaction without help.", "resolvedBy": "" },
+    { "answer": "C", "argument": "To trace a failing input needs the student to read code that the student did not write, and beginners avoid that.", "assumptions": ["The code is visible."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only hint that leaves the prompt and goes to the code, which is the step that beginners skip.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Beginners often do not think of edge cases, so a reminder helps.", "assumptions": ["The failed test does not show the forgotten case to the student."], "contradictsScenario": false, "standing": "edge-case", "reason": "A failed test usually shows the case, and then the student adds it to the prompt without help. The hint fits only if the page hides the case.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"Explain the goal again in clearer words\" and \"Describe the wanted result in more detail\" are almost the same advice, so a player can drop both together.",
+      "recommendation": "Change answer A or answer B to a different usual reaction of a beginner, for example to send the same prompt again."
+    }
+  ],
+  "verdict": "keep"
+}

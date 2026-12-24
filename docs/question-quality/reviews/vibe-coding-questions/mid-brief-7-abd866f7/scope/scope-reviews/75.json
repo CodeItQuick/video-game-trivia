@@ -1,0 +1,100 @@
+{
+  "questionKey": "TvwmoQznZqBu",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Analysts who do not know SQL.",
+      "inEvidence": "\"non-experts\" in user studies of generated queries, \"with no significant gap by expertise\".",
+      "standing": "match",
+      "explanation": "For SQL, these analysts are non-experts, and the result did not depend significantly on expertise.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An AI tool writes queries and shows only the SQL text, and users miss errors.",
+      "inEvidence": "Generated database queries that are shown in different ways, with text-to-SQL models.",
+      "standing": "match",
+      "explanation": "The way in which the query is shown is the studied condition, and the setup changes the same thing.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether analysts find the errors in queries.",
+      "inEvidence": "\"how many errors non-experts catch\", with accuracy from 48 to 85 percent.",
+      "standing": "match",
+      "explanation": "The claim describes its measure as errors that non-experts catch, which is the goal of the data team.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A view with editable plain steps lets people without SQL knowledge find errors.",
+      "inEvidence": "Accuracy rose \"with interactive step-by-step explanations\", and the boundary names \"editable step explanations\".",
+      "standing": "match",
+      "explanation": "The change of the view and the improvement go the same way. The evidence did not test an SQL course, and the correct answer does not say that a course has no effect.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The team must \"try\" such a view for its tool.",
+      "inEvidence": "\"Research prototypes\" with text-to-SQL models of 2024.",
+      "standing": "match",
+      "explanation": "\"Try\" asks for a trial in the team's own situation, which is a correct use of a result from prototypes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"analysts can find errors there\".",
+      "inEvidence": "Moderate grade and 85 percent accuracy, not 100 percent.",
+      "standing": "match",
+      "explanation": "\"Can\" states an ability and does not promise that analysts find each error.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"a 2024 user study\" that compared accuracy with step-by-step explanations \"against 56 and 67 percent for two earlier correction methods\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The view makes it possible for analysts to find errors.",
+      "inEvidence": "\"How a generated database query is shown decides how many errors non-experts catch\".",
+      "severity": "none",
+      "explanation": "The claim itself uses a causal verb, \"decides\", and it rests on a comparison of display methods.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Advice to one data team about its analysts.",
+      "inEvidence": "Average accuracy of study participants.",
+      "severity": "none",
+      "explanation": "The advice is a trial. It does not promise a result for this team or for one analyst.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Analysts \"can\" find errors.",
+      "inEvidence": "Accuracy of 85 percent.",
+      "severity": "none",
+      "explanation": "The text does not say \"all errors\" or \"always\", so the missed 15 percent has room.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The setup states that analysts see only SQL and miss errors.",
+      "inEvidence": "Differences between display methods in user studies.",
+      "severity": "none",
+      "explanation": "The question asks for a reply to a plan and does not explain one missed query.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The reason \"because analysts can find errors there\" applies the result to analysts with a tool in daily work.",
+      "inEvidence": "Small user studies with research prototypes.",
+      "severity": "minor",
+      "explanation": "The reason is stated as a fact for working analysts, but the boundary says \"Research prototypes\". A player who learns the exact finding also tries the view, because the advice starts with \"Try\".",
+      "suggestedFix": "Change the reason to \"because people without SQL knowledge found more errors there in studies\"."
+    }
+  ]
+}

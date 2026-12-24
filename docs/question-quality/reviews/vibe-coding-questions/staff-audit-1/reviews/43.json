@@ -1,0 +1,116 @@
+{
+  "questionKey": "hplZoslqBplX",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A review compared the usual description of vibe coding with real sessions. Is the idea that one prompt produces the software a frequent description, and do the sessions agree with it?",
+  "inferredObjective": "The player knows that vibe coding is an iterative process of many prompts, although people often describe it as one prompt.",
+  "givenInformation": [
+    "The review is from 2025 and covers 47 sources.",
+    "It compared common framings with recorded sessions.",
+    "One of the framings is a 'one-prompt' framing."
+  ],
+  "explanationOnly": [
+    "The year of the review.",
+    "The number of sources."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Popular accounts often show one prompt that gives a finished app, while real sessions contain many rounds of prompts, runs and corrections.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The 'one-prompt framing' is the claim that one prompt gives a finished program.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The framing is one of the common ones that the review examined.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Real sessions take many prompts.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "'Rare' or 'common' describes how often a session really uses one prompt, not how often people describe it so.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A definition of the framing as a claim that people make, and answers that say what is common."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Few people claim that one prompt is enough, and for a tiny script they are right.",
+      "assumptions": ["The sessions were mostly tiny scripts."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup concerns common framings, and real sessions are iterative.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Demonstrations sell the single prompt, and session records show repeated prompts and repairs.",
+      "assumptions": ["The framing is the popular single-prompt claim."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Both halves agree with the setup and with the practice of people who do this work.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "App builders now produce a running app from one request, so the popular description is right.",
+      "assumptions": ["A first running version counts as the end of the session."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The first version is normally followed by many corrections, so the sessions do not match the claim.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Sessions with a single prompt are rare, and the claim has no support.",
+      "assumptions": ["'Rare' describes the sessions and not the framing."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The question asks about the framing, and the setup says that the review looked at common ones.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [
+    "one-prompt framing",
+    "Common, not supported"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'the one-prompt framing' appears with no definition, as if the setup had introduced it. The answers then drop their subject, so 'Rare' can describe the claim or the sessions with one prompt. The second reading leads to 'Rare, not supported'.",
+      "recommendation": "State the claim in the setup: 'People often describe vibe coding as one prompt that gives a finished app.'"
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup says 'commonly framed', which removes 'Rare and accurate' and 'Rare, not supported' for a careful reader. Only 'Common and accurate' stays as a real alternative.",
+      "recommendation": "Drop the common or rare half of the answers, and offer four different descriptions of what the recorded sessions show."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "'What did it find' asks for the conclusion of one review and not for its use, such as the time to plan for corrections.",
+      "recommendation": "Ask what a person must plan for when a stakeholder expects one prompt to be enough."
+    }
+  ],
+  "verdict": "reword"
+}

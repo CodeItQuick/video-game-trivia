@@ -1,0 +1,585 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 2,
+      "questionKey": "K8loKWDBK/Ct",
+      "setup": "A colleague built a web shop from prompts and kept the code as the AI tool returned it. The colleague checked the shop before the release. Each page shows the correct price with tax. The database stores each order without the tax, and this was so from the first order.",
+      "question": "What is the most likely reason that the check missed the tax fault?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The colleague read the code but only one time"
+        },
+        {
+          "label": "B",
+          "text": "The colleague used the shop but only saw its pages"
+        },
+        {
+          "label": "C",
+          "text": "The colleague read the database but only for a few orders"
+        },
+        {
+          "label": "D",
+          "text": "The colleague wrote tests but only for small orders"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a missed fault in stored data as the result of a check that only ran the app.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "what a database is",
+          "that a web page and a database can hold different values"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a correct screen does not prove correct stored data, so a check of an AI-built app must go past the pages.",
+        "selectedReason": "The pages are correct and the stored data is wrong in every order. A check that looks only at pages sees nothing wrong, and each other check touches a place where the fault is visible.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 3,
+      "questionKey": "rm0zdwa4OcvS",
+      "setup": "In your workshop, beginners build a web page with ChatGPT. The task is complex and new for each person. A screen shows you live numbers for each beginner. You want to help a person before that person gives up on ChatGPT.",
+      "question": "Which number is the best warning that a person is about to give up?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The number of prompts since the start"
+        },
+        {
+          "label": "B",
+          "text": "The number of errors on the web page"
+        },
+        {
+          "label": "C",
+          "text": "The number of minutes since the start"
+        },
+        {
+          "label": "D",
+          "text": "The number of unhelpful replies in a row"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a series of unhelpful replies as the warning that a person is about to give up on an AI tool.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "how a chat with an AI tool works"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that repeated failure of the conversation, and not effort, time or ordinary errors, comes before a person abandons an AI tool.",
+        "selectedReason": "A person gives up on a tool when it stops helping several times without a break. Time, prompts and errors all rise during normal progress on a complex, new task.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 6,
+      "questionKey": "R9P+BupqeUTm",
+      "setup": "A beginner reads 20 short functions in mixed order. Each one shows its author: a classmate or an AI tool. All use the same basic commands, and each has a name that does not match its result. The beginner finds most wrong names in the functions of classmates, but few in those of the AI tool.",
+      "question": "Which cause explains these results best?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The beginner trusts the AI tool and reads its functions less carefully"
+        },
+        {
+          "label": "B",
+          "text": "The beginner becomes tired and reads later functions less carefully"
+        },
+        {
+          "label": "C",
+          "text": "The beginner knows too few commands to follow the functions"
+        },
+        {
+          "label": "D",
+          "text": "The beginner believes the name of a function before its code"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose faults that a beginner misses only in AI-written code as too much trust in the tool.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "what a function is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can recognize misplaced trust in AI code from evidence, and can reject causes that act on both groups equally.",
+        "selectedReason": "The results differ by author. The only cause that depends on the author is more trust in the AI tool. Fatigue, few known commands and belief in names affect both groups alike.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 8,
+      "questionKey": "Aej1bOkJB0L0",
+      "setup": "A shop owner who cannot program built a booking app from prompts. It works on the laptop of the owner. Customers must be able to use it for two years. The owner can pay a developer for ten days and does all other work with prompts.",
+      "question": "Which plan for the ten days do you recommend?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Five days to put the app online, and five to add features"
+        },
+        {
+          "label": "B",
+          "text": "Five days to put the app online, and five for later repairs"
+        },
+        {
+          "label": "C",
+          "text": "Five days to clean the code, and five to test the app"
+        },
+        {
+          "label": "D",
+          "text": "Five days to put the app online, and five to teach better prompts"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose release and upkeep as the work that needs a developer when a person who cannot program has a prototype.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "that an app must be online before customers can use it",
+          "that an app in use needs repairs"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that deployment and maintenance are the parts of a prompt-built app where a non-programmer most needs a developer.",
+        "selectedReason": "Customers cannot reach an app on a laptop, so somebody must put it online. In two years something will break that the owner cannot diagnose, so a reserve for repairs covers the second need.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 9,
+      "questionKey": "clWR9CeFUWmO",
+      "setup": "A clinician with little coding experience built an app that counts medical supplies. An AI tool wrote the code. The app met its eight requirements after about 13 hours. Your hospital wants a similar success. One nurse with little coding experience gets two days and the same AI tool.",
+      "question": "Which project do you give to the nurse?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A patient record system for one small ward"
+        },
+        {
+          "label": "B",
+          "text": "A chat page that answers patient questions about medicines"
+        },
+        {
+          "label": "C",
+          "text": "A tracker that shows which wheelchairs need repair"
+        },
+        {
+          "label": "D",
+          "text": "A shift planner that also updates the payroll system"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a tool with one narrow job as the project that fits a builder with little coding experience.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a patient record system and a payroll system are"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can choose a project for a non-programmer with an AI tool: small, separate from other systems, and with low harm when it is wrong.",
+        "selectedReason": "A list of wheelchairs and their repair state is close to a supply counter. It needs no patient data, no medical advice and no link to another system.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 10,
+      "questionKey": "J50JHNRZrpKA",
+      "setup": "An AI tool builds apps from prompts. Each user first installs it and sets up a project. Novice programmers and professional developers use it often, but people who do not program rarely start. In a 2026 survey, the reasons to use such tools differed by experience. The company can pay for one change.",
+      "question": "Which change fits the main motive of people who do not program?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Offer a free course on the basics of programming"
+        },
+        {
+          "label": "B",
+          "text": "Connect the tool to the systems of their company"
+        },
+        {
+          "label": "C",
+          "text": "Let people start in the browser with one prompt"
+        },
+        {
+          "label": "D",
+          "text": "Explain each line of the code in simple words"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish the wish of people who do not program for easy access from the motives of novices and professional developers.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "what it means to install a tool and set up a project"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "It appears to test that non-programmers want an easy way to a working app, and not to learn code or to connect work systems. It depends in part on a survey result that is not given.",
+        "selectedReason": "The setup shows a barrier at the start, installation and project setup, and answer C removes it. It also fits the probable motive of an easy way to make something without code.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 12,
+      "questionKey": "HmHYc+39g5J/",
+      "setup": "A student writes a program that removes repeated names from a list, and it passes every test. The student then asks an AI model for the same program: \"Remove the repeated names from my list.\" The AI version runs, but it keeps both \"Ana\" and \"ana\", and one test fails.",
+      "question": "What is the most likely reason that the AI version fails the test?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The prompt did not ask for a solution in small steps"
+        },
+        {
+          "label": "B",
+          "text": "The prompt did not ask the model to test its code"
+        },
+        {
+          "label": "C",
+          "text": "The prompt did not use exact programming terms"
+        },
+        {
+          "label": "D",
+          "text": "The prompt did not say which names count as equal"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a wrong AI-written program as the result of a rule that the author knew and left out of the prompt.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "what a test of a program does"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can trace a failed test to a rule that the prompt left open, here whether upper and lower case matter.",
+        "selectedReason": "The output differs from the wanted output only in the rule for equality. The prompt never states that rule, so the model used an exact comparison.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 13,
+      "questionKey": "+SKIopmvJ8+L",
+      "setup": "A manager of 40 professional developers says: \"They vibe code only as a hobby, so we need no rules for it.\" To vibe code is to build software from prompts. In a 2026 survey, professional developers used vibe coding most in work contexts. You want to know if the manager is right about these 40 people.",
+      "question": "Which check gives you the most useful answer?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Count the vibe coded projects on their public profiles"
+        },
+        {
+          "label": "B",
+          "text": "Count the AI coding tools that the company pays for"
+        },
+        {
+          "label": "C",
+          "text": "Ask them how they completed their last five tasks"
+        },
+        {
+          "label": "D",
+          "text": "Ask them why they first tried to vibe code"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the check that shows if professional developers use vibe coding for their work.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "that developers can use AI tools without a company license"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can choose evidence about real, recent work behavior over indirect signs such as licenses, public projects or first motives.",
+        "selectedReason": "The claim is about what these people do at work. Their account of recent tasks shows the method that they used there. The other checks show hobby work, purchases or past motives.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 14,
+      "questionKey": "DCI8jF6a7JmH",
+      "setup": "A blind colleague writes code with a screen reader, which reads the screen aloud. An AI assistant adds a code suggestion at each pause in the typing. The colleague likes the speed of the assistant, but often loses track of the code that they planned to write.",
+      "question": "Which change to the assistant do you try first?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Add a short explanation before each suggestion"
+        },
+        {
+          "label": "B",
+          "text": "Use a model that writes more accurate suggestions"
+        },
+        {
+          "label": "C",
+          "text": "Read the suggestions aloud at a higher speed"
+        },
+        {
+          "label": "D",
+          "text": "Give a suggestion only after a key press"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the change that stops a flood of AI suggestions for a screen reader user and keeps the help.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "how a code assistant offers suggestions during typing"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player connects the lost train of thought to unrequested interruptions, and gives the user control of when a suggestion appears.",
+        "selectedReason": "The problem starts when a suggestion arrives at a pause that the colleague uses to think. A key press as the trigger removes the unrequested speech and keeps the assistant available when the colleague wants it.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 15,
+      "questionKey": "Dcpfedo/IgNQ",
+      "setup": "In 2026, an AI agent built a booking website for a restaurant. You book a table, and an animated page confirms it. The restaurant does not see the booking in its list. The browser tools show that your click on \"Book\" sent no request to a server.",
+      "question": "What is the most likely cause of the lost booking?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The database rejects the booking because a field is empty"
+        },
+        {
+          "label": "B",
+          "text": "The server saves the booking under the wrong date"
+        },
+        {
+          "label": "C",
+          "text": "The page shows the confirmation without a step that saves"
+        },
+        {
+          "label": "D",
+          "text": "The list of the restaurant shows an old copy of the data"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a confirmed booking that disappears as a page with no saving step behind it.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "that a web page sends a request to a server to save shared data"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player uses the evidence of the browser network tools to place a fault in the page and not in the server or the database.",
+        "selectedReason": "Without a request, the booking never left the browser. The server, the database and the list of the restaurant had nothing to handle, so the page only displays a confirmation.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 16,
+      "questionKey": "VKiqwbl2s2Pd",
+      "setup": "An AI model wrote a card game for two players from your written specification. You played it for five minutes. The game started, dealt the cards and accepted each move. You have ten more minutes to look for places where the game differs from the specification.",
+      "question": "Which use of the ten minutes is most likely to find a difference?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Set up the last moves and finish the game"
+        },
+        {
+          "label": "B",
+          "text": "Ask the model if the code follows each rule"
+        },
+        {
+          "label": "C",
+          "text": "Play the first five minutes again with other cards"
+        },
+        {
+          "label": "D",
+          "text": "Open the game in two other browsers and start it"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the end of a generated game as the part to test after the game runs.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a specification is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player directs limited manual test time at behavior that the first session did not reach, such as the end of the game and the score.",
+        "selectedReason": "The setup lists the start, the deal and the moves as seen, and it names no end. The end holds rules for the last move, the score and the winner, so an untested part gives the best chance of a difference.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 17,
+      "questionKey": "2L2tc41FmRzj",
+      "setup": "A coding agent built a complete app on your laptop, and the app runs well there. Five colleagues want to start the app on their own laptops. You can ask the agent for one addition before you share the app.",
+      "question": "Which addition most improves the chance that the app starts for them?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Automated tests for the main functions of the app"
+        },
+        {
+          "label": "B",
+          "text": "A single archive that contains all the source files"
+        },
+        {
+          "label": "C",
+          "text": "Clear error messages for each step of the start"
+        },
+        {
+          "label": "D",
+          "text": "A list of the packages and settings it needs"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a list of packages and settings as the addition that helps a generated app to start on another machine.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "that an app can use packages that are installed apart from its code"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that an app depends on installed packages and settings of the machine, and that these must be written down before the app runs elsewhere.",
+        "selectedReason": "The usual difference between a laptop where an app runs and one where it does not is a missing package or setting. A list of them lets each colleague reproduce the environment.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 18,
+      "questionKey": "C1S6n7jcYkUl",
+      "setup": "A coding agent built a complete ticket shop from your requirements. Before the launch, you plan a ten-minute demo. In the demo, one person searches for an event, buys a ticket and reads the confirmation page.",
+      "question": "Which fault is this demo least likely to show?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The server leaves a connection open after each order"
+        },
+        {
+          "label": "B",
+          "text": "The database query returns events from past years"
+        },
+        {
+          "label": "C",
+          "text": "The server sends a wrong seat number to the page"
+        },
+        {
+          "label": "D",
+          "text": "The price function leaves out the booking fee"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a resource fault that a short demo hides from faults that one purchase puts on the screen.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "that a server has a limited number of connections"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player separates faults with a visible result in one use from faults that collect over many uses, such as a resource leak.",
+        "selectedReason": "One order leaves one open connection, which changes nothing on the screen. The shop fails only after many orders use all the connections.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 19,
+      "questionKey": "kP1UOjcOMVy+",
+      "setup": "You mentor beginners who solve exercises with an AI assistant. In a 2024 study, first-year students often pasted the full exercise into ChatGPT and rarely verified the solution. You want your beginners to notice when a solution is wrong.",
+      "question": "Which rule for each exercise helps them most?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Write a comment beside each line of the solution"
+        },
+        {
+          "label": "B",
+          "text": "Work out two expected results before you run the solution"
+        },
+        {
+          "label": "C",
+          "text": "Ask the assistant to check its solution again"
+        },
+        {
+          "label": "D",
+          "text": "Describe the exercise to the assistant in more detail"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a rule that makes a beginner compare an AI solution with a result from another source.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "that a program can run and still give a wrong result"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that an expected result, decided independently before the run, is what exposes a wrong solution.",
+        "selectedReason": "Results that the beginner works out alone give a reference that does not come from the assistant. A difference between the reference and the output shows the error.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 20,
+      "questionKey": "pdZDojLGgzNI",
+      "setup": "Ana and Ben each checked a script from the same AI tool. Ana is very sure of her check, and Ben is less sure of his. In a 2025 survey of 527 researchers, such confidence followed trust in the tool and in oneself, not the kind of check. You have time to review one script.",
+      "question": "Which question to both helps you most to choose the script?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Which outputs did you compare with a known result?"
+        },
+        {
+          "label": "B",
+          "text": "How long did you work with this AI tool before?"
+        },
+        {
+          "label": "C",
+          "text": "How many scripts did you write without AI tools?"
+        },
+        {
+          "label": "D",
+          "text": "How often did this AI tool give you wrong code?"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the question that shows how strong a check of AI-written code was, and not how sure the person feels.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "that a script can run and still give a wrong result"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player asks for evidence of what a check covered and does not use confidence or experience as a substitute.",
+        "selectedReason": "The answer to this question shows what each check really proved. The script with the weaker comparison to known results needs the review.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 21,
+      "questionKey": "CyaveX5f444m",
+      "setup": "In 2026, an AI system generated a web app from your design and your specification. An automatic check compares a screenshot of each page with the design, and every page passes. You have time to add one more automatic check before the launch.",
+      "question": "Which added check covers the most likely remaining faults?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Load each page and look for error messages"
+        },
+        {
+          "label": "B",
+          "text": "Compare the text of each page with the specification"
+        },
+        {
+          "label": "C",
+          "text": "Use each control and compare the effect with the specification"
+        },
+        {
+          "label": "D",
+          "text": "Compare the screenshots at two more screen sizes"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a check of behavior for a generated web app that already matches its design.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a button or a form does in a web app"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a screenshot proves appearance only, and that the behavior of buttons and forms needs its own check against the specification.",
+        "selectedReason": "A screenshot does not press a button or submit a form. Behavior is the large part of the specification that no check covers, and generated apps often have controls that look correct and do nothing or do the wrong thing.",
+        "answerableWithoutKnowledge": false
+      }
+    }
+  ],
+  "withoutIntent": []
+}

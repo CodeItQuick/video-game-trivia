@@ -1,0 +1,20 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 69,
+      "questionKey": "n0ORtP/+efMH",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep. An investigation cleared the conflict, so the rejected claims take no points: The first review calls the key too general, because a small new project is often easy for a model. The setup states the case: \"build the whole shop app again from an empty folder\". The claim compares the same application, extended from a stable reference or built from zero, so the key holds for that case. Both reviewers chose the key, and the evidence review passed it.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: question: 'The real pass rate' can refer for a moment to the 80 percent that the five features really reached. The player must infer that it is the rate of the future rebuild."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

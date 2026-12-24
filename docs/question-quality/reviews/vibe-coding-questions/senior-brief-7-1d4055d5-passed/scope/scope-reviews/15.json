@@ -1,0 +1,100 @@
+{
+  "questionKey": "sEFFJoHXuXtJ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Clients who cannot program use the free model of a chat tool, after a leading paid model did the same request.",
+      "inEvidence": "Paid and free models in a 2025 non-technical prompting study with Gemini Pro and GPT-5.",
+      "standing": "match",
+      "explanation": "Clients who cannot program agree with \"non-technical\", and the paid and free tiers are the two groups of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "In 2025, each client sends one request for an app with 16 functions, once.",
+      "inEvidence": "In 2025, models received a request for an app with 16 functions.",
+      "standing": "match",
+      "explanation": "The year, the size of the app and the tier agree. The claim does not say how many messages each user sent, but the single request is a plausible detail that does not remove the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The first problem of most clients is functions that the model did not build.",
+      "inEvidence": "The number of requested functions that were built: 11 to 14 of 16 for paid models, 0 to 4 for free ones.",
+      "standing": "match",
+      "explanation": "The help topic follows from the count of built functions, which is the measure of the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The free model leaves out far more functions than the paid model.",
+      "inEvidence": "Free models built 0 to 4 functions where paid models built 11 to 14.",
+      "standing": "match",
+      "explanation": "The paid result of 13 is inside the paid range, and the expected free result is lower, as in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup fixes the time with \"It is 2025\".",
+      "inEvidence": "The free and paid comparison comes from one 2025 study.",
+      "standing": "match",
+      "explanation": "The date keeps the player from the use of the result for free models of a later year.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The player selects one topic for the problem that most clients meet first.",
+      "inEvidence": "Moderate grade, with a large gap that has no overlap between the tiers.",
+      "standing": "match",
+      "explanation": "The question asks for the best choice for a majority. At most 4 of 16 functions makes missing functions the best choice.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"E2E-SWE with 13 models in 2026, ViBench in 2026\" are benchmarks, and the free and paid counts come from \"a 2025 non-technical prompting study\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The setup changes the model tier, and the player expects missing functions.",
+      "inEvidence": "\"The model tier decides much of a whole-app outcome.\"",
+      "severity": "none",
+      "explanation": "The question states no cause, and its implied link between tier and result is the one that the claim states.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The page is for the problem of \"most clients\" among 200.",
+      "inEvidence": "Ranges of built functions for each tier.",
+      "severity": "none",
+      "explanation": "The question is about a group and does not predict the result of one client.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Most clients meet missing functions first.",
+      "inEvidence": "Free models built 0 to 4 of 16 functions.",
+      "severity": "none",
+      "explanation": "\"Most\" leaves room for exceptions, and the full free range is far below 16.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question gives no reason for the failure of one app.",
+      "inEvidence": "Counts by tier.",
+      "severity": "none",
+      "explanation": "The player prepares help for an expected problem and does not explain a fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The free model of an unnamed chat tool, used by people who cannot program.",
+      "inEvidence": "Free models in a non-technical prompting study of 2025.",
+      "severity": "none",
+      "explanation": "The scenario stays with free models, with people without technical skills and with the year of the study.",
+      "suggestedFix": ""
+    }
+  ]
+}

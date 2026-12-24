@@ -1,0 +1,37 @@
+{
+  "questionKey": "/e2Kz9ExeVSj",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "I agreed on an error format with my coding agent in week one. Why does a fresh session in week three not follow it?",
+  "inferredObjective": "The player knows that a new agent session starts without earlier chats, so a decision must be written where the agent reads it.",
+  "givenInformation": [
+    "A new session starts each morning",
+    "The repository holds only code",
+    "The format was agreed with the agent in week one",
+    "The first change of the day in week three ignores the format"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The agreement was made in a chat of week one. The session is new and no file in the repository records the agreement, so the agent never receives it.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A new session does not load earlier chats", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "No instruction file or note records the format", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The failure occurs at the start of a session", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "After three weeks the code can exceed what the agent can hold, and agents do become less consistent in large projects.", "assumptions": ["The agent received the agreement in this session"], "contradictsScenario": false, "standing": "wrong", "reason": "Size matters only for an agreement that the agent has. Here nothing gives it the agreement, at any app size.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Long sessions do lose early details when the context fills or is compacted.", "assumptions": ["One session ran from the agreement to the change"], "contradictsScenario": true, "standing": "wrong", "reason": "Sessions restart each morning, and this is the first change of the day, so the session is short.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Providers update models, so the default habits of an agent can shift between weeks.", "assumptions": ["The agent learns continuously from the chats of other users"], "contradictsScenario": false, "standing": "wrong", "reason": "A deployed model does not learn live from other users, and such a change does not explain the absent agreement.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The only record of the format is a chat from week one, which a fresh session does not open.", "assumptions": ["No cross-session memory holds the format"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the daily new session and the repository without notes.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The evidence of daily new sessions, a repository with only code, and a failure at the first change", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

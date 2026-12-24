@@ -1,0 +1,104 @@
+{
+  "questionKey": "VFco3RS2LCYc",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Learners built working apps with heavy AI help and will soon maintain such apps with no AI. Is it acceptable not to test them once without the AI, and why?",
+  "inferredObjective": "The player knows that a working app built with AI does not prove that its builder can change it without AI.",
+  "givenInformation": [
+    "Learners build a small app with an AI tool and accept its changes freely.",
+    "Each app passes the tests of the training.",
+    "Next, the learners maintain such apps where no AI tools are available.",
+    "The trainer wants to skip a trial task without the AI."
+  ],
+  "explanationOnly": [
+    "The share of builders who failed a later task without the AI in a study.",
+    "Learners who had to explain the changes did better in such a task."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The tests measure the app and not the learner. The next job needs changes without the AI, and people who accept generated code without study often cannot make them.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Learners who accept changes freely do not study the code much.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The learners get no AI help in the maintenance work.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The words \"skip a trial task without the AI\" mean that the learners pass over a task because the AI is absent.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The question calls it \"the plan to skip the trial task\", and the sentence before it speaks of work without AI tools."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Code that nobody questioned can hold more faults, so the learners take weak apps into maintenance.",
+      "assumptions": [
+        "An explanation of the code makes the code itself work better."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Each app passes the tests, and the trial task examines the skill of the learner and not the quality of the code. The conclusion is right and the reason does not support it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "To guide the AI, a learner must describe the app and see its parts, which gives a picture of the code.",
+      "assumptions": [
+        "Guidance of the AI includes a close look at the code."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The learners accept the changes freely, so they need not read the code to continue.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Work without the AI needs an understanding that the training never measured, and many who build this way do not have it.",
+      "assumptions": [
+        "The maintenance includes changes to the code."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It names the exact gap between the evidence, a passed test of the app, and the need, a change without help.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The apps are small and they work, so a small change is within reach for a person who built one.",
+      "assumptions": [
+        "A person who produced an app with AI knows where to change it."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A working app shows the ability of the tool and the learner together. It does not show the ability of the learner alone.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [
+    "skip a trial task without the AI"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "In \"The trainer wants to skip a trial task without the AI\", the words \"without the AI\" can attach to \"skip\" or to \"trial task\". I read the sentence twice, and the whole question depends on it.",
+      "recommendation": "Attach the condition to the task, for example \"a trial task in which the learners work without the AI\"."
+    }
+  ],
+  "verdict": "reword"
+}

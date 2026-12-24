@@ -1,0 +1,15 @@
+{
+  "explanationKey": "VAHCrvZdSxpN",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Only the rating of the builder starts a review\" and the counts \"do not count faults\" both leave the conclusion of the manager open.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed rating rule, the equal counts and the two groups. It says that the company is \"an example\" and keeps the survey apart from it.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why the count is not a fault count: \"a builder who does not see a fault does not start a review\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The belief that equal reviews mean equal faulty tools meets \"The counts do not tell you how many tools were faulty or what the reviewers found.\"", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The survey result is marked with \"In a 2026 survey of 162 vibe coders\", the conclusion starts with \"So\", and the last sentence says that the counts \"do not come from the survey\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year, the method and the 162 respondents are given. The think-aloud study in the boundary supports nothing that this explanation says.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns that reviews which start from self-ratings measure low ratings, and that weaker builders can miss faults in their own tools.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that \"only a low rating starts a review\" and that the numbers were equal. The explanation adds only the survey result.", "suggestedFix": "" }
+  ]
+}

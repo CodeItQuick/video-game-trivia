@@ -1,0 +1,100 @@
+{
+  "questionKey": "m57alUXSFMs2",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a first programming course with ChatGPT.",
+      "inEvidence": "15 CS1 students with ChatGPT, and students in a Replit think-aloud study.",
+      "standing": "match",
+      "explanation": "CS1 is a first programming course, and the tool is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An exercise for which ChatGPT returns a program that runs but gives a wrong result.",
+      "inEvidence": "Novices got solutions to course tasks from an AI assistant.",
+      "standing": "match",
+      "explanation": "The wrong result and the example in the text are details of one case. The students do not know of the fault, so the studied habit still applies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The students hand in the program without a check of its result.",
+      "inEvidence": "Novices 'rarely verify the solution it returns'.",
+      "standing": "match",
+      "explanation": "The part that decides the answer is the missing check, which is what the claim reports. The act of handing in is the ordinary end of an exercise.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Students accept the returned program more often than they verify it.",
+      "inEvidence": "Verification is rare.",
+      "standing": "match",
+      "explanation": "Both put acceptance before verification. The wrong answers with a comparison or a search for errors are kinds of verification.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The scenario stays with beginners and course exercises.",
+      "inEvidence": "A small group of 15 students in 2024 and one think-aloud study.",
+      "standing": "match",
+      "explanation": "The question does not take the habit outside the first course, so the small sample does not mislead about where it holds.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'What will most students ... probably do next?'",
+      "inEvidence": "Moderate grade, with 'rarely verify'.",
+      "standing": "match",
+      "explanation": "If checks are rare, most students do not check. 'Probably' fits the grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'15 CS1 students with ChatGPT in 2024, about a third of cases pasting the full task, and a 2025 Replit think-aloud study of students'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question predicts a behavior and gives no reason for it.",
+      "inEvidence": "Observed behavior of novices.",
+      "severity": "none",
+      "explanation": "No cause is stated.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The behavior of 'most students'.",
+      "inEvidence": "The behavior of groups of students.",
+      "severity": "none",
+      "explanation": "The statement stays at the level of a group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Most students will probably not check.",
+      "inEvidence": "Novices rarely verify.",
+      "severity": "none",
+      "explanation": "'Most' and 'probably' leave room for students who do check.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The fault of ChatGPT is a given fact of the scenario.",
+      "inEvidence": "No measured difference between systems.",
+      "severity": "none",
+      "explanation": "The question does not ask why the program is wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "First-course students with ChatGPT.",
+      "inEvidence": "First-course students with ChatGPT, and students with Replit.",
+      "severity": "none",
+      "explanation": "The finding about students is applied to students.",
+      "suggestedFix": ""
+    }
+  ]
+}

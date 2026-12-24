@@ -1,0 +1,100 @@
+{
+  "questionKey": "z+KS/py3pOi0",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Three LLMs that write input scripts for a physics simulator of materials.",
+      "inEvidence": "'LAMMPS input scripts from eight LLMs', and open-source LLMs that write scientific analysis code.",
+      "standing": "match",
+      "explanation": "The scenario is a case of the studied LLMs and of the studied type of script.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The parser accepts about 90 percent of the scripts from each LLM.",
+      "inEvidence": "Scripts 'passed the parser 91 percent of the time'.",
+      "standing": "match",
+      "explanation": "The setup starts from the same high parser result, which leaves correctness open.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of scripts with forces and units that suit the material, as a sign of scientific correctness.",
+      "inEvidence": "Whether a script was 'fully correct' and not only accepted.",
+      "standing": "match",
+      "explanation": "The answer is the only option that examines the science of the script. The claim does not say that forces and units were the errors found, but they serve here as an example of a scientific check.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A script that is accepted or finishes can still be wrong, so another measure is necessary.",
+      "inEvidence": "'Generated code that runs can still be scientifically wrong'.",
+      "standing": "match",
+      "explanation": "The claim directly rejects the option on scripts that finish without an error message.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Domain scripts for a simulator, with no statement on how many are correct.",
+      "inEvidence": "'Domain-specific scientific code', and the 1 of 80 result is for the most complex prompt.",
+      "standing": "match",
+      "explanation": "The question does not use the 1 of 80 result outside its prompt, and it stays in scientific code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Which share to measure next.",
+      "inEvidence": "Moderate grade, with 'can still be scientifically wrong'.",
+      "standing": "match",
+      "explanation": "The question recommends a measurement and predicts no winner and no rate.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'One 2026 molecular dynamics evaluation of eight state-of-the-art models, a 2025 benchmark of open-source LLMs'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause of wrong scripts is stated.",
+      "inEvidence": "Scores for acceptance and for correctness.",
+      "severity": "none",
+      "explanation": "The player selects a measure, and the text contains no effect of one thing on another.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A share over the scripts of each LLM.",
+      "inEvidence": "Rates over many scripts.",
+      "severity": "none",
+      "explanation": "The comparison uses rates and does not judge one script by an average.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The lab must still measure correctness.",
+      "inEvidence": "Accepted scripts can be wrong.",
+      "severity": "none",
+      "explanation": "The question does not say that accepted scripts are usually or always wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The setup contains no failed script to explain.",
+      "inEvidence": "Benchmark results across prompts and models.",
+      "severity": "none",
+      "explanation": "The question looks ahead to the next measurement.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A physics simulator without a name.",
+      "inEvidence": "LAMMPS scripts from eight models, plus studies of scientific analysis code and charts.",
+      "severity": "none",
+      "explanation": "The gap between running and correct appears in more than one type of scientific code, so the step to a similar simulator is small.",
+      "suggestedFix": ""
+    }
+  ]
+}

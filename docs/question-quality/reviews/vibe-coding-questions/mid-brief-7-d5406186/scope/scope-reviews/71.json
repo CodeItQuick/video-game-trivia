@@ -1,0 +1,100 @@
+{
+  "questionKey": "z0wwRmrS5556",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Backends that one mid-tier AI model builds from a request.",
+      "inEvidence": "'Agent-built backends' across eight web frameworks, with mid-tier models among those tested.",
+      "standing": "match",
+      "explanation": "The artifact and the model class are both in the evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Both requests have the same API description, and request B adds rules for layers, the database and the library.",
+      "inEvidence": "Tasks from 'baseline to fully specified' as 'structural requirements accumulate', mostly greenfield.",
+      "standing": "match",
+      "explanation": "The two requests are the two ends of that scale: the same function with and without structural requirements. The claim does not list the requirements, but its data-layer defects agree with rules on a database.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of tests on the responses that each backend passes.",
+      "inEvidence": "'Assertion pass rates'.",
+      "standing": "match",
+      "explanation": "Both measure passed checks on the behavior of the backend.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "More prescribed structure goes with a lower pass rate.",
+      "inEvidence": "Backends 'fail more' as structural requirements accumulate.",
+      "standing": "match",
+      "explanation": "The direction is equal. The option on Flask is correctly wrong, because mid-tier models 'did well on minimal frameworks'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The model is mid-tier, and the drop is 30 points.",
+      "inEvidence": "An average fall of 27.28 points, and a framework effect for mid-tier models.",
+      "standing": "match",
+      "explanation": "The gap in the scenario is near the average, and the framework limit appears as a wrong answer that the boundary rejects.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The property that explains the lower rate 'best' among four.",
+      "inEvidence": "Moderate grade, with an average over 100 tasks.",
+      "standing": "match",
+      "explanation": "'Best' compares four candidate properties and does not state a proven cause.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'80 greenfield and 20 feature tasks across eight web frameworks' with 'assertion pass rates'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The prescribed structure explains the lower pass rate.",
+      "inEvidence": "The pass rate fell when the specification grew from baseline to full on set tasks.",
+      "severity": "none",
+      "explanation": "The benchmark changed the amount of structure itself, so the words of the claim support an explanation by structure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Two backends show a gap of 30 points.",
+      "inEvidence": "A fall of 27.28 points 'on average'.",
+      "severity": "none",
+      "explanation": "The gap is a fact of the scenario. The question does not say that each structured request loses this much.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "One pair of requests with one result.",
+      "inEvidence": "Backends fail more with more requirements.",
+      "severity": "none",
+      "explanation": "Nothing in the question says that prescribed structure always lowers the pass rate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "A property of request B 'explains its lower pass rate best' for one backend.",
+      "inEvidence": "An average difference across many benchmark tasks.",
+      "severity": "minor",
+      "explanation": "The question uses an average to explain one pair of runs, and it does not say 'most likely'. A player still learns the same thing: suspect the added structure first.",
+      "suggestedFix": "Ask 'Which property of request B is the most likely reason for its lower pass rate?'"
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed mid-tier model that builds a backend.",
+      "inEvidence": "Backend tasks across eight frameworks, with a result for mid-tier models.",
+      "severity": "none",
+      "explanation": "The question names the model tier and the type of software, and it stays inside both.",
+      "suggestedFix": ""
+    }
+  ]
+}

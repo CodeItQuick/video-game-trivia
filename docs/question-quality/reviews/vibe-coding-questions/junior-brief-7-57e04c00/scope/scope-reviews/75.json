@@ -1,0 +1,100 @@
+{
+  "questionKey": "m/VwqI5+dWix",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A person who cannot read two model-written scripts that clean phone numbers.",
+      "inEvidence": "Non-programmers who judge candidate SQL programs, and 18 users who look for issues in \"LLM data-wrangling scripts\".",
+      "standing": "match",
+      "explanation": "\"You do not understand the code\" fits \"programs they cannot read\", and phone number cleaning is data wrangling.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Two candidate scripts agree on ten rows, and the person must choose one.",
+      "inEvidence": "People were \"choosing between the outputs of candidate SQL programs on chosen inputs\".",
+      "standing": "match",
+      "explanation": "Both situations are a choice between candidates from their outputs on selected inputs. The ten equal rows explain why other inputs are necessary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Different outputs on odd rows show which script to prefer.",
+      "inEvidence": "The choice between outputs matched expert annotators at 75 percent accuracy.",
+      "standing": "match",
+      "explanation": "The measured outcome is the selection of the right candidate program, which is what the question asks about.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A look at behavior on selected rows helps the person to judge the scripts.",
+      "inEvidence": "\"Checking behavior on concrete inputs lets people judge programs they cannot read\".",
+      "standing": "match",
+      "explanation": "Both say that concrete behavior makes the judgment possible.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No accuracy is stated for the choice.",
+      "inEvidence": "75 percent accuracy, one text-to-SQL study and one study of 18 users.",
+      "standing": "match",
+      "explanation": "The method can still give a wrong choice, but this limit does not change which of the four steps is best to do next.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which next step best shows you\" compares four steps.",
+      "inEvidence": "Moderate grade, with improved detection and 75 percent accuracy.",
+      "standing": "match",
+      "explanation": "The question calls the step the best of the options and does not promise a correct choice.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "unknown",
+    "basis": "\"A 2022 text-to-SQL study\" and \"a 2025 study of 18 users\" do not say if the researchers assigned the conditions"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Odd rows with different outputs show which script to prefer.",
+      "inEvidence": "Behavior on concrete inputs \"lets people judge\" programs, and tests \"improved detection of issues\".",
+      "severity": "none",
+      "explanation": "The words of the claim already state that the check enables the judgment, so the question adds no causal strength.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Recommends a step to one person.",
+      "inEvidence": "Accuracy across a group of annotators.",
+      "severity": "none",
+      "explanation": "The question recommends a step and does not say that this person will choose correctly.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"best shows you\"",
+      "inEvidence": "75 percent agreement with experts.",
+      "severity": "none",
+      "explanation": "\"Best\" ranks the options and is not a statement that the step always works.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained. Both scripts are correct so far.",
+      "inEvidence": "Results about the selection of programs and the detection of issues.",
+      "severity": "none",
+      "explanation": "The question asks for a next step and not for the reason of a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Scripts from an unnamed model that clean phone numbers.",
+      "inEvidence": "Codex SQL candidates and LLM data-wrangling scripts.",
+      "severity": "none",
+      "explanation": "The case is a data-wrangling script from an LLM, which the second study covers directly.",
+      "suggestedFix": ""
+    }
+  ]
+}

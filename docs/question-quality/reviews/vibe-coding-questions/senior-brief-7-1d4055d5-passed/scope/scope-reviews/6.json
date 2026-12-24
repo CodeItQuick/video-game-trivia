@@ -1,0 +1,100 @@
+{
+  "questionKey": "pFGkM7pdKXkt",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Office staff who cannot program and who build short scripts with an AI tool.",
+      "inEvidence": "Builders of vibe-coded apps, with one case of 'a non-programmer building a 3D simulator with Cursor'.",
+      "standing": "match",
+      "explanation": "The evidence includes a builder who cannot program. Office staff with scripts are a specific case of people who build by prompts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The staff repair faults only with prompts. Some faults go away after one prompt and others stay after ten.",
+      "inEvidence": "'Fixing a vibe-coded app by prompting alone is a roll of the dice'.",
+      "standing": "match",
+      "explanation": "The uneven result of the prompts is the roll of the dice in the claim. The complete error text is a detail that rules out a poor prompt as the reason.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The staff need a programming concept: to follow a value through the steps of a script.",
+      "inEvidence": "Debugging 'pulls the builder back into programming concepts and manual practice'.",
+      "standing": "match",
+      "explanation": "To follow a value is an example of a programming concept that a person applies by hand. The claim does not name this concept, and the other topics keep the repair itself with an AI tool. More test inputs show whether a fault is present, but these faults are already known.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Where prompts do not remove the fault, the person needs knowledge of programs.",
+      "inEvidence": "Prompts alone are unreliable, and debugging leads back to programming concepts.",
+      "standing": "match",
+      "explanation": "Both go from prompts that are not sufficient to concepts and manual work.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A training day only for the faults that stay after many prompts.",
+      "inEvidence": "Qualitative studies and one case from 2025, models not named.",
+      "standing": "match",
+      "explanation": "The setup keeps the faults that a prompt does repair outside the training, so it does not say that prompts never work. The evidence did not test a training day, and the question does not state a result of the day.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The topic 'addresses what the staff need'.",
+      "inEvidence": "Grade moderate, from a grounded-theory study, a framework analysis and a case.",
+      "standing": "match",
+      "explanation": "The question asks which topic fits the need. It does not promise that the staff can repair each fault after the day.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'A 2025 grounded-theory study, a 2025 framework analysis of 8 hours of sessions, and a 2025 case of a non-programmer'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A topic is matched to a need of the staff.",
+      "inEvidence": "Debugging brought builders back to programming concepts.",
+      "severity": "none",
+      "explanation": "The question does not predict that the training lowers the number of faults. It asks what the faults require, which is what the studies describe.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One topic for a group of staff.",
+      "inEvidence": "A pattern across sessions and one case.",
+      "severity": "none",
+      "explanation": "The plan is for the group and states nothing certain about one person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Some faults go away after one prompt, and others stay after ten.'",
+      "inEvidence": "'a roll of the dice'",
+      "severity": "none",
+      "explanation": "The setup keeps the mixed result and does not turn it into a constant failure of prompts.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question gives no reason for why the AI tool did not repair a specific fault.",
+      "inEvidence": "Qualitative studies, with no measured difference across a task set.",
+      "severity": "none",
+      "explanation": "The answer is about the need of the staff and not about the defect of the tool.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An AI tool without a name, used by office staff.",
+      "inEvidence": "Three sources, one with Cursor, and 'Models not named'.",
+      "severity": "none",
+      "explanation": "The claim is about repair by prompts in general and not about one product. The setup is one instance of it.",
+      "suggestedFix": ""
+    }
+  ]
+}

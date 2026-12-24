@@ -1,0 +1,15 @@
+{
+  "explanationKey": "cpUhoZ0xsLE0",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So three quick repairs do not make the next one safe to promise\" supports the marked answer that the reason is weak because the next prompt can miss.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the \"three quick repairs\", the new fault and the promise, which the player sees. It names no answer by letter or position. The study is supporting research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: repair by prompts alone is \"a roll of the dice\", so earlier successes do not secure the next one.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who believed that only a hard fault is left reads \"Nothing in the reports shows that the new fault is a hard one\". The two \"Good\" answers also get a reply.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"A 2025 grounded-theory study describes\" and \"Other accounts of 2025 show\" mark the findings, and both match the claim. \"So\" starts the conclusion, and the advice \"The founder can promise an update\" is not credited to a study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year and the qualitative type of the main study, and calls the rest \"accounts\". The hours of sessions and the simulator case do not change how a player judges the promise.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives an action: promise an update instead of a repair time, and \"plan for help from a person who can debug\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the founder who cannot program, the prompt-only repairs, the three successes and the new fault. The explanation adds only research and reasoning.", "suggestedFix": "" }
+  ]
+}

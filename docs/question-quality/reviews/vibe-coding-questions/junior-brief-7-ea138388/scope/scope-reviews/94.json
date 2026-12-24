@@ -1,0 +1,100 @@
+{
+  "questionKey": "ZlPyQ/9UE2rH",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "100 beginners in a trial for a course.",
+      "inEvidence": "Novices, with 106 students in one study and 103 participants in the other.",
+      "standing": "match",
+      "explanation": "Beginners in a course are the novices of the claim, and the size of the trial is similar.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each beginner used compiler messages for some errors and AI explanations for others.",
+      "inEvidence": "A within-subjects study that compared GPT-4 explanations with compiler messages.",
+      "standing": "match",
+      "explanation": "The trial in the setup has the same comparison and the same within-subjects form.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A clarity score and the time of a repair.",
+      "inEvidence": "Novices \"feel the error is clearer\" but do not \"fix it faster\".",
+      "standing": "match",
+      "explanation": "The two measures in the setup, felt clarity and repair time, are the two in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Clarity goes up from 5 to 9, and the repair time stays the same.",
+      "inEvidence": "The explanation raises the felt clarity \"without making them fix it faster\".",
+      "standing": "match",
+      "explanation": "The scenario has the same gain and the same absence of a gain.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "About 12 minutes with either one, with no exception.",
+      "inEvidence": "The explanations did better in 1 of 6 tasks, with GPT-4 in the 2024 study.",
+      "standing": "match",
+      "explanation": "The setup gives an overall time, and one better task of six does not change the general result. The answer stays the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which assumption ... does this trial contradict?\"",
+      "inEvidence": "Moderate grade, with two studies that agree.",
+      "standing": "match",
+      "explanation": "The conclusion is tied to \"this trial\" and does not say that clear explanations never help a repair.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"A 2024 within-subjects study of 106 students with GPT-4\", in which explanations and compiler messages were compared by task"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Greater clarity did not give a faster repair in the trial.",
+      "inEvidence": "A within-subjects comparison with the same result.",
+      "severity": "none",
+      "explanation": "The question rejects a causal assumption with a controlled comparison, which this design can support.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Results for a group of 100 beginners.",
+      "inEvidence": "Results for groups of 106 and 103.",
+      "severity": "none",
+      "explanation": "The question stays at the level of the group and says nothing about one beginner.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The trial contradicts the assumption of the course.",
+      "inEvidence": "No faster repair in five of six tasks.",
+      "severity": "none",
+      "explanation": "To contradict a general assumption, the trial needs no result that always holds, and the question states none.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed system is explained.",
+      "inEvidence": "A study of novices.",
+      "severity": "none",
+      "explanation": "The question is about an assumption in a plan, not about the cause of one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Beginners in a course with an unnamed AI.",
+      "inEvidence": "Students with GPT-4 and a second study with crowdsourced participants.",
+      "severity": "none",
+      "explanation": "The question stays with beginners and its own trial, and it does not extend the result to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

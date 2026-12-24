@@ -1,0 +1,72 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 6,
+      "questionKey": "CazDfiTiGhIm",
+      "explanationKey": "0Vo3Z2Xb50O1",
+      "setup": "An AI model generated a web service, and the service passes its functional tests. You send it constant traffic for two days, and its memory use grows. The service keeps recent replies in a cache in its memory. The cache has a small size limit. A colleague says: \"The growth is only the cache that fills.\"",
+      "question": "Which observation from the two days speaks against the cache as the only cause?",
+      "correctAnswer": "The memory grows as fast on day two as on day one",
+      "wrongAnswers": {
+        "a": "The memory grows while the traffic stays the same",
+        "b": "The memory is higher than after the functional tests",
+        "e": "The memory returns to its first level after a restart"
+      },
+      "explanation": "Two studies of 2025 and 2026 ran generated services under load for 48 to 50 hours. The services passed their functional tests, but the memory grew steadily in most combinations of application and environment. Here, the speed of the growth on day two is the useful sign. A small cache fills and then stops, so growth that continues at the same speed needs another cause. The other three observations fit a cache too. A cache also fills under constant traffic, and a restart empties it. After two days it holds more than after a short test run. The 2026 study found the same pattern in services that people wrote, so this is not a special fault of generated code.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-79",
+          "claim": "Generated service applications that pass their functional tests degrade under sustained load: in 48- to 50-hour runs, memory grew steadily in most application and environment combinations",
+          "grade": "moderate",
+          "boundary": "Two studies from one group, 2025 and 2026, with Bolt and other LLM generation platforms on BaxBench backend scenarios. The 2026 study found the same aging patterns in human-written implementations, so the finding is that functional tests miss it, not that generated code ages worse"
+        }
+      ]
+    },
+    {
+      "position": 11,
+      "questionKey": "xCGiWcKGjNdY",
+      "explanationKey": "eKsIqu4lu+Q0",
+      "setup": "In a first programming course, each student writes a function by hand that returns the average of a list. All pass the tests. Then each student describes the same function in a prompt, and an AI model writes it. Many AI versions fail the same tests, because an empty list crashes them. Their prompts do not mention an empty list.",
+      "question": "Which explanation for these prompts do the handwritten functions speak against?",
+      "correctAnswer": "The students did not know that this case can occur",
+      "wrongAnswers": {
+        "a": "The students did not notice that the prompt lacked this case",
+        "b": "The students expected the model to handle this case without a request",
+        "e": "The students did not find clear words for this case"
+      },
+      "explanation": "An average divides by the length of the list, so an empty list needs its own rule. The handwritten functions pass the same tests, so the students knew this case when they wrote the code. The knowledge did not reach the prompt. The other three explanations stay possible, because code by hand shows nothing about what a student noticed, expected or could say in the prompt. Research on beginners fits this case. In a 2024 study, 120 beginning coders struggled to write prompts for problems at their own level. In a 2026 course with more than 900 students, the most common failure was a prompt without key details. Both studies describe programming students, and not people who never wrote code. Our advice from this: before you send a prompt, list the special cases that you handle when you write the code by hand.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-87",
+          "claim": "Beginners cannot reliably describe in words a program that they could write: 120 beginning coders struggled to write and edit working prompts for problems at their own skill level, and the most common failure of more than 900 CS1 students was leaving out key details",
+          "grade": "moderate",
+          "boundary": "A 2024 controlled study with a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini. Programming students, not non-programmers, whose vocabulary barrier is `-38`"
+        }
+      ]
+    },
+    {
+      "position": 20,
+      "questionKey": "xXwMRbSo8lfv",
+      "explanationKey": "NJX/MdS8TZOk",
+      "setup": "An evaluator, which is an AI agent, clicks through your generated web apps. It marks each test step as \"works\" or \"fails\". This month, you replaced the evaluator with a new one, and your team also improved its prompts for the apps. The test steps stayed the same. The share of \"works\" rose from 70 to 85 percent.",
+      "question": "Which check shows how much of the rise comes from the new evaluator?",
+      "correctAnswer": "The new evaluator marks the apps of last month",
+      "wrongAnswers": {
+        "a": "People mark the apps of this month",
+        "b": "People mark the apps of last month",
+        "e": "The new evaluator marks the apps of this month again"
+      },
+      "explanation": "Two things changed at one time: the evaluator and the prompts. The apps of last month already have marks from the old evaluator. When the new evaluator marks the same apps, only the evaluator differs, so the difference comes from it. Marks by people for one month show how correct one evaluator is, and not how the two evaluators differ. A second run on the apps of this month shows only if the new evaluator repeats its marks. This check matters because evaluators can disagree widely. In two 2026 benchmarks of generated web apps, the agreement between pairs of evaluators on single steps ranged from 31.8 to 93.6 percent.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-36",
+          "claim": "Whether a generated app counts as working depends on who checks: pairwise step-level agreement between evaluators ranged from 31.8 to 93.6 percent, and only a purpose-built evaluator reached 99 percent agreement with human experts",
+          "grade": "moderate",
+          "boundary": "Two 2026 end-to-end web application benchmarks with frontier models"
+        }
+      ]
+    }
+  ]
+}

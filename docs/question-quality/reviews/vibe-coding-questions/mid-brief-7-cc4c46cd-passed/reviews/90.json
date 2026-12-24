@@ -1,0 +1,48 @@
+{
+  "questionKey": "M0UGXCjWspNM",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "One researcher checks strictly but trusts neither the tool nor themselves. Another checks weakly but trusts both. Who probably reports more certainty about their own check?",
+  "inferredObjective": "The player knows that self-reported certainty about a check of AI code reflects trust and self-confidence, and not the strength of the check.",
+  "givenInformation": [
+    "Both authors use the same AI tool for analysis scripts",
+    "Author A uses automated tests and has little trust in the tool and in their own skill",
+    "Author B only runs the script and has much trust in both",
+    "Each author rates how sure they are of their own check"
+  ],
+  "explanationOnly": [
+    "The authors are researchers"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The rating is a feeling that each author reports. A person who doubts their own skill also doubts the tests that they made, while a confident person feels sure after one good run.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The rating is a self-report and not a measure of the quality of the check", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Trust in the tool and in oneself affects felt certainty more than the method of the check does", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks whose check deserves the higher rating", "answer": "C", "removedByText": true, "resolvedBy": "The setup says that each author rates how sure they are, and the question asks which author gives the higher rating" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Both authors see a script that works at the end, so both feel equally sure.", "assumptions": ["Only the final outcome shapes certainty"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup gives the authors opposite levels of trust, and these levels affect how each one reads the same good outcome.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Certainty is a judgment about oneself and the tool, and author B is high on both.", "assumptions": ["Felt certainty and strength of evidence can differ"], "contradictsScenario": false, "standing": "defensible", "reason": "It uses the trust facts of the setup and agrees with the known pattern of overconfidence in users of AI tools.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Tests give repeatable evidence, and an author who has it has a good reason to be sure.", "assumptions": ["The authors rate according to the strength of their evidence"], "contradictsScenario": false, "standing": "edge-case", "reason": "It describes how sure author A has a right to be. It needs an author who sets aside a strong doubt in their own skill, and the setup does not suggest that.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Real data contains cases that the author of the tests did not think of.", "assumptions": ["A plain run covers more than tests"], "contradictsScenario": false, "standing": "wrong", "reason": "A run without a comparison to expected values does not show wrong results, so the stated reason is false although the named author is the same.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "higher", "decidedBy": "The size of the certainty rating that each author gives to their own check", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"Which of the two authors do you expect to give the higher rating?\" asks for the prediction of a survey result. The useful lesson, that a team must not accept a script because its author feels sure, stays outside the question.",
+      "recommendation": "Ask what a reviewer can conclude from a high certainty rating of an author, and keep the two authors as the scenario."
+    }
+  ],
+  "verdict": "keep"
+}

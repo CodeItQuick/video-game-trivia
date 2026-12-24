@@ -1,0 +1,100 @@
+{
+  "questionKey": "nh21MyAoNuJx",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Screens of a native Android app that an AI model generates with Jetpack Compose.",
+      "inEvidence": "Generated native Android screens of seven mobile UI types, with Jetpack Compose among the layout methods.",
+      "standing": "match",
+      "explanation": "The platform, the origin of the screens and the toolkit are all named in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A team decides if generated Compose screens need a scan after faults on its web pages.",
+      "inEvidence": "Faults were found in generated screens, and Compose was compared with other layout methods.",
+      "standing": "match",
+      "explanation": "The decision is about the same kind of screens. The earlier web scan is background for the example.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The presence of accessibility faults.",
+      "inEvidence": "702 accessibility issues in four studies.",
+      "standing": "match",
+      "explanation": "Both are about faults in the accessibility of the screens.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Native screens also have faults, and the claim that Compose has more faults is a wrong answer.",
+      "inEvidence": "Native screens \"carry accessibility faults too\", and Compose screens \"were more accessible\".",
+      "standing": "match",
+      "explanation": "The correct answer uses the first part, and the wrong answer about more Compose faults opposes the second part.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Compose and accessibility requests in the prompt are not reasons to skip the scan.",
+      "inEvidence": "Compose is better but not reported as free of faults, and explicit requests \"often added problems\".",
+      "standing": "match",
+      "explanation": "The two limits that affect the decision appear as wrong answers, and the evidence supports neither reason to skip.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Generated native screens have accessibility faults too\", as a reason to scan.",
+      "inEvidence": "Moderate grade, one paper with four studies.",
+      "standing": "match",
+      "explanation": "The sentence is as strong as the claim. A scan is also the way to find out if this app has faults.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "unknown",
+    "basis": "\"One 2026 paper with four studies of seven mobile UI types\" gives counts and comparisons but does not say how the conditions were set."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The \"because\" gives the reason for a scan.",
+      "inEvidence": "Faults exist in generated native screens.",
+      "severity": "none",
+      "explanation": "The reason is the presence of faults. The answer does not say what produces them.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team scans its own app.",
+      "inEvidence": "Issues across four studies.",
+      "severity": "none",
+      "explanation": "The answer speaks of generated screens in general and lets the scan decide about this app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Generated native screens have faults.",
+      "inEvidence": "Generated native Android screens \"carry accessibility faults too\".",
+      "severity": "none",
+      "explanation": "The answer has the same general form as the claim and does not say that each screen has a fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No fault of one screen is explained.",
+      "inEvidence": "Counts of issues across UI types.",
+      "severity": "none",
+      "explanation": "The question decides about a check and not about the origin of a fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed model that generates Android screens.",
+      "inEvidence": "ChatGPT, Sabiá and GitHub Copilot.",
+      "severity": "none",
+      "explanation": "Three tools showed the faults, and the answer uses this only as a reason to scan. It does not give a rate for all models.",
+      "suggestedFix": ""
+    }
+  ]
+}

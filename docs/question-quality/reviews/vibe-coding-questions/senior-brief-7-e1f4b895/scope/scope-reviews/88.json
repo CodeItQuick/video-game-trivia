@@ -1,0 +1,97 @@
+{
+  "questionKey": "rXUmtQP9ZvJF",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One hundred web shops that an AI agent built.",
+      "inEvidence": "Websites that agent and model pairings built in WebGen-Bench.",
+      "standing": "match",
+      "explanation": "A web shop is one kind of website, and an agent built it in both cases.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each shop is built from scratch in one run and has its own functional tests.",
+      "inEvidence": "'Building a working website from scratch', scored with functional tests.",
+      "standing": "match",
+      "explanation": "The setup describes the same type of build and the same type of scoring.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "28 percent of the test cases passed, which is not the share of the working shops.",
+      "inEvidence": "The best pairing 'passed 27.8 percent of test cases'.",
+      "standing": "match",
+      "explanation": "The unit is test cases in both. The correct answer protects this unit, and the error of the colleague is to change it to shops.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The rate for test cases does not give the rate for whole shops.",
+      "inEvidence": "The claim reports a rate per test case and no rate per website.",
+      "standing": "match",
+      "explanation": "The answer does not say if the share of working shops is higher or lower, so it adds no direction that the claim lacks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The number belongs to the 100 shops in the setup.",
+      "inEvidence": "2025 pairings, with 2026 frontier rates held in another claim.",
+      "standing": "match",
+      "explanation": "The player learns how to read a pass rate. That lesson does not depend on the year or on the pairing, so the missing date misleads nobody.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'so it is not the share of the shops that work'.",
+      "inEvidence": "Moderate grade for the size of the rate.",
+      "standing": "match",
+      "explanation": "The firm words are about the definition of a measure that the setup gives. They do not depend on the strength of the evidence for the number.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "'WebGen-Bench with Bolt.diy on DeepSeek-R1, and Web-Bench with 50 projects of 20 tasks each'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The reply corrects what a percentage counts.",
+      "inEvidence": "A pass rate.",
+      "severity": "none",
+      "explanation": "Neither the setup nor the answer states a cause for the failed tests.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The colleague applies the overall rate to a single shop.",
+      "inEvidence": "A rate over all test cases.",
+      "severity": "none",
+      "explanation": "The colleague makes this mistake, and the correct answer rejects it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The answer gives no chance for a working shop.",
+      "inEvidence": "A pass rate of 27.8 percent.",
+      "severity": "none",
+      "explanation": "The answer withdraws a calculated probability and does not replace it with a certain result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The error to correct is in the calculation of a person.",
+      "inEvidence": "Benchmark scores of systems.",
+      "severity": "none",
+      "explanation": "The benchmark result is not used to explain why one shop failed its tests.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The rate is a result of one agent for its own 100 shops.",
+      "inEvidence": "The best of the leading 2025 pairings.",
+      "severity": "none",
+      "explanation": "The setup does not give the 28 percent as the rate of all agents or of current agents.",
+      "suggestedFix": ""
+    }
+  ]
+}

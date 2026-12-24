@@ -1,0 +1,15 @@
+{
+  "explanationKey": "77cOk5GM+qil",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The student put the rule \"into the first program, but not into the prompt\", which is the marked reason in other words.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "\"Ana\" and \"ana\", the first program, the request for tests, the small steps and the exact term all match the displayed setup and answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "\"The model then had to guess\" says how the absent rule leads to the output that keeps both names.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"An exact term, such as \\\"deduplicate\\\", leaves the same gap\" shows with an example that a programming term does not supply the rule.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Each finding has its own source, \"In a 2024 study\" and \"In a 2026 course\", and both match the evidence. The advice is a separate last sentence that starts with \"So\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The years and the populations, \"120 beginning coders\" and a \"course with more than 900 students\", are present. The names of the models do not change the advice, because a newer model also cannot know an unstated rule.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"write down the rules that seem clear to you\" is an action for the next prompt.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup shows that the first program passes every test and that the version that keeps both names fails one. So the player can already conclude that the first program treats them as one name.", "suggestedFix": "" }
+  ]
+}

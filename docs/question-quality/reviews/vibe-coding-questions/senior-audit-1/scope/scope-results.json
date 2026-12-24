@@ -1,0 +1,138 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 9,
+      "questionKey": "qR1hthy6Lg/J",
+      "claimIds": [
+        "vibe_coding-08"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"Practitioner accounts from 2025 in a grey literature review, and a multivocal review of 47 sources\"; \"Self-report, not measurement\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 14,
+      "questionKey": "GNutzeAK0U9Z",
+      "claimIds": [
+        "vibe_coding-42"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"BaxBench, 392 backend tasks in 2025 with OpenAI o1 best at 62 percent correct\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "limits",
+          "inQuestion": "Popularity is the only property that separates the frameworks, and \"Popular frameworks\" is a wrong answer.",
+          "inEvidence": "The claim names two groups with more failures, \"less popular or convention-heavy\", and compares them with minimal frameworks.",
+          "standing": "wider",
+          "explanation": "The player learns that popularity decides the result. That player can trust a popular framework that is convention-heavy, but the claim puts more failures there too. The claim does not compare niche frameworks with popular ones as such.",
+          "suggestedFix": "Change the setup to \"in minimal frameworks and in less popular ones\", and replace the wrong answer \"Popular frameworks\"."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 37,
+      "questionKey": "UcXQEFZ/UkJV",
+      "claimIds": [
+        "vibe_coding-75"
+      ],
+      "design": {
+        "kind": "unknown",
+        "basis": "\"a 2025 study of 18 users in which tests ... improved detection\" does not say if the researchers assigned the conditions"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 39,
+      "questionKey": "pCKxw7Mn1OpH",
+      "claimIds": [
+        "vibe_coding-06"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"grey literature review of 101 practitioner sources\", \"think-aloud study with students\", \"hackathon observing limited engagement\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 41,
+      "questionKey": "SjcNZeUwFt12",
+      "claimIds": [
+        "vibe_coding-86"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"11,579 Cursor and GitHub Copilot sessions from 899 developers\" and \"a 2026 experience report of 283 sessions\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 48,
+      "questionKey": "8LKWG+PPta3d",
+      "claimIds": [
+        "vibe_coding-69"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"Function-level benchmarks: nine code models in 2024\" together with \"A 2024 study found non-native English speaking students could solve problems\". The question rests on the student study, and its design is not stated"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 52,
+      "questionKey": "Rozq+z2nZFHU",
+      "claimIds": [
+        "vibe_coding-43"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"RAL-Bench with 16 frontier models in 2026, zero-shot, and Web-Bench in 2025 against a HumanEval Pass@1 of 99.4 percent\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 75,
+      "questionKey": "snqrzI/U5roq",
+      "claimIds": [
+        "vibe_coding-73",
+        "vibe_coding-77"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2026 analysis of 300 LLM-generated UIs\", \"a 2025 evaluation of ChatGPT and Claude output in which expert review found\" barriers, and website builders \"tested with a screen reader\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

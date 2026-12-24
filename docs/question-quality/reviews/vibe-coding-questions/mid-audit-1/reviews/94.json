@@ -1,0 +1,37 @@
+{
+  "questionKey": "bhY7OdMBJvY0",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "How many student interactions were recorded in a 2025 study of beginners who moved between AI prompts and manual edits?",
+  "inferredObjective": "The player recalls the size of the data set of one study.",
+  "givenInformation": ["The year is 2025.", "The people were introductory students.", "They switched between prompts to an AI and manual code edits."],
+  "explanationOnly": ["The year 2025", "The number of logged interactions"],
+  "selectedAnswer": "B",
+  "selectedReason": "A study of one class with detailed coding of each interaction usually has on the order of a thousand events. This is an estimate and not knowledge of the study.",
+  "confidence": 0.42,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The study covered a small class and not a large online platform.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The number of students and the length of the study" },
+    { "text": "An interaction is one prompt or one edit episode, not one keystroke or log event.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A definition of a logged interaction" },
+    { "text": "The question means one particular study.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The name of the study" }
+  ],
+  "otherReadings": [
+    { "reading": "An interaction is any event in the editor log, so the count is much larger.", "answer": "D", "removedByText": false, "resolvedBy": "A definition of the logged unit" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A course platform with thousands of students can record more than a million events in a term.", "assumptions": ["The study used platform-scale logs."], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs a very large platform, and the setup does not mention one.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Some tens of students with some tens of prompts each give a little more than a thousand interactions.", "assumptions": ["The sample was one or two class groups."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the usual scale of a classroom study with hand-coded interactions, although the text does not confirm the scale.", "resolvedBy": "The number of students and the interactions of each one" },
+    { "answer": "C", "argument": "A think-aloud study with ten students can produce little more than a hundred interactions.", "assumptions": ["The study was a small lab observation."], "contradictsScenario": false, "standing": "edge-case", "reason": "The verb \"log\" suggests automatic records, which normally give more than this.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A few hundred introductory students over several assignments easily give more than ten thousand logged interactions.", "assumptions": ["The study covered a full course."], "contradictsScenario": false, "standing": "defensible", "reason": "Introductory courses are often large, so this count fits the setup as well as answer B does.", "resolvedBy": "The number of students and the interactions of each one" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["that study"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "answers", "category": "one-defensible-answer", "severity": "blocker", "explanation": "\"About 1,300\" fits a small class and \"About 13,000\" fits a large course. The setup gives no student count, so both answers stand.", "recommendation": "No small change of words helps, because a student count would turn the question into arithmetic. Replace the question." },
+    { "part": "question", "category": "sufficient-information", "severity": "blocker", "explanation": "\"How many interactions did that study log\" gives no sample size, no duration and no definition of an interaction.", "recommendation": "Do not ask for the count. Move it to the explanation." },
+    { "part": "question", "category": "comprehension", "severity": "minor", "explanation": "\"That study\" refers to nothing, because the setup describes students and never mentions a study.", "recommendation": "Mention the study in the setup." },
+    { "part": "question", "category": "practical-relevance", "severity": "major", "explanation": "The number of log entries is a fact to recall. No choice about when to prompt and when to edit by hand depends on it.", "recommendation": "Ask about the switch between prompts and manual edits, for example when a manual edit is the better step." }
+  ],
+  "verdict": "replace"
+}

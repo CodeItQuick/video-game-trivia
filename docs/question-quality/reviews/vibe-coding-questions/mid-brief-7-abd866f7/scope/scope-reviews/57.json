@@ -1,0 +1,100 @@
+{
+  "questionKey": "PV7JC5oWC71P",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A generated web app that an AI testing agent checks.",
+      "inEvidence": "102 AI-generated web apps for the missed bugs, and 120 human-built academic websites for the false reports.",
+      "standing": "match",
+      "explanation": "The missed bugs come from generated apps. The false reports come from human-built sites, and the claim gives no rate for generated apps. The question gives no rate either. It needs only that such agents make false reports about websites, and the claim applies this to the check of a generated app.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The agent uses the app like a visitor, and its report alone decides the release.",
+      "inEvidence": "'Handing the check of a generated web app to an AI testing agent'.",
+      "standing": "match",
+      "explanation": "The release rule is a full delegation of the check, which is the situation that the claim judges.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A delay from a false report, and a release after a missed bug.",
+      "inEvidence": "85 percent of the bug reports were false positives, and models performed poorly at finding annotated bugs.",
+      "standing": "match",
+      "explanation": "Each mistake in the rule corresponds to one measured error: the false positive or the missed bug.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The agent errs both ways.",
+      "inEvidence": "False alarms and missed bugs were both found.",
+      "standing": "match",
+      "explanation": "Neither error excludes the other in the claim, so 'both' is the supported answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "An unnamed testing agent, with no date.",
+      "inEvidence": "Mainstream vision-language models in 2026 and one agent-based tester in 2025.",
+      "standing": "match",
+      "explanation": "Better agents can change the rates. The question teaches that both errors need attention, and it does not give a rate that can become old.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The mistakes that the builder 'must expect' from the rule.",
+      "inEvidence": "Moderate grade, 'not yet reliable', with poor results for 'every' tested model.",
+      "standing": "match",
+      "explanation": "To expect a mistake from a rule that is used each week is to plan for it. It does not say that each release goes wrong.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'A 2026 benchmark of 102 AI-generated web applications with mainstream vision-language models, and a 2025 agent-based tester on 120 human-built academic websites'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The rule turns errors of the agent into wrong decisions.",
+      "inEvidence": "The errors of agents were measured.",
+      "severity": "none",
+      "explanation": "The link from a report to a decision is part of the rule in the setup. It is not a causal finding.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "What one builder must expect over many weekly releases.",
+      "inEvidence": "Rates across many apps and websites.",
+      "severity": "none",
+      "explanation": "The question asks what to expect and says nothing certain about one release.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Both mistakes are to be expected.",
+      "inEvidence": "Most reports were false, and bug finding was poor.",
+      "severity": "none",
+      "explanation": "The setup says that the rule 'can' make the mistakes. The answer does not say that they always happen.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed release is described.",
+      "inEvidence": "Benchmark scores.",
+      "severity": "none",
+      "explanation": "The question looks at the rule before any mistake occurs.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One unnamed AI testing agent on a generated web app.",
+      "inEvidence": "All tested vision-language models, and one agent tester on academic sites.",
+      "severity": "none",
+      "explanation": "The missed bugs hold for every tested model. The false reports rest on one tester, but the question uses only their existence and not the 85 percent.",
+      "suggestedFix": ""
+    }
+  ]
+}

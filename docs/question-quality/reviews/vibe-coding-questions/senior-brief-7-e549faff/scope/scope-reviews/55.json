@@ -1,0 +1,100 @@
+{
+  "questionKey": "31snFN6bFZX/",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Beginners in a programming course who use an AI assistant",
+      "inEvidence": "Novices: CS1 students with ChatGPT and students with Replit",
+      "standing": "match",
+      "explanation": "A beginner course is the studied setting.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Students often paste a whole exercise and hand in the program that comes back",
+      "inEvidence": "Novices often hand over the whole task, in about a third of cases in one study",
+      "standing": "match",
+      "explanation": "\"Often\" is the word of the claim, and the stored chats are a detail that makes the behavior visible.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "If the students verify the programs before they hand them in",
+      "inEvidence": "How rarely novices verify the returned solution",
+      "standing": "match",
+      "explanation": "The subject is verification in both. A wrong program that is handed in unchanged is a trace of a missing or failed check, while a high share of correct programs can come from the assistant.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Correct programs do not show that the students verified them",
+      "inEvidence": "Novices rarely verify",
+      "standing": "match",
+      "explanation": "The doubt about the teacher's conclusion goes the same way as the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One course tests its own students with its own records",
+      "inEvidence": "15 students in one study and a think-aloud study in the other",
+      "standing": "match",
+      "explanation": "The small samples do not matter to the answer, because the question asks for local data and carries no rate over.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The number \"tests\" the conclusion",
+      "inEvidence": "Moderate grade: rarely verify",
+      "standing": "match",
+      "explanation": "The question does not declare the teacher wrong. It names the data that can show it.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"15 CS1 students with ChatGPT in 2024, about a third of cases pasting the full task, and a 2025 Replit think-aloud study of students\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No statement that the assistant makes students skip the check",
+      "inEvidence": "Observed behavior of novices with an assistant",
+      "severity": "none",
+      "explanation": "The question describes behavior and asks for a test number, without a causal word.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The behavior of this course is left open",
+      "inEvidence": "Behavior across small groups of students",
+      "severity": "none",
+      "explanation": "The course must count its own cases, so no group result is assigned to it as certain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Beginners \"often\" paste a whole exercise",
+      "inEvidence": "\"Often\" and \"rarely\"",
+      "severity": "none",
+      "explanation": "The setup keeps the frequency word of the claim and does not say \"always\" or \"never\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No reason for a wrong program is given",
+      "inEvidence": "No benchmark is part of the evidence",
+      "severity": "none",
+      "explanation": "The question concerns a conclusion about students and not why a system failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Beginners in a course",
+      "inEvidence": "Students with ChatGPT and Replit",
+      "severity": "none",
+      "explanation": "The question stays with students and does not extend the finding to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

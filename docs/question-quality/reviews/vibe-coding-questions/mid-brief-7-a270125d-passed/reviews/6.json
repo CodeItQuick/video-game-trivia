@@ -1,0 +1,43 @@
+{
+  "questionKey": "CazDfiTiGhIm",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A service under constant load uses more and more memory for two days. A colleague blames a small, bounded cache that fills. Which observed fact does not fit that explanation on its own?",
+  "inferredObjective": "The player can tell the memory pattern of a bounded cache, which grows and then levels off, from the pattern of a leak, which continues to grow.",
+  "givenInformation": [
+    "The service gets constant traffic for two days.",
+    "Its memory use grows.",
+    "It keeps recent replies in an in-memory cache.",
+    "The cache has a small size limit.",
+    "A colleague claims that the growth is only the cache that fills."
+  ],
+  "explanationOnly": [
+    "An AI model generated the service.",
+    "The service passes its functional tests."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A cache with a small limit fills early under constant traffic, and then its memory stays level. Growth at the same rate on day two shows that something without a limit also takes memory.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The cache has a limit, so its memory use stops at some level.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A small cache is full well before the end of day one under constant traffic.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A restart clears both an in-memory cache and leaked memory.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The cache is still not full after day one, so equal growth on both days is normal for it.", "answer": "A", "removedByText": true, "resolvedBy": "The setup says that the size limit is small and that the traffic is constant for two days." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The load did not change, so memory that grows must come from a leak and not from the work of the service.", "assumptions": ["A cache does not grow under constant traffic"], "contradictsScenario": true, "standing": "wrong", "reason": "A cache that fills also grows under constant traffic, so this observation fits the claim of the colleague.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A restart that frees the memory shows that the process held memory that it did not release, which is typical of a leak.", "assumptions": ["A cache survives a restart"], "contradictsScenario": true, "standing": "wrong", "reason": "The cache is in the memory of the service, so a restart empties it too. The observation does not separate the two causes.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A small bounded cache reaches its limit early and then stops. Growth that does not slow down on day two needs another cause.", "assumptions": ["The small cache is full before day two"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only observation that a full bounded cache cannot produce.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Functional tests also used the cache, so a higher level now points to something more than the cache.", "assumptions": ["The functional tests already filled the cache"], "contradictsScenario": false, "standing": "wrong", "reason": "Short functional tests send few requests and do not normally fill a cache, so a higher level later fits the claim of the colleague.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "only cause", "decidedBy": "Whether a bounded cache alone can produce the observation", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

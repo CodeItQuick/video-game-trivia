@@ -1,0 +1,100 @@
+{
+  "questionKey": "gfdhcfGP3wM5",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A generated web service, and services that developers write.",
+      "inEvidence": "Generated service applications on backend scenarios, and \"human-written implementations\".",
+      "standing": "match",
+      "explanation": "Both kinds of service in the question were studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The service passes its functional tests and then runs in a load test of two days.",
+      "inEvidence": "Applications \"that pass their functional tests\" under sustained load in \"48- to 50-hour runs\".",
+      "standing": "match",
+      "explanation": "Two days of load is the length of the studied runs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Memory use that grows steadily.",
+      "inEvidence": "\"Memory grew steadily in most application and environment combinations\".",
+      "standing": "match",
+      "explanation": "The setup uses the measured symptom, and the boundary extends \"the same aging patterns\" to human-written code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A rewrite by a developer does not guarantee that the growth goes away.",
+      "inEvidence": "\"The finding is that functional tests miss it, not that generated code ages worse\".",
+      "standing": "match",
+      "explanation": "The answer corrects exactly the reading that the boundary rejects.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Generated code is not presented as worse than human code.",
+      "inEvidence": "The 2026 study found the same patterns in human-written implementations.",
+      "standing": "match",
+      "explanation": "The limit that matters most for use is itself the correct answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Services of developers \"can show\" the growth.",
+      "inEvidence": "Moderate grade, two studies from one group.",
+      "standing": "match",
+      "explanation": "\"Can\" claims only that it occurs, and one of the studies found that it occurs.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"with Bolt and other LLM generation platforms on BaxBench backend scenarios\", \"in 48- to 50-hour runs\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The reply rejects the idea that generation is the reason for the growth.",
+      "inEvidence": "The same patterns appeared in both kinds of code.",
+      "severity": "none",
+      "explanation": "The reply removes a causal claim of the colleague and adds none.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Developer services \"can\" have this problem.",
+      "inEvidence": "Patterns across several implementations.",
+      "severity": "none",
+      "explanation": "The reply does not say that the rewrite of this one service will show the growth.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Can show the same growth\".",
+      "inEvidence": "Growth in most combinations, not in all.",
+      "severity": "none",
+      "explanation": "The word \"can\" leaves room for services with no growth.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question gives no reason why this service grows.",
+      "inEvidence": "The claim gives a pattern and no root cause.",
+      "severity": "none",
+      "explanation": "The colleague makes a diagnosis, and the correct answer disputes it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Services that developers write, in general.",
+      "inEvidence": "Human-written implementations of backend scenarios.",
+      "severity": "none",
+      "explanation": "A statement of possibility about web services needs no wider sample than the studied backends.",
+      "suggestedFix": ""
+    }
+  ]
+}

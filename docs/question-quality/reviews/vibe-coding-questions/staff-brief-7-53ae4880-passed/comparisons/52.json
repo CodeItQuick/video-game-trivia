@@ -1,0 +1,7 @@
+{
+  "questionKey": "zQIM4DeiviWx",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both statements concern what a vague sign-off covers when people build from prompts: a run of the tool, and no code reading or tests. The player says what a typical builder does under the stated conditions, so prediction fits. The answer needs knowledge of this way of work, because the setup says that the builders can read code.",
+  "flags": []
+}

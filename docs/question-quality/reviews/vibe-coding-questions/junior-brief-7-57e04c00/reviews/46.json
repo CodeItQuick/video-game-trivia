@@ -1,0 +1,49 @@
+{
+  "questionKey": "9bCl+XUGb1wW",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An automatic pipeline turns staff requests into deployed tools, and more than a quarter do not end as working tools. Which step stops the bad ones before staff get them?",
+  "inferredObjective": "The player knows that a clean deployment does not prove correct behavior, and that a functional check before release is the gate.",
+  "givenInformation": [
+    "Office staff describe small tools.",
+    "GPT-4o writes the code and a platform deploys it automatically.",
+    "In a study, about 71 percent of such requests ended as deployed code that worked.",
+    "The goal is to keep the failed tools away from the staff."
+  ],
+  "explanationOnly": [
+    "The study as the source of the 71 percent.",
+    "The exact model name."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Only a trial on the requested task shows if a tool does its job, and it happens before the staff receive the tool. The other steps change the odds or check only the deployment.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Code can deploy without an error and still do the wrong thing.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A step between the automatic deployment and the release to the staff is possible.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks how to raise the share of requests that succeed.", "answer": "A", "removedByText": true, "resolvedBy": "The question says \"keeps the failed tools away from the staff\", which asks for a filter." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Vague requests cause wrong code, so more detail gives fewer failed tools.", "assumptions": ["Office staff can give correct technical detail."], "contradictsScenario": false, "standing": "wrong", "reason": "It can lower the number of failures, but each remaining failure still reaches the staff.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A trial on the real task finds each tool that does not do its job, and the tool then stays back.", "assumptions": ["Someone can do the trial before the staff use the tool."], "contradictsScenario": false, "standing": "defensible", "reason": "It checks the property that defines a failed tool, for each tool.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Long requests are more complex and fail more often, so a developer must handle them.", "assumptions": ["Short requests almost never fail."], "contradictsScenario": false, "standing": "wrong", "reason": "Length is only a proxy for risk, and short requests go out with no check.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Failed deployments are a visible kind of failure, and a repeat removes them.", "assumptions": ["A tool that deploys also works."], "contradictsScenario": false, "standing": "wrong", "reason": "A deployment without an error says nothing about the result of the tool on its task.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How many failed tools the step stops before the staff get them", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["before the release (the setup says that the platform deploys automatically)"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The setup says that the platform \"deploys it automatically\", and the answer says \"before the release\". A player can stop to ask if a moment before the release exists.",
+      "recommendation": "Replace \"before the release\" with \"before the staff get it\"."
+    }
+  ],
+  "verdict": "keep"
+}

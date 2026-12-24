@@ -1,0 +1,15 @@
+{
+  "explanationKey": "KSiaveI1+2mO",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Agents that build a website tend to generate only the frontend\" and \"finished screens do not show that a registration reaches a database\" both point to missing server and database code.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "\"Rare cases, load and security\" are the three displayed wrong answers, and finished screens and registrations come from the setup. No letter or position is used.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a cause: visual effects \"mask missing data processing and storage\", so the polish of the pages is no sign that data is kept.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose the last-place case reads that rare cases seem to remain only in a hand-built project, and that they matter \"only after the registrations work\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The tendency and the benchmark are reported as findings with \"tend to\". The contrast with hand-built projects and the advice on the plan stand in separate sentences and are not credited to the benchmark.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"The finding is a tendency of 2026 models\" gives the limit that matters, and the advice to test the storage first follows from it.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Test the storage first and then change the plan\" is a direct action for a site that an agent delivered.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that an agent built the site, that nobody tested beyond the reacting buttons, and that registrations must not get lost. The explanation adds only subject knowledge and research.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,415 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1798126384322",
+  "questions": [
+    {
+      "position": 27,
+      "questionKey": "3xBwO961EKIz",
+      "setup": "You build ten test pages with a chat model and the same ten with an AI design tool. Then you repeat this with \"make this page accessible\" in each prompt. The chat model pages now have fewer accessibility faults, but some menus still have no name for screen readers. The design tool pages have as many faults as before.",
+      "question": "Which conclusion of a colleague goes further than these pages allow?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The request helped the chat model pages, but blind users can still fail"
+        },
+        {
+          "label": "B",
+          "text": "A more detailed request removes the faults that are still there"
+        },
+        {
+          "label": "C",
+          "text": "A gain with the chat model is no forecast for the design tool"
+        },
+        {
+          "label": "D",
+          "text": "The chat model pages still need an audit after this request"
+        }
+      ]
+    },
+    {
+      "position": 32,
+      "questionKey": "RJoUMkOsOa+u",
+      "setup": "Three teams, formed by lot, improve the same web page in rounds. The page must match a picture. In each round, somebody writes an instruction, a coding model carries it out, and somebody scores the new page. In team 1, people do both jobs. In team 2, people write the instructions and an AI model scores. In team 3, the AI model writes the instructions and people score. Team 2 ends closest to the picture, and team 3 ends farthest from it.",
+      "question": "Which opinion about the two jobs do the results of these three teams speak against?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "People still have a necessary job in these rounds"
+        },
+        {
+          "label": "B",
+          "text": "An AI model can lead if people score each page"
+        },
+        {
+          "label": "C",
+          "text": "People can get a better page if an AI model helps"
+        },
+        {
+          "label": "D",
+          "text": "An AI model can take over the scores from people"
+        }
+      ]
+    },
+    {
+      "position": 54,
+      "questionKey": "V0cE3rqj6p4b",
+      "setup": "An AI tool writes sales analyses. Sales staff who cannot program approve each one. They read a warning that the AI often errs, and the tool shows its work in steps. Your manager trusts this check, because the staff report flaws every week. You want to know if serious flaws still pass.",
+      "question": "What do you measure to test the trust of your manager in this check?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "How many of your planted flaws the staff find"
+        },
+        {
+          "label": "B",
+          "text": "How many of the reported flaws a developer confirms"
+        },
+        {
+          "label": "C",
+          "text": "How many flaws the staff report in an average week"
+        },
+        {
+          "label": "D",
+          "text": "How often two staff members give the same verdict"
+        }
+      ]
+    },
+    {
+      "position": 55,
+      "questionKey": "31snFN6bFZX/",
+      "setup": "Beginners in a programming course often paste a whole exercise into an AI assistant and hand in the program that it returns. The course stores each chat and each program. This month, nine of ten programs were correct. The teacher concludes that the students verify the programs before they hand them in.",
+      "question": "Which number tests the conclusion of the teacher about these programs?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "How many messages each student sent to the assistant for one exercise"
+        },
+        {
+          "label": "B",
+          "text": "How many programs were correct before the course allowed the assistant"
+        },
+        {
+          "label": "C",
+          "text": "How many students can explain their program in a talk afterwards"
+        },
+        {
+          "label": "D",
+          "text": "How many wrong programs from the assistant were handed in unchanged"
+        }
+      ]
+    },
+    {
+      "position": 56,
+      "questionKey": "7t15xu4u1Ro3",
+      "setup": "Researchers in a lab write analysis scripts with an AI tool. They check each script by running it. You choose half of the researchers by lot, and this half also starts to use automated tests. Later, both halves are equally sure that their scripts are correct. Your manager concludes that the tests found nothing useful.",
+      "question": "What is the weak point in the conclusion of your manager about the tests?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The half without the tests probably ran its scripts more often"
+        },
+        {
+          "label": "B",
+          "text": "The half with the tests probably wrote more difficult scripts"
+        },
+        {
+          "label": "C",
+          "text": "The two halves need more time before their confidence differs"
+        },
+        {
+          "label": "D",
+          "text": "How sure authors feel does not show how they checked"
+        }
+      ]
+    },
+    {
+      "position": 58,
+      "questionKey": "uNmy2znNKW0i",
+      "setup": "Beginners in a programming course repair small programs that do not compile. Recordings show that they read the compiler message quickly. Most of the time goes to the choice of a change that works. You now replace each message with a correct explanation from an AI model in plain language. It says what the error means, and it suggests no change. You then measure how clear the errors seem to the beginners, and how long each repair takes.",
+      "question": "Which pair of results do you expect from the two measurements?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The errors seem clearer, and most repairs take less time"
+        },
+        {
+          "label": "B",
+          "text": "The errors seem as clear as before, and repairs take less time"
+        },
+        {
+          "label": "C",
+          "text": "The errors seem clearer, and most repairs take the same time"
+        },
+        {
+          "label": "D",
+          "text": "The errors seem less clear, and most repairs take more time"
+        }
+      ]
+    },
+    {
+      "position": 59,
+      "questionKey": "4jya46sJRMZt",
+      "setup": "Students build web pages, and one LLM writes all the code. The students who send more fix requests to the LLM are also more likely to end with a page that runs. The teacher must mark how well each page meets the assignment. To save time, the teacher wants to use the number of fix requests as the mark.",
+      "question": "What must the teacher learn before this number can replace the mark?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Whether the pages that run also do what the assignment asks"
+        },
+        {
+          "label": "B",
+          "text": "Whether students with another LLM show the same link"
+        },
+        {
+          "label": "C",
+          "text": "Whether the fix requests are the cause of the pages that run"
+        },
+        {
+          "label": "D",
+          "text": "Whether students with more web experience send more fix requests"
+        }
+      ]
+    },
+    {
+      "position": 70,
+      "questionKey": "2YDPutX6yVQi",
+      "setup": "An AI model wrote the same 40 small backends in three web frameworks, each from one prompt. Framework A is popular and minimal, and 28 backends passed their tests. Framework B is minimal and has few users: 25 passed. Framework C has as few users as B and many conventions, which are defaults that come from names and file locations: 15 passed. Your team plans framework D. It is as popular as A and has as many conventions as C. A colleague expects 28 passes in D.",
+      "question": "What do you think of 28 passes as the forecast for framework D?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It is too high, because models fail more in frameworks with many conventions"
+        },
+        {
+          "label": "B",
+          "text": "It is too low, because conventions leave less code for the model to write"
+        },
+        {
+          "label": "C",
+          "text": "It fits, because the model saw much public code for both A and D"
+        },
+        {
+          "label": "D",
+          "text": "It is too high, because popular frameworks change their functions more often"
+        }
+      ]
+    },
+    {
+      "position": 73,
+      "questionKey": "3zDHoOXQWDDq",
+      "setup": "An AI agent built an order service from your requirements. You wrote the feature tests yourself, and all of them pass. Each test sends one request at a time. Nobody read the code yet. Next month, many customers will order at the same time.",
+      "question": "Which step do you plan, to prevent lost or wrong orders after the launch?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Rent larger servers, because correct features show that the code is ready"
+        },
+        {
+          "label": "B",
+          "text": "Cache the product pages, because most of the requests only read data"
+        },
+        {
+          "label": "C",
+          "text": "Review the transactions, because correct features do not prove them"
+        },
+        {
+          "label": "D",
+          "text": "Repeat the feature tests in production, because only the servers are new"
+        }
+      ]
+    },
+    {
+      "position": 76,
+      "questionKey": "QBgGjjtOvk+m",
+      "setup": "An AI system generated a web app for expense claims. In a pilot, 20 employees sent claims from their paper receipts for two weeks. Each page looked right, each claim ended with the message \"Saved\", and the server log shows no error.",
+      "question": "Which step looks for failures that the app itself does not report?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Interview the employees, because people seldom report small failures"
+        },
+        {
+          "label": "B",
+          "text": "Compare stored claims with the receipts, because the message can be wrong"
+        },
+        {
+          "label": "C",
+          "text": "Set an alert on the log, because errors are easy to overlook"
+        },
+        {
+          "label": "D",
+          "text": "Extend the pilot, because more employees notice more failures"
+        }
+      ]
+    },
+    {
+      "position": 80,
+      "questionKey": "tZPbepaZaBbV",
+      "setup": "Your company wants to vibe code an order system: people describe it to an AI model and accept the code with little review. New features follow for five years, with a fixed budget. You find four reports on such order systems and can study one.",
+      "question": "Which report says most about whether the later features fit the budget?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Twenty systems, with a code quality score from the release day"
+        },
+        {
+          "label": "B",
+          "text": "Thirty systems, with the hours for each feature of the first release"
+        },
+        {
+          "label": "C",
+          "text": "Three systems, with the hours for each change in the second year"
+        },
+        {
+          "label": "D",
+          "text": "Fifteen systems, with each outage in two years of operation"
+        }
+      ]
+    },
+    {
+      "position": 83,
+      "questionKey": "NC5APzG8889x",
+      "setup": "Fifty non-coders and fifty professional developers in a company vibe code similar tools. Each builder rates the quality of their own tool, and only a low rating starts a review by a developer. After three months, both groups had the same number of reviews. The manager concludes that non-coders make no more faults than professionals.",
+      "question": "What do the review counts say about the conclusion of the manager?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "They support it, because both groups built the same number of faulty tools"
+        },
+        {
+          "label": "B",
+          "text": "They contradict it, because the non-coders rated their own tools too low"
+        },
+        {
+          "label": "C",
+          "text": "They support it, because the reviewers found the same faults in both groups"
+        },
+        {
+          "label": "D",
+          "text": "They leave it open, because the opinion of the builder starts each review"
+        }
+      ]
+    },
+    {
+      "position": 86,
+      "questionKey": "pmnyRVIN7KVB",
+      "setup": "Your team tested an AI agent on programs of 1,000 to 10,000 lines. The agent worked alone from published technical standards, for days on each program. Most programs passed strict tests. A colleague now wants the agent to build a booking tool of 5,000 lines from meeting notes, in the same way.",
+      "question": "Which need of the booking tool did the earlier programs not test?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Repair of errors without help from a developer"
+        },
+        {
+          "label": "B",
+          "text": "One consistent design for thousands of lines of code"
+        },
+        {
+          "label": "C",
+          "text": "Steady progress on one task over several days"
+        },
+        {
+          "label": "D",
+          "text": "Correct behavior where the input leaves a rule open"
+        }
+      ]
+    },
+    {
+      "position": 87,
+      "questionKey": "i3wges5xklKE",
+      "setup": "Six coding agents hold places one to six in a public benchmark of general coding tasks. Your team wants one of them for project tasks in a specialized framework for robot control. You can pay for 120 test runs. Tests score each run.",
+      "question": "Which comparison do you pay for, to avoid missing the best agent for your project?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "All six agents, on 20 finished tasks from your project"
+        },
+        {
+          "label": "B",
+          "text": "All six agents, on 20 general tasks in your programming language"
+        },
+        {
+          "label": "C",
+          "text": "Places one and two, on 60 finished tasks from your project"
+        },
+        {
+          "label": "D",
+          "text": "Places one and two, on 60 example tasks from the framework manual"
+        }
+      ]
+    },
+    {
+      "position": 91,
+      "questionKey": "CpS9rc1D92ne",
+      "setup": "Two similar groups of sales staff without SQL knowledge checked the same generated database queries for one hour. Group one saw the question, the SQL text and the result. It found about half of the wrong queries. Group two also saw each query as steps in everyday words, and could open and correct each step. It found most of them. Your manager wants group two to approve similar queries in pull requests. A pull request shows the question, the SQL text and the result.",
+      "question": "Which share of the wrong queries do you expect group two to find in pull requests?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Most of them, because the hour with the steps taught the group to read a query"
+        },
+        {
+          "label": "B",
+          "text": "About half of them, because the group loses the view that exposed the faults"
+        },
+        {
+          "label": "C",
+          "text": "Almost none of them, because SQL text means nothing to people without SQL knowledge"
+        },
+        {
+          "label": "D",
+          "text": "Most of them, because sales staff know which result fits a sales question"
+        }
+      ]
+    },
+    {
+      "position": 98,
+      "questionKey": "GHVIdqaDZl3i",
+      "setup": "Office staff send 100 requests for small tools. GPT-4o writes code once for each request, without corrections. Developers write code for the same requests without AI. One platform deploys all code automatically, in the same way. A tool works only if it does what the request asks.",
+      "question": "Which side do you expect to have more working tools on this platform?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The developers, because GPT-4o also fails in the code itself"
+        },
+        {
+          "label": "B",
+          "text": "The developers, because the platform rejects more generated code"
+        },
+        {
+          "label": "C",
+          "text": "Neither side, because manual deployment was the obstacle for GPT-4o"
+        },
+        {
+          "label": "D",
+          "text": "GPT-4o, because small tools are routine work for a model"
+        }
+      ]
+    },
+    {
+      "position": 99,
+      "questionKey": "9uIsFtQ9kRmk",
+      "setup": "An AI design tool made the screens of a new website. Nobody checked them for accessibility. Developers who know accessibility well now write the code by hand. They must keep each color and each size of the screens.",
+      "question": "What do you expect from the first accessibility check of the finished website?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Few faults, because skilled developers wrote all of the code"
+        },
+        {
+          "label": "B",
+          "text": "Missing labels for screen readers, because faults begin in the code"
+        },
+        {
+          "label": "C",
+          "text": "Weak contrast or small buttons, because the screens can contain them"
+        },
+        {
+          "label": "D",
+          "text": "Few faults, because a design tool can apply the public guidelines"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "questionKey": "+sr8oMtyWCz7",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Students were measured on computer science results, general thinking skills and vibe coding. After the effect of general thinking skills is removed, do computer science results still relate to vibe coding performance?",
+  "inferredObjective": "The player knows that computer science knowledge helps with vibe coding in its own right, and is not only a sign of general ability.",
+  "givenInformation": [
+    "The study was preregistered.",
+    "It measured CS achievement, general cognitive skills and vibe coding performance of students.",
+    "The question controls for cognitive skills."
+  ],
+  "explanationOnly": [
+    "The preregistration.",
+    "The number of students and the size of the correlations."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A person with CS knowledge specifies a task better, judges the output and finds faults. General ability does not replace that knowledge, so a separate effect remains.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The predicted outcome is vibe coding performance.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The vibe coding tasks were hard enough for CS knowledge to make a difference.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Trained students can fight the tool and write code by hand, so at equal ability they can score lower.",
+      "assumptions": ["CS training creates habits that harm work with prompts."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Knowledge of programs helps a person to steer and check AI output. A negative effect has no common support.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "If the AI writes the code, only clear thought and clear language matter, and CS grades are a proxy for these.",
+      "assumptions": ["General ability explains the whole relation between CS results and vibe coding."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Vibe coding still includes decomposition, debugging and evaluation of software, which are specific CS skills. A complete loss of the effect is unlikely.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Domain knowledge adds to general ability in most skilled work, and software built with AI is no exception.",
+      "assumptions": ["The sample was large enough to detect the remaining effect."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the role of CS knowledge in the direction and the check of generated code.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Basic CS knowledge can matter a lot at the start and level off for stronger students.",
+      "assumptions": ["The study compared novices with experienced students."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a split by experience, and the setup describes no such split.",
+      "resolvedBy": "Whether the study analyzed groups by experience."
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [
+    "With cognitive skills controlled",
+    "did CS achievement still predict?",
+    "Novices only"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'Did CS achievement still predict?' stops before it says what is predicted, and 'With cognitive skills controlled' is statistical shorthand. A software person must read the setup again to complete the sentence.",
+      "recommendation": "Write the full question, for example 'Among students with equal cognitive skills, did CS achievement still predict vibe coding performance?'"
+    },
+    {
+      "part": "answers",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "The question is a yes-or-no question, but the answers are fragments with different grammar: 'Reversed direction', 'Vanished entirely', 'Still significant', 'Novices only'.",
+      "recommendation": "Give all four answers one form, such as 'Yes, it still did' and 'No, the link vanished'."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "'Preregistered' describes the research procedure, and the answer does not depend on it.",
+      "recommendation": "Delete 'preregistered' from the setup and keep it for the explanation."
+    }
+  ],
+  "verdict": "reword"
+}

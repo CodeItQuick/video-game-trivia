@@ -1,0 +1,128 @@
+{
+  "questionKey": "rcR8izTVg/xm",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Six coding agents each built a whole repository from project requirements. Which aspect of the work had the most failures?",
+  "inferredObjective": "The player knows that agents write valid code and simple features well, and are weak at the design of a whole system.",
+  "givenInformation": [
+    "Six coding agents received full project requirements.",
+    "The benchmark judged the repositories that they produced."
+  ],
+  "explanationOnly": [
+    "The year 2026.",
+    "The number of agents."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Current agents seldom produce code that does not parse, and they do common features well. Decisions that span a full project, such as structure and resource use, are the known weak point, and the setup stresses full projects.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The benchmark scored system design as a separate category.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The list of the failure categories that the benchmark counted."
+    },
+    {
+      "text": "The projects had little or no user interface, or the interface was not the main cause of failure.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The type of project in the benchmark, for example server programs or web apps."
+    },
+    {
+      "text": "Agents seldom fail on syntax, because they can compile and run their code.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "'Fail most' means the largest count of failed tests, and most tests cover features.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "A statement that the comparison uses the failure rate within each category."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Agents often leave a listed requirement out or half done, and a test suite counts each such gap as a failure.",
+      "assumptions": [
+        "The benchmark counts failed feature tests, not the rate for each aspect."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Missing features occur in full projects, but the word 'Basic' points to the easy part that agents usually complete.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "An agent often cannot see the rendered page, so layout and interaction faults stay in the result.",
+      "assumptions": [
+        "The projects have a user interface and the benchmark scores it."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup speaks of repositories and does not mention an interface.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A full repository has many files, and one syntax error can stop the build.",
+      "assumptions": [
+        "The agents did not compile their code."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Syntax is the most reliable skill of current models, and agents have tools that show such errors at once.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A full project needs coherent decisions across modules. Agents work locally and lose that coherence.",
+      "assumptions": [
+        "The benchmark judged design."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with general experience of agents on whole projects, and the setup stresses the full project.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "The failure rate or the number of failures in each aspect of the repository.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The measure of failure that the benchmark used for each category."
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says only 'judged the repositories'. It does not say which aspects were scored or what kind of project it was. For web projects, 'User interface' is a fair choice.",
+      "recommendation": "State the project type and the aspects that the benchmark scored."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'fail most' has no measure. A count of failed feature tests and a failure rate for each aspect can give different answers.",
+      "recommendation": "Say what counts as a failure and how the aspects are compared."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "'Where did the agents fail most?' asks for the result of one unnamed benchmark. The player makes no decision with it.",
+      "recommendation": "Ask which part of an agent-built repository a team must review first, with the needed facts in the setup."
+    }
+  ],
+  "verdict": "replace"
+}

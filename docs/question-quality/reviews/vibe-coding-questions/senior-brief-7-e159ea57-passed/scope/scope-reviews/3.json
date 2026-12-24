@@ -1,0 +1,97 @@
+{
+  "questionKey": "c1Y04k/sw3Ju",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A leading coding agent of 2025 on a large, existing product",
+      "inEvidence": "Two agent frameworks with four leading models of 2025 on existing repositories",
+      "standing": "match",
+      "explanation": "The year, the class of agent and the existing code all agree. The size of the repositories is not in the claim, but \"large\" is only a detail of the case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Feature requests in everyday words with no hints about the code",
+      "inEvidence": "\"a pure natural-language request\" for a feature in an existing repository",
+      "standing": "match",
+      "explanation": "Everyday words without code hints are a plain description of a pure natural-language request.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Completed requests, with tests on each new feature and on the old functions",
+      "inEvidence": "Share of tasks that succeeded, with pass-to-pass tests against regressions",
+      "standing": "match",
+      "explanation": "Success needs the new feature and no broken old function in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Leading agents fail most tasks of this kind",
+      "inEvidence": "The best pairing succeeded on 29.94 percent",
+      "standing": "match",
+      "explanation": "If the best pairing fails about 70 percent, each tested pairing fails most tasks. The 12 of 40 in the setup is 30 percent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The answer is bound to \"leading agents of 2025\" and \"tasks of this kind\"",
+      "inEvidence": "One benchmark with models of 2025",
+      "standing": "match",
+      "explanation": "The date and the kind of task are both in the answer, so a player does not carry the rate to later agents.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"No\" to the question if the result shows a special problem",
+      "inEvidence": "Moderate grade, a best rate of 29.94 percent",
+      "standing": "match",
+      "explanation": "The answer says that the result is no sign of a special problem, because it equals the best known rate. It does not say that the team has no problem at all.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "\"FeatBench, two agent frameworks with four leading models of 2025, with pass-to-pass tests\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The low result is usual for this kind of task",
+      "inEvidence": "Success rates on a fixed set of tasks",
+      "severity": "none",
+      "explanation": "The answer compares a result with a known rate and names no cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The 12 of 40 in one team is not a sign of a special problem",
+      "inEvidence": "A rate over the benchmark tasks",
+      "severity": "none",
+      "explanation": "The benchmark rate serves as a reference for a rate over 40 requests. The answer does not promise a result for one request.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"fail most tasks\"",
+      "inEvidence": "Success on 29.94 percent at best",
+      "severity": "none",
+      "explanation": "\"Most\" is a correct word for about 70 percent.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The manager asks if the team is the reason, and the answer rejects that conclusion",
+      "inEvidence": "All tested pairings fail most tasks",
+      "severity": "none",
+      "explanation": "The question warns against a diagnosis from the low rate. It does not explain why one request failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"leading agents of 2025\"",
+      "inEvidence": "Two agent frameworks and four leading models of 2025",
+      "severity": "none",
+      "explanation": "Several leading systems were tested, and the claim gives the best of them as the upper value.",
+      "suggestedFix": ""
+    }
+  ]
+}

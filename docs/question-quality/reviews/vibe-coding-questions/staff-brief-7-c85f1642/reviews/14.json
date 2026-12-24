@@ -1,0 +1,85 @@
+{
+  "questionKey": "AJKVyUKvv79M",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Developers said that they vibe code in a survey that gave no definition. A security lead concludes that none of them looks at the code. The question asks what information about these people decides if that conclusion holds.",
+  "inferredObjective": "The player knows that vibe coding has a strict and a loose meaning, and that a yes to an undefined term does not show how a person works.",
+  "givenInformation": [
+    "The survey asked 500 developers if they vibe code.",
+    "The survey did not define the term.",
+    "Three hundred developers said yes.",
+    "The security lead writes that these 300 never look at their generated code."
+  ],
+  "explanationOnly": [
+    "The origin of the term and its strict definition."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The sentence is about what the 300 people do with the code. People use the term for work with and without a look at the code, so only their actual habits decide.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Some developers call their work vibe coding although they read the code.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The developers answered with their own meaning of the term.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The strict definition of vibe coding applies to each yes.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The sentence \"It does not define the term.\""
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A user of an app builder often sees no code at all, so the tool gives a strong clue about who looks at it.",
+      "assumptions": ["A developer who can see the code also reads it."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A tool shows what is possible and not what a person does. Many people accept code in an editor without a look at it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Experienced developers have the skill and the reason to read generated code.",
+      "assumptions": ["Experience decides who reads the code."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Experts also skip code and beginners also read it, so experience is only an indirect clue.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The first description of vibe coding told people to forget that the code exists, so a yes has that meaning.",
+      "assumptions": ["All 300 developers used the strict definition."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The survey gave no definition, and common use of the term is wider than the first description.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The claim says \"never look\", and a question about how they handle generated code tests it directly.",
+      "assumptions": ["The term covers more than one way to work."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It asks for the exact fact that the sentence of the security lead states.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

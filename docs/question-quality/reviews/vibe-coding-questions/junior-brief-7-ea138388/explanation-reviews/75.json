@@ -1,0 +1,15 @@
+{
+  "explanationKey": "KsvJyqjEOy9K",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"An input helps you to choose only when the two scripts treat it differently, and unusual numbers are the likely place for that\" supports the search for differing outputs.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It covers more similar rows, the answer of the model and the short script, which the player sees as answers. The database queries belong to the cited study and not to the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives two reasons: the player can judge outputs without the code, and only an input with different outputs separates the scripts.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"More rows of the same kind mostly repeat the agreement\" tells a player who wanted more rows why volume does not separate the scripts.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study sentence reports who chose, between what, and the 75 percent, as the claim does. \"So this method helps, and it still leaves errors\" is a marked and modest conclusion.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The player reads that the study is from 2022, used non-programmers and tested database queries, so the distance to a phone number script is visible.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to compare unread scripts on inputs where they differ, and to expect that some wrong choices remain.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the player does not understand the code and that the ten outputs agree. No other fact of the case first appears in the explanation.", "suggestedFix": "" }
+  ]
+}

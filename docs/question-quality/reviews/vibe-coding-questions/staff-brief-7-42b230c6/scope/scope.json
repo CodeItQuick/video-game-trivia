@@ -1,0 +1,67 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 9,
+      "questionKey": "5Mp0xauxd6/L",
+      "setup": "Two groups improve web pages for eight rounds, to match the same pictures. In each round, the same coding model follows one new instruction. In group 1, people write the instructions. In group 2, another AI model, the writer model, does this. All group 1 pages improve until round eight. Many pages of group 2 get worse after round four.",
+      "question": "Which cause of the decline in group 2 do the pages of group 1 rule out?",
+      "correctAnswer": "The coding model damages each page after several rounds of changes",
+      "wrongAnswers": [
+        "The writer model loses track of the picture after several rounds",
+        "The coding model follows the style of the writer model badly",
+        "The writer model asks for too many changes in one round"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-29",
+          "claim": "Human-led instruction beats AI-led instruction in vibe coding: AI-provided instructions often collapsed performance, and hybrids did best when humans gave the instructions and the AI evaluated",
+          "grade": "moderate",
+          "boundary": "20 experiments with 737 participants, 2026. Models not named in the abstract"
+        }
+      ]
+    },
+    {
+      "position": 17,
+      "questionKey": "V8KnqQp9QlAF",
+      "setup": "In March, your team tested six AI models on 100 tasks in its specialized robot control framework. Model A won clearly, and your team uses it. Model B came third. In May, a public benchmark of general coding got 2,000 new tasks. Model B now leads it, ahead of model A. Neither the models nor your work changed since March.",
+      "question": "What do you do about the model that your team uses?",
+      "correctAnswer": "Keep model A, because general tasks do not settle the order in your framework",
+      "wrongAnswers": [
+        "Switch to model B, because 2,000 tasks show more than 100",
+        "Repeat the team test, because the new order puts the old result in doubt",
+        "Use both models, because each one leads one ranking"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-81",
+          "claim": "A model's general coding rank does not carry over to specialized frameworks: top general-domain models did not consistently lead across 12 application domains, and the best coding agent, Claude Code, reached 34.2 percent on domain-specific project tasks",
+          "grade": "moderate",
+          "boundary": "DomainCodeBench with ten LLMs, published 2024 to 2026, and KOCO-BENCH in 2026 with Gemini 2.5 Pro among the models. Complements `-64`, which holds the general-benchmark belief"
+        }
+      ]
+    },
+    {
+      "position": 38,
+      "questionKey": "F1LvtUjkMnJe",
+      "setup": "Your company tests 14 AI coding systems. Each system generates web apps from page designs and a list of behaviors. The look score is the share of the design that the pages match. The behavior score is the share of the listed behaviors that work. You get only one sentence of the report: \"For 13 of the 14 systems, the behavior score is lower than the look score.\"",
+      "question": "Which conclusion about teams that use these systems does the sentence support?",
+      "correctAnswer": "A team that judges the behavior by the look score usually expects too much",
+      "wrongAnswers": [
+        "A team that picks the system with the best look usually gets weak behavior",
+        "A team that accepts a generated app usually has to repair most of its behaviors",
+        "A team that asks for a simpler design usually gets more behaviors that work"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-100",
+          "claim": "A generated web app can look right and still fail in behavior: 13 of 14 systems scored lower on behavior than on visual match, audited deliveries had unresponsive controls 90.1 percent of the time, and every app in a four-app study held a silent failure",
+          "grade": "moderate",
+          "boundary": "VISTA, 14 coding systems in 2026 with a best joint score of 0.553 on web and 0.378 on mobile. FlowCheck, 23 failures across 4 apps from 3 vibe coding systems in 2026. A 2026 study of 450 scripts from Claude 3.5 Haiku, GPT-4o-mini and Gemini 2.5 Flash, where about 85 percent ran and about 45 percent of those failed silently. Extends `-19` with rates"
+        }
+      ]
+    }
+  ]
+}

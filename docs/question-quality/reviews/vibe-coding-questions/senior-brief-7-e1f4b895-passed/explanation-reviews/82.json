@@ -1,0 +1,15 @@
+{
+  "explanationKey": "Diar4PNlIW9q",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"702 accessibility issues in generated native Android screens, so the scan stays useful\" supports both the decision to run it and the reason.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Native Android screens, Jetpack Compose, the request in the prompt and the scan are all in the displayed words. The three AI tools belong to the reported paper.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The count of issues in generated native screens is a reason to scan, and not a repetition of the answer.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It grants the true part, that Compose screens \"were more accessible\", and then says that this is \"not a reason to skip the scan\". The comparison shows fewer problems and not a guarantee, so the player gets the point.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The results are tied to \"One 2026 paper\" and \"the same paper\", and the advice about the scan follows with \"so\". \"Often added problems\" agrees with the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says that this is one paper of 2026 with four studies, seven types of mobile screens and three named tools.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to keep the scan for generated native screens, and that neither the toolkit nor a prompt replaces it.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup names the platform, the toolkit and the generated screens. The explanation adds only study results.", "suggestedFix": "" }
+  ]
+}

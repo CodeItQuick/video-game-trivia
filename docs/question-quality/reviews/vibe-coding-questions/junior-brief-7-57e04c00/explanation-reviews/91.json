@@ -1,0 +1,15 @@
+{
+  "explanationKey": "ej3+vFJiohKw",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A customer with two orders is a case that the test data does not have\" argues for the added customer, and no sentence prefers another step.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the small test data, the row counts, the clear explanation and the run without errors, which the player sees. The Codex experiment is clearly marked as a 2022 study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives both halves of the reason: the new case can make the queries differ, and \"You know the correct list for this small case, so you see which query is wrong.\"", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The player who chose the full shop data learns that the counts \"can show a difference, but they do not say which count is correct.\"", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study sentences report the choice by outputs and the 75 percent match. \"So the method helps, and it still leaves mistakes\" is marked as a conclusion by \"So\" and agrees with the claim that the method lets people judge such programs.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year 2022, the Codex model and the non-programmers are named, and the remaining mistakes are stated. The 2025 study is not used here.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to add a small case with a known result that the present data lacks, and to expect that this check does not find each mistake.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says \"Each customer in your small test data has one order\". That one query can repeat a customer is knowledge of SQL, not a new scenario fact.", "suggestedFix": "" }
+  ]
+}

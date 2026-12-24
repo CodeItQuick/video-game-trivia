@@ -1,0 +1,100 @@
+{
+  "questionKey": "uquGxxShowHg",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Published studies of vibe coding, defined as a description to an AI model and code accepted with little review.",
+      "inEvidence": "28 peer-reviewed and 19 grey sources on vibe coding, and a 2026 study of users.",
+      "standing": "match",
+      "explanation": "The statement is about the published evidence, and a review of that evidence is what the claim rests on.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A company order system that people use and change into a second year.",
+      "inEvidence": "Evidence is weakest for \"production, data-intensive and safety-critical use\".",
+      "standing": "match",
+      "explanation": "An order system in its second year is a case of production use with stored data.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The hours for each change in the second year are mostly not covered by studies.",
+      "inEvidence": "\"maintainability evidence remains limited\".",
+      "standing": "match",
+      "explanation": "The effort of later changes is a measure of maintainability. The three wrong answers are about a prototype or screens, where the claim says that the evidence is strongest.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Studies cover prototypes and screens more, and later changes less.",
+      "inEvidence": "Strongest for prototypes and user-interface work, weakest for production.",
+      "standing": "match",
+      "explanation": "The order of strong and weak evidence is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "It is early 2026, and the question is which topic the studies leave open.",
+      "inEvidence": "Sources to October 2025 and a 2026 study. It \"Describes where evidence exists, not a measured failure rate\".",
+      "standing": "match",
+      "explanation": "The date fits the period of the review, and the question asks about the gap in the evidence without a claim that later changes are slow.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The studies \"mostly leave open\" this question.",
+      "inEvidence": "Moderate grade, evidence \"limited\".",
+      "standing": "match",
+      "explanation": "\"Mostly\" allows some evidence, as \"limited\" does.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A multivocal review of 28 peer-reviewed and 19 grey sources\" and \"a 2026 mixed-methods study of 85 surveyed users and 39 interviews\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No effect of vibe coding is stated.",
+      "inEvidence": "A description of where evidence exists.",
+      "severity": "none",
+      "explanation": "The answer names a gap in knowledge and not a cause of slow changes.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One company selects its own measurement.",
+      "inEvidence": "The state of the published literature.",
+      "severity": "none",
+      "explanation": "The company receives no predicted result, only a reason to measure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"mostly leave open\".",
+      "inEvidence": "\"weakest\" and \"limited\".",
+      "severity": "none",
+      "explanation": "The wording does not say that no study exists.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained.",
+      "inEvidence": "No failure rate was measured.",
+      "severity": "none",
+      "explanation": "The order system did not fail in the setup, and the question looks for no reason.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Published studies of vibe coding as a whole.",
+      "inEvidence": "A review across 47 sources, with a user study.",
+      "severity": "none",
+      "explanation": "The evidence is itself about the whole field, so no single tool or group is stretched.",
+      "suggestedFix": ""
+    }
+  ]
+}

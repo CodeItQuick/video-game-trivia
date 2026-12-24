@@ -1,0 +1,92 @@
+{
+  "questionKey": "s2woRUGA/UNi",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The revenue per customer group adds up exactly to the accounts. Which one of four faults does that match not rule out?",
+  "inferredObjective": "The player can tell which data faults a total check finds and which it misses.",
+  "givenInformation": [
+    "The script joins orders with a customer table and adds revenue per customer group.",
+    "The sum of the groups equals the yearly revenue in the accounts exactly.",
+    "Only one fault is present."
+  ],
+  "explanationOnly": [
+    "An AI wrote the script."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "An order in the wrong group moves money between groups and leaves the total the same. Each other fault changes the total.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The revenue in the accounts is correct and excludes refunds.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Only one fault is present, so two faults do not cancel each other.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Two faults, such as repeated and dropped orders, cancel each other in the total.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The question says \"single fault\"."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A join on a table with duplicate customers is the classic fault in such a script.",
+      "assumptions": [
+        "The affected orders have no revenue, or another fault offsets them."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Repeated orders count twice and push the sum above the accounts.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The total is blind to how the money is divided. A wrong group assignment keeps every order one time.",
+      "assumptions": [
+        "Each order still lands in exactly one group."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only fault that keeps the sum equal.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Refund handling is easy to forget, and the accounts can hold gross sales.",
+      "assumptions": [
+        "The accounts report revenue before refunds."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Accounts report revenue net of refunds, so counted refunds make the sum too high.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "An inner join silently removes orders without a match, and no error shows it.",
+      "assumptions": [
+        "The dropped orders have no revenue."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Dropped orders make the sum lower than the accounts.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

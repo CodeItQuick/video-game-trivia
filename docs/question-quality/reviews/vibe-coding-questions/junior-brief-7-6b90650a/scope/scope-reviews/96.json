@@ -1,0 +1,97 @@
+{
+  "questionKey": "4o0KZOcBhDPu",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students who build a frontend.",
+      "inEvidence": "\"Students building a frontend through an LLM alone\".",
+      "standing": "match",
+      "explanation": "The group and the artifact are the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The LLM writes all the code, and some students ask it to fix errors.",
+      "inEvidence": "\"Students restricted to LLM-written code\", whose queries did or did not ask for error fixes.",
+      "standing": "match",
+      "explanation": "The restriction and the type of query both appear in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Students \"end with code that runs\".",
+      "inEvidence": "Students \"end with runnable code\".",
+      "standing": "match",
+      "explanation": "The measure is the same. The setup adds nothing about quality or learning.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Fix requests and success go together. Longer work can explain both, so the cause is open.",
+      "inEvidence": "A higher likelihood of runnable code with fix requests, \"regardless of prior knowledge\".",
+      "standing": "match",
+      "explanation": "The claim gives an association, and the question teaches that it is not yet a cause. The claim has no data on work time, but the answer is offered only as an explanation that would produce the pattern. The option about prior knowledge conflicts with \"regardless\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Students, a frontend and LLM-written code only.",
+      "inEvidence": "\"One study only\", one framework, models not compared.",
+      "standing": "match",
+      "explanation": "The setup is a scenario with the studied restrictions. The question makes the player more careful with the finding, so the missing note about one study does not lead to wrong use.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"More likely\", and \"which other explanation also produces this pattern\".",
+      "inEvidence": "Moderate grade, \"more likely\".",
+      "standing": "match",
+      "explanation": "The setup keeps the likelihood, and \"other explanation\" does not say that longer work is the true reason.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"more likely to end with runnable code when their queries asked it to fix errors\": the students chose their queries, and the boundary names no assigned groups" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The teacher states a cause, and the question asks for a different explanation.",
+      "inEvidence": "An association between the type of query and runnable code.",
+      "severity": "none",
+      "explanation": "The causal sentence is the opinion that the player must doubt. The correct answer moves the player away from the overstatement.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Students as a group.",
+      "inEvidence": "A likelihood across students.",
+      "severity": "none",
+      "explanation": "No single student receives a prediction.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"More likely to end with code that runs\".",
+      "inEvidence": "\"More likely to end with runnable code\".",
+      "severity": "none",
+      "explanation": "The strength of the statement is the same in both.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "An explanation for a pattern across students.",
+      "inEvidence": "One study of students, and no scores of systems.",
+      "severity": "none",
+      "explanation": "The question does not explain the failure of one program.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students with \"an LLM\" on a frontend.",
+      "inEvidence": "Students on one frontend framework, with models not compared.",
+      "severity": "none",
+      "explanation": "The pattern stays with students and a frontend. The lesson about a second explanation does not depend on the model.",
+      "suggestedFix": ""
+    }
+  ]
+}

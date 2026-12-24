@@ -1,0 +1,100 @@
+{
+  "questionKey": "srucOoqQCmOu",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A mid-tier AI model that generates a backend with one of two web frameworks.",
+      "inEvidence": "\"Mid-tier models did well on minimal frameworks such as Flask and worse on convention-heavy ones such as Django\".",
+      "standing": "match",
+      "explanation": "The setup names the model tier for which the boundary reports the difference.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A new backend with a fixed API description, in a framework with few rules or in one with many conventions.",
+      "inEvidence": "Greenfield and feature tasks across eight web frameworks.",
+      "standing": "match",
+      "explanation": "Framework A fits \"minimal\" and framework B fits \"convention-heavy\". The equal age and popularity are details that remove another explanation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of API tests that pass.",
+      "inEvidence": "\"assertion pass rates\" of agent-built backends.",
+      "standing": "match",
+      "explanation": "Both count checks that the generated backend passes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The framework with fewer rules gives more passed tests.",
+      "inEvidence": "Better results on minimal frameworks, and more failures as structural requirements accumulate.",
+      "standing": "match",
+      "explanation": "The order of the two frameworks is the measured order.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The prediction applies to a model that is \"cheaper and weaker than the leading ones\".",
+      "inEvidence": "The framework difference is reported for mid-tier models.",
+      "standing": "match",
+      "explanation": "The setup carries the limit that matters, so a player does not learn the result for the leading models.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"do you expect\".",
+      "inEvidence": "Grade moderate, one 2026 study with 100 tasks.",
+      "standing": "match",
+      "explanation": "The question asks for an expectation and gives no size for the difference.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"80 greenfield and 20 feature tasks across eight web frameworks\" and \"assertion pass rates fell 27.28 points on average from baseline to fully specified tasks\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Framework A does better \"because it gives the model fewer structural rules to meet\".",
+      "inEvidence": "Added structural requirements in the tasks lowered the pass rates. The framework difference is reported beside that result, without a tested cause.",
+      "severity": "minor",
+      "explanation": "The frameworks can differ in more than their conventions, and the claim does not say that the conventions alone produced the gap. The result on added requirements makes the reason plausible, and the player chooses the same framework without it.",
+      "suggestedFix": "Change the correct answer to \"Framework A, because such models did better on frameworks with few conventions\"."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The expected result for one model and one backend.",
+      "inEvidence": "Averages over tasks and frameworks.",
+      "severity": "none",
+      "explanation": "The question asks what to expect, and the answer is the result that the evidence makes most likely.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "An expectation of more passed tests.",
+      "inEvidence": "Mid-tier models did \"well\" on one type of framework and \"worse\" on the other.",
+      "severity": "none",
+      "explanation": "The question does not say that the minimal framework always wins.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The backend does not exist yet, so no failure is explained.",
+      "inEvidence": "Data-layer defects were the leading cause of failures across the tasks.",
+      "severity": "none",
+      "explanation": "The question looks forward and assigns no cause to a failed test.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Two unnamed web frameworks and one mid-tier model.",
+      "inEvidence": "Eight web frameworks and several mid-tier models.",
+      "severity": "none",
+      "explanation": "The evidence covers a group of frameworks and models of the types that the setup describes.",
+      "suggestedFix": ""
+    }
+  ]
+}

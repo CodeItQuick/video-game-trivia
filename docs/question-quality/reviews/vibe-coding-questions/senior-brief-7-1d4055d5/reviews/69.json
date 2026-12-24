@@ -1,0 +1,49 @@
+{
+  "questionKey": "bu6nVq5u8s0i",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In early 2025 an average agent made a shop in one run, and the shop fails most functional tests. If the best agent of that time gets the same description and one run, does its shop pass most of the tests, and why?",
+  "inferredObjective": "The player knows that in early 2025 also the best agents could not make a complete working website from a description in one run, so a change of agent does not solve the problem.",
+  "givenInformation": [
+    "The time is early 2025",
+    "A mid-ranked agent built the shop from scratch in one run",
+    "The shop starts and fails most functional tests for accounts, search, cart and checkout",
+    "The leading agent gets the same full description and also has one run",
+    "The same tests run on the second shop"
+  ],
+  "explanationOnly": [
+    "The benchmark for websites from scratch and the pass rate of its best agent",
+    "The progress of agents after early 2025"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Benchmarks of that period for whole websites from scratch gave the best agents a pass rate far below one half. The leading agent does better than the first one, but one run does not produce correct accounts, search, cart and checkout together.",
+  "confidence": 0.87,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The leading agents of early 2025 passed less than half of the functional tests for a website from scratch.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The tests examine complete user flows and not only that pages load.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "No person corrects the shop between the run and the tests.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The player judges by the agents of today and not by those of early 2025.", "answer": "D", "removedByText": true, "resolvedBy": "The setup starts with the date early 2025." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Shops are among the most frequent examples in the training data, so a strong agent can reproduce the standard flows.", "assumptions": ["Familiar page types give correct behavior across the whole app"], "contradictsScenario": false, "standing": "wrong", "reason": "The first agent also had this advantage and failed most tests. A familiar type helps the appearance more than the connected behavior.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The task joins many functions that depend on each other, and one run of any agent of that time left many of them broken.", "assumptions": ["The gap between the ranks is smaller than the difficulty of the task"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the measured results for whole websites in that period.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Agents react differently to the same prompt, so a description that was written for one agent can work badly with another.", "assumptions": ["The prompt style decides most of the result"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the description is full. The difficulty of the task explains the failure better than the style of the text.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A leading agent runs the app, reads the errors and repairs them in a loop, so its result can be much better.", "assumptions": ["The agent finds its functional faults without the tests of the user"], "contradictsScenario": false, "standing": "wrong", "reason": "Agents of that time repaired start and build errors, but they missed most functional faults that no error message showed.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The answer depends on the ability of agents in \"early 2025\". A player who works with later agents must recall an old level of ability, and that level does not guide a choice of an agent today.",
+      "recommendation": "Keep the date, and state in the explanation which part of the result still applies to later agents."
+    }
+  ],
+  "verdict": "keep"
+}

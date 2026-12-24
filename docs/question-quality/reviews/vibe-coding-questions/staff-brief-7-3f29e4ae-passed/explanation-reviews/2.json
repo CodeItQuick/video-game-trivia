@@ -1,0 +1,15 @@
+{
+  "explanationKey": "7ZYCeEqhZVJW",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"the two agents need a comparison on the same apps\" supports the answer that the new agent gives the marks of the old agent on the same apps.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the unchanged steps, the pass rate, the rule and the three other trial results, all of which the player sees. The percentages belong to the benchmarks and are presented that way.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: \"a pass rate depends on who checks\", so \"the same steps do not secure the same pass rate\". Matching marks are therefore what keeps the rule equal.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The attractive choice is the agent that finds more real faults. The text says that such an agent \"gives lower pass rates, so the rule becomes stricter\", which breaks the demand for equal strictness.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The range of 31.8 to 93.6 percent and the 99 percent match the evidence and are tied to the benchmarks. \"So the same steps do not secure the same pass rate\" marks the start of the author's conclusion.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"Two 2026 benchmarks of generated web apps\" gives the number of sources, the year and the type of app. The use of frontier models does not change how the player compares two agents.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to compare the marks of a new and an old evaluator on the same apps before a threshold carries over.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already states that the steps stay the same, that the agent is replaced and that the strictness must not change. The explanation adds no other fact about the case.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "questionKey": "scNZ89kQV777",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An analysis from 2025 listed the skills of vibe coding. Which of these four decisions was on its list as a core skill?",
+  "inferredObjective": "The player knows that a vibe coder must judge when to stop the prompts and change the code by hand.",
+  "givenInformation": ["The analysis is from 2025.", "It divided vibe coding into skills."],
+  "explanationOnly": ["The year of the analysis.", "The fact that it was a framework analysis."],
+  "selectedAnswer": "A",
+  "selectedReason": "Work from 2025 on vibe coding describes the switch between AI prompts and manual edits as a central part of the practice. The other decisions are about tools or the product, not about the activity itself.",
+  "confidence": 0.86,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The analysis covers skill during the building session, not the setup of tools.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The scope of the framework, for example \"skills used while the builder iterates on the code\"." },
+    { "text": "\"Timing hand edits\" means a decision about when to edit manually.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The skills include the choice of tools before the work starts.", "answer": "B", "removedByText": false, "resolvedBy": "A limit in the setup to the skills used during iteration." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Small faults are faster to fix by hand, and large ones are faster to prompt. The person who judges this well makes progress.", "assumptions": ["Vibe coding permits some manual edits."], "contradictsScenario": false, "standing": "defensible", "reason": "It is a repeated judgment inside the activity, which is what a skill breakdown describes.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Models differ in ability, cost and context size. Practitioners select a model for each kind of task, and guides from 2025 list this as a skill.", "assumptions": ["The framework includes the selection of tools."], "contradictsScenario": false, "standing": "defensible", "reason": "The setup does not define the scope of the framework, and a practitioner makes this decision regularly.", "resolvedBy": "The scope of the framework in the setup." },
+    { "answer": "C", "argument": "A builder must deploy the app, and the host limits what the app can do.", "assumptions": ["Deployment is part of the framework."], "contradictsScenario": false, "standing": "wrong", "reason": "A host is a one-time operations choice and is not specific to vibe coding.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A clear name tells the model the purpose of the product.", "assumptions": ["The name affects the output."], "contradictsScenario": false, "standing": "wrong", "reason": "A name has no real effect on the quality of the code.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "core", "decidedBy": "The list in the analysis, which the text does not describe.", "isStated": false, "changesAnswer": true, "resolvedBy": "The criterion that the analysis used, such as skills applied during iteration." }
+  ],
+  "secondReadWords": ["Timing hand edits", "framework analysis"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "setup", "category": "one-defensible-answer", "severity": "blocker", "explanation": "\"The skills builders use\" also covers \"Choosing a model\", which practitioners do regularly. Without the scope of the unnamed analysis, a knowledgeable player can defend B.", "recommendation": "Limit the setup to the skills that a builder uses while the code changes, after the tools are selected." },
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "\"Picking a host\" and \"Naming the app\" are not skills of vibe coding, and a person with some knowledge drops both at once. Only B competes.", "recommendation": "Replace C and D with judgments made during iteration, such as the size of each request." },
+    { "part": "answer A", "category": "comprehension", "severity": "major", "explanation": "\"Timing hand edits\" can mean the measurement of how long edits take, or the choice of when to make them. The reader needs a second read.", "recommendation": "Write \"When to edit by hand\"." },
+    { "part": "question", "category": "practical-relevance", "severity": "minor", "explanation": "\"Which decision did it name\" asks for the content of one publication, not for the judgment itself.", "recommendation": "Ask which judgment a builder needs in each iteration." }
+  ],
+  "verdict": "reword"
+}

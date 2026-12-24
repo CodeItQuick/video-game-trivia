@@ -1,0 +1,86 @@
+{
+  "questionKey": "nfUeuas/cPWu",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A group treats a top self-rating of confidence in an AI-written script as proof of a careful check. Is that inference good, and why or why not?",
+  "inferredObjective": "The player knows that self-reported confidence follows trust in the tool and in oneself, so it is not evidence of how thorough a check was.",
+  "givenInformation": [
+    "Researchers write analysis scripts with an AI tool.",
+    "Each author checks in their own way.",
+    "Each author then rates their certainty from 1 to 5.",
+    "The group reads a 5 as a sign of a careful check."
+  ],
+  "explanationOnly": [
+    "A survey that relates confidence in generated code to trust and to the validation methods in use."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The rating records a feeling. A person who trusts the tool and their own skill can give a 5 after one run, so the number does not reveal the check.",
+  "confidence": 0.82,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Self-rated certainty follows trust more than it follows the depth of the check.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Careful checks do not regularly lower the final certainty of an author.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Authors who did little know that they did little, so they hold back from a 5.",
+      "assumptions": ["Authors judge the limits of a simple run correctly"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "People often take a script that runs and gives a plausible output as correct, so a shallow check can also give a 5.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A person who tests edge cases learns how much can go wrong and gives a more modest rating.",
+      "assumptions": ["Careful checks usually leave open doubts and not resolved ones"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "A careful check that ends with repaired faults and passed tests gives good grounds for certainty, so a general drop is not expected.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Tests that pass give an honest reason for certainty, so careful authors rate high.",
+      "assumptions": ["Careless authors do not also rate high"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Even if careful authors feel certain, a 5 identifies them only when careless authors rate lower, and trust breaks that condition.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Trust in the tool and self-confidence raise the rating without any extra check, so the rating has another source.",
+      "assumptions": ["Trust differs between authors independently of their care"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains why a 5 comes from careful and careless authors alike, which is what defeats the inference of the group.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "how well",
+      "decidedBy": "If a 5 separates careful checks from careless ones",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

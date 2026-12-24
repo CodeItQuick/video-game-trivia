@@ -1,0 +1,100 @@
+{
+  "questionKey": "poL2dNpNPuW8",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A review of 47 academic and practitioner sources about vibe coding.",
+      "inEvidence": "A multivocal review of 28 peer-reviewed and 19 grey sources, plus a 2026 study of 85 surveyed users and 39 interviews.",
+      "standing": "match",
+      "explanation": "28 plus 19 is the 47 in the setup, and peer-reviewed and grey sources correspond to academic and practitioner sources.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The use of vibe coding for different kinds of software: interface prototypes, backends, safety-critical code and data pipelines.",
+      "inEvidence": "The claim compares prototypes and user-interface work with production, data-intensive and safety-critical use.",
+      "standing": "match",
+      "explanation": "The answer options are the same kinds of use that the claim compares.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The strength of the evidence for each kind of use.",
+      "inEvidence": "The claim says where the evidence is strongest. The boundary says that it 'Describes where evidence exists, not a measured failure rate'.",
+      "standing": "match",
+      "explanation": "The question asks 'Where is the evidence for vibe coding strongest?' and does not ask where it fails least.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The evidence is strongest for UI prototypes and weaker for the other three uses.",
+      "inEvidence": "Strongest for 'prototypes and user-interface work' and weakest for 'production, data-intensive and safety-critical use'.",
+      "standing": "match",
+      "explanation": "The correct answer is at the strong end and all three wrong answers are at the weak end.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup presents the result as a map of a set of sources.",
+      "inEvidence": "Sources go to October 2025, and the result is about the presence of evidence, not a failure rate.",
+      "standing": "match",
+      "explanation": "The question gives no failure rate and no quality promise, so the missing date does not change how a player uses the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One use has the strongest evidence according to a review.",
+      "inEvidence": "Moderate grade, with a ranking of evidence as strongest and weakest.",
+      "standing": "match",
+      "explanation": "The question repeats a relative ranking and attributes it to the review.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'A multivocal review of 28 peer-reviewed and 19 grey sources' and 'a 2026 mixed-methods study of 85 surveyed users and 39 interviews'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "States where evidence is strongest.",
+      "inEvidence": "A description of where evidence exists.",
+      "severity": "none",
+      "explanation": "The question contains no cause and predicts no effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Speaks about a body of 47 sources.",
+      "inEvidence": "The finding is about the same body of sources.",
+      "severity": "none",
+      "explanation": "No single project or person receives the result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Uses 'strongest', a relative term.",
+      "inEvidence": "The claim uses the same term.",
+      "severity": "none",
+      "explanation": "The question does not say that UI prototypes always succeed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed system or task appears.",
+      "inEvidence": "The boundary excludes a measured failure rate.",
+      "severity": "none",
+      "explanation": "The question explains no failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Speaks about vibe coding as a practice.",
+      "inEvidence": "The review covers vibe coding across sources and is not tied to one tool.",
+      "severity": "none",
+      "explanation": "The scope of the practice is the same in the setup and the claim.",
+      "suggestedFix": ""
+    }
+  ]
+}

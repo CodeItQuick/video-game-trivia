@@ -1,0 +1,9 @@
+{
+  "questionKey": "5TmUjOL1zfp0",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask if a stronger model acts on the factor that goes with the gap, and both name teamwork as that factor. The type evidence-interpretation fits, because the setup shows the scores and the player says what they mean for the plan.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says that \"Teams with clear roles and regular meetings did\" get higher scores, and the key says that \"the gap goes with the way the teams work\". The key repeats the result in other words, and the other answers name effects that the setup does not show.", "suggestedFix": "Show the scores of the teams by skill and by roles in place of the two sentences that state the result, so that the player must find what the gap goes with." }
+  ]
+}

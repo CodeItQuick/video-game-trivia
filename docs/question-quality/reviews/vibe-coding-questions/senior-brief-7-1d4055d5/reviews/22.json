@@ -1,0 +1,50 @@
+{
+  "questionKey": "MMOXReHkJZVP",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Correct and clear AI explanations of compiler errors do not make beginners repair programs faster. With one trial available, which change to the explanations has the best chance to speed up the repairs?",
+  "inferredObjective": "The player separates explanations that are correct and liked from explanations that help a beginner act, and picks a model of explanation that comes from people who know how to guide a repair.",
+  "givenInformation": [
+    "An AI model explains each error to beginners",
+    "The explanations are correct",
+    "The beginners say that the explanations are clear",
+    "Repairs are not faster than with compiler messages alone",
+    "There is time for one trial"
+  ],
+  "explanationOnly": [
+    "Studies in which error messages written by experts helped novices more than messages from a language model"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Clarity and correctness are already present, so simpler words and a more exact model repair nothing. The choice of a pleasant style improves opinion, and opinion is already good. Handwritten expert explanations are short and point at the repair, so they change the property that is still open.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The report of the beginners that the explanations are clear is good enough to rule out wording as the main obstacle", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Explanations that experienced programmers write tend to be short and to point at the repair", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "What learners like is a weak sign of what makes them faster", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The beginners only believe that they understand, so the text must become easier", "answer": "A", "removedByText": true, "resolvedBy": "The setup says that the explanations are clear to the beginners" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Beginners overrate their understanding, and long text costs reading time, so simpler words can save time.", "assumptions": ["The reported clarity is false"], "contradictsScenario": true, "standing": "wrong", "reason": "The beginners already find the text clear, so the trial goes to a property that is not the reported problem.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Learners differ, and a style that a learner selects can get more attention.", "assumptions": ["The preferred style is also the style that speeds up repair"], "contradictsScenario": false, "standing": "wrong", "reason": "The scenario shows that a positive opinion did not bring speed, so a selection by feeling repeats the same weak signal.", "resolvedBy": "" },
+    { "answer": "C", "argument": "People who repaired many such errors write the cause and the next action in a few words. That is a real change of form and aims at the repair.", "assumptions": ["The AI style differs from the expert style"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only change that does not improve something the setup already calls good, and practice with beginner error messages supports it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A stronger model can name the precise cause where a small model stays general.", "assumptions": ["The present explanations are correct but vague"], "contradictsScenario": false, "standing": "wrong", "reason": "The explanations are already correct, and more exact description of the error does not tell a beginner how to act.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "faster", "decidedBy": "The repair time against the time with compiler messages alone", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The setup words \"correct\" and \"clear\" remove \"describes the error exactly\" and \"simpler words\" almost directly, so a careful reader reaches C by elimination and needs little knowledge of explanations.",
+      "recommendation": "Change the reason in answer D from exactness to a gain that the setup does not already grant, such as a longer explanation of the background."
+    }
+  ],
+  "verdict": "keep"
+}

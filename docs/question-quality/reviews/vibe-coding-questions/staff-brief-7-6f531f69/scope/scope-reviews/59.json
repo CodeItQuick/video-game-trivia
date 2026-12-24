@@ -1,0 +1,100 @@
+{
+  "questionKey": "QlLOnPF/CfVF",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "26 developers who build with ChatGPT.",
+      "inEvidence": "26 participants, called builders, who used ChatGPT.",
+      "standing": "match",
+      "explanation": "The group and the tool are those of the study. The claim says \"participants\" and does not say that they are developers, but the answer does not depend on this word.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A complex web app, with some people who give up ChatGPT early.",
+      "inEvidence": "\"abandoned ChatGPT in a complex web task\".",
+      "standing": "match",
+      "explanation": "The task and the event are the same. The setup has 12 of 26 who give up and the study has 17 of 26, so the setup is an invented trial. The number does not carry the lesson.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Unhelpful replies in relation to all replies, for those who gave up and those who did not.",
+      "inEvidence": "Unhelpful responses and the likelihood of abandonment.",
+      "standing": "match",
+      "explanation": "Both are about the link between unhelpful replies and abandonment. The claim does not say if the study used counts or shares, but the need for the total follows from the setup, where one group stopped early.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The statement \"Unhelpful replies do not make people give up\" does not follow from six and eight.",
+      "inEvidence": "Unhelpful responses raised the likelihood of abandonment.",
+      "standing": "match",
+      "explanation": "The question doubts a statement that the finding contradicts, so both point the same way.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One trial with ChatGPT.",
+      "inEvidence": "\"One 2024 study with ChatGPT of that year\".",
+      "standing": "match",
+      "explanation": "The setup is limited to one trial and one tool, and the lesson about comparable counts does not depend on the year.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "It asks which number makes the counts comparable, and it does not give the result.",
+      "inEvidence": "Moderate grade, one study.",
+      "standing": "match",
+      "explanation": "The question does not state how strong the effect of unhelpful replies is.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"17 of 26 participants abandoned ChatGPT\" and \"raised the likelihood of abandonment by a factor of 11\": abandonment was measured, and no assigned conditions are named."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Only the colleague speaks about a cause, and the question does not replace it with another cause.",
+      "inEvidence": "A higher likelihood of abandonment with unhelpful responses.",
+      "severity": "none",
+      "explanation": "The correct answer is a number that is missing from a comparison.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Averages of two groups.",
+      "inEvidence": "A likelihood over 26 participants.",
+      "severity": "none",
+      "explanation": "The question stays at the level of \"each group\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No statement that unhelpful replies always lead to abandonment.",
+      "inEvidence": "A likelihood that is higher by a factor of 11.",
+      "severity": "none",
+      "explanation": "The setup even shows 14 people who got unhelpful replies and continued.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "It does not explain why ChatGPT failed.",
+      "inEvidence": "No benchmark or corpus.",
+      "severity": "none",
+      "explanation": "The subject is the behavior of people and not the failure of a system in one task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "ChatGPT in one trial.",
+      "inEvidence": "ChatGPT in one study.",
+      "severity": "none",
+      "explanation": "The question names the same tool and does not extend the result to other tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

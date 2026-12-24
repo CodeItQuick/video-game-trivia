@@ -1,0 +1,15 @@
+{
+  "explanationKey": "yyOhs+9XL4pv",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Expect that more tests fail than pass, and reserve the week for repairs\" supports repairs to the majority of the features.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the week, the tests, rare inputs, the look of the pages and the cleanup, which the player sees. The benchmark numbers are findings.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The low pass rates of 27.8 and 25.1 percent are the reason to expect broken features in most of the shop.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Rare inputs \"matter after the features work\", and a plan with only this work \"assumes that the run delivered a working shop\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Each number has its benchmark name, and \"So expect\" marks the step from the benchmarks to the plan. The remark on newer models agrees with the boundary, which points to separate 2026 rates.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It dates the results to 2025 and says \"Newer models have higher rates, so test the result of your own agent\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to plan repair time after a one-run build and to test the output of the agent.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The year, the build from scratch, the tests that did not run yet and the one week are all in the setup.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "C1S6n7jcYkUl",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A complete ticket shop that a coding agent built from requirements.",
+      "inEvidence": "Generated projects from six agents in ProjDevBench, and generated backends in a constraint study.",
+      "standing": "match",
+      "explanation": "A shop with a server and a database is one of the 'Generated projects'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One person follows the main path for ten minutes before the launch.",
+      "inEvidence": "Projects 'pass basic functionality' and fail on deeper properties.",
+      "standing": "match",
+      "explanation": "Search, purchase and confirmation are the basic functions of the shop, so the demo is an example of a check of basic functionality.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which fault stays invisible in a short demo, with an open connection as the answer and a wrong database query as a wrong answer.",
+      "inEvidence": "Which areas the projects fail in: 'system design, the data layer and resource management'.",
+      "standing": "wider",
+      "explanation": "The claim says where faults are, and not how visible each one is. It puts the data layer beside resource management, so it does not separate the correct answer from the query that returns past events. The missing fact is that a few open connections have no visible effect in a demo with one user.",
+      "suggestedFix": "Replace the wrong answer about the database query with a fault in basic functionality, such as a search button that does nothing."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The visible path works while a resource fault remains.",
+      "inEvidence": "Basic functionality passes while resource management fails.",
+      "standing": "match",
+      "explanation": "The contrast has the same two sides in the same order.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A shop with a server, without a named agent.",
+      "inEvidence": "Six agents in 2026, and a backend study with data-layer defects as the leading root cause.",
+      "standing": "match",
+      "explanation": "The limits concern the agents and the year. They do not change which fault the demo hides.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Least likely to show'.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question asks for a relative chance and does not say that the demo can never show the fault.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "'ProjDevBench with six agents in 2026' is a benchmark, and 'the 2026 backend constraint study naming data-layer defects the leading root cause' is an analysis of defects."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The demo does not show a connection that stays open.",
+      "inEvidence": "Basic functionality passes while resource management fails.",
+      "severity": "none",
+      "explanation": "The question asks what a demo shows. It names no cause for the faults of the agent.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One ticket shop with four possible faults.",
+      "inEvidence": "A result over a set of generated projects.",
+      "severity": "none",
+      "explanation": "The faults are hypothetical. The question does not say that this shop has one of them.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The open connection is the fault that is 'least likely' to appear.",
+      "inEvidence": "Projects fail on resource management, without a rate in the claim.",
+      "severity": "none",
+      "explanation": "The wording is a comparison of chances and not a rule without exceptions.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player judges the reach of a demo.",
+      "inEvidence": "Scores and root causes across many projects.",
+      "severity": "none",
+      "explanation": "The setup contains no failure, so no benchmark result is used to explain one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed coding agent and a commercial shop.",
+      "inEvidence": "Six agents on benchmark projects.",
+      "severity": "none",
+      "explanation": "The evidence has several agents, and the answer rests on the type of fault and not on a rate for one product.",
+      "suggestedFix": ""
+    }
+  ]
+}

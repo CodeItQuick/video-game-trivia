@@ -1,0 +1,13 @@
+{
+  "questionKey": "TIp+fu7doxLa",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to work out which cause survives a restore and a new prompt, and both place it in the untested base version. The answers are causes and the player reasons back from a repeated symptom, so diagnosis fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup pairs each wrong cause with its remedy: \"restore the version before feature 4\", \"a more exact prompt\" and \"three such attempts\". Elimination then leaves the older code, and \"Nobody tested the app in this time\" points at it.",
+      "suggestedFix": "Ask for the most likely cause and not for the cause that the attempts \"leave untouched\", and give a symptom of the older features that the player must interpret, so that elimination by matched phrases is not enough."
+    }
+  ]
+}

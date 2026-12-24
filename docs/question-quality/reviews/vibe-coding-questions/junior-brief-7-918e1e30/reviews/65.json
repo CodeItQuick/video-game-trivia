@@ -1,0 +1,43 @@
+{
+  "questionKey": "/uYCI0aFHNjY",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "You have one question per student team after the first week of a hackathon. Given what separated weak from strong teams last time, which question best reveals the teams in trouble?",
+  "inferredObjective": "The player can use past evidence to see that coordination, and not individual skill or tool use, separates teams that use the same AI tools, and can pick the diagnostic question for it.",
+  "givenInformation": [
+    "Ten student teams work for four weeks with the same generative AI tools.",
+    "In the last hackathon, weak and strong teams had equal practice with code and prompts.",
+    "Members of weak teams often built things that did not fit together.",
+    "You can ask each team one question after one week."
+  ],
+  "explanationOnly": [
+    "There are ten teams.",
+    "The hackathon takes four weeks."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Parts that do not fit together point to weak coordination. A question about how the team divides the work exposes that directly, while practice did not separate the teams.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The pattern of the last hackathon also holds for this one.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Practice with code and prompts does not separate weak teams from strong teams.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Parts that do not fit together come from poor agreement on who builds what.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The parts did not fit because the AI wrote them without shared context, so the share of AI work is the signal.", "answer": "C", "removedByText": true, "resolvedBy": "All teams use the same AI tools, and the setup says that the members built things that did not fit together." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A team with no clear answer has no shared plan, and that is the condition that led to parts that did not fit.", "assumptions": ["Teams describe their process honestly."], "contradictsScenario": false, "standing": "defensible", "reason": "It asks about the one difference between weak and strong teams that the setup reports.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A team without an experienced prompt writer gets less from the tools and can fall behind.", "assumptions": ["Practice with prompts separates weak teams from strong teams."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that weak teams had as much practice with prompts as strong teams.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Heavy use of AI for separate parts can produce pieces with different interfaces, and the answer shows where the risk is.", "assumptions": ["The share of AI work differs between weak teams and strong teams."], "contradictsScenario": false, "standing": "wrong", "reason": "The setup gives no link between the share of AI work and weak teams. The list of AI parts does not show if the members agree on how they fit.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Generated code has faults, and a team in which nobody can repair them stops at the first hard fault.", "assumptions": ["Weak teams lack code skill."], "contradictsScenario": true, "standing": "wrong", "reason": "Practice with code was equal in the last hackathon, so this question does not separate the teams well.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The evidence of the last hackathon about what separated weak teams from strong teams.", "isStated": true, "changesAnswer": false, "resolvedBy": "" },
+    { "word": "the most practice (answer B)", "decidedBy": "The amount of practice of each member with prompts.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,9 @@
+{
+  "questionKey": "NAUumLGTowW7",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective interprets a language gap that only one group of models shows. The reviewer describes the same step: the other group shows if the material or the model causes the drop. The text needs that comparison, and the type fits.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The blind review marks the question as answerable without knowledge. The setup gives both groups and both languages, so elimination is enough. The key also comes close to a restatement of \"solved clearly fewer tasks from the translations\".", "suggestedFix": "Ask which explanation the result of the commercial models excludes, so that the key does not repeat the result of the open-source models." }
+  ]
+}

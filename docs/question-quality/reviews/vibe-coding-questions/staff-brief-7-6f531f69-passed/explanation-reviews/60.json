@@ -1,0 +1,15 @@
+{
+  "explanationKey": "U9t61SGbuHUT",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The trial measured repairs only with the AI tool off\" makes the claim about repairs with the tool on the one that goes further than the trial.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the switched-off tool, the equal apps and the random halves, which are all in the setup. The 77 and 39 percent are presented as findings of a 2026 experiment and not as facts of the question.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a cause: \"A learner with the tool can let the AI repair the app, so the difference can disappear, and the trial does not show it.\"", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who thinks that the hidden difference is an overreach reads that \"The apps worked equally well, and the random halves differed in the repair without the tool\". Those two results together are that statement.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The result starts with \"In a 2026 experiment with 78 learners on Cursor\" and matches the evidence. The effect with the tool on is worded as a possibility (\"can disappear\"), and the last sentence is an imperative, so it reads as advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year, the 78 learners and Cursor, and says \"The tasks were short, and not months of upkeep.\" The missing model version changes nothing for the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Use such a rule when your learners must also work without the AI\" tells the player when the rule is useful.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the tool was off during the repairs, that the split was random and that the apps worked equally well. That an AI can repair code is subject knowledge.", "suggestedFix": "" }
+  ]
+}

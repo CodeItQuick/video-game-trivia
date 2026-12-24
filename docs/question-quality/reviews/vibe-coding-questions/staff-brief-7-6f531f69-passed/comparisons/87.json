@@ -1,0 +1,7 @@
+{
+  "questionKey": "PexgojPO0B2Q",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to pick the part of the trial that shares the main difficulty of a whole finance model, which is a chain of dependent calculations. The reviewer names the chain and the written objective does not, but the task is the same. The text tests it, because the player chooses which daily requests to look at before the agent gets the larger job.",
+  "flags": []
+}

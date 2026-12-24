@@ -1,0 +1,7 @@
+{
+  "questionKey": "zytryvNEBHSC",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives name an undeclared package or setting as the cause when a project runs only on the machine of its builder. The question goes from a symptom on three laptops back to a cause, so diagnosis fits. The setup gives the symptoms and does not state the cause.",
+  "flags": []
+}

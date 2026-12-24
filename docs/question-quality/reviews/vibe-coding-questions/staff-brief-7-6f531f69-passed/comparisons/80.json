@@ -1,0 +1,9 @@
+{
+  "questionKey": "WAS4UEq8MBgN",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives are about task order and task difficulty that change together, and about the reversed order that separates them. The question asks for that test, and the written type fits a choice between comparisons.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The blind review marks the question as answerable without knowledge. The colleague says that the testers \"were tired by then\", and only one answer changes the order. Two others say \"in the same order\", which points at the variable to change.", "suggestedFix": "Remove \"in the same order\" from the two wrong answers, and let one of them change another part of the sequence, such as a test without the wizard." }
+  ]
+}

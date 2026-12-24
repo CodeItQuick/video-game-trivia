@@ -1,0 +1,13 @@
+{
+  "questionKey": "Im5BczkbKIZO",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The author asks for the difference between a contradiction of the request and a choice that it leaves open. The reviewer inferred the same gap in the request, seen as the limit of a check against it. The question asks what the check cannot exclude, so conceptual understanding fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. A player can compare each answer with \"Members get 10 percent off orders above 50 euros\": the guest, the 5 euros off 80 and the exact 50 each break it, and only the delivery fee is not mentioned. No knowledge of prompts is necessary.",
+      "suggestedFix": "Remove the sentence \"The report is correct\", so that the player must know what a report of no difference does and does not cover, and ask which behavior a correct report can miss."
+    }
+  ]
+}

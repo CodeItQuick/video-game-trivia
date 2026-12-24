@@ -1,0 +1,100 @@
+{
+  "questionKey": "7B6xvamVUsHz",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An invoice tool that is built with AI and that a sales team uses.",
+      "inEvidence": "\"Deployed AI-built tools\", from a clinician-built app and a research catalog built with a coding agent.",
+      "standing": "match",
+      "explanation": "The invoice tool is one specific AI-built tool with real users, which is the kind of system in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The tool cannot read some scans, and the team sees only what the tool shows at the end.",
+      "inEvidence": "Tools in use gave plausible output that was incomplete or incorrect. The research catalog \"failed silently\".",
+      "standing": "match",
+      "explanation": "A total that omits unread scans is a plausible but incomplete output to users who cannot see the gap.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The harm of each reaction for the budget.",
+      "inEvidence": "Which defects are \"the most consequential\".",
+      "standing": "match",
+      "explanation": "Harm to a plan that uses the total is a consequence of the defect, so the measure is the same in kind.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The silent incomplete total is worse than a stop with an error or a visible warning.",
+      "inEvidence": "Silent defects are the most consequential, \"not crashes\".",
+      "standing": "match",
+      "explanation": "The correct answer is the only silent option. The stop with an error is the crash side of the same contrast.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One tool, with four given reactions.",
+      "inEvidence": "\"Two 2026 single-case reports\", with models not named.",
+      "standing": "match",
+      "explanation": "The question states no rate and no rule for all tools. The setup itself makes the hidden gap harmful, because the team plans with the total.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"the most harmful for the budget\" among four proposals.",
+      "inEvidence": "Grade moderate, from two cases.",
+      "standing": "match",
+      "explanation": "The superlative covers only four proposals in one described case, and the other three tell the team about the problem. It is not stronger than \"the most consequential\" in the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Two 2026 single-case reports\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A hidden gap in the total harms the budget.",
+      "inEvidence": "Case reports of silent defects with consequences.",
+      "severity": "none",
+      "explanation": "The harm follows from the setup, where the team plans with a total that lacks invoices. It is not a causal reading of a correlation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The worst of four reactions in one tool.",
+      "inEvidence": "Findings from single cases, not an average or a rate.",
+      "severity": "none",
+      "explanation": "No group result is transferred to one case as a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No statement about how often silent defects occur.",
+      "inEvidence": "No frequency in the claim.",
+      "severity": "none",
+      "explanation": "The question ranks harm and says nothing about what always happens.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The setup gives the fault: some scans cannot be read.",
+      "inEvidence": "No benchmark and no corpus.",
+      "severity": "none",
+      "explanation": "The player judges reactions to a known fault and does not infer its reason.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A finance tool for one sales team.",
+      "inEvidence": "A clinical app and a research catalog.",
+      "severity": "none",
+      "explanation": "The field differs, but the question applies the same mechanism, a plausible incomplete output, to one example. It makes no statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "kv0fGAjN6SPR",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "300 vibe coders in a survey by a tool company.",
+      "inEvidence": "Practitioner accounts of vibe coders in two reviews.",
+      "standing": "match",
+      "explanation": "Both are about vibe coders who judge their own work.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "People who are happy with their speed, whose view of the app itself nobody asked for.",
+      "inEvidence": "People \"motivated by speed\" who also report concerns about what they built.",
+      "standing": "match",
+      "explanation": "The setup shows the first half of \"fast but flawed\" and asks how to find the second half.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The coder's own expectation of new faults when the app changes.",
+      "inEvidence": "\"Reliability and maintainability concerns about what they built\".",
+      "standing": "match",
+      "explanation": "Faults concern reliability, and faults that come with a change concern maintainability. The extra question asks for both as an opinion, which is what the sources hold.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A good opinion of speed does not show confidence in the app.",
+      "inEvidence": "A good opinion of speed occurs together with doubts about the result.",
+      "standing": "match",
+      "explanation": "\"Fast but flawed\" separates the two judgments in the same way as the question.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A survey item that asks people what they expect.",
+      "inEvidence": "\"Self-report, not measurement\".",
+      "standing": "match",
+      "explanation": "The question tests a statement about confidence, and self-report is the correct instrument for that. It does not say that the apps have more faults.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One extra question tests the statement \"best\" of four.",
+      "inEvidence": "Moderate grade: vibe coders \"mostly\" judge the result in this way.",
+      "standing": "match",
+      "explanation": "The question leaves the result of the test open and does not say what the 300 people will answer.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Practitioner accounts from 2025 in a grey literature review, and a multivocal review of 47 sources\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The company makes a conclusion about confidence from an answer about speed.",
+      "inEvidence": "Speed and concerns are reported side by side.",
+      "severity": "none",
+      "explanation": "The question asks for a test of the conclusion. It does not say that speed produces doubt or faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A statement about a group of 300 people.",
+      "inEvidence": "What vibe coders mostly report.",
+      "severity": "none",
+      "explanation": "The setup and the answer stay at the level of the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The extra question can get a yes or a no.",
+      "inEvidence": "\"Mostly\" fast but flawed.",
+      "severity": "none",
+      "explanation": "The question predicts no answer, so it cannot turn \"mostly\" into \"always\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No fault in one app is explained.",
+      "inEvidence": "Opinions from practitioner accounts.",
+      "severity": "none",
+      "explanation": "The subject is the design of a survey, not the failure of a system.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Vibe coders who use the tool of one company.",
+      "inEvidence": "Practitioners across many sources and tools.",
+      "severity": "none",
+      "explanation": "The question goes from a broad finding to a narrower group, which does not extend the finding.",
+      "suggestedFix": ""
+    }
+  ]
+}

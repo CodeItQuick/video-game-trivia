@@ -1,0 +1,13 @@
+{
+  "questionKey": "9Cjkd1pvXXUb",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate a game that runs to its end from a game that follows its rules. The player finds the fault that a run cannot show, which is a limit of an idea, so conceptual understanding fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup says \"Each match reaches its last move\". Three answers are faults that stop a match (\"crashes\", \"freezes\", \"runs out of memory\"), and only \"names the wrong winner\" lets it finish. A player can remove the three by general reasoning, without knowledge of what a script checks.",
+      "suggestedFix": "Replace one of the three faults that stop a match with a broken rule that the script can show, and state in the setup one thing that the script checks, so that the player must separate checked rules from unchecked rules."
+    }
+  ]
+}

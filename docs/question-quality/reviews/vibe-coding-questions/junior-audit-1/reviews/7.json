@@ -1,0 +1,99 @@
+{
+  "questionKey": "f+/7zgVi5oul",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Researchers studied each prompt in streamed vibe coding sessions. Which statement about the prompts was a result of the study?",
+  "inferredObjective": "The player knows that vibe coders often ask for the same thing again because the first result was not right.",
+  "givenInformation": [
+    "The sessions were streamed live",
+    "The people in them practiced vibe coding",
+    "The researchers measured each prompt"
+  ],
+  "explanationOnly": [
+    "The sessions were live streams"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A common experience with coding assistants is a series of prompts that ask for the same fix in other words. Answers C and D describe steady progress, which real sessions often do not show.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Assistants often fail to do a request at the first attempt, so people ask again",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The researchers measured the purpose of the prompts and not only their length",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The property of the prompts that the researchers measured"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "How did the text of the prompts change during a session",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "A question that names the property, such as how the goal of each prompt relates to the goal of the earlier prompts"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Later prompts rely on the context of the session. People then type \"fix it\" and not a full description.",
+      "assumptions": ["The researchers measured length over time"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "A person who works with assistants sees this trend daily, and it can be true together with B. The question does not say which property it means.",
+      "resolvedBy": "The property that the researchers measured"
+    },
+    {
+      "answer": "B",
+      "argument": "When a result is wrong, people state the same goal again. A count per prompt shows these repeats directly.",
+      "assumptions": ["The researchers coded the goal of each prompt"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Repeated requests are the best-known pattern of these sessions, and a study prompt by prompt can find them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "People learn from each failed reply and add the detail that was absent.",
+      "assumptions": ["People reflect on their prompts during a live stream"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Under frustration, people more often repeat a request than specify it better.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The model sees its earlier attempt and the complaint, so each new attempt comes closer.",
+      "assumptions": ["The context helps the model each time"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Retries often break something else or return to an earlier error. The word \"Each\" makes the claim too strong.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["repeated intents", "Each retry converged"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "\"What did they find about the prompts?\" names no property. \"Prompts got shorter\" and \"Many repeated intents\" are both common experience and can both be true.",
+      "recommendation": "Name the property, for example ask how the goal of a prompt related to the goals of the prompts before it."
+    },
+    {
+      "part": "answers",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Many repeated intents\" and \"Each retry converged\" are research terms. A junior player must guess that an intent is the goal of a prompt and that to converge is to come closer to the goal.",
+      "recommendation": "Use plain words, such as many prompts asked for the same thing again, and each retry came closer."
+    }
+  ],
+  "verdict": "reword"
+}

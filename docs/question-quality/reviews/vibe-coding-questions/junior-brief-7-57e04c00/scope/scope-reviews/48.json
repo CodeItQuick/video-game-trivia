@@ -1,0 +1,100 @@
+{
+  "questionKey": "Hm+TsGwUBTTR",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Women and men at a company hackathon.",
+      "inEvidence": "Women and men at one of the largest hackathons, and Norwegian students in a survey.",
+      "standing": "match",
+      "explanation": "The event is the same kind of event, and the question asks for data from this event and does not assume the gap there.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The share of users is equal at 90 percent, and the kind of use is unknown.",
+      "inEvidence": "The gap depended on the task: present for coding, prototyping and API integration, minimal or reversed for brainstorming and market research.",
+      "standing": "match",
+      "explanation": "The claim gives no equal total, but an equal total fits with gaps that differ by task, so the finding still applies to this case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A table of the tasks that each group gave to AI.",
+      "inEvidence": "Use of generative AI for each kind of task.",
+      "standing": "match",
+      "explanation": "The table in the correct answer holds the same measure that the study used to compare women and men.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Equal overall use does not prove that the technical gap closed.",
+      "inEvidence": "\"Generative AI has not evened out who does the technical building\".",
+      "standing": "match",
+      "explanation": "The question casts doubt on the statement of the organizer, which is the opposite of the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The table about AI tasks tests a statement about a gap in \"technical building\".",
+      "inEvidence": "\"Self-reported use, not build outcomes\".",
+      "standing": "wider",
+      "explanation": "A player learns that a table of AI tasks settles who did the technical building. The boundary says that the evidence covers use of AI only. Work that people built without AI is not visible in such a table.",
+      "suggestedFix": "Change the statement of the organizer to \"Women and men now use AI equally for technical building at this event.\""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question asks which table tests the statement \"best\".",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "No result is stated for the event, and \"best\" ranks only the four tables.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2025 quantitative study of one of the largest hackathons, and a 2024 survey of 2,692 Norwegian students\", with \"Self-reported use\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The organizer says that AI \"closed the gender gap\", and the question treats this as a statement to test.",
+      "inEvidence": "Differences in use between women and men.",
+      "severity": "none",
+      "explanation": "The causal words belong to the organizer. The question does not adopt them and gives no cause of its own.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Only groups are compared.",
+      "inEvidence": "Group differences.",
+      "severity": "none",
+      "explanation": "The question predicts nothing about one woman or one man, or about the result at this event.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The question does not say that women always use AI less for technical tasks.",
+      "inEvidence": "Women used it less for some tasks in one hackathon.",
+      "severity": "none",
+      "explanation": "The result of the table stays open.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task or system appears.",
+      "inEvidence": "Data about use.",
+      "severity": "none",
+      "explanation": "The question is about a test of a statement and not about a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A company hackathon needs its own table by task.",
+      "inEvidence": "One large hackathon and one student survey.",
+      "severity": "none",
+      "explanation": "The studied gap is not applied to the company. It is only the reason to request data by task.",
+      "suggestedFix": ""
+    }
+  ]
+}

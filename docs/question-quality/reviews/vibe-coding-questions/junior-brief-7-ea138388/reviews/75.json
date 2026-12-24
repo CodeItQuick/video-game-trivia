@@ -1,0 +1,40 @@
+{
+  "questionKey": "INmKiWUJx7Im",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two scripts that you cannot read agree on ten ordinary rows. What do you do next to find the better one?",
+  "inferredObjective": "The player can choose between two opaque programs by a search for inputs on which their behavior differs, and by a judgment of those outputs.",
+  "givenInformation": [
+    "The two scripts are different and clean phone numbers.",
+    "You do not understand the code.",
+    "On ten rows of your data, both give the same correct output."
+  ],
+  "explanationOnly": [
+    "One model wrote both scripts."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Only an input with different outputs separates the scripts, and unusual numbers are where different cleaning rules diverge. You can judge a cleaned number without knowledge of the code.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "You can tell which of two cleaned numbers is correct.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Different scripts tend to diverge on edge cases, not on ordinary input.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The code itself gives you no basis for a choice.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which script is good enough for the ordinary data that you have?", "answer": "A", "removedByText": true, "resolvedBy": "The question asks which of the two to prefer, and rows on which both agree give no preference." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Ten rows are a small sample, and the real data has more rows, so a larger run is the most realistic test.", "assumptions": ["A rare difference appears among similar rows."], "contradictsScenario": false, "standing": "wrong", "reason": "Rows 'like the first ten' are the kind on which both scripts already agree, so more of them seldom separate the two.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A shorter script is easier to maintain and has fewer places for a fault.", "assumptions": ["Correctness is equal."], "contradictsScenario": false, "standing": "wrong", "reason": "Length says nothing about the output, and a shorter script can be short because it omits cases.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A difference on an odd number is direct evidence, and a look at the two outputs tells which script did the right thing.", "assumptions": ["The scripts differ on some unusual input."], "contradictsScenario": false, "standing": "defensible", "reason": "It aims at the inputs that can separate the scripts and needs no knowledge of the code.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The model can read both scripts, which you cannot, and it can list the cases that each one covers.", "assumptions": ["The account of the model about its code is correct."], "contradictsScenario": false, "standing": "wrong", "reason": "The reply is an unverified claim that you cannot compare with the code, while a run gives evidence.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How well the step produces evidence that separates the two scripts.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,165 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 5,
+      "questionKey": "j/uN/ivHn7++",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to forecast that another AI app builder has backend faults too. The reviewer states it for builders as a group and the author for the builders of one study, which is a wider statement of the same concept. The question asks for an expected result after a change of builder, so prediction fits.",
+      "flags": []
+    },
+    {
+      "position": 7,
+      "questionKey": "cyjMqxQYcHnH",
+      "sameConcept": true,
+      "reason": "Both objectives use a flaw that is visible in plain text to reject missing programming knowledge as the cause. The question shows an observation and asks which explanation it speaks against, so evidence interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says \"they requested five regions, and the summary listed four\", and general reasoning shows that a person needs no code to count regions.",
+          "suggestedFix": "Accept the flag if the inference itself is the target, because the written objective asks only for this inference. If not, show the typical case as the request and the summary text, and let the player find that the flaw is visible without code."
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "bON/nV0TVY27",
+      "sameConcept": true,
+      "reason": "Both objectives separate the maintenance of a live system, which studies cover little, from prototypes and early page work, which they cover better. The player shows where the published evidence stops, so conceptual understanding fits. The decision to request other evidence depends on the answer, and no number from a study is necessary.",
+      "flags": []
+    },
+    {
+      "position": 13,
+      "questionKey": "LvRyxdJ+0r4w",
+      "sameConcept": true,
+      "reason": "The author asks for the result that tests a conclusion about courses drawn from correlations. The reviewer names the same step as the separation of correlation from cause through random assignment. The player picks the comparison that decides, which is evidence interpretation.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. A player who knows the general rule on correlation and cause picks \"students who get one of the courses by lot\" and needs nothing about AI models or prompts.",
+          "suggestedFix": "Accept the flag if the skill of research reading is the target, because the written objective asks for no subject knowledge. If not, add to the objective and the setup a fact on vibe coding performance that the choice depends on."
+        }
+      ]
+    },
+    {
+      "position": 14,
+      "questionKey": "AJKVyUKvv79M",
+      "sameConcept": true,
+      "reason": "Both objectives say that a yes to vibe coding does not show that a person never reads the code. The reviewer adds the strict and the loose meaning, which is the reason for the same distinction. The player shows what the idea does and does not cover, so conceptual understanding fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says that the survey \"does not define the term\", and the sentence to judge is about what the developers do, so \"Their habits\" follows from general reasoning.",
+          "suggestedFix": "Remove \"It does not define the term\" from the setup and show only the survey question, so that the player must know that the term covers different practices."
+        }
+      ]
+    },
+    {
+      "position": 16,
+      "questionKey": "wTaeLSskmsNC",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the controlled comparison that changes only the source of the requirements and keeps the agent and the programs. The setup shows results with several differences at one time, so evidence interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The general rule to change one thing at a time selects \"One agent builds set 1 from standards, and set 1 from behavior\", and no knowledge of AI agents is necessary.",
+          "suggestedFix": "Accept the flag if the design of a fair comparison is the target, because the written objective asks for exactly that. If not, the objective is the weak part and must name a fact about agents that the choice of the trial needs."
+        }
+      ]
+    },
+    {
+      "position": 18,
+      "questionKey": "nGquY66n1lxj",
+      "sameConcept": true,
+      "reason": "Both objectives select a check of the described behavior because a build, a crash check and a static analysis miss wrong behavior. The player chooses one step to add for a stated goal, so practical application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup defines success as \"do what their description asks\", and the key repeats this idea with \"performs the described user actions and checks each result\", so a player can match the words.",
+          "suggestedFix": "Remove the word \"described\" from the key, for example \"A script that performs typical user actions and checks each result\", so that the player must know what each check can see."
+        }
+      ]
+    },
+    {
+      "position": 20,
+      "questionKey": "3TL8kkmsMvwE",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to pick the group that isolates one of two combined changes. The text tests this: the second group got everyday words and control together, and the claim credits the words. The type evidence-interpretation fits, because the player picks the comparison that separates two changes.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The colleague's words \"Steps as fixed text\" describe the same condition as the answer \"read the steps and cannot open or change them\", so general reasoning about the claim gives the answer.",
+          "suggestedFix": "Shorten the colleague's claim to \"The everyday words explain the gain\" and remove \"Steps as fixed text are cheaper\", so that the player must find the missing condition."
+        }
+      ]
+    },
+    {
+      "position": 34,
+      "questionKey": "E5YHAR/7QvPH",
+      "sameConcept": true,
+      "reason": "The written objective predicts an almost unchanged share of working apps after selection by build success. The reviewer names the mechanism behind that prediction: a build does not see wrong behavior, so more attempts do not help. The question asks for the result of a stated change, so the type prediction fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says \"Almost every app builds, but only about half of the apps complete the described task\", so a player can deduce that the first version that builds is nearly always the first version, without knowledge of what a build checks.",
+          "suggestedFix": "Remove \"Almost every app builds\" from the setup and keep the share of apps that complete the task, so that the player must know how little a build filters."
+        }
+      ]
+    },
+    {
+      "position": 36,
+      "questionKey": "Ms60EbFKflDI",
+      "sameConcept": true,
+      "reason": "The written objective asks which human check can disappear when authors work in an AI chat. The reviewer calls the same thing the single point of failure in the review process. The question goes from a change of tool forward to a gap, so the type prediction fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says that the reviewer \"judges only its design\" and that \"No other check exists\", so logic alone shows that only the behavior check can be lost when the author stops it.",
+          "suggestedFix": "Remove the sentence \"No other check exists\" and the word \"only\", so that the player must notice that the behavior check has no second person."
+        }
+      ]
+    },
+    {
+      "position": 37,
+      "questionKey": "xOKRUPDICKP0",
+      "sameConcept": true,
+      "reason": "Both objectives separate what a parser reports from scientific correctness, and the reviewer adds only the general rule that a loop improves what its check measures. The answers say what the parser check does and does not cover, so conceptual-understanding fits. The player needs to know that a parser checks form, which the written knowledge names and the setup does not state.",
+      "flags": []
+    },
+    {
+      "position": 39,
+      "questionKey": "dxSQrXEE15TQ",
+      "sameConcept": true,
+      "reason": "Both objectives ask for a direct measure of code comprehension in place of indirect signs. The reviewer lists approvals, defect counts and self-ratings, which are the signs that the written objective means. The four answers are actions that test a statement at work, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The claim is that the beginners \"understand the code\", and only one answer lets them \"write what each function does\" and then checks it, so everyday reasoning about a test of understanding gives the answer.",
+          "suggestedFix": "Replace the weakest wrong answer, the count of later faults, with a more direct test that trust in the AI can also pass, such as whether the beginners agree with the AI's own description of each function."
+        }
+      ]
+    },
+    {
+      "position": 40,
+      "questionKey": "/ufDvv6HBSeM",
+      "sameConcept": true,
+      "reason": "The written objective keeps a preference apart from a claim about belief. The reviewer states this more widely, as the difference between what a trial measured and a story about the reasons of the participants. The player judges which conclusion the shown data does not support, so evidence-interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. Only one answer says what the students \"believed\", and the setup reports only that they \"preferred the normal style\", so a comparison of the words finds the unsupported conclusion without knowledge of random assignment.",
+          "suggestedFix": "Change one wrong answer so that its support depends on the random order and the random bugs, for example that the difference in speed did not come from easier bugs."
+        }
+      ]
+    },
+    {
+      "position": 44,
+      "questionKey": "eiPFAXbF+BJR",
+      "sameConcept": true,
+      "reason": "Both objectives ask for an early result that tests the integration with company systems and not only the generated screens. The reviewer adds why: AI makes screens fast, and a thin end-to-end slice reaches the schedule risk. The player chooses a deliverable under a time limit, so practical-application fits. The setup lists the company systems but does not say that they are the risk, so the player must know it.",
+      "flags": []
+    }
+  ]
+}

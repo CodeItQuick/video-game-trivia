@@ -1,0 +1,48 @@
+{
+  "questionKey": "KEC2x7HPLhfD",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Of 40 AI-made browser games, 36 start without an error and are called finished. Which extra check will probably show that the largest number of them are not finished?",
+  "inferredObjective": "The player knows that a clean start does not show that generated software meets its specification, and that missing specified parts are the most common gap.",
+  "givenInformation": [
+    "The customer ordered 40 small browser games, each with a written specification.",
+    "An AI model generates the games.",
+    "A script starts each game, and 36 run without an error message.",
+    "The lead lists these 36 as finished."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The order is defined by the specifications, and the start script says nothing about them. AI models often omit or change specified parts without an error, so this comparison can fail many games.",
+  "confidence": 0.78,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Missing or wrong screens and buttons are more frequent in these games than faults in play and in the winner logic.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A fact about the type of fault, such as the result of a first look at a few of the games." },
+    { "text": "A game leaves the list when it fails the further test.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Small games in standard web technology seldom fail in another current browser or after an hour idle.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The screens of generated games look right, and the faults are in the game rules, so a full play finds more of them.", "answer": "C", "removedByText": false, "resolvedBy": "A fact that shows if visible parts or game rules fail more often." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The specification defines finished work. A game with one missing screen or button fails, and no script reports that.", "assumptions": ["Omissions are the main fault of generated games"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only test that uses the written specification, and it applies to all parts that a player sees.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Memory leaks and timers show themselves only after some time.", "assumptions": ["Many small games have slow leaks"], "contradictsScenario": false, "standing": "wrong", "reason": "An idle small game rarely crashes in an hour, and a crash test repeats the kind of check that the script did.", "resolvedBy": "" },
+    { "answer": "C", "argument": "AI models draw a convincing screen easily, but collisions, scores and end conditions are often wrong. A full play exposes games that cannot be finished.", "assumptions": ["Rule faults are more common than missing visible parts"], "contradictsScenario": false, "standing": "edge-case", "reason": "It can find many faults, but it checks one outcome and not the ordered features. The text does not say which fault type dominates.", "resolvedBy": "The dominant fault type in the 36 games." },
+    { "answer": "D", "argument": "Customers use different browsers, and a game for one browser can fail in others.", "assumptions": ["The games use features of one browser only"], "contradictsScenario": false, "standing": "wrong", "reason": "Current browsers agree on what small games use, and another start test still ignores the specification.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The expected frequency of each fault type in AI-generated games", "isStated": false, "changesAnswer": true, "resolvedBy": "A fact about which fault type a sample of the games shows." },
+    { "word": "most games", "decidedBy": "The number of the 36 games that fail the test", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Play each game to its end and check who wins\" finds broken rules, which generated games often have behind a correct screen. The text does not say if missing visible parts or broken rules are more frequent, so an experienced player must guess which test \"removes the most games\".",
+      "recommendation": "Narrow answer C to a weaker check, or add one fact to the setup that shows that specified parts are often absent."
+    }
+  ],
+  "verdict": "reword"
+}

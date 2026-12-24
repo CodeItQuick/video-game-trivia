@@ -1,0 +1,100 @@
+{
+  "questionKey": "AJKVyUKvv79M",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "300 developers who say that they vibe code.",
+      "inEvidence": "Builders who vibe code, in sessions, videos, interviews and forum posts of 2025.",
+      "standing": "match",
+      "explanation": "Developers who use the label for their own work are an example of the builders in the three studies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The survey uses the term \"vibe code\" and does not define it.",
+      "inEvidence": "Vibe coding is \"a spectrum of practice, not one practice\".",
+      "standing": "match",
+      "explanation": "Without a definition, a yes can come from any part of the spectrum. The finding applies directly to that situation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether the developers look at their generated code.",
+      "inEvidence": "Some builders do not inspect code, \"while others read and adapt what it generates\".",
+      "standing": "match",
+      "explanation": "The inspection of code is the habit on which the studies separate the builders.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The label does not show that a person skips the code.",
+      "inEvidence": "Both habits occur under the same name.",
+      "standing": "match",
+      "explanation": "The claim contradicts the word \"never\" in the sentence of the security lead for the group as a whole, as the answer does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The habits of these 300 developers are still unknown.",
+      "inEvidence": "Three qualitative studies, which give no share for each habit.",
+      "standing": "match",
+      "explanation": "The answer gives no share of readers and asks for the missing data, so it respects the qualitative design.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Vibe coding \"also includes people who read the code\".",
+      "inEvidence": "Moderate grade, with observed cases of both habits.",
+      "standing": "match",
+      "explanation": "A statement that such people exist needs only observed cases, and the studies supply them.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Three qualitative studies of 2025 sessions, videos, interviews and forum posts\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The range of the term is the reason to ask about habits.",
+      "inEvidence": "A description of different practices.",
+      "severity": "none",
+      "explanation": "The word \"because\" supports a need for data. No factor is said to produce a habit.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Nothing is concluded about a single developer or about the 300.",
+      "inEvidence": "Some builders inspect the code and others do not.",
+      "severity": "none",
+      "explanation": "The answer says that their habits must be found out first.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The practice \"also includes\" readers of the code.",
+      "inEvidence": "\"Others read and adapt what it generates\".",
+      "severity": "none",
+      "explanation": "\"Also includes\" gives no frequency, which is as far as the qualitative studies go.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question judges a sentence in a report.",
+      "inEvidence": "Qualitative studies without scores.",
+      "severity": "none",
+      "explanation": "Neither a benchmark nor a failed task appears in the question.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The term covers both habits, for developers in a survey.",
+      "inEvidence": "Three studies with several kinds of source, not one tool.",
+      "severity": "none",
+      "explanation": "The answer needs only that the term is used for both habits, and it transfers no rate to the developers.",
+      "suggestedFix": ""
+    }
+  ]
+}

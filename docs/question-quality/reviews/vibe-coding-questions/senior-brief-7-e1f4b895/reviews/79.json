@@ -1,0 +1,47 @@
+{
+  "questionKey": "TFo2+2qSgdTv",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Someone looked only at opening messages of chat sessions and concluded that repairs are rare. Which other count checks this conclusion most reliably?",
+  "inferredObjective": "The player spots that the opening message is a biased sample point, because repair requests come later in a session, and prefers full coverage over a larger or double-checked sample.",
+  "givenInformation": [
+    "200 sessions are recorded",
+    "Only the first message of each session was sorted",
+    "Most first messages describe a task, and few ask for a repair",
+    "The conclusion is about all use of the chat"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "Repair requests usually follow generated code, so they come after the first message. Only a count of all messages finds them wherever they are, and 40 sessions are enough to see if they are rare.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Repair requests tend to come after the first message", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The 40 sessions are a fair sample of the sessions", "kind": "missing", "changesAnswer": false, "resolvedBy": "A word such as \"random\" in answer D" },
+    { "text": "The colleague sorts messages with acceptable accuracy", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The doubt is about how the colleague sorts, so a second rater is the test", "answer": "B", "removedByText": true, "resolvedBy": "The setup shows that the count covers first messages only, while the conclusion covers the whole chat" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Ten times more sessions make the percentage much more exact.", "assumptions": ["The first message represents the session"], "contradictsScenario": false, "standing": "wrong", "reason": "A larger sample of the same opening messages repeats the same blind spot.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One person can sort with a bias, and a second rater shows if the categories are reliable.", "assumptions": ["The sorting is the weak point"], "contradictsScenario": false, "standing": "wrong", "reason": "Perfect agreement on the opening messages still says nothing about later ones.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Repairs come late, so the closing messages of all 200 sessions show them, and the sample stays large.", "assumptions": ["A session with a repair ends with the repair request"], "contradictsScenario": false, "standing": "wrong", "reason": "It again takes one message per session. Repairs in the middle, before a new task or a closing question, stay invisible.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Complete sessions show each repair request, at any point, and the share of repairs in all use.", "assumptions": ["The 40 sessions are not a special selection"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only count that covers the same scope as the conclusion, which is all use of the chat.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How well the count covers the repairs that the conclusion is about", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"All messages of 40 sessions\" does not say how the 40 sessions are chosen. A careful player can object to the selection, although D stays the best count.",
+      "recommendation": "Write \"40 random sessions\"."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "e681rq/7T9d2",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives rank the way that a team works together as a larger risk than its tools, subjects or experience. The blind review reads \"work apart until the end\" as late integration, and the written objective reads it as poor communication. These are two sides of the same lack of teamwork, and the player does the same ranking. The question goes from present facts to a final result, so prediction fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. \"Work apart until the end\" describes a known bad habit of teams, while free tools, other subjects and a first app are only circumstances, so general sense about teamwork gives the answer.",
+      "suggestedFix": "State the way of work as a neutral fact with an apparent benefit, for example a team whose members each build one part alone to save time."
+    }
+  ]
+}

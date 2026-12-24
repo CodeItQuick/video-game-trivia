@@ -1,0 +1,121 @@
+{
+  "questionKey": "v9v/7b97tQUZ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A 2026 paper with four studies looked at Android screens that three AI tools generated. How many kinds of mobile interface were in those studies?",
+  "inferredObjective": "The player remembers a sample detail of one paper. No skill is visible.",
+  "givenInformation": [
+    "One paper from 2026 ran four studies.",
+    "The studies looked at generated Android screens.",
+    "The tools were ChatGPT, Sabiá and GitHub Copilot."
+  ],
+  "explanationOnly": [
+    "The names of the three tools.",
+    "The year of the paper.",
+    "The number of studies."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "This is a guess. Four studies of generated screens probably need a varied set of screens, and ten is a common round sample.",
+  "confidence": 0.45,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The paper sampled ten kinds of screen and not another number.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The title of the paper and its sampling method."
+    },
+    {
+      "text": "'UI type' means a kind of screen, such as login or list, and not a UI technology.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A definition of 'UI type' in the setup."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "'UI types' means the ways to build an Android interface, such as XML views and Jetpack Compose.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "An example of a UI type, such as 'login screen'."
+    },
+    {
+      "reading": "All screens are Android screens, so the studies cover one type of mobile UI.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A statement that a type is a kind of screen and not a platform."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Four studies give room for a broad sample, and ten kinds of screen is a normal size.",
+      "assumptions": ["The authors wanted breadth.", "A type is a kind of screen."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Nothing in the text or in the trade makes ten more correct than seven. Only the paper settles it.",
+      "resolvedBy": "The sample that the paper reports."
+    },
+    {
+      "answer": "B",
+      "argument": "A researcher can take seven common screens, such as login, list and settings, and stop there.",
+      "assumptions": ["The authors chose a list of common screens with seven entries."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is as possible as ten under the given facts.",
+      "resolvedBy": "The sample that the paper reports."
+    },
+    {
+      "answer": "C",
+      "argument": "Android has two main UI toolkits, and a study can compare generated code for both.",
+      "assumptions": ["'Type' means toolkit."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is correct only if 'type' means toolkit, and the text does not say so.",
+      "resolvedBy": "A definition of 'UI type'."
+    },
+    {
+      "answer": "D",
+      "argument": "The setup names Android screens only, so one type of mobile UI is covered.",
+      "assumptions": ["'Type' means platform."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The plural 'types' goes against it, but the text does not exclude a platform reading.",
+      "resolvedBy": "A definition of 'UI type'."
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["mobile UI types", "Sabiá"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "No answer can be defended from the text or from work with Android. 'How many mobile UI types' has a value that only a reader of this one unnamed paper knows, so an expert guesses between ten and seven.",
+      "recommendation": "Drop the count and ask about what the paper found or what its sample lets a team conclude."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The question asks for a sample size to recall. No decision at work changes when the number is seven or ten.",
+      "recommendation": "Put the number in the setup and ask what follows from it."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'Mobile UI types' is not defined. It can mean kinds of screen, UI toolkits or platforms, and each meaning leads to another number.",
+      "recommendation": "Define the term with an example, such as 'kinds of screen, for example login or checkout'."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "'ChatGPT, Sabiá and GitHub Copilot' and 'four studies' do not help the player to find the answer.",
+      "recommendation": "Move the tool names to the explanation."
+    }
+  ],
+  "verdict": "replace"
+}

@@ -1,0 +1,44 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "questions": [
+    {
+      "position": 98,
+      "questionKey": "mf0uMIRDEben",
+      "setup": "Product teams in your company vibe code a minimum viable product (MVP) in days. Each MVP runs with sample data on the servers of the AI tool. Few of them reach production. You can pay for one investment, and you have no data about the cause of the delays.",
+      "question": "Which investment addresses the work that most often delays product teams between an MVP and production?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A review service that finds weak structure in the generated code"
+        },
+        {
+          "label": "B",
+          "text": "A stronger AI model that generates each screen with fewer faults"
+        },
+        {
+          "label": "C",
+          "text": "A library of company design components that the AI tool uses for screens"
+        },
+        {
+          "label": "D",
+          "text": "A template that connects to company backends and the deployment pipeline"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose an investment that addresses the main bottleneck of product teams after a vibe-coded MVP.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a minimum viable product is",
+          "what a deployment to production needs"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that integration with real systems and deployment, not screen generation or code polish, is the usual gap between a vibe coded MVP and production.",
+        "selectedReason": "Every MVP uses sample data and runs on the servers of the vendor. Each one therefore needs a connection to real company backends and a route through the company deployment pipeline before it can go live. Only the template supplies both. The other options improve code or screens and leave the MVP on sample data and on foreign servers.",
+        "answerableWithoutKnowledge": false
+      }
+    }
+  ],
+  "withoutIntent": []
+}

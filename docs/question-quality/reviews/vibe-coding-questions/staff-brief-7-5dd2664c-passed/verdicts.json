@@ -1,0 +1,20 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 81,
+      "questionKey": "r/+2ljnpF1i4",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: question: The question says \"before production\", but the setup says that \"One company uses it without problems\", so the system is already in real use. The reader must infer that production means the release to the 40 companies. The answer does not change."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

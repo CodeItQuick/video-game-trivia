@@ -1,0 +1,54 @@
+{
+  "questionKey": "hYAXecFupqnR",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A general accessibility instruction lowered the number of WCAG faults but did not remove all of them. What is the next action before a launch in two weeks?",
+  "inferredObjective": "The player knows that a model can add accessibility markup that is present but wrong, so a person must review its meaning.",
+  "givenInformation": [
+    "Each prompt contains \"make this page accessible\"",
+    "A WCAG audit finds fewer faults than before",
+    "Some faults remain",
+    "The launch is in two weeks"
+  ],
+  "explanationOnly": [
+    "Studies that found fewer violations but misused ARIA attributes in generated pages"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Generated roles and labels can exist and still describe an element wrongly, and only a person who reads them in context sees that. The other options change the tool, ignore the faults or repeat a vague request.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The remaining faults are in roles and labels, and not in contrast, keyboard use or layout", "kind": "missing", "changesAnswer": true, "resolvedBy": "The kind of faults that the audit still reports" },
+    { "text": "A model can write a role or a label that is valid in form and wrong in meaning", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Two weeks are sufficient for a manual review", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The audit names the remaining faults, and they can be of any kind, so the action is to get each named fault repaired by the model with a firmer request", "answer": "D", "removedByText": false, "resolvedBy": "A fact in the setup that says which kind of fault remains" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The easy faults are gone after the request. The errors of meaning need human judgment, and there is time for a review.", "assumptions": ["Roles and labels are where the remaining faults are"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only action that inspects the actual pages, and wrong roles and labels are a common leftover in generated markup.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A design tool controls layout and color, which cause many accessibility faults.", "assumptions": ["The remaining faults are visual", "The tool really applies the request better"], "contradictsScenario": false, "standing": "wrong", "reason": "A change of tool two weeks before launch adds risk, and it does not verify the present pages.", "resolvedBy": "" },
+    { "answer": "C", "argument": "No site is perfect, and the count went down.", "assumptions": ["The removed faults are the serious ones"], "contradictsScenario": false, "standing": "wrong", "reason": "A lower count says nothing about severity, so the claim that the blocking faults are gone has no support.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The first request had an effect, so a firmer one can have more effect at almost no cost.", "assumptions": ["Emphasis and not knowledge of the faults was lacking"], "contradictsScenario": false, "standing": "edge-case", "reason": "It can remove mechanical faults, but stronger words give the model no information about what is wrong.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["roles and labels", "their meaning"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The question asks about \"the faults that remain\", but \"Some faults remain\" does not say of which kind. Answer A handles only roles and labels. If the audit still reports contrast or keyboard faults, A does not touch them, and the player must guess the kind.",
+      "recommendation": "Add the kind of fault to the setup, for example that the remaining faults concern what a screen reader announces."
+    },
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Roles and labels\" appears without context. A player who does not know accessibility markup can read it as user roles or form labels before the meaning is clear.",
+      "recommendation": "Write \"the roles and labels for screen readers\"."
+    }
+  ],
+  "verdict": "reword"
+}

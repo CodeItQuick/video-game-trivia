@@ -1,0 +1,15 @@
+{
+  "explanationKey": "XE+dVE0BSF+H",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Choose the topic that teaches a programming concept\" and \"to follow a value is one example of such work\" both point to the marked topic.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It refers to the shown topics by content: following a value, several repairs, a second tool and more inputs. The training day is also in the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "Prompts alone are \"a roll of the dice\", and debugging needs programming concepts and work by hand. Following a value is such work, so it supplies what more prompts do not.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Testing with more inputs is a sensible habit, and the explanation says what it lacks: \"More inputs show if a fault is still there, but not where it starts.\"", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The studies are credited only with the roll of the dice and the return to programming concepts. The step to training is kept apart by \"The studies did not test a training day\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The small base is visible: a 2025 grounded-theory study, 8 hours of sessions and one non-programmer. The unnamed models do not change the choice of topic.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to teach a concept for stubborn faults, and to \"also plan help from a developer\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the staff cannot program, that the prompts are complete and that some faults stay after ten prompts. No new fact about the staff appears.", "suggestedFix": "" }
+  ]
+}

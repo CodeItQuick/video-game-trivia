@@ -1,0 +1,9 @@
+{
+  "questionKey": "0/WVoFCTDkux",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to separate two mixed causes, the replies and the experience, with a comparison that keeps experience equal. The question \"Which two groups do you compare\" tests this. The type evidence-interpretation fits, because the player picks the comparison that decides between two readings of a result.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup names both factors, and only \"New developers with many unhelpful replies, and new developers with few\" changes the replies and keeps the experience the same by its words. General reasoning about a fair comparison is enough, and no knowledge of AI tools is necessary.", "suggestedFix": "Remove the sentence \"The new developers got more unhelpful replies, and they also gave up more often\" from the setup and show the counts of each group, so that the player must find the mixed factors." }
+  ]
+}

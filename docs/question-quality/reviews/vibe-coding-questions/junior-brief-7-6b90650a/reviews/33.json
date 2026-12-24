@@ -1,0 +1,41 @@
+{
+  "questionKey": "HOvwNRFZpkD7",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Given that this model mostly fails on behavior that is implicit in a framework, which kind of framework gives its one-prompt backend the best chance to pass functional tests?",
+  "inferredObjective": "The player can choose a framework for generated code from two properties: how much the model saw of it, and how much of its behavior is visible in the code.",
+  "givenInformation": [
+    "One prompt produces a small backend.",
+    "Functional tests judge the backend.",
+    "A convention is a default behavior that comes from names or file locations.",
+    "Most earlier failures of this model were about behavior that no line of code showed."
+  ],
+  "explanationOnly": [
+    "Models write better code for frameworks that are common in their training data.",
+    "Benchmarks of generated backends show lower pass rates for frameworks with much implicit behavior."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The earlier failures came from hidden behavior, which is what conventions add, so few conventions is better. A popular framework has more examples in the training data, so the model makes fewer mistakes with it.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Failures about behavior that no line shows come from framework conventions.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A model writes more correct code for a framework that is common in its training data.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Many conventions mean less code to write, so fewer places for an error.", "answer": "B", "removedByText": true, "resolvedBy": "The setup says that most failures were about behavior that no line showed." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It removes the known source of failures and keeps the benefit of many training examples.", "assumptions": ["Popularity follows the amount of training data."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the better choice on both properties, so no other answer beats it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The model saw many projects of this framework, so it knows the conventions and writes little code.", "assumptions": ["Training examples are enough to teach the conventions."], "contradictsScenario": true, "standing": "wrong", "reason": "The failure history of this same model points at implicit behavior, and this framework has much of it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "All behavior is explicit, so the known type of failure is rare.", "assumptions": ["The model can write correct code for a framework that it rarely saw."], "contradictsScenario": false, "standing": "wrong", "reason": "It equals A on conventions and loses on familiarity, because the model invents calls of a rare framework.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Strong conventions give one standard structure, which leaves few choices to the model.", "assumptions": ["The model knows the conventions of a rare framework."], "contradictsScenario": true, "standing": "wrong", "reason": "It is the worse choice on both properties.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The chance that the backend passes the functional tests, judged from the earlier failures and from the familiarity of the model.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

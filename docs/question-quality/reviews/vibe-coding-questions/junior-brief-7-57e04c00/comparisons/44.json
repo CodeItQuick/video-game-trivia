@@ -1,0 +1,13 @@
+{
+  "questionKey": "KaVvDfZqeZIp",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for a baseline comparison in the new tool to see if the accessibility request works there. The text tests this, because the player chooses between four checks.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The question asks if the sentence \"also reduces faults\", and only one answer has \"with and without the sentence\". General reasoning about a before and after comparison gives the answer, with no knowledge of accessibility or AI tools.",
+      "suggestedFix": "Make the wrong answers comparisons with a baseline too, each with a different confounder, such as other screens or a changed tool version, so that the player must judge which baseline is fair."
+    }
+  ]
+}

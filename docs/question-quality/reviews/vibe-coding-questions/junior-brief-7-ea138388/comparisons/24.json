@@ -1,0 +1,7 @@
+{
+  "questionKey": "gP2aNgHHNzdu",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives read 12 repair prompts of 20 as normal and refuse to blame the student, the tool or the first prompt. The setup shows a count and the player says what it means, so evidence interpretation fits. The player needs a rough idea of how common repair is, and not the number of a study, and the idea changes the reply to the student.",
+  "flags": []
+}

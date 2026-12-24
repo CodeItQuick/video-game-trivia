@@ -1,0 +1,15 @@
+{
+  "explanationKey": "IBB1tnCqAWrx",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The new public order says little about robot control, and model A stays the choice with direct evidence\" supports the decision to keep model A.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 2,000 tasks, robot control, March, the team test and the lead of model B are all in the setup. The 12 application domains are part of the research finding.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why general tasks do not decide: they \"measure general coding more exactly, but they do not measure your work\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who wants to repeat the test reads that \"the models and the work are the same as in March, so a new general ranking gives no reason to doubt the team test\". The text also says when a repeat is right.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The first two sentences report the benchmarks and keep the words \"did not consistently lead\". \"So\" marks the step to robot control as a conclusion, and the advice about a repeat has no research label.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the period \"2024 to 2026\" and the scope \"12 application domains\". The names of the benchmarks and the count of ten LLMs do not change the decision.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Repeat the team test when a model or your work changes\" is a rule that a team can apply to the next leaderboard change.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The fact that decides against a repeat, unchanged models and work, is in the setup: \"Neither the models nor your work changed since March.\"", "suggestedFix": "" }
+  ]
+}

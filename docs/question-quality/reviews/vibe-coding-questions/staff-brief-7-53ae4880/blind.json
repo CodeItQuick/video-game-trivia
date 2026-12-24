@@ -1,0 +1,319 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798128323937",
+  "questions": [
+    {
+      "position": 50,
+      "questionKey": "bBBY7hToJXOe",
+      "setup": "An AI agent built the website of a sports club from one request. The request includes course registration for members. The pages look finished, with smooth animations, and each button reacts. Nobody tested more than that. The launch is in two weeks, and registrations must not get lost.",
+      "question": "For which possible problem do you reserve the most time in the two weeks?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Slow pages on the day when many members register"
+        },
+        {
+          "label": "B",
+          "text": "Missing server and database code for the registrations"
+        },
+        {
+          "label": "C",
+          "text": "Rare cases, such as two members who take the last place"
+        },
+        {
+          "label": "D",
+          "text": "Weak passwords and other gaps in the member login"
+        }
+      ]
+    },
+    {
+      "position": 51,
+      "questionKey": "hTViTu6PWKP2",
+      "setup": "A coding agent built a complete web app on your laptop, and it installed what it needed on the way. You clone the project into a new folder on the same laptop. You follow the written start steps, and the app starts. A customer will start the app on a new laptop.",
+      "question": "Which cause of a failed start can your test in the new folder still hide?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A syntax error in the first file that loads"
+        },
+        {
+          "label": "B",
+          "text": "A start command that the written steps leave out"
+        },
+        {
+          "label": "C",
+          "text": "A start file that the agent did not commit"
+        },
+        {
+          "label": "D",
+          "text": "A database server that the written steps do not name"
+        }
+      ]
+    },
+    {
+      "position": 52,
+      "questionKey": "zQIM4DeiviWx",
+      "setup": "People in your company build internal tools from prompts, and all of them can read code. They work like most people who build in this way. Before a release, each builder ticks one box: \"I checked the tool.\" The form does not say how.",
+      "question": "What did a typical builder most likely do before the tick?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Read the code of the last change"
+        },
+        {
+          "label": "B",
+          "text": "Ran the tool and looked at the result"
+        },
+        {
+          "label": "C",
+          "text": "Read the code of the risky parts"
+        },
+        {
+          "label": "D",
+          "text": "Wrote tests for the main functions"
+        }
+      ]
+    },
+    {
+      "position": 54,
+      "questionKey": "N6Iyq4kcn5ON",
+      "setup": "An AI model writes analysis scripts, and experienced data analysts check them in a review tool. The tool shows the request, the script and the final numbers. The analysts read such scripts easily. But they often leave the tool to finish a check. You can add one panel.",
+      "question": "Which panel fits the checks that these analysts most likely do outside the tool?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A second script for the request from another model"
+        },
+        {
+          "label": "B",
+          "text": "A written explanation of each step in the script"
+        },
+        {
+          "label": "C",
+          "text": "The results of unit tests for the script functions"
+        },
+        {
+          "label": "D",
+          "text": "The tables that the script makes between its steps"
+        }
+      ]
+    },
+    {
+      "position": 64,
+      "questionKey": "DtHqSDeb6AzR",
+      "setup": "Two shop owners who cannot program each built a booking app from prompts. They used the same cloud tool, and both prototypes worked well in its preview. After the release, both apps had the same two problems. They often went offline, and each update broke the connection to the stored bookings. Both owners asked the AI tool for repairs, without success. Owner B gave up after two months. Owner A then took one more step, and customers still use app A after a year.",
+      "question": "Which step of owner A most likely explains why app A is still in use?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Regular work by a developer on the app"
+        },
+        {
+          "label": "B",
+          "text": "Payment for a larger plan of the cloud tool"
+        },
+        {
+          "label": "C",
+          "text": "A trial of each update in the preview"
+        },
+        {
+          "label": "D",
+          "text": "New features that the customers asked for"
+        }
+      ]
+    },
+    {
+      "position": 75,
+      "questionKey": "TZysmuRpMOTc",
+      "setup": "In a test, people checked AI data analyses. Each person used two displays in random order: raw code in a chat reply, and visible steps with their results. The analyses for both displays were equally difficult and contained equally many errors. On average, people found clearly more errors with the steps.",
+      "question": "Which conclusion goes further than this test of the two displays?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "An AI that shows its steps makes fewer errors"
+        },
+        {
+          "label": "B",
+          "text": "Practice with the first display does not explain the difference"
+        },
+        {
+          "label": "C",
+          "text": "Some errors were harder to notice in the raw code"
+        },
+        {
+          "label": "D",
+          "text": "The choice of display affected how many errors people found"
+        }
+      ]
+    },
+    {
+      "position": 78,
+      "questionKey": "pjsnqNjQalGp",
+      "setup": "In a first programming course, each student repairs two wrong AI-generated programs, in random order. Both have equally simple code. Students can change the prompt or the code. Program 1 skips a number, although its prompt is correct. Program 2 does exactly what its prompt says. Most students edit the code of program 1 and the prompt of program 2.",
+      "question": "Which explanation fits the different repairs of the two programs?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The students used prompts more after some practice"
+        },
+        {
+          "label": "B",
+          "text": "The students found the code of program 2 harder"
+        },
+        {
+          "label": "C",
+          "text": "The students trusted the AI more with program 2"
+        },
+        {
+          "label": "D",
+          "text": "The students changed the part with the fault"
+        }
+      ]
+    },
+    {
+      "position": 81,
+      "questionKey": "TM0rRcI1ulGX",
+      "setup": "Your team gives AI models deployment tasks with Docker and Kubernetes. A task counts as solved when the deployed service is ready for requests. The models solve about 65 percent. To save time, a colleague wants to end each test when all containers run. The tasks and the models stay the same.",
+      "question": "What do you expect for the share of solved tasks in the shorter test?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It stays nearly equal, because files with a fault already fail in the build"
+        },
+        {
+          "label": "B",
+          "text": "It rises clearly, because many failures appear only after that point"
+        },
+        {
+          "label": "C",
+          "text": "It falls clearly, because slow services get less time for their start"
+        },
+        {
+          "label": "D",
+          "text": "It stays nearly equal, because a service that fails also stops its container"
+        }
+      ]
+    },
+    {
+      "position": 89,
+      "questionKey": "f8uhMqKWrEd5",
+      "setup": "Students in a first programming course can use an AI assistant for their exercises. Some hand in programs that run but give wrong results. You can add one feature. Many beginners have typical habits with an AI assistant, and the feature must also work for students with these habits.",
+      "question": "Which feature finds wrong programs from these students?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A set of tests that the assistant writes below each program"
+        },
+        {
+          "label": "B",
+          "text": "A button on the course site that runs tests on a program"
+        },
+        {
+          "label": "C",
+          "text": "A test run that starts when a student hands in a program"
+        },
+        {
+          "label": "D",
+          "text": "A page on the course site that shows how to test a program"
+        }
+      ]
+    },
+    {
+      "position": 90,
+      "questionKey": "aqo+igsHa8Fw",
+      "setup": "An AI model generated 200 web pages. An automated accessibility checker reports faults on 60 pages and none on 140. A colleague proposes a rule: release each page without reports, and repair the others. Before you decide, an expert can test 20 pages with a screen reader, which reads pages aloud.",
+      "question": "Which 20 pages give the most evidence on whether the release rule is safe?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A random sample from the 140 pages without reports"
+        },
+        {
+          "label": "B",
+          "text": "A random sample from the 60 pages with reports"
+        },
+        {
+          "label": "C",
+          "text": "The 20 pages with the most reports from the checker"
+        },
+        {
+          "label": "D",
+          "text": "A random sample from all 200 generated pages"
+        }
+      ]
+    },
+    {
+      "position": 91,
+      "questionKey": "mjBu+Dvgk664",
+      "setup": "Eight AI models each write ten scripts for one complex physics simulation. The parser of the simulator accepts 73 of the 80 scripts. A colleague says: \"We run the 73 scripts and trust the result that appears most often.\"",
+      "question": "Why can the result that appears most often still be wrong?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Most of the votes can come from scripts that describe wrong physics"
+        },
+        {
+          "label": "B",
+          "text": "The count is too small, and a safe vote needs hundreds of scripts"
+        },
+        {
+          "label": "C",
+          "text": "The count leaves out the results of the seven rejected scripts"
+        },
+        {
+          "label": "D",
+          "text": "The physics engine can give a slightly different result in each run"
+        }
+      ]
+    },
+    {
+      "position": 92,
+      "questionKey": "n8caJuUAkHX6",
+      "setup": "An AI testing agent used every feature of your generated web app and filed 40 bug reports. You tried the steps of each report. Six reports describe a real bug, and the other 34 describe correct behavior. You repaired the six bugs, and the repairs work. A colleague says: \"The agent reported everything that looked suspicious. So few bugs remain in the app.\"",
+      "question": "How do you answer the conclusion of your colleague about the remaining bugs?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Agree, because six real bugs in all features are a sign of a good app"
+        },
+        {
+          "label": "B",
+          "text": "Disagree, because 34 false reports show that the agent left most of the app untested"
+        },
+        {
+          "label": "C",
+          "text": "Disagree, because an agent with many false reports can overlook many real bugs too"
+        },
+        {
+          "label": "D",
+          "text": "Agree, because an agent that reports too much overlooks few real bugs"
+        }
+      ]
+    },
+    {
+      "position": 100,
+      "questionKey": "Jj58Nff7x8y2",
+      "setup": "An AI model generated the Android screens of your app with the layout toolkit Jetpack Compose. Last week, an audit counted 30 accessibility faults. Yesterday a colleague sent each screen back to the model with the request \"improve the accessibility\". The model changed every screen. Nobody repeated the audit.",
+      "question": "What does the count of 30 faults tell you about the changed screens?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It is an outdated number, because changes for accessibility often add faults"
+        },
+        {
+          "label": "B",
+          "text": "It is a lower limit, because changes for accessibility usually leave old faults in place"
+        },
+        {
+          "label": "C",
+          "text": "It is still a good estimate, because the toolkit decides the number of faults"
+        },
+        {
+          "label": "D",
+          "text": "It is an upper limit, because changes for accessibility usually remove faults"
+        }
+      ]
+    }
+  ]
+}

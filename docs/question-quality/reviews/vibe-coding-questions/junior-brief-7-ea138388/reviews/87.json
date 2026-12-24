@@ -1,0 +1,111 @@
+{
+  "questionKey": "ffgTzO5UJS4X",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A saved note survives a reload in one browser, but the same account in a different browser has no notes. Why is the list there empty?",
+  "inferredObjective": "The player can recognize data that exists only in the local storage of one browser, although the app looks as if it saves to an account.",
+  "givenInformation": [
+    "The note stays after a reload in the first browser.",
+    "The same account is used in a second browser one day later.",
+    "The second browser never opened the website before.",
+    "The second browser shows the correct name and no notes.",
+    "The first browser still shows the note."
+  ],
+  "explanationOnly": [
+    "The website has smooth animations.",
+    "An AI agent built the website."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The note is present only where the user typed it, while the account name appears in both browsers. This is the pattern of notes in browser storage that the site does not send to the server.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "A browser can keep data for a website locally, and the data survives a reload.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Both logins use the same account.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The server deleted the note during the day between the two logins.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the first browser still shows the note."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A second hidden account explains an empty list, and the name can come from an external login provider.",
+      "assumptions": [
+        "The login does not find the existing account."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that the login is to the same account.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "One day passed, so the session can be over, and temporary storage on the server is a usual shortcut in generated code.",
+      "assumptions": [
+        "The first browser shows a local copy and not the data of the server."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The first browser still shows the note. This answer needs a deletion and also a local copy, while a local-only note explains all facts alone.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Browser storage survives a reload, stays in one browser and never reaches a different one. All observations agree with it.",
+      "assumptions": [
+        "The site uses browser storage for notes."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "One cause explains the reload, the correct name and the difference between the browsers.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Stale pages are a common reason for absent new data.",
+      "assumptions": [
+        "The second browser stored a copy of the page earlier."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The second browser never opened the website before, so it has no old copy.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The evidence: which browser shows the note, the reload and the correct name.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The words \"and smooth animations\" give no fact that the answer needs.",
+      "recommendation": "Delete \"and smooth animations\"."
+    }
+  ],
+  "verdict": "keep"
+}

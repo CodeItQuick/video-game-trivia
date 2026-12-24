@@ -1,0 +1,85 @@
+{
+  "questionKey": "0/WVoFCTDkux",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Inexperience and unhelpful replies occur together in the trial. Which pair of groups shows whether unhelpful replies have their own effect on giving up?",
+  "inferredObjective": "The player can separate two confounded causes: hold experience constant and vary only the unhelpful replies.",
+  "givenInformation": [
+    "Many developers give up ChatGPT before the end, most often after several unhelpful replies.",
+    "New developers got more unhelpful replies and gave up more often.",
+    "The colleague claims that only the lack of experience caused people to give up.",
+    "The test must show if the unhelpful replies matter too."
+  ],
+  "explanationOnly": [
+    "The app was a complex web app."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Both groups are new developers, so experience is the same and only the number of unhelpful replies differs. A difference in the rate of giving up then cannot come from experience.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Some new developers got few unhelpful replies, so that the second group exists.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A fair comparison changes one factor and keeps the other factor the same.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks how to test if experience matters when the replies are equally bad.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The question says \"to test if the unhelpful replies matter too\"."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "These two groups show the largest contrast, so an effect is easy to see.",
+      "assumptions": ["Experience has no effect of its own"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Experience and replies both change between the groups, so the colleague can still explain the whole difference with experience.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "It compares many with few unhelpful replies directly and uses the data of every developer.",
+      "assumptions": ["New and experienced developers are spread equally over the two groups"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that new developers got more unhelpful replies, so the group with many holds more new developers and the confounder stays.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "It keeps one factor equal, which is the correct technique for two mixed causes.",
+      "assumptions": ["The factor under test is experience"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It keeps the replies equal and varies experience, so it tests the claim about experience and says nothing about the effect of the replies.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Experience is equal in both groups. If the group with many unhelpful replies gives up more often, experience alone does not explain it.",
+      "assumptions": ["New developers differ in the number of unhelpful replies that they got"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only pair that varies the replies and keeps experience the same.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

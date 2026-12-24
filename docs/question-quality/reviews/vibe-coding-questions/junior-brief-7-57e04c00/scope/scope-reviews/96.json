@@ -1,0 +1,97 @@
+{
+  "questionKey": "cSwBvEb+U1/q",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students who build a frontend.",
+      "inEvidence": "Students who build a frontend on a framework.",
+      "standing": "match",
+      "explanation": "The group is the same in both texts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "\"An LLM writes all the code\".",
+      "inEvidence": "\"Students restricted to LLM-written code\".",
+      "standing": "match",
+      "explanation": "The setup keeps the restriction of the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Code that runs at the end.",
+      "inEvidence": "\"More likely to end with runnable code\".",
+      "standing": "match",
+      "explanation": "Both use runnable code as the measure. Time at work is offered only as a possible explanation and not as a result of the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Fix requests go together with success, and the cause is open.",
+      "inEvidence": "Students were more likely to succeed \"when their queries asked it to fix errors\".",
+      "standing": "match",
+      "explanation": "The setup gives the association in the same direction, and the question asks for another reason behind it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The pattern holds for little and for much prior knowledge.",
+      "inEvidence": "\"Regardless of prior knowledge\", one study, models not compared.",
+      "standing": "match",
+      "explanation": "The limit that decides between the answers is in the setup, and it excludes the wrong answer about prior knowledge.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which other explanation also produces this pattern?\"",
+      "inEvidence": "Moderate grade, \"One study only\".",
+      "standing": "match",
+      "explanation": "The question lowers the certainty of the teacher and does not say that the longer work is the true cause.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"were more likely to end with runnable code when their queries asked it to fix errors\" is an association with what the students chose to ask" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The teacher states a cause, and the player must find a rival explanation.",
+      "inEvidence": "An association between fix queries and runnable code.",
+      "severity": "none",
+      "explanation": "The question teaches that the association does not prove the cause, which fits the design.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A pattern across students.",
+      "inEvidence": "A likelihood across students.",
+      "severity": "none",
+      "explanation": "No single student gets a prediction.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Students who ask more end with code that runs, and the answer says \"succeed more often\".",
+      "inEvidence": "\"More likely to end with runnable code\".",
+      "severity": "none",
+      "explanation": "The setup sentence is short, but \"pattern\" and \"succeed more often\" show a tendency and not a rule without exceptions.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "An explanation for a pattern among students.",
+      "inEvidence": "One study of students and no benchmark.",
+      "severity": "none",
+      "explanation": "The question does not explain one failed task of one system.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students and an LLM.",
+      "inEvidence": "Students, with models not compared.",
+      "severity": "none",
+      "explanation": "The question names students and makes no statement about professionals or about all models.",
+      "suggestedFix": ""
+    }
+  ]
+}

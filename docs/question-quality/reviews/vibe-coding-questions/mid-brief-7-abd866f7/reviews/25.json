@@ -1,0 +1,45 @@
+{
+  "questionKey": "bKTNfFTLbr6T",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Web beginners use an AI site generator: a guided wizard, then two adaptation tasks, the second more ambitious. How does the share of people who finish change over the three steps?",
+  "inferredObjective": "The player knows that AI site generators give beginners an easy start and that success falls as the wishes become more specific.",
+  "givenInformation": [
+    "The people have no web experience",
+    "A wizard asks questions and the tool then makes a site",
+    "Two later tasks adapt the site to the wishes of the person",
+    "The second task goes further than the first"
+  ],
+  "explanationOnly": [
+    "The completion rates of the study behind the question",
+    "Beginners lack the words and the mental model to steer a specific change"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The wizard guides each step, so most people finish it. Free adaptation needs skills that beginners lack, and the more ambitious task needs more of them.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A task that goes further is harder for a beginner", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Practice in the first task does not outweigh the added difficulty of the second", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The AI does the technical work in all three steps, so a person needs only a wish and a sentence.", "assumptions": ["The tool turns each wish into the correct change"], "contradictsScenario": false, "standing": "wrong", "reason": "Beginners struggle to state and check specific changes, so completion drops after the guided start.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The first task teaches the people how to adapt a site, so they do better on the second.", "assumptions": ["One task gives enough practice to beat a harder task"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the second task goes further, and one short task gives little skill.", "resolvedBy": "" },
+    { "answer": "C", "argument": "People are lost at the start and improve with each step.", "assumptions": ["A question wizard is harder than free adaptation"], "contradictsScenario": true, "standing": "wrong", "reason": "The wizard only asks questions, so it is the easiest step.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Guidance falls and ambition rises at each step, so fewer people finish each time.", "assumptions": ["Difficulty rises over the three steps"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only pattern that follows the rise in difficulty that the setup describes.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup says \"The second task goes further than the first\". That sentence orders the steps by difficulty, so B and C, where \"most\" finish the second task, fail at once. Only A remains as a wrong answer that a person with some knowledge can pick.",
+      "recommendation": "Replace B and C with patterns that respect the rise in difficulty, for example a drop at the wizard only, or a high rate that falls only at the second task."
+    }
+  ],
+  "verdict": "reword"
+}

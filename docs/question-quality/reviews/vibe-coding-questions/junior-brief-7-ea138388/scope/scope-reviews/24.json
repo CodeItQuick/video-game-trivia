@@ -1,0 +1,100 @@
+{
+  "questionKey": "gP2aNgHHNzdu",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A student who builds with an AI tool for the first time.",
+      "inEvidence": "19 students on Replit, and 11,579 Cursor and GitHub Copilot sessions.",
+      "standing": "match",
+      "explanation": "The 61 percent figure comes from students. The boundary does not give their experience, but the first use is a detail that leaves the finding in place.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One session of 20 prompts that builds a web app.",
+      "inEvidence": "Students built with prompts on Replit, in a vibe coding session.",
+      "standing": "match",
+      "explanation": "The student directs a tool by prompts through one session, as in the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "12 of 20 prompts ask for a repair, which is 60 percent, and this is a usual amount.",
+      "inEvidence": "'61 percent of students' prompts on Replit were debugging requests'",
+      "standing": "match",
+      "explanation": "The question uses the same measure, the share of prompts that ask for a fix, and nearly the same value.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Repair takes more prompts than new work.",
+      "inEvidence": "'Most prompting in a vibe coding session is repair, not new features'",
+      "standing": "match",
+      "explanation": "Both put repair above half of the prompts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The answer says 'for such a session', which is a session of a student.",
+      "inEvidence": "A small group of 19 students on one platform, with support from IDE chat logs.",
+      "standing": "match",
+      "explanation": "The words 'such a session' keep the amount with students who build by prompts, where the figure was measured.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'most likely show'",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question does not exclude a weak tool or a poor prompt. It asks for the most likely reading of the count.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'19 students thinking aloud on Replit in 2025, and 11,579 Cursor and GitHub Copilot sessions'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The answer calls the amount usual and names no cause.",
+      "inEvidence": "A measured share of prompts.",
+      "severity": "none",
+      "explanation": "The correct answer is a comparison with a normal rate. The causal readings are the wrong answers.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The session of one student is compared with the usual share.",
+      "inEvidence": "A share over the prompts of 19 students.",
+      "severity": "none",
+      "explanation": "The group rate is a reference for this session, and 'most likely' keeps it from a certain statement.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'A usual amount'",
+      "inEvidence": "'Most prompting' is repair, at 61 percent.",
+      "severity": "none",
+      "explanation": "'Usual' does not say that each session has this share.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The student asks what went wrong, and the answer says that the count is normal.",
+      "inEvidence": "Session data across many prompts.",
+      "severity": "none",
+      "explanation": "The answer refuses to blame a tool or a person on the count alone, so it makes no diagnosis.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A student with an AI tool that is not named.",
+      "inEvidence": "Students on Replit, with the same tendency in Cursor and GitHub Copilot sessions.",
+      "severity": "none",
+      "explanation": "The person is a student, as in the study, and more than one tool shows the persistence of repair.",
+      "suggestedFix": ""
+    }
+  ]
+}

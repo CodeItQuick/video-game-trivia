@@ -1,0 +1,13 @@
+{
+  "questionKey": "rs3exzdZXXZy",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to separate repair speed with a tool from the skill that remains without it. The reviewer adds the confounds that the crossed design controls, which is the written required knowledge. The type fits, because the player finds the limit of a trial design, although evidence-interpretation fits too.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup states the facts that close the three other questions: \"Each beginner used both styles\", \"half of them started with each style\" and \"Each debugging task appeared equally often with each style\". The plan to \"replace the debugging lessons with this tool\" then points to skill without the tool.",
+      "suggestedFix": "Describe the design in fewer words, for example that the trial was a balanced crossover, so that the player must know which questions such a design closes."
+    }
+  ]
+}

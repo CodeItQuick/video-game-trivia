@@ -1,0 +1,100 @@
+{
+  "questionKey": "4IwtauD8BrlL",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A developer with fifteen years of experience and a year of daily agent use",
+      "inEvidence": "\"Experienced professional developers\" who use agents in 2025",
+      "standing": "match",
+      "explanation": "She is one clear example of the observed and surveyed group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "She works on a feature with an agent, rejects a plan and changes the design",
+      "inEvidence": "Field observations of developers who steer an agent",
+      "standing": "match",
+      "explanation": "A rejected plan and a named data structure are concrete forms of \"steer the agent\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "She keeps the design decisions, and the agent writes the code",
+      "inEvidence": "They \"keep control of design and implementation\"",
+      "standing": "match",
+      "explanation": "The answer names control of the design. That the agent types the code does not deny her control, because she also asks for a smaller change.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The interruptions are a sign of control, not of weak skill or a weak agent",
+      "inEvidence": "Developers use their expertise to steer",
+      "standing": "match",
+      "explanation": "Both read the intervention as a use of expertise.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No statement about all developers",
+      "inEvidence": "A continuum from delegation to co-creation, models not named",
+      "standing": "match",
+      "explanation": "The question reads the behavior of one person who steers, so developers who delegate more do not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"most likely show\"",
+      "inEvidence": "\"mostly do not vibe code\", moderate grade",
+      "standing": "match",
+      "explanation": "\"Most likely\" has the same strength as \"mostly\".",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Field observations of 13 and a survey of 99 experienced developers\", and an \"interview study\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "What the interruptions show",
+      "inEvidence": "A described way of work",
+      "severity": "none",
+      "explanation": "The question interprets a behavior and predicts no effect of it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The most likely meaning for one developer",
+      "inEvidence": "What experienced developers mostly do",
+      "severity": "none",
+      "explanation": "The words \"most likely\" keep the group result a probability for her.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"most likely\"",
+      "inEvidence": "\"mostly\"",
+      "severity": "none",
+      "explanation": "No certainty is added.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The agent did not fail, because its code passed the tests",
+      "inEvidence": "No benchmark is used",
+      "severity": "none",
+      "explanation": "There is no failed task that the question explains with a score.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An experienced developer with a coding agent",
+      "inEvidence": "Experienced professional developers with agents, more than one study",
+      "severity": "none",
+      "explanation": "The question stays with experienced professionals and does not extend the result to beginners.",
+      "suggestedFix": ""
+    }
+  ]
+}

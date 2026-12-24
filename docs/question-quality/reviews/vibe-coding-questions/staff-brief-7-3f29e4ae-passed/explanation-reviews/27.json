@@ -1,0 +1,15 @@
+{
+  "explanationKey": "BXy4+Futy8tw",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that nobody knows \"if the generated Compose screens have fewer faults than the present ones\", which is exactly the comparison in the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The live app with screens that \"people wrote and corrected\" and the test that left them out both match the setup. The 702 issues belong to the cited paper and are not presented as the scan in the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the gap in the proof: the finding \"compares generated screens with each other\", while the live app has handwritten, corrected screens that \"the test did not include\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the comparison with and without a request for accessibility, it says that \"a different prompt compares only new screens\". The player sees that the present screens are still missing from it.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The paper gets only the count of 702 issues and the advantage of Compose, as in the evidence. The step to the live app starts with \"So nobody knows\", and the scan is a plain instruction to the player.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names one 2026 paper with four studies, says that the Compose screens still \"carried faults\", and says that the finding covers generated screens only. The tool names and the effect of accessibility requests do not change which comparison is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It ends with an action for work: \"Scan both versions of some real screens before you replace the app\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that developers wrote the live screens by hand and corrected them after accessibility tests, and that the scan covered the 40 generated screens. No new scenario fact appears.", "suggestedFix": "" }
+  ]
+}

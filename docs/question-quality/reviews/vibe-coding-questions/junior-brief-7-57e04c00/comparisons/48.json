@@ -1,0 +1,13 @@
+{
+  "questionKey": "Hm+TsGwUBTTR",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that an equal rate of AI use does not show equal technical work. The player shows it by the choice of the table on the purpose of the use.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The claim is about \"technical building\", and only \"The tasks that each group gave to AI\" says what the use was for. The tools, the hours and the prompts are all amounts or names, so a careful match of the claim to the tables gives the answer.",
+      "suggestedFix": "Give one wrong answer that also concerns the kind of work, such as the roles in each team, so that the player must decide which data tests use of AI for technical building."
+    }
+  ]
+}

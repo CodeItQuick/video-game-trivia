@@ -1,0 +1,55 @@
+{
+  "explanationKey": "stZylzd8ZKWj",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "It names \"integration with backends, APIs and deployment pipelines\" as the main bottleneck and says \"the template addresses it\". No sentence supports a different investment.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "It discusses the displayed template, weak code structure, stronger model and design library, and the displayed \"sample data on the servers of the tool\". The numbers 22 and 85 belong to the research, and no answer is named by letter or position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives a cause: integration is the main bottleneck after the MVP, and an MVP on sample data and tool servers \"still has all of this work ahead\". The template covers that work.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A player who picked the review service reads \"Weak code structure can also cost time, but it is not the main bottleneck in these reports\". That concedes the plausible part and says why the option loses on \"most often\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The finding is attributed to the interviews and the 2026 study, and it matches the claim in the evidence. \"The studies did not test a template\" shows that the investment advice is a conclusion of the author.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It states the 22 product team members in 2025, the 85 surveyed users in 2026 and \"they describe tools of 2025\". The only omitted detail, that the models are not named, does not change how a player uses the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The player learns to expect integration and deployment work after a fast MVP, and gets an action: \"measure the delays in your own company too\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the sample data, the servers of the AI tool, the build in days and the few MVPs that reach production. The explanation adds only research findings and subject knowledge.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "questionKey": "h3BatuN+J8Oo",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "If a model is at the top for general coding, is it also at the top for work with specialized frameworks in 12 domains?",
+  "inferredObjective": "The player knows that a general coding leaderboard is a weak guide for the choice of a model in a specialized domain.",
+  "givenInformation": [
+    "Benchmarks compared the general coding rank with the rank on specialized frameworks.",
+    "The comparison covered 12 domains."
+  ],
+  "explanationOnly": [
+    "The number of domains"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Models differ in how much they saw of each framework, so the order changes between domains. General strength still helps, so the order does not turn around fully.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Skill with a framework depends on training data that differs between models.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "General coding skill is the base of all framework work, so the order stays.",
+      "assumptions": [
+        "No domain has an effect of its own on the order."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "An identical order of several models in 12 domains is not realistic, because close models change places on each new test.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The leaders do well in some domains and lose their place in others, where the framework is rare or changes often.",
+      "assumptions": [
+        "The domains differ in how well the training data covers them."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It fits the usual difference between benchmarks and allows for a partial relation.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A model that is tuned hard for general benchmarks can lose on specialized work.",
+      "assumptions": [
+        "Tuning for general tasks harms each specialized domain."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A full reversal needs the weakest general models to lead everywhere, and general skill does help.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Strong models tend to be strong on many benchmarks, so the general rank is a usable guide.",
+      "assumptions": [
+        "The correlation between benchmarks is high enough to call it reliable."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Framework versions and domain rules cause large changes in order that the general rank does not predict.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [
+    "Only inconsistently"
+  ],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "'exactly', 'Fully' and 'reliably' are strong claims, and 'Only inconsistently' is the single answer with a moderate claim. A reader who covers the question still picks it.",
+      "recommendation": "Give the wrong answers moderate claims too, for example 'Yes, in most domains'."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Yes, exactly' and 'Fully reversed' are extremes that a person with some knowledge of benchmarks rejects at once. 'Yes, exactly' also includes 'Yes, reliably', so both cannot be wrong for separate reasons. One usable wrong answer remains.",
+      "recommendation": "Replace answers A and C with partial patterns that a practitioner can believe."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for the outcome of a comparison. The decision that depends on it, the choice of a model for one specialized project, is absent.",
+      "recommendation": "Ask what a team in one of the domains does with the general ranking."
+    }
+  ],
+  "verdict": "reword"
+}

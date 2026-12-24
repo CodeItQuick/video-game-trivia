@@ -1,0 +1,46 @@
+{
+  "questionKey": "LoHakYwO6ema",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "All hackathon participants have equal AI tools. In which of the two activities, coding and brainstorming, do women report less use of the tools than men?",
+  "inferredObjective": "The player knows that equal access to AI tools does not remove existing role patterns: the gap stays in technical use and not in idea work.",
+  "givenInformation": [
+    "Each participant gets the same generative AI tools",
+    "The organizer hopes that the tools even out who does the technical building",
+    "The survey asks women and men about use for coding and for brainstorming"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "Tools follow the role that a person has in the team. If men do more of the technical building, they also use the tools more for code, and brainstorming is work that all team members share.",
+  "confidence": 0.74,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Before the tools, men did more of the technical building at this event", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement of who took the technical roles at earlier events" },
+    { "text": "Women and men take an equal part in brainstorming with the tools", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement that all team members work on the ideas, or a result on use for brainstorming" },
+    { "text": "Equal access alone does not change the roles in a team", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Surveys often show that women use generative AI less in general, so the gap is in both activities", "answer": "C", "removedByText": false, "resolvedBy": "The setup must say that the idea work is shared equally" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Men possibly dominate the idea discussion and use the tools more for it, while the tools make code open to all.", "assumptions": ["The tools removed the technical gap but not the gap in discussion"], "contradictsScenario": false, "standing": "wrong", "reason": "It reverses the known pattern, in which the gap is in the technical roles.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Teams divide the work by earlier roles, and use for coding follows that division. Idea work has no such division.", "assumptions": ["Men hold more of the technical roles", "Brainstorming is shared"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the hint about technical building and the known role pattern best.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Several surveys report a general gender gap in the use of generative AI, and a gap in both activities agrees with them.", "assumptions": ["The general gap also exists at an event with equal access"], "contradictsScenario": false, "standing": "edge-case", "reason": "Equal access and a shared idea phase make the general gap less likely here, but the text does not exclude it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "With the same tools and the same time, a self-selected group of participants can use them equally.", "assumptions": ["Access was the only cause of the gap"], "contradictsScenario": false, "standing": "wrong", "reason": "Roles, confidence and experience also cause the gap, and the tools do not change them.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "less / similar", "decidedBy": "The amount of tool use that each group reports for each activity", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["even out who does the technical building"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says only that the organizer wants to \"even out who does the technical building\". It does not say who did that work before, or that the idea work is shared. A player who knows of the general gender gap in generative AI use can pick C, and the text gives nothing against it.",
+      "recommendation": "Add that men took most technical roles at earlier events, and that all team members worked on the ideas."
+    }
+  ],
+  "verdict": "reword"
+}

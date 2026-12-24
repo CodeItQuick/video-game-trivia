@@ -1,0 +1,132 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 27,
+      "questionKey": "3xBwO961EKIz",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 32,
+      "questionKey": "RJoUMkOsOa+u",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: answer B: The setup names two jobs, to write the instruction and to score. The answer says 'lead', a word that the setup does not use. The player infers from 'if people score each page' that it means the instruction job."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 54,
+      "questionKey": "V0cE3rqj6p4b",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The sentence 'They read a warning that the AI often errs, and the tool shows its work in steps' adds nothing that the choice of a measurement needs."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 55,
+      "questionKey": "31snFN6bFZX/",
+      "score": 97,
+      "verdict": "keep",
+      "why": "The score is 97 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Sufficient context: minor: answer D: 'How many wrong programs from the assistant were handed in unchanged' is a bare count. Five of five and five of five hundred lead to opposite conclusions about the checks."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 59,
+      "questionKey": "4jya46sJRMZt",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: answer B: 'Show the same link' stands in a question about web pages, where 'link' first means a hyperlink. The setup never uses the word for the relation between requests and pages that run."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 70,
+      "questionKey": "2YDPutX6yVQi",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: 'Your team plans framework D' can mean that the team builds a new framework. The next sentence, 'It is as popular as A', corrects this, because a planned framework has no users."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 76,
+      "questionKey": "QBgGjjtOvk+m",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Exactly one defensible answer: minor: question: \"Which step looks for failures that the app itself does not report?\" fits an interview in a literal sense, because an interview also looks for unreported failures. The setup makes B clearly stronger, so the marked answer does not change."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 83,
+      "questionKey": "NC5APzG8889x",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 86,
+      "questionKey": "pmnyRVIN7KVB",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: question: \"Did the earlier programs not test\" uses \"test\" for \"put to the proof\", directly after \"passed strict tests\", where it means a test suite. A reader who mixes the two senses gives B some support, because test suites do not measure design."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 87,
+      "questionKey": "i3wges5xklKE",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 99,
+      "questionKey": "9uIsFtQ9kRmk",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    }
+  ]
+}

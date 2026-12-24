@@ -1,0 +1,32 @@
+{
+  "questionKey": "EaB3fmOF40Ps",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "What type of AI product did the participants use in the 2024 studies about non-programmers who could not express their needs to a code model?",
+  "inferredObjective": "The player recalls the method of some studies. A possible aim is to show that the evidence is older than coding agents.",
+  "givenInformation": ["The studies are from 2024.", "Non-programmers lacked the shared vocabulary to instruct a code model.", "The tool gave access to a code model."],
+  "explanationOnly": ["The finding about shared vocabulary, because the question asks only about the tool."],
+  "selectedAnswer": "B",
+  "selectedReason": "Studies published in 2024 ran before coding agents were common, and a person told a code model what they wanted in a prompt box or a chat.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Coding agents were not in common use when the studies ran.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The studies used a chat interface and not a custom prompt form or an editor completion.", "kind": "missing", "changesAnswer": false, "resolvedBy": "The names of the studies or a description of their interface." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "People without programming skill often speak their request, and vocabulary matters in speech.", "assumptions": ["The studies used spoken input."], "contradictsScenario": false, "standing": "wrong", "reason": "The setup names a code model, and voice assistants of that time did not write programs.", "resolvedBy": "" },
+    { "answer": "B", "argument": "In 2024 the usual way to use a code model was to type a request and read the reply.", "assumptions": ["The interface was a prompt and a reply."], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the date and the need to tell the model what is wanted.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Non-programmers most often build software in visual tools, and some had AI features.", "assumptions": ["The studies looked at a page builder with a model in it."], "contradictsScenario": false, "standing": "wrong", "reason": "A visual builder replaces words with direct manipulation, so a lack of vocabulary is not the main obstacle there.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The first autonomous agents appeared in 2024, and they take a goal in plain language.", "assumptions": ["The researchers had early access and quick publication."], "contradictsScenario": false, "standing": "edge-case", "reason": "Work published in 2024 usually rests on data from before those agents were available.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["Pre-agent chat tools"],
+  "answerShownByForm": "B",
+  "findings": [
+    { "part": "question", "category": "practical-relevance", "severity": "major", "explanation": "'Which kind of tool did those studies use?' asks for the method of unnamed studies. The setup holds the useful point, the lack of shared vocabulary, and the question does not use it.", "recommendation": "Ask what the vocabulary gap means for a person who prompts a model, or what limits the evidence for present agents." },
+    { "part": "answer B", "category": "guess-resistance", "severity": "major", "explanation": "'Pre-agent' is a qualifier that only this answer has. It dates the tool, matches 'from 2024' in the setup, and shows a label that the author added after the fact.", "recommendation": "Write 'Chat tools' without the label of the period." }
+  ],
+  "verdict": "replace"
+}

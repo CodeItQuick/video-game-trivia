@@ -1,0 +1,15 @@
+{
+  "explanationKey": "3yizSDkBapLb",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"An early and a late first prompt show a change in skill\" is the marked comparison.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the precise final prompt, the added details, the length of prompts and the strong and weak students, all of which the player sees. The 120 coders are given as a study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why the first prompt is the right measure: it \"comes before any failed result\", so feedback from the task cannot improve it.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who compared prompts inside one task reads that this comparison shows \"the effect of the failed attempts\" and not skill for the next task.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The argument about the comparison stands without the study. The last two sentences report only that the coders extended failing prompts and did not improve, which the evidence says.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names 120 beginning coders, a code model of 2023 and the duration \"during the study\", so the player can see the population and the age of the result.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to measure a skill on fresh attempts over time, and not to read a repaired prompt as proof of learning.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the equal difficulty of the tasks, the repeated additions after a failure and the claim of the teacher. The explanation introduces no new fact about the course.", "suggestedFix": "" }
+  ]
+}

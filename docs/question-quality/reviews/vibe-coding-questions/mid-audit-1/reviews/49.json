@@ -1,0 +1,108 @@
+{
+  "questionKey": "1HY28pZibIuf",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A large 2026 dataset of coding agent sessions shows two peaks of use. From which group of people do the sessions come?",
+  "inferredObjective": "The player recalls the sample of one dataset, perhaps to know how far its result applies.",
+  "givenInformation": [
+    "The dataset holds almost 18,000 coding agent sessions",
+    "It dates from 2026",
+    "It found that agent use is bimodal"
+  ],
+  "explanationOnly": [
+    "The number of sessions",
+    "The year",
+    "The bimodal result"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Public repositories are the usual source from which researchers can collect and publish real agent sessions, so open-source developers are the probable population.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Session logs of private companies are rarely published, and public repositories are easy to collect.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The sessions came from public repositories and not from a company, a course or a vendor.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The way in which the researchers collected the sessions"
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A researcher needs consent and access. Developers who work in public give both, and their commits can be linked to the sessions.",
+      "assumptions": ["The dataset is an academic collection from public work"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the most probable source for a dataset of this size, although the text does not confirm it.",
+      "resolvedBy": "The source of the sessions"
+    },
+    {
+      "answer": "B",
+      "argument": "Agents attract people who do not code, and they can form one of the two peaks.",
+      "assumptions": ["The dataset comes from an app builder for beginners"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question asks for a population of developers, and non-programmers are not one.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Companies pay for agents and log their use centrally, so 18,000 sessions are easy to gather there.",
+      "assumptions": ["A company or a vendor released its telemetry"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is correct if a vendor or an employer supplied the logs, and the scenario does not suggest that.",
+      "resolvedBy": "The source of the sessions"
+    },
+    {
+      "answer": "D",
+      "argument": "University researchers often study their own students, who are easy to recruit.",
+      "assumptions": ["The sessions come from courses"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "A course study is usually much smaller than this dataset, and the setup mentions no course.",
+      "resolvedBy": "The source of the sessions"
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["bimodal"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The setup gives the size, the year and the result of 'a 2026 dataset' but not how the sessions were collected. A person who knows coding agents well cannot tell open-source developers from enterprise teams.",
+      "recommendation": "Give the source of the sessions in the setup, and ask what that source permits a team to conclude."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "'Which population of developers does that dataset cover?' asks for the sample description of an unnamed dataset. No decision depends on it.",
+      "recommendation": "Ask to whom the result does or does not apply, with the population as a given fact."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'agent use is bimodal' is a statistics term, and the setup does not say what the two peaks are.",
+      "recommendation": "Say in plain words which two patterns of use the dataset shows."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "'found that agent use is bimodal' has no role in the question about the population.",
+      "recommendation": "Remove the result, or make the question use it."
+    }
+  ],
+  "verdict": "replace"
+}

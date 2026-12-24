@@ -1,0 +1,51 @@
+{
+  "questionKey": "eWyDnPZuet1S",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Nurses without programming skill each made a realistic prototype in a day with fake data. Which of the director's four follow-up plans assumes more than that event showed?",
+  "inferredObjective": "The player separates evidence that non-programmers can prototype from evidence that their prototype is safe and dependable in real use.",
+  "givenInformation": [
+    "Twelve nurses who cannot program took part",
+    "Each built a realistic prototype in one day from prompts",
+    "The prototypes use invented patient data",
+    "No developer helped then, and no plan includes one",
+    "The nurses keep the same tool"
+  ],
+  "explanationOnly": [
+    "The needs of clinical software in use: security, privacy, integration, maintenance and approval",
+    "The name of the hackathon or the study"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Daily use on wards needs real patient data, reliability, security and support. The event showed only the build of prototypes with invented data.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Daily use on the wards involves real patients and their data.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The result of the event is limited to prototypes with invented data.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A second version from prompts is work of the same kind as the first version.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Any activity that did not occur in the hackathon goes further, so a revision after comments also counts.", "answer": "C", "removedByText": true, "resolvedBy": "The question asks for one plan, and daily use departs from invented data and from the prototype purpose by far more than a revision does." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Ideas from the wards can be harder than the ideas of the event, so success with each idea is not certain.", "assumptions": ["Ward ideas are much harder than the hackathon ideas"], "contradictsScenario": false, "standing": "wrong", "reason": "It repeats the demonstrated activity: a nurse builds a prototype from prompts.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A prototype with fake data proves nothing about privacy, uptime or correct behavior in care, and no developer will harden it.", "assumptions": ["Ward use means real patient work"], "contradictsScenario": false, "standing": "defensible", "reason": "It alone changes the purpose from a demonstration to production, which the event did not test.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The event showed first versions only. A change to generated code often breaks other parts, so revision by non-programmers is untested.", "assumptions": ["Revision is a different skill from the first build"], "contradictsScenario": false, "standing": "wrong", "reason": "The output stays a prototype, and prompt work normally includes revisions. The step is much smaller than ward use.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A purchase decision that rests on nurse prototypes gives them more weight than the event earned.", "assumptions": ["The hospital chooses the app from the prototypes alone"], "contradictsScenario": false, "standing": "wrong", "reason": "Comparison of prototypes before a purchase is a normal use of prototypes, and twelve nurses already built one each.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "goes further than", "decidedBy": "The limit of the evidence: prototypes with invented data in one day", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "Answers A, C and D all say that the nurses build a prototype, and the setup says that they did exactly that. Only B says 'daily use on the wards'. A careful reader without software knowledge finds the odd plan from the text.",
+      "recommendation": "Change one wrong answer to a use of a prototype that is not production, such as a demonstration to patients with invented data, so that B is not the only plan with a use."
+    }
+  ],
+  "verdict": "keep"
+}

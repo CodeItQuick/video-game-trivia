@@ -1,0 +1,100 @@
+{
+  "questionKey": "CU1z/e2sJRxU",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A complete ticket shop that a coding agent built from requirements.",
+      "inEvidence": "\"Generated projects\", scored with six agents, and generated backends.",
+      "standing": "match",
+      "explanation": "The shop is a generated project with a backend and a database, as in the two studies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One person goes through the basic steps of the shop in a ten-minute demo.",
+      "inEvidence": "Projects \"pass basic functionality\" while they fail in other areas.",
+      "standing": "match",
+      "explanation": "The demo is an example of a check of basic functionality. The study did not use a demo, but the contrast in the claim applies to it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A database connection that stays open is the fault that the demo is least likely to show.",
+      "inEvidence": "Failures in \"the data layer and resource management\", next to a pass in basic functionality.",
+      "standing": "match",
+      "explanation": "An open connection is a resource management fault. The claim says that such faults exist together with basic functions that work, so a check of these functions does not show them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Basic steps can look correct while resource management is wrong.",
+      "inEvidence": "Projects \"pass basic functionality and fail on [...] resource management\".",
+      "standing": "match",
+      "explanation": "The two statements go the same way. The three wrong answers are faults of basic functions that the demo uses.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No statement on how often agents leave connections open.",
+      "inEvidence": "Six agents in 2026, and one study of backend constraints.",
+      "standing": "match",
+      "explanation": "The limits are about the agents that were scored. They do not change which fault a short demo hides.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"least likely to show\"",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question ranks four faults by likelihood and makes no absolute statement.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"ProjDevBench with six agents in 2026, and the 2026 backend constraint study\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Which fault a demo hides, with no cause of the fault.",
+      "inEvidence": "Areas in which generated projects pass and fail.",
+      "severity": "none",
+      "explanation": "The question does not say what makes an agent produce the fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Four possible faults in one shop.",
+      "inEvidence": "Results across generated projects.",
+      "severity": "none",
+      "explanation": "The faults are possible cases. The question does not say that this shop has one of them.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"least likely to show\"",
+      "inEvidence": "Projects pass in one area and fail in others.",
+      "severity": "none",
+      "explanation": "The question keeps the result as a likelihood and is weaker than the words of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The agent did not fail a known task. The demo is still a plan.",
+      "inEvidence": "Data-layer defects are \"the leading root cause\" across the study.",
+      "severity": "none",
+      "explanation": "The question does not use the leading root cause to explain one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One unnamed coding agent and a shop before its launch.",
+      "inEvidence": "Six agents on benchmark projects.",
+      "severity": "none",
+      "explanation": "The answer depends on the type of fault and not on a property of one agent, so the unnamed agent adds no wrong belief.",
+      "suggestedFix": ""
+    }
+  ]
+}

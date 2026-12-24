@@ -1,0 +1,97 @@
+{
+  "questionKey": "eU7gZa612szK",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Researchers in a lab who write analysis scripts with an AI tool.",
+      "inEvidence": "527 accounts from a survey of researchers who write code.",
+      "standing": "match",
+      "explanation": "The people of the setup are the people of the survey.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "All check by running the scripts, and a half chosen by lot adds automated tests.",
+      "inEvidence": "People mostly check by running the output, automated tests are rare, and the strategies differ between people.",
+      "standing": "match",
+      "explanation": "The setup compares the same two strategies. The choice by lot is an added detail that makes the halves comparable, and it does not remove the reason to doubt confidence as a measure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How sure authors feel does not show 'how well they checked'.",
+      "inEvidence": "Confidence in the check tracks confidence in the tool and in oneself, 'not the strategy used'.",
+      "standing": "wider",
+      "explanation": "The finding relates confidence to the strategy, which is how people checked. The claim reports no measure of the quality of a check, such as the errors that it found, so 'how well' goes one step further.",
+      "suggestedFix": "Change the correct answer to 'How sure authors feel does not show how they checked'."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Equal confidence in both halves says nothing about the value of the tests.",
+      "inEvidence": "Confidence does not follow the strategy.",
+      "standing": "match",
+      "explanation": "If confidence does not follow the strategy, equal confidence with different strategies is what the finding leads a player to expect.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "An unnamed AI tool in one lab.",
+      "inEvidence": "A 2025 survey with tools of 2025 and models not named.",
+      "standing": "match",
+      "explanation": "The date and the missing model names do not change why the feeling of the authors is a poor measure here.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The conclusion of the manager has a 'weak point'.",
+      "inEvidence": "Moderate grade from survey accounts.",
+      "standing": "match",
+      "explanation": "The question attacks an inference and does not claim that the tests found faults.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "527 accounts from a 2025 survey of researchers who write code, with a 2025 grey literature review of skipped testing" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Confidence 'does not show' the quality of the check.",
+      "inEvidence": "Confidence 'tracks' other confidence and not the strategy, in a survey.",
+      "severity": "none",
+      "explanation": "'Does not show' is a statement about a missing association. The answer does not say what makes authors sure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The two halves of a lab are compared as groups.",
+      "inEvidence": "A pattern across 527 accounts.",
+      "severity": "none",
+      "explanation": "The answer names a problem with the measure and predicts nothing for one researcher.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The equal confidence is a given result of this one trial.",
+      "inEvidence": "Confidence does not track the strategy.",
+      "severity": "none",
+      "explanation": "The setup does not say that tests never change confidence, so no tendency becomes a rule.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed script is explained.",
+      "inEvidence": "Survey accounts and a literature review, not a benchmark.",
+      "severity": "none",
+      "explanation": "The question is about the logic of a conclusion and not about why a system failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'Authors' of AI-assisted scripts, in a lab of researchers.",
+      "inEvidence": "Researchers who write code with AI tools of 2025.",
+      "severity": "none",
+      "explanation": "In this setup, 'authors' are the researchers of the lab, so the answer stays with the surveyed group.",
+      "suggestedFix": ""
+    }
+  ]
+}

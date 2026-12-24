@@ -1,0 +1,32 @@
+{
+  "questionKey": "Yn6dekC2OVS4",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Four separate benchmarks made top AI models build complete applications from a specification. Can the models do this reliably, according to the results?",
+  "inferredObjective": "The player knows that a model that writes good snippets does not yet deliver a complete working application dependably.",
+  "givenInformation": ["There were four independent benchmarks in 2026.", "The models were frontier models.", "The task was to build whole working applications from specifications.", "The question is about reliability for whole apps."],
+  "explanationOnly": ["The count of four benchmarks", "The year 2026"],
+  "selectedAnswer": "D",
+  "selectedReason": "Frontier models succeed on some complete applications and fail on many others, so the result is neither near perfection nor constant failure.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Frontier models in 2026 still fail a large part of end-to-end application builds.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The four benchmarks agree with each other.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Frontier models score very high on small code tasks, so a colleague can expect the same for full applications.", "assumptions": ["Small-task scores carry over to whole applications."], "contradictsScenario": false, "standing": "wrong", "reason": "Whole applications join many parts, and one broken part breaks a workflow. Scores for them are far below scores for small tasks.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Demos show complete applications from one prompt, so the problem looks closed.", "assumptions": ["A demo represents the typical result."], "contradictsScenario": false, "standing": "wrong", "reason": "Benchmarks continue to measure this task because models fail it often. The answer also says almost the same as A.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Whole applications are hard, and a strict test suite can reject each one.", "assumptions": ["No model completes any application."], "contradictsScenario": false, "standing": "wrong", "reason": "Frontier models do complete some applications, so the word always is false.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Models complete a part of the applications and fail the rest, which is the meaning of unreliable.", "assumptions": ["The success rates are well below full marks."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the known gap between code snippets and complete applications.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "D",
+  "findings": [
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "'Near perfect' and 'Already solved' make the same claim, and 'Always fails' is an extreme that anyone with some knowledge rejects. At most one wrong answer is a real choice.", "recommendation": "Replace 'Already solved' and 'Always fails' with moderate claims, for example that reliability matches small coding tasks, or that only one type of app fails." },
+    { "part": "answers", "category": "guess-resistance", "severity": "major", "explanation": "Three answers are extremes ('perfect', 'solved', 'Always'). 'Still unreliable' is the only moderate one, so the form shows it without the question.", "recommendation": "Give all four answers the same strength of claim." }
+  ],
+  "verdict": "reword"
+}

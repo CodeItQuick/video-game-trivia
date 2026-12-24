@@ -1,0 +1,13 @@
+{
+  "questionKey": "6sbVWvXvJS3z",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to see that a comparison with one prompt does not show how a tool revises an app in later rounds. The player finds the limit of a comparison, so conceptual-understanding fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup says that each tool \"returns one app\" and that the team then \"tries the three apps and picks the tool\". Only \"To change an app after a person tries it\" names a step after that point, so a player can match the sequence of events without knowledge of the iterative loop.",
+      "suggestedFix": "Remove \"after a person tries it\" from the correct answer, so that its words do not repeat the last step of the setup, and make one wrong answer a skill that also seems absent from the trial."
+    }
+  ]
+}

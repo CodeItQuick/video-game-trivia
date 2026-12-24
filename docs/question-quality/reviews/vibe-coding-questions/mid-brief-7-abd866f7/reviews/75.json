@@ -1,0 +1,45 @@
+{
+  "questionKey": "TvwmoQznZqBu",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Analysts without SQL knowledge overlook wrong generated queries. The data team wants to teach them SQL. What is the best advice about that plan?",
+  "inferredObjective": "The player knows that an explanation of a query in plain, editable steps lets people without SQL find and correct errors, so the interface can change instead of the people.",
+  "givenInformation": [
+    "The analysts do not know SQL.",
+    "An AI tool writes the queries and shows only the SQL text.",
+    "The analysts miss many wrong queries.",
+    "The data team plans an SQL course so that the analysts can find the errors."
+  ],
+  "explanationOnly": [
+    "User studies of text-to-SQL tools with step-by-step explanations report better error detection."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The analysts miss errors because they see only a language that they do not read. Steps in plain language show the logic of the query, and an edit of a step corrects it without SQL.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "\"Plain steps\" means the steps of the query in everyday language.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The steps describe the SQL faithfully.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A wrong query often returns numbers that look normal.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A person who reads SQL can check the real query and does not depend on a translation of it.", "assumptions": ["No other view lets a person without SQL find an error."], "contradictsScenario": false, "standing": "wrong", "reason": "The claim \"only people who read SQL\" is false, because the logic of a query can be shown in plain language.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Analysts know their data and their question, so they can see a wrong filter or join when the step is in words.", "assumptions": ["The steps match the query."], "contradictsScenario": false, "standing": "defensible", "reason": "It removes the cause in the setup, which is that the tool shows only SQL text, and its reason is true.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Fewer wrong queries mean fewer errors to miss, with no work for the analysts.", "assumptions": ["No view helps the analysts."], "contradictsScenario": false, "standing": "wrong", "reason": "The setup tells about one view only, and the claim about each type of view is false. A stronger model still makes some errors.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Analysts know their numbers, so a strange total can warn them.", "assumptions": ["Wrong queries give clearly strange results."], "contradictsScenario": false, "standing": "wrong", "reason": "A wrong join or filter often gives a plausible number, and the table does not show which part of the query is wrong.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["editable plain steps"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"A view with editable plain steps\" does not say what the steps are. They can be steps of the query, or steps that the analyst follows, and \"plain\" does not say that they are in everyday language. I read it twice before the answer made sense.",
+      "recommendation": "Say that the view explains the query as steps in plain English that the analyst can edit."
+    }
+  ],
+  "verdict": "reword"
+}

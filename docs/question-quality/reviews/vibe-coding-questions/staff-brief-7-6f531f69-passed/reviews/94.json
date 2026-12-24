@@ -1,0 +1,35 @@
+{
+  "questionKey": "O9yH9cPzBdse",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A shop owner has two hours left for an app that you vibe code, and you already hold a page of wishes. How do you spread that time so that it matches the way vibe coding normally proceeds?",
+  "inferredObjective": "The player knows that requirements in vibe coding emerge through reactions to working versions, so feedback belongs in the build.",
+  "givenInformation": [
+    "You vibe code an app for a shop owner.",
+    "The owner already sent a full page of wishes.",
+    "The owner has two more hours for the project."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Vibe coding is a loop of prompt, look and adjust. Short talks about the newest version put the owner into that loop.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Vibe coding usually proceeds in short cycles in which the goal becomes clearer from each version.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The page of wishes is enough to start the first version.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The time of the owner is scarce, so the plan must need the fewest meetings.", "answer": "B", "removedByText": true, "resolvedBy": "The question sets the usual course of vibe coding as the criterion, and all answers use the same two hours." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The owner reacts to something real, and each correction arrives before more work depends on the mistake.", "assumptions": ["The build produces usable versions early."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the iterative course that the question names.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A complete specification gives the model better context and prevents wrong guesses.", "assumptions": ["The owner can state all needs before a version exists."], "contradictsScenario": true, "standing": "wrong", "reason": "The page is already full, and a complete specification before the first prompt is the course of plan-driven work.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The owner sees the whole app once and gives consistent feedback without interruptions.", "assumptions": ["Late changes are cheap."], "contradictsScenario": false, "standing": "wrong", "reason": "All corrections arrive when the features already build on each other, and no loop occurs before that.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Short talks per feature give focused details, and small topics suit small prompts.", "assumptions": ["Details are clear without a running version."], "contradictsScenario": false, "standing": "wrong", "reason": "The talks are short, but all of them occur before there is a version to react to.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

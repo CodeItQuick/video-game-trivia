@@ -1,0 +1,38 @@
+{
+  "questionKey": "cM8RNBQeoPF4",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Developers did much better than the model with the same requests on the same platform. Which proposed cause of most of the model's failures becomes less believable because of that?",
+  "inferredObjective": "The player can use a human baseline to separate a fault in the input from a fault in the model.",
+  "givenInformation": [
+    "The model builds apps from written requests of office staff.",
+    "The platform deploys each app automatically.",
+    "About 71 percent of the AI apps work.",
+    "Developers used the same requests and the same platform, and about 89 percent of their apps worked."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The requests are the same for both groups. If missing facts in the requests caused most of the 29 percent of failures, the developers would fail at a similar rate, but they fail at only 11 percent. The other three causes belong to the model and stay possible.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The developers worked from the same written requests and got no additional facts from the staff.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An app counts as working by the same standard in both groups.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The platform is the shared factor, so the result clears the platform and thus answer D.", "answer": "D", "removedByText": true, "resolvedBy": "Answer D is about what the model knows of the platform, and the developers' result says nothing about that." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The request is held constant. Most requests that the model failed on were enough for a developer, so gaps in the requests cannot explain most failures.", "assumptions": ["The developers had only the same requests"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only cause that both groups share, so it is the only one that the comparison tests.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Developers understood the requests, so the requests are understandable, and a misreading seems less natural.", "assumptions": ["A text that people understand is also understood by the model"], "contradictsScenario": true, "standing": "wrong", "reason": "The success of the developers makes a misreading by the model more credible, not less.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Developers also write errors and still reached 89 percent, so errors in code do not have to stop an app.", "assumptions": ["Both groups make errors at the same rate"], "contradictsScenario": true, "standing": "wrong", "reason": "The gap between the groups agrees with more code errors by the model.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Apps can work on this platform, as the developers show, so the platform is not the obstacle.", "assumptions": ["The answer is about the quality of the platform"], "contradictsScenario": true, "standing": "wrong", "reason": "The answer names a gap in the model's knowledge, which the developers' result leaves open or supports.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most of the failed AI apps", "decidedBy": "The failure rates of 29 and 11 percent on the same requests", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

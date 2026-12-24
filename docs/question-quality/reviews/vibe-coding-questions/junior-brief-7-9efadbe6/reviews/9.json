@@ -1,0 +1,98 @@
+{
+  "questionKey": "clWR9CeFUWmO",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A near-beginner made a small supply counter with an AI tool in about 13 hours. Which of four hospital projects can another near-beginner finish safely in two days in the same way?",
+  "inferredObjective": "The player can choose a project for a non-programmer with an AI tool: small, separate from other systems, and with low harm when it is wrong.",
+  "givenInformation": [
+    "A clinician with little coding experience built an app that counts medical supplies.",
+    "An AI tool wrote the code.",
+    "The app met eight requirements after about 13 hours.",
+    "The hospital wants a similar success.",
+    "One nurse with little coding experience has two days and the same tool."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "A list of wheelchairs and their repair state is close to a supply counter. It needs no patient data, no medical advice and no link to another system.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Two working days are about as long as the 13 hours of the first project.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Patient records need privacy and access controls that a beginner cannot verify in two days.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Wrong advice about medicines can hurt a patient.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The hospital wants the project with the most clinical value.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup asks for a similar success and gives a near-beginner two days."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "One small ward limits the number of users and records, and a nurse knows what the records must hold.",
+      "assumptions": [
+        "A small ward has light rules for patient data."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The size of the ward does not reduce the privacy and safety duties for patient records.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A chat page is quick to build, because a language model supplies the answers.",
+      "assumptions": [
+        "The answers of the model about medicines are always safe."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The page is easy, but one invented dose can cause harm, and the nurse cannot test all questions.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "It is an inventory with a status, almost the same shape as the app that succeeded, and an error costs little.",
+      "assumptions": [
+        "The tracker works without a link to other hospital systems."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It matches the earlier project in size, data and risk, and it fits the two days.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Nurses know shifts well, and a plan of shifts is mostly a table.",
+      "assumptions": [
+        "The payroll system is easy and safe to change."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Writes to payroll need access, integration work and careful tests, and a fault changes the pay of people.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

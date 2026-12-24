@@ -1,0 +1,63 @@
+{
+  "questionKey": "O72r9u9SOria",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners wrote prompts for code, and the prompts failed. The question asks which useful recovery step most of them did not do.",
+  "inferredObjective": "The player knows that people who get bad generated code tend to change the prompt and do not examine why the code failed.",
+  "givenInformation": ["The course was in 2026", "More than 900 CS1 students took part", "They used GPT-4o mini", "Their prompts failed"],
+  "explanationOnly": ["The year 2026", "The number of students", "The model name"],
+  "selectedAnswer": "A",
+  "selectedReason": "The other three answers are all ways to edit the prompt, which is the easy reaction. A trace of the failed test takes effort, so students tend to skip it.",
+  "confidence": 0.7,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The students could see the tests that failed.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A sentence that says what the students saw after a failure" },
+    { "text": "The study recorded that students edited their prompts and did not trace.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The observed behavior of the students after a failure" },
+    { "text": "Beginners prefer a new attempt to an analysis of the failure.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The students patched details of the prompt and did not go back to state the full goal.", "answer": "C", "removedByText": false, "resolvedBy": "A description of the edits that the students made" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A failed test shows the exact input where the code is wrong, and beginners seldom follow it through the code.", "assumptions": ["The tests were visible"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only step that examines the failure, and it is the one that beginners commonly avoid.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Some students give up or send the same prompt again.", "assumptions": ["Students did not change their words"], "contradictsScenario": false, "standing": "wrong", "reason": "A changed wording is the most common reaction to a failed prompt.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Students repair small parts and never restate what the program must do, so the misunderstanding stays.", "assumptions": ["The failures came from an unclear goal"], "contradictsScenario": false, "standing": "edge-case", "reason": "It is plausible when the goal was the problem, but the setup gives no cause of the failures.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Beginners write short prompts and do not see which facts are absent.", "assumptions": ["The prompts stayed short after the failure"], "contradictsScenario": false, "standing": "edge-case", "reason": "It describes first prompts well, but more detail is a usual reaction after a failure.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "mostly", "decidedBy": "The share of students or of attempts without the step", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["Tracing tests", "saw their prompts fail", "CS1"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup does not say what the students did after the failure or that they had tests. \"Restating intent\" and \"Adding detail\" are also steps that beginners skip, so the player guesses.",
+      "recommendation": "Say that the students saw the failed test and only edited the prompt."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"Which step did they mostly skip?\" asks what one group did. The player does not decide how to recover from a failed prompt.",
+      "recommendation": "Describe one failed test of generated code, and ask for the next step."
+    },
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Tracing tests\" has two meanings: to follow a failed test through the code by hand, or to link tests to requirements.",
+      "recommendation": "Write the action in full, such as to follow a failed test through the code."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"CS1\" is not a common term outside universities.",
+      "recommendation": "Write \"beginner programming students\"."
+    }
+  ],
+  "verdict": "replace"
+}

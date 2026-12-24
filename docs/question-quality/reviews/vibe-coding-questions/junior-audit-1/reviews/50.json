@@ -1,0 +1,43 @@
+{
+  "questionKey": "L/YaKqfem0+f",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In a hackathon where student teams used generative AI, the structure of the team affected success. What else about the team affected it?",
+  "inferredObjective": "The player knows that the way a team works together matters more for success with AI than the tools or the rewards.",
+  "givenInformation": [
+    "The hackathon took four weeks in 2025.",
+    "Student teams used generative AI.",
+    "Team structure decided which teams succeeded."
+  ],
+  "explanationOnly": [
+    "The length and the year of the hackathon."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The question asks for a team factor. Communication is the only answer that describes how a team works, and the others are resources or rewards.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "All teams had access to generative AI, so access did not separate them.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The factor is a property of the team.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Members who share prompts, decisions and results avoid duplicate and conflicting AI output.", "assumptions": ["The members divided the work."], "contradictsScenario": false, "standing": "defensible", "reason": "It is a property of the team, and it supports the structure that the setup names.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A team with a paid model can produce more than a team with a free one.", "assumptions": ["The teams had different levels of access."], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup presents teams that all work with generative AI and mentions no difference in access.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A larger prize can motivate a team.", "assumptions": ["The prize was different for each team."], "contradictsScenario": false, "standing": "wrong", "reason": "All teams compete for the same prize, so it cannot explain why one team succeeds.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A slow computer delays builds and tests.", "assumptions": ["The hardware was a limit for some teams."], "contradictsScenario": false, "standing": "wrong", "reason": "Generative AI runs mostly on remote servers, and laptop speed is not a team factor.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The question asks for a \"team factor\", but \"Prize money\" and \"Laptop speed\" are not properties of a team and read as fillers. Only \"AI access\" can attract a person with some knowledge.",
+      "recommendation": "Replace answers C and D with real properties of a team, such as the number of members or earlier experience with AI tools."
+    }
+  ],
+  "verdict": "reword"
+}

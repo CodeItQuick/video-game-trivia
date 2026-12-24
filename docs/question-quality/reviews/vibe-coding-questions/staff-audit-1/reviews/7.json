@@ -1,0 +1,123 @@
+{
+  "questionKey": "pdhcPId9uPhW",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Business users did not notice faults in code from an AI. Researchers changed the layout of the AI answers into steps. Did the users then find the faults?",
+  "inferredObjective": "The player recalls the result of one study. The implied lesson is that a clearer format does not give a person the skill to check code.",
+  "givenInformation": [
+    "Business users missed flaws in AI-generated code.",
+    "Researchers changed the format of the answers to a step-by-step form."
+  ],
+  "explanationOnly": [
+    "The year 2025."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A clearer format helps a reader to follow the logic, but it does not supply the missing technical knowledge. A partial gain is the most plausible result, and the other answers are stronger claims.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The study measured a gain that was above zero and below a complete fix.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The detection rate of the users before and after the change of format."
+    },
+    {
+      "text": "Users without technical skill cannot check code reliably from its format alone.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The researchers changed the format gradually, one step after another, and the content did not become a list of steps.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "The wording 'into numbered steps' in the setup."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The problem is a lack of technical knowledge. A new layout does not change that, so detection stays the same.",
+      "assumptions": [
+        "The users could not use the extra structure at all."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "A null result is common in such studies, but a step form normally helps at least on simple faults.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A neat explanation looks more trustworthy, so users relax and miss more faults.",
+      "assumptions": [
+        "The new format raised trust more than understanding."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Persuasive explanations can raise false trust, but nothing in the setup points to it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Steps let a user compare each part with the business rule, while faults inside the code remain hidden.",
+      "assumptions": [
+        "Some faults were visible at the level of the steps."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It fits both the help from structure and the limit from missing skill.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The old format hid the logic, and the steps made every fault visible.",
+      "assumptions": [
+        "The format was the only cause of the missed faults."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A change of layout does not give a business user the knowledge to find every fault.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [
+    "reformatted each answer step by step",
+    "fix their verification"
+  ],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The text gives no detection rate before or after the change. 'Had no effect' and 'Made it worse' are real outcomes of studies on explanations, so an expert who has not read this one must guess.",
+      "recommendation": "Give the rates in the setup, and ask what the team must add besides the new format."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'reformatted each answer step by step' can mean a gradual process or a layout in steps. 'each answer' also has no referent, because the setup mentions code and not answers.",
+      "recommendation": "Write that the researchers rewrote each AI response as a list of steps."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "'Helped only partly' is the one moderate answer, between 'Had no effect' and 'Fully fixed it'. The question 'Did the restructuring fix' also invites a 'yes, but'.",
+      "recommendation": "Make each answer name a specific effect with the same level of qualification."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for the outcome of one past study and gives the player no choice to make.",
+      "recommendation": "Ask who or what must check the code when business users cannot."
+    }
+  ],
+  "verdict": "replace"
+}

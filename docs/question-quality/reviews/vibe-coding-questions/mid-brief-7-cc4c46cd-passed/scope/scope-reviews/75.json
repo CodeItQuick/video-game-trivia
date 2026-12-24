@@ -1,0 +1,100 @@
+{
+  "questionKey": "SCtFKGMA6ErL",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Analysts who do not know SQL.",
+      "inEvidence": "Non-experts who judged generated database queries, with no significant gap by expertise.",
+      "standing": "match",
+      "explanation": "Analysts without SQL knowledge are non-experts for this task.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An AI tool writes the query, and the screen shows the SQL text and the result.",
+      "inEvidence": "The way in which a generated database query is shown was varied in text-to-SQL user studies.",
+      "standing": "match",
+      "explanation": "The scenario changes the display of a generated query, which is what the study changed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The addition addresses wrong queries that the analysts miss.",
+      "inEvidence": "How many errors non-experts catch, with accuracy from 48 to 85 percent.",
+      "standing": "match",
+      "explanation": "The missed errors in the setup are the measure of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Query steps in plain words, open to corrections, help the analysts.",
+      "inEvidence": "Interactive step-by-step explanations raised the accuracy, and a 2023 study had editable step explanations.",
+      "standing": "match",
+      "explanation": "\"Open to corrections\" fits \"interactive\" and \"editable\", and the effect is an improvement in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question does not say that the evidence comes from research prototypes.",
+      "inEvidence": "Research prototypes, with text-to-SQL models of 2024.",
+      "standing": "match",
+      "explanation": "The question asks which of four additions fits the problem. The prototype status does not make another option better, and no size of the effect is promised.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The addition \"addresses\" the errors.",
+      "inEvidence": "Moderate grade, with accuracy of 85 percent and not 100 percent.",
+      "standing": "match",
+      "explanation": "\"Addresses\" says that the addition works on the problem, and not that it removes all errors.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"SQLucid, a 2024 user study\", with accuracy that \"rose from 48 to 85 percent, against 56 and 67 percent for two earlier correction methods\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A change of the screen addresses the missed errors.",
+      "inEvidence": "The display \"decides how many errors non-experts catch\", from a comparison of methods.",
+      "severity": "none",
+      "explanation": "The claim compares displays in a user study and uses causal words, so the question can predict a help from the change.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One group of analysts gets a new part of the screen.",
+      "inEvidence": "Average accuracy of the participants.",
+      "severity": "none",
+      "explanation": "The question does not say that a specific analyst will find a specific error.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Which addition to the screen addresses the errors\".",
+      "inEvidence": "Higher accuracy, with some errors still missed.",
+      "severity": "none",
+      "explanation": "The words select a remedy that fits the problem, and they do not promise that each error is found.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The setup says that the analysts miss errors because the results look normal.",
+      "inEvidence": "The claim gives accuracy for each way of display.",
+      "severity": "none",
+      "explanation": "The reason for the missed errors is a given fact of the scenario. It is not derived from the measured difference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An AI tool for database queries, used by analysts at work.",
+      "inEvidence": "SQLucid and other research prototypes, in studies with small groups.",
+      "severity": "none",
+      "explanation": "The question asks about the same type of display for the same type of user, and it makes no claim about a named product or about all AI tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

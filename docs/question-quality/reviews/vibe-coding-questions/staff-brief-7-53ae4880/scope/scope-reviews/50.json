@@ -1,0 +1,100 @@
+{
+  "questionKey": "bBBY7hToJXOe",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A sports club website that an AI agent built from one request.",
+      "inEvidence": "Agents asked to build a website, tested with FullStack-Bench, and six app builder platforms in 2026.",
+      "standing": "match",
+      "explanation": "The club website is one case of a website that an agent was asked to build.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The request needs stored registrations. The pages look finished, with smooth animations, and nobody tested more than the look and the buttons.",
+      "inEvidence": "Agents tend to generate the frontend only, and fancy visual effects mask missing data processing and storage.",
+      "standing": "match",
+      "explanation": "The smooth animations and the reacting buttons are the visual effects that the claim describes, and the registrations need the data processing and storage that can be absent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Server and database code for the registrations is missing.",
+      "inEvidence": "Missing data processing and storage, measured with frontend, backend and database tests.",
+      "standing": "match",
+      "explanation": "Server and database code is the same thing that the backend and database tests examine.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A finished look does not show that the backend exists, so the backend gets the most time.",
+      "inEvidence": "The visual effects mask the missing parts.",
+      "standing": "match",
+      "explanation": "Both say that the frontend is present and the part behind it is the likely gap.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "An unnamed AI agent, with no year.",
+      "inEvidence": "Models of 2026, one benchmark and six app builder platforms.",
+      "standing": "match",
+      "explanation": "The limit to models of 2026 does not change the answer. A player who learns it checks the backend of a generated website, which is the case that was studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"For which possible problem do you reserve the most time\" asks for a priority under uncertainty.",
+      "inEvidence": "Moderate grade, with the words \"tend to\".",
+      "standing": "match",
+      "explanation": "The words \"possible problem\" keep the gap a risk and not a fact, which agrees with a tendency.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"FullStack-Bench with frontend, backend and database tests, 2026, and six app builder platforms in 2026\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause is stated. The question asks where to reserve time.",
+      "inEvidence": "A tendency of agents to generate the frontend only.",
+      "severity": "none",
+      "explanation": "The answer names a probable gap and gives no reason for it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The gap is a \"possible problem\" of this one website.",
+      "inEvidence": "A tendency across websites that agents built.",
+      "severity": "none",
+      "explanation": "The question uses the tendency to set a priority and does not say that this website has the gap.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The player reserves the most time for this problem.",
+      "inEvidence": "Agents \"tend to\" generate the frontend only.",
+      "severity": "none",
+      "explanation": "A time reserve is a response to a likely problem, not a statement that it always occurs.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure occurred yet, and the question asks about a possible one.",
+      "inEvidence": "Benchmark results across many website tasks.",
+      "severity": "none",
+      "explanation": "The question looks ahead at a risk and does not explain an observed failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An AI agent\" that built a small website.",
+      "inEvidence": "Several agents in a benchmark, and six app builder platforms.",
+      "severity": "none",
+      "explanation": "The evidence covers more than one tool, and the scenario is an ordinary website of the type that was tested.",
+      "suggestedFix": ""
+    }
+  ]
+}

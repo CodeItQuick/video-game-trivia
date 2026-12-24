@@ -1,0 +1,84 @@
+{
+  "questionKey": "cyjMqxQYcHnH",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Nonprogrammers approved flawed AI analyses. In a typical one, the plain summary showed four regions where they asked for five. The question asks which proposed cause of the approvals does not fit this case.",
+  "inferredObjective": "The player can use one piece of evidence to reject a cause: a flaw that is visible in plain text needs no programming skill to find.",
+  "givenInformation": [
+    "The tool gives code and a plain summary.",
+    "The approvers cannot program.",
+    "A warning says that the tool often errs.",
+    "The staff approved most analyses with serious flaws.",
+    "In a typical case they requested five regions and the summary listed four."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "The missing region is visible in the plain summary. A person needs only the request and the summary to see it, so a lack of programming knowledge does not explain this approval.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The missing region is the serious flaw of the typical case.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The approvers knew that the request had five regions.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks which explanation the case supports.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The words \"speak against\" in the question."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A warning was present, so people who read it have a reason not to trust the tool.",
+      "assumptions": ["A warning removes trust."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The approval of a visible flaw in spite of the warning agrees with too much trust. The case does not count against it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Four regions in place of five is a difference that any sales person can count in plain text.",
+      "assumptions": ["The staff can read the summary without the code."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The explanation needs a flaw that only a programmer can see, and the case shows a flaw outside the code.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The list of regions is part of the summary, so a person who looked at the results had a chance to see the gap.",
+      "assumptions": ["A look at the final numbers shows the number of regions."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A person who reads only the totals easily misses an absent region, so the case fits this explanation.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The comparison is so simple that nobody needs an instruction for it.",
+      "assumptions": ["People compare a result with a request without a prompt."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A mismatch between request and summary is exactly what a missing instruction to compare them leaves unseen.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

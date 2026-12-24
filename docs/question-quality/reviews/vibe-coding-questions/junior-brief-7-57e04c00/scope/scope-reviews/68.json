@@ -1,0 +1,97 @@
+{
+  "questionKey": "zwC6D9dOg+jP",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Four learners with a coding assistant.",
+      "inEvidence": "Senior students, eighth graders and novices with AI coding assistants.",
+      "standing": "match",
+      "explanation": "'Learners' is the studied group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The learners planned first, saw a wrong total, and now write the next message.",
+      "inEvidence": "Students planned before prompting and 'worked in a reflective cycle'.",
+      "standing": "match",
+      "explanation": "The message after a wrong result is one step in such a cycle of plan, result and revision.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether a message shows reflection on the learner's own work.",
+      "inEvidence": "Reflective work, against reactive use of the assistant 'for answers'.",
+      "standing": "match",
+      "explanation": "The correct message finds the fault in the learner's own plan. The others ask the assistant for the answer. The claim gives no definition of reflection, but this contrast is enough to separate the messages.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A learner who corrects the own plan reflects, and one who asks for a repair does not.",
+      "inEvidence": "High-resilience students reflected, and struggling students asked for answers.",
+      "standing": "match",
+      "explanation": "The question puts the two behaviors on the same sides as the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No limit is named.",
+      "inEvidence": "Small student samples, models mostly not named, and reflection rare in a log study.",
+      "standing": "match",
+      "explanation": "The limits concern how often reflection occurs and for whom it was measured. They do not change which message shows it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Shows this reflection best'.",
+      "inEvidence": "Moderate grade for the link between reflection and success.",
+      "standing": "match",
+      "explanation": "The question compares four messages and promises no later success.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "21 observed novices and a 2025 log study of 2,376 ChatGPT interactions from 120 students. The claim compares groups of students and names no assigned condition" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A message shows reflection.",
+      "inEvidence": "Planning and reflection mark the students who succeed.",
+      "severity": "none",
+      "explanation": "The question does not say that reflection produces success or a correct program.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The messages of four learners.",
+      "inEvidence": "Differences between groups of students.",
+      "severity": "none",
+      "explanation": "The question judges the content of a message and predicts nothing about a learner.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The best example among four.",
+      "inEvidence": "Significantly more planning in one group.",
+      "severity": "none",
+      "explanation": "No frequency is stated, so none is too high.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The learner says that the plan forgot the delivery cost.",
+      "inEvidence": "No benchmark result is involved.",
+      "severity": "none",
+      "explanation": "The fault in the program is part of the example and is not derived from the research.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Learners and an unnamed coding assistant.",
+      "inEvidence": "Students and several assistants.",
+      "severity": "none",
+      "explanation": "The setup keeps to learners and a mentor and does not speak of professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

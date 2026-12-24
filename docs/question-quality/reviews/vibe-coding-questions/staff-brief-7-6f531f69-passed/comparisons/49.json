@@ -1,0 +1,13 @@
+{
+  "questionKey": "L8T4IS1/6nEW",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that a rare trace in a chat log does not prove that students skip checks. The text asks for the information that the log lacks, which tests the same limit. The player judges what shown data supports, so evidence-interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The conclusion is that students \"use the replies without a check\", and \"What the students did with the replies outside ChatGPT\" is the only answer about the use of a reply. A player can match the two phrases and does not need to think about what a log records.",
+      "suggestedFix": "Replace the answer about grades with one that is about checks but stays inside the log, such as which replies the students asked ChatGPT to correct."
+    }
+  ]
+}

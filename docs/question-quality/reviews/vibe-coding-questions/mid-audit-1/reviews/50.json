@@ -1,0 +1,100 @@
+{
+  "questionKey": "cUqRqWySTg0O",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Programmers who use a screen reader worked with AI code assistants. Which obstacle did the assistants add for them?",
+  "inferredObjective": "The player understands that a stream of AI suggestions is a burden for a person who hears the interface one item at a time.",
+  "givenInformation": [
+    "The programmers use screen readers",
+    "They used GitHub Copilot and other AI code assistants",
+    "The assistant brought a new barrier"
+  ],
+  "explanationOnly": [
+    "The year 2025",
+    "The product name GitHub Copilot"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A screen reader speaks content in sequence, so frequent suggestions interrupt the user and are hard to skim. The other options do not relate to screen reader use.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "A screen reader presents output in sequence, so extra output costs time and attention.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The barrier is specific to the way these programmers work.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Assistants perform better in popular languages, so a user can feel pushed to a smaller set.",
+      "assumptions": ["The programmers use rare languages"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "An assistant takes no language away, and the effect has no link to a screen reader.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Inline completions and chat text arrive while the user types. A sighted user ignores them at a glance, but a listener must hear or dismiss them.",
+      "assumptions": ["The editor announces the suggestions"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only barrier that the combination of assistant and screen reader produces.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "An editor, an extension and a screen reader together need memory, and the computer becomes slow.",
+      "assumptions": ["The computer has few resources"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The assistants run mostly in the cloud, and an assistant does not make hardware weaker.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A paid subscription is an additional cost on top of an expensive screen reader license.",
+      "assumptions": ["The users pay for the assistant themselves"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The price is equal for all programmers, so it is not a barrier of this group's interaction with the tool.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["Screen reader programmers"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Fewer languages' and 'Weaker hardware' are not things that an assistant can bring. Only 'Higher pricing' has any appeal, so fewer than two wrong answers are plausible.",
+      "recommendation": "Use other interaction barriers as wrong answers, such as lost keyboard shortcuts or unlabeled buttons, after a check that the studies do not report them as the main barrier."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'Screen reader programmers' reads first as people who write screen readers. The reader must go back to find that they are programmers who use one.",
+      "recommendation": "Write 'Programmers who use screen readers'."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'the assistant' is singular, but the setup names 'GitHub Copilot and other AI code assistants'.",
+      "recommendation": "Write 'the assistants'."
+    }
+  ],
+  "verdict": "reword"
+}

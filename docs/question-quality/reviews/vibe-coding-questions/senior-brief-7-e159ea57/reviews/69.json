@@ -1,0 +1,49 @@
+{
+  "questionKey": "PFll3osvzgY5",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In 2025, an average agent built a shop that runs but fails most functional tests. Does the best agent, with the same description and one run, pass most of them, and why?",
+  "inferredObjective": "The player knows that in 2025 even the best agents failed most functional tests when they built a whole website in one run, so a change of agent does not solve the problem.",
+  "givenInformation": [
+    "The year is 2025",
+    "A mid-ranked agent built a shop from scratch in one run",
+    "The site starts but fails most functional tests",
+    "The leading agent gets the same description and also has one run",
+    "The same tests run on both sites"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Benchmarks of 2025 for whole websites from scratch showed low functional pass rates, also for the top agents. A site that starts is not a site that works.",
+  "confidence": 0.82,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The leading agent of that time passed fewer than half of the functional tests on whole websites", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The test is early in 2025 and not after the strong model releases late in the year", "kind": "missing", "changesAnswer": true, "resolvedBy": "The month, or the pass rate of the leading agent on a named kind of benchmark" },
+    { "text": "The shop and its tests are demanding, with functions such as cart, checkout and accounts", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement of what the functional tests cover" }
+  ],
+  "otherReadings": [
+    { "reading": "It is late 2025, and the shop is small, so the leading agent tests and repairs its own work with success", "answer": "B", "removedByText": false, "resolvedBy": "The setup must give the part of the year or the size of the shop" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A whole site needs many functions that work together, and one run without feedback from the user left most of them faulty in 2025.", "assumptions": ["The tests cover a realistic set of functions"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the known results for this kind of task in the largest part of the year.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Leading agents start the app, read the errors and fix them in the same run, so the result is much better than that of a mid-ranked agent.", "assumptions": ["The agent finds functional faults and not only crashes", "The model is a late 2025 one or the shop is small"], "contradictsScenario": false, "standing": "edge-case", "reason": "Self-correction existed, but it mostly removed start-up errors. It gives a majority of passes only for a simple shop or a late model.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Prompts are tuned to a tool, so a description for one agent can suit another less.", "assumptions": ["The description depends on the first agent"], "contradictsScenario": false, "standing": "wrong", "reason": "A description of a shop is plain requirements text, and the change of agent does not cause most of the failures.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Shops are common in the training data, so the agent knows the usual functions.", "assumptions": ["A familiar type of site is enough for correct functions"], "contradictsScenario": true, "standing": "wrong", "reason": "The same shop type did not help the first agent, and familiarity does not give working details.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "leading", "decidedBy": "The rank of the agent in some comparison of agents", "isStated": false, "changesAnswer": false, "resolvedBy": "" },
+    { "word": "most", "decidedBy": "More than half of the functional tests", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["mid-ranked"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"It is 2025\" covers a year in which the leading agents improved much, and the setup does not say what the \"functional tests\" cover. For a simple shop late in 2025, a player with experience can expect that most tests pass (answer B). Early in 2025, or for a full shop, answer A is correct.",
+      "recommendation": "Write \"It is early 2025\", and name the scope of the tests, for example cart, checkout and accounts."
+    }
+  ],
+  "verdict": "reword"
+}

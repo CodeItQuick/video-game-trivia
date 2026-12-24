@@ -1,0 +1,84 @@
+{
+  "questionKey": "9fGUeW029N7i",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A domain expert who hardly codes has one day, an AI coding tool, a narrow plotting task and known correct results. What outcome is realistic?",
+  "inferredObjective": "The player can judge what a non-programmer can build with an AI tool when the scope is narrow and the output can be checked.",
+  "givenInformation": [
+    "The biologist has little coding experience.",
+    "The tool reads one file type and draws the same three plots.",
+    "The biologist knows the correct plots for some old files.",
+    "A current AI coding tool and one free day are available."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The task is narrow and common, current tools produce such scripts quickly, and the old files let the biologist check the plots without reading the code.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Current AI coding tools produce code for file parsing and plots that runs, and repair their own errors.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The lab file format is readable with common libraries.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "One input format, three fixed plots and known results make a small task that the user can steer and verify in a day.",
+      "assumptions": [
+        "The tool can read the file format."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Each fact of the setup lowers the difficulty, and the claim stays within one file type.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A person who cannot read code cannot repair it, so a developer must finish the work.",
+      "assumptions": [
+        "The generated code does not run, and the tool cannot repair it."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Current tools write short plotting scripts that run, and they fix errors that the user pastes back.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "AI tools make an attractive interface fast, while correct data handling takes longer.",
+      "assumptions": [
+        "The parsing of the file defeats the tool for a full day."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The plots are the core of a small task, and the known plots let the biologist find and correct wrong ones.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "If the tool works for one lab, the same file type in other labs works too.",
+      "assumptions": [
+        "Other labs have the same files, computers and needs."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A reliable product needs tests on other files, support and error handling, which one day and some old files do not cover.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

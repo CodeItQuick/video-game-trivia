@@ -1,0 +1,100 @@
+{
+  "questionKey": "tcI6GEFP0f6S",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "\"You\", a person who can find a wrong comparison in a script of 300 lines and use a code editor.",
+      "inEvidence": "355 introductory students, and a framework analysis of vibe coding skills.",
+      "standing": "wider",
+      "explanation": "The interaction data come from beginners in a course. The question gives the lesson to any builder at work.",
+      "suggestedFix": "Say in the setup that the builder is a beginner in a programming course."
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An almost correct script has one wrong operator in one known line.",
+      "inEvidence": "\"Short last-mile repairs, often a single line\".",
+      "standing": "match",
+      "explanation": "The repair of one comparison is a clear example of a last-mile repair of a single line.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The risk that a correction breaks another part of the script.",
+      "inEvidence": "How often and when builders change from prompts to manual edits, and how long those edits are.",
+      "standing": "different",
+      "explanation": "The claim describes what builders do. It measures no breakage after a manual edit or after a prompt. The missing fact is a comparison of new faults after each way of repair.",
+      "suggestedFix": "Ask which kind of manual edit builders make most in generated code, with the short repair of one line as the answer, or cite a claim about faults after regeneration."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A manual edit causes fewer new faults than a request to the tool.",
+      "inEvidence": "Harder tasks go together with more manual edits.",
+      "standing": "different",
+      "explanation": "The claim runs from the difficulty of a task to the choice of a manual edit. The question runs from the manual edit to a safer result, and the claim gives no such effect.",
+      "suggestedFix": "Ask about the choice that builders make, and not about the effect of that choice."
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup limits the case to a tool that generates the whole script again for each request.",
+      "inEvidence": "Student interactions of 2025, and an analysis that calls the decision to edit by hand a core skill.",
+      "standing": "match",
+      "explanation": "The setup restricts the advice to a small known repair, so a player does not learn to avoid prompts in general.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"The least likely to break another part\".",
+      "inEvidence": "Grade moderate.",
+      "standing": "match",
+      "explanation": "The question uses a relative likelihood and gives no guarantee. The absent measure of breakage is recorded under the outcome.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"13,305 interactions from 355 introductory students in 2025, and a 2025 framework analysis\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The choice of the repair changes the risk of new faults.",
+      "inEvidence": "A description of behavior in logged interactions.",
+      "severity": "none",
+      "explanation": "The claim contains no association between manual edits and faults that the question could turn into a cause. The setup gives its own reason, the full regeneration. The gap belongs to the outcome and the direction.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One script and one repair.",
+      "inEvidence": "Patterns across 355 students.",
+      "severity": "none",
+      "explanation": "\"Least likely\" does not make the result certain for this script.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"The least likely to break\".",
+      "inEvidence": "\"Most of those edits\" and \"often a single line\".",
+      "severity": "none",
+      "explanation": "The question does not say that the manual edit is always safe.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The setup gives the cause of the wrong totals, which is one operator.",
+      "inEvidence": "Interaction data, with no comparison of systems.",
+      "severity": "none",
+      "explanation": "The fault is explained by the code in the setup and not by a corpus difference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A lesson about manual repair for any person who builds with an AI tool.",
+      "inEvidence": "Introductory students, plus a framework analysis that names the same decision as a core skill.",
+      "severity": "minor",
+      "explanation": "The data of students are applied to a wider group. The advice for a repair of one known line is the same for a player who knows the exact group.",
+      "suggestedFix": "Make the builder in the setup a beginner."
+    }
+  ]
+}

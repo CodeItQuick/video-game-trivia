@@ -1,0 +1,7 @@
+{
+  "questionKey": "TFo2+2qSgdTv",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to see that first messages are the wrong sample for repairs and to prefer a count over complete sessions. The player picks the comparison that tests a conclusion from shown data, which is evidence-interpretation. The choice uses the knowledge that repair requests follow generated code later in a chat, and the written required knowledge asks for that.",
+  "flags": []
+}

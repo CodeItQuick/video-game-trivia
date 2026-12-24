@@ -1,0 +1,13 @@
+{
+  "questionKey": "OvQu83dbQ+Pg",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate decisions that the code keeps from ideas that only the old chat holds. The player finds what a repository does not carry into a new session, so conceptual understanding fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says that the repository holds \"the current code and the tests, and no notes\" and that the agent can read it. Only the design that was \"discussed and dropped\" is not in current code, so the words of the answer show it.",
+      "suggestedFix": "Replace \"discussed and dropped\" with an item whose absence from the code is less visible, such as the reason for a choice that the code does show."
+    }
+  ]
+}

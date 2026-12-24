@@ -1,0 +1,13 @@
+{
+  "questionKey": "dxSQrXEE15TQ",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for a direct measure of code comprehension in place of indirect signs. The reviewer lists approvals, defect counts and self-ratings, which are the signs that the written objective means. The four answers are actions that test a statement at work, so practical-application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The claim is that the beginners \"understand the code\", and only one answer lets them \"write what each function does\" and then checks it, so everyday reasoning about a test of understanding gives the answer.",
+      "suggestedFix": "Replace the weakest wrong answer, the count of later faults, with a more direct test that trust in the AI can also pass, such as whether the beginners agree with the AI's own description of each function."
+    }
+  ]
+}

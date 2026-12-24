@@ -1,0 +1,100 @@
+{
+  "questionKey": "dbvsFAyC+uds",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Screens of a new Android app that an AI model generates with Jetpack Compose or with XML layouts.",
+      "inEvidence": "'Generated native Android screens', with Jetpack Compose compared to 'other layout methods'.",
+      "standing": "match",
+      "explanation": "The artifacts are the same. The claim does not name XML layouts, but the setup presents them as the other layout method for Android, so they fall under its words.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The first generated version counts, before any correction, and the team knows both methods equally well.",
+      "inEvidence": "Accessibility faults in screens that ChatGPT, Sabiá and GitHub Copilot generated.",
+      "standing": "match",
+      "explanation": "The setup restricts the choice to the generated output, which is what the studies examined. The equal skill of the team removes a factor that the claim does not cover.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How accessible the generated screens are.",
+      "inEvidence": "'702 issues in four studies', with Compose screens 'more accessible'.",
+      "standing": "match",
+      "explanation": "Accessibility is the only criterion in the setup and it is the measure of the studies. The question makes no statement about speed or code quality.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Compose gives the more accessible screens.",
+      "inEvidence": "'Jetpack Compose screens were more accessible than screens built with other layout methods'.",
+      "standing": "match",
+      "explanation": "The advantage is on the same side. The answers that call the methods equal contradict the words 'the layout toolkit matters'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The choice covers all screens of the app and does not mention that Compose screens also have faults.",
+      "inEvidence": "Seven mobile UI types, three tools, and faults in generated screens in general. Explicit requests for accessibility often added problems.",
+      "standing": "match",
+      "explanation": "The words 'more accessible' and 'before any correction' do not suggest screens without faults. The limit about prompts gives no support to the wrong answer that the prompt decides the result for both methods.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "A choice between two methods, with the reason 'models generate more accessible screens with it'.",
+      "inEvidence": "Moderate grade, one paper with four studies.",
+      "standing": "match",
+      "explanation": "The claim gives the comparison without a reservation, and a choice between two options needs only the better evidence. The reason is a comparison and not a promise for each screen.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "unknown",
+    "basis": "'One 2026 paper with four studies of seven mobile UI types, with ChatGPT, Sabiá and GitHub Copilot'. The words do not say if the researchers assigned the layout method or how they compared the screens."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The choice of Compose leads to more accessible generated screens.",
+      "inEvidence": "'The layout toolkit matters', and Compose screens were more accessible.",
+      "severity": "none",
+      "explanation": "The claim itself gives the toolkit as a factor that matters. The 'because' in the answer gives the reason for the choice and repeats the measured comparison.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A choice for one app.",
+      "inEvidence": "A comparison across many screens and 702 issues.",
+      "severity": "none",
+      "explanation": "The answer applies the group result as a basis for a decision and does not say that each screen of this app will be better.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Models generate more accessible screens with Compose.",
+      "inEvidence": "Compose screens were more accessible across four studies.",
+      "severity": "none",
+      "explanation": "The answer states a general tendency and has no word such as 'always'.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No fault of a system is explained.",
+      "inEvidence": "Issues counted across generated screens.",
+      "severity": "none",
+      "explanation": "The app does not exist yet, so there is no failure that the question traces to the toolkit.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'Models generate more accessible screens with it' speaks of models in general, and the setup names no model.",
+      "inEvidence": "Three tools in one paper: ChatGPT, Sabiá and GitHub Copilot.",
+      "severity": "minor",
+      "explanation": "The present tense extends the result of three tools to all models. A player who knows the exact result still picks Compose when accessibility is the only criterion, so the decision does not change.",
+      "suggestedFix": "Change the correct answer to 'Jetpack Compose, because tested models generated more accessible screens with it'"
+    }
+  ]
+}

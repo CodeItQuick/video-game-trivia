@@ -1,0 +1,102 @@
+{
+  "questionKey": "PV7JC5oWC71P",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A builder releases or delays only on the word of an AI testing agent. Will this lead to needless delays, to releases with bugs, to both, or to neither?",
+  "inferredObjective": "The player knows that an AI testing agent gives false alarms and also misses bugs, so its report alone cannot decide a release.",
+  "givenInformation": [
+    "The builder changes a generated web app each week.",
+    "An AI testing agent uses the app like a visitor.",
+    "A reported bug delays the release, and no report leads to a release.",
+    "The rule can delay a version that works or release a version with a bug."
+  ],
+  "explanationOnly": [
+    "The measured rates of false alarms and missed bugs for such agents.",
+    "The names of the two errors: false positive and false negative."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "An agent that acts as a visitor can misread a correct page as broken, and it can also fail to reach or notice a real bug. Each of the two errors leads directly to one of the two mistakes.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "AI testing agents make both kinds of error often enough to matter over weekly releases.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The builder does not check the reports in another way.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A good agent that uses the app as a visitor sees what visitors see, so its report is a fair base for the decision.",
+      "assumptions": [
+        "The agent is almost free of errors."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Current agents are not that reliable, and the setup says that the rule can make these mistakes.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Agents often get lost in an interface and blame the app, so false alarms are the visible problem.",
+      "assumptions": [
+        "The agent finds each real bug."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "No visitor-style test covers all paths, so missed bugs also occur.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A report comes from something that the agent saw, so reports are reliable, and only silence is unsafe.",
+      "assumptions": [
+        "Each reported bug is real."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "An agent can misunderstand the intended behavior or fail at its own action, and then it reports a bug that does not exist.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The agent errs in both directions, and the rule passes each error on to the release decision.",
+      "assumptions": [
+        "The agent has a real rate of false alarms and of missed bugs."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the known behavior of such agents and with the rule in the setup.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The sentence \"This rule can make two mistakes: delay a version that works, or release a version with a bug\" almost states the marked answer. A reader with no knowledge of testing agents can pick \"Both\" from it.",
+      "recommendation": "Remove that sentence, because the answers already describe the two mistakes."
+    },
+    {
+      "part": "question",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "\"Which mistake\" asks for one mistake, but two of the answers are \"Neither\" and \"Both\".",
+      "recommendation": "Ask \"Which of these mistakes\" so that the grammar permits none, one or both."
+    }
+  ],
+  "verdict": "keep"
+}

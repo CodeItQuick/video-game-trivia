@@ -1,0 +1,38 @@
+{
+  "questionKey": "YyO+/UwGi3aB",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People make calculators from prompts in the usual manner. If a warning about an outdated tax rate has one location, which location will they see?",
+  "inferredObjective": "The player knows that people who build by prompt look at the running result and rarely at code, diffs or test output, and places feedback there.",
+  "givenInformation": [
+    "The builders make cost calculators from prompts.",
+    "They work as most prompt builders do.",
+    "A program detects an old tax rate.",
+    "The warning can appear in one place only."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Typical prompt builders judge the app from its running page. They mostly accept code without a review, so a warning in the code, the changes or a test report stays unseen.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Most people who build from prompts check the output and not the code.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The builder opens the finished page to try it.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks where a developer can repair the rate fastest.", "answer": "B", "removedByText": true, "resolvedBy": "The question asks where a typical builder notices the warning." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The total is the thing that the builder made the calculator for, so eyes go there.", "assumptions": ["Builders test through the page"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the one place that this group looks at in each round of work.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Editors show warnings beside the line, and the cause is exactly there.", "assumptions": ["The builder opens and reads the code"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that they work like most prompt builders, who seldom read the code.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The tool shows the changes after each prompt, so the builder passes this list often.", "assumptions": ["The builder reads the changes before acceptance"], "contradictsScenario": false, "standing": "edge-case", "reason": "Some careful builders read the changes, but the typical one accepts them unread.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A test report is the normal home of an automatic check.", "assumptions": ["The builder has automated tests and reads the report"], "contradictsScenario": false, "standing": "wrong", "reason": "Typical prompt builders have few automated tests or none.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "Where a typical prompt builder looks during the work", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

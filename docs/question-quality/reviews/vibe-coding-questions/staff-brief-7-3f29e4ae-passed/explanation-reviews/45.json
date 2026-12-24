@@ -1,0 +1,15 @@
+{
+  "explanationKey": "fk/LCvmX+ZDA",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Functional tests miss this growth, and the rule leaves human-written services without the check\" states the gap of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The rule, the shared growth, the month without a restart and the additional functional tests are all displayed. The 48 to 50 hours belong to the cited studies.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why the rule has a gap: the fault occurs with both authors, and the only check that shows it applies to one of them.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Against the idea that only generated code hides the fault, it says that the same patterns occur \"in services that people wrote\" and that the lesson is \"not about the author\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The results are attributed to the 2025 and 2026 studies and keep the word \"most\". \"So the lesson is about the test\" marks the start of the conclusion.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"Two studies from one group, in 2025 and 2026\" gives the narrow source, and the result for human-written services is included. The platform names change nothing for the rule.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to apply a long load test by the type of fault, and not only to generated services.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup states the growth in both services, the scope of the rule and the month between restarts.", "suggestedFix": "" }
+  ]
+}

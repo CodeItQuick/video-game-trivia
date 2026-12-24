@@ -1,0 +1,13 @@
+{
+  "questionKey": "9uIsFtQ9kRmk",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that contrast and size faults come from the design and stay in the website although the code is good. The reviewer explains the mechanism, and the author asks for its result. The player says what the first check will find, so prediction fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup says \"Nobody checked them\" and \"They must keep each color and each size\", and the marked answer names \"Weak contrast or small buttons\". Color leads to contrast and size leads to small buttons, so the setup points at the answer. The words \"can contain them\" are also the most careful reason.",
+      "suggestedFix": "Say that the developers must not change the design, without the words \"each color and each size\", so that the player must know which faults belong to a design."
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "Im5BczkbKIZO",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A web shop owner who builds from prompts.",
+      "inEvidence": "Vibe coders in 101 practitioner sources, students on Replit and hackathon participants.",
+      "standing": "match",
+      "explanation": "An owner who builds from prompts is an example of the vibe coders in the practitioner sources.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The owner \"does not read the code and lets the AI do the checks\".",
+      "inEvidence": "\"Checks are delegated back to the AI, and builders rarely analyze or edit the code\".",
+      "standing": "match",
+      "explanation": "The setup repeats the two habits that the claim describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A correct AI comparison with the request leaves a behavior that the request did not define, such as a delivery fee that counts toward the limit.",
+      "inEvidence": "How vibe coders verify: they run the app, skip quality assurance or delegate checks.",
+      "standing": "different",
+      "explanation": "The claim measured verification habits. It does not report which faults remain after a delegated check, or that an AI check against the request misses gaps in the request. The correct answer needs that missing fact.",
+      "suggestedFix": "Link a claim about faults that come from an incomplete request and that a check against the request does not find, or ask which verification step the owner skipped."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A delegated check can leave an unwanted behavior in the shop.",
+      "inEvidence": "Builders delegate checks and often skip quality assurance.",
+      "standing": "match",
+      "explanation": "The question does not reverse the finding. The absent link to remaining faults is a gap in the outcome, not in the direction.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No model or tool is named.",
+      "inEvidence": "\"Models not named\", and the sources are grey literature, students and a hackathon.",
+      "standing": "match",
+      "explanation": "The setup gives the habit as a fact of one owner, so the limits of the sources do not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Which behavior the shop \"can\" still have.",
+      "inEvidence": "Moderate grade, \"mostly\", \"often\" and \"rarely\".",
+      "standing": "match",
+      "explanation": "The word \"can\" states a possibility and gives no rate.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"grey literature review of 101 practitioner sources\", \"think-aloud study with students\" and \"hackathon observing limited engagement\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A behavior can remain after the check.",
+      "inEvidence": "Observed verification habits.",
+      "severity": "none",
+      "explanation": "The question does not say that the delegated check produces the behavior, only that the behavior can still be there.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One owner delegates the checks.",
+      "inEvidence": "Many vibe coders do this.",
+      "severity": "none",
+      "explanation": "The habit is a given fact of the scenario and not a conclusion from the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Can the shop still have\".",
+      "inEvidence": "Frequencies of habits, without a rate of remaining faults.",
+      "severity": "none",
+      "explanation": "The question states a possibility and no certain result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "A possible gap in one discount rule.",
+      "inEvidence": "No benchmark or corpus difference between systems.",
+      "severity": "none",
+      "explanation": "The question does not explain a failure of a system with a measured difference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A shop owner with an unnamed AI.",
+      "inEvidence": "Practitioner sources, students and a hackathon.",
+      "severity": "none",
+      "explanation": "The practitioner sources cover builders outside a course, and the question makes no statement about all owners or tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

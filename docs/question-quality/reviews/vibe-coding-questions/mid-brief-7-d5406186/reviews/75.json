@@ -1,0 +1,42 @@
+{
+  "questionKey": "yEhiMwXrse2l",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People without SQL knowledge overlook wrong generated queries because they see only SQL. The data team wants to teach them SQL. What do you advise?",
+  "inferredObjective": "The player knows that an explanation in plain, editable steps lets people check generated queries without knowledge of the query language.",
+  "givenInformation": [
+    "The analysts do not know SQL",
+    "The tool shows only the SQL text",
+    "The analysts miss many wrong queries",
+    "The data team plans an SQL course to fix this"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "The analysts know the business question but not the notation. Steps in everyday language put the logic of the query in a form that they can compare with their intent and correct.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The analysts understand the data and the business question.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The steps describe what the query really does.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Analysts work with numbers each day, so a result table is familiar and can show an absurd value.", "assumptions": ["A wrong query gives numbers that look wrong"], "contradictsScenario": false, "standing": "wrong", "reason": "A wrong join or filter often gives believable numbers, so the stated reason is false.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Plain steps show each filter and join as a statement that the analyst can judge, and an edit corrects the query.", "assumptions": ["The steps match the query"], "contradictsScenario": false, "standing": "defensible", "reason": "It removes the barrier that the setup names, which is a view with only SQL text.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Fewer wrong queries mean fewer errors to miss, whatever the analysts know.", "assumptions": ["No other view helps the analysts"], "contradictsScenario": false, "standing": "wrong", "reason": "The reason claims that no view helps, and a view in everyday language does help. A stronger model also still makes errors.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A person who reads SQL can examine the query itself and does not depend on a translation.", "assumptions": ["A plain explanation cannot show the errors"], "contradictsScenario": false, "standing": "wrong", "reason": "The claim \"only people who read SQL\" is false, and a course is slow compared with a change of the view.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The three other answers rest on sweeping reasons: \"wrong numbers are easy to see\", \"miss errors in any view\" and \"only people who read SQL can find such errors\". Answer B alone has a modest reason, \"analysts can check those\", and the most specific proposal. A player can pick it with the question covered.",
+      "recommendation": "Make the reasons in C and D moderate, for example \"because fewer errors then reach the analysts\" and \"because the analysts can then check the query itself\", or remove the reason from all four answers."
+    }
+  ],
+  "verdict": "reword"
+}

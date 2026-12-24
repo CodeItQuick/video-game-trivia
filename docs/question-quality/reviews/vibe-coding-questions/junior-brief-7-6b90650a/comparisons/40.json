@@ -1,0 +1,9 @@
+{
+  "questionKey": "oPzvTjdKS0g2",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both are about the step that beginners skip after a generated program fails: to trace the code instead of a new prompt. The author asks for the hint, and the reviewer names the knowledge behind that hint.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "Three answers are one action, a better request: \"Explain the goal again in clearer words\", \"Describe the wanted result in more detail\" and \"Add the forgotten cases to your prompt\". Only one hint can fit, so a player can pick the one that differs, \"Follow the failed test through the code\", without knowledge of beginners.", "suggestedFix": "Replace one of the three prompt answers with a step outside the prompt that beginners already take, such as another run of the program." }
+  ]
+}

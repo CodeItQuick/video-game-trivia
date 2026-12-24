@@ -1,0 +1,13 @@
+{
+  "questionKey": "sEFFJoHXuXtJ",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both predict an incomplete app when the same request goes to a free model. The author says that most functions are missing, and the reviewer says only that functions are missing, which is a wider statement of one concept. The answers are topics for a page, but the goal reduces the choice to the problem that \"most clients meet first\", so prediction fits as well as practical-application.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup says that the leading model built 13 of 16 functions, so even that model leaves functions out. The other answers start from \"an app that works\", \"functions that work\" or \"only rare input\", so the order of the problems gives the key. The player does not need the size of the gap that the objective names.",
+      "suggestedFix": "Ask how many of the 16 functions most clients get, with answers far apart, so that the player must predict that most functions are missing."
+    }
+  ]
+}

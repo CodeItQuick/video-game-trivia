@@ -1,0 +1,65 @@
+{
+  "questionKey": "cqGeHiPBjTTi",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An AI assistant helped sighted developers, whose normal checks caught most invented functions. What must change, if anything, when two blind developers get the assistant and you want the same speed gain without extra invented functions?",
+  "inferredObjective": "The player knows that a review of AI output costs more with a screen reader, so a safeguard that suits sighted developers cannot be assumed to protect blind developers equally.",
+  "givenInformation": [
+    "Sighted developers worked faster with the assistant.",
+    "Their usual checks kept most invented functions out of the code.",
+    "Two blind colleagues use a screen reader and get the assistant next.",
+    "The goal is more speed, with no more invented functions in the code."
+  ],
+  "explanationOnly": [
+    "Any study of blind programmers with AI assistants.",
+    "A screen reader gives code line by line, so a long suggestion takes more effort to examine."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The evidence comes from sighted developers. A screen reader makes a quick look over suggested code harder, so an invented function passes more easily, and one extra check for exactly that risk keeps the assistant in use.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The assistant gives a speed gain to screen reader users too.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Examination of suggested code is harder with a screen reader than by sight.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The usual checks depend on a visual look at the code, and are not a compiler, a linter or tests that work the same for each developer.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement of what the usual checks are, for example that the developers look over each suggestion on the screen." }
+  ],
+  "otherReadings": [
+    { "reading": "The usual checks are automatic, such as a compiler and tests, so they catch an invented function regardless of who accepted it.", "answer": "A", "removedByText": false, "resolvedBy": "The nature of the usual checks." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The model invents functions at the same rate for each user, and the usual checks already caught most of them. If a compiler or a test suite does the work, the sight of the developer has no effect.", "assumptions": ["The usual checks do not depend on sight."], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup stresses that the checks were those of sighted developers, which suggests a visual part. It does not say so, and automatic checks make this plan sufficient.", "resolvedBy": "A description of the usual checks." },
+    { "answer": "B", "argument": "A listener gets each line in full and does not skim, so the listener can notice an odd name.", "assumptions": ["Speech makes a plausible but false function name stand out."], "contradictsScenario": false, "standing": "wrong", "reason": "An invented function sounds as plausible as a real one, and fewer checks increase the risk that the goal excludes.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The extra check targets the one risk of the goal, and the colleagues keep the assistant and its speed.", "assumptions": ["The usual checks protect screen reader users less well."], "contradictsScenario": false, "standing": "defensible", "reason": "It serves both halves of the goal when the earlier result with sighted developers does not transfer in full.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Without the assistant there are no invented functions from it.", "assumptions": ["The colleagues gain no speed at all."], "contradictsScenario": true, "standing": "wrong", "reason": "The goal is faster work, and this plan gives up that part.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [
+    "with no more invented functions in the code",
+    "more exposed"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Their usual checks\" is not described. If these checks are a compiler, a linter or tests, they catch an invented function for a blind developer as well as for a sighted one, and answer A fits the goal. The player must guess that the checks depend on sight.",
+      "recommendation": "Say what the usual checks are, for example that the developers look over each suggestion on the screen."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"With no more invented functions in the code\" has two meanings: none from now on, or not more than the sighted developers let through. It needs a second read.",
+      "recommendation": "Write \"without an increase in invented functions in the code\"."
+    },
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"More exposed\" does not say to what, or why.",
+      "recommendation": "Name the exposure, for example \"because these colleagues can miss them more easily\"."
+    }
+  ],
+  "verdict": "reword"
+}

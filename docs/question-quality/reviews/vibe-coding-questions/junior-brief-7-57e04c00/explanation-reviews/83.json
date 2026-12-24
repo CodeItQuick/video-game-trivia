@@ -1,0 +1,15 @@
+{
+  "explanationKey": "7VpYnqnDb3WT",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"In trial 1 and in a trial where the AI does both jobs, the AI scores. Only the writer differs\" supports the marked comparison. The study result supports the teammate and does not make another comparison correct.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The explanation uses the two jobs and the trials of the setup, and it describes each other comparison by its content: people in both jobs, both extremes, and more pages. It names no letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason: the scorer stays the same, \"Only the writer differs, so a gap points to the instructions.\"", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The strongest wrong answer also changes one job only, but the wrong one. The explanation says \"Trial 1 against people in both jobs changes only the scorer.\"", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The logic about the trials comes first with no study named. The study part starts at \"20 experiments with 737 participants\" and reports only what the evidence says about human-led instructions and hybrids.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The number of experiments, the number of participants and the year 2026 are present. The missing model names do not change how a player selects a comparison.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to keep one job constant when the effect of the other is in doubt, and learns to expect better results when people write the instructions.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says who writes and who scores in each trial. The explanation adds only a research finding.", "suggestedFix": "" }
+  ]
+}

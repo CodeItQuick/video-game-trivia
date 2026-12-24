@@ -1,0 +1,100 @@
+{
+  "questionKey": "mwDHd31QZzKa",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a course, and one student with little web experience.",
+      "inEvidence": "Students who build a frontend, 'regardless of prior knowledge'.",
+      "standing": "match",
+      "explanation": "Little web experience is a low level of prior knowledge, which the finding covers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Only an LLM writes the code, and the student sends 'many requests to fix errors'.",
+      "inEvidence": "Students restricted to LLM-written code, whose 'queries asked it to fix errors'.",
+      "standing": "wider",
+      "explanation": "The restriction to LLM code is the same. The claim speaks of queries that ask for a fix and not of a high number of them. It does not say how the result changes with the count.",
+      "suggestedFix": "Change 'sends many requests to fix errors' to 'asks the LLM to fix the errors', and delete 'many' from the first wrong answer."
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether the page runs at the end.",
+      "inEvidence": "Whether students end with runnable code.",
+      "standing": "match",
+      "explanation": "A page that runs is runnable frontend code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Fix requests go with pages that run.",
+      "inEvidence": "Students with fix queries were more likely to end with runnable code.",
+      "standing": "match",
+      "explanation": "Both link fix requests to the good result, also for beginners.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Stays in a course where the LLM writes all the code.",
+      "inEvidence": "One study of students with this restriction, with no comparison of models.",
+      "standing": "match",
+      "explanation": "The setup repeats the special restriction, so the player sees where the result applies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The conclusion of the teacher is 'doubtful'.",
+      "inEvidence": "Moderate grade, 'more likely', and 'One study only'.",
+      "standing": "match",
+      "explanation": "'Doubtful' rejects a pessimistic forecast and does not promise that the page will run.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "Students 'were more likely to end with runnable code when their queries asked it to fix errors'. The queries are the students' own, and no assigned condition is named."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "'Fix requests go with pages that run'.",
+      "inEvidence": "An association between fix queries and runnable code.",
+      "severity": "none",
+      "explanation": "'Go with' states an association. The word 'because' gives the reason for the doubt and not the reason for the running page.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Judges a forecast about one student.",
+      "inEvidence": "A higher likelihood in a group of students.",
+      "severity": "none",
+      "explanation": "The answer only calls the forecast doubtful. It does not say that this student will succeed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The teacher says 'probably not', and the answer says 'doubtful'.",
+      "inEvidence": "'More likely to end with runnable code'.",
+      "severity": "none",
+      "explanation": "All the words stay in the range of likelihood.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Gives no reason for the errors in the first version.",
+      "inEvidence": "A study of students and not of systems.",
+      "severity": "none",
+      "explanation": "The question does not explain why the LLM made errors.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students in a course.",
+      "inEvidence": "Students in one study.",
+      "severity": "none",
+      "explanation": "The question does not carry the student result to professionals or to other types of software.",
+      "suggestedFix": ""
+    }
+  ]
+}

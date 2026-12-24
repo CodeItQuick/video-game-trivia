@@ -1,0 +1,86 @@
+{
+  "questionKey": "eWfY3srdMEX7",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The teacher sees each manual edit as proof of a bad prompt. The prompts are complete, and small edits make the tests pass. What do the edits really show?",
+  "inferredObjective": "The player knows that a small direct edit after a complete prompt is a sound choice in work with an AI model and not a failure of the prompt.",
+  "givenInformation": [
+    "The teacher removes points for each manual edit, because a good prompt needs none.",
+    "On harder tasks, many students send prompts that state each requirement.",
+    "They then change one or two lines by hand.",
+    "The tests pass after the edits."
+  ],
+  "explanationOnly": [
+    "The course is a first programming course."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The prompts are complete, the edits are small and they succeed. The students let the model do most of the work and step in where a direct change is cheaper than one more prompt.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "A model can make a small fault although the prompt is complete.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The tests are a fair check of the requirements.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Programmers often touch generated code from habit, even when it is good enough.",
+      "assumptions": ["The edits were not necessary", "The students have old habits of manual work"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "These are beginners who rely on the model for most of the code, and the edits lead to tests that pass. Nothing shows distrust.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "If the code needs a correction, the prompt probably left something out.",
+      "assumptions": ["The prompts are incomplete"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that the prompts state each requirement.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The students use the model for the bulk and correct the last detail themselves, which is what experienced users do.",
+      "assumptions": ["A small edit costs less than one more round of prompts"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the complete prompts, the small size of the edits and the tests that pass.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The edits occur on harder tasks, so the model reaches its limit there and the students must finish the work.",
+      "assumptions": ["One or two lines are a large part of the solution"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The model writes all but one or two lines, so the students do not take over its work and the tasks are not beyond it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"They replace the model\" can also mean that the students change to a different model. The rest of the sentence shows the intended meaning, and the answer is wrong in both senses.",
+      "recommendation": "Say that they do the work of the model themselves."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,37 @@
+{
+  "questionKey": "zMX5spiUKOLl",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A lead blames Copilot for inaccessible code and says that it is incapable. What must you look up first in the chats to see if that claim holds?",
+  "inferredObjective": "The player separates what a tool cannot do from what nobody asked it to do, and checks the prompts before a change of tool.",
+  "givenInformation": [
+    "The developers have no accessibility training",
+    "Copilot wrote almost all the code",
+    "An audit found many accessibility faults",
+    "The lead concludes that Copilot cannot write accessible code",
+    "The chat logs are available"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The claim is about ability. If no prompt asked for accessibility, the faults show a missing request and say nothing about what Copilot can do. If the prompts did ask, the claim gains support.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Assistants often omit accessibility when the prompt does not mention it", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The conclusion under test is that Copilot is unable to write accessible code", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Faults that recur in independent chats show a systematic weakness and not an accident of one session.", "assumptions": ["The developers asked for accessible code in those chats"], "contradictsScenario": false, "standing": "wrong", "reason": "Recurrence has the same look when nobody asked for accessibility, so it cannot separate inability from omission.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An old model can have limits that a newer one does not, so the verdict on Copilot is possibly a verdict on one model.", "assumptions": ["The developers could choose the model", "The model version makes the main difference"], "contradictsScenario": false, "standing": "wrong", "reason": "The model matters only after it is clear that the model received the requirement.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Untrained developers probably never mentioned accessibility, and then the audit did not test the ability of Copilot at all.", "assumptions": ["A request for accessibility changes the output"], "contradictsScenario": false, "standing": "defensible", "reason": "It decides if the evidence of the lead bears on the claim.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Edits by untrained people can add faults that Copilot did not write.", "assumptions": ["The edits were large enough to cause many faults"], "contradictsScenario": true, "standing": "wrong", "reason": "Copilot wrote almost all the code, so edits explain few of the faults.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "first", "decidedBy": "Which fact most directly tests the claim that Copilot is unable", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

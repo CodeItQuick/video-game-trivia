@@ -1,0 +1,100 @@
+{
+  "questionKey": "26SuteomwC7l",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Product team members in 2025.",
+      "inEvidence": "'Interviews with 22 product team members in 2025'.",
+      "standing": "match",
+      "explanation": "The role and the year agree, and 'described' fits an interview.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The team members build a part of 'a product' by vibe coding. No stage of the work is named.",
+      "inEvidence": "'early front-end prototypes and rarely for production'.",
+      "standing": "wider",
+      "explanation": "The finding holds for early prototypes. 'Which part of a product they build' includes the front end that ships, and the claim says that production use is rare.",
+      "suggestedFix": "Change the setup to 'Product team members in 2025 described which part of an early prototype they build by vibe coding.'"
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The part that the teams vibe code.",
+      "inEvidence": "What product teams use vibe coding for.",
+      "standing": "match",
+      "explanation": "Both concern reported use, not quality or speed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The front end, rather than the database, billing or release pipeline.",
+      "inEvidence": "Front-end prototypes are the use, and 'integration with backends, APIs and deployment pipelines is the main bottleneck'.",
+      "standing": "match",
+      "explanation": "The claim puts the front end on the side of use and backends and pipelines on the side of difficulty.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup gives the year 2025 and the source, the team members' own descriptions.",
+      "inEvidence": "Interviews and a survey, tools of 2025, models not named.",
+      "standing": "match",
+      "explanation": "The date and the self-reported source in the boundary are visible in the setup. The missing prototype stage is recorded under conditions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The part that they 'mostly' vibe code.",
+      "inEvidence": "Teams use it for front-end prototypes and 'rarely' for production, moderate grade.",
+      "standing": "match",
+      "explanation": "'Mostly' leaves room for other uses, and the claim names the front end as the typical use.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'Interviews with 22 product team members in 2025, and a 2026 mixed-methods study of 85 surveyed users'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Asks which part, not why.",
+      "inEvidence": "Reported use from interviews and a survey.",
+      "severity": "none",
+      "explanation": "The question gives no reason for the choice of the front end.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Speaks about the team members as a group.",
+      "inEvidence": "22 interviewed members and 85 surveyed users.",
+      "severity": "none",
+      "explanation": "No single team receives the group result as a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'mostly'.",
+      "inEvidence": "The front end is the described use, and production is rare.",
+      "severity": "none",
+      "explanation": "The question describes a tendency and not a rule without exceptions.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Contains no failed system.",
+      "inEvidence": "Reports of use and of an integration bottleneck.",
+      "severity": "none",
+      "explanation": "The question does not explain a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Limits the statement to product team members in 2025.",
+      "inEvidence": "Product team members in 2025, with tools of 2025.",
+      "severity": "none",
+      "explanation": "The question does not move the finding to another group or tool. The step from prototypes to products is a gap in the conditions and is recorded there.",
+      "suggestedFix": ""
+    }
+  ]
+}

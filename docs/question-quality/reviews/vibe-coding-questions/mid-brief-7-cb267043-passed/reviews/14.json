@@ -1,0 +1,92 @@
+{
+  "questionKey": "osECvn4S2Cc/",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Women used generative AI less for technical tasks but about as much or more for idea and research tasks. Which proposed cause fits this combination worst?",
+  "inferredObjective": "The player tests an explanation against a pattern: a general cause predicts a gap in every task, so a gap in some tasks only counts against it.",
+  "givenInformation": [
+    "Women used generative AI less than men for coding, prototyping and API integration.",
+    "For brainstorming and market research, the gap was very small or reversed.",
+    "The explanations are for the gap in the technical tasks."
+  ],
+  "explanationOnly": [
+    "That the event was a large hackathon"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Low interest in generative AI as such predicts lower use in all tasks. The equal or higher use for brainstorming and market research contradicts that. The other three causes concern code or technical roles only, so they predict the pattern.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The interest in answer A is a general interest and not an interest in AI for code only.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The amount of use for non-technical tasks shows interest in generative AI.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Which explanation is the least probable from general experience, apart from the data?",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The question says 'this pattern', so the data decide."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A person without interest in a tool does not use it as much as others for brainstorming. The pattern shows that use, so the general cause fails.",
+      "assumptions": ["Interest applies to the tool in all tasks"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only explanation that predicts a gap in the non-technical tasks, where the data show almost none.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Women who use AI well for research have practice with AI, so a lack of practice seems less probable.",
+      "assumptions": ["Practice with chat tools transfers to coding tools"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The answer names practice with tools for code, and lower practice there fits a gap in the coding tasks.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "At a hackathon everybody can code, so roles do not have to explain the use of AI.",
+      "assumptions": ["Teams do not divide the work by role"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Fewer technical roles directly predict less AI use for code and more for research, which is the observed pattern.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "People who trust AI output for market research have shown that they trust AI, so distrust looks weaker.",
+      "assumptions": ["Trust in text output equals trust in code output"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The distrust in this answer is limited to code, so it predicts a gap only where the gap exists.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "How strongly the small or reversed gap in the non-technical tasks contradicts what the explanation predicts",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

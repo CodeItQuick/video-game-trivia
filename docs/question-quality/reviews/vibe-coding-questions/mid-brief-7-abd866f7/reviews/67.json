@@ -1,0 +1,35 @@
+{
+  "questionKey": "XWUpIEGE0vgJ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Knowledge of models and prompt quality go together in a class. Which test shows that teaching this knowledge causes better prompts?",
+  "inferredObjective": "The player can separate a correlation from an effect and choose a randomized comparison to test an intervention.",
+  "givenInformation": [
+    "The course has 40 students",
+    "Students with more knowledge of language models write better prompts",
+    "The teacher concludes that lessons improve prompts",
+    "The lessons are ready and not yet given"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "Random halves are alike on average except for the lessons, so a difference in their prompts comes from the lessons and not from talent, practice or time.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The conclusion to test is that the lessons improve prompts", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Students also improve through practice during the course", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Twenty students in each half are enough to show the effect", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Better prompts go with more knowledge, so proof that the lessons raise knowledge completes the chain.", "assumptions": ["Knowledge itself causes better prompts"], "contradictsScenario": false, "standing": "wrong", "reason": "It never measures prompts, and the link from knowledge to prompts is the untested part.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Each student is compared with himself, which removes differences between persons and uses all 40 students.", "assumptions": ["Nothing else improves the prompts in that period"], "contradictsScenario": false, "standing": "wrong", "reason": "Practice in the course can raise prompt quality too, and without a comparison group the two causes cannot be separated.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Chance decides who gets the lessons, so other causes are spread over both halves.", "assumptions": ["The prompts are judged in the same way for both halves"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only test with a comparison group that differs in the lessons alone.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Forty students are few, and ten times as many make the relation far more certain.", "assumptions": ["A more certain relation shows a cause"], "contradictsScenario": false, "standing": "wrong", "reason": "It repeats the same correlation at a larger scale, and no student gets a lesson.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

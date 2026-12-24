@@ -1,0 +1,97 @@
+{
+  "questionKey": "6AZq++AC706i",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Office workers who cannot program",
+      "inEvidence": "67 non-programmers, and 10 low-code customers",
+      "standing": "match",
+      "explanation": "The office workers are an example of 'People who cannot program'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "They ask an AI chat tool for small programs, under a rule of ten sentences for each prompt",
+      "inEvidence": "Non-programmers prompt a code model in 'Pre-agent chat tools'",
+      "standing": "match",
+      "explanation": "The chat tool is the studied situation. The studies did not test a rule about length, but a number of sentences does not supply the missing terms, so the finding still supports the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The tool builds something other than the wish, because terms are missing",
+      "inEvidence": "'they lack the shared vocabulary and technical understanding to say what they want in terms the model can act on'",
+      "standing": "match",
+      "explanation": "The correct answer repeats the barrier of the claim almost word for word.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Missing terms lead to wrong programs",
+      "inEvidence": "Missing vocabulary makes the communication barrier with the model",
+      "standing": "match",
+      "explanation": "Both go from the missing vocabulary of the person to the failed communication with the tool.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "An AI chat tool, with no mention of an agent",
+      "inEvidence": "'Pre-agent chat tools' of 2024",
+      "standing": "match",
+      "explanation": "The setup names a chat tool, so the player does not learn a result about coding agents.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One cause stays in place after the rule",
+      "inEvidence": "Moderate grade, two studies",
+      "standing": "match",
+      "explanation": "The setup itself removes the other causes: colleagues understand the wishes, and developers get such programs. The remaining cause is the one that the claim reports.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "mixed", "basis": "'A 2024 controlled study of 67 non-programmers, and a 2024 user study of 10 low-code customers'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The lack of terms is a cause of the wrong programs",
+      "inEvidence": "People 'hit a communication barrier' since 'they lack the shared vocabulary', from a controlled study and a user study",
+      "severity": "none",
+      "explanation": "The claim itself explains the barrier with the missing vocabulary, so the question adds no new causal step.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A group of office workers",
+      "inEvidence": "A result about groups of non-programmers",
+      "severity": "none",
+      "explanation": "The question speaks of the workers as a group and does not judge one worker.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The tool 'often builds something else'",
+      "inEvidence": "A barrier that non-programmers meet",
+      "severity": "none",
+      "explanation": "The word 'often' leaves room for prompts that work.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The cause of wrong programs in this office",
+      "inEvidence": "Studies of people, not scores of systems on tasks",
+      "severity": "none",
+      "explanation": "The diagnosis rests on facts in the setup that exclude the wrong answers, and not on a benchmark difference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Workers at an office with an unnamed AI chat tool",
+      "inEvidence": "Non-programmers and low-code customers with chat tools of 2024",
+      "severity": "none",
+      "explanation": "The question stays with people who cannot program and with chat tools. It does not extend the barrier to developers.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "EaCBVJl1QZca",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to separate jobs that depend on existing systems from a job that does not, and to pick that job first. The player chooses a job under a stated difficulty, so practical-application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup names the difficulty, \"to connect the generated front end to existing systems\", and the words \"sample screens\" and \"an idea\" show a job with nothing behind it. The other jobs name live invoices, a form on the site and the open orders of today, so general reasoning is enough.",
+      "suggestedFix": "Replace one wrong answer with a job whose need for an existing system is less visible in its words, so that the player must know which pages need a connection."
+    }
+  ]
+}

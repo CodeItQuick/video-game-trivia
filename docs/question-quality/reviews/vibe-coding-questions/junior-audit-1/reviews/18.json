@@ -1,0 +1,95 @@
+{
+  "questionKey": "cP7CuqoaBZUr",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Six agents each built complete projects from requirements. Which quality of the projects passed the benchmark most frequently?",
+  "inferredObjective": "The player knows that agents do well on simple features and do worse on design and resource use.",
+  "givenInformation": [
+    "The year is 2026, and six coding agents took part.",
+    "The agents built whole projects from requirements.",
+    "A benchmark checked each project."
+  ],
+  "explanationOnly": [
+    "The name of the benchmark",
+    "The overall acceptance rate",
+    "The weak areas of the agents"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Basic features are the simplest and most common pattern in training data. Design across a system and resource management need decisions that agents make poorly.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Agents are weaker at system-wide decisions than at individual features.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The benchmark scored the data layer apart from basic functionality.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "The list of the categories that the benchmark scored"
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The main features come directly from the requirements, and agents have seen many similar examples.",
+      "assumptions": ["The benchmark tested simple cases of the features."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the least difficult of the four, and the other three need more than a direct translation of a requirement.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Schemas and create, read, update and delete operations follow a fixed pattern that agents reproduce well.",
+      "assumptions": ["The projects have a simple data model."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Basic functionality usually needs correct data operations only for the simple cases, so it passes at least as easily as the full data layer.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "An agent knows the common architectures and can apply a standard structure.",
+      "assumptions": ["A standard structure is sufficient for each project."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Coherent design across a whole project is a known weakness of agents.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Modern languages and frameworks release memory and connections automatically.",
+      "assumptions": ["The projects use a runtime that manages resources."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Leaks and limits show only under load or in rare paths, and agents seldom test those.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most often",
+      "decidedBy": "The pass rate of each category in the benchmark",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": "The categories and their pass rates"
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "A",
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The word \"Basic\" is in one answer only and says that this part is the easiest. The question asks for the part that agents most often get right, so the word gives the answer.",
+      "recommendation": "Replace \"Basic functionality\" with a neutral name, such as \"Core features\"."
+    }
+  ],
+  "verdict": "reword"
+}

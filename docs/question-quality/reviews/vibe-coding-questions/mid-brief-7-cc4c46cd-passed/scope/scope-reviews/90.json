@@ -1,0 +1,100 @@
+{
+  "questionKey": "M0UGXCjWspNM",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two researchers who write analysis scripts with an AI tool.",
+      "inEvidence": "527 accounts from a survey of researchers who write code.",
+      "standing": "match",
+      "explanation": "The setup uses the profession that the survey asked.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One author uses automated tests with little trust, and the other only runs the script with much trust.",
+      "inEvidence": "Researchers check AI output mostly by running it, and rarely with automated tests. Trust and strategy were compared with confidence.",
+      "standing": "match",
+      "explanation": "Both checks and both kinds of trust are in the claim. The case sets them against each other to show which one counts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How sure each author is of the check.",
+      "inEvidence": "Confidence in the check.",
+      "standing": "match",
+      "explanation": "The rating is the confidence that the authors report about themselves. The question does not turn it into the quality of the script.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "More trust in the tool and in oneself goes with a higher rating.",
+      "inEvidence": "Confidence in the check tracks confidence in the tool and in oneself.",
+      "standing": "match",
+      "explanation": "The relation is positive in both, for the tool and for the person.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The case stays with researchers and their scripts.",
+      "inEvidence": "Tools of 2025, models not named, a survey of researchers.",
+      "standing": "match",
+      "explanation": "No limit in the boundary reverses the expected order of the two ratings, and the group stays visible in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Do you expect\", and certainty follows trust \"more than\" the kind of check.",
+      "inEvidence": "Moderate grade. Confidence tracks trust, \"not the strategy used\".",
+      "standing": "match",
+      "explanation": "The question asks for an expectation, and \"more than\" is softer than the claim, which excludes the strategy.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"527 accounts from a 2025 survey of researchers who write code, with a 2025 grey literature review\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Author B, \"because certainty follows trust more than the kind of check\".",
+      "inEvidence": "A survey association: confidence in the check \"tracks\" the two kinds of trust.",
+      "severity": "none",
+      "explanation": "\"Follows\" has the meaning of \"tracks\" here, and \"because\" gives the reason for the expectation. The question predicts no effect of a change in trust.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Two single authors are compared.",
+      "inEvidence": "A pattern across 527 accounts.",
+      "severity": "none",
+      "explanation": "The question asks which author \"do you expect\" to rate higher, and the answer is what the pattern makes most likely.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "An expected higher rating.",
+      "inEvidence": "A tendency in survey answers.",
+      "severity": "none",
+      "explanation": "The word \"expect\" keeps the result a tendency and not a rule without exceptions.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question compares two self-ratings.",
+      "inEvidence": "Survey accounts, without a benchmark or a scored system.",
+      "severity": "none",
+      "explanation": "No system fails a task in the scenario, so there is no failure that the finding explains.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Researchers with one AI tool that has no name.",
+      "inEvidence": "Researchers with tools of 2025, models not named.",
+      "severity": "none",
+      "explanation": "The case does not extend the survey to professional developers or to a different type of product.",
+      "suggestedFix": ""
+    }
+  ]
+}

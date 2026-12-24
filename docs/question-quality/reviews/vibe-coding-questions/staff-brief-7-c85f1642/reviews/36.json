@@ -1,0 +1,85 @@
+{
+  "questionKey": "Ms60EbFKflDI",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Behavior is checked only by the author, and design only by the reviewer. Authors start to produce changes through an AI chat. Which check can silently disappear?",
+  "inferredObjective": "The player can find the single point of failure in a review process when AI changes how authors work.",
+  "givenInformation": [
+    "The author checks the behavior of a change.",
+    "The reviewer judges only the design.",
+    "No other check exists.",
+    "Authors now write most changes in an AI chat, and the rules of the process are unchanged."
+  ],
+  "explanationOnly": [
+    "The chat is inside the editor."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The behavior check depends on the author alone. An author who accepts the word of the AI removes it, and the reviewer does not look at behavior, so nobody notices.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Some authors trust the statement of the AI that a change works and skip their own check.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The reviewer continues to judge the design.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Unchanged rules mean that each author still checks the behavior personally, so only the time of the check can change.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The question asks which gap 'can' open, so it asks about practice that drifts from the rules."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The AI produces changes faster than a reviewer reads them, so design feedback arrives after more code depends on the change.",
+      "assumptions": ["Review becomes a queue."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The reviewer still reads each change after it is written, as before. A slower review is a delay and not a missing check.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The one person who is responsible for behavior can hand that duty to the tool that wrote the code.",
+      "assumptions": ["Authors can rely too much on the AI."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "No second check covers behavior, so this lapse leaves the behavior without any human check.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The author no longer thinks about the structure, because the AI proposes it.",
+      "assumptions": ["The author is the person who judges the design."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The reviewer judges the design of every change, whoever selected it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "An author who writes by hand tests in small steps, but an author with AI gets a large finished change and tests at the end.",
+      "assumptions": ["The author checked during the writing before."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The check still occurs before the review, so the process keeps it. The setup states no time limit that it misses.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

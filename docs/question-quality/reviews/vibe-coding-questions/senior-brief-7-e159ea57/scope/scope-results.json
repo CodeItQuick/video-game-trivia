@@ -1,0 +1,512 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 1,
+      "questionKey": "d5FYMD3G7phy",
+      "claimIds": [
+        "vibe_coding-18"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"80 greenfield and 20 feature tasks across eight web frameworks\" and \"assertion pass rates fell 27.28 points on average from baseline to fully specified tasks\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 2,
+      "questionKey": "BtD9vCNjALl9",
+      "claimIds": [
+        "vibe_coding-16"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"The same 2026 ViBench study\", with a comparison of a model on two forms of the same application task"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "The answer says \"existing code\" without \"stable\"",
+          "inEvidence": "\"a stable reference codebase\"",
+          "severity": "minor",
+          "explanation": "The answer alone reads as a rule for all existing code. The setup says \"stable\", so a player who reads both keeps almost the exact finding.",
+          "suggestedFix": "Change the correct answer to \"Model A, because features are easier to add to stable existing code\"."
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "c1Y04k/sw3Ju",
+      "claimIds": [
+        "vibe_coding-17"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"FeatBench, two agent frameworks with four leading models of 2025, with pass-to-pass tests\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 4,
+      "questionKey": "+OhDuCkmGG6k",
+      "claimIds": [
+        "vibe_coding-25"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"17 of 26 participants abandoned ChatGPT in a complex web task\" and \"raised the likelihood of abandonment\". The words report what participants did and name no assigned condition"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "What most of these people do \"next\", directly after the unhelpful replies",
+          "inEvidence": "If participants abandoned ChatGPT during the task: 17 of 26 did",
+          "standing": "wider",
+          "explanation": "The study counted abandonment at some point in the task. The claim does not report the next step after an unhelpful reply. A person can first rewrite the request and abandon ChatGPT later, so the word \"next\" says more than the count.",
+          "suggestedFix": "Change the question to \"How do you expect the work with ChatGPT to end for most of these people?\""
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 5,
+      "questionKey": "PsWMiqWqxh7e",
+      "claimIds": [
+        "vibe_coding-19"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"Two 2026 single-case reports\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 6,
+      "questionKey": "+bp/NJW9nraA",
+      "claimIds": [
+        "vibe_coding-23"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2025 grounded-theory study, a 2025 framework analysis of 8 hours of sessions, and a 2025 case of a non-programmer\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "One training day on data flow makes repairs depend less on luck",
+          "inEvidence": "Debugging pulls the builder back into programming concepts and manual practice",
+          "standing": "wider",
+          "explanation": "The studies saw that builders need programming concepts when they debug. The claim reports no training and no measure of repairs after training. It also does not name data flow as the concept that helps.",
+          "suggestedFix": "Ask for the need and not for the effect: replace \"and you want their repairs to depend less on luck\" with \"and you want to teach what debugging needs in addition to prompts\"."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "cause",
+          "inQuestion": "Training on data flow will make repairs less a matter of luck",
+          "inEvidence": "Qualitative observation that debugging leads builders back to programming concepts",
+          "severity": "minor",
+          "explanation": "The goal \"depend less on luck\" implies an effect of the training that no study tested. A player who knows the exact finding would also choose a programming concept over a prompt topic, so the choice stays the same.",
+          "suggestedFix": "Replace the goal in the setup with \"and you want to teach what debugging needs in addition to prompts\"."
+        }
+      ]
+    },
+    {
+      "position": 7,
+      "questionKey": "RSHEJCulU/cC",
+      "claimIds": [
+        "vibe_coding-01"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"Three qualitative studies of 2025 sessions, videos, interviews and forum posts\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "certainty",
+          "inQuestion": "The 60 apps match the purpose \"Badly\"",
+          "inEvidence": "Qualitative studies that show that both kinds of builder exist",
+          "standing": "wider",
+          "explanation": "\"Badly\" is a judgment on how many of the 60 apps do not belong on the list. The claim says \"some\" and gives no share. If few builders read the code, the list matches quite well.",
+          "suggestedFix": "Ask \"Does the label alone show that the builder of an app never read the code?\" with the answer \"No, because some vibe coders read and adapt the code\", and start the other answers with \"Yes\" or \"No\"."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "likelihood",
+          "inQuestion": "A bad match as the most likely result",
+          "inEvidence": "Both practices exist, with no frequency",
+          "severity": "minor",
+          "explanation": "The evidence does not say that readers are frequent enough for a bad match. The lesson for the player is still correct: the label alone does not prove that nobody read the code.",
+          "suggestedFix": "Replace the judgment \"Badly\" with a statement that the label alone does not show if the builder read the code."
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "tA0luT97HuPC",
+      "claimIds": [
+        "vibe_coding-35"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"built and deployed working code for 71.47 percent of real prompts from non-technical users, against 88.99 percent for humans\", with another platform scored \"on the same prompts\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 10,
+      "questionKey": "ZS5AyhfdSOHZ",
+      "claimIds": [
+        "vibe_coding-04"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"both writing skill and computer-science achievement predicted performance\" in \"a preregistered 2026 study of 100 tertiary students\". No condition was assigned"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 40,
+      "questionKey": "doO9rS2wtLqT",
+      "claimIds": [
+        "vibe_coding-49"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'Production GitHub Copilot traces of 3.2 million users in June 2026, and 4,300 Claude Code and Codex sessions'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 42,
+      "questionKey": "6qnFZqqEqqvN",
+      "claimIds": [
+        "vibe_coding-07"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'One 2025 grounded-theory study of 7 live-streamed sessions and 254 prompts'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 43,
+      "questionKey": "y+Tyu3KjpO3E",
+      "claimIds": [
+        "vibe_coding-77"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'84 percent of ChatGPT-built sites from 88 developers had violations', and 'three generative website builders tested with a screen reader': the researchers inspected the output of the tools"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "'such tools share them', with no limit on the tools",
+          "inEvidence": "Five AI design tools and three website builders, plus sites built with LLMs",
+          "severity": "minor",
+          "explanation": "The reason speaks of all such tools, and the studies covered a small number of them. The player would still do the same: check the second site for these faults.",
+          "suggestedFix": "Change the correct answer to 'Such faults appear again, because many such tools share them'."
+        }
+      ]
+    },
+    {
+      "position": 44,
+      "questionKey": "b5V68IWhqhYS",
+      "claimIds": [
+        "vibe_coding-80"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'DPIaC-Eval with 153 cloud scenarios in 2025, and FDE-Bench with 136 Docker, Compose and Kubernetes tasks in 2026'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 45,
+      "questionKey": "+4bFGC6i44Dj",
+      "claimIds": [
+        "vibe_coding-10"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'A 2026 survey of 85 users with 39 interviews, a 2025 hackathon, and a 2026 first-person account from a health educator'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 46,
+      "questionKey": "RR/VQIZazrWh",
+      "claimIds": [
+        "vibe_coding-12"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'Six platforms, three domains and 18 evaluation cells in 2026', with scores such as 'none scored above 60 percent on engineering quality'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 47,
+      "questionKey": "6AZq++AC706i",
+      "claimIds": [
+        "vibe_coding-38"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "'A 2024 controlled study of 67 non-programmers, and a 2024 user study of 10 low-code customers'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 49,
+      "questionKey": "nIDsHiBLv4Fa",
+      "claimIds": [
+        "vibe_coding-87"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "'A 2024 controlled study with a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 50,
+      "questionKey": "w4drUtkKY9Or",
+      "claimIds": [
+        "vibe_coding-95"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "'preregistered 2026 study of 100 tertiary students' with correlations, and 'a 2025 study that rewrote 164 HumanEval prompts at CEFR levels across several models'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 61,
+      "questionKey": "gRUFG/M9Y1tT",
+      "claimIds": [
+        "vibe_coding-33"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A multivocal review of 47 sources\" and \"two 2025 qualitative studies of recorded sessions\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 62,
+      "questionKey": "CT8Qx9vtUqXE",
+      "claimIds": [
+        "vibe_coding-31"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"2026 case reports written by the builders\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 63,
+      "questionKey": "5cUSIs7O2KqZ",
+      "claimIds": [
+        "vibe_coding-67"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"Twelve novices with Wix ADI and eye tracking in 2025, with a 2026 mixed-methods study\". The boundary names no assigned conditions"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "\"An AI tool that generates whole websites\"",
+          "inEvidence": "The rates come from Wix ADI alone",
+          "severity": "minor",
+          "explanation": "The rates of one product stand for an unnamed product. The design of the test is the same and the second study points the same way, so a player would hold the same expectation after the exact finding.",
+          "suggestedFix": "Start the setup with \"You test an AI tool like Wix ADI, which generates whole websites.\""
+        }
+      ]
+    },
+    {
+      "position": 64,
+      "questionKey": "zMX5spiUKOLl",
+      "claimIds": [
+        "vibe_coding-102"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"A 2024 formative study of 16 developers and a 2025 controlled study of 20 novice developers\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 65,
+      "questionKey": "KDkrlVmeAl9a",
+      "claimIds": [
+        "vibe_coding-03"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"2026 survey\" and \"a 2025 grey literature review of 518 first-hand accounts\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 66,
+      "questionKey": "1L0wfNs76pm2",
+      "claimIds": [
+        "vibe_coding-40"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"One 2026 dataset of almost 18,000 open-source sessions\" of \"real coding agent use\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 67,
+      "questionKey": "LoHakYwO6ema",
+      "claimIds": [
+        "vibe_coding-70"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2025 quantitative study of one of the largest hackathons, and a 2024 survey of 2,692 Norwegian students\" with \"self-reported use\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 68,
+      "questionKey": "Hc2jg0mk0wJS",
+      "claimIds": [
+        "vibe_coding-93"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2025 task study\", \"a two-week 2025 study of 16 screen reader programmers\" and \"39 interviews\". No assigned conditions are named"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "direction",
+          "inQuestion": "The trouble with the views speaks against an equal risk, so it raises the risk from invented functions",
+          "inEvidence": "The interpretation barrier and the higher exposure to hallucinations stand side by side in one list",
+          "standing": "wider",
+          "explanation": "The claim joins the two with \"and\". It does not say that the trouble with the views leads to the higher exposure. The missing fact is a finding that connects them.",
+          "suggestedFix": "Change the correct answer to \"They are more exposed to hallucinations than their sighted colleagues, and they struggle to interpret output across views\"."
+        }
+      ],
+      "overstated": [
+        {
+          "kind": "cause",
+          "inQuestion": "The trouble to interpret output makes the risk from invented functions unequal",
+          "inEvidence": "Two barriers in one list, with no stated link",
+          "severity": "material",
+          "explanation": "The answer counts against the lead only if the trouble with the views raises the risk. The claim gives the higher exposure as a separate finding, so the correct answer depends on a cause that the evidence does not state.",
+          "suggestedFix": "Let the correct answer state the finding on the risk itself: \"They are more exposed to hallucinations than their sighted colleagues\"."
+        }
+      ],
+      "notes": [
+        {
+          "kind": "individual",
+          "inQuestion": "The blind programmers in this team have more trouble",
+          "inEvidence": "Barriers found in groups of blind and low-vision programmers",
+          "severity": "minor",
+          "explanation": "The question asks for a \"fact about the blind programmers\" of one team and gives a group result as that fact. A player would still take the same care with the team, because the finding makes the barrier probable.",
+          "suggestedFix": "Ask \"Which finding about blind programmers speaks against the lead?\""
+        }
+      ]
+    },
+    {
+      "position": 69,
+      "questionKey": "PFll3osvzgY5",
+      "claimIds": [
+        "vibe_coding-41"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"WebGen-Bench with Bolt.diy on DeepSeek-R1, and Web-Bench with 50 projects of 20 tasks each\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "ZUqEO0m8ta/S",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives diagnose a failure at the boundary between parts that work alone. The reviewer names the missing agreement on the data format, and the author names the missing communication that causes it. The player goes from the symptom to a cause, which fits a diagnosis.",
+  "flags": []
+}

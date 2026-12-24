@@ -1,0 +1,111 @@
+{
+  "questionKey": "grEX04wOkTWj",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A top general coding agent gets one attempt at 30 well-described, tested tasks in a niche robotics framework. Will your time go mostly to unsolved tasks, to rare cases, to review or to a search for another agent?",
+  "inferredObjective": "The player knows that a high rank on general coding benchmarks does not carry over to specialized frameworks, and plans capacity for that.",
+  "givenInformation": [
+    "The year is 2026.",
+    "The agent leads public benchmarks of general coding tasks.",
+    "There are 30 tasks in a specialized framework for robot control.",
+    "Each task has a complete description and its own tests.",
+    "The agent gets one attempt for each task, and you complete the rest."
+  ],
+  "explanationOnly": [
+    "The benchmark for the robotics framework and its best score",
+    "The rank of the agents in that benchmark"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Agents usually score much lower on niche frameworks with little public code than on general benchmarks. With one attempt, a success rate under one half is plausible, and the unsolved tasks then take most of the time.",
+  "confidence": 0.75,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The agent solves fewer than half of the tasks in this framework in one attempt.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A result of this agent, or of leading agents, on comparable tasks in the same framework"
+    },
+    {
+      "text": "General benchmark results overstate performance in a specialized framework.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Complete descriptions and tests remove the usual causes of failure, so a leading 2026 agent solves most of the tasks.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "A fact about the difficulty of the tasks for current agents, such as a measured result in this framework"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The agent is the best available, and common tasks with full descriptions are what agents do well.",
+      "assumptions": [
+        "Every common task succeeds in one attempt"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A success on all common tasks in one attempt is not realistic in a specialized framework.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Specialized interfaces are thinly covered in training data, one attempt gives no second chance, and work on an unsolved task takes longer than a review.",
+      "assumptions": [
+        "The success rate of the agent is below one half"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees best with the known drop of agents outside mainstream code, although the setup gives no number.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Complete descriptions and tests are good conditions for an agent, and the leading models of 2026 are strong. Review is then the remaining work.",
+      "assumptions": [
+        "The agent transfers well to the framework"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It becomes correct when the framework is well covered or the tasks are small. The setup hints at a specialized field but does not exclude this.",
+      "resolvedBy": "A measured success rate for the framework"
+    },
+    {
+      "answer": "D",
+      "argument": "Rankings can change between fields, so an agent with a lower general rank can be better in robotics.",
+      "assumptions": [
+        "Such an agent exists and solves most tasks"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The plan in the setup is one attempt by this agent, after which you complete the rest. Nothing points to a better agent of lower rank.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "The largest share of your own time, which depends on the success rate of the agent",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "A fact that shows the success rate of current agents in this framework"
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The choice between B (\"fewer than half\") and C (\"most of the tasks\") depends on a success rate that the setup does not give. \"Specialized framework\" points to a low rate, but \"complete description and its own tests\" and a leading agent of 2026 point to a high one. An expert must guess on which side of one half the rate is.",
+      "recommendation": "Add one fact that makes the low transfer derivable, for example that the framework has little public code and that its interfaces changed after the training of the agent, or ask what the published benchmark of such a framework showed."
+    }
+  ],
+  "verdict": "reword"
+}

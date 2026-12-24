@@ -1,0 +1,15 @@
+{
+  "explanationKey": "2AgSrGEibx8T",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The text calls the forecast \"a long chain of calculations\" and says that results degrade with such chains, which points to the requests whose calculations build on each other.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed 92 percent, the \"mostly small requests\" and the cash forecast, and it names the three other request types by content: \"Large tables, rare formulas and short descriptions\".", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: \"sales feed costs, costs feed tax, and each year starts from the cash of the year before\", and agents weaken on chains.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the largest tables reads that tables can cause errors, but \"a forecast can use small tables ... and it still has the chain\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The findings start with \"Studies ... found\" and \"WorkstreamBench also found\". The conclusion about the 92 percent starts with \"So\" and says only \"can hide\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 18 agents and the finance tasks of WorkstreamBench. The small problem statements of the chain studies are not named, but the player is told to look at the team's own chained requests, so that limit does not change the choice.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns that a good average on small requests \"can hide a weak result for chains\", so the matching subgroup must be examined before the agent gets a larger task.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the small requests, the acceptance rate and the forecast for five years. How a cash forecast links its years is knowledge of the subject.", "suggestedFix": "" }
+  ]
+}

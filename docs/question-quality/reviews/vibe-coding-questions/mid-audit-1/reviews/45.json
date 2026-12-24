@@ -1,0 +1,113 @@
+{
+  "questionKey": "3JlJzQh94w8Q",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Three AI tools generated Android screens and researchers checked their accessibility. How many problems, or what sort of problems, came out?",
+  "inferredObjective": "The player recalls that AI-generated mobile screens had many accessibility problems in one audit.",
+  "givenInformation": [
+    "ChatGPT, Sabiá and GitHub Copilot generated native Android screens",
+    "Researchers audited the screens for accessibility"
+  ],
+  "explanationOnly": [
+    "The names of the three tools",
+    "The year 2026"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Generated UI code commonly lacks content descriptions, sufficient contrast and touch target size, so an audit of screens from three tools finds many problems.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Generated UI code often omits accessibility attributes.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The audit covered enough screens for the total to reach the hundreds.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The number of screens that the researchers audited"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the severity of the problems and not for their number.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "A question that names the dimension, such as the number of issues or their type"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The screens render and work, and the tools follow Material defaults, so what remains is contrast and spacing.",
+      "assumptions": ["The platform components supply the semantic labels"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Accessibility failures such as absent labels block a TalkBack user, so they are not only cosmetic.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Each screen has many elements, and each element can fail several checks. Three tools multiply the total.",
+      "assumptions": ["The sample holds more than a few screens"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Known weaknesses of generated UI code agree with a large count, and no other option does.",
+      "resolvedBy": "The number of audited screens"
+    },
+    {
+      "answer": "C",
+      "argument": "The tools can share one systematic error, such as absent content descriptions, that the audit reports as one issue.",
+      "assumptions": ["The researchers count types and not occurrences"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "An audit covers several criteria, and three different tools do not converge on exactly one failure.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Native components have built-in accessibility support, so simple screens can pass.",
+      "assumptions": ["The screens use only standard components with text"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Images, icons and custom colors need explicit work, and a clean result for three tools is not credible.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["Sabiá"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Zero issues' and 'Single issue' are not credible results of an audit of three tools. Only 'Cosmetic issues only' can attract a person with some knowledge.",
+      "recommendation": "Use plausible findings of one kind, such as specific accessibility failures that a developer must rank."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The marked result appears to be a total, but the setup does not say how many screens were audited. 'Hundreds of issues' has no meaning without that number.",
+      "recommendation": "State the number of audited screens, or do not ask for a total."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'What did the Android screen audit find?' does not say if it asks for a number or a type. Three answers are counts and 'Cosmetic issues only' is a severity.",
+      "recommendation": "Name the dimension in the question and give all four answers in that dimension."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The player recalls the size of one audit result. No decision about a generated screen depends on it.",
+      "recommendation": "Ask what a developer must check or add on a generated Android screen before release."
+    }
+  ],
+  "verdict": "replace"
+}

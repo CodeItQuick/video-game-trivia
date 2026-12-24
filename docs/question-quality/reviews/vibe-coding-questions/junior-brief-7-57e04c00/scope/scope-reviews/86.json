@@ -1,0 +1,97 @@
+{
+  "questionKey": "QTxLRqmJIjra",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One booking app that a model wrote.",
+      "inEvidence": "105 artifacts from nine models.",
+      "standing": "match",
+      "explanation": "The app is one example of an artifact that a model generated.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "'The same model' adds three features to the app that it wrote.",
+      "inEvidence": "'A model extends code it generated itself', the Vibe-on-Vibe setting.",
+      "standing": "match",
+      "explanation": "The setup names the same model for the first version and for the additions, as in the studied setting.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "An early fault in the saved data shows again in each later feature.",
+      "inEvidence": "'Errors compound', with degraded results and more complete failures.",
+      "standing": "match",
+      "explanation": "One early fault that reaches three additions is a case of errors that build on earlier output. The place of the fault comes from the clues in the setup, not from the benchmark.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The fault goes from the first version to the later features.",
+      "inEvidence": "Errors in generated code affect the extension of that code.",
+      "standing": "match",
+      "explanation": "Both go from the earlier code to the later work, and the setup excludes the newest feature as the source.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No model and no failure rate is named.",
+      "inEvidence": "Seven of nine models degraded, so two did not.",
+      "standing": "match",
+      "explanation": "The question does not say that each model degrades, and the two exceptions do not change the diagnosis of this app.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'The most likely cause'.",
+      "inEvidence": "Moderate grade from one benchmark.",
+      "standing": "match",
+      "explanation": "The wording asks for a probable cause, and the ten equal errors in three features make a shared source probable.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "'ViBench, nine models including Claude Opus 4.6 and GPT-5.2, 105 artifacts'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A wrong date from the first version is the probable cause of the three wrong views.",
+      "inEvidence": "Results fall when models extend their own code.",
+      "severity": "none",
+      "explanation": "The causal step rests on the facts of the case, such as the same ten bookings, and not on a correlation from the research.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The probable cause in one app.",
+      "inEvidence": "A result across 105 artifacts.",
+      "severity": "none",
+      "explanation": "The question asks what is most likely, so it states no certain result for this app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "This app has a fault that spread.",
+      "inEvidence": "Seven of nine models degraded.",
+      "severity": "none",
+      "explanation": "The question does not say that an extension by the same model always spreads faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player finds the source of one fault.",
+      "inEvidence": "A difference across benchmark tasks.",
+      "severity": "none",
+      "explanation": "The clues in the setup lead to the source, and the question asks only for the most likely cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed model.",
+      "inEvidence": "Nine models of 2026.",
+      "severity": "none",
+      "explanation": "One example with an unnamed model does not claim that all models behave in this way.",
+      "suggestedFix": ""
+    }
+  ]
+}

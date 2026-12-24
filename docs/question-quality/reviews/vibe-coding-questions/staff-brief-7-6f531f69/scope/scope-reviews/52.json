@@ -1,0 +1,97 @@
+{
+  "questionKey": "zQIM4DeiviWx",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "People in a company who build tools from prompts and 'work like most people who build in this way'",
+      "inEvidence": "'Vibe coders', from 101 practitioner sources, students and a hackathon",
+      "standing": "match",
+      "explanation": "The setup says that these builders follow the general pattern, and the practitioner sources cover more than students.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A builder ticks 'I checked the tool' before a release, and the form gives no method",
+      "inEvidence": "How vibe coders verify the output of the AI",
+      "standing": "match",
+      "explanation": "The claim does not mention a release form. The form prescribes nothing, so the usual habit still applies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The kind of check: a run of the tool and a look at the result",
+      "inEvidence": "'Mostly verify by running the app' and 'rarely analyze or edit the code'",
+      "standing": "match",
+      "explanation": "The correct answer is the measured habit, and two wrong answers are the code reading that the claim calls rare.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A run of the tool is more usual than code reading",
+      "inEvidence": "Running is the main check, and analysis of code is rare",
+      "standing": "match",
+      "explanation": "The order of the two habits is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No mention that many builders skip the check or give it to the AI",
+      "inEvidence": "'Quality assurance is often skipped' or 'delegated back to the AI'",
+      "standing": "match",
+      "explanation": "Those habits are not among the answers, and they do not make another answer better. A player still learns that the tick means little more than a run.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'A typical builder most likely'",
+      "inEvidence": "'Mostly', with a moderate grade",
+      "standing": "match",
+      "explanation": "Both speak of what is usual, not of each builder.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'Grey literature review of 101 practitioner sources', 'think-aloud study with students', and a hackathon 'observing limited engagement'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Only a habit is described",
+      "inEvidence": "Described habits of vibe coders",
+      "severity": "none",
+      "explanation": "The question does not say why builders run the tool or what follows from it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "'A typical builder'",
+      "inEvidence": "A pattern across sources and participants",
+      "severity": "none",
+      "explanation": "'Typical' names the pattern and does not fix the behavior of one named person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Most likely'",
+      "inEvidence": "'Mostly verify by running the app'",
+      "severity": "none",
+      "explanation": "The question asks for the most probable act, and the evidence makes this one the most probable.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No tool failed",
+      "inEvidence": "No benchmark is used",
+      "severity": "none",
+      "explanation": "The question is about the behavior of people before a release.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Builders of internal tools in a company",
+      "inEvidence": "Practitioner sources, a study with students on Replit, and a hackathon",
+      "severity": "none",
+      "explanation": "The step from students to a company is covered by the 101 practitioner sources and by the stated condition that these builders work 'like most people who build in this way'.",
+      "suggestedFix": ""
+    }
+  ]
+}

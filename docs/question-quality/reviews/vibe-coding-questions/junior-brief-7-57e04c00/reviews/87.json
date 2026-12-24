@@ -1,0 +1,54 @@
+{
+  "questionKey": "ffgTzO5UJS4X",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Notes survive a reload in one browser but do not appear in another browser with the same account. Why?",
+  "inferredObjective": "The player can recognize that an app keeps its data only in the browser, although a reload makes the save look real.",
+  "givenInformation": [
+    "The note survives a reload in the first browser",
+    "The same account in a second browser shows the correct name and no notes",
+    "The first browser still shows the note a day later"
+  ],
+  "explanationOnly": [
+    "Browsers have a local storage area that survives a reload and that other browsers cannot read",
+    "The website has smooth animations"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Data that survives a reload in one browser and is absent in another one sits in the storage of the first browser. The correct name shows that the account itself works on the server.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A browser can keep data locally, and this data survives a reload.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The second browser uses the same account.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The first browser loaded the page again on the second day, and does not only show a page that stayed open.", "kind": "missing", "changesAnswer": false, "resolvedBy": "A statement that the first browser still shows the note after a new reload." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A new account starts with no notes, which matches the empty list.", "assumptions": ["The second login made a separate account"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that it is the same account, and the page shows the correct name.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Stale cached pages are a common cause of missing new content.", "assumptions": ["The second browser visited the page before the note existed"], "contradictsScenario": false, "standing": "wrong", "reason": "Nothing says that the second browser opened the site before, and a fresh login that shows the name points to a current page.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The first browser keeps the note itself, so a reload finds it there and no other browser can.", "assumptions": ["The site uses local browser storage"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the reload, the second browser and the note that stays in the first browser.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A day passed, the session ended, and data that the server ties to a session disappears with it.", "assumptions": ["The first browser shows only a page that nobody loaded again"], "contradictsScenario": false, "standing": "wrong", "reason": "The note still appears in the first browser a day later, which does not fit a deletion. The rare design that this needs is also less likely than local storage.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The cause that fits the behavior of both browsers", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"The first browser still shows the note\" does not say if the page was loaded again. An open page that nobody reloaded shows the note even when the server deleted it, which gives answer D some support.",
+      "recommendation": "Write that the first browser still shows the note after a reload."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The words \"and smooth animations\" add no fact that the answer needs.",
+      "recommendation": "Delete \"and smooth animations\"."
+    }
+  ],
+  "verdict": "keep"
+}

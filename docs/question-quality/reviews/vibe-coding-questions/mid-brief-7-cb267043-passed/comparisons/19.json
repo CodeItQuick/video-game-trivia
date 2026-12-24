@@ -1,0 +1,9 @@
+{
+  "questionKey": "26hrEWInEq2+",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to keep a share of task attempts apart from a share of students. The text tests this with the teacher who turns \"one third of the task attempts\" into \"one third of the class\". The player says what a shown result does not support, so the written type fits.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup puts \"one third of the task attempts\" beside \"one third of the class\", and only one answer speaks of \"one task\" and \"the next\". A careful reader with no software experience can find it by logic.", "suggestedFix": "Make a second answer also concern the unit of the count, so that the player must work out which change of unit breaks the plan." }
+  ]
+}

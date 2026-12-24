@@ -1,0 +1,92 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 56,
+      "questionKey": "UHJ49mnxorP/",
+      "claimIds": [
+        "vibe_coding-53"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"527 accounts from a 2025 survey of researchers who write code, with a 2025 grey literature review\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 58,
+      "questionKey": "l+QkBHwdMi+z",
+      "claimIds": [
+        "vibe_coding-27"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"A 2024 within-subjects study of 106 students with GPT-4\", in which explanations and compiler messages were compared across 6 tasks"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "cause",
+          "inQuestion": "The time stays the same \"because a clearer error still leaves the repair to find\".",
+          "inEvidence": "The studies support the missing effect on speed. The claim does not name the reason for it.",
+          "severity": "minor",
+          "explanation": "The reason after \"because\" comes from the setup, where most time went to the choice of a change, and not from the claim. A player who learns the exact finding still makes the same plan.",
+          "suggestedFix": "Change the answer to \"The same time, because an error that feels clearer is not repaired faster\"."
+        }
+      ]
+    },
+    {
+      "position": 73,
+      "questionKey": "TZIeCM12nDAE",
+      "claimIds": [
+        "vibe_coding-37"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"ProjDevBench with six agents in 2026\". The boundary does not state the design of the backend constraint study"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 80,
+      "questionKey": "uquGxxShowHg",
+      "claimIds": [
+        "vibe_coding-09"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A multivocal review of 28 peer-reviewed and 19 grey sources\" and \"a 2026 mixed-methods study of 85 surveyed users and 39 interviews\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 91,
+      "questionKey": "B6ArzFpLN0De",
+      "claimIds": [
+        "vibe_coding-101"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"a 2024 user study\" in which accuracy with step explanations is compared with \"56 and 67 percent for two earlier correction methods\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

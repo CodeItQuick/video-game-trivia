@@ -1,0 +1,100 @@
+{
+  "questionKey": "pjsnqNjQalGp",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a first programming course.",
+      "inEvidence": "917 introductory students in a prompt-centered course.",
+      "standing": "match",
+      "explanation": "A first programming course has introductory students.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Program 1 runs but skips a number, and its prompt is correct. Program 2 obeys a wrong prompt. Students can change the prompt or the code.",
+      "inEvidence": "A \"runnable bug in generated code\", and \"a wrong program caused by the prompt\".",
+      "standing": "match",
+      "explanation": "The two programs are examples of the two fault types. The random order and the equally simple code are added details that the claim does not name, and they do not change the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which part the students edit, the code or the prompt.",
+      "inEvidence": "Learners \"edit the code directly\" or \"refine the prompt\".",
+      "standing": "match",
+      "explanation": "Both are about the type of repair that the learner selects. The question does not use the result about success on the next attempt.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The place of the fault decides the place of the repair.",
+      "inEvidence": "A bug in the code goes with code edits, and a fault in the prompt \"leads them to refine the prompt\".",
+      "standing": "match",
+      "explanation": "\"Changed the part with the fault\" is a summary of the two halves of the claim, in the same direction.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The case stays in a beginner course.",
+      "inEvidence": "One 2026 course with injected bugs, and models that are not named.",
+      "standing": "match",
+      "explanation": "The question keeps the setting of the study, so the player does not learn a rule about professionals.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Most students\" repair in this way, and the player selects the explanation that \"fits\".",
+      "inEvidence": "Moderate grade: learners \"tend to\" do this.",
+      "standing": "match",
+      "explanation": "\"Most\" agrees with \"tend to\", and \"fits\" does not claim proof.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"2,636 sessions from 917 introductory students in a 2026 prompt-centered course with injected bugs\". The bugs were injected, but the words name no assignment of students to the two fault types"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The different repairs fit the different places of the fault.",
+      "inEvidence": "A wrong program caused by the prompt \"leads them to refine the prompt\", in sessions with injected bugs.",
+      "severity": "none",
+      "explanation": "The answer describes which part the students changed, and the claim itself uses \"leads\" for the same relation. The question adds no stronger cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"Most students\" in the course.",
+      "inEvidence": "A tendency across 917 students.",
+      "severity": "none",
+      "explanation": "The question makes no statement about one certain student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Most students edit the code of program 1 and the prompt of program 2.\"",
+      "inEvidence": "Learners \"tend to edit the code directly\" when the code has the bug.",
+      "severity": "none",
+      "explanation": "\"Most\" leaves room for students who repaired in another way.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The faults of the two programs are given facts, and the question is about the repairs.",
+      "inEvidence": "Repair behavior of learners, with no scores of systems.",
+      "severity": "none",
+      "explanation": "The question does not ask why a system produced a wrong program.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students in a first course.",
+      "inEvidence": "Introductory students in one course.",
+      "severity": "none",
+      "explanation": "The question does not move the result to professionals or to a named tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

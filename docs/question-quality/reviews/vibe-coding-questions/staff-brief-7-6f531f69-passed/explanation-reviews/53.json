@@ -1,0 +1,15 @@
+{
+  "explanationKey": "N3OffJ40whud",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Only a source outside the app and its tests, such as the guideline, shows that an expected dose is wrong\" supports a new calculation from the medical guideline.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Expected doses, more tests from the tool, strange doses and code that no test runs are all displayed. The 17 corrected results belong to the cited case report, not to the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains the blind spot: a pass shows only that the app and the expected value agree, so \"if both are wrong in the same way, the test passes\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It says that the coverage measure \"finds gaps\", while \"the wrong doses in question are in cases that the tests do run\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The report is credited only with the 78 passed cases and the 17 corrected results, as in the evidence. The need for an outside source follows from the logic of a test and is not claimed as a finding.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"In a 2026 case report, an app that a clinician built\" shows one case and its year. The finding is an illustration, so no further limit changes the review step.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to check expected values against an independent source when one tool wrote both the app and its tests.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the AI tool wrote the tests, that each compares a dose with an expected dose, and that all pass. The question asks about doses that these tests accept, and the answer itself names the guideline.", "suggestedFix": "" }
+  ]
+}

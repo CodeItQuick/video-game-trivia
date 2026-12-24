@@ -1,0 +1,86 @@
+{
+  "questionKey": "sq6ohomJsALO",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An agent that can play its own game gets one extra instruction for its last check. Which instruction catches the kind of fault that agent-built games usually have?",
+  "inferredObjective": "The player knows that generated games usually start and look right but break their rules, and can turn that into a check through play.",
+  "givenInformation": [
+    "The agent builds a small puzzle game from a specification.",
+    "The agent can start and play the game.",
+    "The goal is a game that does what the specification says.",
+    "One line about the final check can be added."
+  ],
+  "explanationOnly": [
+    "Benchmark results on generated games that run but have wrong mechanics."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Generated games usually run without an error, while win, loss and move rules are wrong. Play to the endings exercises those rules, and the goal is agreement with the specification.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The usual weakness is wrong game logic and not a crash at the start.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A small puzzle game has few enough kinds of ending for the agent to reach them.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Games depend on input and drawing, and those can differ between browsers.",
+      "assumptions": ["The game runs in a browser", "Browser differences are the common fault"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Modern browsers agree on what a small puzzle game needs, and the check does not compare the game with the specification.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The end states depend on all the rules, so a full play reveals moves, wins and losses that differ from the specification.",
+      "assumptions": ["The agent knows the rules from the specification"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It uses the ability to play and tests the behavior that the specification defines.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "An error at the start blocks everything else, so a clean start is the cheapest necessary check.",
+      "assumptions": ["Agents often deliver games that throw errors"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A broken rule gives no error message, so the game can pass this check and still ignore the specification.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A second read finds errors that the agent missed when it wrote the code.",
+      "assumptions": ["The agent sees its own logic errors from the text alone"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A model tends to accept its own code on a reread, and the check leaves the ability to play unused.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "usual",
+      "decidedBy": "The most frequent fault in games from agents",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,18 @@
+{
+  "questionKey": "YP3rYGWeW5LT",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives trace prompts with absent context to missing knowledge of how a model uses its input. The question reaches that knowledge through the choice of a course topic, so the concept is the same.",
+  "flags": [
+    {
+      "kind": "different-type",
+      "explanation": "The question asks \"Which new topic addresses this fault\", and the four answers are topics that the teacher can add. The player chooses a remedy and does not name a cause, so practical-application fits better than diagnosis.",
+      "suggestedFix": "Change the type to practical-application, or ask \"Which missing knowledge best explains this fault in the prompts?\" to keep diagnosis."
+    },
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup states the fault: the prompts refer to files and decisions \"that are nowhere in the chat\". The marked answer speaks of \"the text it gets\", and no other answer concerns the input. A player can match the two without knowledge of language models.",
+      "suggestedFix": "Shorten the marked answer to \"How a model forms its answer\", so that the player must supply the link between the input and the fault."
+    }
+  ]
+}

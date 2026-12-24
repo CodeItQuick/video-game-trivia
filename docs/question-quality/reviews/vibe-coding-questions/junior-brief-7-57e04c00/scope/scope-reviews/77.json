@@ -1,0 +1,100 @@
+{
+  "questionKey": "C90fI5hPFBv7",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a programming course for beginners.",
+      "inEvidence": "Novices: 106 students, and 103 crowdsourced participants.",
+      "standing": "match",
+      "explanation": "Beginner students are the novices of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An AI explanation is added to each compiler error, and teachers choose between four trial designs.",
+      "inEvidence": "GPT-4 explanations against compiler messages in one within-subjects study. Trial designs were not compared.",
+      "standing": "wider",
+      "explanation": "The explanation setting fits, but the assignment by chance is a fact about research methods that the claim does not give. The claim rules out the trials that rate clarity or estimate time. It does not rule out the trial without explanations now and with them next month.",
+      "suggestedFix": "Replace the option about next month with one more trial that measures an opinion, so that the choice depends on measured repair time against a perceived gain."
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The time to repair, separate from clarity ratings and estimates of saved time.",
+      "inEvidence": "Novices \"feel the error is clearer without making them fix it faster\", and \"perceived gains did not reach objective debugging performance\".",
+      "standing": "match",
+      "explanation": "The question asks for objective speed, and the claim makes the same separation between feeling and speed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Leaves open if explanations make repairs faster.",
+      "inEvidence": "Explanations beat compiler messages in only 1 of 6 tasks.",
+      "standing": "match",
+      "explanation": "The setup says that the teachers want to know, so it states no direction against the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No model or task is named.",
+      "inEvidence": "GPT-4 in 2024 and a crowdsourced study in 2026.",
+      "standing": "match",
+      "explanation": "A new trial in the teachers' own course does not depend on the result for GPT-4.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which trial answers the teachers' question best?\"",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question ranks trials and gives no result as sure.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"A 2024 within-subjects study of 106 students with GPT-4\", in which explanations were compared with compiler messages on set tasks"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Asks how to find out if explanations make repairs faster.",
+      "inEvidence": "A comparison of two assigned kinds of message.",
+      "severity": "none",
+      "explanation": "The effect is an open question in the setup and not a statement.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A trial with groups of students in one course.",
+      "inEvidence": "Results for groups of students.",
+      "severity": "none",
+      "explanation": "No result is predicted for one student or for this course.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Gives no expected result of the trial.",
+      "inEvidence": "A gain in 1 of 6 tasks.",
+      "severity": "none",
+      "explanation": "Nothing is said to happen always or often.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task is explained.",
+      "inEvidence": "Task results of a student study.",
+      "severity": "none",
+      "explanation": "The question is about the choice of a trial and not about the reason for a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Stays with beginners in a course.",
+      "inEvidence": "Students and novices.",
+      "severity": "none",
+      "explanation": "The group is the studied group, and no result is moved to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

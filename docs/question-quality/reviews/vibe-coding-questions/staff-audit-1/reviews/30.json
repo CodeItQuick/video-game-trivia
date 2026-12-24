@@ -1,0 +1,56 @@
+{
+  "questionKey": "MGJfkyKH62Z2",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A manager wants to hire people who build with AI, on the basis of a score for general familiarity with AI. What does research say that this score tells the manager?",
+  "inferredObjective": "The player knows that general familiarity with AI is a weak signal for the ability to build software with AI, and that a hiring process needs a better one.",
+  "givenInformation": [
+    "A hiring manager selects AI builders.",
+    "The planned criterion is a score for general AI familiarity."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "A general familiarity score measures exposure or self-report. It does not measure how a person specifies, tests and corrects software, so it is a poor predictor of build results.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "\"The evidence\" is research that compared familiarity scores with build results and found almost no relation.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The study, the outcome that it measured and the strength of the relation." },
+    { "text": "General familiarity is different from practiced skill in building software.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for the one skill that the score predicts best, even if the relation is weak.", "answer": "C", "removedByText": false, "resolvedBy": "Ask how well the score predicts the quality of the finished build." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A person who knows the tools loses less time on how to use them.", "assumptions": ["General familiarity includes the build tools."], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds when the score covers the same tools, but the setup calls it general.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A person who knows the limits of AI checks its code for risks more often.", "assumptions": ["Familiarity includes knowledge of security risks."], "contradictsScenario": false, "standing": "wrong", "reason": "Secure code depends on security knowledge and review, and a general AI score measures neither.", "resolvedBy": "" },
+    { "answer": "C", "argument": "People who use AI often learn how to state a request, so their prompts improve.", "assumptions": ["Frequent use gives skill in build prompts."], "contradictsScenario": false, "standing": "edge-case", "reason": "Practice can help with prompts, but use of a chatbot for daily tasks does not show that a person can specify software.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The score is about exposure to AI, and the job needs clear specifications, tests and judgment. A work sample shows these, and the score does not.", "assumptions": ["Build skill and general familiarity are nearly independent."], "contradictsScenario": false, "standing": "defensible", "reason": "It fits a general score that is used for a specific job, and it is the answer that changes the plan of the manager.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["the evidence", "AI builders", "general AI familiarity scores"],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"The evidence\" has no source and no measured outcome. If it measured prompts, \"Prompt quality\" can be right. The player must guess which study is meant and what it compared with the score.",
+      "recommendation": "State the outcome, for example the quality of the finished app, and ask how well the score predicts it."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Three answers name a skill, and \"Very little\" is the only one that names an amount. With the question covered, it stands out as the special answer.",
+      "recommendation": "Give all four answers one form, such as four strengths of the relation or four things that the score predicts."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"AI builders\" can mean people who build AI systems or people who build apps with AI tools.",
+      "recommendation": "Write \"people who build apps with AI tools\"."
+    }
+  ],
+  "verdict": "reword"
+}

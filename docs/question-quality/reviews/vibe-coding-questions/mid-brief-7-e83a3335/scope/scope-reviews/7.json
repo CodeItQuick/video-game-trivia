@@ -1,0 +1,100 @@
+{
+  "questionKey": "xrVvjpbHa2cJ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One person and one AI model that work together on generated code.",
+      "inEvidence": "737 participants in experiments with humans and AI in vibe coding.",
+      "standing": "match",
+      "explanation": "The pair of the setup is one case of the human and AI hybrids that the experiments compared.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Ten rounds, each with an instruction for the code generator and a score of the result.",
+      "inEvidence": "Vibe coding in which the instruction and the evaluation come from a human or from the AI.",
+      "standing": "match",
+      "explanation": "The two jobs are the same two roles as in the claim. The web page and the number of rounds are details that the claim does not name, and the finding still applies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The quality of the final page.",
+      "inEvidence": "Performance, with hybrids that \"did best\".",
+      "standing": "match",
+      "explanation": "The best final page is the performance of the pair in this example.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The person instructs and the AI scores, which is better than the reverse or a mix.",
+      "inEvidence": "\"Hybrids did best when humans gave the instructions and the AI evaluated\", and AI instructions often collapsed performance.",
+      "standing": "match",
+      "explanation": "The correct answer repeats the best division of the claim. Each wrong answer gives some or all instructions to the AI.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The AI model has no name and no version.",
+      "inEvidence": "\"Models not named in the abstract\".",
+      "standing": "match",
+      "explanation": "The question does not attach the result to a named model, and the unknown models do not change which division the evidence supports.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which division of the two jobs do you choose to get the best final page?\"",
+      "inEvidence": "Grade moderate, from 20 experiments.",
+      "standing": "match",
+      "explanation": "The question asks for a choice with the best prospect. It does not promise the result, and the set of experiments supports that choice.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"20 experiments with 737 participants, 2026\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The division of the jobs changes the quality of the page.",
+      "inEvidence": "Experiments that compared human-led and AI-led instruction.",
+      "severity": "none",
+      "explanation": "An experimental design supports an effect of the division on the performance.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One person chooses a division for one page.",
+      "inEvidence": "Results across participants.",
+      "severity": "none",
+      "explanation": "A choice under uncertainty uses the group result as the best expectation and does not make the page certain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The division to choose for the best page.",
+      "inEvidence": "AI instructions \"often\" collapsed performance.",
+      "severity": "none",
+      "explanation": "The question does not say that AI instructions always fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The setup has no failed page.",
+      "inEvidence": "Experiments, and not a benchmark of systems.",
+      "severity": "none",
+      "explanation": "Nothing in the question explains one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI model and a web page.",
+      "inEvidence": "Experiments on vibe coding with models that the abstract does not name.",
+      "severity": "none",
+      "explanation": "The claim itself speaks of vibe coding in general, and the question applies it to one ordinary example.",
+      "suggestedFix": ""
+    }
+  ]
+}

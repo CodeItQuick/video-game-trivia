@@ -1,0 +1,15 @@
+{
+  "explanationKey": "uVD78nR2q3mE",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'So a first plan expects most of the work in the server part, and it keeps most of the screens' agrees with the marked assumption in both halves.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It refers to the first plan, the screens, the server part, the tests and the link, which the player sees. The platform scores are presented as results of an evaluation.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the finding of 'polished user interfaces over absent or broken backends', with a very low score for many users at one time, which matters for an app with 200 people.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It says that the plan for the link assumes 'a server part that is almost ready'. After the finding about broken backends, the player sees why that assumption fails.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The evaluation results stand in the past tense with their source. The planning advice follows after 'So', and nothing says that the evaluation measured repair work.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives six platforms, the year 2026 and the small sample that the authors only describe. It draws the practical consequence: 'correct the plan when you see the code'.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to reserve most of the takeover effort for the server part and to revise this after a look at the code.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The generated server part, the 200 users and the plan before the code are all in the setup. The explanation brings only findings from outside.", "suggestedFix": "" }
+  ]
+}

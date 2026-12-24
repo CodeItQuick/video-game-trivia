@@ -1,0 +1,15 @@
+{
+  "explanationKey": "fKWPa4Jrvuq+",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The assistant that runs the tests itself is the only such change\" supports the marked answer directly.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses \"the explanation, the button and the list\", which are the three other displayed answers, and names no letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason: beginners \"rarely verify the solution\", so a change fits the habits \"when it needs no check by the student\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the button reads that it helps a good student but \"waits for a check that beginners rarely make\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The findings are tied to the two studies, the conclusion starts with \"So\", and the last sentence says that \"the studies did not test these four changes\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the 15 first-course students with ChatGPT in 2024, the 2025 Replit think-aloud study, and the share of about a third.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to build the check into the tool and not to wait for a novice to start it.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The wrong programs, the tests of the teacher and the goal are all in the setup. The habits of beginners are subject knowledge.", "suggestedFix": "" }
+  ]
+}

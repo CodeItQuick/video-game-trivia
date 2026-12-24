@@ -1,0 +1,100 @@
+{
+  "questionKey": "vpj61wfYgUjm",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a first programming course who write prompts for an AI model.",
+      "inEvidence": "917 introductory students in a prompt-centered course.",
+      "standing": "match",
+      "explanation": "The course level and the way of work are the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One wrong program contradicts a good prompt, and the three others follow a prompt that asks for the wrong thing.",
+      "inEvidence": "A 'runnable bug in generated code' is set against 'a wrong program caused by the prompt'.",
+      "standing": "match",
+      "explanation": "A program that skips the last number although the prompt says 'each positive number' is a bug in the code. The other options are caused by the words of the prompt.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether students edit the code or the prompt, and whether they pass afterwards.",
+      "inEvidence": "Direct code edits, prompt refinement and success on the next attempt.",
+      "standing": "match",
+      "explanation": "'edited the code and not the prompt, and many passed' uses both measures of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "From the observed code edits back to a bug in the code as the likely trigger.",
+      "inEvidence": "A runnable bug leads to code edits, and a prompt fault leads to prompt edits.",
+      "standing": "match",
+      "explanation": "The question reads the finding backwards, but the claim gives both branches with opposite reactions, so the inference holds as the most likely one.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A small list task in a course, with no named model.",
+      "inEvidence": "Injected bugs in one 2026 course, models not named.",
+      "standing": "match",
+      "explanation": "That the bugs were injected does not change which reaction fits which wrong program.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'most likely', 'most students' and 'many passed'.",
+      "inEvidence": "Learners 'tend to' edit the code and 'succeed more often'.",
+      "standing": "match",
+      "explanation": "The question speaks of a tendency, as the claim does.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "unknown",
+    "basis": "'2,636 sessions from 917 introductory students in a 2026 prompt-centered course with injected bugs'. The bugs were placed by the researchers, but the text does not say if students were assigned to conditions."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The type of the wrong program most likely goes with the reaction of the group.",
+      "inEvidence": "A wrong program caused by the prompt 'leads them to refine the prompt'.",
+      "severity": "none",
+      "explanation": "The question infers which program the group had and states no cause beyond the words of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A statement about group 1, where 'most students' edited the code.",
+      "inEvidence": "Tendencies across 917 students.",
+      "severity": "none",
+      "explanation": "The question treats a group and asks for what is most likely.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'most likely have'.",
+      "inEvidence": "'tend to edit the code directly'.",
+      "severity": "none",
+      "explanation": "The tendency is not turned into a rule.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Asks for the program that preceded the edits, not for why a model failed.",
+      "inEvidence": "Behavior of learners, not scores of systems.",
+      "severity": "none",
+      "explanation": "No benchmark or corpus difference explains a failure here.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students in a first course.",
+      "inEvidence": "Introductory students in one course.",
+      "severity": "none",
+      "explanation": "The finding about students is applied to students only.",
+      "suggestedFix": ""
+    }
+  ]
+}

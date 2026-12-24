@@ -1,0 +1,13 @@
+{
+  "questionKey": "+/g2bAB2bhvz",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask what the success count does when the regression tests leave the score. The inferred one adds the logic that a removed condition cannot lower the count, which is the same act in more detail. A stated change with a result to name fits prediction.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup defines success as \"only if two groups of tests pass\" and says what each group tests. Logic then shows that one condition less cannot lower the count, and that group 1 still covers the new feature, so the definitions alone lead to the marked answer.",
+      "suggestedFix": "Do not explain the role of group 2. Name it only as the existing tests of the product, so that the player must know that a new feature can break old functions."
+    }
+  ]
+}

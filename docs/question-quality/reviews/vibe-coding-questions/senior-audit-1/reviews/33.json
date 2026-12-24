@@ -1,0 +1,56 @@
+{
+  "questionKey": "C5L4cP9Lbo/u",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An agent made a website that looks complete. Which check finds the kind of fault that some unnamed evidence says such sites have?",
+  "inferredObjective": "The player knows that a polished AI-built site can lack working behavior behind the interface, and picks a check of function over a check of looks.",
+  "givenInformation": ["An agent built the website", "Every page looks finished", "The animations are smooth"],
+  "explanationOnly": ["The year 2026"],
+  "selectedAnswer": "A",
+  "selectedReason": "The setup stresses the appearance. The usual hidden fault is that the interface has no working storage behind it. A reload after a save shows that at once.",
+  "confidence": 0.78,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "'The evidence' is about missing function behind a finished interface.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement in the setup of what the evidence found" },
+    { "text": "The website saves data from its users.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A feature in the setup that stores data, such as a form or an account" },
+    { "text": "Agents often build an interface with mock data or with state that a reload deletes.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "'The evidence' is the research on poor accessibility of generated pages, which often reports low contrast.", "answer": "B", "removedByText": false, "resolvedBy": "The subject of the evidence" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A page can look perfect and lose each record on a reload. No visual check finds that.", "assumptions": ["The site stores data", "The evidence is about function"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only check of behavior behind the interface, and the setup already settles the looks.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Low contrast is a frequent accessibility failure, and an owner who finds the page attractive overlooks it.", "assumptions": ["The evidence is about accessibility"], "contradictsScenario": false, "standing": "edge-case", "reason": "It is correct only if the unnamed evidence concerns accessibility. The emphasis on a finished look points to function.", "resolvedBy": "The subject of the evidence" },
+    { "answer": "C", "argument": "A comparison with the design finds small layout faults.", "assumptions": ["A reference design exists"], "contradictsScenario": true, "standing": "wrong", "reason": "It checks the appearance, which the setup says is finished.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Heavy animation libraries slow the first load, and a developer on a fast machine does not see it.", "assumptions": ["The evidence is about speed"], "contradictsScenario": false, "standing": "wrong", "reason": "Slow load is visible in ordinary use and is not the main hidden fault of a site that only looks complete.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "best", "decidedBy": "Which check finds the fault that 'the evidence' describes", "isStated": false, "changesAnswer": true, "resolvedBy": "The fault that the evidence describes" }
+  ],
+  "secondReadWords": ["what the evidence warns about", "Saved-data reload"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "'What the evidence warns about' refers to evidence that the setup never mentions. A player who knows the accessibility research can pick 'Contrast check' for a sound reason. 'Best' also depends on this missing fact.",
+      "recommendation": "Replace the phrase with the risk itself, for example 'Which check best shows whether the features work?'."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says only 'your website'. A site with static pages saves nothing, and then 'Saved-data reload' does not apply.",
+      "recommendation": "Name one feature that stores data, such as a booking form."
+    },
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'Saved-data reload' is not a usual name for a check. The player reads it twice to see that it means: save, reload, and look for the data.",
+      "recommendation": "Write 'Save, then reload'."
+    }
+  ],
+  "verdict": "reword"
+}

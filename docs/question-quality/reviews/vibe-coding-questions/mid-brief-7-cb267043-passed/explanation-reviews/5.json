@@ -1,0 +1,15 @@
+{
+  "explanationKey": "+9Tyd6CwSG+R",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "Warned professionals \"still missed critical flaws, and many of these flaws needed no technical knowledge\", so the staff can miss flaws outside the code.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The warning, the business knowledge, the rejected correct analysis and the management all occur in the displayed text.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The study result about flaws that need no technical knowledge shows why a developer check of the code alone leaves a gap.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"Knowledge of the business and a warning do not make the staff a safe check\" answers the player who trusted the business knowledge, because the people in the study had that knowledge.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is tied to \"a 2025 study\". The conclusion starts with \"So\", and the second check is an instruction that is not credited to the study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year, the single study and its population of marketing and sales professionals are given, and that population matches the sales staff of the setup.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It says what to do: give the flaws outside the code a second check, \"such as a comparison with a known result\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The goal that no serious flaw reaches the management, which decides against the answer about rejected analyses, is already in the setup.", "suggestedFix": "" }
+  ]
+}

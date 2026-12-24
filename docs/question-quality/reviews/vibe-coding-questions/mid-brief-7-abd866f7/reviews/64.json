@@ -1,0 +1,37 @@
+{
+  "questionKey": "dwmhgaKBLMXq",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Ten developers separately generate websites with a model, and one accessibility check runs on all of them. What pattern of faults will appear?",
+  "inferredObjective": "The player can predict that a model repeats the same accessibility faults for different users, so the faults are systematic and not personal.",
+  "givenInformation": [
+    "Ten professional web developers each build one client website",
+    "Each uses an AI model",
+    "They work alone with their own prompts",
+    "The same accessibility check runs on all ten websites"
+  ],
+  "explanationOnly": [
+    "The developers are professionals, which shows that experience alone does not prevent the faults"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Models learn from web code with common accessibility faults, such as low contrast and missing labels. Without an explicit request they repeat these faults, whoever writes the prompt.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Generated web code has typical accessibility faults that return across prompts", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Most of the developers do not ask for accessibility or repair it by hand", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The developers use the same model or models with similar habits", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Senior developers know the accessibility rules and correct the output, so the newest developers ship more faults.", "assumptions": ["Experience leads to accessibility prompts and reviews"], "contradictsScenario": false, "standing": "wrong", "reason": "Accessibility is widely neglected by experienced developers too, and the scenario gives no difference in experience.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Separate work, separate prompts and separate clients produce different code, so the faults differ.", "assumptions": ["The prompt determines the faults more than the model does"], "contradictsScenario": false, "standing": "wrong", "reason": "The defaults of the model are the shared cause, and prompts that omit accessibility leave those defaults in place.", "resolvedBy": "" },
+    { "answer": "C", "argument": "More pages give the check more elements to flag, so the count of faults grows with the size.", "assumptions": ["The result is a raw count of faults", "The sizes differ much"], "contradictsScenario": false, "standing": "edge-case", "reason": "Size can raise the count, but small sites get the same kinds of faults, and the scenario gives no page counts.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The model is the common factor of ten independent builds, and the same check finds its usual faults on most of them.", "assumptions": ["The model has stable weak points in accessibility"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with what web developers see in generated markup and with the shared tool in the scenario.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "nfUeuas/cPWu",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Researchers who write analysis scripts with an AI tool",
+      "inEvidence": "527 accounts from a survey of researchers who write code",
+      "standing": "match",
+      "explanation": "The group in the setup is the surveyed group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each author checks in their own way and then gives a rating of their own certainty",
+      "inEvidence": "Self-reported accounts of how researchers check AI output and how confident they are in the check",
+      "standing": "match",
+      "explanation": "Different ways of checking with a self-rating afterwards is the situation that the survey describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The rating of how sure the author is 'that the script is correct' says little about whether the author 'checked carefully'",
+      "inEvidence": "'confidence in the check tracks confidence in the tool and in oneself, not the strategy used'",
+      "standing": "wider",
+      "explanation": "The evidence relates confidence in the check to the strategy, which is the kind of check. The question asks about care, and the claim does not say that care within a strategy was measured. The rating is also about the script and not about the check.",
+      "suggestedFix": "Ask 'How well does a rating of 5 show which kind of check the author did?', and let the author rate how sure they are of their check."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The rating goes with trust in the tool and in oneself",
+      "inEvidence": "Confidence tracks confidence in the tool and in oneself",
+      "standing": "match",
+      "explanation": "'Goes with' has the same direction and the same meaning as 'tracks'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Researchers, analysis scripts and an unnamed AI tool",
+      "inEvidence": "Survey of researchers, tools of 2025, models not named",
+      "standing": "match",
+      "explanation": "The question stays with researchers, and the missing model name does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The rating shows it 'poorly'",
+      "inEvidence": "Moderate grade, confidence does not track the strategy",
+      "standing": "match",
+      "explanation": "'Poorly' describes a weak sign and does not exclude that some authors with a 5 checked well.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'527 accounts from a 2025 survey of researchers who write code, with a 2025 grey literature review'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "'because the rating goes with trust in the tool and oneself'",
+      "inEvidence": "A survey association between forms of confidence",
+      "severity": "none",
+      "explanation": "'Goes with' states an association. 'Because' gives the reason why the sign is poor, not a cause of the rating.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "What a rating of 5 shows about the author",
+      "inEvidence": "A pattern across survey accounts",
+      "severity": "none",
+      "explanation": "The answer warns against a conclusion about one author from the rating, so it does not make one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Poorly'",
+      "inEvidence": "Confidence tracks trust and not strategy",
+      "severity": "none",
+      "explanation": "The answer grades the strength of a sign and states no result as certain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No system failure is explained",
+      "inEvidence": "A survey of people",
+      "severity": "none",
+      "explanation": "The scenario has no failed script and no benchmark result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Researchers with an AI tool",
+      "inEvidence": "Researchers who write code with the tools of 2025",
+      "severity": "none",
+      "explanation": "The finding is applied to the group that gave the accounts.",
+      "suggestedFix": ""
+    }
+  ]
+}

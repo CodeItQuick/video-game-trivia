@@ -1,0 +1,13 @@
+{
+  "questionKey": "vI0sfkjwrrZ8",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for a trial task that reaches the part where novices fail, which is the later change of a generated site. The player chooses one action with time for one task, so practical-application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup says that all owners completed the start wizard and that they \"will run their sites alone\". Two answers say \"Use the wizard\" again and one only reads the site, so \"Move the contact button\" is the only task that changes the site. General reasoning about untested work selects it.",
+      "suggestedFix": "Replace one of the two wizard answers with another owner task on the finished site that the tool guides, so that the player must know which later work has no guide."
+    }
+  ]
+}

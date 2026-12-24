@@ -1,0 +1,13 @@
+{
+  "questionKey": "aqo+igsHa8Fw",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives aim a small expert sample at the pages with a clean report, to learn if that report is enough for a release. The player chooses the pages to test within a limit of 20, so practical-application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The rule is \"release each page without reports\", and the question asks if \"the release rule is safe\". Logic alone leads to the 140 pages, and the player does not need to know that a checker misses faults of meaning.",
+      "suggestedFix": "Change the answers to four checks of the clean pages, so that the player must know which faults an automated checker cannot see. If the choice of a sample is the real goal, change the written objective to that skill of reasoning."
+    }
+  ]
+}

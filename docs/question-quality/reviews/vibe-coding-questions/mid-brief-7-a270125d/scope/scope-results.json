@@ -1,0 +1,77 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 6,
+      "questionKey": "CazDfiTiGhIm",
+      "claimIds": [
+        "vibe_coding-79"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"degrade under sustained load: in 48- to 50-hour runs\" across \"application and environment combinations\". The researchers set the load, the applications and the environments."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 11,
+      "questionKey": "xCGiWcKGjNdY",
+      "claimIds": [
+        "vibe_coding-87"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"A 2024 controlled study with a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini\". The first is a controlled study, and the second reports the failures of students in a course."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 20,
+      "questionKey": "xXwMRbSo8lfv",
+      "claimIds": [
+        "vibe_coding-36"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Two 2026 end-to-end web application benchmarks with frontier models\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 43,
+      "questionKey": "Ueec2r1YSNqg",
+      "claimIds": [
+        "vibe_coding-51"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"Interviews with 22 product team members in 2025, and a 2026 mixed-methods study of 85 surveyed users\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "cause",
+          "inQuestion": "An app without links to other company systems is expected to reach production sooner.",
+          "inEvidence": "Participants reported integration as the main bottleneck. No study compared apps with and without integration.",
+          "severity": "minor",
+          "explanation": "The question predicts the effect of a property from reports in interviews and a survey. The practical lesson stays the same as in the exact finding: integration is the part to plan for or to avoid.",
+          "suggestedFix": "Change the question to: \"Which property of your app removes the main bottleneck that product teams report on the way to production?\""
+        }
+      ]
+    }
+  ]
+}

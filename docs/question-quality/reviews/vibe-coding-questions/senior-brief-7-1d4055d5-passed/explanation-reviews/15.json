@@ -1,0 +1,15 @@
+{
+  "explanationKey": "/AvHdbu5gUNT",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Most clients will probably miss most of the functions, and the help page must start there\" is the topic of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The agency, the clients, the 16 functions and the help page are displayed. The ranges 11 to 14 and 0 to 4 are presented as study results.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The gap between paid and free models on an app of the same size shows why the clients do not get the 13 functions that the agency got.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Changes for a business are called a real topic, and then the reason against them follows: each such topic \"starts from functions that work\", which most clients do not have yet.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study has its own sentences, and the forecast for the clients uses \"So\" and \"probably\". The boundary names Gemini Pro and GPT-5 without their tier, so \"as paid models\" is a small reading of it that does not change the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the non-technical users and the models, and it warns that the result can be old: \"test the free model of today before you write the page\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns that a result from a paid model does not carry over with the request alone, and that the model of the users needs its own test.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The year, the paid model, the free model and the single attempt of each client are in the setup. The size of the gap is a research finding.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "questionKey": "Y821i9cjG8RB",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Several judges graded the same generated web apps. For the two judges that agreed least, what was their agreement rate?",
+  "inferredObjective": "The player knows that the choice of an automated judge can change a benchmark result, because some judges agree rarely.",
+  "givenInformation": [
+    "Two benchmarks from 2026 are the source.",
+    "Several judges graded the same generated web apps.",
+    "Each pair of judges got an overlap score."
+  ],
+  "explanationOnly": [
+    "The number of benchmarks"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "I recall a web app benchmark that reported pairwise judge agreement from about 32 percent to about 94 percent. The low end fits this option.",
+  "confidence": 0.82,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Overlap means the raw share of steps or verdicts on which two judges agree.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The definition of the overlap score, for example agreement on each test step"
+    },
+    {
+      "text": "The weakest pair is the lowest one over both benchmarks together.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The name of the benchmark that holds the lowest pair, or a statement that the minimum covers both"
+    },
+    {
+      "text": "The judges are mainly AI models.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "The words 'AI judges' or 'human judges' in the setup"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "A pair is two apps that one judge compared, not two judges.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "The words 'each pair of judges'"
+    },
+    {
+      "reading": "Each benchmark has its own weakest pair, and the question asks for the one of the stricter benchmark.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A question that names one benchmark or the minimum over both"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Judges with different strictness can disagree on most steps, and a published range starts near 32 percent.",
+      "assumptions": ["The score is raw agreement, with the minimum over all pairs"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It matches the low end of the range that I recall.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Judges see the same app and the same steps, so even the worst pair can agree on three of four.",
+      "assumptions": ["All judges are strong and similarly strict"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Judge models differ much in strictness, and the lowest pair was far below this value.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Checks with a clear pass or fail result leave little space for disagreement.",
+      "assumptions": ["Each check is fully deterministic"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "This is the value of a strong pair, not of the weakest one.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "For pass or fail verdicts, chance alone gives about half, so a weak pair lands slightly above that.",
+      "assumptions": ["Verdicts are binary and balanced"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It holds for one kind of measure, but a judge with a strong bias falls below chance agreement, as the reported minimum shows.",
+      "resolvedBy": "The definition of the overlap score"
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "weakest",
+      "decidedBy": "The lowest overlap score of any pair",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "scored each pair for overlap",
+    "judges",
+    "the weakest pair"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'Overlap' has no definition. It can be raw agreement on steps, agreement on a final verdict or a measure corrected for chance. The expected minimum differs for each.",
+      "recommendation": "Say what the judges agreed on, for example 'the share of test steps with the same verdict'."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "In 'judges on the same generated web apps and scored each pair', the pair can be two judges or two apps. The text also does not say if the judges are AI models or people.",
+      "recommendation": "Write 'each pair of AI judges'."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup names two benchmarks, but 'the weakest pair' has one value. The player cannot know if the value covers both benchmarks or one of them.",
+      "recommendation": "Refer to the one benchmark that reports the value."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for the number only, and the consequence for trust in a single judge does not appear.",
+      "recommendation": "Connect the low agreement to the decision to rely on one judge."
+    }
+  ],
+  "verdict": "reword"
+}

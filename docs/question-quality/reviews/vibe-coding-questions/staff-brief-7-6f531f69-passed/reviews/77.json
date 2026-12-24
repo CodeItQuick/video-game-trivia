@@ -1,0 +1,86 @@
+{
+  "questionKey": "x5HBbhr5/1b6",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A study without manual edits favors requests to the LLM for fixes. Developers here can also edit the code. Which two things must be compared to know if the LLM must always do the fix?",
+  "inferredObjective": "The player finds the alternative that a study did not include and that a proposed rule forbids, and tests the rule against it.",
+  "givenInformation": [
+    "In the study an LLM wrote all the code for the web pages of students.",
+    "Students who asked for fixes were more likely to end with code that ran.",
+    "The developers here use an LLM and also edit code themselves.",
+    "The proposed rule is that the LLM always fixes the error.",
+    "The goal is code that runs."
+  ],
+  "explanationOnly": [
+    "That the study was about web pages."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The word \"always\" excludes a fix by the developer. The study had no such fixes, so the rule needs a direct comparison of the two ways to correct an error.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The alternative to the rule is that a developer corrects the error by hand.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The errors in both arms of the comparison are of a similar kind.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks if the study result transfers to other people, tools or projects.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The question asks for a test of the rule, and the rule chooses who fixes the error."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It compares the behavior that the rule orders with the behavior that it forbids, on the team that must follow it.",
+      "assumptions": ["Both groups are judged by code that runs."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Only this comparison can show that the forbidden option is better or worse.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The result can depend on the model. If the local LLM is weaker than the one in the study, the rule has less support.",
+      "assumptions": ["The model is the main difference between the study and the team."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Both sides are LLM fixes, so the result cannot say if a developer fixes the error better.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The study covered web pages only, and \"always\" extends to every project type.",
+      "assumptions": ["A drop outside web work is enough to refute the rule."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A lower success rate elsewhere can still exceed that of manual fixes, so the rule remains untested.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The participants were students, and experienced developers can phrase requests differently.",
+      "assumptions": ["Experience decides how well an LLM fix works."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It shows who gains more from requests, but it contains no alternative to a request.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

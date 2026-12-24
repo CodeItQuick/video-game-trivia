@@ -1,0 +1,100 @@
+{
+  "questionKey": "KaVvDfZqeZIp",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Pages from a chat model, and screens from an AI design tool.",
+      "inEvidence": "Sites generated with ChatGPT and Claude, and output of five AI design tools.",
+      "standing": "match",
+      "explanation": "The two kinds of tool in the setup are the two kinds that the claim separates: chat models and \"AI design tools\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A team adds \"make this page accessible\" to its prompts, first for a chat model and then for a design tool.",
+      "inEvidence": "The prompt asked for accessibility in both kinds of tool.",
+      "standing": "match",
+      "explanation": "The sentence in the setup is a direct example of \"Asking for accessibility in the prompt\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of accessibility faults that an audit finds.",
+      "inEvidence": "Violations and compliance, evaluated against WCAG 2.1.",
+      "standing": "match",
+      "explanation": "Faults in an audit are the same kind of measure as violations against a standard.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The sentence came with fewer faults for the chat model. The effect in the design tool is open and needs a comparison.",
+      "inEvidence": "With the chat models \"it reduced violations\", and across the design tools \"it did not improve compliance\".",
+      "standing": "match",
+      "explanation": "The setup repeats the chat model result, and the open question about the design tool is the point where the evidence differs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The player learns to measure the design tool itself and not to carry the chat model result over.",
+      "inEvidence": "Tools of 2025 only, and semantic barriers persisted in the chat model sites.",
+      "standing": "match",
+      "explanation": "A check with and without the sentence stays valid for later tools. The setup says \"fewer\" faults and not zero faults, so it does not hide the barriers that persisted.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question states no result for the design tool and asks only which check shows it.",
+      "inEvidence": "Moderate grade, two evaluations.",
+      "standing": "match",
+      "explanation": "The words \"shows if\" leave the result open, which is not more certain than a moderate grade permits.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "unknown",
+    "basis": "\"Two 2025 evaluations against WCAG 2.1, of chat models and of AI design tools\" does not say if conditions were assigned or if a fixed set of tasks was used."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The setup says that an audit \"then found fewer\" faults. The answer asks for a comparison that isolates the sentence.",
+      "inEvidence": "The claim itself says that the request \"reduced violations\" with the chat models.",
+      "severity": "none",
+      "explanation": "The setup gives a sequence of events in softer words than the claim, and the answer is a test for the effect and not a statement of it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team and one design tool, with the result unknown.",
+      "inEvidence": "A result across five design tools.",
+      "severity": "none",
+      "explanation": "No group result is predicted for this tool. The team must measure it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No frequency or probability is stated.",
+      "inEvidence": "No improvement across five tools.",
+      "severity": "none",
+      "explanation": "The question does not say that the sentence always or never works.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained.",
+      "inEvidence": "Evaluation results for groups of tools.",
+      "severity": "none",
+      "explanation": "The question asks for a check, not for the reason of a fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The chat model result must not be assumed for the design tool.",
+      "inEvidence": "The results differed between the two kinds of tool.",
+      "severity": "none",
+      "explanation": "The question teaches the opposite of a generalization, because it asks for a new measurement on the new tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "HbWLqTKq3v4Y",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It concludes that the result of framework A 'is too high as a forecast' because D has as many conventions as C.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The ten fewer passes of C against B agree with 25 and 15, and the letters A to D are the framework names of the setup, not answer labels.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It isolates the factor: B and C 'have equally few users', and the one with many conventions had ten fewer passes.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who trusted the public code reads that popularity 'made a much smaller difference here', so it 'does not make D equal to A'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The forecast rests on the numbers of the scenario. BaxBench and the 2026 study only 'point the same way', and the text admits that they 'give no exact number for D'.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "Both sources have their year, the second has its eight frameworks, and the lack of an exact number for D is stated. The best score of one 2025 model does not change the direction of the forecast.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to expect more failures with many conventions and gets a next step: 'run a small trial first'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The passes, the popularity and the conventions of all four frameworks are in the setup, and the explanation only compares them.", "suggestedFix": "" }
+  ]
+}

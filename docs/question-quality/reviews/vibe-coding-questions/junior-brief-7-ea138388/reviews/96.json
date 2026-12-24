@@ -1,0 +1,93 @@
+{
+  "questionKey": "cSwBvEb+U1/q",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "More fix requests go together with a higher chance of code that runs, at each level of prior knowledge. Which cause, other than the requests, gives the same relation?",
+  "inferredObjective": "The player can find a confounder for a positive correlation, and can reject explanations with the wrong direction or with a variable that the data already controls.",
+  "givenInformation": [
+    "An LLM writes all the code.",
+    "More fix requests go with a higher probability that the final code runs.",
+    "The relation is present for students with little and with much prior knowledge.",
+    "The teacher claims that the fix requests cause the success."
+  ],
+  "explanationOnly": [
+    "The students build a frontend."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Time on the task can increase the number of requests and also the chance of success. This gives a positive relation at each knowledge level, without an effect of the requests.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "More time can improve the result in ways other than fix requests, such as tests or a better description of the task.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The pattern is present inside each group of prior knowledge.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Prior knowledge is the hidden cause of both the requests and the success.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the relation is true for students with little and with much prior knowledge."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Success controls when a student stops, so the number of requests can be a result of success and not its cause.",
+      "assumptions": [
+        "Early success gives few requests."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "This gives successful students with few requests, which is the opposite direction of the pattern.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The quality of the first version is a real third variable that affects both the requests and the result.",
+      "assumptions": [
+        "A good start reduces the requests and increases the success."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It is a third variable, but it joins fewer requests with more success, and the pattern shows the reverse.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Students with experience know what to ask and also reach working code more often, which has the correct direction.",
+      "assumptions": [
+        "The relation comes from the difference between knowledge groups."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The relation remains inside the group with little and the group with much knowledge, so the difference between the groups does not explain it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A student who stays longer has more occasions to ask and more occasions to test and improve the result.",
+      "assumptions": [
+        "Time varies between students at each knowledge level."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It has the correct direction, and no fact in the setup controls it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

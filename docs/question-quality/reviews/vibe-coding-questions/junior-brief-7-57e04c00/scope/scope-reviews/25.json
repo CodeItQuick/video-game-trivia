@@ -1,0 +1,100 @@
+{
+  "questionKey": "6sbVWvXvJS3z",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A team that does vibe coding each day and compares tools for it.",
+      "inEvidence": "Vibe coding in practice, from 47 sources and two studies of recorded sessions.",
+      "standing": "match",
+      "explanation": "\"Daily vibe coding\" of a team is a case of \"vibe coding in practice\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A trial with one description and one returned app, set against daily use.",
+      "inEvidence": "Practice is a loop, \"not a single prompt\".",
+      "standing": "match",
+      "explanation": "The trial is the single prompt that the claim contrasts with practice, and the question uses it as exactly that contrast.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The step that the trial does not exercise: a change to the app after a person tries it.",
+      "inEvidence": "The steps of the work are \"generation, evaluation and revision\".",
+      "standing": "match",
+      "explanation": "The trial contains generation and the team's evaluation. The step that remains is revision, which is the correct answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The change follows the moment when a person tries the app.",
+      "inEvidence": "Revision comes after evaluation in the loop.",
+      "standing": "match",
+      "explanation": "The order in the answer is the order in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No date and no source type are named.",
+      "inEvidence": "Sources to October 2025, and qualitative studies.",
+      "standing": "match",
+      "explanation": "The question gives no rate and no tool ranking, so the qualitative basis does not change how a player uses the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The skill is \"necessary for daily vibe coding\".",
+      "inEvidence": "A moderate finding that practice \"is an iterative loop\".",
+      "standing": "match",
+      "explanation": "If the loop includes revision, a tool in that loop must be able to revise. The word \"necessary\" follows from the claim's own description.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A multivocal review of 47 sources to October 2025 and two 2025 qualitative studies of recorded sessions\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The comparison leaves out a skill.",
+      "inEvidence": "A description of the steps in real sessions.",
+      "severity": "none",
+      "explanation": "The question names a gap in a test method and states no effect of one thing on another.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "This team needs revision in its daily work.",
+      "inEvidence": "The usual form of vibe coding across the sources.",
+      "severity": "none",
+      "explanation": "The setup says that the team does daily vibe coding, and the claim describes that activity itself, not an average score.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Daily work includes changes after a trial of the app.",
+      "inEvidence": "The work is a loop with revision.",
+      "severity": "none",
+      "explanation": "The question does not say that each app needs a change. It says that the skill belongs to daily work.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No tool failed in the setup.",
+      "inEvidence": "The claim holds no benchmark result.",
+      "severity": "none",
+      "explanation": "There is no failure for the question to explain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Three unnamed AI tools in a team.",
+      "inEvidence": "A review of 47 sources and recorded sessions, with no limit to one product.",
+      "severity": "none",
+      "explanation": "The finding is about the practice and not about one tool, so three unnamed tools do not extend it.",
+      "suggestedFix": ""
+    }
+  ]
+}

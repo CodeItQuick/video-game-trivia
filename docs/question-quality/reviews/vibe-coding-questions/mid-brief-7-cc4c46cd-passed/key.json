@@ -1,0 +1,399 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798124226288",
+  "questions": [
+    {
+      "position": 21,
+      "questionKey": "7Jk3vzcNLWCu",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Checking Unread Code",
+        "Concrete Inputs"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish what a check on known data shows about a query that fails it and a query that passes it.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "that a SQL query returns a result from the data in a table",
+          "that a query can be right for some rows and wrong for others"
+        ],
+        "essentialContext": [
+          "the manager cannot read SQL",
+          "the list that the manager wrote by hand is correct",
+          "query A returns a different list and query B returns the same list"
+        ],
+        "misconceptionTested": "a person who cannot read a query cannot find out that it is wrong",
+        "evidenceClaimIds": [
+          "vibe_coding-75"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Only a person who reads the code can judge a query.",
+            "whyPlausible": "Developers find many faults when they read the logic of a query.",
+            "whyIncorrect": "The manager knows the correct list, so a different list shows that query A is wrong.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A small set of data cannot show anything about a query.",
+            "whyPlausible": "Ten orders are too few to show that a query is right for all data.",
+            "whyIncorrect": "One wrong result is enough to show that a query is wrong.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A query that is right on real data is right on all data.",
+            "whyPlausible": "The orders are real, and the result of query B is completely correct.",
+            "whyIncorrect": "The ten orders do not hold each kind of payment, so query B can fail on another order.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 66,
+      "questionKey": "7USWPKooW0vF",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "Request Language"
+      ],
+      "intent": {
+        "learningObjective": "Choose the request language for an older code model after equal results in two languages on a current model.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "how the cost of a request in a language other than English differs between older and current models"
+        ],
+        "essentialContext": [
+          "the developers write both languages equally well",
+          "the current commercial model gave equal results",
+          "the new model is a code model from 2024"
+        ],
+        "misconceptionTested": "if one model handles two languages equally well, the language of the request does not matter for other models",
+        "evidenceClaimIds": [
+          "vibe_coding-69"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Equal results in two languages are a property of the task, and not of the model.",
+            "whyPlausible": "The team measured the equal results on its own kind of request.",
+            "whyIncorrect": "The cost of a Chinese request was larger for the code models of 2024 than for current commercial models.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The language that the writer uses each day gives the best code.",
+            "whyPlausible": "A person often gives more exact details in the language of their daily work.",
+            "whyIncorrect": "The developers write both languages equally well, and Chinese requests cost accuracy on the older models.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "An older code model understands only English.",
+            "whyPlausible": "Programming languages and most documentation use English words.",
+            "whyIncorrect": "The older models lost accuracy with Chinese requests, but they still solved tasks from them.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 68,
+      "questionKey": "swe5hd+L2Xhe",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "Team Communication"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose generated parts that do not fit together as missing agreement between the members of a student team.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "that two parts of a product must store shared data in the same way",
+          "that a test of one part does not check its fit with another part"
+        ],
+        "essentialContext": [
+          "each member builds one part",
+          "each part works alone",
+          "the parts store the same customer in two ways",
+          "teams with the same tools and less experience delivered products that fit together"
+        ],
+        "misconceptionTested": "technical skill or stronger AI tools decide which student team builds the better product with generative AI",
+        "evidenceClaimIds": [
+          "vibe_coding-94"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Technical skill decides if generated parts become one product.",
+            "whyPlausible": "To connect parts is a programming task, and a skilled person does it faster.",
+            "whyIncorrect": "Teams with less programming experience delivered products that fit together.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A stronger AI tool makes the parts of a product fit.",
+            "whyPlausible": "A stronger tool can read more of a product at one time.",
+            "whyIncorrect": "Other teams used the same tools, and their parts fit together.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Parts that pass enough tests alone also work together.",
+            "whyPlausible": "More tests do find more faults inside a part.",
+            "whyIncorrect": "Each part already works alone, and a test of one part does not see how another part stores a customer.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 72,
+      "questionKey": "BF8WLhBbh3ew",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Whole-App Generation",
+        "Clean Machine"
+      ],
+      "intent": {
+        "learningObjective": "Interpret failed starts on a clean machine as no proof of faulty code before missing packages are ruled out.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what a package is",
+          "that a clean machine has only the packages that the setup steps install"
+        ],
+        "essentialContext": [
+          "each app runs on the laptop of its developer",
+          "ten apps do not start on a clean machine",
+          "the manager blames the code"
+        ],
+        "misconceptionTested": "a generated app that does not start on another machine has faulty code",
+        "evidenceClaimIds": [
+          "vibe_coding-65"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "If one agent wrote most of the failed apps, its code is faulty.",
+            "whyPlausible": "Agents do differ in quality, so a common source looks like a cause.",
+            "whyIncorrect": "One agent can also forget packages in many projects, so the number does not separate the two causes.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Larger apps fail because they contain more faulty code.",
+            "whyPlausible": "More code gives more places for a fault.",
+            "whyIncorrect": "A larger app can also need more packages, so its size does not show why it does not start.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The quality of the other apps shows why the ten apps failed.",
+            "whyPlausible": "Errors in later use do show faulty code from the same agents.",
+            "whyIncorrect": "The statement is about the ten apps, and the other 20 apps do not show what stopped them.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 75,
+      "questionKey": "SCtFKGMA6ErL",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Checking Unread Code",
+        "Query Explanations"
+      ],
+      "intent": {
+        "learningObjective": "Choose a view of a generated query that lets people without SQL knowledge check its logic.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what a database query is",
+          "that the certainty of a model does not show where its query is wrong"
+        ],
+        "essentialContext": [
+          "the analysts do not know SQL",
+          "the wrong queries filter or combine data in a wrong way",
+          "the results of the wrong queries look normal"
+        ],
+        "misconceptionTested": "people without SQL knowledge need a better result view or a score, because they cannot check the query itself",
+        "evidenceClaimIds": [
+          "vibe_coding-101"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A clearer view of the result shows that a query is wrong.",
+            "whyPlausible": "A chart does make an extreme number easy to see.",
+            "whyIncorrect": "The results look normal, and a chart shows the same numbers.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A model knows which of its queries are wrong.",
+            "whyPlausible": "A score seems to tell the analysts which query needs a careful look.",
+            "whyIncorrect": "A model can be certain of a wrong query, and the score does not show the wrong step.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A person must learn SQL to find an error in a generated query.",
+            "whyPlausible": "The screen shows SQL text, and the manual explains each command.",
+            "whyIncorrect": "The manual explains the command in general, and not what this query does with the data.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 90,
+      "questionKey": "M0UGXCjWspNM",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Checking Unread Code",
+        "Strategy Link"
+      ],
+      "intent": {
+        "learningObjective": "Predict which of two researchers is more sure of a check of AI-written code from their trust and their kind of check.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what an automated test is",
+          "what the confidence of researchers in a check of AI-written code goes with"
+        ],
+        "essentialContext": [
+          "author A uses automated tests and has little trust",
+          "author B only runs the script and has much trust",
+          "each author rates how sure they are of their own check"
+        ],
+        "misconceptionTested": "a person with a stronger check of AI-written code is more sure of that check",
+        "evidenceClaimIds": [
+          "vibe_coding-53"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Confidence in a check grows with the strength of the check.",
+            "whyPlausible": "Automated tests do give better evidence, so a sensible person can feel more certain.",
+            "whyIncorrect": "In the survey, confidence did not go with the kind of check.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Each check that ends well gives the same confidence.",
+            "whyPlausible": "Both authors finish with a script that they accept.",
+            "whyIncorrect": "Confidence went with trust in the tool and in oneself, and the two authors differ in both.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A run on real data is the stronger check, so it gives more confidence.",
+            "whyPlausible": "A run shows the real result, and tests often use small examples.",
+            "whyIncorrect": "The confidence did not go with the kind of check, so the value of a run does not explain the rating.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 98,
+      "questionKey": "zXkbX6Dni9iI",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Prototype to Production",
+        "Hidden Skill Gap"
+      ],
+      "intent": {
+        "learningObjective": "Choose to keep a rule for explanations when learners must later maintain apps without AI.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what the maintenance of an app is",
+          "that an app from an AI tool can work when its builder does not understand it"
+        ],
+        "essentialContext": [
+          "the course prepares learners for maintenance without AI",
+          "only one class must explain the AI changes",
+          "the apps of both classes work equally well"
+        ],
+        "misconceptionTested": "learners who build equally good apps with AI can maintain them equally well without it",
+        "evidenceClaimIds": [
+          "vibe_coding-50"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "An app that works shows the skill of its builder.",
+            "whyPlausible": "For code that a person writes by hand, a working app is a sign of skill.",
+            "whyIncorrect": "The code worked equally well in the experiment, but the free group failed the maintenance task far more often.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "An explanation of code does not help a person to change code.",
+            "whyPlausible": "People learn many practical skills from practice and not from talk.",
+            "whyIncorrect": "The group that had to explain each change failed the practical maintenance task less often.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The benefit of an explanation is a better app.",
+            "whyPlausible": "A person who explains a change can notice a fault in it.",
+            "whyIncorrect": "The apps of both classes work equally well, so the rule did not make them more reliable.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

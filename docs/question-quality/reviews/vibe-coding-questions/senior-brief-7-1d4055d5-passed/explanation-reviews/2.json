@@ -1,0 +1,15 @@
+{
+  "explanationKey": "4Hu4pKu1MJaS",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It opens with \"Model B most likely showed the greater skill\" and keeps the direction of the finding: a model extends a stable codebase \"more easily than it builds the same application from zero\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Model B, the 60 percent, the stable codebase and the same tests are all in the setup. ViBench appears only as a finding that supports the answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the step from evidence to answer: the build from zero is the harder job, \"so model B reached the same 60 percent from the harder start\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The belief that existing code is harder for a model is met directly: \"Many developers expect the opposite, because old code takes a person time to understand.\" The player sees that the belief is about people, not models.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"ViBench ... found\" marks the finding, and \"So model B\" and \"most likely\" mark the conclusion. The advice about the same start follows as advice and is not given to the study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year 2026, the word \"stable\" for the codebase, and says \"The finding comes from one study\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence is an action for a model choice: \"give both models the same start before you choose one\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The two starts, the equal score and the state of the codebase are given in the setup. The explanation adds only the research finding and the remark about people.", "suggestedFix": "" }
+  ]
+}

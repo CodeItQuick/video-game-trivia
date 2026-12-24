@@ -1,0 +1,28 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 43,
+      "questionKey": "Ueec2r1YSNqg",
+      "explanationKey": "5n7Vx3eoGTsP",
+      "setup": "Four product teams of your company each vibe coded an app. In each team, the AI tool generated all screens in a few days, and users liked them. Each app also had to use the customer and order systems of the company. Each app needed months to reach production. Your team now plans its own vibe-coded app.",
+      "question": "Which property of your app is the best reason to expect a shorter way to production?",
+      "correctAnswer": "It works without the other systems of the company",
+      "wrongAnswers": {
+        "a": "It has fewer screens than the apps of the four teams",
+        "b": "It gets its screens from a newer and stronger AI model",
+        "e": "It has a clickable prototype that its future users already approved"
+      },
+      "explanation": "In 2025, 22 members of product teams described their work in interviews. Their main bottleneck after the minimum viable product was the connection to backends, APIs and deployment pipelines. An app that needs no other company system avoids a large part of this work. Fewer screens or a stronger model save time in the part that already took only a few days. Approval by users helps, but the four teams had it too, and their apps still needed months. The interviews show what these teams reported, with the tools of 2025. They do not prove that a standalone app is fast, because it still needs work such as tests and security checks.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-51",
+          "claim": "Product teams use vibe coding for early front-end prototypes and rarely for production: integration with backends, APIs and deployment pipelines is the main bottleneck after the minimum viable product",
+          "grade": "moderate",
+          "boundary": "Interviews with 22 product team members in 2025, and a 2026 mixed-methods study of 85 surveyed users. Tools of 2025, models not named"
+        }
+      ]
+    }
+  ]
+}

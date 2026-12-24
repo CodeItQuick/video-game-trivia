@@ -1,0 +1,48 @@
+{
+  "questionKey": "y6jPkZSo0s8O",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Non-programmers approve analyses that an AI wrote, and they report flaws each week. Which measurement shows if they miss serious flaws?",
+  "inferredObjective": "The player knows that the miss rate of a review needs known flaws, and that a count of found flaws cannot show it.",
+  "givenInformation": [
+    "An AI tool writes sales analyses",
+    "Sales staff who cannot program approve each one",
+    "The staff see a warning and the steps of the work",
+    "The manager trusts the check because flaws are reported each week",
+    "You want to know if serious flaws still pass"
+  ],
+  "explanationOnly": [
+    "Studies found that warnings and visible steps do not make non-programmers find more errors",
+    "Seeded errors are an old method to measure a review"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Only with flaws that you know in advance can you count the ones that the staff miss. The other measures see only the flaws or verdicts that the staff already gave.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The purpose is to learn about flaws that pass the check", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The planted flaws are serious and similar to real ones", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The trust of the manager rests on the reports, so the measure must test if the reports are true", "answer": "C", "removedByText": true, "resolvedBy": "The setup says that you want to know if serious flaws still pass" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The number of planted flaws is known, so the part that nobody reports is the miss rate.", "assumptions": ["The planted flaws are realistic"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only measure that includes flaws that the staff did not see.", "resolvedBy": "" },
+    { "answer": "B", "argument": "If two people disagree often, the check depends on the person and is not reliable.", "assumptions": ["Agreement means that a verdict is correct"], "contradictsScenario": false, "standing": "wrong", "reason": "Two staff members without programming knowledge can miss the same flaw and agree.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An expert opinion shows if the staff find real flaws or false alarms.", "assumptions": ["The open point is the quality of the reports"], "contradictsScenario": true, "standing": "wrong", "reason": "It looks at reported flaws only, and the open point is the flaws that nobody reports.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A stable and high number of reports shows that the staff read the analyses with care.", "assumptions": ["The number of real flaws is known"], "contradictsScenario": true, "standing": "wrong", "reason": "It repeats the evidence of the manager, and without the total number of flaws it says nothing about misses.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["How many flaws that you planted the staff report"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"How many flaws that you planted the staff report\" needs a second read. The words \"you planted the staff report\" look like one clause, and \"report\" looks like a noun before the reader sees that it is the verb.",
+      "recommendation": "Write \"How many of your planted flaws the staff find\"."
+    }
+  ],
+  "verdict": "reword"
+}

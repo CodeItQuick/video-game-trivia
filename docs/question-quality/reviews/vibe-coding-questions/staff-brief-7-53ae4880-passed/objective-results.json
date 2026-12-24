@@ -1,0 +1,99 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 50,
+      "questionKey": "bBBY7hToJXOe",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to plan time for absent data storage behind a polished site from an agent. The text tests this: the buttons react, nobody tested more, and registrations must not get lost. The player chooses where the time goes, so practical-application fits.",
+      "flags": []
+    },
+    {
+      "position": 52,
+      "questionKey": "zQIM4DeiviWx",
+      "sameConcept": true,
+      "reason": "Both statements concern what a vague sign-off covers when people build from prompts: a run of the tool, and no code reading or tests. The player says what a typical builder does under the stated conditions, so prediction fits. The answer needs knowledge of this way of work, because the setup says that the builders can read code.",
+      "flags": []
+    },
+    {
+      "position": 54,
+      "questionKey": "N6Iyq4kcn5ON",
+      "sameConcept": true,
+      "reason": "The author and the reviewer both want a review tool that fits the way analysts check, which is through the data between the steps. The player picks one panel to add, so practical-application fits. The player must know how analysts check their work, and the setup does not say it.",
+      "flags": []
+    },
+    {
+      "position": 75,
+      "questionKey": "TZysmuRpMOTc",
+      "sameConcept": true,
+      "reason": "Both objectives separate the errors that people find from the errors that the AI makes. The setup shows a result and its method, and the player says what it does not support, so evidence-interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says that the analyses \"contained equally many errors\" and that people \"found clearly more errors with the steps\". Only one answer speaks of the errors that the AI makes, so general reasoning finds it.",
+          "suggestedFix": "Replace one wrong answer with a conclusion that also seems to go beyond the test but that the random order or the equal error count supports, so that the player must know what this design shows."
+        }
+      ]
+    },
+    {
+      "position": 78,
+      "questionKey": "pjsnqNjQalGp",
+      "sameConcept": true,
+      "reason": "Both objectives connect the place of the fault, prompt or code, with the place of the repair. The answers are causes, so diagnosis also fits, but the player explains a shown result, so the written evidence-interpretation is one of two types that fit.",
+      "flags": [
+        {
+          "kind": "reading",
+          "explanation": "The setup states the place of each fault: program 1 is wrong \"although its prompt is correct\", and program 2 \"does exactly what its prompt says\". The last sentence then names the edited parts, so a careful reader only matches them.",
+          "suggestedFix": "Show the prompt and the wrong output of each program, and remove the two statements that say where the prompt is correct or obeyed.",
+          "rule": "QQ030"
+        },
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. \"Random order\" and \"equally simple code\" remove two answers, and \"The students changed the part with the fault\" is what common sense expects.",
+          "suggestedFix": "Let the player find the place of the fault from the prompts and the outputs, so that the answer needs the knowledge that a program can obey its prompt and still be wrong."
+        }
+      ]
+    },
+    {
+      "position": 89,
+      "questionKey": "f8uhMqKWrEd5",
+      "sameConcept": true,
+      "reason": "Both objectives choose a check that works for beginners who do not verify the output of an assistant. The player picks one feature to add under a stated condition, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The question asks which feature \"finds wrong programs\", and only \"A test run that starts when a student hands in a program\" runs by itself. The words \"must also work for students with these habits\" also hint that the habits are a problem, so general reasoning is enough.",
+          "suggestedFix": "Make at least one wrong answer start without an action of the student too, but let it depend on a different wrong belief about how beginners use an assistant."
+        }
+      ]
+    },
+    {
+      "position": 90,
+      "questionKey": "aqo+igsHa8Fw",
+      "sameConcept": true,
+      "reason": "Both objectives aim a small expert sample at the pages with a clean report, to learn if that report is enough for a release. The player chooses the pages to test within a limit of 20, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The rule is \"release each page without reports\", and the question asks if \"the release rule is safe\". Logic alone leads to the 140 pages, and the player does not need to know that a checker misses faults of meaning.",
+          "suggestedFix": "Change the answers to four checks of the clean pages, so that the player must know which faults an automated checker cannot see. If the choice of a sample is the real goal, change the written objective to that skill of reasoning."
+        }
+      ]
+    },
+    {
+      "position": 91,
+      "questionKey": "mjBu+Dvgk664",
+      "sameConcept": true,
+      "reason": "Both objectives explain why agreement between scripts that a parser accepts does not prove correct science. The answers are causes of a wrong result, so diagnosis fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The question asks why the most frequent result can \"still be wrong\", and \"Most of the votes can come from scripts that describe wrong physics\" almost restates that. A player can pick it without the knowledge that a parser checks only the form.",
+          "suggestedFix": "Word the marked answer as the cause and not as the wrong result, for example that the parser checks the form of a script and not its physics."
+        }
+      ]
+    }
+  ]
+}

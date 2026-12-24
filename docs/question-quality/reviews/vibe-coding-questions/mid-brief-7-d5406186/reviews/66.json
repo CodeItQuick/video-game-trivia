@@ -1,0 +1,51 @@
+{
+  "questionKey": "Gx5xumZxzNHP",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A current model writes equally correct code from Chinese and English requests. Do older code models, trained mostly on English, show the same parity or a gap?",
+  "inferredObjective": "The player knows that the language of a prompt can change code correctness, and that parity in one model does not transfer to older models.",
+  "givenInformation": [
+    "200 requests for short functions exist in Chinese and in English",
+    "A current commercial model is equally correct in both languages",
+    "The other models are several code models from 2024",
+    "Those models learned mostly from English text"
+  ],
+  "explanationOnly": ["The number of 200 functions"],
+  "selectedAnswer": "C",
+  "selectedReason": "Models trained mostly on English text understand English requests better, so more of their functions are correct for English.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The training data of the 2024 models was mostly English.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A weaker grasp of the request language lowers the correctness of the code.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Code is the same in each language, so the parity of the current model also holds for older models.", "answer": "B", "removedByText": true, "resolvedBy": "The setup says that the 2024 models learned mostly from English text." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Different vendors have different data, so the direction of the gap can vary from model to model.", "assumptions": ["Several of the models have strong Chinese data"], "contradictsScenario": true, "standing": "wrong", "reason": "All of the models share mostly English data, so nothing pushes half of them toward Chinese.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Short functions are easy, and the current model shows that the request language does not matter.", "assumptions": ["The older models understand Chinese as well as the current model"], "contradictsScenario": false, "standing": "wrong", "reason": "The setup names a data imbalance for the older models, and that imbalance gives a gap in understanding.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The models saw far more English descriptions next to code, so they map English requests to code more reliably.", "assumptions": ["Training share influences understanding of the request"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the stated training data and agrees with common multilingual results for code models.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Chinese requests can be compact and precise, which can help a model.", "assumptions": ["Compact text outweighs little training data"], "contradictsScenario": true, "standing": "wrong", "reason": "It goes directly against the stated English training data.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup says that the models \"learned mostly from English text\". After that sentence, \"better in Chinese\" is absurd, and \"About half of them do better in each language\" has no reason behind it. Only answer B remains as a wrong answer that a person with some knowledge can pick.",
+      "recommendation": "Replace answer D or answer A with a believable mistake, for example a claim that the gap is only in the comments or names and not in correctness."
+    },
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The clause \"which learned mostly from English text\" gives the reason for the answer, so a reader without software knowledge finds \"better in English\" from the text.",
+      "recommendation": "Accept this, or give the training fact in a less direct form when the wrong answers change."
+    }
+  ],
+  "verdict": "reword"
+}

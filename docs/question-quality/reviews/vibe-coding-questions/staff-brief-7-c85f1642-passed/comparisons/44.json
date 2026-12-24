@@ -1,0 +1,7 @@
+{
+  "questionKey": "eiPFAXbF+BJR",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for an early result that tests the integration with company systems and not only the generated screens. The reviewer adds why: AI makes screens fast, and a thin end-to-end slice reaches the schedule risk. The player chooses a deliverable under a time limit, so practical-application fits. The setup lists the company systems but does not say that they are the risk, so the player must know it.",
+  "flags": []
+}

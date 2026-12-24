@@ -1,0 +1,44 @@
+{
+  "questionKey": "AojnoJ8Uy0mP",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The same 100 generated apps start 68 times on clean machines and 85 times in the maker's test, with identical code and start steps. Which difference in the maker's test best accounts for the gap?",
+  "inferredObjective": "The player knows that a build machine holds undeclared packages, files and settings, so a start on that machine hides missing dependencies that a clean machine shows.",
+  "givenInformation": [
+    "An agent built 100 small web apps",
+    "Each app was started on its own new virtual machine with the agent's start steps",
+    "68 apps started there",
+    "The maker reports 85 starts of the same 100 apps",
+    "The code and the start steps were the same"
+  ],
+  "explanationOnly": [
+    "The kinds of state that stay on a build machine, such as global packages, environment variables and caches",
+    "The source of the reported numbers"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "With equal code and equal steps, the environment is the variable that remains. The machine where the agent worked already holds packages, files and settings that the start steps do not mention, so apps with incomplete steps still start there.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The build machine keeps packages and settings that the agent installed during the work.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Generated projects often omit a dependency or a setup step.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Code and start steps are equal in the two tests.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Small web apps start on an ordinary virtual machine without a shortage of memory.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The gap comes from random start failures, so repeated attempts explain it.", "answer": "D", "removedByText": true, "resolvedBy": "The setup stresses a new virtual machine for each app and equal steps, which points to the environment. A start with fixed code and steps is mostly repeatable." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A slow machine with little memory can kill an install or exceed a start timeout, so better hardware saves some apps.", "assumptions": ["The virtual machines were too small for the apps"], "contradictsScenario": false, "standing": "edge-case", "reason": "The apps are small and nothing suggests a resource limit. 17 of 100 small apps rarely fail for lack of hardware.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The agent installed packages and set variables while it worked. Those leftovers fill the holes in the start steps, and a new machine does not have them.", "assumptions": ["The build machine kept its state"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the common cause of 'works on my machine', and it explains a large one-way gap with equal code and steps.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A container image can bring a runtime and tools that a bare virtual machine lacks.", "assumptions": ["The image holds more software than the virtual machine"], "contradictsScenario": false, "standing": "wrong", "reason": "A new separate container is as clean as a new virtual machine, so it exposes the same missing dependencies.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Network errors during an install or races at start make single attempts fail, and the best of three hides them.", "assumptions": ["Many of the failures are random"], "contradictsScenario": false, "standing": "edge-case", "reason": "Missing dependencies fail on every attempt. Random failures seldom reach 17 of 100 small apps.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "How common each cause is when code and start steps are equal, which practitioners know", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

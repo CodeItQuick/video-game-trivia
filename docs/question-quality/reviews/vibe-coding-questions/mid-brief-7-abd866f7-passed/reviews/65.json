@@ -1,0 +1,37 @@
+{
+  "questionKey": "mFKzq0QnC471",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Three descriptive studies show different ways in which people treat generated code. What can a manager validly use from them for her own staff?",
+  "inferredObjective": "The player can tell what qualitative evidence supports: it shows which behaviors exist, not how frequent they are, who has them or what they cause.",
+  "givenInformation": [
+    "The manager has 200 developers",
+    "The studies use recorded sessions, videos, interviews and forum posts",
+    "The studies describe builders who never inspect the code and builders who read and adapt it"
+  ],
+  "explanationOnly": [
+    "There are three studies",
+    "The manager has exactly 200 developers"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The sources are descriptive and not a representative sample. They reveal habits that exist, so the manager can ask her own developers about them.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The studies used qualitative material and describe behaviors", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Interviews and forum posts are not a representative sample of professional developers", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The studies did not measure the faults that follow from each habit", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Three studies with several sources together give a rough share of people who skip the code.", "assumptions": ["The samples represent her developers"], "contradictsScenario": true, "standing": "wrong", "reason": "The studies speak only of \"some\" and \"others\", and people in videos and forums are self-selected.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The studies name concrete behaviors. The manager turns them into questions and learns the local facts from her own people.", "assumptions": ["Some of the habits can occur in her company"], "contradictsScenario": false, "standing": "defensible", "reason": "It uses the descriptions as descriptions and claims nothing about frequency, cause or persons.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Interviews give rich detail about persons, so the manager can recognize the type that does not read code.", "assumptions": ["The studies link the habit to stable traits", "The traits carry over to her staff"], "contradictsScenario": false, "standing": "wrong", "reason": "The scenario reports habits and no traits, and a few described builders do not define a type for another workforce.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Recorded sessions show what goes wrong after each habit, so the habits can be ordered by damage.", "assumptions": ["The studies counted faults for each habit"], "contradictsScenario": false, "standing": "wrong", "reason": "No measurement of faults is given, and descriptive sources do not support a ranking by effect.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

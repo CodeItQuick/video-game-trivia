@@ -1,0 +1,100 @@
+{
+  "questionKey": "SKk+eTeO5bi8",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two AI models, a general public benchmark and a robot control framework.",
+      "inEvidence": "Ten LLMs in 12 application domains, and models on \"specialized frameworks\".",
+      "standing": "match",
+      "explanation": "A robot control framework is one specific case of a specialized framework.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Model A leads on general tasks, and both models then do 60 tasks in the team's framework.",
+      "inEvidence": "General-domain ranks set against results in application domains.",
+      "standing": "match",
+      "explanation": "The team repeats on a small scale the comparison that the research made between general and domain tasks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The order of the models by solved tasks, in general and in the framework.",
+      "inEvidence": "\"Top general-domain models did not consistently lead across 12 application domains\".",
+      "standing": "match",
+      "explanation": "Both use the rank of models on coding tasks, and both ask if the rank holds in a special area.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The lower model on the public benchmark is ahead in the framework.",
+      "inEvidence": "The general rank \"does not carry over\".",
+      "standing": "match",
+      "explanation": "A changed order in the special area is what the claim describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The conclusion is only \"for this team\".",
+      "inEvidence": "Two domain benchmarks, with leaders that were not consistent across domains.",
+      "standing": "match",
+      "explanation": "The answer does not call the public benchmark wrong or model B better in general. Those wider readings are wrong answers here.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The rank is \"a poor guide\" when model B solves \"clearly more\" of 60 tasks.",
+      "inEvidence": "Moderate grade: the rank does not consistently hold.",
+      "standing": "match",
+      "explanation": "The firm answer rests on the team's own clear result in the setup, and the claim makes that result plausible.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"DomainCodeBench with ten LLMs, published 2024 to 2026, and KOCO-BENCH in 2026\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "What the two results support together.",
+      "inEvidence": "Differences in rank between general and domain tasks.",
+      "severity": "none",
+      "explanation": "The answer judges the use of a rank and gives no reason why model B is ahead.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The public rank is a poor guide for one team.",
+      "inEvidence": "A pattern across 12 domains.",
+      "severity": "none",
+      "explanation": "The team measured both models on its own 60 tasks, so the statement about the team does not come from a group average.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The rank failed in this case.",
+      "inEvidence": "Leaders \"did not consistently lead\".",
+      "severity": "none",
+      "explanation": "The question does not say that public ranks fail for each framework.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No single failed task is explained.",
+      "inEvidence": "Scores across many domain tasks.",
+      "severity": "none",
+      "explanation": "The answer stays with the total over 60 tasks and does not say why model A missed one of them.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Two unnamed models and one framework.",
+      "inEvidence": "Ten LLMs in one benchmark, and more models in a second one.",
+      "severity": "none",
+      "explanation": "The evidence covers many models and domains, and the conclusion is limited to a single team.",
+      "suggestedFix": ""
+    }
+  ]
+}

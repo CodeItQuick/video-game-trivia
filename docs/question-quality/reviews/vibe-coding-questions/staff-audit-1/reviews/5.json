@@ -1,0 +1,109 @@
+{
+  "questionKey": "H0kXMGv7TX+/",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A generated booking app passed a demo with one user. Many users arrive on day one. Which extra test has the best chance to expose a serious fault that one user cannot expose?",
+  "inferredObjective": "The player sees that a demo with one user does not test concurrent use, and picks a test for a race on a shared resource.",
+  "givenInformation": [
+    "One person booked a place in the demo.",
+    "The booking was still there the next day, so the app stores data.",
+    "Apps from such platforms have polished screens and engineering quality of 60 percent or less.",
+    "Many customers will book on the first day."
+  ],
+  "explanationOnly": [
+    "The study is from 2026.",
+    "The study covered six platforms."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The demo had one user, so it did not test two bookings at the same moment. Code without a transaction or a constraint can sell the last place twice. The setup points to weak engineering and many simultaneous customers.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Many customers on the first day means that some of them book at the same time.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The last sentence of the setup."
+    },
+    {
+      "text": "The app has a limited number of places, so a double booking is a real fault.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup speaks of a person who booked a place in a booking app."
+    },
+    {
+      "text": "Generated code often checks availability and then writes, without protection against a second request.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "A serious fault is one that stops a new customer from the booking at all.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the screens were polished and the engineering was weak."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Many customers book on a phone, and a hidden button on a small screen loses all of those bookings.",
+      "assumptions": [
+        "The demo used a large screen.",
+        "The layout does not adapt."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup says that screens are the strong part of these apps, so a layout fault is less likely than a fault in the logic.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "It is the one case where two customers compete for one record, and the demo with one person cannot show it.",
+      "assumptions": [
+        "The app does not already guard the last place."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It tests the weak engineering under the load that the setup announces, and a double booking harms a customer directly.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The demo person perhaps had guidance. A real new customer can fail at sign-up or not find the next step.",
+      "assumptions": [
+        "The demo used a prepared account or help from the builder."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It repeats the path with one user that already worked, and the setup does not suggest that the demo person had help.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Browsers differ, and a page that works in one can break in another.",
+      "assumptions": [
+        "The generated pages use features that a second browser lacks."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It only opens screens, which the setup calls polished, and modern browsers differ little on common pages.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The evidence about weak engineering, polished screens and many customers, against what the demo already covered.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

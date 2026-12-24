@@ -1,0 +1,39 @@
+{
+  "questionKey": "Ty5h36WSXHjG",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A three-step script gives a total that is 0.4 million too high. Which check locates the step that causes it?",
+  "inferredObjective": "The player can locate a data fault with a control total on each side of a suspect step, here a join that can duplicate rows.",
+  "givenInformation": [
+    "The script loads sales, adds a region for each customer, and prints regional totals.",
+    "The regional totals add up to 1.4 million dollars.",
+    "The published total for the same sales is 1.0 million."
+  ],
+  "explanationOnly": [
+    "An AI wrote the script."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "If the sum is 1.0 million before the region step and 1.4 million after it, that step duplicates sales. If it is already 1.4 million before, the load is at fault. Each result points to a part of the script.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The published total is correct.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The addition of a region can duplicate a sale when a customer has more than one matching row.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which check best confirms that the script is wrong?", "answer": "A", "removedByText": true, "resolvedBy": "The question asks where in the script the fault is." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A second month shows if the excess is constant or proportional, which is a hint about its cause.", "assumptions": ["The pattern of the excess identifies a step."], "contradictsScenario": false, "standing": "wrong", "reason": "It gives one more final total and no view of a step, so several steps stay possible.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An independent implementation that gives 1.0 million proves the fault, and a comparison can show which regions differ.", "assumptions": ["The second script is correct."], "contradictsScenario": false, "standing": "wrong", "reason": "The published total already proves the fault, and a comparison of totals does not name the step.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A region with an extreme jump against last year can hold the duplicated sales.", "assumptions": ["Sales by region are stable from year to year."], "contradictsScenario": false, "standing": "wrong", "reason": "It can name a suspect region but not a step of the script, and normal growth hides the signal.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Two sums around one step divide the script into the part before and the part after the change of the total.", "assumptions": ["The intermediate data can be summed."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only check whose result differs with the place of the fault.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most", "decidedBy": "How well the result of the check separates the steps of the script.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

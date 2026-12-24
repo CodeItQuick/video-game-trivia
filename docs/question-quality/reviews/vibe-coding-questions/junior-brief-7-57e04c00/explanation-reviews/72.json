@@ -1,0 +1,15 @@
+{
+  "explanationKey": "8BnAV06iiMOM",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It states the marked count directly: \"So count the apps that complete the described tasks.\"", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Builds, warnings, apps that stay open and tests from the model itself are all on the screen. The percentages are presented as benchmark results and not as results of the team.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that a build \"hides whether the app does its job\" and shows the distance between built apps and completed tasks, so the player sees why only the completed tasks answer the question.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Passed tests look like proof of behavior. The last sentence gives the flaw: a model that misread the description \"can write the same mistake into its tests\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The two benchmark results have the numbers of the evidence, and the word \"So\" marks the advice as a conclusion. The remarks about open apps, warnings and tests claim no study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "Both years, the 101 Android apps and the 12 models are given. The text does not say that the 2026 benchmark used OpenHarmony, but the choice of the count is the same on each platform.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to compare models by completed tasks, and not by builds, starts, warnings or self-written tests.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that almost every app builds with both models and that the team wants working apps. The explanation needs no other fact about the team.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "questionKey": "N9htPIpDKvUA",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A teacher thinks that a high score on a general AI awareness test predicts good chatbot prompts. Is that expectation reasonable, and for which reason?",
+  "inferredObjective": "The player separates general awareness of AI from the specific knowledge of chatbot behavior that helps a person write prompts.",
+  "givenInformation": [
+    "The test covers well-known AI tools, uses of AI at work and social risks.",
+    "The teacher expects the highest scorers to write the best prompts for a chatbot."
+  ],
+  "explanationOnly": [
+    "A study that correlates kinds of AI literacy with prompt quality."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "None of the three topics tells a student how a chatbot uses context, instructions or examples. The test therefore measures something other than the knowledge that shapes a prompt. C goes too far because it denies any role for AI knowledge.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Knowledge of how a chatbot works helps a person to write better prompts.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The three listed topics are the full content of the test.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Students who know much about AI probably used chatbots more, so their scores can go with better prompts.",
+      "assumptions": ["Awareness of tools and risks comes with hands-on practice"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The test measures facts about AI in society and not use of a chatbot, so transfer to a specific skill is not a sound expectation.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The topic list has no item on chatbot behavior, and that is the knowledge that a prompt writer applies.",
+      "assumptions": ["Specific knowledge matters more than general awareness"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The gap is visible in the setup, and it bears directly on the prediction.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A prompt is a text, and clear writers state goals and context well without any AI background.",
+      "assumptions": ["Knowledge of model behavior adds nothing to clear writing"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Clear writing helps, but knowledge of context limits, examples and model errors also improves prompts, so 'not AI knowledge' is false.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A student who knows that a model can invent facts gives it more context and asks for sources.",
+      "assumptions": ["Knowledge of social risks changes how a person words a prompt"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Social risks such as bias or job loss give caution about use and not technique for a prompt.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

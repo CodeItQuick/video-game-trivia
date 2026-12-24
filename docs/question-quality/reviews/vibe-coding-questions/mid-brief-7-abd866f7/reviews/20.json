@@ -1,0 +1,44 @@
+{
+  "questionKey": "WLYfBCesWTLV",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The same script gives a right total for one month and a total that is too high for another. Where does the analyst look for the cause?",
+  "inferredObjective": "The player isolates a fault: when the same code is right on one input and wrong on another, the input that differs is the first suspect.",
+  "givenInformation": [
+    "One AI-written script adds up sales from an order file.",
+    "Each month has its own file.",
+    "The April total agrees with the accounts.",
+    "The March total is 8 percent too high."
+  ],
+  "explanationOnly": ["An AI wrote the script."],
+  "selectedAnswer": "A",
+  "selectedReason": "The script is the same for both months and is correct for April. The March file is the thing that differs, and repeated orders make a sum too high.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The analyst used the same unchanged script for both months.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The accounts are correct for March.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Only the data changed between the runs, and duplicates explain an excess.", "assumptions": ["The script does not remove repeated orders"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains why March is wrong, why April is right, and why the error is upward.", "resolvedBy": "" },
+    { "answer": "B", "argument": "AI code can have a faulty step that only some data triggers.", "assumptions": ["March has data that April does not have"], "contradictsScenario": false, "standing": "edge-case", "reason": "Even then, the special rows of March show which step fails, so the file comes first.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A wrong rule in the prompt becomes a wrong rule in the code.", "assumptions": ["The rule affects March only"], "contradictsScenario": true, "standing": "wrong", "reason": "A wrong general rule also makes the April total wrong.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An excess of 8 percent looks like a sales tax.", "assumptions": ["Tax is in the March sum only"], "contradictsScenario": true, "standing": "wrong", "reason": "Tax that the script adds also appears in April, and the April total is correct.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "next", "decidedBy": "The check that best explains the difference between the two months", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"The prices in the script\" does not agree with the setup. The script adds up sales from a file, so the prices are in the file. This makes the answer easy to drop for a reason that the question does not test.",
+      "recommendation": "Change the start to \"The sum in the script, for tax that it adds\"."
+    }
+  ],
+  "verdict": "keep"
+}

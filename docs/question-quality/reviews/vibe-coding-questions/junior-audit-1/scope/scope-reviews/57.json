@@ -1,0 +1,100 @@
+{
+  "questionKey": "LL0F44fY0dWP",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Developers who committed their Cursor and GitHub Copilot sessions to public repositories.",
+      "inEvidence": "'11,579 Cursor and GitHub Copilot sessions from 899 developers committed to public repositories'.",
+      "standing": "match",
+      "explanation": "The setup gives the two tools and the public source of the sessions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Chat with an assistant inside the editor.",
+      "inEvidence": "'real IDE chat sessions'.",
+      "standing": "match",
+      "explanation": "The setting is the same: a chat in the development environment.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Who the developers relied on to understand the code.",
+      "inEvidence": "Developers 'delegate diagnosis, comprehension and validation to the AI'.",
+      "standing": "match",
+      "explanation": "Reliance for understanding is the delegation of comprehension. The claim contrasts the AI with the developers' own checks and does not measure teammates or documents, but it supports none of those wrong answers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The developers gave the task of comprehension to the AI assistant.",
+      "inEvidence": "Comprehension goes from the developer to the AI.",
+      "standing": "match",
+      "explanation": "The answer 'AI assistant' is the receiver of the delegated work in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says that the sessions were committed to public repositories.",
+      "inEvidence": "Only sessions that developers committed publicly, 2025 to 2026.",
+      "standing": "match",
+      "explanation": "The main limit, the public and self-selected source, is visible to the player.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "A plain past statement about these developers.",
+      "inEvidence": "A plain statement of the same behavior, moderate grade, no rate.",
+      "standing": "match",
+      "explanation": "The question adds no word such as 'always' or 'only' to the behavior in the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'11,579 Cursor and GitHub Copilot sessions from 899 developers committed to public repositories' and 'a 2025 grey literature review'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Describes who the developers relied on.",
+      "inEvidence": "A described pattern in session records.",
+      "severity": "none",
+      "explanation": "The question names no reason for the reliance and no effect of it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "'they', the developers in the sessions.",
+      "inEvidence": "899 developers.",
+      "severity": "none",
+      "explanation": "The statement covers the studied group and singles out no developer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The developers relied on the AI assistant.",
+      "inEvidence": "Developers 'delegate' comprehension to the AI.",
+      "severity": "none",
+      "explanation": "Both sentences are equally general, and the question does not say that every session did this.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Contains no failure.",
+      "inEvidence": "A pattern across a corpus of sessions.",
+      "severity": "none",
+      "explanation": "The corpus pattern is reported as a pattern and is not used to explain one case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Names Cursor, GitHub Copilot and the public repositories.",
+      "inEvidence": "The same two tools and the same source.",
+      "severity": "none",
+      "explanation": "The question asks only about the developers in the setup and not about all developers or private company work.",
+      "suggestedFix": ""
+    }
+  ]
+}

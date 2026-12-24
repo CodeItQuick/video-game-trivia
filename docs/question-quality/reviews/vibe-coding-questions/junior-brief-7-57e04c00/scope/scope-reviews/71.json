@@ -1,0 +1,97 @@
+{
+  "questionKey": "9Cjkd1pvXXUb",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A board game that a model wrote.",
+      "inEvidence": "3,330 generated game projects, 97 games in 11 genres, and generated board games.",
+      "standing": "match",
+      "explanation": "Generated board games are directly in the evidence, through Boardwalk.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The game comes from written rules, and 500 random matches run to the last move.",
+      "inEvidence": "Projects that execute, compared with projects that meet the specification.",
+      "standing": "match",
+      "explanation": "The script proves only that the game executes. The written rules are the specification.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A wrong winner, which is a fault in the rule for the end of the game.",
+      "inEvidence": "'Game rules and ending conditions are the hardest parts'.",
+      "standing": "match",
+      "explanation": "The choice of the winner is a rule that applies at the end, so it is in the category that the claim names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A game that runs can still break its rules.",
+      "inEvidence": "Execution 'runs well ahead of' agreement with the specification.",
+      "standing": "match",
+      "explanation": "Both say that a run without a crash hides faults in the rules.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No limit is named.",
+      "inEvidence": "Fixed sets of games and models of 2025 and 2026. 55.6 percent of board games from one model had no errors.",
+      "standing": "match",
+      "explanation": "Many board games can be correct, but the question asks which fault remains likely and not whether a fault exists in most games.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Most likely still hidden'.",
+      "inEvidence": "Moderate grade, with the word 'often'.",
+      "standing": "match",
+      "explanation": "The question ranks possible faults and does not say that this game has one for certain.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "Spec2Game with 14 LLMs, GameXpert-Bench with 97 games, and Boardwalk" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The script does not see a wrong winner.",
+      "inEvidence": "Execution and agreement with the specification are separate results.",
+      "severity": "none",
+      "explanation": "The question states no cause for the fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One generated game.",
+      "inEvidence": "Rates across thousands of projects.",
+      "severity": "none",
+      "explanation": "The question asks for the fault that is most likely in this game.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "A fault that is most likely hidden.",
+      "inEvidence": "A game that runs is 'often' not the requested game.",
+      "severity": "none",
+      "explanation": "'Most likely' does not change 'often' into 'always'.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "A possible fault in one game.",
+      "inEvidence": "Rules and ending conditions are the hardest parts across the benchmarks.",
+      "severity": "none",
+      "explanation": "The benchmark gives the most likely place of a fault. The setup also removes the crashes and freezes, because each match finished.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed model and a board game for two players.",
+      "inEvidence": "14 LLMs, coding agents and Claude 3.7 Sonnet, on games of many kinds.",
+      "severity": "none",
+      "explanation": "The evidence covers several models, and the question stays with games.",
+      "suggestedFix": ""
+    }
+  ]
+}

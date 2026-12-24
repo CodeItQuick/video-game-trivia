@@ -1,0 +1,44 @@
+{
+  "questionKey": "CNuzZit5j4Eq",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In 2025 an agent makes a full web shop in one attempt, and nobody ran the tests. What will fill most of the week before launch?",
+  "inferredObjective": "The player estimates how much of a complete app from a single agent run in 2025 works, and plans repair time for it.",
+  "givenInformation": [
+    "The year is 2025 and the agent is the leading one.",
+    "The agent builds accounts, search, a cart and orders from scratch in one run.",
+    "Functional tests exist for each feature and did not run yet.",
+    "One week is available before launch."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "Agents of 2025 failed many functional tests when they built a complete app in one run. Broken features also block a launch, and the other three kinds of work do not.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A one-run app of a 2025 agent has faults in many features.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The faults touch more than half of the features, and not only some of them.", "kind": "missing", "changesAnswer": false, "resolvedBy": "The part of the year or the agent, because results changed much during 2025." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A shop sells through its look, and generated pages have generic texts.", "assumptions": ["The features work"], "contradictsScenario": false, "standing": "wrong", "reason": "Nobody tested the features, and a generated look is usually acceptable before the functions are.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Accounts, cart and orders depend on each other, so one-run faults spread through most of them.", "assumptions": ["Many functional tests fail"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the results of agents on whole apps in that year, and it is the only work that makes the shop function.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Agents write the normal path well and forget rare inputs.", "assumptions": ["The normal paths already pass"], "contradictsScenario": false, "standing": "edge-case", "reason": "This is correct for a small feature. For a whole shop in one run, the normal paths fail too.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Generated code repeats itself and is costly to maintain later.", "assumptions": ["The features work and maintenance has priority now"], "contradictsScenario": false, "standing": "wrong", "reason": "Repeated code does not stop a launch, and cleanup can wait.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most of this week", "decidedBy": "The largest expected amount of work that the launch needs", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"The majority of the features\" claims more than half. In 2025 the results of leading agents rose quickly, so the exact share depends on the month. No other answer becomes better, but a careful player can doubt the word \"majority\".",
+      "recommendation": "Change \"the majority of the features\" to \"many of the features\"."
+    }
+  ],
+  "verdict": "keep"
+}

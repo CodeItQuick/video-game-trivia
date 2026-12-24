@@ -1,0 +1,15 @@
+{
+  "explanationKey": "2zPYYTrj//zp",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So the manager knows what to ask about in her own team\" is the marked use of the studies.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The four sources, the 200 developers and the two kinds of builders are the ones in the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "\"Studies of this kind show which habits exist\" says what makes a list of habits a fair use of them.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The sources \"are not a representative count, so they give no share for 200 other developers\", which rules out the estimate.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The spectrum of practice is given as the finding of the three studies. The remarks on what such studies can show are method knowledge, applied to the manager with \"So\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the qualitative method and the sources, and it says that they are not representative. The unnamed models change nothing for the manager.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to use such studies as a source of questions for a team and not as numbers about it.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the methods and the described habits, which are enough for the conclusion.", "suggestedFix": "" }
+  ]
+}

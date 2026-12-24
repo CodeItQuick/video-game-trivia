@@ -1,0 +1,98 @@
+{
+  "questionKey": "nluwQ7vG4KXt",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A person who never programmed wants to make software with ChatGPT. Which one of four skills gives the most value as a starting point?",
+  "inferredObjective": "The player knows that the division of a problem into small tasks is the base skill for work with an AI assistant.",
+  "givenInformation": [
+    "The learner has no programming background.",
+    "The learner wants to build software.",
+    "The tool is ChatGPT."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Small, clear tasks give the model a request that it can complete and give the learner a result that is possible to check. The other skills do not improve the result in the same way.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The value of a skill is its effect on working software, not on speed.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Models do better on small, separate requests than on one large request.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A learner who can divide an app into steps can request, test and correct one step at a time.",
+      "assumptions": [],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It has a direct effect on the quality of requests and on the ability to find an error, without programming knowledge.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Work in a chat is typed, so a faster typist completes more exchanges.",
+      "assumptions": ["Typing speed limits the work."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The content of the request limits a beginner, not the speed of the hands.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Shortcuts make an editor less difficult for a new user.",
+      "assumptions": ["The learner works mainly in an editor."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Shortcuts save seconds and do not help to define or check software.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A beginner often gives too little context, and more detail in a prompt gives a better result.",
+      "assumptions": ["The added length is useful detail."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Length alone does not add clarity, and one long request for a full app is harder to check than small steps.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most worth",
+      "decidedBy": "The effect of the skill on the success of the software that the learner builds",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "word": "first",
+      "decidedBy": "The order in which a beginner needs the skills",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": "The start point of the learner, which the setup gives, is sufficient."
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Typing faster\" and \"Memorizing shortcuts\" clearly do not help a person without a programming background to build software. Only \"Longer prompts\" attracts a player with some knowledge.",
+      "recommendation": "Replace B and C with skills that beginners really consider, for example \"Language syntax\" and \"Tool selection\"."
+    }
+  ],
+  "verdict": "reword"
+}

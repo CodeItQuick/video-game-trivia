@@ -1,0 +1,90 @@
+{
+  "questionKey": "CyaveX5f444m",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Every page of a generated web app already looks like its design in an automatic comparison. Which one further automatic check catches the faults that probably remain?",
+  "inferredObjective": "The player knows that a screenshot proves appearance only, and that the behavior of buttons and forms needs its own check against the specification.",
+  "givenInformation": [
+    "An AI system generated a web app from a design and a specification.",
+    "An automatic check compares a screenshot of each page with the design.",
+    "Every page passes that check.",
+    "There is time for one more automatic check before the launch."
+  ],
+  "explanationOnly": ["The year 2026"],
+  "selectedAnswer": "C",
+  "selectedReason": "A screenshot does not press a button or submit a form. Behavior is the large part of the specification that no check covers, and generated apps often have controls that look correct and do nothing or do the wrong thing.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The app has controls with specified effects.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Generated apps fail more often in behavior than in text or layout once the pages match the design.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The existing screenshots use one screen size.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A check for error messages is cheap and finds script failures that a static picture does not show.",
+      "assumptions": ["The remaining faults raise an error when the page loads."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A page that matches its design normally loaded. A control with no action or a wrong action raises no message at load.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A design often contains sample text, so the real words can differ from the specification.",
+      "assumptions": ["The specification lists the exact text of the pages."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The match with the design already covers most visible text, and text is a smaller risk than behavior that nobody tested.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The check operates the app as a user does and measures the outcome against the document that defines it.",
+      "assumptions": ["The specification describes the effect of the controls."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It covers the behavior of the app, which the screenshot check cannot see at all.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Layouts often break on a phone although they are correct on a desktop screen.",
+      "assumptions": ["The design has versions for the other sizes.", "Layout is the main risk."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It extends a check of appearance that already passes. It wins only for an app with almost no interaction.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The part of the app that the passed check leaves untested, together with the usual faults of generated apps.",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

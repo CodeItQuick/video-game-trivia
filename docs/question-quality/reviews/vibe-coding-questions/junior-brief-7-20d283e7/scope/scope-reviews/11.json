@@ -1,0 +1,100 @@
+{
+  "questionKey": "w2kJzuYSTmqL",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A baker who cannot program.",
+      "inEvidence": "67 non-programmers and 10 low-code customers.",
+      "standing": "match",
+      "explanation": "The baker is one non-programmer, and the developer appears only as a contrast.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The baker sends short requests to an AI chat tool to change an order list.",
+      "inEvidence": "Non-programmers prompt a code model in \"pre-agent chat tools\", among them customers who edit an app.",
+      "standing": "match",
+      "explanation": "A chat tool that returns code for a change to a list is the type of tool and task that was studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The baker lacked the words to describe the list.",
+      "inEvidence": "Non-programmers \"lack the shared vocabulary and technical understanding to say what they want\".",
+      "standing": "match",
+      "explanation": "\"Lacked the words\" is the plain form of the missing shared vocabulary. \"Make the order list better\" shows it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Missing words lead to replies that do not give the wanted list.",
+      "inEvidence": "The communication barrier stops the model from acting on what people want.",
+      "standing": "match",
+      "explanation": "The barrier is on the side of the person in both texts. The precise prompt of the developer, with the correct first reply, rules out a limit of the tool.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "An AI chat tool, with no year.",
+      "inEvidence": "Studies of 2024 with chat tools that came before agents.",
+      "standing": "match",
+      "explanation": "The question names a chat tool and not an agent, so it stays on the studied side of this limit.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What most likely blocked the baker?\"",
+      "inEvidence": "Moderate grade from two studies.",
+      "standing": "match",
+      "explanation": "The question asks for the likely obstacle. The drawing on paper shows that the baker had a clear idea, so the facts support this option over the first wrong answer.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2024 controlled study of 67 non-programmers, and a 2024 user study of 10 low-code customers\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The lack of words blocked the baker.",
+      "inEvidence": "Non-programmers \"hit a communication barrier\" because they lack vocabulary and technical understanding.",
+      "severity": "none",
+      "explanation": "The claim itself describes the lack of vocabulary as the barrier, and a part of the evidence is a controlled study.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The obstacle of one baker.",
+      "inEvidence": "A barrier found among groups of non-programmers.",
+      "severity": "none",
+      "explanation": "The wording is \"most likely\", and the vague prompt of the baker is evidence in the case itself.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"most likely blocked\"",
+      "inEvidence": "People who cannot program hit this barrier.",
+      "severity": "none",
+      "explanation": "The question is more careful than the claim, which has no word for the frequency.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The reason for the failed attempts of one person.",
+      "inEvidence": "Studies of people who prompt, not benchmark scores.",
+      "severity": "none",
+      "explanation": "The diagnosis comes from the contrast between two prompts to the same tool.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One baker with an unnamed AI chat tool.",
+      "inEvidence": "Non-programmers with chat tools, in one study GPT-4 Turbo.",
+      "severity": "none",
+      "explanation": "The person and the kind of tool are inside the studied range, and the question makes no statement about agents or professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

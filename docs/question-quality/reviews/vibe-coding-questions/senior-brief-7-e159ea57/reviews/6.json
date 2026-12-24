@@ -1,0 +1,52 @@
+{
+  "questionKey": "+bp/NJW9nraA",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Non-programmers fix faults in their AI-built tools by prompts, with uneven success. Which single day of training makes the repairs more reliable?",
+  "inferredObjective": "The player decides whether an understanding of the code or better prompts makes repairs by non-programmers dependable.",
+  "givenInformation": [
+    "The staff cannot program and build small tools with AI",
+    "They repair with prompts only",
+    "Some faults need one prompt, others stay after ten",
+    "There is one training day",
+    "The aim is less dependence on luck"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The three other topics stay in the prompt loop. A person who can follow the data finds where it goes wrong and no longer guesses.",
+  "confidence": 0.6,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "One day is enough for people who cannot program to follow data through a small tool", "kind": "missing", "changesAnswer": true, "resolvedBy": "What the staff can learn in the day, or the size and readability of the tools" },
+    { "text": "The present prompts already contain a clear description and the error text", "kind": "missing", "changesAnswer": true, "resolvedBy": "What the staff write in their repair prompts now" }
+  ],
+  "otherReadings": [
+    { "reading": "The staff continue to repair with prompts only, so the training must improve the prompts", "answer": "D", "removedByText": false, "resolvedBy": "A statement on the quality of the present prompts" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Several candidate repairs give a better chance that one works.", "assumptions": ["The staff can judge which repair is right"], "contradictsScenario": false, "standing": "wrong", "reason": "More candidates are more draws of the same lottery, and the aim is less luck.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The complete error text is the cheapest useful evidence for the AI tool, and it is easy to teach.", "assumptions": ["The faults produce an error text"], "contradictsScenario": false, "standing": "edge-case", "reason": "Many faults in small tools are wrong results without an error text, and the topic does not fill a day.", "resolvedBy": "" },
+    { "answer": "C", "argument": "To find the place where a value goes wrong is the core of debugging, and it turns a blind prompt into a targeted one.", "assumptions": ["Beginners can learn the basics in a day on small tools"], "contradictsScenario": false, "standing": "defensible", "reason": "It attacks the cause of the luck, which is that nobody knows where the fault is.", "resolvedBy": "A fact that the prompts are already exact and complete" },
+    { "answer": "D", "argument": "Steps, expected result and actual result make each repair prompt better, and people without programming skill can learn that in one day.", "assumptions": ["The present descriptions are vague"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the audience and the time, and the setup does not say that the prompts are already good.", "resolvedBy": "A fact that the staff already describe faults exactly" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "Answers C and D are both defensible. The setup does not say how good the prompts are, so an expert can blame vague fault descriptions. 'Cannot program' and 'one training day' even speak for D.",
+      "recommendation": "Add that the prompts for the faults that stay already describe the fault exactly and include the error text."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "Answer C needs staff who 'cannot program' to read code after one day, and nothing in the setup makes that realistic.",
+      "recommendation": "Add one fact that makes it feasible, for example that the tools are short scripts with readable steps."
+    }
+  ],
+  "verdict": "reword"
+}

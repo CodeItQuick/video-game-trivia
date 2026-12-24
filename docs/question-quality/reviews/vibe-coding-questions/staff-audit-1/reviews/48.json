@@ -1,0 +1,92 @@
+{
+  "questionKey": "CcGWs5w8pbpy",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A manager thinks that people who cannot program can build software with ChatGPT because it splits up the work. What stopped people without programming knowledge when they tried?",
+  "inferredObjective": "The player knows that a person needs some programming knowledge to split a problem and to ask a model for the right thing.",
+  "givenInformation": [
+    "The manager hires non-programmers.",
+    "They will build with ChatGPT.",
+    "The manager expects the tool to break the work down."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "A person who does not know what a program consists of cannot say precisely what to build or split it into requests. This also answers the expectation of the manager.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The 'learners' are people like the hired non-programmers, observed in some earlier study.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A good request needs a view of the parts of the problem.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Beginners send many messages and reach the limit of a free account.",
+      "assumptions": ["The learners used an account with a low limit."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A limit affects every user, so it does not explain a problem that comes from the lack of programming knowledge.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A beginner cannot compare the many assistants on the market.",
+      "assumptions": ["The learners had to select the tool themselves."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup already fixes the tool as ChatGPT.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Natural language is the only skill that the tool needs, so everyone can use it.",
+      "assumptions": ["The model asks for each missing detail and splits the work itself."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The question asks what blocked the learners, so it already says that something did.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Without the vocabulary and the parts of a solution in mind, a request stays too vague for useful code.",
+      "assumptions": ["The model did not make up for the vague request."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the one obstacle that comes directly from missing programming knowledge.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [
+    "learners"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "No wrong answer survives the text. 'Choosing a tool' is settled by 'build with ChatGPT', 'Nothing at all' contradicts 'What blocked', and 'Model rate limits' has no link to programming knowledge.",
+      "recommendation": "Use other obstacles that beginners meet, for example the setup of the environment, the syntax of the generated code or the speed of the replies."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The setup describes a manager and new hires in the present. The question then asks in the past tense about 'learners' that nobody introduced, so the player looks back for a study that is not there.",
+      "recommendation": "Ask about the new hires: 'What will block them first?', or add that a study observed learners in the same position."
+    }
+  ],
+  "verdict": "reword"
+}

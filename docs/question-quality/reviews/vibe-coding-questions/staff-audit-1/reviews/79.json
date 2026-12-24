@@ -1,0 +1,37 @@
+{
+  "questionKey": "9DLtZkx4QdmQ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A student returns the same broken code to ChatGPT again and again and asks for a repair. Which necessary activity does the student leave out?",
+  "inferredObjective": "The player recognizes that a repair loop without a diagnosis does not make progress.",
+  "givenInformation": ["The student pastes the same wrong code repeatedly.", "The student asks ChatGPT to fix it each time.", "A tutor observes this."],
+  "explanationOnly": ["The tutor as observer."],
+  "selectedAnswer": "A",
+  "selectedReason": "The student already pastes, prompts and asks for fixes. The only listed activity that is absent is to find out what is wrong.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The student pastes the code and asks for a fix each time.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The student gives no information about the cause of the fault.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Without a cause, each request is as vague as the last one, so the model has nothing new to use.", "assumptions": ["The repeated request contains no diagnosis."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the one activity in the list that the setup does not show, and its absence explains the loop.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The student needs a better prompt, so a true new prompt is what is absent.", "assumptions": ["\"Again\" means with new content."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the student keeps sending requests, which is to prompt again.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The student can ask for an explicit fix of one specific fault.", "assumptions": ["The present request is not a request for a fix."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says \"with a request to fix it\".", "resolvedBy": "" },
+    { "answer": "D", "argument": "The student can paste the complete program and not a part of it.", "assumptions": ["The pasted code is incomplete."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the student pastes the code each time.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Prompting again\", \"Asking for fixes\" and \"Pasting the code\" each repeat what the setup says the student does. None of them can be a skipped step, so no wrong answer is plausible.",
+      "recommendation": "Replace the three with steps that the student also does not do but that help less at this point, such as a switch to another model or a request for a full rewrite."
+    }
+  ],
+  "verdict": "reword"
+}

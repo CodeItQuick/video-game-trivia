@@ -1,0 +1,100 @@
+{
+  "questionKey": "JhBV5uB8uuuT",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A finance spreadsheet that an AI agent builds.",
+      "inEvidence": "18 agents on 'end-to-end finance spreadsheet tasks', plus GPT models and ChatGPT on spreadsheet models.",
+      "standing": "match",
+      "explanation": "The artifact and the kind of system are the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "30 calculations, most of which use an earlier result. Sheets with two or three calculations are correct.",
+      "inEvidence": "The result degrades 'once the model chains more than a few calculations'.",
+      "standing": "match",
+      "explanation": "A long chain of 30 is above 'a few', and two or three is inside it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Wrong calculations in the sheet, which the player wants to find.",
+      "inEvidence": "The quality of spreadsheet models against professional standards, and its decrease with longer chains.",
+      "standing": "match",
+      "explanation": "Wrong calculations are a case of a degraded result. The check of each part serves the goal in the setup, to find each error, and the question claims no measured gain from it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Small parts are safer to request than the whole sheet.",
+      "inEvidence": "Longer chains give worse results, and whole models from one request fall short.",
+      "standing": "match",
+      "explanation": "The advice for small parts follows the direction of the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The person checks the parts of one finance sheet before a bank gets it.",
+      "inEvidence": "One study used small problem statements and had 'inconsistent models'.",
+      "standing": "match",
+      "explanation": "Inconsistent results are one more reason to check each part, so the limit does not weaken the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The way of work that 'fits this finance spreadsheet best' among four.",
+      "inEvidence": "Grade moderate.",
+      "standing": "match",
+      "explanation": "The answer is a careful choice for a stated goal. It does not promise a correct sheet.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'WorkstreamBench, 18 agents on end-to-end finance spreadsheet tasks', and evaluations of GPT models and ChatGPT on set problems"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Small checked parts fit the goal to find each wrong calculation.",
+      "inEvidence": "The result degrades as the chain of calculations becomes longer.",
+      "severity": "none",
+      "explanation": "The benefit of the check comes from the goal in the setup. The question does not say that small parts were shown to reduce errors.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The player prepares for wrong calculations in one sheet.",
+      "inEvidence": "Weak results across agents and tasks.",
+      "severity": "none",
+      "explanation": "The question does not say that this sheet will be wrong. It selects a way to find errors.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "A long chain of calculations needs a check of each part.",
+      "inEvidence": "Results degrade above a few chained calculations.",
+      "severity": "none",
+      "explanation": "The higher risk leads to a precaution and not to a statement that errors always occur.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No sheet failed yet.",
+      "inEvidence": "Benchmark scores across tasks.",
+      "severity": "none",
+      "explanation": "The question plans the work and does not explain a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI agent on a finance spreadsheet.",
+      "inEvidence": "18 agents on finance spreadsheets, with GPT models in two more sources.",
+      "severity": "none",
+      "explanation": "The largest source covers many agents in the same domain.",
+      "suggestedFix": ""
+    }
+  ]
+}

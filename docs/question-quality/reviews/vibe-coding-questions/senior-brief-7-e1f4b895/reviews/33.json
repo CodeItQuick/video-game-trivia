@@ -1,0 +1,39 @@
+{
+  "questionKey": "YxApeOxxrU0/",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A generated shop looks finished, but nobody knows if it has a real backend. Which thing that you can see proves that an order is saved on a server and not only in the browser?",
+  "inferredObjective": "The player can tell evidence of server-side storage from behavior that a browser alone can produce.",
+  "givenInformation": [
+    "An AI agent built the shop from one request",
+    "The test order was placed on your laptop",
+    "The interface is smooth and shows a thank-you page",
+    "Nobody read the code",
+    "The owner wants to know if orders are stored on a server"
+  ],
+  "explanationOnly": [
+    "Browsers keep data in local storage",
+    "Card numbers have a check digit that a script can verify without a server"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "An order that was placed on one computer and appears on another one must have left the first browser. The other three observations are possible with code in the browser only.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Browser storage survives a reload and is not shared with another computer", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A script in the page can check the digits of a card number", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The order on the other computer is the real test order and not fixed sample data", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A rejected card suggests that a payment service on a server looked at the number.", "assumptions": ["The check needs a server"], "contradictsScenario": false, "standing": "wrong", "reason": "The check digit lets a page script reject one wrong digit, and a payment check says nothing about stored orders.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The products survive a reload, so they are saved somewhere outside the page.", "assumptions": ["The place is a server"], "contradictsScenario": false, "standing": "wrong", "reason": "Local storage in the browser gives the same result, and the cart is not an order.", "resolvedBy": "" },
+    { "answer": "C", "argument": "New numbers for new orders look like identifiers from a database.", "assumptions": ["The page does not make the number itself"], "contradictsScenario": false, "standing": "wrong", "reason": "A page script can make a random or time-based number without any storage.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The second computer has no access to the browser data of the laptop, so the order came from shared storage.", "assumptions": ["Browser storage stays on one computer"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only observation that a page without server storage cannot produce.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

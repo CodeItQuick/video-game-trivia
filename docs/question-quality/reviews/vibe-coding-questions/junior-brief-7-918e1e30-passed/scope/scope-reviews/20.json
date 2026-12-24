@@ -1,0 +1,100 @@
+{
+  "questionKey": "y45umecvDXyo",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Office workers who know their customers but \"cannot read code\".",
+      "inEvidence": "People who judge \"programs they cannot read\": non-programmers in a SQL study, and 18 users in a data-wrangling study.",
+      "standing": "match",
+      "explanation": "The workers are non-programmers who judge code that a model wrote, as in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "AI scripts clean customer tables, and some change a value wrongly without a crash.",
+      "inEvidence": "Users looked for issues in \"LLM data-wrangling scripts\", and non-programmers compared outputs of candidate SQL programs.",
+      "standing": "match",
+      "explanation": "A script that cleans a table is a data-wrangling script, so the case is inside the studied situation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How well the workers judge what a script does to their table.",
+      "inEvidence": "Accuracy of the judgment of programs, and \"detection of issues\" in scripts.",
+      "standing": "match",
+      "explanation": "Both measures are about a person who judges the behavior of a program, which is what the question asks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A view of chosen rows with values before and after helps the judgment.",
+      "inEvidence": "\"Checking behavior on concrete inputs lets people judge programs\", and tests that were shown visually \"improved detection\".",
+      "standing": "match",
+      "explanation": "Rows chosen to test the script are concrete inputs, and the values after are the outputs. Both help in the same direction.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The view \"helps\" workers who know their customers well.",
+      "inEvidence": "75 percent accuracy in the SQL study, and only 18 users in the second study.",
+      "standing": "match",
+      "explanation": "The question promises help and not complete detection, so the 75 percent limit does not contradict what a player learns.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which view best helps\" among four views.",
+      "inEvidence": "Grade moderate. The claim does not report a direct comparison with a summary, a change count or a confidence score.",
+      "standing": "match",
+      "explanation": "\"Best\" ranks only the four options. The setup weakens the two views by the model, because the model \"does not notice the fault\", and a count shows no concrete value. Only the correct answer has support in the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2022 text-to-SQL study with Codex candidates\" that measured agreement with expert annotators, and \"a 2025 study of 18 users in which tests ... improved detection of issues\", which implies a comparison of conditions"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The view helps the workers judge the script.",
+      "inEvidence": "Concrete inputs \"lets people judge\", and visual tests \"improved detection\".",
+      "severity": "none",
+      "explanation": "The claim uses causal words for the same effect, so the question goes no further than the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A view for the workers as a group of users.",
+      "inEvidence": "Results across the participants of two studies.",
+      "severity": "none",
+      "explanation": "The question does not promise that one named worker finds one fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The view \"best helps\" the judgment.",
+      "inEvidence": "Accuracy of 75 percent, and improved detection.",
+      "severity": "none",
+      "explanation": "Help is not a guarantee, and the question does not say that the workers always see a wrong value.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player selects a view, and does not explain why one script failed.",
+      "inEvidence": "Studies of how people judge programs.",
+      "severity": "none",
+      "explanation": "The question contains no diagnosis of a system.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One AI tool that writes table scripts for office workers.",
+      "inEvidence": "SQL candidates from Codex, and LLM data-wrangling scripts.",
+      "severity": "none",
+      "explanation": "The question keeps to scripts on tables, and it does not extend the result to all software.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "questionKey": "N+YlblP9U3fl",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A study compared how well students do in computer science with how well they vibe code. What was the correlation coefficient?",
+  "inferredObjective": "The player recalls or estimates one coefficient. The useful idea behind it is that computer science skill still helps, but does not decide, vibe coding results.",
+  "givenInformation": [
+    "The study had 100 students and was preregistered in 2026.",
+    "It correlated CS achievement with vibe coding performance."
+  ],
+  "explanationOnly": [
+    "The preregistration",
+    "The sample size"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Skill in a related field normally gives a moderate positive correlation with task performance. A value of 0.95 is not realistic for human performance, and 0.04 or -0.4 means that CS skill does not help.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "CS knowledge helps a person to prompt, judge and correct generated code.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The result of this study is a positive and moderate effect.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The direction or the result of the study, or its name" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The AI writes the code, so a CS background can stop to matter. That is the popular claim about vibe coding.", "assumptions": ["The tasks needed no judgment of the code"], "contradictsScenario": false, "standing": "wrong", "reason": "People with CS skill split tasks and find errors better, so an effect near zero is unlikely. The text does not exclude it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Trained students can resist the tool or spend time on details.", "assumptions": ["CS habits harm prompt work"], "contradictsScenario": false, "standing": "wrong", "reason": "A clear negative effect goes against the usual transfer of a related skill.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The skill transfers in part, and other abilities such as clear writing explain the rest.", "assumptions": ["Transfer is partial"], "contradictsScenario": false, "standing": "defensible", "reason": "A moderate positive value fits both the subject and the normal size of effects in education research.", "resolvedBy": "" },
+    { "answer": "D", "argument": "If vibe coding is simply programming, the two scores rank students the same way.", "assumptions": ["Both tests measure one ability with little noise"], "contradictsScenario": false, "standing": "wrong", "reason": "Two different human performance measures almost never agree this closely.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "how strong", "decidedBy": "The size of the correlation coefficient", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["CS achievement"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"About how strong was that correlation?\" asks for a coefficient from one study. No decision at work depends on 0.4 as a number.",
+      "recommendation": "Replace the question with one that gives the moderate correlation and asks what it means for a team that trains or selects people."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup gives neither the direction of the result nor the name of the study. A player who expects that AI removes the value of CS skill can honestly pick \"About 0.04\", and must guess the result.",
+      "recommendation": "State the direction of the result in the setup, or name the study."
+    }
+  ],
+  "verdict": "replace"
+}

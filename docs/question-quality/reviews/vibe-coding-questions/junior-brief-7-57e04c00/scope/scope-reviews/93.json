@@ -1,0 +1,97 @@
+{
+  "questionKey": "6OUKMFnemjPv",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Members of a team who try ChatGPT.",
+      "inEvidence": "26 participants, called builders, who used ChatGPT.",
+      "standing": "match",
+      "explanation": "The team is an example of builders with the same tool that the study used.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Complex web tasks over eight weeks, with a survey of only the people who used ChatGPT that week.",
+      "inEvidence": "Abandonment of ChatGPT \"in a complex web task\".",
+      "standing": "match",
+      "explanation": "The type of work is the same. The weeks and the survey are added details, and people who give up drop out of a survey of current users.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How many week-one users are still in the survey, as a sign of who stopped.",
+      "inEvidence": "Abandonment of ChatGPT: 17 of 26 participants.",
+      "standing": "match",
+      "explanation": "The count of remaining users is a measure of abandonment, which is the outcome in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "People with unhelpful replies can leave, which raises the share of satisfied users.",
+      "inEvidence": "Unhelpful responses \"raised the likelihood of abandonment by a factor of 11\".",
+      "standing": "match",
+      "explanation": "The question uses the same direction, from unhelpful replies to abandonment.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "ChatGPT is named, without a year.",
+      "inEvidence": "\"One 2024 study with ChatGPT of that year\".",
+      "standing": "match",
+      "explanation": "The answer is a check of who remains. That check stays useful when a later version has another rate of abandonment.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which number do you look at first to test\" the statement of the colleague.",
+      "inEvidence": "Moderate grade, one study.",
+      "standing": "match",
+      "explanation": "The question proposes a test and does not say that dropout explains the rise.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"17 of 26 participants abandoned ChatGPT\" and \"raised the likelihood of abandonment by a factor of 11\" report what happened, and no assigned conditions are named" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Dropout is a possible reason for the higher score, to be tested.",
+      "inEvidence": "An association of unhelpful responses with abandonment, in the words \"drive\" and \"raised the likelihood\".",
+      "severity": "none",
+      "explanation": "The question tests a causal statement of a colleague and makes none itself.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team with an open result.",
+      "inEvidence": "A rate among 26 participants.",
+      "severity": "none",
+      "explanation": "The question does not say that the people of this team left.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The number to look at first.",
+      "inEvidence": "A higher likelihood of abandonment.",
+      "severity": "none",
+      "explanation": "\"Look at first\" sets a priority and does not turn the likelihood into a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "A check for a change in a survey score.",
+      "inEvidence": "No benchmark or corpus is in the claim.",
+      "severity": "none",
+      "explanation": "The question does not explain a failed task from a benchmark.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "ChatGPT on complex web tasks.",
+      "inEvidence": "ChatGPT of 2024 in a complex web task.",
+      "severity": "none",
+      "explanation": "The question keeps the tool and the type of task of the study.",
+      "suggestedFix": ""
+    }
+  ]
+}

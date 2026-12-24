@@ -1,0 +1,100 @@
+{
+  "questionKey": "jTJTgf+TrqCG",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "100 requests for small tools from office staff who cannot program",
+      "inEvidence": "Real prompts from non-technical users",
+      "standing": "match",
+      "explanation": "Office staff without programming skill are an example of \"non-technical users\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Two platforms get the same requests, and each writes and deploys the code without a step for the staff",
+      "inEvidence": "GPT-4o on a function-as-a-service platform with deployment abstracted away, and an existing LLM app platform on the same prompts",
+      "standing": "match",
+      "explanation": "The same prompts, the same model on the first platform and the automatic deployment agree with the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of tools that did what the request asked: 71 and 15",
+      "inEvidence": "Working code for 71.47 percent and 14.55 percent of the prompts",
+      "standing": "match",
+      "explanation": "The numbers are the rounded rates, and a tool that does what was asked is a plain description of working code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Most requests that failed on the second platform are possible for AI",
+      "inEvidence": "The first platform had a much higher rate on the same prompts",
+      "standing": "match",
+      "explanation": "Of the 71 successes, at most 15 can also be successes on the second platform. So at least 56 of its 85 failures are requests that the first platform completed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The conclusion is about these 100 requests, with GPT-4o named",
+      "inEvidence": "One 2025 study with one model and one new platform",
+      "standing": "match",
+      "explanation": "The answer needs only one AI platform that completed the requests, so the limit to one model does not change it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Most of them\" come from possible requests",
+      "inEvidence": "Moderate grade, with two rates on the same prompts",
+      "standing": "match",
+      "explanation": "The overlap of the two counts makes \"most\" necessary in the scenario, at 56 of 85 or more.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"One 2025 study with GPT-4o on a function-as-a-service platform. An existing LLM app platform reached 14.55 percent on the same prompts\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The failures \"come from requests that AI can turn into a tool\"",
+      "inEvidence": "Two success rates on one set of prompts",
+      "severity": "none",
+      "explanation": "The answer says which requests are among the failures. It does not say what in the second platform made them fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A statement about most of 85 failures",
+      "inEvidence": "Rates across all prompts",
+      "severity": "none",
+      "explanation": "The answer stays at the level of the group and marks no single request as possible.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Most of them\", not all",
+      "inEvidence": "71.47 percent success, so some prompts failed on both platforms or on the first",
+      "severity": "none",
+      "explanation": "The word \"most\" keeps the requests that the first platform did not complete outside the statement.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "What the first result shows about the failures on the second platform",
+      "inEvidence": "A score difference between two platforms",
+      "severity": "none",
+      "explanation": "The correct answer gives no reason for the failure of one request. The option that blames a weaker model is a wrong answer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Requests that \"AI\" can turn into a tool",
+      "inEvidence": "GPT-4o on one platform",
+      "severity": "none",
+      "explanation": "In this context \"AI can\" means that at least one AI platform did it, and the setup names that platform's model.",
+      "suggestedFix": ""
+    }
+  ]
+}

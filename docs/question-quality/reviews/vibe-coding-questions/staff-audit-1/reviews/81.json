@@ -1,0 +1,53 @@
+{
+  "questionKey": "66lzXGLUTW53",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A team wants to ship Kubernetes configuration from an LLM with no trial deployment. Which practice does recent research support instead?",
+  "inferredObjective": "The player knows that generated infrastructure configuration can look valid and still fail at deployment, so a trial deployment comes before release.",
+  "givenInformation": [
+    "An LLM writes the Kubernetes configuration.",
+    "The team plans to ship it without a trial deployment.",
+    "The question refers to evidence from 2025 and 2026."
+  ],
+  "explanationOnly": [
+    "The years of the evidence",
+    "The names of the studies and their deployment success rates"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Generated manifests often pass a syntax check and then fail when a cluster applies them. A trial deployment finds those failures before production.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Generated manifests can fail at deployment although they look valid.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The team has no trial deployment in its plan.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Proven templates limit what the model can get wrong, so reuse lowers the error rate.", "assumptions": ["The templates cover every need of the team"], "contradictsScenario": true, "standing": "wrong", "reason": "The team wants generated configuration, and a filled template can still fail in the cluster. Reuse alone does not replace a trial.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A real apply in a test cluster shows missing resources, wrong references and pods that do not start.", "assumptions": ["A test cluster is available"], "contradictsScenario": false, "standing": "defensible", "reason": "It tests the behavior that a read of the YAML does not show, and it closes the gap that the setup names.", "resolvedBy": "" },
+    { "answer": "C", "argument": "More capacity removes scheduling failures from wrong resource requests.", "assumptions": ["Capacity is the cause of failures"], "contradictsScenario": false, "standing": "wrong", "reason": "Cluster size does not correct a wrong manifest, and the setup names no capacity problem.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Fast rollback and strong monitoring can make a direct release acceptable.", "assumptions": ["The model output is nearly always correct", "Rollback is fast and safe"], "contradictsScenario": false, "standing": "wrong", "reason": "Generated configuration fails too often for a release with no check, and the setup mentions no rollback.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "favor", "decidedBy": "The practice that the published evidence supports for a safe release of generated configuration", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only \"Template reuse only\" can attract a person with some knowledge. \"Larger cluster size\" has no relation to the risk, and \"Direct production push\" repeats the plan that the setup already puts in doubt.",
+      "recommendation": "Replace answers C and D with checks that teams really rely on, such as a schema validation or a review by a second model."
+    },
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The setup says \"without a trial deployment\" and the answer is \"Trial deployment first\". A reader with no knowledge of Kubernetes reverses the plan and finds the answer.",
+      "recommendation": "Remove \"without a trial deployment\" from the setup and say which check the team does, for example that the YAML passes a linter."
+    }
+  ],
+  "verdict": "reword"
+}

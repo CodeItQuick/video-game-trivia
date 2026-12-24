@@ -1,0 +1,100 @@
+{
+  "questionKey": "xDEfIBvLEMst",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Ten student teams that each build a product with generative AI",
+      "inEvidence": "Student hackathon teams, 47 students in team experiments and ten design teams of 40 students",
+      "standing": "match",
+      "explanation": "The question names \"student teams\", and the evidence is about teams of students and \"not solo builders\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A four-week hackathon in which all teams have the same AI tools",
+      "inEvidence": "\"A four-week student hackathon in 2025\" with generative AI",
+      "standing": "match",
+      "explanation": "The length, the event and the type of tool are the same. The question after one week is an added detail of the mentor role.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The way a team settles a conflict between two parts shows whether the team needs help",
+      "inEvidence": "Hackathon success depended on \"team structure and communication\"",
+      "standing": "match",
+      "explanation": "How a team settles a conflict between its parts is an example of its structure and communication. A team that is weak there is the team at risk in the evidence. The claim does not name conflicts, but the example stays inside \"how the team works\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Weak cooperation points to a team at risk, and skill in code or prompts does not",
+      "inEvidence": "How the team works decides the result \"more than technical expertise or access to AI\"",
+      "standing": "match",
+      "explanation": "The correct answer asks about teamwork. The wrong answers ask about code skill, AI use and prompt practice, which the claim ranks lower or does not support.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Student teams with one type of tool in a short event",
+      "inEvidence": "Students, small numbers of teams, models mostly not named, teams only",
+      "standing": "match",
+      "explanation": "The scenario keeps the student and team limits visible, so a player does not take the finding to professional or solo work.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One question can \"find the teams that most need your help\"",
+      "inEvidence": "A moderate grade for a relation between teamwork and results across teams",
+      "standing": "wider",
+      "explanation": "The studies did not test a mentor question as a way to identify weak teams after one week. The word \"find\" sounds as if the answer of a team shows its need reliably.",
+      "suggestedFix": "Ask \"Which question is most likely to show you the teams that need your help?\""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A four-week student hackathon in 2025\" and \"ten design teams of 40 students\" are field cases, and \"a 2026 multi-institution study with team experiments of 47 students\" is an experiment"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question uses teamwork as a sign of need and predicts no effect of a change",
+      "inEvidence": "Success \"depended on\" team structure and communication, and team experiments support the role of teamwork",
+      "severity": "none",
+      "explanation": "The setup reports only that the most experienced teams \"did not get the best results\". It does not say why.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The answer of one team tells the mentor that this team needs help",
+      "inEvidence": "A relation across the teams of a hackathon and of experiments",
+      "severity": "minor",
+      "explanation": "A pattern across teams is used to sort single teams with no sign of doubt. The mentor who knows the exact finding asks the same question, because teamwork is still the best supported sign.",
+      "suggestedFix": "Add \"most likely\" to the question."
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "In the last hackathon, the teams with the most experience did not get the best results",
+      "inEvidence": "Success did not depend on computational expertise",
+      "severity": "none",
+      "explanation": "The sentence describes one earlier event. It does not say that experienced teams never win.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The mentor looks for teams at risk, not for the reason of one failed task",
+      "inEvidence": "Studies of teams, with no benchmark or corpus",
+      "severity": "none",
+      "explanation": "No score of a system across tasks is involved.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Student teams in a hackathon",
+      "inEvidence": "Student teams in a hackathon, in experiments and in design work",
+      "severity": "none",
+      "explanation": "The question keeps the finding with students and does not apply it to professional teams.",
+      "suggestedFix": ""
+    }
+  ]
+}

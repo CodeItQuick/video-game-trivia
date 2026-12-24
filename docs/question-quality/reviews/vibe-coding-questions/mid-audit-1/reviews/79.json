@@ -1,0 +1,110 @@
+{
+  "questionKey": "gMAQGkbOedYn",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Authors compared six AI app builders in three domains. How widely did they say that their results apply?",
+  "inferredObjective": "The question appears to test whether the player limits a small evaluation to its own sample.",
+  "givenInformation": [
+    "The evaluation dates from 2026.",
+    "It scored six AI app builder platforms.",
+    "It covered three domains."
+  ],
+  "explanationOnly": [
+    "The year of the evaluation"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Six platforms and three domains are a small sample. Careful authors limit such results to what they examined.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The authors followed the usual research practice and stated the limits of their sample.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "'Reach' means the influence or the audience of the results.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "The word 'generalize' in place of 'reach'"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Authors of a new benchmark can hope that other teams adopt it for platform comparisons.",
+      "assumptions": ["The authors proposed a benchmark for general use"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A standard comes from adoption by others. Authors do not claim it for one small evaluation.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The results describe the tested platforms and domains, and no more.",
+      "assumptions": ["The authors stated their limits"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only claim that a sample of this size supports.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "If all six platforms failed in one way, a reader can suspect a general rule.",
+      "assumptions": ["The six platforms represent all of them"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "No evaluation of six products supports a law, and researchers do not write this.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A scored ranking can look like a closed decision about which platform is best.",
+      "assumptions": ["The platforms do not change"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The products change quickly, so a score from one moment cannot be final.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [
+    "the reach of their results",
+    "Sample-specific description"
+  ],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Universal law' and 'Final verdict' are exaggerations that no author writes. 'Industry standard' is hardly better, so no wrong answer attracts a person with some knowledge.",
+      "recommendation": "Use realistic overclaims, such as a result for all app builders or for all domains of the six platforms."
+    },
+    {
+      "part": "answer B",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "'Sample-specific description' is the longest answer and the only cautious one. The other three are bold labels, so the form shows the answer.",
+      "recommendation": "Give all answers the same length and a similar degree of caution."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The question asks how some authors worded a limitation. No decision about app builders depends on that wording, and any small study gives the same answer.",
+      "recommendation": "Ask what a team can conclude from the scores when its own platform or domain was not in the sample."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'The reach of their results' can mean influence or generality, and the player must read the answers to find out which.",
+      "recommendation": "Ask how far the results generalize."
+    }
+  ],
+  "verdict": "replace"
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "X1LNmWisMT+B",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to separate a measure of learning from measures of opinion, use and output. The question text asks for exactly that measure, and the choice of a measure is a practical application.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The question asks if novices \"learn to program with the mode\", and only one answer observes a novice who works \"without the mode\". General reasoning about learning gives the answer: a person learned a skill if the person can do it without help. No knowledge of AI coding tools is necessary.",
+      "suggestedFix": "Make one wrong answer also look at skill, for example a measure of code changes that novices make while the mode is on. Then the player must know that the tool can do that work for the novice."
+    }
+  ]
+}

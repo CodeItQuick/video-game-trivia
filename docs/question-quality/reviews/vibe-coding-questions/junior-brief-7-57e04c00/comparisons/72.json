@@ -1,0 +1,13 @@
+{
+  "questionKey": "epUFMOUrSmKD",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The author names completed tasks as the measure, and the reviewer names a measure of required behavior in place of a proxy. These are one concept. The player chooses a count for a decision of the team, so practical application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup asks for the model that \"delivers working apps\" that it writes \"from a description\", and the answer \"Apps that complete the described tasks on a phone\" says the same in other words. The other counts are visibly weaker substitutes, so general reasoning gives the answer without knowledge of builds or tests.",
+      "suggestedFix": "Remove the echo of \"description\" and \"working\" between the setup and the correct answer, and give one wrong answer a stronger substitute, such as tests that a person wrote for single functions."
+    }
+  ]
+}

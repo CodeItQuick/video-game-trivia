@@ -1,0 +1,107 @@
+{
+  "questionKey": "g9v/9JyjbD4b",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A 2025 study examined recordings of people who vibe code. The question asks for the approximate total length of those recordings in hours.",
+  "inferredObjective": "The player remembers the sample size of one qualitative study. No skill follows from it.",
+  "givenInformation": [
+    "The study is a framework analysis from 2025.",
+    "It used recorded vibe coding sessions.",
+    "The builders in the sessions fixed their apps by prompting."
+  ],
+  "explanationOnly": [
+    "The number of hours is a detail of the source.",
+    "The method name 'framework analysis' describes the source and not a practice."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "I recall a 2025 qualitative study of think-aloud vibe coding videos that covered a little more than eight hours. Manual coding of video also favors a small total.",
+  "confidence": 0.75,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The setup means the 2025 study of curated think-aloud videos that I recall.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The title or the authors of the study."
+    },
+    {
+      "text": "Researchers coded the recordings by hand, which limits the total length.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question is about a different 2025 analysis of recorded sessions with a larger set of videos.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "The title or the authors of the study."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Framework analysis needs close manual reading of each session, and a few long videos give about eight hours.",
+      "assumptions": ["The study is a small and deep qualitative one."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the study that I recall and with the cost of the method.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Public video sites hold thousands of hours, and an automatic process can transcribe them.",
+      "assumptions": ["Software did the coding of the sessions."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A framework analysis is a manual qualitative method, and 8,000 hours is far out of its reach.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Forty participants with two hours each is a normal large qualitative study.",
+      "assumptions": ["The study had many participants or several coders."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The method permits it, but the setup gives no sign of so large a sample, and it does not agree with the study that I recall.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A well-funded team can code hundreds of hours over a year.",
+      "assumptions": ["A large team did the manual coding."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Vibe coding got its name in 2025, so a manual study of 800 hours in the same year is not credible.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["framework analysis"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "'A 2025 framework analysis' does not identify the study. A player who knows vibe coding well cannot derive the number of hours, and can defend 'About 80' for a larger study.",
+      "recommendation": "Do not ask for the hours. A study name removes the doubt about the source, but the question stays a test of memory."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "'About how many hours of sessions did it analyze?' asks for the sample size of a paper. No decision in software work depends on it.",
+      "recommendation": "Replace the question with one about what the sessions showed, such as how the builders fixed their apps."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'Framework analysis' is a term of qualitative research. A software person reads it first as an analysis of software frameworks.",
+      "recommendation": "Write 'A 2025 study' instead."
+    }
+  ],
+  "verdict": "replace"
+}

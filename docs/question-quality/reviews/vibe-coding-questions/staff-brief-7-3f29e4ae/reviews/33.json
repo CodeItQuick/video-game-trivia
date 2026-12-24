@@ -1,0 +1,36 @@
+{
+  "questionKey": "tOrehyRT7/qx",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A tool generates whole repositories with a 60 percent first-try pass rate. A colleague expects a cheaper leading model to change that by only a few points. Is this forecast sound, and why?",
+  "inferredObjective": "The player knows that similar scores of leading models on small tasks do not carry over to generation of a whole repository, so a model change needs its own test.",
+  "givenInformation": [
+    "The tool builds a whole small repository from a specification.",
+    "60 percent of the repositories pass all tests at the first try.",
+    "Finance wants a cheaper model from the same list of leading models.",
+    "The colleague expects a change of a few points because leading models are close."
+  ],
+  "explanationOnly": [
+    "The wish for a lower cost comes from finance."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Work on a whole repository needs many correct, consistent steps, so small differences between models add up. A place on a list of leading models does not show that the pass rate on this work is close.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Pass rates of leading models on whole-repository work can be far apart even when their scores on short tasks are close.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Nobody measured the cheaper model on this tool yet.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A precise specification with tests narrows the acceptable result, so any capable model reaches it.", "assumptions": ["The specification removes most of the difficulty."], "contradictsScenario": true, "standing": "wrong", "reason": "With the specification in place, 40 percent still fail at the first try, so the result also depends on the model.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A new model does not know the conventions of the old repositories, so its rate can fall.", "assumptions": ["The tool trains or tunes the model on earlier work."], "contradictsScenario": false, "standing": "wrong", "reason": "The verdict on the forecast is right, but the reason is false. The tool works from a specification, and a hosted model needs no such training.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The colleague carries a general impression over to a much harder kind of task, where models separate.", "assumptions": ["The spread on whole repositories can be large."], "contradictsScenario": false, "standing": "defensible", "reason": "It names the exact weakness of the forecast and matches the task of the tool.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Public scores of leading models are often within a few points of each other, which supports the colleague.", "assumptions": ["Short tasks predict whole-repository work."], "contradictsScenario": false, "standing": "wrong", "reason": "The premise is often true, but the tool does not do short tasks, so the evidence does not fit.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

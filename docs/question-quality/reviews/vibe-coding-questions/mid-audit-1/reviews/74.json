@@ -1,0 +1,102 @@
+{
+  "questionKey": "SXcmU++194Ij",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Open-source language models wrote code for scientific analysis. How good were the outcomes, according to the benchmark?",
+  "inferredObjective": "The player knows that scientific analysis code from open-source models cannot be trusted without a check.",
+  "givenInformation": [
+    "The benchmark dates from 2025.",
+    "The models were open-source LLMs.",
+    "They wrote scientific analysis code."
+  ],
+  "explanationOnly": [
+    "The year 2025"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Scientific analysis needs domain knowledge, special libraries and exact numbers. Open models of 2025 often failed or gave different numbers there.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Open-source models of 2025 made frequent errors in specialized analysis code.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "'Their results' means the scientific findings that the code reproduced, not the quality of the code.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "A question that names the output of the generated code"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "With a fixed dataset and a described method, code can reproduce published numbers exactly.",
+      "assumptions": ["The method description is complete and the model follows it"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Small choices in an analysis change the numbers, and models of that time did not make them all correctly.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The code failed to run or gave varied and wrong values often enough that a scientist cannot depend on it.",
+      "assumptions": ["Errors were frequent"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the known weakness of these models in specialized domains.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Analysis scripts in Python are common in training data, so most of them can succeed.",
+      "assumptions": ["The tasks are generic data work"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Scientific tasks need domain libraries and formats that these models handled poorly, so failures were not rare.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The models can produce clean and complete scripts that look right.",
+      "assumptions": ["Appearance is the measure"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "No language model of 2025 gave output without errors on a benchmark of real tasks.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [
+    "their results"
+  ],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Exact replications' and 'Flawless output' are absolute claims that a person with some knowledge of LLMs rejects at once. Only 'Rare failures' stays as a real choice.",
+      "recommendation": "Replace the two perfect outcomes with specific failure patterns that a benchmark can report."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Three answers say that the code worked well and one says that it did not. The odd one, 'Unreliable results', stands out with the question covered.",
+      "recommendation": "Balance the set, so that more than one answer describes a weakness."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'Their results' can refer to the models, the code or the analyses.",
+      "recommendation": "Name the thing that was measured, such as the output of the generated code."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,87 @@
+{
+  "questionKey": "TeLg0BqG+kWV",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An app that a clinician made with AI had happy users and a fully green test suite. What did an outside reviewer discover afterwards?",
+  "inferredObjective": "The player knows that high usability and passing tests do not prove that an app computes correct results.",
+  "givenInformation": [
+    "A clinician built the app with AI.",
+    "The usability rating was 92 of 100.",
+    "All 78 automated test cases passed.",
+    "An independent review came later."
+  ],
+  "explanationOnly": [
+    "The usability scale that was used.",
+    "The kind of wrong result and its clinical effect."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Usability scores measure comfort, and tests check only the cases that somebody wrote. Neither one proves that the clinical logic is right, so an outside check can still expose incorrect output.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The review examined the correctness of the output and not only the code or the speed.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The 78 test cases did not cover the faulty behavior.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Two separate kinds of evidence were strong, and the author of the app knows the clinical field.",
+      "assumptions": ["The test cases cover the full clinical logic."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "An independent review of an AI-built app by a non-developer nearly always finds something, and 78 cases cannot show full coverage.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Tests often repeat the assumptions of the code, above all when the same AI writes both. Pleasant screens hide a wrong calculation.",
+      "assumptions": ["The reviewers compared output with a trusted source."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the defect that neither usability ratings nor a green suite can exclude.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "If behavior is verified, a reviewer of generated code is left with duplication and naming.",
+      "assumptions": ["The test suite proves the behavior."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Passing tests prove only the tested cases, so a claim of 'only' style defects does not follow.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Generated code often has poor queries, and functional tests do not measure speed.",
+      "assumptions": ["The app has a database with enough data to be slow."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup mentions no database or load, and users with slow screens are less likely to rate usability at 92.",
+      "resolvedBy": "Whether the app has a database and how much data it holds."
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup stacks good signals and then asks what the review 'then' found, so the reader expects a serious problem. 'Nothing to fix' and 'Only style issues' deny that problem, and 'Slow database' names a part that the setup never mentions. No wrong answer competes with 'Wrong results'.",
+      "recommendation": "Replace at least two wrong answers with serious defects that high usability and green tests can also hide, and give the setup the fact that excludes them."
+    }
+  ],
+  "verdict": "reword"
+}

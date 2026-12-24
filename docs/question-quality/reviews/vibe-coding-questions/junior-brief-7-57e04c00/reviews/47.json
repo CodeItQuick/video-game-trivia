@@ -1,0 +1,40 @@
+{
+  "questionKey": "dkVbCkf86XWk",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two people who leave both say that they vibe coded a tool. Which one question tells you who really looked into the generated code and can explain it?",
+  "inferredObjective": "The player knows that \"vibe coded\" covers different levels of attention to code, and can pick evidence of contact with the code over evidence of use or of prompting.",
+  "givenInformation": [
+    "Both colleagues used the same words about their tools.",
+    "You take over both tools.",
+    "Vibe coders differ in how closely they look at the generated code.",
+    "You want to know who can explain the code."
+  ],
+  "explanationOnly": [
+    "The range of definitions of vibe coding in the literature."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A person must open and understand code before a hand edit to a specific part. Prompt counts, model choice and faults seen in use are all available to someone who never opened a file.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A person who edits a part by hand has read that part.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A builder who studied the code usually changed something in it by hand.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks who checked the tool with the most care.", "answer": "D", "removedByText": true, "resolvedBy": "The question says \"studied the code\", and answer D is about use of the tool." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Many prompts show a long and careful process, with more views of the code.", "assumptions": ["More prompts mean more attention to the code."], "contradictsScenario": false, "standing": "wrong", "reason": "A builder who only pastes errors back also writes many prompts.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A builder who names the edited parts and the reasons shows direct contact with the code.", "assumptions": ["Hand edits need a look at the code."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only question whose answer depends on work inside the code. A reader who made no edit is possible, but no other question detects that person better.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A deliberate choice of model suggests a builder with technical interest.", "assumptions": ["Technical interest leads to code review."], "contradictsScenario": false, "standing": "wrong", "reason": "The model name says nothing about what the builder did with its output.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A builder who knows the faults knows the tool well and looked for problems.", "assumptions": ["The builder traced the faults to the code."], "contradictsScenario": false, "standing": "wrong", "reason": "The words \"when you used it\" place the faults in the running tool, which a person can see without the code.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How well the reply separates a builder who studied the code from one who did not", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

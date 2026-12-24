@@ -1,0 +1,15 @@
+{
+  "explanationKey": "+aN/Gccb11VY",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Their capacity to evaluate, debug and verify it differed with experience\" supports the ability to find faults as the ignored difference, in the direction of the finding.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the similar words, the person who cannot code, and the displayed ideas of standards, trust and openness. The survey is presented as research, and no answer has a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a reason: groups with different experience saw quality in a similar way but differed in the capacity to verify it, so similar words \"do not show that both tools had an equal check\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked trust reads that two people \"can differ in standards, trust or openness\" but that the similar words \"give no sign of that\". The survey finding supports a difference in capacity instead.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding starts with \"In a 2026 survey of 162 vibe coders\" and matches the evidence. The conclusion starts with \"So similar words are normal\", and the last sentence is an instruction from the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the sample size and the population of the survey. The think-aloud study in the boundary is not used, so its absence changes nothing for the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Plan more outside review for the tool of the person who cannot code\" is a direct action for work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the developer, the colleague who cannot code, the similar descriptions and the equal short review. The explanation adds only the survey.", "suggestedFix": "" }
+  ]
+}

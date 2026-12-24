@@ -1,0 +1,7 @@
+{
+  "questionKey": "ZVjFH3NXbr5+",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for a measurement that shows found errors and not caution or activity. The question asks \"Which measurement tests the claim\", and the player needs to know that a detection rate requires known errors. The choice of a measurement in a case fits practical-application.",
+  "flags": []
+}

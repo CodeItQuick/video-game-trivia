@@ -1,0 +1,15 @@
+{
+  "explanationKey": "uAOHhi/0QsK1",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Only a comparison of the two lists shows this\" supports the comparison of the faults one by one.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The equal totals, the second scan, the new request and the question to the model are all displayed. The three named AI tools belong to the cited paper.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason: two equal totals \"can hide a change\", because the model can correct some faults and add others.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who asks the model for its corrections reads that it \"can describe a correction that it did not make\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The paper is credited only with the finding that explicit requests \"often added problems\", which the boundary records. The hidden change in this scenario is stated as a possibility.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says that this is one 2026 paper with three tools and \"seven types of mobile screen, so other screens can differ\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a habit for work: after such a request, \"read the list of faults and not only the count\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The two scans with six faults each and the statement of the colleague are in the setup. The explanation does not claim to know which faults changed.", "suggestedFix": "" }
+  ]
+}

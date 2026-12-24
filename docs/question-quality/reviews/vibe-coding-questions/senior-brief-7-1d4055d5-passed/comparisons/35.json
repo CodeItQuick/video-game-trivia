@@ -1,0 +1,7 @@
+{
+  "questionKey": "ExBQQDFaonh4",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to choose the start situation of a check so that it reaches the part of the game where faults are likely, which is the ending. The author gives the weak spots of models as the reason and the reviewer gives the seldom-run end rules, but the choice is the same. The player selects an action for one check, so practical-application fits.",
+  "flags": []
+}

@@ -1,0 +1,40 @@
+{
+  "questionKey": "0tsqHGQVCPrC",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Some export scripts crash and others silently give a wrong result. Each script now swallows every error and goes on. Does the count of silent wrong results go up, go down or stay the same?",
+  "inferredObjective": "The player knows that a catch-all handler with no output turns a visible failure into a silent wrong result, and does not repair the result.",
+  "givenInformation": [
+    "100 scripts export customer data",
+    "15 scripts stopped with an error",
+    "38 scripts finished with a wrong export and no message",
+    "Each script now catches each error, continues with the next row and prints nothing",
+    "The other code stays the same"
+  ],
+  "explanationOnly": [
+    "The exact counts 100, 15 and 38 are not necessary for the direction of the change"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The 15 scripts that stopped now skip the rows that fail and finish without a message. An export without those rows is wrong, so these scripts join the 38. The 38 raised no error, so the handler does not repair them.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The 38 silent wrong exports did not raise an error that the new rule can catch", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An export that omits the failed rows counts as a wrong export", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "At least some of the 15 errors occur while a row is processed, so that the script can continue and finish", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for the number of scripts that fail in any way, which stays about the same", "answer": "A", "removedByText": true, "resolvedBy": "The question names only wrong exports without a message" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The logic that computes the export is untouched, so the 38 faulty scripts give the same wrong output as before.", "assumptions": ["Only the original 38 scripts can give a silent wrong export"], "contradictsScenario": true, "standing": "wrong", "reason": "It ignores the 15 scripts whose behavior changes from a stop to a silent finish.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Error handling is normally a quality improvement, and scripts that handle errors fail less often.", "assumptions": ["To catch an error is to correct its effect"], "contradictsScenario": true, "standing": "wrong", "reason": "The rule discards the error and the row. It corrects nothing, and the 38 scripts had no error to handle.", "resolvedBy": "" },
+    { "answer": "C", "argument": "When one bad row is skipped, the remaining rows are still exported, so the damage is limited to that row.", "assumptions": ["An export with missing rows counts as correct", "The 38 wrong exports came from a row that raised an error"], "contradictsScenario": true, "standing": "wrong", "reason": "A bad row that raised an error stopped the script and was visible. The skip now leaves an incomplete export with no message.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Scripts that stopped visibly now reach the end with rows missing and say nothing, so they add to the silent wrong exports.", "assumptions": ["A row that fails is absent from the export"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that follows the effect of the rule on the 15 stopped scripts.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

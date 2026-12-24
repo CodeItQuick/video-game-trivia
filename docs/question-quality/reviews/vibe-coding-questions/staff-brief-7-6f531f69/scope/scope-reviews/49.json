@@ -1,0 +1,97 @@
+{
+  "questionKey": "L8T4IS1/6nEW",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "120 students who use ChatGPT",
+      "inEvidence": "'2,376 ChatGPT interactions from 120 students'",
+      "standing": "match",
+      "explanation": "The setup repeats the sample of the 2025 log study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A teacher has only the ChatGPT logs",
+      "inEvidence": "'A 2025 log study'",
+      "standing": "match",
+      "explanation": "The source of the data is the same: recorded interactions with ChatGPT.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Messages that evaluate or reflect are rare, and this does not show what students do outside the chat",
+      "inEvidence": "The log study 'found reflection and evaluation rare' in the interactions",
+      "standing": "match",
+      "explanation": "The question keeps the measure at messages in the log. It asks the player not to stretch it to all checks, and the boundary gives no measure of behavior outside ChatGPT.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Evaluation in the logs is rare",
+      "inEvidence": "'Reflection and evaluation rare'",
+      "standing": "match",
+      "explanation": "Both say that such messages occur seldom.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The missing information is what happened outside the log",
+      "inEvidence": "The finding comes from logged interactions only",
+      "standing": "match",
+      "explanation": "The correct answer is the limit that follows from a study of logs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The conclusion of the teacher still needs a test",
+      "inEvidence": "Moderate grade, one log study for this point",
+      "standing": "match",
+      "explanation": "The question treats the strong conclusion as open, which is careful and not too sure.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'A 2025 log study of 2,376 ChatGPT interactions' and '21 observed novices'. The claim compares groups of students and names no assigned condition" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No effect of a check or of its absence is stated",
+      "inEvidence": "Rates of message types in logs",
+      "severity": "none",
+      "explanation": "The question asks which information is missing. It does not link a behavior to a result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A conclusion about 'most students'",
+      "inEvidence": "A result over 120 students",
+      "severity": "none",
+      "explanation": "The question stays at the level of the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The messages 'are rare'",
+      "inEvidence": "'Rare'",
+      "severity": "none",
+      "explanation": "The frequency word is the same, and the stronger conclusion of the teacher is the thing in doubt.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of a system is explained",
+      "inEvidence": "A corpus of student interactions",
+      "severity": "none",
+      "explanation": "The corpus is used to discuss evidence, not to explain one failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students and ChatGPT only",
+      "inEvidence": "Students and ChatGPT",
+      "severity": "none",
+      "explanation": "The setup does not move the result to professionals or to another tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

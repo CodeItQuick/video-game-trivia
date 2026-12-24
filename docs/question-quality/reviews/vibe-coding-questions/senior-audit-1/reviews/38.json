@@ -1,0 +1,53 @@
+{
+  "questionKey": "XtoL6pCP05ZY",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An AI agent tested 120 academic websites and reported bugs. What percentage of the reports were not real bugs?",
+  "inferredObjective": "The player remembers the false positive rate of one tool. The useful idea behind it is that a person must triage the reports of an agent.",
+  "givenInformation": ["The tester is based on an agent", "It checked 120 websites that people built", "It filed bug reports"],
+  "explanationOnly": ["The year 2025", "The number of websites", "The sites were academic"],
+  "selectedAnswer": "A",
+  "selectedReason": "A tool that is good enough to publish still makes a noticeable number of false reports. A quarter fits that, but this is a guess about one tool.",
+  "confidence": 0.45,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The tool filters its reports well enough to keep most of them valid.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The precision of the tool, or a description of its filter step" },
+    { "text": "A person judged each report, with a strict or a loose definition of a bug.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The person who labeled the reports and the definition of a false positive" }
+  ],
+  "otherReadings": [
+    { "reading": "A report of a real but trivial usability matter counts as a false positive.", "answer": "C", "removedByText": false, "resolvedBy": "The definition of a false positive in the study" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The agent sees the page as a user does, so most reports are real, with some misread pages.", "assumptions": ["The reports are filtered"], "contradictsScenario": false, "standing": "edge-case", "reason": "It is a credible rate for a good tool, but nothing in the text makes it better than one half.", "resolvedBy": "The measured precision of the tool" },
+    { "answer": "B", "argument": "Unfiltered model reports are known for noise, and simple academic sites have few real bugs.", "assumptions": ["There is no filter", "The sites are almost free of bugs"], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds for a raw tool on clean sites. The text does not say which tool it is.", "resolvedBy": "The measured precision of the tool" },
+    { "answer": "C", "argument": "Agents often confuse a slow load or a design choice with a bug, so half of the reports fail a review.", "assumptions": ["The reviewers are strict"], "contradictsScenario": false, "standing": "edge-case", "reason": "It is as credible as one quarter from what the setup gives.", "resolvedBy": "The measured precision of the tool" },
+    { "answer": "D", "argument": "Broken links and missing images are easy to confirm, so nearly each report is right.", "assumptions": ["The tool reports only confirmed faults"], "contradictsScenario": false, "standing": "wrong", "reason": "Agent testers of 2025 did not reach that precision on open-ended bug reports.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "The setup gives nothing that separates 'About 25 percent', 'About 50 percent' and 'About 85 percent'. A person who works with agent testers knows that the rate depends on the tool and its filter, so no answer is defensible.",
+      "recommendation": "Ask what to do with the reports before a developer fixes them, and give the measured rate in the setup or the explanation."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'False positives' has no definition here. A real but trivial matter can count as valid or as false, and that moves the rate.",
+      "recommendation": "Say who judged the reports and what counted as a false one."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for the number of one tool on one set of sites. A team that uses another tool cannot act on it.",
+      "recommendation": "Test the decision, which is to verify each report before work starts on it."
+    }
+  ],
+  "verdict": "replace"
+}

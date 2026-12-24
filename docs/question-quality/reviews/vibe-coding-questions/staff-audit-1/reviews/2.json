@@ -1,0 +1,130 @@
+{
+  "questionKey": "SvEj1D1674iR",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Several automated judges scored the same steps of generated web apps. Did they give the same verdicts?",
+  "inferredObjective": "The player recalls that agreement between automated evaluators differed a lot in one benchmark. The implied lesson is that the choice of evaluator affects a score.",
+  "givenInformation": [
+    "A 2026 benchmark covered generated web apps.",
+    "It compared the agreement of different automated evaluators at step level."
+  ],
+  "explanationOnly": [
+    "The year of the benchmark."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "'Never' and 'always' are not credible for a measured agreement rate, and 'Agreed when strict' refers to a condition that the setup does not mention. Automated judges are also known to differ by model.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The agreement rates in this benchmark covered a wide range.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The name of the benchmark, or its lowest and highest pairwise agreement rates."
+    },
+    {
+      "text": "Automated evaluators that use different models can give different verdicts on one step.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks if one evaluator gives the same verdict when it runs again.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup says that different evaluators were compared."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Judges built on different models can use such different criteria that their verdicts do not match.",
+      "assumptions": [
+        "No step received the same verdict from two evaluators."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "On pass or fail steps, some agreement occurs by chance alone.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Strict criteria leave less room for judgment, so strict evaluators converge.",
+      "assumptions": [
+        "The benchmark compared strict and lenient evaluators."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a strictness setting that the setup does not describe.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Some pairs of evaluators match closely and others do not, which is normal for judges with different models.",
+      "assumptions": [
+        "The measured rates had a wide spread."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer without an absolute or an unexplained condition, and it fits general experience with model judges.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The steps have clear outcomes, so every competent evaluator reaches the same verdict.",
+      "assumptions": [
+        "Each step has one objective outcome that no evaluator misreads."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Perfect agreement across different automated judges does not occur in practice.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [
+    "Agreed when strict",
+    "step by step"
+  ],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The answer is the result of one unnamed '2026 benchmark'. The text gives no rate, no evaluator and no name, so a player must assume the spread.",
+      "recommendation": "Give the lowest and highest agreement rates in the setup, and ask what follows from them."
+    },
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'Agreed when strict' does not say who or what is strict. The setup has no strictness, so the phrase needs a second read.",
+      "recommendation": "Name the condition in full, or remove the answer."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "'How consistent were the evaluators?' asks for a past result. No decision, such as the choice or the check of an evaluator, depends on it.",
+      "recommendation": "Ask what a team must do when two evaluators disagree on the same app."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Never agreed' and 'Always agreed' are not credible results for a measured rate. At most one wrong answer can attract a person with some knowledge.",
+      "recommendation": "Replace the two extremes with patterns of agreement that a benchmark can show."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Two answers use the absolute words 'Never' and 'Always'. The moderate 'Varied widely' stands out as the safe choice without the question.",
+      "recommendation": "Remove the absolute words from the wrong answers."
+    }
+  ],
+  "verdict": "replace"
+}

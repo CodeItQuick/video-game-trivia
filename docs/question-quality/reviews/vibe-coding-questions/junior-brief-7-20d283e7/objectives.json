@@ -1,0 +1,371 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "16ESCuCubLU+",
+      "setup": "In vibe coding, a person builds software from prompts and does not edit the code. A workshop teaches this to office staff. The manager wants to delete the lessons on programming basics, because the AI writes the code. You look at a study that tested students in vibe coding.",
+      "question": "Which result of the study is the strongest argument against the plan of the manager?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Students with better computer science results built better software"
+        },
+        {
+          "label": "B",
+          "text": "Students with better writing skills built better software"
+        },
+        {
+          "label": "C",
+          "text": "Students with better general reasoning skills built better software"
+        },
+        {
+          "label": "D",
+          "text": "Students with more AI experience built better software"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret a link between computer science results and vibe coding results as an argument to keep programming basics.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a prompt to an AI tool is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can match evidence to a claim: only a link between computer science knowledge and better output speaks for lessons on programming basics.",
+        "selectedReason": "The lessons at risk teach programming basics. Only this result ties knowledge of that subject to better software, even when the AI writes the code.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 2,
+      "questionKey": "y0tAour74mEQ",
+      "setup": "You take over a web shop that a colleague built from prompts. The colleague checked the shop as most such builders do: by using it. The colleague opened each page, logged in and bought a product. Nobody read the code.",
+      "question": "Which fault did the check of your colleague most likely miss?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The database stores passwords as readable text"
+        },
+        {
+          "label": "B",
+          "text": "The payment page stops with an error"
+        },
+        {
+          "label": "C",
+          "text": "The product page shows no prices"
+        },
+        {
+          "label": "D",
+          "text": "The login page rejects correct passwords"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a fault that a person sees while using an app from a fault that stays hidden in the code or the data.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "what a database is",
+          "that an app must not store passwords as readable text"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a manual walk through the pages shows visible failures and hides security faults in storage.",
+        "selectedReason": "Login works the same with plain text passwords, so no page shows the fault. The three other faults appear during the steps that the colleague did.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 3,
+      "questionKey": "z4zK96cq5/oa",
+      "setup": "Beginners build web pages with an AI chat tool in your workshop. You are the only helper, and several people raise their hands. You want to help first the person who is most likely to give up on the tool.",
+      "question": "Whom do you help first?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Someone with few errors, but four useless replies in a row"
+        },
+        {
+          "label": "B",
+          "text": "Someone with a useless first reply, but a useful second one"
+        },
+        {
+          "label": "C",
+          "text": "Someone with slow replies, but useful code in each one"
+        },
+        {
+          "label": "D",
+          "text": "Someone with many errors, but one fixed by each reply"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the person with repeated useless replies as the one who is most likely to give up on an AI tool.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "how a chat with an AI tool works"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a run of unhelpful replies predicts that a person quits better than the number of errors or the wait does.",
+        "selectedReason": "Four useless replies in a row mean no progress and falling trust in the tool. Each other person gets something useful from it.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 5,
+      "questionKey": "/uC85iePiZnu",
+      "setup": "An AI agent wrote a script that copies software records from 40 universities into a catalog each night. For three weeks, each run reached all 40 universities and ended without an error. One university now reports that its 25 records never appeared. They are not in the catalog database.",
+      "question": "What is the most likely cause of the missing records?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The script skips records that it cannot read"
+        },
+        {
+          "label": "B",
+          "text": "The script crashes when it reads these records"
+        },
+        {
+          "label": "C",
+          "text": "The website of the university was offline"
+        },
+        {
+          "label": "D",
+          "text": "The catalog page shows an old copy"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose missing records after runs without errors as a silent fault in the script.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "what a script is",
+          "what a database is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can recognize a silent failure: code that drops bad input without a report ends cleanly and loses data.",
+        "selectedReason": "A script that skips unreadable records reaches the source, ends without an error and stores nothing. This fits each given fact.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 6,
+      "questionKey": "SrgvG8zp2c2G",
+      "setup": "An AI tool writes a function of three lines with the name \"average\". The function returns the middle value. A beginner reads it and says: \"It returns the average.\" Last week, a classmate wrote the same three lines with the same wrong name. The beginner saw that fault at once.",
+      "question": "What is the most likely cause of the mistake with the AI function?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The beginner does not know what a middle value is"
+        },
+        {
+          "label": "B",
+          "text": "The wrong name hides what the three lines do"
+        },
+        {
+          "label": "C",
+          "text": "The beginner checks code from an AI tool less carefully"
+        },
+        {
+          "label": "D",
+          "text": "The three lines are too difficult for a beginner"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a wrong reading of AI-written code as too much trust in the tool when the same code from a person was read correctly.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "what a function is",
+          "the difference between an average and a middle value"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can isolate the one thing that differs between two cases and see that trust in AI output lowers scrutiny.",
+        "selectedReason": "The code, the name and the reader are the same in both cases. Only the author differs, so the attitude to AI code explains the miss.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 7,
+      "questionKey": "1g7RcpRbwJXq",
+      "setup": "You read the log of your last session with an AI coding tool. You look for prompts that ask again for something that you already asked for. An early prompt says: \"Make the menu close after a click.\"",
+      "question": "Which later prompt asks again for the same result?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Make the menu open after a click"
+        },
+        {
+          "label": "B",
+          "text": "Make the menu close after ten seconds"
+        },
+        {
+          "label": "C",
+          "text": "The menu closes too slowly after a click"
+        },
+        {
+          "label": "D",
+          "text": "The menu stays open when I choose an item"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a prompt that repeats an earlier goal in new words from a prompt that sets a new goal.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "what a menu of an app does",
+          "what a prompt to an AI tool is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can find a repeated request by its meaning, also when it is a complaint in other words.",
+        "selectedReason": "To choose an item in a menu is to click it. A menu that stays open then lacks the exact behavior of the first request.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 8,
+      "questionKey": "jGjToK9ha1Oq",
+      "setup": "A shop owner who cannot program built a booking app with an AI tool. It runs only on the laptop of the owner. The owner changes screens and adds features with prompts, without help. Customers will use the app for two years. The owner can pay a developer for ten days.",
+      "question": "Which work do you give to the developer?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Put the app online and plan its upkeep"
+        },
+        {
+          "label": "B",
+          "text": "Improve the screens before customers see them"
+        },
+        {
+          "label": "C",
+          "text": "Add the features that customers want most"
+        },
+        {
+          "label": "D",
+          "text": "Write better prompts for the next features"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose release and upkeep as the work that needs a developer when a person who cannot program has a prototype.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "that an app must be online before customers can use it"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that deployment and maintenance are the parts where a non-programmer with an AI tool needs an expert.",
+        "selectedReason": "Customers cannot reach an app on a laptop, and two years of use need upkeep. The owner already handles screens and features.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 9,
+      "questionKey": "/tKBOBawkzYv",
+      "setup": "In a 2026 report, a clinician with little coding experience built an app that counts medical supplies. An AI tool wrote the code. The app met its eight requirements after about 13 hours. Your manager says: \"Then one of our nurses can build our new patient record system in a month.\"",
+      "question": "Which fact from the report weakens the conclusion of the manager most?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The builder worked in health care"
+        },
+        {
+          "label": "B",
+          "text": "The app did one small job"
+        },
+        {
+          "label": "C",
+          "text": "The app took about 13 hours"
+        },
+        {
+          "label": "D",
+          "text": "The builder had little coding experience"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret a report about a small app as no proof that the same type of builder can make a large system.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "that a patient record system is much larger than an app that counts supplies"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see that success with a small tool does not carry over to a large, critical system.",
+        "selectedReason": "The conclusion depends on the two systems being alike. A tool with one small job says little about a patient record system.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 10,
+      "questionKey": "zku4Ipi9qw0W",
+      "setup": "A free AI tool builds apps from prompts. Its start page says: \"Learn programming by experiment.\" People who learn to program often sign up. People who do not program visit the page equally often, but few sign up. Those who do sign up soon finish an app.",
+      "question": "What is the most likely reason that so few people who do not program sign up?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "They do not hear about the tool"
+        },
+        {
+          "label": "B",
+          "text": "They want a product and not a lesson"
+        },
+        {
+          "label": "C",
+          "text": "They want a tool that costs less"
+        },
+        {
+          "label": "D",
+          "text": "They find the tool too difficult"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose few sign-ups from people who do not program as a page that speaks to the motive of a different group.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "what a start page and a sign-up are"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see that a message about learning misses visitors who only want a finished app.",
+        "selectedReason": "The page offers a lesson. That attracts learners and gives no reason to join to a visitor who wants an app.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 11,
+      "questionKey": "w2kJzuYSTmqL",
+      "setup": "A baker who cannot program asks an AI chat tool: \"Make the order list better.\" Each reply gives code that runs, but never the list that the baker drew on paper. A developer sees the drawing and types: \"Group the orders by customer and hide closed orders.\" The first reply is correct.",
+      "question": "What most likely blocked the baker?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The code had errors that the baker did not see"
+        },
+        {
+          "label": "B",
+          "text": "The tool was not able to build the list"
+        },
+        {
+          "label": "C",
+          "text": "The baker lacked the words to describe the list"
+        },
+        {
+          "label": "D",
+          "text": "The baker had no clear idea of the list"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose repeated wrong results of a person who cannot program as a lack of words to describe the goal to the tool.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "how a chat with an AI tool works"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can tell a gap in vocabulary from a gap in intent, in the tool or in the code.",
+        "selectedReason": "The drawing shows that the baker knew the goal, and the success of the developer shows that the tool can build it. The words of the prompt are what changed.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

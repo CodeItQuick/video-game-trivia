@@ -1,0 +1,47 @@
+{
+  "questionKey": "JhBV5uB8uuuT",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A 30-step sheet has a chain of dependent calculations, and nobody can say what the end result must be. How do you work with the agent so that you find every wrong step?",
+  "inferredObjective": "The player splits dependent work into parts of a size that the agent does well, and verifies each part before an error spreads.",
+  "givenInformation": [
+    "The sheet has 30 calculations, and most use an earlier result.",
+    "The agent builds sheets with two or three calculations correctly.",
+    "Nobody knows the correct final figure.",
+    "The goal is to find each wrong calculation before a bank gets the file."
+  ],
+  "explanationOnly": [
+    "The sheet is for finance, and a bank receives it."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Small parts stay in the range where the agent is reliable. A check before the next part uses the result finds the wrong calculation at its place and stops its spread.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A person can check a small part by hand, although the final figure is unknown.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The agent is less reliable on a chain of 30 calculations than on two or three.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "A check by the same agent is weaker than a separate check.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Each error is found where it occurs, and later parts start from a checked result.", "assumptions": ["Each part is small enough to check."], "contradictsScenario": false, "standing": "defensible", "reason": "It meets the goal for every calculation and does not need the final figure.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The agent goes through every formula, so each calculation gets a check with little human time.", "assumptions": ["The agent finds its own mistakes in a long sheet."], "contradictsScenario": false, "standing": "wrong", "reason": "An agent that misunderstood a rule often accepts the formula that follows from it. Its known success is only for small sheets.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Small parts are likely correct, and one check at the end costs little.", "assumptions": ["Somebody can tell if the final figure is correct."], "contradictsScenario": true, "standing": "wrong", "reason": "Nobody knows the correct final figure, and one figure does not locate a wrong calculation.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Independent runs seldom make the same mistake, so a majority is a sensible signal without a known result.", "assumptions": ["The errors of the runs are independent."], "contradictsScenario": false, "standing": "wrong", "reason": "The same model can repeat the same error, and agreement on a figure does not show which calculation is wrong.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "best", "decidedBy": "Whether the method finds each wrong calculation before delivery.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"Check the final figure\" collides with \"Nobody knows the correct final figure\", so a careful reader drops this answer at once. Answers B and D stay plausible.",
+      "recommendation": "Change the check in answer C to one that is possible, such as a check of the links between the joined parts."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "/ufDvv6HBSeM",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective keeps a preference apart from a claim about belief. The reviewer states this more widely, as the difference between what a trial measured and a story about the reasons of the participants. The player judges which conclusion the shown data does not support, so evidence-interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. Only one answer says what the students \"believed\", and the setup reports only that they \"preferred the normal style\", so a comparison of the words finds the unsupported conclusion without knowledge of random assignment.",
+      "suggestedFix": "Change one wrong answer so that its support depends on the random order and the random bugs, for example that the difference in speed did not come from easier bugs."
+    }
+  ]
+}

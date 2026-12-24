@@ -1,0 +1,100 @@
+{
+  "questionKey": "oXunzy9fij3R",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A study of 100 students measured how well they build software from prompts alone. Which of four personal traits went together with better results?",
+  "inferredObjective": "The player knows that computer science knowledge still helps a person who builds software only through prompts.",
+  "givenInformation": [
+    "Vibe coding means building software from prompts without editing the code",
+    "The study tested 100 students",
+    "One of the listed traits predicted performance"
+  ],
+  "explanationOnly": [
+    "The study was preregistered",
+    "The sample was 100 students"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A person who knows computer science can split a problem, state precise requirements and see why a result is wrong. These abilities help even when the person does not edit the code.",
+  "confidence": 0.87,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Computer science knowledge helps a person to specify and judge software without an edit of the code",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Performance means the quality of the software that the student got from the prompts",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The students only write prompts. A student who used AI tools often knows how to phrase a request and how to recover from a bad reply.",
+      "assumptions": ["Frequent AI use gives better prompts"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Familiarity gives comfort with the tool, but a software task still needs a correct specification and a judgment of the result. Computer science knowledge gives both.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "If the task was a small game, a student who plays games knows what a good result looks like.",
+      "assumptions": ["The students built games"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup does not say that the students built games.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A fast typist sends more prompts in a fixed time and gets more iterations.",
+      "assumptions": ["The time limit is tight and typing is the bottleneck"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Prompts are short, and the model writes the code. Typing is not the limit.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Students with better computer science results decompose the problem, name the edge cases and notice a wrong result.",
+      "assumptions": ["These abilities transfer to prompts"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only listed trait that covers both the specification and the check of software.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["CS achievement"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only \"AI familiarity\" attracts a person with some knowledge. \"Keyboard speed\" has no believable link to work where the model writes the code, and \"Game experience\" has no link to the setup.",
+      "recommendation": "Replace \"Keyboard speed\" and \"Game experience\" with traits that a colleague can argue for, such as time spent with chat tools or general reasoning."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The question asks \"Which skill\", but \"AI familiarity\", \"Game experience\" and \"CS achievement\" are not skills. \"CS achievement\" is a research term that the setup does not explain, so a player reads it twice.",
+      "recommendation": "Ask \"What predicted\" and write the answer as computer science knowledge or grades."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The word \"preregistered\" does not help the player to answer.",
+      "recommendation": "Move \"preregistered\" to the explanation."
+    }
+  ],
+  "verdict": "reword"
+}

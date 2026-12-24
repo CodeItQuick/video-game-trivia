@@ -1,0 +1,162 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 16,
+      "questionKey": "Gbya/M8qECK5",
+      "sameConcept": true,
+      "reason": "Both objectives say that a result from static page parts is too optimistic for interactive parts. The question asks for this judgment of a shown test result, so evidence-interpretation fits. The player needs to know that generated behavior is weaker than generated layout.",
+      "flags": []
+    },
+    {
+      "position": 22,
+      "questionKey": "1wt5NE7GrdHU",
+      "sameConcept": true,
+      "reason": "Both objectives say that a request for error fixes helps students of each experience level. The answers are groups that get the advice, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup says \"only an LLM writes the code\", and the goal is only \"a page that runs at the end\". No student has another way to repair an error, so general reasoning gives \"To both groups\". The reviewer used this same reasoning: nobody edits code by hand, so each student needs the LLM.",
+          "suggestedFix": "Give the students a second way to use their time on errors, such as a new prompt for the whole page, so that the tip is a real choice for each group."
+        }
+      ]
+    },
+    {
+      "position": 25,
+      "questionKey": "mY16egjeUEZH",
+      "sameConcept": true,
+      "reason": "Both objectives place the difficulty of novices in the later customization and not in the guided start. The reviewer states the knowledge, and the author states the choice that uses it. The player divides a few hours of help, so practical-application fits. The wrong answers about the new tool and the first change are believable without this knowledge.",
+      "flags": []
+    },
+    {
+      "position": 32,
+      "questionKey": "3omSXnS/9HIO",
+      "sameConcept": true,
+      "reason": "Both objectives turn a low success rate of an agent on multi-file features into a time plan. The answers are plans, so practical-application fits. The player needs only the rough size, \"most\" against \"about a quarter\", and that size changes the plan, so it is not research trivia.",
+      "flags": []
+    },
+    {
+      "position": 34,
+      "questionKey": "zytryvNEBHSC",
+      "sameConcept": true,
+      "reason": "Both objectives name an undeclared package or setting as the cause when a project runs only on the machine of its builder. The question goes from a symptom on three laptops back to a cause, so diagnosis fits. The setup gives the symptoms and does not state the cause.",
+      "flags": []
+    },
+    {
+      "position": 58,
+      "questionKey": "QwZEfgD2TaMZ",
+      "sameConcept": true,
+      "reason": "Both objectives say that a visual match is an optimistic sign of working behavior in a generated app. The player forecasts an untested result from stated conditions, so prediction fits. The answers need a direction and no number from a study.",
+      "flags": []
+    },
+    {
+      "position": 60,
+      "questionKey": "TmLpkfDII6y2",
+      "sameConcept": true,
+      "reason": "Both objectives save a chat-only plan before a new session clears the context. The author names the file, and the reviewer states the wider rule. The answers are steps, so practical-application fits. The player must know what a new session keeps and that an instruction to forget does not remove the chat.",
+      "flags": []
+    },
+    {
+      "position": 63,
+      "questionKey": "xhgypgXlzqDc",
+      "sameConcept": true,
+      "reason": "Both objectives separate complete screens from connections to the real systems that production needs. The player decides which count can test a stated claim, so evidence-interpretation fits. The setup does not say that the screens lack live connections, so the player must supply that knowledge.",
+      "flags": []
+    },
+    {
+      "position": 67,
+      "questionKey": "Dm8lruzGI5i6",
+      "sameConcept": true,
+      "reason": "Both objectives use the link between knowledge and prompt quality for an estimate and reject a causal reading. The setup shows a result and the player says what it supports, so evidence-interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The question asks for the plan that \"rests only on what this result shows\". Two answers say \"improve\" or \"improves\", and one uses \"who uses AI most often\", which the setup did not measure. General reasoning about a link and a cause then leaves only the knowledge test.",
+          "suggestedFix": "Remove \"only\" and the cue \"what this result shows\" from the question, and ask which plan the result supports best, so that the player must notice the causal step without a prompt."
+        }
+      ]
+    },
+    {
+      "position": 71,
+      "questionKey": "z0wwRmrS5556",
+      "sameConcept": true,
+      "reason": "Both statements ask why one request for the same API gives a backend that fails more tests. The reviewer names the cause, added structural requirements, and the written objective names the task. The answers are causes of a shown difference, so diagnosis fits.",
+      "flags": []
+    },
+    {
+      "position": 74,
+      "questionKey": "z+KS/py3pOi0",
+      "sameConcept": true,
+      "reason": "Both ask the player to choose a measure of domain correctness when valid syntax is not sufficient. The player picks a next measurement for a stated goal, so practical application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The setup asks for \"scientifically correct results\", and only \"forces and units that suit the simulated material\" speaks of science. The other answers speak of error messages, sections and equal output, so a match with the goal gives the answer.",
+          "suggestedFix": "Replace one wrong answer with a measure that also sounds scientific but does not show correct content, so that the goal alone does not select the key."
+        }
+      ]
+    },
+    {
+      "position": 78,
+      "questionKey": "c6Yxskj82v6v",
+      "sameConcept": true,
+      "reason": "Both depend on the fact that the first debugging requests of beginners are short and omit the intended behavior, and both use it to select the step of the tool. The player chooses one step under a limit of time, so practical application fits. The setup does not say how the requests look, so the player must know it.",
+      "flags": []
+    },
+    {
+      "position": 82,
+      "questionKey": "ZhYhapX67fhb",
+      "sameConcept": true,
+      "reason": "Both ask for the comparison with human-written code that tests a claim about generated code. The setup shows a result and the player picks the comparison that decides, which is evidence interpretation.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The claim is \"a special weakness of generated code\", and only \"a version that a developer wrote\" is not generated code. General reasoning about a control group gives the answer without knowledge of load tests or memory growth.",
+          "suggestedFix": "Change one wrong answer to a check that also uses developer code but differs in the load or the specification, so that the player must judge which comparison is fair."
+        }
+      ]
+    },
+    {
+      "position": 84,
+      "questionKey": "N9htPIpDKvUA",
+      "sameConcept": true,
+      "reason": "Both say that general AI knowledge is a weak sign of good prompts. The reviewer adds the contrast with knowledge of chatbot behavior, which is the reason in the marked answer. The player judges what a test score supports, so evidence interpretation is a fair type, although the setup shows a test and not a study result.",
+      "flags": []
+    },
+    {
+      "position": 88,
+      "questionKey": "sq6ohomJsALO",
+      "sameConcept": true,
+      "reason": "Both ask the player to turn the weakness in rules and endings into a check through play. The answers are lines to add to a request, so practical application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The setup says that the agent can \"play it\" and that you want \"a game that does what the specification says\". Only \"Play to each possible ending and repair each broken rule\" speaks of play and rules, so the goal selects it without knowledge of the usual weakness.",
+          "suggestedFix": "Remove the sentence \"You want a game that does what the specification says\" from the setup, so that the player must know which weakness is usual."
+        }
+      ]
+    },
+    {
+      "position": 91,
+      "questionKey": "PScRC65inRXM",
+      "sameConcept": true,
+      "reason": "Both say that a correct total does not prove the groups, and that the joined rows need a check. The reviewer states the source table more clearly than the written objective, but the concept is the same. The player chooses a check, so practical application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The setup asks \"if each order counts in the correct group\", and only the marked answer names the \"customer table\", which is the one source of customer data. The others compare months, counts and a second run, so elimination gives the answer.",
+          "suggestedFix": "Change one wrong answer to a check that also uses the customer table but cannot show a wrong group, such as a comparison of the number of customers."
+        }
+      ]
+    },
+    {
+      "position": 93,
+      "questionKey": "0WKTk05o7h9o",
+      "sameConcept": true,
+      "reason": "Both say that waits add up in a session with an AI coding tool and that many prompts repeat a request. The player forecasts an hour from stated conditions, so prediction fits. The two sizes of the waits are far apart and change the schedule, so the question does not need the exact number of the study.",
+      "flags": []
+    }
+  ]
+}

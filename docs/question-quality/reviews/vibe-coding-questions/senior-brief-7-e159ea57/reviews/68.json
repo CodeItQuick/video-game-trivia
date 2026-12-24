@@ -1,0 +1,51 @@
+{
+  "questionKey": "Hc2jg0mk0wJS",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A lead says that made-up functions from the assistant endanger all team members equally. Which true statement about colleagues who use a screen reader shows that the risk is not equal?",
+  "inferredObjective": "The player knows that the same AI output is harder to check through a screen reader, so invented code is a larger risk for blind programmers.",
+  "givenInformation": [
+    "Blind programmers in the team use a screen reader",
+    "The whole team uses the same AI code assistant",
+    "The lead says that invented functions are the same risk for each person"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "A screen reader gives the content in sequence. It is harder to compare a suggestion with the code, the documentation and the error output, so an invented function is harder to find.",
+  "confidence": 0.78,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A screen reader makes movement between the editor, the chat and the terminal costly", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The \"different views\" are the parts of the development environment, such as editor, suggestion and terminal", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The assistant does not know that a screen reader is in use", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Each difference in risk speaks against the lead, also a lower risk for blind programmers", "answer": "B", "removedByText": true, "resolvedBy": "The question asks for a fact, and the claim that they notice more of the invented functions is not true in general" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "If the assistant gave other output to screen reader users, the risk would differ.", "assumptions": ["The assistant detects the screen reader and simplifies the code"], "contradictsScenario": true, "standing": "wrong", "reason": "Code assistants generate from the code and the prompt. They do not weaken the code for a screen reader.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A listener cannot skim, so each token of a suggestion gets attention.", "assumptions": ["Hearing a name shows that the function does not exist"], "contradictsScenario": false, "standing": "wrong", "reason": "An invented function sounds plausible. The check needs a comparison with other sources, which is the harder part with a screen reader.", "resolvedBy": "" },
+    { "answer": "C", "argument": "To check a suggestion, the person must relate the chat, the editor and the messages, and a screen reader shows only one place at a time.", "assumptions": ["The views are separate parts of the tools"], "contradictsScenario": false, "standing": "defensible", "reason": "It names a real barrier that makes the check of the same output harder.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Work through speech takes longer, and time pressure can cut the checks.", "assumptions": ["Slower work leads to fewer checks"], "contradictsScenario": false, "standing": "edge-case", "reason": "Slower work does not itself mean fewer checks. It holds only under time pressure, which the scenario does not mention.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["across the different views", "more trouble to interpret the output"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"The different views\" has no referent in the setup. A player reads the answer twice and must work out that it means the editor, the chat and the terminal. The answer also does not say what this has to do with invented functions, while answers B and D state their link to the check of the code.",
+      "recommendation": "Name the views, for example \"across the editor, the chat and the terminal\", and add that this makes the output harder to check."
+    },
+    {
+      "part": "answer A",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "The setup says that all use the same assistant, so the claim that \"the assistant adapts its output to a screen reader\" is easy to reject. Two plausible wrong answers remain.",
+      "recommendation": "Replace the cause with one that a team member believes, such as a different choice of settings."
+    }
+  ],
+  "verdict": "reword"
+}

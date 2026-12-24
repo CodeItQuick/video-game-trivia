@@ -1,0 +1,13 @@
+{
+  "questionKey": "hw93KtTsAKCU",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that a threshold carries over to a new evaluator only when its marks agree with those of the old one. The question asks for exactly that trial result. The type fits, because the player says which result supports the unchanged rule.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says \"The rule must stay as strict as it is today\", and only one answer, \"gives the marks of the old agent on the same apps\", describes sameness between the two agents.",
+      "suggestedFix": "Show trial numbers for the two agents on the same apps, and ask what they support for the 90 percent rule, so that the player must interpret agreement and not match \"as strict\" with \"the marks of the old agent\"."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "questionKey": "g9TJAbG3ZB3N",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "When experienced analysts verified data analyses made by an AI, how did they go about it?",
+  "inferredObjective": "The player knows that experience shows in a planned method of verification and not in quick trust.",
+  "givenInformation": ["The analysts had different levels of experience", "They checked AI-generated data analyses", "The question is about the experienced ones"],
+  "explanationOnly": ["Two studies", "The studies were qualitative", "The year 2024"],
+  "selectedAnswer": "A",
+  "selectedReason": "Experienced analysts have a routine for checks of data and procedure. The other three answers describe a weak check or no check.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The experienced analysts did carry out checks.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Experience gives an analyst a method for verification.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A senior analyst knows the typical errors and decides in advance which steps and intermediate tables to inspect.", "assumptions": ["The analyst has time for a plan"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that describes a sound check, and the setup says that checks took place.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An expert reads the code and sees the error there, without a look at the data.", "assumptions": ["The errors are visible in the code"], "contradictsScenario": false, "standing": "wrong", "reason": "Many analysis errors show only in the data, and an experienced analyst knows this.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The explanation of the AI gives a quick overview of the procedure before a deeper check.", "assumptions": ["The prose describes the code correctly"], "contradictsScenario": false, "standing": "wrong", "reason": "It can be a first step, but the prose can differ from the code, so it does not describe the approach as a whole.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A familiar and simple analysis with a plausible result needs no more work.", "assumptions": ["The task is trivial"], "contradictsScenario": true, "standing": "wrong", "reason": "Trust without inspection is not an approach to a check, and the question says that they checked.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["Read the prose"],
+  "answerShownByForm": "A",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Skipped the data' and 'Trusted the output' describe negligence, so nobody links them to experienced analysts who check. Only 'Read the prose' is a possible choice.",
+      "recommendation": "Replace answers B and D with real check methods, such as 'Reran the whole analysis' or 'Followed surprises as they appeared'."
+    },
+    {
+      "part": "answer A",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "'Planned them systematically' is the only answer with an approving adverb and the only one that refers back to 'checks' with 'them'. It reads as the praise that fits 'experienced'.",
+      "recommendation": "Use neutral words of the same form as the others, such as 'Planned the steps'."
+    },
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'The prose' has no referent in the setup. A player must infer that it is the written explanation from the AI.",
+      "recommendation": "Write 'Read the AI's explanation'."
+    }
+  ],
+  "verdict": "reword"
+}

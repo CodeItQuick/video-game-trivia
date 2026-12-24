@@ -1,0 +1,15 @@
+{
+  "explanationKey": "mcIRktjVS2bE",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A default that opens the design to changes before the code fits this habit\" is the marked default. The remark that some developers delegate more is an exception and does not reverse it.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "\"A pull request, a choice of three versions and comments on a rough version\" are the three other displayed defaults, named by content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It ties the default to the observed habit: the developers \"keep control of the design and the implementation\", and only this default lets them act on the design first.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The rough version looks collaborative, but the explanation says that its comments \"come after those decisions\", when the developer \"reacts to finished code\". \"Finished\" is a loose word for a rough version, but the point about the order is clear.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The observations and the survey carry only the claim about control. The sentence about a default that \"fits this habit\" reads as the judgment of the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the 13 observed and 99 surveyed developers, their experience, the year 2025, and the continuum from the interview study.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A builder of an agent learns to put the design before the code and to \"keep the other ways as options\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the experienced users, the product features and the goal to match their habits. The habit itself is subject knowledge that the question tests.", "suggestedFix": "" }
+  ]
+}

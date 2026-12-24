@@ -1,0 +1,46 @@
+{
+  "questionKey": "vOQV9w4iYaXG",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A teacher can give one exercise to beginners who ask an AI for debugging help. Which exercise corrects something that such beginners often do wrong?",
+  "inferredObjective": "The player knows that beginners often paste code without a statement of what the program must do, and that the expected result is the missing part.",
+  "givenInformation": [
+    "The students are in a first programming course.",
+    "They ask an AI assistant for help with faults in their programs.",
+    "The teacher has time for one exercise.",
+    "The teacher did not read any requests yet."
+  ],
+  "explanationOnly": [
+    "Studies of student help requests report that many lack the expected behavior or a description of the problem."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Beginners often paste code and nothing else. The assistant then does not know what the program must do, so the expected result is the most useful addition.",
+  "confidence": 0.86,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Requests with only code are common among beginners.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Long series of new versions of one request are less common than requests with only code.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement in the setup about the length of the chats, for example that most students send one request for each fault." }
+  ],
+  "otherReadings": [
+    { "reading": "Any habit that is common is sufficient, and beginners also send one request again and again with small changes.", "answer": "D", "removedByText": false, "resolvedBy": "A fact that most chats are short, or a question that asks about the content of the first request." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A short request is easier for the assistant to follow.", "assumptions": ["Beginners write requests that are too long."], "contradictsScenario": false, "standing": "wrong", "reason": "Beginners usually give too little information, so a shorter request makes the problem worse.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One fault for each request gives a clearer reply.", "assumptions": ["Beginners often list many faults together."], "contradictsScenario": false, "standing": "edge-case", "reason": "Beginners usually ask about the one fault that stops them, so the habit is not typical.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Code alone does not show the intent, and beginners often send only code.", "assumptions": ["The habit is common in this group."], "contradictsScenario": false, "standing": "defensible", "reason": "The habit is well known in this group, and the exercise supplies the exact fact that a debugging request needs.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Beginners get stuck in a loop of small changes to one request, and a fresh start helps.", "assumptions": ["Long loops are frequent in this course."], "contradictsScenario": false, "standing": "edge-case", "reason": "Such loops occur, but they need long chats, and the scenario does not describe any. The missing expected result is also a frequent cause of the loop.", "resolvedBy": "A fact about the usual length of the chats." }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The question accepts any \"habit that is common among such students\". Repeated new versions of one request (answer D) are also a known habit of beginners, and the text gives nothing that makes it rare. The player must guess that the author sees it as uncommon.",
+      "recommendation": "Add the fact that most students send only one request for each fault, or ask about the content of the first request."
+    }
+  ],
+  "verdict": "reword"
+}

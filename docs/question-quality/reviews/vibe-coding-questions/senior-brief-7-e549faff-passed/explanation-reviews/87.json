@@ -1,0 +1,15 @@
+{
+  "explanationKey": "FcTgXGIw/BKF",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It argues for all six agents, because \"a list of the first two places can leave out the best agent for your framework\". The caution on a small lead limits the result and does not favor another plan.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The first two places, the general tasks in the same language, the manual examples and the 20 tasks are all displayed. The benchmarks are named as outside findings.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason for all candidates is that a general rank \"does not carry over to specialized frameworks\". The reason for project tasks is that general tasks repeat the public benchmark.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The attraction of 60 project tasks for two agents is more data for each agent. The text answers it: \"More tasks for these two agents do not repair that.\"", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Each finding carries the name of its benchmark. The conclusions start with \"So\" and use \"can leave out\", and the opening rule says no more than the claim in the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says that the rank result is about \"top general models\" across 12 domains and dates KOCO-BENCH to 2026. The number of models in the boundary does not change which comparison the team buys.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to keep all candidates in a trial on project tasks, to \"expect many failed runs\" and to be careful with a small lead.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The specialized framework, the general benchmark, the six agents and the budget of 120 runs are in the setup, and the explanation adds no new fact about the team.", "suggestedFix": "" }
+  ]
+}

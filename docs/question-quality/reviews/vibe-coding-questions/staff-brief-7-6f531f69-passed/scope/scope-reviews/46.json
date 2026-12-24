@@ -1,0 +1,97 @@
+{
+  "questionKey": "P2DUuMCS7FK6",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One clinician with little coding experience who built an inventory app with an AI tool",
+      "inEvidence": "Domain experts with little or no coding experience, including the builder of a clinical inventory app",
+      "standing": "match",
+      "explanation": "The person and the app in the setup are the case that the claim names: 'a clinical inventory app meeting all eight requirements in about 13 hours'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The builder publishes a report about a small app with eight requirements after 13 hours of work",
+      "inEvidence": "'Case reports written by the builders', with a narrow scope",
+      "standing": "match",
+      "explanation": "The situation is the same: the builder reports on the builder's own app. The detail that each requirement is visible on the screen does not change the case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The reported result 'meets all eight requirements'",
+      "inEvidence": "'Meeting all eight requirements', judged by self-evaluation",
+      "standing": "match",
+      "explanation": "The question uses the same measure and asks how much trust it deserves.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A sole judge who is also the builder makes the result less trustworthy",
+      "inEvidence": "The boundary lists 'Self-evaluated' as a limit of the result",
+      "standing": "match",
+      "explanation": "A limit of a result weakens trust in it, and the question uses it in that direction.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The correct answer is the self-evaluation",
+      "inEvidence": "'Self-evaluated, narrow scope, and silent on long-term upkeep'",
+      "standing": "match",
+      "explanation": "The question teaches the main limit. The other two limits do not touch the count of eight requirements.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'If true, gives the best reason to doubt'",
+      "inEvidence": "Moderate grade, case reports by the builders",
+      "standing": "match",
+      "explanation": "The question speaks of a reason for doubt. It does not say that the report is false.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'2026 case reports written by the builders', 'Self-evaluated'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No effect is stated, only a reason to doubt a report",
+      "inEvidence": "Self-evaluated case reports",
+      "severity": "none",
+      "explanation": "The words 'reason to doubt' concern the quality of evidence, not a cause of an outcome.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One clinician and one app",
+      "inEvidence": "The evidence is itself a report of single cases",
+      "severity": "none",
+      "explanation": "No group result is moved to one person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The report can be doubted",
+      "inEvidence": "The result was self-evaluated",
+      "severity": "none",
+      "explanation": "The question gives no rate and does not say that self-evaluation is always wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained",
+      "inEvidence": "No benchmark or corpus is used",
+      "severity": "none",
+      "explanation": "The app in the setup did not fail a task, so there is nothing to diagnose.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The question stays with one clinician and 'an AI tool'",
+      "inEvidence": "Builders' case reports, one with Claude Code",
+      "severity": "none",
+      "explanation": "The question makes no statement about all tools or all builders.",
+      "suggestedFix": ""
+    }
+  ]
+}

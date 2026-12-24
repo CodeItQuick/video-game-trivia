@@ -1,0 +1,61 @@
+{
+  "questionKey": "EeOSg0gUIfQ0",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Eight models wrote OpenHarmony apps that almost always compiled. What fraction of the apps did the job that was asked?",
+  "inferredObjective": "The player knows that a clean build does not show that an app works, and recalls how large the gap was in one study.",
+  "givenInformation": ["The year is 2026.", "Eight LLMs built the apps.", "The apps are OpenHarmony mobile apps.", "Nearly every app built without errors."],
+  "explanationOnly": ["The number of models", "The year"],
+  "selectedAnswer": "B",
+  "selectedReason": "The setup stresses the clean builds, which suggests a clear drop for working behavior. Across a mix of eight models, about half is the more usual size of that drop. I do not know the study.",
+  "confidence": 0.55,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A build success says little about the behavior of the app.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An app counts as complete when it passes a moderate check of its main function, not when it meets every requirement.", "kind": "missing", "changesAnswer": true, "resolvedBy": "How the study decided that an app completed its task" },
+    { "text": "The tasks were of moderate difficulty for the models.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The size and type of the app tasks" }
+  ],
+  "otherReadings": [
+    { "reading": "\"Completed their task\" means that every requirement of the app passed a strict test.", "answer": "D", "removedByText": false, "resolvedBy": "The rule that the study used to count a completed task" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Models that produce clean builds usually understand the platform, so most apps also work.", "assumptions": ["Build success and correct behavior move together."], "contradictsScenario": false, "standing": "wrong", "reason": "Experience with generated apps shows a much larger gap between a clean build and correct behavior.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The compiler catches syntax and type faults only. Logic and interface faults remain in about half of the apps.", "assumptions": ["The success check is moderate.", "The tasks are of moderate size."], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds for a moderate check, but the text does not say which check was used, and a strict one gives a far lower share.", "resolvedBy": "The success rule and the difficulty of the tasks" },
+    { "answer": "C", "argument": "If nearly every app builds, nearly every app is finished.", "assumptions": ["A build equals a completed task."], "contradictsScenario": false, "standing": "wrong", "reason": "A person who builds software knows that code can compile and still do the wrong thing.", "resolvedBy": "" },
+    { "answer": "D", "argument": "OpenHarmony is a rare platform, and full end-to-end tasks are hard, so almost no app passes a full functional test.", "assumptions": ["The study required every function to work."], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds for a strict check on a rare platform, and the text does not exclude that.", "resolvedBy": "The success rule and the difficulty of the tasks" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["OpenHarmony", "completed their task"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "A player who knows that a clean build proves little can defend both \"About 50 percent\" and \"About 5 percent\". Nothing in the text separates them.",
+      "recommendation": "Ask what the clean builds show about the apps, and do not ask for the size of the gap."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Completed their task\" does not say how the study judged success. A strict test of each function and a loose check of the main screen give very different shares.",
+      "recommendation": "State the success rule and the type of task in the setup."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The useful idea is that a build is not a proof of behavior. The question asks for the recalled percentage of one study instead.",
+      "recommendation": "Give the percentage and ask which check a developer adds after a clean build."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "Many players do not know \"OpenHarmony\", and the text does not say that it is an operating system.",
+      "recommendation": "Write \"mobile apps\" only, or add that OpenHarmony is an operating system."
+    }
+  ],
+  "verdict": "replace"
+}

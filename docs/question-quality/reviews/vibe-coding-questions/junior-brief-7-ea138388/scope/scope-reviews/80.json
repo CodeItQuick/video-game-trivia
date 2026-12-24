@@ -1,0 +1,20 @@
+{
+  "questionKey": "L7kEYcpYmMhw",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    { "aspect": "population", "inQuestion": "\"You\", a person who delivers a tool to a customer", "inEvidence": "78 AI-native learners, plus non-technical users in a second study", "standing": "wider", "explanation": "Work at a customer site suggests a professional, and the experiment measured learners.", "suggestedFix": "Start the setup with \"You learn to program, and you build a small tool with an AI assistant.\"" },
+    { "aspect": "conditions", "inQuestion": "The builder explains each change in person before the builder accepts it", "inEvidence": "\"an explanation gate\", compared with builders who \"let the AI write freely\"", "standing": "wider", "explanation": "The claim does not say who gives the explanation at the gate. The answer needs the builder to give it, and a wrong answer lets the assistant give it. The missing fact is the form of the gate.", "suggestedFix": "Add to the claim that the learner had to explain the code at the gate, if the source says so. If it does not, remove the wrong answer in which the assistant explains each change." },
+    { "aspect": "outcome", "inQuestion": "Readiness to repair the tool without an AI", "inEvidence": "Failure on \"a maintenance task during an AI blackout\"", "standing": "match", "explanation": "A repair without the assistant is a maintenance task in a blackout.", "suggestedFix": "" },
+    { "aspect": "direction", "inQuestion": "The explanation habit improves the later repair", "inEvidence": "39 percent failed with the gate, against 77 percent without it", "standing": "match", "explanation": "The gate goes with fewer failures, which is the direction of the answer.", "suggestedFix": "" },
+    { "aspect": "limits", "inQuestion": "The repair takes place \"Next month\"", "inEvidence": "\"Short tasks, not months of upkeep\"", "standing": "wider", "explanation": "The setup puts weeks between the build and the repair. The boundary limits the result to short tasks, and the claim reports no test after such a delay.", "suggestedFix": "Replace \"Next month\" with \"Later the same day\"." },
+    { "aspect": "certainty", "inQuestion": "\"best prepares you\"", "inEvidence": "Moderate grade, and 39 percent still failed with the gate", "standing": "match", "explanation": "\"Best prepares\" is a relative statement. It does not promise that the repair succeeds.", "suggestedFix": "" }
+  ],
+  "design": { "kind": "mixed", "basis": "\"A 2026 between-subjects experiment with 78 AI-native learners\", with \"a 2026 mixed-methods study\"" },
+  "overstatements": [
+    { "kind": "cause", "inQuestion": "The habit prepares the builder for the repair", "inEvidence": "A between-subjects experiment that compared free use with a gate", "severity": "none", "explanation": "The failure rates come from the experimental part, which can support an effect of the gate.", "suggestedFix": "" },
+    { "kind": "individual", "inQuestion": "The habit that best prepares \"you\"", "inEvidence": "Failure rates of two groups", "severity": "none", "explanation": "The question ranks habits and does not say that this person will repair the tool.", "suggestedFix": "" },
+    { "kind": "likelihood", "inQuestion": "\"best prepares\"", "inEvidence": "39 against 77 percent failed", "severity": "none", "explanation": "Better preparation is a fair reading of a lower failure rate, and no certain success is stated.", "suggestedFix": "" },
+    { "kind": "diagnosis", "inQuestion": "Selects a habit before any fault occurs", "inEvidence": "An experiment on maintenance", "severity": "none", "explanation": "No past failure is explained.", "suggestedFix": "" },
+    { "kind": "generalization", "inQuestion": "Any builder with \"an AI assistant\", in work for a customer", "inEvidence": "AI-native learners with Cursor on Claude 3.5 Sonnet", "severity": "minor", "explanation": "The question carries a result about learners with one tool to customer work. A player would adopt the same habit after the exact finding.", "suggestedFix": "Make the builder in the setup a learner." }
+  ]
+}

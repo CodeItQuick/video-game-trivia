@@ -1,0 +1,100 @@
+{
+  "questionKey": "/uC85iePiZnu",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A script by an AI agent that fills a catalog of software records from universities.",
+      "inEvidence": "Deployed AI-built tools, among them \"a research catalog built with a coding agent\".",
+      "standing": "match",
+      "explanation": "The artifact is nearly the same as one of the two reported cases.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The script runs each night for three weeks and each run ends without an error.",
+      "inEvidence": "Deployed tools that \"failed silently\".",
+      "standing": "match",
+      "explanation": "A tool in regular use that reports no error while data is absent is the silent failure that the claim describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "25 records are missing because the script skips records that it cannot read.",
+      "inEvidence": "\"plausible but incomplete or incorrect outputs, not crashes\".",
+      "standing": "match",
+      "explanation": "Skipped records without an error are an incomplete output. The claim does not name unreadable records as the mechanism, but that is a detail of the example. The setup itself rules out the crash, the offline website and the old page.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A silent defect leads to an incomplete catalog.",
+      "inEvidence": "Silent defects show as incomplete outputs.",
+      "standing": "match",
+      "explanation": "The defect comes first and the gap in the data follows, in both texts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One script, with no statement about other AI-built tools.",
+      "inEvidence": "Two single-case reports of 2026, with models not named.",
+      "standing": "match",
+      "explanation": "The question does not claim how common silent defects are, so the small number of cases does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"the most likely cause\"",
+      "inEvidence": "Moderate grade from two cases.",
+      "standing": "match",
+      "explanation": "The question asks for the best of four explanations, and the facts of the setup carry most of that choice.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Two 2026 single-case reports\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The skip is the most likely cause of the missing records.",
+      "inEvidence": "Reports of tools that gave incomplete output without a crash.",
+      "severity": "none",
+      "explanation": "The question does not make a cause out of a correlation. It asks which fault fits the symptoms of one incident.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One script has the silent defect.",
+      "inEvidence": "Single cases, not a rate.",
+      "severity": "none",
+      "explanation": "There is no group average to press onto this case, and the wording stays at \"most likely\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"most likely cause\"",
+      "inEvidence": "Silent defects are the most consequential ones.",
+      "severity": "none",
+      "explanation": "The question does not say that AI-built scripts always or usually skip data.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player finds the fault behind one incident.",
+      "inEvidence": "Case reports and no benchmark difference.",
+      "severity": "none",
+      "explanation": "The diagnosis rests on the clean runs and the empty database in the setup, not on a score across many tasks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One agent-written catalog script.",
+      "inEvidence": "One agent-built research catalog and one clinical app.",
+      "severity": "none",
+      "explanation": "The question stays with the type of tool that was reported and makes no statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "DCI8jF6a7JmH",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A blind colleague who writes code with a screen reader and an AI assistant.",
+      "inEvidence": "Blind and low-vision programmers, including 16 screen reader programmers with GitHub Copilot.",
+      "standing": "match",
+      "explanation": "The colleague is one example of the 'screen reader programmers' in the boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The assistant adds a suggestion at each pause in the typing.",
+      "inEvidence": "Programmers who use an AI code assistant 'are flooded by suggestions'.",
+      "standing": "match",
+      "explanation": "A suggestion at each pause is a concrete case of a flood of suggestions from a code assistant.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The colleague loses track of the planned code, and suggestions on request are the remedy to try first.",
+      "inEvidence": "The claim names barriers: intent is hard to convey, output is hard to interpret, and suggestions flood the user. It reports no remedy and no loss of the planned code.",
+      "standing": "wider",
+      "explanation": "The finding supports the problem, 'flooded by suggestions'. It does not say that a flood makes a programmer lose the plan, or that a key press for each suggestion helps. Those two facts are missing from the claim.",
+      "suggestedFix": "Ask which barrier the colleague meets, or add to the ledger a finding that supports suggestions on request."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The assistant gives speed, and its many suggestions cause a problem.",
+      "inEvidence": "The programmers 'gain speed and access' but 'meet new barriers'.",
+      "standing": "match",
+      "explanation": "Both the benefit and the burden go the same way as in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One screen reader user and an assistant that suggests during typing.",
+      "inEvidence": "Small 2025 studies, one of them with 16 programmers and GitHub Copilot, and 39 interviews.",
+      "standing": "match",
+      "explanation": "The case stays with the studied users and the studied type of tool, so the small samples do not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Which change to the assistant do you try first?'",
+      "inEvidence": "Moderate grade, from a task study, a two-week study and interviews.",
+      "standing": "match",
+      "explanation": "'Try first' presents the change as a trial and not as a sure solution, which fits a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'task study of developers with visual impairments', 'two-week 2025 study of 16 screen reader programmers' and '39 interviews'. No assigned conditions are named."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Fewer automatic suggestions will help the colleague to keep track of the planned code.",
+      "inEvidence": "Observed programmers were flooded by suggestions. No study in the boundary tested a change to the assistant.",
+      "severity": "minor",
+      "explanation": "The answer predicts the effect of a change that was not tested. The words 'try first' keep it a trial, and a player who knows the exact finding would also start with the flood of suggestions.",
+      "suggestedFix": "Ask 'Which change addresses the barrier that the studies found?'"
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The setup describes one colleague who has the problem.",
+      "inEvidence": "A finding about a group of blind and low-vision programmers.",
+      "severity": "none",
+      "explanation": "The setup gives the symptom of this person as a fact. It does not derive it from the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "This colleague 'often loses track'.",
+      "inEvidence": "The programmers 'are flooded by suggestions'.",
+      "severity": "none",
+      "explanation": "The question does not say that every blind programmer has this problem.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The timing of the suggestions is the thing to change.",
+      "inEvidence": "Studies of users, not a benchmark difference across tasks.",
+      "severity": "none",
+      "explanation": "No benchmark or corpus rate is used to explain a failure of one system.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI assistant that suggests code during typing.",
+      "inEvidence": "GitHub Copilot in one study, and AI coding assistants in the claim.",
+      "severity": "none",
+      "explanation": "The assistant in the setup behaves like the studied type, and the question makes no statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

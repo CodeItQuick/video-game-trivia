@@ -1,0 +1,35 @@
+{
+  "questionKey": "B2DR64XkmGpD",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A clickable div holds only a magnifying glass icon. Does a screen reader announce its purpose, its role, both or neither?",
+  "inferredObjective": "The player knows that a screen reader takes the role from the element or an ARIA role and the name from text or a label, not from a class, a click handler or a picture.",
+  "givenInformation": [
+    "The markup is a div with class 'search' and an onclick handler",
+    "The svg in it draws a magnifying glass and contains no text",
+    "The button works with a mouse",
+    "A screen reader reads the page aloud"
+  ],
+  "explanationOnly": ["An AI website builder made the button"],
+  "selectedAnswer": "B",
+  "selectedReason": "A div has no button role, and an onclick handler does not add one. The class is not announced, and the icon has no text, so nothing supplies the word 'search'.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A screen reader does not announce class names or function names", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A div with a click handler does not get the button role", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The svg has no title or label", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The element reacts to a click, so the program can report a button without a name.", "assumptions": ["A click handler gives an element the button role"], "contradictsScenario": false, "standing": "wrong", "reason": "Some screen readers say 'clickable' for such an element, but the button role needs a button element or an explicit role.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The element exposes no role and no name, so neither word is available to announce.", "assumptions": ["The markup is complete as shown"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with how browsers expose a plain div and an svg without text.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The element looks and works like a search button, and its code contains the word 'search'.", "assumptions": ["The program infers meaning from code names and pictures"], "contradictsScenario": false, "standing": "wrong", "reason": "Neither the class nor the mouse behavior reaches the accessibility information as a name or a role.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A div is not a button, but the class 'search' supplies a word to read.", "assumptions": ["Class names are read aloud"], "contradictsScenario": false, "standing": "wrong", "reason": "A class is for styles and scripts and is not announced.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

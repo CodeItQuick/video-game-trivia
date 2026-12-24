@@ -1,0 +1,100 @@
+{
+  "questionKey": "bebPhYofm2Z/",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "People who cannot program and who ask an AI chat tool for programs.",
+      "inEvidence": "67 non-programmers, and 10 low-code customers.",
+      "standing": "match",
+      "explanation": "\"People who cannot program\" are the words of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Requests to a chat tool for small list programs that often do something else than the user wants.",
+      "inEvidence": "Prompts to a code model in \"pre-agent chat tools\".",
+      "standing": "match",
+      "explanation": "The setup uses a chat tool and not an agent, and the wrong programs are the result of the prompts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The cause is that users know the result but cannot say it, so a choice between examples fits this cause.",
+      "inEvidence": "They \"lack the shared vocabulary and technical understanding to say what they want\".",
+      "standing": "match",
+      "explanation": "The claim supplies the cause. It did not test a question with example lists as a remedy, but the question asks which one \"fits\" the cause and does not say that it repairs the programs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Missing words for the wish lead to wrong programs.",
+      "inEvidence": "The missing vocabulary is a barrier between the person and the model.",
+      "standing": "match",
+      "explanation": "Both place the problem in the communication from the user to the tool.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "An AI chat tool and small programs.",
+      "inEvidence": "Studies of 2024 before agents.",
+      "standing": "match",
+      "explanation": "The words \"AI chat tool\" keep the question in the type of tool that was studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"the most likely cause of the wrong programs\".",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question asks for a likely cause, and the setup adds that longer requests did not help.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2024 controlled study of 67 non-programmers\" and \"a 2024 user study of 10 low-code customers\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The gap between the wish and the words is the most likely cause.",
+      "inEvidence": "People \"hit a communication barrier\" because \"they lack the shared vocabulary\".",
+      "severity": "none",
+      "explanation": "The claim gives this reason itself, and one of its studies is controlled. The question predicts no effect of the added step.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A group of users of one tool.",
+      "inEvidence": "Results about groups of non-programmers.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely cause in this group and judges no single user.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The programs \"often\" do something else.",
+      "inEvidence": "A barrier for people who cannot program.",
+      "severity": "none",
+      "explanation": "\"Often\" and \"most likely\" do not make it a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "A cause for the wrong programs of these users.",
+      "inEvidence": "Studies of users, not a benchmark difference.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely cause, and the evidence makes this cause the most likely one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Non-programmers with a chat tool.",
+      "inEvidence": "Non-programmers with chat tools, one of them on GPT-4 Turbo.",
+      "severity": "none",
+      "explanation": "The question does not move the result to professionals or to agents.",
+      "suggestedFix": ""
+    }
+  ]
+}

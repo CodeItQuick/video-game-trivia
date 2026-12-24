@@ -1,0 +1,15 @@
+{
+  "explanationKey": "QUMOeJeRhMFq",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It names the loan sheet as the risk and ends with \"the check starts with the longest chain\", which is that sheet.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The \"five results\" are interest, profit, tax, cash and new balance in the displayed answer. The other three sheets do hold more rows and repeat one operation.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "\"each of the five results feeds the next calculation, so one wrong step changes everything after it\" gives the mechanism.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The sales sheet attracts through its 5,000 orders. The text answers this with \"The number of rows is not the number of linked steps\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The sentence about chains of \"more than a few calculations\" is the finding in the evidence and claims no more than it. The advice for this case starts with \"So\" and is not given as a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 18 agents, the finance spreadsheets and the small problems of the GPT study. The scenario is also finance, so no missing limit changes the choice.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to spend limited review time on the sheet with the longest chain, and not to treat the others as proven.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The chain of the loan sheet and the repeated operations of the others are visible in the answers. The setup gives the limit of one check.", "suggestedFix": "" }
+  ]
+}

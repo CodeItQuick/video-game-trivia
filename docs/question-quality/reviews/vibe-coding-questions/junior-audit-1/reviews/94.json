@@ -1,0 +1,101 @@
+{
+  "questionKey": "8zmYS4GwVjah",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners repaired six broken programs, helped by compiler messages or by explanations from GPT-4. For how many of the six did the GPT-4 help lead to quicker repairs?",
+  "inferredObjective": "Recall of a study result that GPT-4 error explanations rarely made novices faster than plain compiler messages.",
+  "givenInformation": [
+    "The study is from 2024",
+    "The participants were novices",
+    "There were six buggy programs",
+    "The two kinds of help were compiler messages and GPT-4 explanations"
+  ],
+  "explanationOnly": [
+    "The year"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "I recall a 2024 study of novices that reported GPT-4 explanations beat conventional compiler messages in only one of six tasks for time to fix.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The study is the one that reported a benefit for GPT-4 in a single task.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The name of the study or its result per task"
+    },
+    {
+      "text": "Faster means a shorter time to fix the bug than with compiler messages.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Compiler messages are known to confuse beginners, so plain language help wins nearly everywhere, with one exception for a trivial bug.",
+      "assumptions": ["Clearer text leads directly to a faster repair"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The reported result was the reverse. Beginners must still read, trust and apply a long explanation.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "GPT-4 can name the cause and the fix for small programs, so it helps on every one.",
+      "assumptions": ["Novices applied each explanation without delay"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Simple errors with clear compiler messages leave little time to save, so a win on all six is not what was measured.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The value of an explanation depends on the bug, so an even split is a natural expectation.",
+      "assumptions": ["Half of the bugs had unclear compiler messages"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The published result was weaker for GPT-4 than an even split.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Good explanations did not turn into quicker repairs in practice, apart from one program.",
+      "assumptions": ["The question refers to the study that found this"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It matches the study that fits the year, the six programs and the two conditions.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "faster",
+      "decidedBy": "Time to fix the program, against the compiler message condition",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "Nothing in \"novices fixed six buggy programs\" lets a skilled player derive the count. A person who knows the subject but not this paper reasonably picks \"Five tasks\" or \"Three tasks\".",
+      "recommendation": "State the result in the setup and ask what a team concludes from it."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"In how many tasks\" asks for a number from one experiment. The usable lesson is that a clear AI explanation does not guarantee a faster fix, and the question does not ask for it.",
+      "recommendation": "Ask for the conclusion or the decision, not the count."
+    }
+  ],
+  "verdict": "replace"
+}

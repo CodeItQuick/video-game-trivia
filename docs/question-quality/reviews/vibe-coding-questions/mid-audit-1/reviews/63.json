@@ -1,0 +1,118 @@
+{
+  "questionKey": "7x5PlcUxbrhr",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A product manager wants to turn a vibe-coded prototype into the real product. The question asks how common it is that product teams do this.",
+  "inferredObjective": "The player knows that vibe-coded prototypes in product teams mostly serve exploration and seldom become the production code.",
+  "givenInformation": [
+    "The team has a vibe-coded prototype.",
+    "A product manager wants it to become the production app."
+  ],
+  "explanationOnly": [
+    "The role of the person who asks"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Teams use such prototypes to test ideas, and engineers normally rebuild them because of security, maintenance and architecture problems.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The frequency comes from a study or survey that found the move to be uncommon.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The source, its year and the type of teams that it covered."
+    },
+    {
+      "text": "'That move' means that the prototype code itself ships, not a rebuild of the same idea.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement that the prototype code goes to production without a rewrite."
+    },
+    {
+      "text": "Prototype code usually lacks the quality that production needs.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The move includes a prototype that engineers harden step by step until it is the product.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "The words 'ship the prototype code as it is'."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The prototype shows the idea, and then the engineers build the product with proper structure, tests and security.",
+      "assumptions": ["The teams have engineers who own production."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the usual role of a prototype in a product team.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Under deadline pressure a prototype that works often becomes the product. This is an old complaint of engineers, and AI tools make it easier.",
+      "assumptions": ["The teams are small or have weak release control."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It fits startups without a separate engineering step, and the scenario describes a product team with a manager who must ask.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A team that prototypes every feature with AI can promote one prototype in each release.",
+      "assumptions": ["Each release starts from a new prototype."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The scenario is about a prototype that becomes the whole app, which cannot happen at each release.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Everybody knows a temporary solution that became permanent, and generated prototypes look finished.",
+      "assumptions": ["A finished look is enough for a release."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs the same weak release control as answer B and says nearly the same thing.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["that move"],
+  "answerShownByForm": "A",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The question asks for a frequency, but the text names no survey, year or type of team. A player from a startup can honestly report the opposite experience.",
+      "recommendation": "Name the scope of the evidence in the setup, such as the year and the type of product teams in the study."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'That move' does not say if the prototype code ships as it is or if engineers rework it first. The frequency differs between the two.",
+      "recommendation": "Replace 'make that move' with 'ship the prototype code as the production app'."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "'Routinely' and 'Very often' mean the same, so neither can be the single correct answer. 'Each release' does not fit, and only 'Only rarely' remains.",
+      "recommendation": "Use four separate steps of one scale, such as 'Rarely', 'About half the time', 'Usually' and 'Almost always'."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The setup gives a decision about a prototype, but the question asks for a statistic. The player does not decide what to do with the request.",
+      "recommendation": "Ask what the team must do before it accepts the request, or tie the frequency to that decision."
+    }
+  ],
+  "verdict": "reword"
+}

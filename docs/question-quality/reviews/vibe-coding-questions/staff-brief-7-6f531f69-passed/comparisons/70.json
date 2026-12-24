@@ -1,0 +1,13 @@
+{
+  "questionKey": "zhwkOzyFSxYo",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives check if a real project has the stable base that the benchmark result needs. The written one stresses the signs of stability, and the inferred one stresses the transfer of the result. The question asks where a result applies, so conceptual understanding is one of the types that fit.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup says \"a stable reference codebase\", and one answer says \"has run for years with few faults\", which is the everyday meaning of stable. The others show \"last week\", \"in the middle of a framework change\" and \"restarts each night\", so the match needs no software knowledge.",
+      "suggestedFix": "Describe each project with technical signs, such as its test results, its change rate or its open migrations, so that the player must judge which signs show a stable codebase."
+    }
+  ]
+}

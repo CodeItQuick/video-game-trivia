@@ -1,0 +1,61 @@
+{
+  "questionKey": "LknW0RgY7IlA",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A study tested how well 32 beginners understood code from an LLM. The question asks where that code came from: the students' own work with AI, or somebody else.",
+  "inferredObjective": "The player knows the limit of a study: it covers code that the students received, not code that they made with AI.",
+  "givenInformation": ["The study is from 2025", "It had 32 CS1 students", "It measured their understanding of LLM-generated code"],
+  "explanationOnly": ["The year 2025", "The number 32"],
+  "selectedAnswer": "D",
+  "selectedReason": "A comprehension study normally gives all participants the same prepared code, so the students did not generate it.",
+  "confidence": 0.75,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The researchers prepared the code, and the students did not prompt for it.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A sentence that says who generated the code" },
+    { "text": "Comprehension studies usually use the same material for each participant.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The students generated the code with an LLM during their course and were then tested on it.", "answer": "C", "removedByText": false, "resolvedBy": "A sentence that says who generated the code" },
+    { "reading": "The question asks for the type of task that the code solved.", "answer": "A", "removedByText": false, "resolvedBy": "A question that asks who generated the code" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Course studies often use exam-style tasks, and an LLM can write the solutions.", "assumptions": ["The tasks came from an exam"], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup mentions a course level but no exam.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Introductory tasks look like textbook examples.", "assumptions": ["The code came from a book"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that an LLM generated the code.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Students now write code with AI, so a study of their understanding can test each one on their own output.", "assumptions": ["The students wrote the prompts"], "contradictsScenario": false, "standing": "edge-case", "reason": "It fits the text, but it needs a design with different code for each student, which the setup does not suggest.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The study shows prepared LLM code to each student and measures what they understand.", "assumptions": ["The researchers generated the code"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the usual design for a controlled measure of comprehension.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["that finding", "Code others generated", "CS1"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says \"LLM-generated code\" but not who prompted for it. \"Own AI-assisted code\" and \"Code others generated\" both fit those words, so the player guesses the study design.",
+      "recommendation": "Say how the students got the code, and ask what the result does not show."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"that finding\" has no referent. The setup says that the study measured something, but it states no result.",
+      "recommendation": "State the result in the setup, or ask about the study."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The question asks for a detail of the method of one study. If the setup supplies that detail, the answer is in the text, and nothing is left to decide.",
+      "recommendation": "Ask for a conclusion that a team can or cannot draw from the study."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"CS1\" is a term of university teaching that many software people do not know.",
+      "recommendation": "Write \"first programming course\"."
+    }
+  ],
+  "verdict": "replace"
+}

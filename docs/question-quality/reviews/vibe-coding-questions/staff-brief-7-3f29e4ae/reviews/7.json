@@ -1,0 +1,45 @@
+{
+  "questionKey": "lPb59GZwruYc",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Sales staff approved flawed AI analyses. One typical flaw was a missing region in a plain summary. Which proposed reason for the approvals does that flaw make less believable?",
+  "inferredObjective": "The player can use a piece of evidence to reject an explanation: a flaw that is visible without code shows that a lack of programming skill is not the cause.",
+  "givenInformation": [
+    "The tool writes analyses with code and a plain summary",
+    "The sales staff who approve them cannot program",
+    "A warning says that the tool often errs",
+    "The staff approved most analyses with serious flaws",
+    "In a typical case they requested five regions and the summary listed four"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "A person sees that one of five regions is absent from a plain summary without any knowledge of code. So the lack of programming knowledge does not explain that approval.",
+  "confidence": 0.87,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The staff approved the analysis with the four regions.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "\"Know how to check\" means the habit or method to compare a result with the request, not the plain ability to count regions.", "kind": "missing", "changesAnswer": true, "resolvedBy": "Words in answer B that say which knowledge the staff lack." }
+  ],
+  "otherReadings": [
+    { "reading": "To check the summary needs only a comparison of five names with four, which anyone can do. So the case also speaks against the claim that the staff do not know how to check.", "answer": "B", "removedByText": false, "resolvedBy": "Answer B must name a lack that fits the case, for example that nobody told the staff what to compare." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The flaw is in the plain summary, so programming knowledge plays no part in seeing it.", "assumptions": ["The staff can read the summary"], "contradictsScenario": false, "standing": "defensible", "reason": "The case removes exactly the ability that this explanation names as the missing one.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The needed check is a count of regions against their own request. Everyone knows how to do that, so missing check skills do not explain the approval.", "assumptions": ["A simple comparison needs no taught method"], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds if \"how to check\" covers a trivial comparison. If it means that the staff do not know that they must compare the result with the request, the case agrees with this explanation.", "resolvedBy": "Words in answer B that say which knowledge the staff lack." },
+    { "answer": "C", "argument": "The staff received a warning and a visible error, so it is hard to believe that they still trusted the tool.", "assumptions": ["A visible error destroys trust at once"], "contradictsScenario": false, "standing": "wrong", "reason": "Too much trust explains well why they did not notice or act on an easy flaw. The case supports it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The missing region is in the summary itself, which is the part that the staff look at.", "assumptions": ["A look at the result includes a count of regions"], "contradictsScenario": false, "standing": "wrong", "reason": "A quick look that skips the details misses one absent region easily, so the case fits this explanation.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["speak against"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "one-defensible-answer",
+      "severity": "major",
+      "explanation": "\"The staff do not know how to check an analysis\" has two readings. If the check is a comparison of five requested regions with four listed ones, everyone knows how to do it, and the case speaks against B as it does against A. B is safe only if it means that the staff do not know what they must compare. The player must guess that meaning.",
+      "recommendation": "Make B name a lack that the case agrees with, for example that nobody told the staff to compare the result with their request."
+    }
+  ],
+  "verdict": "reword"
+}

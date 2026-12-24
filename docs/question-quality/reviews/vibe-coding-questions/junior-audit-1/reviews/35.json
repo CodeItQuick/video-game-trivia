@@ -1,0 +1,87 @@
+{
+  "questionKey": "mRPFo8S80Yfb",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Models rebuilt web pages from pictures of them. When researchers compared the rebuilt page with the source page, which defect was the most common?",
+  "inferredObjective": "The player knows that layout is the weak point when a model converts a screenshot to code.",
+  "givenInformation": [
+    "The models received screenshots of web pages and produced code.",
+    "The researchers compared each generated page with the original."
+  ],
+  "explanationOnly": [
+    "The year 2024.",
+    "The model name GPT-4o."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The input is an image and the check is a comparison with the original, so the defects are visual. Only misplaced elements are a visual defect.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The comparison looked at the appearance of the pages.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Generated code can fail to run, and then the page shows an error.",
+      "assumptions": ["The generated code includes a server."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A screenshot leads to frontend code only, so no generated server exists that can fail.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Generated markup is often heavy, and heavy pages load slowly.",
+      "assumptions": ["The researchers measured load time."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup describes a comparison with an original page, not a performance test, and one static page loads quickly.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The model must infer position and spacing from pixels, which is hard, and the comparison shows each shift.",
+      "assumptions": ["The comparison is visual."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only listed defect that a comparison of the two pages shows directly.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A picture does not contain the link targets, so the model must invent them.",
+      "assumptions": ["The researchers followed the links."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The targets are truly unknown to the model, but it counts as a defect only if the study tested navigation. The setup suggests a visual comparison.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most often",
+      "decidedBy": "The frequency of each defect in the comparison with the original pages.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The task is 'screenshots of web pages into code', so 'Server errors' and 'Slow loading' are not defects of the result that a comparison finds. Only 'Broken links' has some appeal, which leaves one credible wrong answer.",
+      "recommendation": "Replace answers A and B with visual defects that are less frequent, for example wrong text or wrong colors, after a check of the study data."
+    }
+  ],
+  "verdict": "reword"
+}

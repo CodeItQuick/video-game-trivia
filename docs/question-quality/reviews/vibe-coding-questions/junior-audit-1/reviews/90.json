@@ -1,0 +1,35 @@
+{
+  "questionKey": "Rta8Tw7owNEw",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Public repositories hold thousands of saved AI chat sessions. Roughly how many different developers produced them?",
+  "inferredObjective": "The player remembers or estimates the number of developers in one dataset.",
+  "givenInformation": ["Developers committed thousands of chat sessions.", "The sessions came from Cursor and GitHub Copilot.", "The repositories are public.", "The period is 2025 and 2026."],
+  "explanationOnly": ["The product names", "The years"],
+  "selectedAnswer": "B",
+  "selectedReason": "Thousands of sessions cannot come from 90,000 people who each committed at least one. About 900 people with around ten sessions each is a natural spread.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The number of sessions per developer is around ten and not around one hundred.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The exact number of sessions and the average number per developer." },
+    { "text": "\"Those sessions\" means the set that one study collected, not all such sessions on public hosts.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement that a study collected the sessions, with the size of its sample." }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks about all chat sessions in public repositories, and not about the sample of one study.", "answer": "C", "removedByText": false, "resolvedBy": "A statement that the sessions are the sample of one study." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Few people commit chat logs, and a small group of heavy users can produce thousands of sessions.", "assumptions": ["Each developer committed some tens of sessions or more"], "contradictsScenario": false, "standing": "edge-case", "reason": "The count is possible, but it needs a very active small group that the text does not mention.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Around ten sessions for each person gives thousands in total.", "assumptions": ["Use per person was moderate"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits \"thousands\" with an ordinary number of sessions per developer.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Both products have a very large user base.", "assumptions": ["Many users commit their chats"], "contradictsScenario": true, "standing": "wrong", "reason": "It gives more developers than sessions, because the setup says \"thousands\" of sessions.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One small team can log every chat for two years.", "assumptions": ["Each person committed hundreds of sessions"], "contradictsScenario": false, "standing": "wrong", "reason": "Nine people do not fit a collection across public repositories and two products.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["wrote those sessions"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "question", "category": "sufficient-information", "severity": "blocker", "explanation": "\"Thousands\" of sessions fits both \"About 90\" and \"About 900\" developers. A player who knows these tools well has no fact that separates the two.", "recommendation": "Do not ask for the head count. If it stays, give the average number of sessions per developer." },
+    { "part": "setup", "category": "sufficient-information", "severity": "major", "explanation": "The setup does not say that one study collected the sessions. \"Those sessions\" can then mean every public session, which has a much larger number of authors.", "recommendation": "Say that a study collected the sessions." },
+    { "part": "question", "category": "practical-relevance", "severity": "minor", "explanation": "The size of the group behind a dataset is a fact to recall, and it changes no decision about how to work with an assistant.", "recommendation": "Ask about something that the sessions show, such as how developers give instructions or correct the assistant." }
+  ],
+  "verdict": "replace"
+}

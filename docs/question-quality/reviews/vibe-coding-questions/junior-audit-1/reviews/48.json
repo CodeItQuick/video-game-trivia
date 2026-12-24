@@ -1,0 +1,51 @@
+{
+  "questionKey": "vcxTvinE4XSH",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Women at a hackathon used generative AI less than men for three technical activities. For which activity was the difference almost absent, or in the other direction?",
+  "inferredObjective": "The player knows that the difference in AI use between women and men depends on the task, and that it is small for ideas.",
+  "givenInformation": [
+    "Women used generative AI less than men for coding.",
+    "The same was true for prototyping.",
+    "The same was true for API integration."
+  ],
+  "explanationOnly": [
+    "The year and the size of the hackathon."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The setup lists code, prototypes and API integration as uses with a gap. Idea brainstorming is the only answer that is not in that list.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The three uses in the setup are the ones with a clear gap.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Brainstorming needs no technical confidence, and the setup does not list it among the uses with a gap.", "assumptions": ["The list in the setup holds the uses with a clear gap."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only use for which the setup does not already report less use by women.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Code is the most common use of AI at a hackathon, so everyone can be near the same level.", "assumptions": ["The gap for code is the smallest of the reported gaps."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup names coding as a use with a gap.", "resolvedBy": "" },
+    { "answer": "C", "argument": "API integration is a narrow task that few people do, so the difference can be small.", "assumptions": ["Few participants of each gender did this task."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup names API integration as a use with a gap.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Every team must show a prototype, so all members can use AI for it.", "assumptions": ["Prototype work was shared equally."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup names prototyping as a use with a gap.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "smallest", "decidedBy": "The difference between the shares of women and men who used AI for the task.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["smallest or reversed"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup names \"coding, prototyping and API integration\" as the uses with a gap, and the three wrong answers are the same three uses. A player removes all of them by a match of words.",
+      "recommendation": "Use wrong answers that the setup does not list, such as debugging or test data, or say in the setup only that the gap differed by task."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Smallest or reversed\" joins two different results. The player reads it again to learn if women used AI less, equally or more.",
+      "recommendation": "State one result, for example \"For which use did women match or exceed men?\"."
+    }
+  ],
+  "verdict": "reword"
+}

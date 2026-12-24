@@ -1,0 +1,91 @@
+{
+  "questionKey": "2L2tc41FmRzj",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An app works on the laptop where an agent built it. Which one extra item gives colleagues the best chance to get it to start on their machines?",
+  "inferredObjective": "The player knows that an app depends on installed packages and settings of the machine, and that these must be written down before the app runs elsewhere.",
+  "givenInformation": [
+    "A coding agent built a complete app on your laptop.",
+    "The app runs well on that laptop.",
+    "Five colleagues want to start it on their own laptops.",
+    "You can ask for one addition before you share the app."
+  ],
+  "explanationOnly": ["The number of colleagues"],
+  "selectedAnswer": "D",
+  "selectedReason": "The usual difference between a laptop where an app runs and one where it does not is a missing package or setting. A list of them lets each colleague reproduce the environment.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The app needs packages or settings that the laptops of the colleagues do not have.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The colleagues receive the source files in the normal way when you share the app.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The colleagues do not have the code yet, so the addition must deliver it.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the addition comes before you share the app, so the sharing itself is a separate step."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Tests show each colleague quickly whether the app works on their machine.",
+      "assumptions": ["The tests can run on the new laptop."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Tests need the same packages as the app, and a failed test does not install one.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "One archive makes sure that no source file is lost in the transfer.",
+      "assumptions": ["Missing source files are the main obstacle."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Complete source files still fail to start without the packages and the settings, which an archive of source files does not contain.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A clear message at the failed step tells a colleague what is absent, and that person can then correct it.",
+      "assumptions": ["The app gets far enough to print its own message."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Messages explain a failure after it happens, one at a time. A missing runtime or package often stops the app before its own messages exist.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Colleagues install everything on the list before the first start, so the most frequent cause of failure is gone.",
+      "assumptions": ["The list is complete and gives versions where they matter."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It acts on the real difference between the laptops before the first start.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "most improves",
+      "decidedBy": "The chance that the app starts on the laptops of the colleagues.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,35 @@
+{
+  "questionKey": "RR/VQIZazrWh",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "You inherit an order app from an AI app builder and must make it ready for 200 users. Before you see the code, which part do you expect to keep and which to rework?",
+  "inferredObjective": "The player knows that AI app builders give usable screens and a weak server side, where access rules, data integrity and load need engineering.",
+  "givenInformation": ["The app came from an AI app builder", "Staff and managers share the orders", "The target is 200 users", "The plan comes before a look at the code"],
+  "explanationOnly": ["That a customer made the app"],
+  "selectedAnswer": "B",
+  "selectedReason": "Builders optimize what the maker sees, so screens are usually close to final. Shared data with two roles needs permissions, validation and concurrent updates on the server, which such apps often lack.",
+  "confidence": 0.86,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "AI app builders give stronger screens than server logic.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The customer approves the look and flow of the screens.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks how to divide the plan's effort between existing features and new features.", "answer": "A", "removedByText": false, "resolvedBy": "Say that the plan names what the team keeps and what it rebuilds" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Generated apps seldom come with useful tests, and a safe takeover needs them.", "assumptions": ["The server code is sound"], "contradictsScenario": false, "standing": "wrong", "reason": "Tests are needed, but they expose the missing access rules and do not supply them. The server rework is larger.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The visible part got the maker's attention, and the invisible part holds roles, data and load.", "assumptions": ["The usual profile of builder output applies"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the usual weakness of such apps and the shared orders of two roles.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Builders can leave sample data in the screens and unfinished calls to the server.", "assumptions": ["A sound server exists and only the connection is weak"], "contradictsScenario": false, "standing": "edge-case", "reason": "Staff and managers already share orders, so the connection works to some degree. The setup does not suggest a complete server with a broken link.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A managed database behind the builder can scale well, while generated screens are hard to maintain.", "assumptions": ["The server rules are correct"], "contradictsScenario": false, "standing": "wrong", "reason": "A managed database does not give correct permissions, and screens are the strength of these tools.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most work", "decidedBy": "The effort to prepare the app for 200 users", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["split between old and new work", "Both parts"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "question", "category": "comprehension", "severity": "major", "explanation": "'Which split between old and new work' is not clear on the first read. It can mean old and new features, and only the answers show that it means parts to keep and parts to rework. 'Both parts' in A and C also has no earlier mention to refer to.", "recommendation": "Ask which part the first plan keeps and which part needs the most work, and name the screens and the server part in the setup." }
+  ],
+  "verdict": "reword"
+}

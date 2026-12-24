@@ -1,0 +1,9 @@
+{
+  "questionKey": "x5HBbhr5/1b6",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective reads a result from LLM-only work for a team that can also edit code. The reviewer names the same gap: the study left out the repair by hand, so the rule needs a test against it. The type fits, because the player picks the comparison that decides.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The blind review marks the question as answerable without knowledge. The setup says that the developers \"also edit code themselves\", and only one answer contains \"corrections by the developers\", so a match of words gives the key.", "suggestedFix": "Mention a correction by hand in one wrong comparison too, so that the player must reason about which two groups the rule compares." }
+  ]
+}

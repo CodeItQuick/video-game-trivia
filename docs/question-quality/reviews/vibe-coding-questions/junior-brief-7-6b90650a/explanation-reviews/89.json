@@ -1,0 +1,15 @@
+{
+  "explanationKey": "OcGTkNVp0/oS",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"They rarely analyze or edit the code\" makes a \"no\" most likely for the question about the study of the code.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "\"The run, for the check by the AI and for the unmodified code\" covers the three other questions that the player sees, without a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the usual behavior of people who build from prompts, and the setup says that the colleague works like most of them.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expected a \"no\" about the check by the AI reads that people often \"give the checks back to the AI\", while they rarely analyze the code. The contrast of often and rarely settles the choice.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The behavior is attributed to three sources, and the step to the colleague is marked with \"So a \\\"yes\\\" is more likely\". It leaves out that quality assurance is often skipped, but it claims only a relative likelihood, which the evidence supports.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the 101 practitioner sources, the students on Replit, the hackathon and the year 2025, and it adds that \"one colleague can differ\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Ask the question, and plan a review of the code if the answer is \\\"no\\\"\" is an action before a release.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The link to typical builders is already in the setup: \"works like most people who build apps in this way\". The habits of those people are a finding.", "suggestedFix": "" }
+  ]
+}

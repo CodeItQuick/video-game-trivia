@@ -1,0 +1,108 @@
+{
+  "questionKey": "HT67utfghCmY",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Some studies found that vibe coders without technical skill got stuck when they had to deploy and maintain their software. In which type of development tool did those people work?",
+  "inferredObjective": "The player recalls the scope of particular studies. A possible deeper aim is to know the limit of the evidence.",
+  "givenInformation": [
+    "The evidence is surveys and interviews from 2025 and 2026.",
+    "The participants were non-technical vibe coders.",
+    "They stalled at deployment and maintenance."
+  ],
+  "explanationOnly": [
+    "The years of the studies",
+    "The point where the participants stalled"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Non-technical builders mostly use hosted, browser-based builders, and the other answers are unlikely tools for this group.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The surveys and interviews covered users of hosted coding tools.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A sentence that names the tools that the participants used."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Deployment was the obstacle because the code lived on the builder's own machine, so the studies covered local tools.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "The tools that the participants used."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "People without technical skill start in a browser tool that needs no installation.",
+      "assumptions": ["The studies recruited users of such tools."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the usual setting for this group, although the setup does not confirm it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A person with only a local editor has no hosting, so that person stalls exactly at deployment.",
+      "assumptions": ["The studies excluded every hosted tool."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a study that excluded the most common tools of non-technical builders.",
+      "resolvedBy": "The tools that the participants used."
+    },
+    {
+      "answer": "C",
+      "argument": "Office workers without technical skill do write macros.",
+      "assumptions": ["Macro authors count as vibe coders."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A macro lives in its document, so deployment is not the typical obstacle.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Mainframe work has strict deployment steps that stop a newcomer.",
+      "assumptions": ["Non-technical people vibe code on a mainframe."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Non-technical builders do not work at a mainframe terminal.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["development setting", "that evidence cover"],
+  "answerShownByForm": "A",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says 'Surveys and interviews from 2025 and 2026' and names no study and no tool. The player must guess which tools the participants used.",
+      "recommendation": "State the tools that the participants used, and ask what the evidence does not show for other tools."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Spreadsheet macros' and 'Mainframe terminals' have no link to vibe coding. Only 'Local IDEs only' can attract a person with some knowledge.",
+      "recommendation": "Use tools that vibe coders do use, such as terminal agents and editor assistants."
+    },
+    {
+      "part": "answer B",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "'Local IDEs only' is the one answer with the word 'only', which marks the one plausible wrong answer as too narrow.",
+      "recommendation": "Delete 'only'."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "'Which development setting does that evidence cover?' asks for the sample of unnamed studies. No decision follows from the answer.",
+      "recommendation": "Ask about a decision, such as what a non-technical builder must arrange before launch."
+    }
+  ],
+  "verdict": "replace"
+}

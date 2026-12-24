@@ -1,0 +1,7 @@
+{
+  "questionKey": "MSNJRjzkNHuY",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The rhythm of work with a coding agent, in the words of the reviewer, is the long idle period between turns in the written objective. Both use it to judge the 20-second lifetime. The question \"Which effect of the 20-second limit do you expect\" asks for a result, so prediction fits. The setup does not say how long the gaps are, so the player must know it, and the decision on a cache lifetime depends on it.",
+  "flags": []
+}

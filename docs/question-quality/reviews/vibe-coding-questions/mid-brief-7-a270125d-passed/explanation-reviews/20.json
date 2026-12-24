@@ -1,0 +1,15 @@
+{
+  "explanationKey": "NJX/MdS8TZOk",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"When the new evaluator marks the same apps, only the evaluator differs\" supports the check that uses the new evaluator on the apps of last month.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It covers the replaced evaluator, the improved prompts, the marks by people and the second run on this month's apps, which the player sees. The range of 31.8 to 93.6 percent is attributed to benchmarks and not to the team.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the problem, \"Two things changed at one time\", and shows how the check holds the apps constant so that the remaining difference comes from the evaluator.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Human marks on the present apps are the most attractive wrong check, because people look like the reference. The text answers that marks by people for one month \"show how correct one evaluator is, and not how the two evaluators differ\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The reasoning about the check stands without a study. The finding comes last, with its source \"In two 2026 benchmarks\", and it supports only the statement that evaluators can disagree widely.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"two 2026 benchmarks of generated web apps\" gives the number, the year and the kind of system. The use of frontier models does not change the choice of the check.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to run a new evaluator on apps that the old one already marked before they credit a better score to the prompts, and learns why: \"evaluators can disagree widely\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That the old evaluator marked last month's apps follows from the setup, which says that the evaluator was replaced this month and that the share was 70 percent before. The unchanged test steps are also in the setup.", "suggestedFix": "" }
+  ]
+}

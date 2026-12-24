@@ -1,0 +1,13 @@
+{
+  "questionKey": "Dcpfedo/IgNQ",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives go from a confirmed but missing booking to a fault in the page, before any server or database. The reviewer adds the browser tools as the evidence, which is a narrower statement of the same diagnosis. The answers are causes, so diagnosis fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup says that the click \"sent no request to a server\", and the key says that the page confirms \"without a step that saves\". The words \"database\" and \"server\" in two wrong answers then conflict with the setup, so a player can match the text and eliminate them.",
+      "suggestedFix": "Replace the wrong answers about the server and the database with causes that also fit a click that sends no request, so that the text alone does not eliminate them."
+    }
+  ]
+}

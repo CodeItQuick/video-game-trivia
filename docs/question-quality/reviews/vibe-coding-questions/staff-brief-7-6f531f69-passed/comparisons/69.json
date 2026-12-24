@@ -1,0 +1,18 @@
+{
+  "questionKey": "CCOceN+2buS9",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives turn two correlations and their separate shares into a choice of predictors and weights. The setup shows the numbers and the player says what they support, so evidence interpretation fits. No number must be recalled.",
+  "flags": [
+    {
+      "kind": "reading",
+      "explanation": "The setup already translates the statistics: \"Each score also explains some differences in the results that the other score does not explain\" means use both, and \"about twice as large for computer science\" means more weight on it. The marked answer repeats these two sentences as a plan.",
+      "suggestedFix": "Show the separate shares as two numbers without the sentence that interprets them, so that the player must decide what they mean for the forecast."
+    },
+    {
+      "kind": "no-knowledge",
+      "explanation": "With the two plain sentences about the separate parts, a player who does not know what a correlation is can still choose \"Use both scores, with more weight on computer science\". The written required knowledge is not used.",
+      "suggestedFix": "Remove the plain-language reading of the shares, so that the answer depends on what a correlation tells about a forecast."
+    }
+  ]
+}

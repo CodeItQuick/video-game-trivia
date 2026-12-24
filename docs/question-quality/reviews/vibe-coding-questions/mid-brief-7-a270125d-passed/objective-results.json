@@ -1,0 +1,46 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 6,
+      "questionKey": "CazDfiTiGhIm",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to tell a bounded cache, which levels off, from memory growth that continues. The question tests this, because only the growth rate on day two conflicts with a full cache. The type conceptual-understanding fits: the player applies how a cache with a limit behaves and finds where that explanation stops.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says that the cache \"has a small size limit\" and the colleague calls it \"the cache that fills\". A person who knows only that a small container fills and stops can pick \"The memory grows as fast on day two as on day one\".",
+          "suggestedFix": "Make the limit less direct in the setup, for example with a configured maximum number of replies in place of \"a small size limit\", so that the player must conclude that the cache levels off."
+        }
+      ]
+    },
+    {
+      "position": 11,
+      "questionKey": "xCGiWcKGjNdY",
+      "sameConcept": true,
+      "reason": "Both objectives ask what correct handwritten code proves about a case that the same student left out of a prompt. The reviewer states the conclusion, that knowledge was present, and the author states the task of interpretation. The type evidence-interpretation fits, because the setup shows the two results and the player says which explanation they exclude.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says that the handwritten functions \"All pass the tests\" and that the AI versions fail \"the same tests, because an empty list crashes them\". General logic then excludes \"The students did not know that this case can occur\", without knowledge of averages or of tests.",
+          "suggestedFix": "Remove the stated cause \"because an empty list crashes them\" and show the failed test input instead, so that the player must connect the empty list to the rule that the handwritten code needs."
+        }
+      ]
+    },
+    {
+      "position": 20,
+      "questionKey": "xXwMRbSo8lfv",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to separate the effect of a new evaluator from the effect of changed apps, with a check that changes only the evaluator. The question asks for exactly that check. The answers are actions that a team can take, so practical-application fits. Evidence-interpretation also fits, because two changes occur at one time, but the written type is one of the two.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup names both changes, \"you replaced the evaluator with a new one, and your team also improved its prompts\", and the question names the one to isolate. The general rule to change one thing at a time then gives \"The new evaluator marks the apps of last month\", without experience of evaluators.",
+          "suggestedFix": "Do not name the evaluator as the suspect in the question. Ask which check shows if the apps really improved, so that the player must first see that the new evaluator can cause a part of the rise."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "f8uhMqKWrEd5",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "\"Students in a first programming course\" who use an AI assistant.",
+      "inEvidence": "\"15 CS1 students with ChatGPT\" and a think-aloud study of students with Replit.",
+      "standing": "match",
+      "explanation": "CS1 is a first course in programming, so the group is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The students do exercises with the assistant and hand in the programs.",
+      "inEvidence": "Novices give the assistant the whole task and take the solution that it returns.",
+      "standing": "match",
+      "explanation": "Course exercises with an available assistant are the situation in which the behavior was seen.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A feature must work for students who do not check their programs.",
+      "inEvidence": "Novices \"rarely verify the solution\".",
+      "standing": "match",
+      "explanation": "The studies did not test course features. The answer needs only the measured behavior: a check that waits for an action of the student does not reach a student who rarely checks, and a run at the hand-in does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Beginners skip the check, so the check must start without them.",
+      "inEvidence": "Verification by novices is rare.",
+      "standing": "match",
+      "explanation": "The design choice follows the direction of the finding, away from voluntary checks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The feature must reach students who work \"as beginners with an AI assistant often do\".",
+      "inEvidence": "Small student studies, with about a third of cases that pasted the full task.",
+      "standing": "match",
+      "explanation": "The setup makes the behavior a requirement for the feature and gives no rate, so the small samples do not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Beginners \"often\" work in this way, and \"some\" hand in wrong programs.",
+      "inEvidence": "\"often hand it the whole task and rarely verify\", with a moderate grade.",
+      "standing": "match",
+      "explanation": "\"Often\" and \"some\" have the strength of the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"15 CS1 students with ChatGPT in 2024, about a third of cases pasting the full task, and a 2025 Replit think-aloud study of students\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A test run at the hand-in finds wrong programs.",
+      "inEvidence": "Observed behavior of novices.",
+      "severity": "none",
+      "explanation": "To find a wrong result is what a test run does. The question does not say that the assistant causes the wrong programs or that the feature improves learning.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The feature serves the students as a group.",
+      "inEvidence": "Behavior that was frequent in a group of students.",
+      "severity": "none",
+      "explanation": "The question does not say that a given student skips the check.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"as beginners with an AI assistant often do\"",
+      "inEvidence": "\"often\" and \"rarely\"",
+      "severity": "none",
+      "explanation": "The setup keeps the frequency word of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player selects a feature and does not explain a wrong program.",
+      "inEvidence": "Studies of students, with no comparison of systems on tasks.",
+      "severity": "none",
+      "explanation": "There is no benchmark difference that the question could use for one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students in a first programming course.",
+      "inEvidence": "Students with ChatGPT and Replit.",
+      "severity": "none",
+      "explanation": "The question stays with beginners in a course and says nothing about professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

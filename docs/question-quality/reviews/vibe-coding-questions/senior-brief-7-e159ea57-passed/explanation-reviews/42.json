@@ -1,0 +1,15 @@
+{
+  "explanationKey": "Ey8HCEF5Od2m",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'the number alone points to no special fault' agrees with a share that needs no special cause.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "'35 repeated requests in 100 prompts' and the log are the displayed facts, and the three rejected causes are named by content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It supplies a comparison: some recorded builders reached nearly 40 percent, so 35 percent is 'within the range that other builders showed'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Unclear prompts are 'possible in any session, but the log does not show which of them is present', so the player sees that the count cannot support blame of the colleague.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The first two sentences report the study with its numbers. The reading of the 35 requests follows after 'So', and the advice on courses and tools is not credited to the study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the seven live-streamed sessions and the 254 prompts, and adds that 'The study was small, and not each participant repeated this much'.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "'Look at the repeated requests before you send the colleague to a course or replace the tool' is a usable step.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The counts are in the setup, which also says that no other facts are known. The explanation invents none about the session.", "suggestedFix": "" }
+  ]
+}

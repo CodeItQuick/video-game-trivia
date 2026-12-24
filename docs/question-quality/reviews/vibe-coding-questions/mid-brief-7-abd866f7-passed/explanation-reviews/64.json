@@ -1,0 +1,15 @@
+{
+  "explanationKey": "uSf91kTfCaDS",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"expect faults on most of the ten websites, and expect them to be alike\" states the marked result.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the ten websites, the newest developers, the largest websites and the different prompts. All of them are displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "Two measured results carry the prediction: 84 percent of sites with violations gives \"most\", and \"consistent structural failures\" gives \"similar\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"Different prompts from different people also did not give each site its own set of faults\" answers the player who expected separate prompts to cause unrelated faults.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The two results are dated and sized, and they stay inside the claim. The forecast for the agency starts with \"So expect\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"The studies used other models and other sites, so the share at this agency can differ\" gives the limit that affects the forecast.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to expect shared faults, and that a check of only some sites \"misses this pattern\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The professional developers, their own prompts and the common check come from the setup.", "suggestedFix": "" }
+  ]
+}

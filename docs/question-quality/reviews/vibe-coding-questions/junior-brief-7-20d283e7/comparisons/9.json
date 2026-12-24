@@ -1,0 +1,13 @@
+{
+  "questionKey": "/tKBOBawkzYv",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives limit what a success with a small app proves about a large system. The question asks which fact of the report sets that limit.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "\"The app did one small job\" is the only answer that speaks about size, and the manager moves from an app that \"counts medical supplies\" to a \"new patient record system\". The facts \"worked in health care\" and \"had little coding experience\" make the builder similar to a nurse, so they support the manager. General reasoning about small and large gives the key.",
+      "suggestedFix": "Replace the word \"small\" in the key with a neutral fact about the scope of the app, such as its eight requirements, and give at least one wrong answer that also appears to weaken the conclusion."
+    }
+  ]
+}

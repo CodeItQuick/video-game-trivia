@@ -1,0 +1,100 @@
+{
+  "questionKey": "jGjToK9ha1Oq",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A shop owner who cannot program.",
+      "inEvidence": "Non-technical users, from a survey, interviews, a hackathon and a health educator's account.",
+      "standing": "match",
+      "explanation": "The owner is one example of a non-technical user.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The app runs only on a laptop, and customers will use it for two years.",
+      "inEvidence": "A prototype by vibe coding, then \"deployment and long-term maintenance\".",
+      "standing": "match",
+      "explanation": "The app is at the point that the claim describes: built, but not yet deployed, with a long period of use ahead.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The developer puts the app online and plans its upkeep.",
+      "inEvidence": "Deployment and maintenance \"stay dependent on technical expertise\".",
+      "standing": "match",
+      "explanation": "\"Put the app online\" is deployment and \"plan its upkeep\" is the start of long-term maintenance. Both parts of the answer have direct support.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The owner does screens and features. The expert does the rest.",
+      "inEvidence": "Non-technical users can build, but need expertise for deployment and upkeep.",
+      "standing": "match",
+      "explanation": "The split of work between the owner and the developer follows the split in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The owner keeps on with screens and features for an app that customers will use.",
+      "inEvidence": "What non-technical users build are \"throw-away prototypes\", in cloud environments of 2025 to 2026.",
+      "standing": "match",
+      "explanation": "The question does not call the app a throw-away prototype. This does not mislead, because the setup gives the skill of the owner as a fact and the answer sends the long-term work to an expert.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which work do you give to the developer?\"",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question asks for the best use of ten days among four tasks. It does not say that the owner can never deploy the app.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2026 survey of 85 users with 39 interviews, a 2025 hackathon, and a 2026 first-person account\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The answer assigns a task to a person.",
+      "inEvidence": "Users depend on expertise for deployment and upkeep.",
+      "severity": "none",
+      "explanation": "No effect is predicted, such as a longer life of the app after the ten days.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "This owner needs help with deployment and upkeep.",
+      "inEvidence": "A pattern among non-technical users.",
+      "severity": "none",
+      "explanation": "The setup shows where the owner works without help and that the app never left the laptop. The choice is the sensible one for this case and not a certain statement about the owner.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No statement on how often owners fail at deployment.",
+      "inEvidence": "Deployment and maintenance \"stay dependent\" on expertise.",
+      "severity": "none",
+      "explanation": "The claim's own wording is as firm as the answer or firmer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Nothing failed in the scenario.",
+      "inEvidence": "No benchmark.",
+      "severity": "none",
+      "explanation": "The question plans work and does not explain a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One small booking app with an unnamed AI tool.",
+      "inEvidence": "Several groups of users in cloud development environments.",
+      "severity": "none",
+      "explanation": "The case is a small app by a non-technical person, which is inside the studied group. No enterprise product or professional builder is involved.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "questionKey": "6AQTOtPOdQPQ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In a collection of coding agent sessions from open-source work, in what percentage of cases was almost all of the committed code written by the agent?",
+  "inferredObjective": "The player recalls one statistic about how much committed code agents write. No skill is visible behind it.",
+  "givenInformation": ["The dataset is from 2026", "It holds open-source coding agent sessions", "It recorded the agent's part of the committed code"],
+  "explanationOnly": ["The year of the dataset"],
+  "selectedAnswer": "A",
+  "selectedReason": "People use agents in mixed ways. Full delegation is common by 2026, but many sessions also have human edits or no large agent contribution, so a middle value seems the most likely.",
+  "confidence": 0.66,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The percentage counts sessions, not commits or repositories.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The unit of the percentage, stated in the question" },
+    { "text": "The people in the dataset mix their own edits with agent code and do not delegate everything.", "kind": "missing", "changesAnswer": true, "resolvedBy": "Who contributed the sessions and how they used the agent" },
+    { "text": "'Nearly all' means a share close to 100 percent of the lines.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The percentage counts only the sessions that ended in a commit, where agent code naturally dominates.", "answer": "C", "removedByText": false, "resolvedBy": "The set of sessions that the percentage uses as its base" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Usage is split: some people delegate all of the code and others edit beside the agent, so a large minority is plausible.", "assumptions": ["The contributors work in mixed styles"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits a varied group of open-source users, and nothing in the setup rules it out.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Open-source maintainers review strictly and rewrite much of what an agent proposes.", "assumptions": ["Contributors rewrote nearly every agent change"], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs unusually heavy rewrites for sessions where a person chose to use an agent.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A person who opens a terminal agent in 2026 lets it write the files and commits the result, so nearly every session is agent code.", "assumptions": ["The dataset covers autonomous agents and the base is sessions with commits"], "contradictsScenario": false, "standing": "defensible", "reason": "The setup says only 'coding agent sessions', and full delegation is the normal use of such an agent for many people.", "resolvedBy": "The base of the percentage and the mix of working styles in the dataset" },
+    { "answer": "D", "argument": "Strict projects can forbid commits that are almost entirely generated.", "assumptions": ["The projects restrict generated code"], "contradictsScenario": true, "standing": "wrong", "reason": "The dataset consists of agent sessions whose code was committed, so such commits are not that rare.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["How often", "nearly all of it"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "'About 40 percent' and 'About 90 percent' are both reasonable for 'open-source coding agent sessions'. A player who uses agents daily and commits their output can honestly pick 90. Only knowledge of this one dataset separates the two.",
+      "recommendation": "Replace the question with one about what a team must do when an agent wrote nearly all of a commit. The statistic can go in the explanation."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'How often' has no unit. The percentage can count all sessions, only sessions with a commit, or commits, and the expected value rises from the first to the second.",
+      "recommendation": "State the base, for example 'In what share of sessions'."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The player recalls a number from one dataset, and no decision at work depends on 40 against 90 percent.",
+      "recommendation": "Ask for the consequence of agent-written commits, not for their frequency."
+    }
+  ],
+  "verdict": "replace"
+}

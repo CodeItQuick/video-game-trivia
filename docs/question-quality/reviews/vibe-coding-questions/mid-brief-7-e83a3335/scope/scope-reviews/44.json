@@ -1,0 +1,100 @@
+{
+  "questionKey": "jR6E5So1kz9Z",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An invoice app that an AI tool built from a prompt.",
+      "inEvidence": "Vibe-coded software on its way to production: two systems of one team, and product team interviews.",
+      "standing": "match",
+      "explanation": "The app is one example of vibe-coded software that goes into real use.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The app goes from one company to four companies that share one database.",
+      "inEvidence": "The step toward production, where constraints such as tenant isolation must be stated and audited.",
+      "standing": "match",
+      "explanation": "Several companies in one database is the situation in which tenant isolation matters, and the claim names that constraint.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Search results that mix companies because a separation rule is absent.",
+      "inEvidence": "\"constraints the generator leaves out, such as tenant isolation\".",
+      "standing": "match",
+      "explanation": "Mixed results are the visible form of the missing isolation that the claim describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The prompt does not state the rule, so the app does not separate the companies.",
+      "inEvidence": "The generator leaves the constraint out, and the effort moves to stating and auditing it.",
+      "standing": "match",
+      "explanation": "Both say that a constraint that nobody states is absent from the generated software.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One app with a functional gap in the search.",
+      "inEvidence": "Small samples, and access control as a vulnerability belongs to another area.",
+      "standing": "match",
+      "explanation": "The question asks about the missing requirement and not about an attack. The small sample does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What most likely causes\" the results.",
+      "inEvidence": "Moderate grade from an experience report and interviews.",
+      "standing": "match",
+      "explanation": "\"Most likely\" fits the grade, and the setup shows the full prompt, which contains no such rule.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2026 experience report from one full-stack team on two systems, and the 2025 product team interviews\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The absent rule is the most likely cause of the mixed results.",
+      "inEvidence": "Practitioners report that the generator leaves out constraints such as tenant isolation.",
+      "severity": "none",
+      "explanation": "The claim itself reports the omission, not a correlation, and the prompt in the setup shows the gap.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The most likely cause in one app.",
+      "inEvidence": "Experience with two systems and interviews.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely cause and does not claim certainty for the app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"most likely\"",
+      "inEvidence": "A tendency of generators to leave such constraints out.",
+      "severity": "none",
+      "explanation": "The question does not say that a generator always omits the separation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "A cause for one fault in one app.",
+      "inEvidence": "No benchmark or corpus difference is in the claim.",
+      "severity": "none",
+      "explanation": "The diagnosis uses the prompt and the symptoms in the setup, and it asks only for the most likely cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One AI tool and one business app.",
+      "inEvidence": "One team with two systems, and product teams.",
+      "severity": "none",
+      "explanation": "The question makes no statement about all tools or all products.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "sq6ohomJsALO",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both ask the player to turn the weakness in rules and endings into a check through play. The answers are lines to add to a request, so practical application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup says that the agent can \"play it\" and that you want \"a game that does what the specification says\". Only \"Play to each possible ending and repair each broken rule\" speaks of play and rules, so the goal selects it without knowledge of the usual weakness.",
+      "suggestedFix": "Remove the sentence \"You want a game that does what the specification says\" from the setup, so that the player must know which weakness is usual."
+    }
+  ]
+}

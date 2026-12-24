@@ -1,0 +1,97 @@
+{
+  "questionKey": "vI0sfkjwrrZ8",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Twelve shop owners without technical skill.",
+      "inEvidence": "Twelve novices.",
+      "standing": "match",
+      "explanation": "Owners \"who have no technical skill\" are novices, and the shop is a detail of the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An AI site generator where everyone completed the start wizard, with a change to the site as the next task.",
+      "inEvidence": "Novices in an AI full-site generator \"finish onboarding\", and then the work moves to customization.",
+      "standing": "match",
+      "explanation": "The wizard is the onboarding, and a button that moves into the menu is customization.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The task that shows where owners fail.",
+      "inEvidence": "Task completion fell to 67 and then 33 percent.",
+      "standing": "match",
+      "explanation": "Failure at a task is the reverse of the measured task completion.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Success in the wizard, and more failure in a change by hand.",
+      "inEvidence": "Novices \"fail more as the work moves to customization\".",
+      "standing": "match",
+      "explanation": "Both texts put the failures after the onboarding. Two wrong answers repeat the wizard, and one only reads the site.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A generator without a name.",
+      "inEvidence": "Wix ADI in 2025, with a second study in which non-technical users were blocked past prototyping.",
+      "standing": "match",
+      "explanation": "The player learns to test customization on the candidate tool itself, so a difference between tools appears in the test.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which extra task is most likely to show where the owners fail?\"",
+      "inEvidence": "Moderate grade from a small study with support from a second one.",
+      "standing": "match",
+      "explanation": "\"Most likely to show\" makes the choice a good bet and not a sure result.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"Twelve novices with Wix ADI and eye tracking in 2025, with a 2026 mixed-methods study\" measured completion, and no assigned comparison is named" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A customization task shows failures.",
+      "inEvidence": "Completion fell as the work moved to customization.",
+      "severity": "none",
+      "explanation": "The question says where failures appear and not what produces them.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A group of twelve owners in a trial.",
+      "inEvidence": "Completion rates of twelve novices.",
+      "severity": "none",
+      "explanation": "The question predicts nothing for one owner, and it uses \"most likely\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The task with the best chance to show failures.",
+      "inEvidence": "Completion of 67 and then 33 percent, so some novices succeeded.",
+      "severity": "none",
+      "explanation": "The question does not say that all owners fail at the task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The choice of a test task.",
+      "inEvidence": "A user study and not a benchmark of systems.",
+      "severity": "none",
+      "explanation": "The question looks for a future failure and does not explain a past one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One candidate generator, in a trial by the player.",
+      "inEvidence": "One generator, Wix ADI, with twelve novices.",
+      "severity": "none",
+      "explanation": "The finding only guides which task to test on this tool. The question does not state a result for all generators.",
+      "suggestedFix": ""
+    }
+  ]
+}

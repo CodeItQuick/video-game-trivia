@@ -1,0 +1,100 @@
+{
+  "questionKey": "CCOceN+2buS9",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "100 university students, and a forecast for \"similar students\"",
+      "inEvidence": "\"100 tertiary students\" in a preregistered 2026 study",
+      "standing": "match",
+      "explanation": "The sample is the same, and the word \"similar\" keeps the forecast inside that group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The students vibe code the same tasks, and the forecast is for \"similar tasks\"",
+      "inEvidence": "Correlations with vibe coding performance",
+      "standing": "match",
+      "explanation": "The activity is vibe coding in both, and the forecast does not move to another type of work.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The results of the vibe coding tasks",
+      "inEvidence": "\"vibe coding performance\"",
+      "standing": "match",
+      "explanation": "The forecast is about the same measure that the two scores were correlated with.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Both scores help, and computer science gets more weight",
+      "inEvidence": "r = .39 for CS achievement, r = .29 for writing, \"with CS adding about twice the unique variance\"",
+      "standing": "match",
+      "explanation": "The numbers and their order agree. The unique part of each score supports the use of both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The numbers come from one study of 100 students",
+      "inEvidence": "One preregistered study of 100 tertiary students gives the correlations",
+      "standing": "match",
+      "explanation": "The setup states the sample size, and the forecast does not leave the studied group. The CEFR study of the claim is not necessary for the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Which plan \"fits these numbers\"",
+      "inEvidence": "Grade moderate, with modest correlations",
+      "standing": "match",
+      "explanation": "The question asks for a fit to stated numbers. It does not promise an accurate forecast.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"correlated at r = .39\" in a study of 100 tertiary students, and \"a 2025 study that rewrote 164 HumanEval prompts at CEFR levels across several models\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The scores \"go together with\" the results and are used for a forecast",
+      "inEvidence": "Correlations and unique variance",
+      "severity": "none",
+      "explanation": "\"Go together\" and \"has a correlation\" are words of association. A forecast does not need a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A forecast for \"similar students\"",
+      "inEvidence": "Correlations across a group",
+      "severity": "none",
+      "explanation": "The question asks for the weights of two predictors. It states no certain result for one student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Each score explains \"some differences\" in the results",
+      "inEvidence": "Correlations of .39 and .29",
+      "severity": "none",
+      "explanation": "The word \"some\" shows that a large part of the differences stays open.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task is explained",
+      "inEvidence": "Predictors of performance across students",
+      "severity": "none",
+      "explanation": "The question looks forward to a forecast and does not look for the reason of one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"similar students in similar tasks\"",
+      "inEvidence": "Tertiary students in vibe coding tasks",
+      "severity": "none",
+      "explanation": "The question explicitly excludes a step to professionals or to other work.",
+      "suggestedFix": ""
+    }
+  ]
+}

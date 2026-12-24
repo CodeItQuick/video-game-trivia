@@ -1,0 +1,92 @@
+{
+  "questionKey": "FDCXZuGfUiyO",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Learners got a score for their skill at splitting problems into parts, and later they made software with ChatGPT. The question asks which later result the score was related to.",
+  "inferredObjective": "The player knows that the skill to break down a problem still matters when an AI writes the code.",
+  "givenInformation": [
+    "Learners took a computational thinking test.",
+    "The test measures how well a person breaks problems into parts.",
+    "They then built software with ChatGPT."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "A person who splits a problem well gives the AI smaller and clearer requests and finds the part that fails, so more of the builds succeed.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Work with ChatGPT still needs a person who divides the problem.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A learner who sees more parts in a problem describes more of them, so the prompts are longer.",
+      "assumptions": [
+        "The learner puts all the parts in one prompt."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A person who splits a problem well can also send many short prompts, so length does not follow from the score.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "ChatGPT does the hard thinking, so the difference between strong and weak learners disappears.",
+      "assumptions": [
+        "The tasks are small enough for the AI to solve without guidance."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It holds for tasks that one prompt solves. The setup says that the learners built software, which needs several steps.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The person decides what to ask, in which order, and what is wrong with the result. The test measures the skill behind those decisions.",
+      "assumptions": [
+        "The software had more than one part."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The measured skill is a direct part of the work, so a relation with the result is the expected outcome.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Learners with more computer practice have a higher score and also type faster.",
+      "assumptions": [
+        "Computer practice causes both results."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The test is about problem solving, and keyboard speed has no direct relation to it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Typing speed\" has no relation to a test of \"breaking problems into parts\", and \"Prompt length\" is a side detail that few informed players pick. Only \"Nothing useful\" is a real alternative.",
+      "recommendation": "Replace A and D with results that a player can believe, such as trust in the output of the AI, or time to finish."
+    },
+    {
+      "part": "question",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The setup defines the skill and then says that the learners \"built software\". \"Build success\" repeats that word, so a reader without software knowledge connects the two.",
+      "recommendation": "Ask what a learner with a high score does differently in the work with the AI."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "jGPaGJ0akIdX",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So the plan needs time to try the app and to change the requests\" is the same change as the marked answer, and the loop finding supports it.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The longer prompt, the several versions and the expert review are all displayed answers, described without letters or positions. The 47 sources and the recorded sessions are research, not workshop facts.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason from practice: people \"generate, evaluate and revise\", so a plan with one prompt and one generation lacks the evaluation and the revision.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose more generated versions learns that they \"add a choice, but no revision\", which names the missing part of the loop.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The loop is attributed to the review and the two session studies, in line with the evidence. The advice for the plan starts with \"So\", and the last sentence says that the studies only describe how people work.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It states the 47 sources, the end date of October 2025 and the two 2025 studies of recorded sessions. It also says that they \"do not prove that this way gives the best app\", the limit that matters for a user of the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to plan time for try-outs and changed requests when people build an app from prompts, and not to put all the effort into the first prompt.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the two-hour single prompt, the ten-minute generation, the presentation and the goal to show real practice. The explanation needs no other fact about the workshop.", "suggestedFix": "" }
+  ]
+}

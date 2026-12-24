@@ -1,0 +1,97 @@
+{
+  "questionKey": "TFW+ha7/Z823",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A salon owner with no programming background who uses ChatGPT.",
+      "inEvidence": "Learners without programming knowledge and non-major students, with ChatGPT.",
+      "standing": "match",
+      "explanation": "The property that matters in the claim is the missing programming knowledge, and the owner has it. The salon is a detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The owner sends the whole task as one sentence, five times.",
+      "inEvidence": "Learners 'could not turn a task into requests the model could act on'.",
+      "standing": "match",
+      "explanation": "The repeated request for the complete app shows a person who does not divide the task.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Working software from the chat model.",
+      "inEvidence": "Success when a person builds with an LLM: 'who could develop software with ChatGPT'.",
+      "standing": "match",
+      "explanation": "Both are about whether the person gets software that works.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A request for one small part is better than a request for the whole app.",
+      "inEvidence": "More ability to break a task into parts goes with more success.",
+      "standing": "match",
+      "explanation": "The effect goes the same way. The step from a predictor to a remedy is judged under 'cause'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No limit is named.",
+      "inEvidence": "Small studies, one 'limited' by its own authors, ChatGPT of 2023, and technical expertise as the predictor in the 2025 study.",
+      "standing": "match",
+      "explanation": "The question offers a next request and does not promise that the owner will finish the app without expertise.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Addresses the most likely problem'.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The words claim a probability and not a sure repair.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "mixed", "basis": "A 2023 experiment, a 2024 quasi-experiment with 50 learners, and a 2025 study of 36 non-major students in which expertise predicted success" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A smaller request addresses the problem behind the failures.",
+      "inEvidence": "A computational thinking score 'predicted' success. The claim does not report a test in which smaller requests improved the result.",
+      "severity": "minor",
+      "explanation": "The question turns a predictor into a remedy. The claim also names the missing step, requests that the model can act on, so a player who learns the exact finding would also divide the task.",
+      "suggestedFix": "Ask \"Which next request shows the skill that people who succeed with ChatGPT most often have?\""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One owner.",
+      "inEvidence": "Results for groups of learners.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely problem of this owner.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The most likely problem.",
+      "inEvidence": "A score that predicts success.",
+      "severity": "none",
+      "explanation": "The question does not say that a small request always works.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The likely reason why five apps failed.",
+      "inEvidence": "Studies of people, not a benchmark difference between systems.",
+      "severity": "none",
+      "explanation": "The reason is given as likely, and the setup shows the undivided request.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A person outside software who uses ChatGPT.",
+      "inEvidence": "Students and learners without programming knowledge who used ChatGPT.",
+      "severity": "none",
+      "explanation": "The tool is the same, and the question does not move the result to professional developers.",
+      "suggestedFix": ""
+    }
+  ]
+}

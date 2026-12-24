@@ -1,0 +1,97 @@
+{
+  "questionKey": "YFlYKs6tmhAF",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Vibe-coded apps, and the studies that examined their repair.",
+      "inEvidence": "A grounded-theory study, a framework analysis of sessions, and a case of a non-programmer with Cursor.",
+      "standing": "match",
+      "explanation": "The question is about the type of these sources, and it names no group that they did not cover.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The app is fixed 'by prompting alone'.",
+      "inEvidence": "'Fixing a vibe-coded app by prompting alone'.",
+      "standing": "match",
+      "explanation": "The setup keeps the condition 'alone', which is the condition of the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The kind of evidence behind the finding: qualitative session studies.",
+      "inEvidence": "Grounded theory, 'a 2025 framework analysis of 8 hours of sessions' and a case.",
+      "standing": "match",
+      "explanation": "Grounded theory and framework analysis are the qualitative part, and the 8 hours of sessions are the session part. No trial, telemetry or leaderboard is listed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The result of repair by prompts is unpredictable.",
+      "inEvidence": "The same result: 'a roll of the dice'.",
+      "standing": "match",
+      "explanation": "The setup repeats the finding and does not turn it into success or failure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The answer itself tells the player that the sources are qualitative.",
+      "inEvidence": "Three small 2025 sources, 'Models not named'.",
+      "standing": "match",
+      "explanation": "The main limit of the finding is what the question teaches. The year is missing, but it does not change the kind of evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Evidence says' that the repair is a roll of the dice, supported by qualitative studies.",
+      "inEvidence": "Grade moderate, with the same words in the claim.",
+      "standing": "match",
+      "explanation": "The setup is direct, but the correct answer rules out controlled trials and so shows how strong the support is.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'A 2025 grounded-theory study, a 2025 framework analysis of 8 hours of sessions, and a 2025 case of a non-programmer'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The finding is quoted, and the player names its type of evidence.",
+      "inEvidence": "Qualitative observation of repair by prompts.",
+      "severity": "none",
+      "explanation": "'Evidence says' reports a finding. No effect of a change is predicted.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A general statement about repair, with no named person or app.",
+      "inEvidence": "Observations across studies and one case.",
+      "severity": "none",
+      "explanation": "The question gives no verdict about a specific repair.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Repair by prompts alone is 'a roll of the dice'.",
+      "inEvidence": "The claim uses the same phrase.",
+      "severity": "none",
+      "explanation": "The phrase itself expresses uncertainty, so it cannot be read as an outcome that always occurs.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed repair is explained.",
+      "inEvidence": "The sources are not benchmarks.",
+      "severity": "none",
+      "explanation": "The question asks about the source type, and leaderboards are a wrong answer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The finding is stated for 'a vibe-coded app' in general.",
+      "inEvidence": "The claim has the same breadth, from small studies with models that are not named.",
+      "severity": "none",
+      "explanation": "The question goes no further than the claim, and its answer warns the player that the support is qualitative.",
+      "suggestedFix": ""
+    }
+  ]
+}

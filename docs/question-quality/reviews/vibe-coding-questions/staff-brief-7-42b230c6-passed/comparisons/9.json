@@ -1,0 +1,13 @@
+{
+  "questionKey": "5Mp0xauxd6/L",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to use the group with instructions from people as a comparison and to eliminate a cause that the two groups share. The question \"Which cause of the decline in group 2 do the pages of group 1 rule out?\" tests exactly that. The blind objective is only more general. The answers are causes, so diagnosis fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says that \"the same coding model\" works in both groups and that \"All group 1 pages improve until round eight\". Three answers depend on the writer model, which group 1 does not have, so general elimination gives the key without knowledge of AI coding.",
+      "suggestedFix": "Keep the question if the skill to use a comparison group is the target, because the written required knowledge is itself a general rule of reasoning. Otherwise, replace one wrong answer that names the writer model with a cause in the shared coding model that group 1 does not exclude, so that the names in the answers do not show the key."
+    }
+  ]
+}

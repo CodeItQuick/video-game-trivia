@@ -1,0 +1,100 @@
+{
+  "questionKey": "Nu3bkf9CkwDH",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One hundred mobile apps that an AI model wrote.",
+      "inEvidence": "Android apps and OpenHarmony apps that LLMs generated.",
+      "standing": "match",
+      "explanation": "Generated mobile apps are the studied artifacts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The model writes the apps from descriptions, and each app then goes through a build.",
+      "inEvidence": "Benchmarks in which apps are generated for a task, built and checked for completion of the task.",
+      "standing": "match",
+      "explanation": "The order of generation, build and check of the function is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "97 apps build, 52 do what the description asks, and a step must find the 48 that do not.",
+      "inEvidence": "\"built in 95 to 100 percent of tasks while only 48 to 58 percent completed the task\".",
+      "standing": "match",
+      "explanation": "Both numbers fall inside the measured ranges. The claim did not score detection steps, but the 48 failures are defined by the described function, and only the correct step checks that function.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A clean build leaves many failures undetected, and a check of the behavior finds them.",
+      "inEvidence": "\"A successful build hides whether a generated mobile app works\".",
+      "standing": "match",
+      "explanation": "The answer follows from the gap between the build and the function.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The numbers belong to one set of 100 apps.",
+      "inEvidence": "Results differ by platform and by model, with 18.8 percent for the best model on Android.",
+      "standing": "match",
+      "explanation": "Another platform or model changes the share of failures and not the type of step that observes them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The step \"can detect\" the failure in the largest number of apps.",
+      "inEvidence": "Grade moderate, three benchmarks.",
+      "standing": "match",
+      "explanation": "The wording compares what the steps are able to find and does not promise that the script finds all 48.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"the best of 12 LLMs made 18.8 percent of 101 Android apps functionally correct\", from AppForge, SWE-Bench Mobile and OpenHarmony Bench"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question gives no cause for the failures of the apps.",
+      "inEvidence": "Rates of builds and of completed tasks.",
+      "severity": "none",
+      "explanation": "Detection is the subject, and it needs no cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The comparison is across 48 apps.",
+      "inEvidence": "Rates across sets of tasks.",
+      "severity": "none",
+      "explanation": "The question asks about the largest number and not about one app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Of 100 apps, 52 work.",
+      "inEvidence": "48 to 58 percent completed the task.",
+      "severity": "none",
+      "explanation": "The rate stays a rate for a given set.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No app gets a named fault.",
+      "inEvidence": "Differences across many benchmark tasks.",
+      "severity": "none",
+      "explanation": "The answer selects a check and does not say why a specific app failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An AI model\" wrote the apps, without a platform name.",
+      "inEvidence": "Twelve LLMs on Android and eight LLMs on OpenHarmony.",
+      "severity": "none",
+      "explanation": "The evidence covers several models and two platforms, and the setup states its rates for one set only.",
+      "suggestedFix": ""
+    }
+  ]
+}

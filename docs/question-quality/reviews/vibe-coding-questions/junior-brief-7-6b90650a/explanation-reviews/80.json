@@ -1,0 +1,15 @@
+{
+  "explanationKey": "+bNVkEUQLFFj",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The group that explained its changes failed the maintenance task less often, \"77 percent of the free group\" against 39 percent. That supports the habit in the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It covers the displayed habits: the explanation of a change, the tests, the saved prompt and the small change. The learners with Cursor are introduced as an experiment.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "\"When you explain a change, you must work out what it does\" says how the habit builds the understanding that remains without the assistant.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"Tests examine the code and not your knowledge\" tells a player who trusted the tests why they do not prepare a person for the change.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The experiment has its own sentences with its numbers. The conclusion is modest: \"the habit goes with a lower risk and does not remove it\". The remarks on tests, prompts and small changes are argued and not credited to the experiment.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives one experiment in 2026, 78 learners, Cursor, and \"The tasks were short, and the experiment does not show months of upkeep\". The model version does not change the habit.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A learner takes away a habit to use during the build, and an expectation that the risk stays above zero.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the assistant is not available and that a change is necessary. The explanation relies on these facts and adds no other fact about the tool.", "suggestedFix": "" }
+  ]
+}

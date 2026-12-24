@@ -1,0 +1,39 @@
+{
+  "questionKey": "u55mKngERMpk",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Studies say that a display with visible steps helps people check an AI analysis. You test it against raw code with your own users. What do you measure to see if it helps them check too?",
+  "inferredObjective": "The player can choose an outcome measure that matches the claimed benefit, and does not confuse checking ability with speed, trust or model quality.",
+  "givenInformation": [
+    "Small studies of research prototypes found that visible steps help people check an AI data analysis better than raw code in a chat.",
+    "The product shows raw code.",
+    "You build a second display with visible steps.",
+    "Two groups of users try the two displays."
+  ],
+  "explanationOnly": ["The studies were small and used research prototypes, which explains why your own test is necessary."],
+  "selectedAnswer": "D",
+  "selectedReason": "The benefit is better checking. The share of known, planted mistakes that people notice measures that directly.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The benefit in question is that people check an analysis better.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Better checking means that people find more of the mistakes that are there.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Both groups see the same planted mistakes.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The benefit is a faster check.", "answer": "A", "removedByText": true, "resolvedBy": "The setup says that people check better, not faster, and answer A times the approval, which needs no check at all." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A clearer display lets people finish a check sooner, and time is easy to record.", "assumptions": ["A fast approval is also a correct one"], "contradictsScenario": false, "standing": "wrong", "reason": "It times the approval and not the check. A user who approves a faulty analysis quickly scores well.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Correct analyses are the final aim of the product.", "assumptions": ["The display changes what the AI writes"], "contradictsScenario": true, "standing": "wrong", "reason": "It measures the AI and not the people, and only the display differs between the groups.", "resolvedBy": "" },
+    { "answer": "C", "argument": "People who can follow the steps have a sound basis for trust.", "assumptions": ["Trust rises only when the analysis is correct"], "contradictsScenario": false, "standing": "wrong", "reason": "Trust can rise for a wrong analysis, so it does not show that people check better.", "resolvedBy": "" },
+    { "answer": "D", "argument": "With planted mistakes the correct result is known, so the share that each group notices compares the two displays fairly.", "assumptions": ["The groups are similar"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only measure of how well people check, which is the benefit that the setup names.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "same", "decidedBy": "The benefit of the studies: people check an AI data analysis better", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

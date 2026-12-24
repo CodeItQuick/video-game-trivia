@@ -1,0 +1,15 @@
+{
+  "explanationKey": "yuCBURsr7NQ+",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The top models of general coding did not consistently lead in these domains\" and \"they are no sign of a mistake\" both support the marked answer that the claim is weak.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the displayed facts: the \"two lost trials\", the general leader, the project tests that score the tasks, and the special training of the rivals. It names no answer by letter or position. DomainCodeBench appears as a supporting finding, not as a part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a reason beyond the answer: a comparison of ten models in 12 domains found no consistent lead for the top general models, \"So two lost trials are an ordinary result for a general leader\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The strongest wrong answer says that a general leader also leads in specialized frameworks. The explanation addresses it directly: \"It seems natural that the best general model also wins in each framework, but this is the belief that the benchmark contradicts.\"", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is attributed to DomainCodeBench, and \"So two lost trials are an ordinary result\" marks the step to the scenario as a conclusion. \"Did not consistently lead\" is as strong as the evidence and no stronger. The evidence itself links the domain result to specialized frameworks.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the limits of the study that it uses: \"published between 2024 and 2026\", \"ten models\" and \"12 application domains\". It does not use KOCO-BENCH, so the limits of that study change nothing for the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns what to expect at work: lost trials in a specialized framework are \"an ordinary result for a general leader\" and do not alone show a mistake in the trial.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the general lead, the two lost trials, the same rivals and the scoring by project tests. \"Score all the models in the same way\" follows from the setup, where each team compares the models on 100 tasks and the tests score each task. The special training is described as something that \"nothing in the trials shows\", not as a new fact.", "suggestedFix": "" }
+  ]
+}

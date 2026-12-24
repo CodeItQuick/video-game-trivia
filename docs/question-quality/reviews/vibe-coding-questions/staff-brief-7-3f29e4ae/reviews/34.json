@@ -1,0 +1,52 @@
+{
+  "questionKey": "r+kmZtN7pIhq",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An agent stops when the app compiles, but half of the apps do not do their job. Which single change to its loop targets those apps?",
+  "inferredObjective": "The player knows that a build checks only that code compiles, and that a repair loop needs feedback from the behavior of the running app.",
+  "givenInformation": [
+    "The descriptions are clear.",
+    "The agent repairs its code until the build passes, and then it stops.",
+    "Almost every app builds.",
+    "In about half of the apps, users cannot complete the described task.",
+    "One step of the agent can change."
+  ],
+  "explanationOnly": [
+    "The apps are mobile apps."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The current stop signal says nothing about behavior. A run of the described task in the app gives the agent the failure that the users see.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The task can be performed automatically in the running app.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "A successful build does not show that the app does its task.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "More attempts give the agent more opportunities to improve the code.", "assumptions": ["Failed builds are the source of the problem."], "contradictsScenario": true, "standing": "wrong", "reason": "Almost every app already builds, so extra build repairs seldom run.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A second look at all the code can reveal a screen or a step that the agent forgot.", "assumptions": ["The agent sees its own logic faults when it reads."], "contradictsScenario": false, "standing": "wrong", "reason": "It can find some faults, but it adds no evidence about behavior, and the agent still stops at a passed build.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It checks the outcome that fails and gives the agent a signal to repair.", "assumptions": ["The app can run in a test environment."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only change that observes whether the described task works.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Warnings often point to unused handlers or unsafe values, which can break a feature.", "assumptions": ["The failures of the users produce compiler warnings."], "contradictsScenario": false, "standing": "wrong", "reason": "A compiler does not know the described task, so most behavior faults give no warning.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup says that almost every app builds. \"More attempts to repair a failed build\" and \"stricter compiler settings\" both work on the build, so a person with some knowledge sees at once that they leave the problem unsolved. Only answer B remains as a plausible wrong choice.",
+      "recommendation": "Replace answer A with a change that targets behavior but gives weak evidence, such as unit tests that the agent writes from its own code."
+    },
+    {
+      "part": "answer C",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "\"Perform the task in the running app\" repeats the words of \"users still cannot complete the task in the description\". No other answer mentions the task or the running app, so a word match finds it.",
+      "recommendation": "Give one wrong answer a reference to the description or the task also."
+    }
+  ],
+  "verdict": "reword"
+}

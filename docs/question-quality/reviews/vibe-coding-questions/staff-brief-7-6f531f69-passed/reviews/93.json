@@ -1,0 +1,39 @@
+{
+  "questionKey": "yq4fgRgYYOwj",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two people got different results from different prompts for the same repair. Which test tells you whether the prompt text, and not chance, caused the gap?",
+  "inferredObjective": "The player knows that model output varies between runs, so a claim about prompt wording needs repeated runs of each prompt under equal conditions.",
+  "givenInformation": [
+    "Ada and Ben cannot program.",
+    "They repair the same fault in copies of the same app with the same AI tool.",
+    "The first prompt of Ada worked at once.",
+    "Ben used a different prompt and needed nine more.",
+    "Ada says that her wording caused the difference."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The same prompt can succeed in one run and fail in the next. Ten runs of each prompt on a fresh copy compare success rates while only the wording differs.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The output of the AI tool varies between runs of the same prompt.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A fresh copy still contains the original fault.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The check must show if Ada generally writes better prompts than Ben.", "answer": "A", "removedByText": true, "resolvedBy": "The question asks if the wording explains this difference between the two." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Five more faults give more data than one, and a lasting gap points to a skill in prompts.", "assumptions": ["Skill in general is the subject, not these two wordings."], "contradictsScenario": false, "standing": "wrong", "reason": "New faults bring new wordings, and one attempt per fault still mixes chance with wording.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An expert can see if one prompt names the location of the fault and the other does not.", "assumptions": ["An expert can predict the effect of wording on the model."], "contradictsScenario": false, "standing": "wrong", "reason": "It gives a plausible explanation but does not measure if the difference in details has an effect.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It swaps the person and keeps the wording, so a success shows that the prompt works for another sender.", "assumptions": ["One run is representative."], "contradictsScenario": false, "standing": "wrong", "reason": "One run cannot exclude luck, and the prompt of Ben gets no second chance.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Repeated runs of both prompts from the same start give two success rates that differ only by wording.", "assumptions": ["Ten runs are enough to show a large difference."], "contradictsScenario": false, "standing": "defensible", "reason": "It holds all other factors equal and measures the variation between runs.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How well the check separates the effect of the wording from chance and from the person", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

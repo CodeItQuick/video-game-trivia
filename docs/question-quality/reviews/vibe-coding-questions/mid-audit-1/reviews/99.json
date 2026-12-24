@@ -1,0 +1,36 @@
+{
+  "questionKey": "19Yhhl7WJebl",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Before a system that was built through AI prompts goes live, which item does the team have to document and review?",
+  "inferredObjective": "The player knows that a vibe-coded system has unstated requirements, such as security and data rules, that the team must make explicit before production.",
+  "givenInformation": ["The system is vibe coded.", "The team moves it toward production.", "The year is 2026."],
+  "explanationOnly": ["The year 2026"],
+  "selectedAnswer": "B",
+  "selectedReason": "An AI fills each gap in the prompts with a silent choice. The limits that nobody stated, such as access rules and load limits, are the main risk in production, so the team must state them and check the code against them.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "\"Missing constraints\" means requirements that the prompts never stated.", "kind": "missing", "changesAnswer": false, "resolvedBy": "A definition of the term in the answer" },
+    { "text": "An AI does not report each choice that it makes for an unstated requirement.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "No audit rule obliges the team to keep a record of its prompts.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement of the goal of the audit, such as safe behavior in production and not the origin of the code" }
+  ],
+  "otherReadings": [
+    { "reading": "The question is about traceability: which record shows how the AI produced the code.", "answer": "C", "removedByText": false, "resolvedBy": "A statement that the audit is for risks in how the system behaves" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Public text needs a review before a launch.", "assumptions": ["The risk is in the text on the site."], "contradictsScenario": false, "standing": "wrong", "reason": "It has no connection with the fact that the system was vibe coded.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Prompts describe features and leave out limits, so the team must find those limits, write them and compare the code with them.", "assumptions": ["The gaps in the prompts reached the code."], "contradictsScenario": false, "standing": "defensible", "reason": "It addresses the risk that is typical of this way to build, and it decides if the system is safe to run.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The prompts are the only record of the intent, and a regulated team needs a trail of how the code came to exist.", "assumptions": ["The team works under a rule for the origin of code."], "contradictsScenario": false, "standing": "edge-case", "reason": "A prompt log shows what somebody asked for. It does not show what nobody asked for, and the setup names no such rule.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A design system needs documented colors for contrast and consistency.", "assumptions": ["The visual design is the main risk."], "contradictsScenario": false, "standing": "wrong", "reason": "Colors do not decide if a system is ready for production.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["Missing constraints"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "question", "category": "sufficient-information", "severity": "major", "explanation": "\"What must the team write down and audit?\" gives no goal for the audit. A team that audits the origin of its code picks \"Prompt history\", and the text does not exclude that goal.", "recommendation": "Name the risk, for example that the prompts described features only and that the system will hold customer data." },
+    { "part": "answer B", "category": "comprehension", "severity": "major", "explanation": "\"Missing constraints\" is not defined, and a player must read it twice: a team cannot audit a thing that is missing until somebody says what it is missing from.", "recommendation": "Write \"Requirements the prompts never stated\"." },
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "\"Marketing copy\" and \"Color palette\" come from other subjects, and no person with some knowledge picks them. Only \"Prompt history\" competes.", "recommendation": "Replace both with real pre-production records, such as the list of dependencies or the model version." }
+  ],
+  "verdict": "reword"
+}

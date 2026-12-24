@@ -1,0 +1,87 @@
+{
+  "questionKey": "KvDzmWHu3js1",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Orders were shared in a demo on one device, but on separate phones each person sees only their own. What explains this?",
+  "inferredObjective": "The player diagnoses local browser storage without a shared backend from a symptom that follows the device.",
+  "givenInformation": [
+    "An AI app builder made the app, and the screens are polished.",
+    "The demo used one laptop, and the manager saw all staff orders.",
+    "After the launch, each person uses their own phone.",
+    "After a day, each person sees only the orders from their own phone."
+  ],
+  "explanationOnly": [
+    "AI app builders can store data in localStorage unless the user asks for a database.",
+    "A test on two devices before the launch shows the fault."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The visible data follows the device. Storage in the browser explains both the demo that worked on one laptop and the separate lists on the phones.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Browser storage belongs to one browser on one device.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The demo used one browser for the staff role and the manager role.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Phones can queue orders on a weak connection, so other people see them later.",
+      "assumptions": ["The delay is longer than a day for every phone"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "After a full day no order from another phone arrived for anyone, and a delay does not last that long for all.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "One laptop has one store, so the demo looked shared. Each phone has its own store, so nothing is shared now.",
+      "assumptions": ["The builder made screens without a backend"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains the demo, the split by phone and the fact that each person still has their own orders.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A permission rule that shows only personal orders gives a manager the same view.",
+      "assumptions": ["Rights changed between the demo and the launch"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The manager saw all orders in the demo, and the split follows the phone for staff too, not only the manager role.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The demo had no simultaneous users, so a conflict on save appears only after the launch.",
+      "assumptions": ["All orders of other people collide"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A save conflict loses some orders at random. It does not leave each phone with exactly its own orders.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The cause that fits all the symptoms: the good demo on one device and the split by phone after a day.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

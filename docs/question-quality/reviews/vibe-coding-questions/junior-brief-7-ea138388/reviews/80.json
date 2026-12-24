@@ -1,0 +1,38 @@
+{
+  "questionKey": "L7kEYcpYmMhw",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "You build with an assistant now and must repair alone later. Which routine during the build gives you the understanding that you need then?",
+  "inferredObjective": "The player knows that an active explanation in your own words builds and tests understanding, while tests, comments and explanations from the assistant do not prove that you understand.",
+  "givenInformation": [
+    "You build a small tool with an AI assistant.",
+    "You must repair the tool next month at a customer site.",
+    "No AI assistant is available there."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The repair depends on what you understand without help. To explain a change yourself exposes each gap while the assistant is still there to fill it.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "You are the person who does the repair, without AI help.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Active explanation gives more lasting understanding than the text of another author.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "You do not accept a change that you cannot explain.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which habit makes a repair least probable?", "answer": "A", "removedByText": true, "resolvedBy": "The setup says that the repair must happen, and the question asks what prepares you for it." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A tested tool has fewer faults, and the tests can show at the site which part fails.", "assumptions": ["A failed test is sufficient to guide the repair."], "contradictsScenario": false, "standing": "wrong", "reason": "Green tests let you accept code that you never understood, and the repair needs that understanding.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The assistant explains the change correctly and quickly, so you learn from a good source at each step.", "assumptions": ["You remember and really understand what you read."], "contradictsScenario": false, "standing": "wrong", "reason": "A read explanation feels clear but does not test you, and a month later the source is absent.", "resolvedBy": "" },
+    { "answer": "C", "argument": "You practice the exact skill of the site visit: to reason about the code alone.", "assumptions": ["You check a gap when you find one."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only habit that makes you produce the understanding on which the repair depends.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Comments stay in the code, so they are available at the site when the assistant is not.", "assumptions": ["The comments explain the reason for the code and are correct."], "contradictsScenario": false, "standing": "wrong", "reason": "Comments help you to navigate, but they mostly restate the code and leave you to understand it for the first time at the site.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "best", "decidedBy": "The ability to repair the tool next month without an assistant.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

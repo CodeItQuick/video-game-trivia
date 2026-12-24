@@ -1,0 +1,108 @@
+{
+  "questionKey": "6xIh62BoD+ss",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "When a backend task goes from few structural rules to a full set of them, how many percentage points of the assertion pass rate do coding agents lose?",
+  "inferredObjective": "The player knows that agents get much worse as architectural constraints accumulate, and knows the approximate size of the loss.",
+  "givenInformation": [
+    "The work dates from 2026.",
+    "Agents built backends.",
+    "Structural requirements increased from a baseline to fully specified tasks.",
+    "Assertion pass rates fell."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "I recall a study of constraint decay in backend agents that reported a loss of about 30 points on average for capable configurations.",
+  "confidence": 0.82,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The figure is an average over the capable agent configurations, not the loss of the weakest or the strongest one.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The words 'on average' and the group of agents that the figure covers"
+    },
+    {
+      "text": "Points are percentage points of the pass rate.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the largest fall of any agent.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "A statement that the figure is an average"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "More explicit structure can guide an agent, so the pass rate barely moves.",
+      "assumptions": ["Requirements act as help and not as extra load"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Accumulated constraints are known to hurt agents, and the measured fall was about ten times larger.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "All constraints must hold together, so a fully specified task can fail almost always.",
+      "assumptions": ["The baseline pass rate is above 80 percent"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A pass rate over single assertions degrades partly. It does not collapse as an all-or-nothing score does.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A weak agent can lose most of its passing assertions when the structure becomes strict.",
+      "assumptions": ["The figure describes a weak configuration"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It can hold for one weak agent, but the text suggests a general result and the average was about half of this.",
+      "resolvedBy": "A statement that the figure is an average"
+    },
+    {
+      "answer": "D",
+      "argument": "The reported mean loss for capable configurations was near 30 points.",
+      "assumptions": ["The figure is the mean over those configurations"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It matches the result that I recall, and a large but partial loss fits an assertion-level measure.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [
+    "structural requirements piled up",
+    "from baseline to fully specified tasks"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'By about how much did assertion pass rates fall' does not say if the fall is a mean, a maximum or the result of one agent. A 60 point fall is possible for a weak agent.",
+      "recommendation": "Add 'on average' and name the group of agents that the figure covers."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The phrase 'structural requirements piled up, from baseline to fully specified tasks' needs a second read. It does not say what a structural requirement is.",
+      "recommendation": "Give one or two examples, such as a required architecture or database layer."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The player recalls the size of a fall. The setup already reveals the useful lesson, which is that the pass rate falls as constraints accumulate.",
+      "recommendation": "Ask about the direction or the consequence of the fall, and move the number to the explanation."
+    }
+  ],
+  "verdict": "reword"
+}

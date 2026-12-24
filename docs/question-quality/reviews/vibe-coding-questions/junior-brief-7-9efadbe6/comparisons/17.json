@@ -1,0 +1,7 @@
+{
+  "questionKey": "2L2tc41FmRzj",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives are about the packages and settings that an app needs on another machine, and about the need to write them down. The player chooses one addition for a stated goal, so practical-application fits. The choice needs the expected knowledge that packages are installed apart from the code, because an archive of \"all the source files\" looks complete without it.",
+  "flags": []
+}

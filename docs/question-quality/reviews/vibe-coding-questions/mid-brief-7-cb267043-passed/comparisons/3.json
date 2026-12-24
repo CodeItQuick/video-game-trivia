@@ -1,0 +1,13 @@
+{
+  "questionKey": "2GjS7A953l2g",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives use the frequency of self-tests during a build as the sign for the choice between two models. The reviewer adds that the sign is not a proof, which the wrong answer about the specification also tests. The player picks a model to try, so practical application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer could answer without knowledge. The setup asks for apps that are \"more likely to work\", and only \"more tests in the build go with more working apps\" speaks of likelihood. \"Meets the specification\" is too absolute, and \"a sign of weak code\" is implausible.",
+      "suggestedFix": "Give model B a competing sign that people often trust, such as a longer plan or a faster build, so that the player must know which sign goes with working apps."
+    }
+  ]
+}

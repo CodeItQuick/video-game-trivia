@@ -1,0 +1,13 @@
+{
+  "questionKey": "zqSfn/v9NDTN",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives turn on the difference between sessions as the unit of the data and developers as the unit of the claim. The author asks the player to see the missing proof, and the question tests it through the data that supplies the proof. A shown result with a claim that goes past it fits evidence interpretation.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup counts \"sessions\" and the lead speaks of \"camps of developers\", and only \"The agent share in several sessions of each developer\" joins the agent share, the sessions and the developers.",
+      "suggestedFix": "Replace a weak answer such as \"The name of the coding agent in each session\" with one that also joins the share to developers but does not repeat measurements of a person, for example the agent share in one session of each of many more developers."
+    }
+  ]
+}

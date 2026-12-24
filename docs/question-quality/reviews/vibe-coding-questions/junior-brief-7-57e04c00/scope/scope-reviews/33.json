@@ -1,0 +1,100 @@
+{
+  "questionKey": "BkYHJ5pE6iQ8",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Frameworks sorted by popularity and by one trait: routes listed in code, or routes created from file names.",
+      "inEvidence": "\"Less popular or convention-heavy frameworks\" against \"minimal ones\".",
+      "standing": "wider",
+      "explanation": "Popularity agrees. The route style does not occur in the claim. The question needs the fact that a framework with routes in code is minimal and that one with routes from file names is convention-heavy, and the claim does not give it.",
+      "suggestedFix": "Name the studied trait in the answers: \"A popular one with few conventions\" against \"A popular one with many conventions\", and explain a convention in the setup in place of a route."
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A model writes a small backend from one prompt in a framework that the person chooses.",
+      "inEvidence": "392 generated backend tasks, and a study in eight frameworks.",
+      "standing": "match",
+      "explanation": "The setup is one backend task of the type that the benchmark scored, with the framework as the thing that varies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The backend passes the functional tests.",
+      "inEvidence": "Backends \"fail more\", with the best model at \"62 percent correct\".",
+      "standing": "match",
+      "explanation": "Both are about correct function. The question correctly leaves out the exploit rates, which belong to another topic.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A popular framework with an explicit style passes more.",
+      "inEvidence": "Less popular or convention-heavy frameworks fail more than minimal ones.",
+      "standing": "match",
+      "explanation": "The preferred side is the same in both, for popularity and for fewer hidden conventions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No model and no year are named.",
+      "inEvidence": "BaxBench in 2025 with OpenAI o1 as the best model, and a 2026 study.",
+      "standing": "match",
+      "explanation": "The question gives no pass rate, only an order of frameworks, and two studies from different years support that order.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Most likely\" passes the tests.",
+      "inEvidence": "Moderate grade for a difference in failure rates.",
+      "standing": "match",
+      "explanation": "A difference in rates supports a statement about what is most likely.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"BaxBench, 392 backend tasks in 2025 with OpenAI o1 best at 62 percent correct\". The boundary says of the second source only that it is a constraint study \"in eight frameworks\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Between two popular frameworks, the way in which routes are made decides which one most likely passes.",
+      "inEvidence": "Convention-heavy frameworks as a whole fail more, with no result for routes alone.",
+      "severity": "minor",
+      "explanation": "The answers isolate one trait that the claim does not test separately. A player still takes away the supported choice, a popular framework that shows its behavior in code and not in conventions.",
+      "suggestedFix": "Describe the frameworks by the number of their conventions, and use routes from file names only as one example of a convention."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The most likely result for one backend.",
+      "inEvidence": "Failure rates across many backend tasks.",
+      "severity": "none",
+      "explanation": "The question asks with which framework the backend \"most likely\" passes, so it keeps the rate as a chance.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Most likely pass the tests\".",
+      "inEvidence": "\"Fail more\".",
+      "severity": "none",
+      "explanation": "The question does not say that the popular framework always passes or that the others always fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The choice comes before the tests run.",
+      "inEvidence": "Differences between frameworks on a task set.",
+      "severity": "none",
+      "explanation": "The question predicts and does not look back at a failed backend to name its cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI model.",
+      "inEvidence": "A benchmark with several models, of which o1 was the best, and a second study.",
+      "severity": "none",
+      "explanation": "The finding is stated for generated backends in general and not for one model.",
+      "suggestedFix": ""
+    }
+  ]
+}

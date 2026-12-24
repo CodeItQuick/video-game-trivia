@@ -1,0 +1,13 @@
+{
+  "questionKey": "Ms60EbFKflDI",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective asks which human check can disappear when authors work in an AI chat. The reviewer calls the same thing the single point of failure in the review process. The question goes from a change of tool forward to a gap, so the type prediction fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says that the reviewer \"judges only its design\" and that \"No other check exists\", so logic alone shows that only the behavior check can be lost when the author stops it.",
+      "suggestedFix": "Remove the sentence \"No other check exists\" and the word \"only\", so that the player must notice that the behavior check has no second person."
+    }
+  ]
+}

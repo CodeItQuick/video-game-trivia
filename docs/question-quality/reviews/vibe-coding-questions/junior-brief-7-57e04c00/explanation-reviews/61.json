@@ -1,0 +1,15 @@
+{
+  "explanationKey": "VIWV2c7szdbI",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that a person who rewords \"must see what is wrong in the code\", that researchers can do this and that \"a new student often cannot\". This is the marked fact.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the researchers, the students, the tutor and \"the other three facts\", which the player sees. It names no answer by letter or place, and Copilot and ChatGPT belong to the cited studies.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It isolates the one thing that changes between the two situations: the assistant and the exercises stay the same, and the skill of the person who rewords does not.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Similar exercises in the training data are one of the facts that \"are the same for the researchers and the students\", so they do not make the students do worse.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The figures for 166 and 184 exercises match the evidence. The sentence that a new student often cannot do this is given as reasoning, and the end says that the rates \"do not tell a tutor what beginners reach\", so it claims no measured result for novices.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the years 2022 and 2023, the exercise type and the decisive limit: \"Researchers, and not novices, wrote the feedback\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns not to expect the rate of skilled people from beginners when an assistant is planned for a course.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that researchers reworded the requests and that first-year students are the target group. The rest is general knowledge or a study result.", "suggestedFix": "" }
+  ]
+}

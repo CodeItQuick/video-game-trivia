@@ -1,0 +1,100 @@
+{
+  "questionKey": "08cDS0pbzC/x",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a first programming course who read short programs from an AI model.",
+      "inEvidence": "32 CS1 students and LLM-generated code that they did not write.",
+      "standing": "match",
+      "explanation": "\"Students in a first programming course\" are the \"CS1 students\" of the boundary, and the programs are AI-written in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The students read AI programs that they did not build and explain what each one does.",
+      "inEvidence": "\"Comprehension of code the builder did not write\", on 160 task instances.",
+      "standing": "match",
+      "explanation": "The setup repeats the studied situation. The teacher programs are a proposed new measurement, not a claimed result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of attempts with a correct explanation of what the program does.",
+      "inEvidence": "Beginners \"understood what LLM-generated code does in only 32.5 percent of task instances\".",
+      "standing": "match",
+      "explanation": "Both count comprehension per attempt. \"About one third\" agrees with 32.5 percent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Low comprehension alone does not show that AI style is the cause, so a comparison with human programs is necessary.",
+      "inEvidence": "The claim gives a low rate for AI code and names automation bias among the causes. It gives no rate for human code.",
+      "standing": "match",
+      "explanation": "The style claim belongs to a colleague and the question treats it as untested. That agrees with a finding that has no human-code comparison.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The result is for beginners only, and the comparison uses the same students and equal difficulty.",
+      "inEvidence": "One group of 32 CS1 students in 2025, on code that they did not write.",
+      "standing": "match",
+      "explanation": "The question does not carry the rate to experienced developers or to a person's own code, so no missing limit changes the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The one-third rate is a result in the scenario, and the answer says which measurement tests a claim.",
+      "inEvidence": "Moderate grade, one small group.",
+      "standing": "match",
+      "explanation": "The question predicts no result of the new measurement, so it is no more certain than the evidence.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"32 CS1 students on 160 task instances\" with a measured comprehension rate of \"32.5 percent\". No assigned condition is named."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A colleague says that the style confuses beginners, and the player must find a test of it.",
+      "inEvidence": "A measured rate, with automation bias named among the causes.",
+      "severity": "none",
+      "explanation": "The cause is quoted as an open claim. The correct answer tests it and does not accept it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A rate over the attempts of a group of students.",
+      "inEvidence": "A rate over 160 task instances.",
+      "severity": "none",
+      "explanation": "Nothing is said about what one student understands.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Correct explanations \"in about one third of the attempts\".",
+      "inEvidence": "32.5 percent of task instances.",
+      "severity": "none",
+      "explanation": "The result stays a frequency and does not become an absolute.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question asks for a measurement, not for the reason of one failure.",
+      "inEvidence": "A rate across tasks.",
+      "severity": "none",
+      "explanation": "The question withholds a diagnosis until a comparison exists.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Beginners in a first course.",
+      "inEvidence": "CS1 students.",
+      "severity": "none",
+      "explanation": "The group stays the studied group. Experienced developers appear only in a wrong answer.",
+      "suggestedFix": ""
+    }
+  ]
+}

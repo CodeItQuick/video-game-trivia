@@ -1,0 +1,15 @@
+{
+  "explanationKey": "SsIZptG0dnBe",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"You learn that from apps whose bugs you know\" supports the trial with known bugs, and no sentence supports another trial.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the displayed trials by content: \"Two equal reports\", \"A second agent\" and \"A count of reported bugs\". The 102 apps and 120 websites are presented as studies, not as part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason: \"A report of no bugs has value only if the agent finds bugs that exist\", and only known bugs let you see that.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The second-agent trial is refuted directly: it \"judges only the bugs that the first one reported, so it says nothing about the missed ones\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The advice comes first as plain reasoning. The findings start with \"A 2026 benchmark\" and \"In a 2025 study\", and the poor result and the 85 percent match the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives both years, the 102 AI-generated apps, and that the 120 websites were \"built by people\". The missing word \"academic\" does not change how a player runs the trial.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to measure an agent on apps with known bugs before trust in a clean report, and to expect both missed bugs and false positives.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the agent, the bug report and the \"no bugs found\" result. The explanation adds only reasoning and research.", "suggestedFix": "" }
+  ]
+}

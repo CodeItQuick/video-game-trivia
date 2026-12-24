@@ -1,0 +1,44 @@
+{
+  "questionKey": "eWzvfRtAbkdk",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Non-programmers made working tools very fast in some reported cases. The question asks how large or specialized those tools were.",
+  "inferredObjective": "The player knows the scope of software that a domain expert can build alone with AI: small and narrow.",
+  "givenInformation": ["The builders were domain experts with little coding experience.", "The tools worked.", "The builds took hours or minutes."],
+  "explanationOnly": ["The evidence is a set of case reports from 2026."],
+  "selectedAnswer": "B",
+  "selectedReason": "A build of minutes or hours by a person with little coding experience fits only a small tool with one job. The other three need large teams and long work.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The build took hours or minutes.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Platforms and multi-tenant systems take far longer than hours to build.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Hosted app builders supply login and a database, so an app that serves several customers can appear fast.", "assumptions": ["The hosting platform supplies the tenant isolation."], "contradictsScenario": false, "standing": "wrong", "reason": "Tenant isolation is hard to design and check, and nothing in the setup points to several customer organizations.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An expert knows one task well and describes it exactly, so the AI can make a narrow tool for it quickly.", "assumptions": ["The tool serves one task."], "contradictsScenario": false, "standing": "defensible", "reason": "The short build time and the low experience both fit a narrow scope.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Domain experts work in enterprises and can build for their company.", "assumptions": ["A platform can be built in hours."], "contradictsScenario": true, "standing": "wrong", "reason": "An enterprise platform does not fit a build of minutes or hours.", "resolvedBy": "" },
+    { "answer": "D", "argument": "AI can write low-level code, and hobby kernels exist.", "assumptions": ["A hobby kernel counts as a working tool of a domain expert."], "contradictsScenario": true, "standing": "wrong", "reason": "An operating system is not a tool for a domain task, and it takes far more than hours.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "No wrong answer survives the words \"in hours or minutes\". \"Multi-tenant systems\", \"Enterprise platforms\" and \"Operating systems\" are all very large, and the last one reads as a joke.",
+      "recommendation": "Use wrong answers of a believable size, such as tools that extend an existing product or shared team applications."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"What kind of tool did these cases build?\" asks for a detail of past reports. No decision depends on it.",
+      "recommendation": "Ask which of several requests a domain expert can sensibly build alone."
+    }
+  ],
+  "verdict": "reword"
+}

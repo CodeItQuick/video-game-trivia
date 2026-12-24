@@ -1,0 +1,86 @@
+{
+  "questionKey": "PC1hTUkCWPcT",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The share of repairs by code edit doubled in the week in which the exercises changed. Which exercise change gives a rival cause for that, without more trust of the students in their skill?",
+  "inferredObjective": "The player finds a confounder: the type of fault decides whether a code edit or a new prompt is the natural repair.",
+  "givenInformation": [
+    "Students repair a wrong program with a code edit or a new prompt",
+    "Code edits rose from 30 to 60 percent of the repairs",
+    "The teacher credits trust in coding skill",
+    "The exercises changed between the two weeks"
+  ],
+  "explanationOnly": [
+    "It is a first programming course"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A program that runs and has one planted bug invites a local code fix. The prompt is not the cause of the fault, so a new prompt is the less natural repair.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Students tend to edit the code when the program is almost right, and to write a new prompt when the request was wrong or incomplete",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The percentages count repairs only, not all exercises",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A misleading prompt gives more wrong programs, so students make more repairs of each kind.",
+      "assumptions": ["Students repair the code and do not see that the prompt is the cause"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The fault is in the prompt, so this change pushes the share toward new prompts.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The fault is in otherwise good code, so the direct repair is to change the faulty line.",
+      "assumptions": ["The students see the planted bug as a fault in the code"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only change that raises the share of code edits through the kind of fault.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "On hard exercises the program misses one rule, and some students add that rule by hand.",
+      "assumptions": ["The missing rule is a small code change that a beginner can write"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A rule that the prompt left out leads first to a prompt with that rule, and beginners do not easily write code for a hard exercise.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "On easy exercises the few faults that remain are small, and beginners can fix them in the code.",
+      "assumptions": ["The remaining faults are small and local"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "A correct first program needs no repair. The answer says nothing about the kind of repair for the wrong ones.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The setup says that 'an AI model writes the programs'. Answer B speaks of 'a bug that the teacher planted' in a returned program, and the text does not say how the teacher gets a bug into the output of the model. The meaning is clear, but the fit with the scenario is loose.",
+      "recommendation": "Say in answer B that these exercises gave the students a ready program with a planted bug."
+    }
+  ],
+  "verdict": "keep"
+}

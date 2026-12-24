@@ -1,0 +1,140 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 1,
+      "questionKey": "d5FYMD3G7phy",
+      "sameConcept": true,
+      "reason": "Both objectives say that structural rules lower the share of behavior tests that an agent-built backend passes. The reviewer adds the data access cause, which the marked answer also contains. The question gives a start rate and a change and asks for the new rate, so prediction fits. The player needs to know how agents handle a mapper and what an API test can see.",
+      "flags": []
+    },
+    {
+      "position": 3,
+      "questionKey": "c1Y04k/sw3Ju",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to read a low completion rate on feature requests as normal for agents of 2025. The setup shows the result, 12 of 40, and the player says what it means, so evidence interpretation fits. The player needs a rough idea of agent success and no exact number, and the answer to the manager depends on it.",
+      "flags": []
+    },
+    {
+      "position": 5,
+      "questionKey": "PsWMiqWqxh7e",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the same inference: a passed test with a wrong expected result means that the app returns that wrong result. The setup shows a test result and a discovery, and the player says what they support, so evidence interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup says that each test 'compares one result of the app with an expected result', that 'all 78 pass' and that 17 expected results 'are medically wrong'. A person who never saw an automated test can deduce that the 17 app results are wrong too.",
+          "suggestedFix": "Remove the explanation of the comparison from the setup, so that it says only that the app has 78 automated tests and all pass. The player must then supply the required knowledge of how a test compares results."
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "ZS5AyhfdSOHZ",
+      "sameConcept": true,
+      "reason": "Both objectives say that computer science achievement goes with better results from prompts when general cognitive skill is equal. The question states the conditions and asks which group does better, so prediction fits. The player must judge if programming knowledge still matters when the AI writes the code, and needs no number from a study.",
+      "flags": []
+    },
+    {
+      "position": 42,
+      "questionKey": "6qnFZqqEqqvN",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to read the share of repeated requests as something that occurs in ordinary sessions, and not as proof of a fault. The reviewer also names the caution about blame, which is a wider statement of the same idea. A shown count and four conclusions fit evidence interpretation.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup ends with 'You know no other facts about the session', and three answers each name one certain cause: 'She writes unclear prompts', 'The tool has a fault', 'The app is too complex'. Only the key, 'The share needs no special cause', is careful, so general caution selects it without any idea of how often builders repeat a request.",
+          "suggestedFix": "Remove the sentence 'You know no other facts about the session' and change the wrong answers to claims about how usual the share is, so that the player must know that other builders also reach it."
+        }
+      ]
+    },
+    {
+      "position": 43,
+      "questionKey": "y+Tyu3KjpO3E",
+      "sameConcept": true,
+      "reason": "Both objectives say that common accessibility faults survive a change of AI website builder. The reviewer adds the consequence that a check is still necessary. The question gives a start state and a change and asks for the next result, so prediction fits. The player must know that these faults are shared by such tools, which the setup does not say.",
+      "flags": []
+    },
+    {
+      "position": 45,
+      "questionKey": "+4bFGC6i44Dj",
+      "sameConcept": true,
+      "reason": "Both objectives concern the technical skill that an app from a non-technical builder needs in long-term use, and the choice of a developer over tools and prompts. The player picks one addition under a budget limit, so practical application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup says that the nurse 'cannot program' and is 'the only person who works on it', and the question asks for 'the largest gap in this plan'. Only 'A developer who helps for two days each month' supplies a person who can program, so a match of the words gives the key without knowledge of maintenance.",
+          "suggestedFix": "Remove 'who cannot program' and 'The nurse is the only person who works on it' as separate hints, and ask which addition the clinic must buy for the three years of use. The player must then know what maintenance includes."
+        }
+      ]
+    },
+    {
+      "position": 47,
+      "questionKey": "6AZq++AC706i",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to trace the wrong programs to a lack of terms that the tool can use, and to see that more text does not remove it. The question tests this with the rule of ten sentences. The answers are causes, so diagnosis fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind review says that the question is answerable without knowledge. The setup removes the rivals one by one: \"Colleagues understand each wish at once\" removes unclear goals, \"Developers get such programs from the tool at the first try\" removes a weak tool, and \"builds something else\" puts the fault before any check of the code. Only the lack of terms remains.",
+          "suggestedFix": "Make one clue less direct, for example replace \"Colleagues understand each wish at once\" with a sample wish in everyday words, so that the player must see for himself that the wish is clear to a person and not to the tool."
+        }
+      ]
+    },
+    {
+      "position": 49,
+      "questionKey": "nIDsHiBLv4Fa",
+      "sameConcept": true,
+      "reason": "The written objective chooses support for the edit of a prompt by beginners. The reviewer inferred the same: the revision needs support as much as the first prompt. The answers are plans of a teacher, so practical application fits. The player must know that a failed test does not give beginners the missing words, and the setup does not say that.",
+      "flags": []
+    },
+    {
+      "position": 61,
+      "questionKey": "gRUFG/M9Y1tT",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to read several rounds for each feature as ordinary vibe coding and not as a fault. The setup shows a log and the question asks what the manager can conclude, so evidence interpretation fits. The player must know the usual course, because the setup gives only the plan of the manager, which suggests the opposite.",
+      "flags": []
+    },
+    {
+      "position": 62,
+      "questionKey": "CT8Qx9vtUqXE",
+      "sameConcept": true,
+      "reason": "Both objectives say that the pace of a small tool does not carry over to a broad system. The reviewer adds the reason, that effort does not grow in proportion to the count of requirements, which is a narrower statement of the same concept. The setup shows a result and asks what is wrong with its use, so evidence interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind review says that the question is answerable without knowledge. The setup contrasts \"an inventory app\" with \"one system for stock, orders and staff accounts\", and the key names that contrast: \"the pace of a single-purpose tool\" and \"a much broader system\". General reasoning about a small and a large job is enough.",
+          "suggestedFix": "Let the key name the work that the first pace does not contain, such as the connections between stock, orders and accounts, and not the words \"single-purpose\" and \"much broader\". Then the player needs the listed knowledge of how the parts depend on each other."
+        }
+      ]
+    },
+    {
+      "position": 64,
+      "questionKey": "zMX5spiUKOLl",
+      "sameConcept": true,
+      "reason": "Both objectives separate a missing request from a limit of the assistant, and the question asks for the fact that decides between the two. The player looks for the cause of the faults, so diagnosis fits, although the answers are observations and not causes.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind review says that the question is answerable without knowledge. The conclusion \"Copilot cannot write accessible code\" is a claim about ability, and general reasoning says to check first \"Whether the developers asked for accessible code\". The words \"no accessibility training\" also point to a request that nobody made.",
+          "suggestedFix": "Remove \"with no accessibility training\" from the first sentence, or replace one wrong answer with a check that also concerns the prompts, so that the player must know which fact separates a missing request from a limit of the tool."
+        }
+      ]
+    },
+    {
+      "position": 65,
+      "questionKey": "KDkrlVmeAl9a",
+      "sameConcept": true,
+      "reason": "Both objectives match the reasons for vibe coding to the experience of the group. The reviewer also states the reason of the non-programmers, which is a wider statement of the same concept. The player says what a survey will show under stated conditions, so prediction fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind review says that the question is answerable without knowledge. The word \"Novices\" and the sentence \"Novices already write small programs of their own\" suggest people who learn, and the key says \"They want to learn\". The answers \"without programming skill\" and \"the cost of a developer\" fit the group that does \"not program at all\", so the definitions remove them.",
+          "suggestedFix": "Replace \"They want to create an app without programming skill\" and \"They want to avoid the cost of a developer\" with reasons that a person who writes small programs can also have, so that the group definitions alone do not remove them."
+        }
+      ]
+    }
+  ]
+}

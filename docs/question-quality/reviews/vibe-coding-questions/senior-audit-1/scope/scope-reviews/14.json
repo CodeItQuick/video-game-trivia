@@ -1,0 +1,100 @@
+{
+  "questionKey": "GNutzeAK0U9Z",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Backends that models generated for 392 benchmark tasks in 2025.",
+      "inEvidence": "\"BaxBench, 392 backend tasks in 2025\", and a 2026 study in eight frameworks.",
+      "standing": "match",
+      "explanation": "The setup identifies the same benchmark by its year, subject and task count.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Tasks in frameworks that differ in how widely developers use them.",
+      "inEvidence": "Generated backends in less popular, convention-heavy and minimal frameworks.",
+      "standing": "match",
+      "explanation": "Popularity is one of the framework properties that the claim names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Where the generated backends failed more often.",
+      "inEvidence": "Generated backends \"fail more\" in some frameworks.",
+      "standing": "match",
+      "explanation": "Both are about the failure of the generated backend, and the question does not mention exploit rates.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Niche frameworks had more failures.",
+      "inEvidence": "More failures in \"less popular or convention-heavy frameworks than in minimal ones\".",
+      "standing": "match",
+      "explanation": "\"Niche\" is \"less popular\", and the claim puts more failures there.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Popularity is the only property that separates the frameworks, and \"Popular frameworks\" is a wrong answer.",
+      "inEvidence": "The claim names two groups with more failures, \"less popular or convention-heavy\", and compares them with minimal frameworks.",
+      "standing": "wider",
+      "explanation": "The player learns that popularity decides the result. That player can trust a popular framework that is convention-heavy, but the claim puts more failures there too. The claim does not compare niche frameworks with popular ones as such.",
+      "suggestedFix": "Change the setup to \"in minimal frameworks and in less popular ones\", and replace the wrong answer \"Popular frameworks\"."
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"fail more often\", in one named benchmark.",
+      "inEvidence": "\"fail more\", at moderate grade.",
+      "standing": "match",
+      "explanation": "The question reports a past result with the same comparative and no stronger word.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"BaxBench, 392 backend tasks in 2025 with OpenAI o1 best at 62 percent correct\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Asks where failures were more frequent.",
+      "inEvidence": "A difference in failure between groups of frameworks.",
+      "severity": "none",
+      "explanation": "The question asks \"where\" and not \"why\", so it reports a difference only.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A result across the backends of the benchmark.",
+      "inEvidence": "A result across benchmark tasks.",
+      "severity": "none",
+      "explanation": "No single backend or team gets a certain result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"more often\"",
+      "inEvidence": "\"fail more\"",
+      "severity": "none",
+      "explanation": "The question keeps a comparison of frequency.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question gives no failed task to explain.",
+      "inEvidence": "Scores across 392 tasks.",
+      "severity": "none",
+      "explanation": "The benchmark difference stays a benchmark difference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Past tense, about one 2025 benchmark and its models.",
+      "inEvidence": "The same benchmark, with several models implied by \"o1 best\".",
+      "severity": "none",
+      "explanation": "The setup limits the result to \"A 2025 benchmark\".",
+      "suggestedFix": ""
+    }
+  ]
+}

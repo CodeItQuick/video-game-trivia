@@ -1,0 +1,13 @@
+{
+  "questionKey": "NgXHlin0J2QU",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective and the inferred one both ask for a trial with known defects that shows how many an agent misses. The question about the worth of \"no bugs found\" tests that. The player picks a trial, so practical application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked it as answerable without knowledge. \"Apps with bugs you know, and count the ones it finds\" is the only answer with a known truth to compare against, so general reasoning about a check of any detector gives it.",
+      "suggestedFix": "Give one wrong answer a reference too, such as a person who confirms each bug that the agent reports, so that the player must separate missed bugs from false reports."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "L8Kw+4kLrMiJ",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It names missing constraints as the cause and says that an engineer who knows such systems \"can state and check\" them.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Separation of customers, work in the background and the connection to other systems map to the three displayed surprises. The other three persons are described by their work and not by a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It links the role to the gap: \"The team lacks the constraints, and not the code\", and this engineer supplies the constraints.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"Better words for the present requests do not add a rule that nobody thought of\" tells a player why the prompt specialist does not help.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The diagnosis of this team comes first, and the report is attributed to \"One full-stack team\" in 2026. No general rule is presented as its result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says one team, two systems, and that the interviews support this \"but the samples are small\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to expect the effort to move to \"stating and auditing the constraints\" and to add a person who can do that.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That the requests are silent about the rules follows from the setup: each requested change works, and the three faults still come as surprises.", "suggestedFix": "" }
+  ]
+}

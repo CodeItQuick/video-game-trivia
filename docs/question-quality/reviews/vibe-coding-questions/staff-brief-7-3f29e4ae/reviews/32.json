@@ -1,0 +1,38 @@
+{
+  "questionKey": "yeD3tupGI1Gc",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The first comparison changed teamwork and AI at the same time. Which pair of groups shows whether AI itself helps?",
+  "inferredObjective": "The player finds the confounded factor and selects a comparison in which only AI changes.",
+  "givenInformation": [
+    "All teams solved the same task.",
+    "Strong teams without AI scored higher than weak teams with AI.",
+    "The teacher concludes that AI does not help a student team with this task.",
+    "One more comparison of scores is possible."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The conclusion is about the effect of AI. Only this pair keeps teamwork equal and changes the use of AI, so a difference in score belongs to AI.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The teams in the two groups are comparable in other ways, such as skill.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "A fair test of one factor keeps the other factor equal.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The conclusion covers every student team, so weak teams also need a test with and without AI.", "answer": "A", "removedByText": true, "resolvedBy": "The answers do not offer the weak pair, and a benefit for strong teams is enough to refute the general conclusion." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Teamwork is the same on both sides, so the score difference shows what AI adds.", "assumptions": ["The groups are otherwise similar."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only offered pair that isolates AI.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It keeps AI constant and shows whether AI pays off when a team works well together.", "assumptions": ["The effect of teamwork answers the question about AI."], "contradictsScenario": false, "standing": "wrong", "reason": "Both groups use AI, so the pair measures teamwork and has no baseline without AI.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It shows how much of the first difference came from teamwork alone.", "assumptions": ["The teamwork effect can be subtracted from the first result."], "contradictsScenario": false, "standing": "wrong", "reason": "With the first result, it permits an indirect estimate for weak teams, but alone it contains no AI group. The direct pair tests the conclusion better.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It is the mirror of the first comparison and completes the four groups.", "assumptions": ["A large difference can be credited to AI."], "contradictsScenario": false, "standing": "wrong", "reason": "Both factors change again, so the pair repeats the fault of the first comparison.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "Whether the score difference between the two groups can be credited to AI, which is the subject of the conclusion.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

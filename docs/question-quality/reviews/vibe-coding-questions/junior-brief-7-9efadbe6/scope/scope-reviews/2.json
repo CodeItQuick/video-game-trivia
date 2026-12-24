@@ -1,0 +1,100 @@
+{
+  "questionKey": "K8loKWDBK/Ct",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A colleague who built a web shop from prompts and kept the code as the AI tool returned it.",
+      "inEvidence": "Vibe coders, seen in 101 practitioner sources, a think-aloud study with students and a hackathon.",
+      "standing": "match",
+      "explanation": "The colleague is one vibe coder. 'Kept the code as the AI tool returned it' is the behavior that the claim calls 'outputs are kept unmodified'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The builder checks a prompt-built shop before the release, and the fault is in the database and not on the pages.",
+      "inEvidence": "Builders verify their own prompt-built software, mostly by running the app.",
+      "standing": "match",
+      "explanation": "The situation is the studied one: a builder checks software that an AI tool wrote. The tax fault is a scenario detail that shows what a run of the app does not display.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The way in which the colleague checked: use of the shop, with a view of its pages only.",
+      "inEvidence": "How vibe coders verify: 'mostly verify by running the app' and 'rarely analyze or edit the code'.",
+      "standing": "match",
+      "explanation": "Both are about the method of verification. The claim does not measure missed faults, but the setup gives the missed fault as a fact and asks only for the kind of check behind it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A check through the pages leaves a fault in the stored data unseen.",
+      "inEvidence": "Builders run the app in place of an analysis of the code.",
+      "standing": "match",
+      "explanation": "The answer goes from the usual habit to the case. The step from pages to an unseen database value follows from the setup, which says that the pages are correct.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No limit is named.",
+      "inEvidence": "Grey literature, students and one hackathon from 2025, with models not named.",
+      "standing": "match",
+      "explanation": "These limits do not change which of the four checks is the most usual one, and a player will not use the lesson outside prompt-built software.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'What is the most likely reason'.",
+      "inEvidence": "Moderate grade, with the words 'mostly', 'often' and 'rarely'.",
+      "standing": "match",
+      "explanation": "'Most likely' has the same strength as 'mostly'.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'A 2025 grey literature review of 101 practitioner sources, a 2025 Replit think-aloud study with students, and a 2025 hackathon observing limited engagement'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The limited check is the reason that the fault was missed.",
+      "inEvidence": "Observed habits of verification, with no measured effect on faults.",
+      "severity": "none",
+      "explanation": "The reason follows from the facts of the case, where the fault does not show on a page. The question does not present it as a measured effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The usual habit is applied to one colleague.",
+      "inEvidence": "A pattern across many builders.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely reason, and the evidence makes this one the most likely.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Most likely reason'.",
+      "inEvidence": "'Mostly verify by running the app'.",
+      "severity": "none",
+      "explanation": "The question keeps the result as a likelihood.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Explains why one check by a person missed one fault.",
+      "inEvidence": "No benchmark or corpus score is used.",
+      "severity": "none",
+      "explanation": "The evidence is about human habits, and the question asks for the most likely explanation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI tool and a colleague.",
+      "inEvidence": "Practitioner sources as well as students on Replit and a hackathon.",
+      "severity": "none",
+      "explanation": "The 101 practitioner sources take the claim beyond students and beyond one tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

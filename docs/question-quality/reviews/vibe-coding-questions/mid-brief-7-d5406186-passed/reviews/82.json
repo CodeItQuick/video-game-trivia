@@ -1,0 +1,85 @@
+{
+  "questionKey": "ZhYhapX67fhb",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A generated service leaks memory under long load, and the lead says that this is peculiar to generated code. Which experiment can support or refute that claim?",
+  "inferredObjective": "The player sees that a claim about a special property of generated code needs a comparison with code that a person wrote.",
+  "givenInformation": [
+    "An AI model generated the service from a specification.",
+    "The functional tests pass.",
+    "Memory use grows steadily under constant load for two days.",
+    "The lead claims that this is a special weakness of generated code."
+  ],
+  "explanationOnly": [
+    "Results of long load tests that compare generated services with hand-written ones."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The word 'special' claims a difference between generated and other code. Only a version from a developer under the same load supplies the other side of that comparison.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "'Special weakness' means that code from developers does not have it, or has it less.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The developer version implements the same specification.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The check must show if the weakness belongs to this one model or to generated code in general.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The claim is about generated code as a class, so the contrast is with code that is not generated."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "If the hand-written version grows too, the weakness is not special. If it stays flat, the claim gains support.",
+      "assumptions": ["Both versions do the same job under the same load"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only check with a control group that is not generated.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A longer run shows if the growth is a true leak or a cache that levels off.",
+      "assumptions": ["The doubt is about the leak itself"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It tests if the leak is real and says nothing about whether only generated code has it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "If a second model leaks too, the problem is wider than one model, which fits a claim about generated code.",
+      "assumptions": ["The rate for code from developers is already known"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Both versions are generated, so a shared leak can still be common in all code.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The cause of the leak can show if it is a pattern that people also write.",
+      "assumptions": ["The reviewer can judge from the cause how often developers make the same error"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It locates the fault for a repair but does not measure code from developers.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

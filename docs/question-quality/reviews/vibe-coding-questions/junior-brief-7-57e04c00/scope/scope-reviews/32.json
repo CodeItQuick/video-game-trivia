@@ -1,0 +1,100 @@
+{
+  "questionKey": "G2h4KmVI4Pge",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A leading AI model of 2025, and a similar model that the player uses.",
+      "inEvidence": "Claude 3.7 Sonnet, one of \"the leading 2025 pairings\".",
+      "standing": "match",
+      "explanation": "The word \"similar\" keeps the plan to models of the class that was scored.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Web projects with 20 tasks in sequence, then 20 features for an app.",
+      "inEvidence": "Web-Bench: \"50 projects of 20 tasks each\", with \"sequential project tasks\".",
+      "standing": "match",
+      "explanation": "The setup describes the benchmark correctly, and a list of 20 features for one app is a close example of its task series.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "About one in four tasks solved first time, and a plan that fits this rate.",
+      "inEvidence": "\"Solved 25.1 percent of sequential project tasks first time\".",
+      "standing": "match",
+      "explanation": "The number and its measure agree. The benchmark did not compare plans, but the question asks which plan \"fits this result\" and claims no measured gain for it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Most features fail first time, so a check must come before the next feature.",
+      "inEvidence": "Most sequential tasks were not solved first time.",
+      "standing": "match",
+      "explanation": "A low first-time rate in a series where each task uses the last one points to a check after each step.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup gives the year 2025 and limits the plan to a similar model.",
+      "inEvidence": "Both benchmarks are from 2025, and another entry holds the 2026 frontier rates.",
+      "standing": "match",
+      "explanation": "The main limit is the age of the rate, and the setup shows it to the player.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The plan that \"fits this result best\".",
+      "inEvidence": "Moderate grade from benchmark scores.",
+      "standing": "match",
+      "explanation": "The wording asks for consistency with a result and does not promise that the app will work.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"WebGen-Bench with Bolt.diy on DeepSeek-R1, and Web-Bench with 50 projects of 20 tasks each\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A plan with a test and a repair for each feature fits the low rate.",
+      "inEvidence": "A first-time success rate, with no comparison of plans.",
+      "severity": "none",
+      "explanation": "\"Fits\" does not say that the plan raises the success rate. The dependence between tasks is a fact of the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A plan for one app that uses the rate of the benchmark.",
+      "inEvidence": "A rate across 50 projects.",
+      "severity": "none",
+      "explanation": "The question does not say that exactly one in four of the player's features will work. It uses the rate as a reason to be careful.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"About one in four tasks first time\".",
+      "inEvidence": "25.1 percent first time.",
+      "severity": "none",
+      "explanation": "The setup keeps the finding as a rate, so failure is frequent and not certain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player plans future work.",
+      "inEvidence": "Scores on a fixed task set.",
+      "severity": "none",
+      "explanation": "No failed task is given, and the score is not used to explain one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "From one scored model to \"a similar model\".",
+      "inEvidence": "One model on Web-Bench, and a second pairing that also failed most tests.",
+      "severity": "none",
+      "explanation": "The step is small and visible in the words, and it does not reach all models or later ones.",
+      "suggestedFix": ""
+    }
+  ]
+}

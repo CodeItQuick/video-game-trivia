@@ -1,0 +1,15 @@
+{
+  "explanationKey": "MssPIdZgISKn",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"do not clear the 18 screens\" supports a test of those screens, and \"somebody must reproduce each report first\" supports the reproduction of the 40 reports.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It quotes \"no bugs found\" and uses the 18 screens and the direct repair from the displayed text. The 102 apps and 120 websites are clearly research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives one reason for each half of the plan: models of this type miss bugs, and many reports of such an agent are false.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who accepted the silent screens reads that every tested model \"performed poorly at finding the bugs\", so silence is no proof.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Each finding starts with \"In a 2026 benchmark\" or \"In a 2025 study\", and each conclusion follows with \"So\". The figures match the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says \"People built those websites\" and \"The two tests used other agents and apps\", which are the limits that affect the transfer to this app. That the sites were academic changes nothing for the plan.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to reproduce reports before a repair and to \"measure your own agent before you skip a check\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The type of the agent, the reports, the silent screens and the absent measurement are all in the setup. The explanation adds only research and reasoning.", "suggestedFix": "" }
+  ]
+}

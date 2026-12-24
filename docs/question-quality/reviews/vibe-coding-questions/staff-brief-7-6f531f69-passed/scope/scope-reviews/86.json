@@ -1,0 +1,100 @@
+{
+  "questionKey": "JbawZZHhHZ1h",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Five AI models with a score of 99 percent on short functions.",
+      "inEvidence": "16 frontier models, and a HumanEval Pass@1 of 99.4 percent.",
+      "standing": "match",
+      "explanation": "The five models are examples of models with near-saturated scores for functions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The team wants whole web apps from a description.",
+      "inEvidence": "Application-level generation, zero-shot in RAL-Bench, and Web-Bench.",
+      "standing": "match",
+      "explanation": "An app from one description is the same step from functions to applications that the benchmarks measured.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Scores for functions do not show the results for apps.",
+      "inEvidence": "Function-level scores \"do not carry over to whole applications\", with functional scores of 45 percent or less.",
+      "standing": "match",
+      "explanation": "The answer compares the same two measures, function scores and application results.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A high and equal function score is no basis for a choice of the app model.",
+      "inEvidence": "High function scores stand beside low application scores.",
+      "standing": "match",
+      "explanation": "Both say that the first score fails as a guide to the second.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The answer is about the value of the function benchmark as evidence.",
+      "inEvidence": "Zero-shot generation with models of 2025 and 2026.",
+      "standing": "match",
+      "explanation": "The answer gives no rate for apps, so the zero-shot limit does not change how a player uses it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"do not show equal results\"",
+      "inEvidence": "Moderate grade for the statement that scores do not carry over.",
+      "standing": "match",
+      "explanation": "The answer says that proof is missing. It does not say that the five models differ on apps, which the claim does not report.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"RAL-Bench with 16 frontier models in 2026, zero-shot, and Web-Bench in 2025 against a HumanEval Pass@1 of 99.4 percent\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The \"because\" gives the reason why the plan is weak.",
+      "inEvidence": "Function scores do not carry over.",
+      "severity": "none",
+      "explanation": "The word joins a judgment and its evidence. It does not state what makes an app fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The equal scores do not settle the choice for this team.",
+      "inEvidence": "A pattern across 16 models.",
+      "severity": "none",
+      "explanation": "The answer predicts no result for one of the five models.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Equal function scores \"do not show\" equal app results.",
+      "inEvidence": "No model exceeded 45 percent on applications.",
+      "severity": "none",
+      "explanation": "The words leave open that the models are equal on apps, so no frequent result becomes a certain one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question judges a plan before a model builds an app.",
+      "inEvidence": "Scores on fixed sets of tasks.",
+      "severity": "none",
+      "explanation": "There is no failed task in the setup to diagnose.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A benchmark of short functions against the generation of web apps.",
+      "inEvidence": "Function-level benchmarks against application-level benchmarks, with 16 models in one of them.",
+      "severity": "none",
+      "explanation": "The step from functions to apps is the finding itself and not an extension of it.",
+      "suggestedFix": ""
+    }
+  ]
+}

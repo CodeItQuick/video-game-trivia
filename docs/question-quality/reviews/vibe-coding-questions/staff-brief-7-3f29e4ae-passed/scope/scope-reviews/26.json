@@ -1,0 +1,100 @@
+{
+  "questionKey": "MADobFZV4GDK",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "150 cloud templates that one AI model wrote",
+      "inEvidence": "Infrastructure templates from six LLMs for 153 cloud scenarios",
+      "standing": "match",
+      "explanation": "The files that \"create servers and networks\" are infrastructure templates, and the number is near to that of DPIaC-Eval.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each template was deployed one time, exactly as written",
+      "inEvidence": "Deployable templates \"on the first attempt\"",
+      "standing": "match",
+      "explanation": "One deployment without a correction is the first attempt of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of templates that deploy without an error",
+      "inEvidence": "The share of deployable templates",
+      "standing": "match",
+      "explanation": "Both measure if the deployment works, not if the template is secure or has correct syntax.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A low first result does not show what the model reaches after a correction",
+      "inEvidence": "20.8 to 30.2 percent, with the words \"on the first attempt\"",
+      "standing": "match",
+      "explanation": "The answer does not say that the share goes up. It asks for the number, and the claim gives none for a correction after an error.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The 25 percent belongs to a single attempt",
+      "inEvidence": "The first-attempt measure of DPIaC-Eval. The second benchmark has other tasks and other models",
+      "standing": "match",
+      "explanation": "The question teaches the limit of a first-attempt score and does not mix in the 52.9 to 75 percent of the other benchmark.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The \"cannot\" of the colleague needs a missing number",
+      "inEvidence": "Moderate grade, with a score for the first attempt only",
+      "standing": "match",
+      "explanation": "The question presents the conclusion as open, and promises no result of the test.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"DPIaC-Eval with 153 cloud scenarios in 2025, and FDE-Bench with 136 Docker, Compose and Kubernetes tasks in 2026\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No statement that error feedback improves the templates",
+      "inEvidence": "Scores of models on tasks",
+      "severity": "none",
+      "explanation": "\"Which missing number tests\" asks for a measurement and predicts no effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "About 25 percent of the templates of one model",
+      "inEvidence": "20.8 to 30.2 percent for six models",
+      "severity": "none",
+      "explanation": "The value is the result that the team measured in the scenario, and it is inside the range of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The other 75 percent failed one time",
+      "inEvidence": "A rate for the first attempt",
+      "severity": "none",
+      "explanation": "The correct answer rejects the step from one failure to \"cannot\", so it does not make a rate into a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No reason is given for the failed templates",
+      "inEvidence": "Service readiness was the largest failure stage in the second benchmark",
+      "severity": "none",
+      "explanation": "The question does not use the failure stage or a score to explain one template.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"This model\" and the templates of one team",
+      "inEvidence": "Six models on cloud scenarios",
+      "severity": "none",
+      "explanation": "The scenario speaks of one model only, and a similar range held for all six in the claim.",
+      "suggestedFix": ""
+    }
+  ]
+}

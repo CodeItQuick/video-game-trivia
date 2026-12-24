@@ -1,0 +1,7 @@
+{
+  "questionKey": "i5cFrCsw1id6",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives expect a first version that works in part, although the model is strong on small tasks. The answers are four results of a stated run, so prediction fits, and the player needs an expectation of model reliability and no exact number.",
+  "flags": []
+}

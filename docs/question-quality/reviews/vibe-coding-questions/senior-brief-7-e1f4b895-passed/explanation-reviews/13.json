@@ -1,0 +1,15 @@
+{
+  "explanationKey": "hToBNhrba76X",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The scores went with roles and meetings, and a stronger model for all teams leaves that difference in place\" says that the plan misses the cause of the gap.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Roles, meetings, programming skill and the shared model are all in the setup. The hackathon and the 47 students are marked as outside studies by \"This agrees with\" and \"a 2026 study\".", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that all teams get the same new model, so the difference in roles and meetings stays.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who thinks that weak teams gain more reads that the result \"does not show who gains more from a stronger model, because all teams used the same one\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The hackathon result and the team experiments are separate from the reading of the scores in the setup, and both repeat the claim without an addition.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"The evidence covers student teams, and not people who build alone\" gives the main limit, and the years and the 47 students are present.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to expect that a better model for everyone does not remove a gap that goes with teamwork. The first two sentences make this clear without a separate instruction.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The equal model, the missing effect of skill and the effect of roles and meetings are all given before the question.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "Hz3l2GPJc3O4",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective predicts more errors in a long chain than in a large sheet with one repeated calculation. The reviewer describes the same contrast, dependent steps against many rows, as a way to direct a review. The player says which result is likely under stated conditions, so prediction fits. The answers do not name the chain as the risk, and the row counts pull toward the other sheets.",
+  "flags": []
+}

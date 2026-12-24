@@ -1,0 +1,117 @@
+{
+  "questionKey": "XKQsyGszGcdu",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Students made a frontend only from LLM output. The question asks which type of prompt correlated with a final result that runs.",
+  "inferredObjective": "The player recalls which prompt type one study linked to a working final program. At best, the player knows that repair of errors is what gets generated code to run.",
+  "givenInformation": [
+    "Students built a frontend.",
+    "All the code came from an LLM.",
+    "The students had different levels of prior knowledge.",
+    "Some students ended with runnable code, by implication."
+  ],
+  "explanationOnly": [
+    "The difference in prior knowledge, which the question does not use"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Generated code often fails at first. Students who send the error back and ask for a fix remove the thing that stops the code from running.",
+  "confidence": 0.72,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Error-fix requests had a positive link with runnable code in this group, and were not mainly a sign of students who were stuck.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement in the setup of what the successful students did differently, or of the state of the code before the requests"
+    },
+    {
+      "text": "Runnable means that the code starts without errors, not that it meets the assignment.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks what the students with more knowledge did, since the setup stresses knowledge, and they ask about structure.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "Removal of the sentence about prior knowledge, or a statement of how it relates to the outcome"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Frontend work is visual, and small style changes rarely break a page, so sessions full of them end with a page that runs.",
+      "assumptions": [
+        "The page already ran before the style requests."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Style requests follow a working page. They do not make a broken page run.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A student who asks about design first gets a coherent structure, and coherent parts fit together and run.",
+      "assumptions": [
+        "The students with more knowledge asked these questions and also succeeded more."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup hints at knowledge but does not link design questions to the outcome. Design advice does not repair a failure.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Code that does not run has an error, and a request to fix it acts directly on that obstacle.",
+      "assumptions": [
+        "The model usually repaired the error."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only prompt type whose purpose is to turn failed code into code that runs.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Feature requests show progress, and students only add features after the base works.",
+      "assumptions": [
+        "Students tested the base before each addition."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Each new feature is a new chance to break the code, so error repair has the closer link to a runnable end state.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [
+    "went with ending on runnable code"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The question asks for a correlation in one unnamed group. An expert can reason that many error-fix requests mark a student who is stuck, so the link can go the other way. No fact in the text settles the direction.",
+      "recommendation": "Ask about a decision, for example what a student whose generated page does not start must request next, or state what the successful students faced."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Which queries went with ending on runnable code?\" needs a second read. \"Went with\" stands for a correlation, and \"queries\" can mean database or prompt.",
+      "recommendation": "Write \"Which type of prompt was more common among students whose final code ran?\""
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"Some had more prior knowledge than others\" is not used by the question, and it pulls the reader to \"Design questions\" as the habit of a stronger student.",
+      "recommendation": "Delete the sentence and move the fact to the explanation."
+    }
+  ],
+  "verdict": "reword"
+}

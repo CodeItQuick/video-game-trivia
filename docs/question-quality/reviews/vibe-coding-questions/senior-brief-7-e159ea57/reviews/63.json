@@ -1,0 +1,54 @@
+{
+  "questionKey": "5cUSIs7O2KqZ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Laypeople use an AI website generator alone. How does the completion rate move from the guided creation of a site to a customization task and then to a larger customization task?",
+  "inferredObjective": "The player knows that AI builders make the first version easy for laypeople, and that success falls as they must shape the result themselves.",
+  "givenInformation": [
+    "The tool generates whole websites",
+    "The testers have no web experience and get no help",
+    "Task 1 is a wizard that asks questions and makes a site",
+    "Tasks 2 and 3 are customization, and task 3 asks for more"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The wizard leads the tester, so most finish it. Customization needs the tester to know what to change and how, and the third task demands more of that.",
+  "confidence": 0.82,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A guided wizard is easy for laypeople", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Task 3 is harder than task 2", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The customization is hard to do in this tool, for example in a complex editor and not by a simple chat request", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement of how the testers customize the site and what tasks 2 and 3 ask for" }
+  ],
+  "otherReadings": [
+    { "reading": "The testers customize by plain-language requests that the AI carries out, so the later tasks stay easy", "answer": "C", "removedByText": false, "resolvedBy": "The setup must say how the testers customize the site" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Support falls and difficulty rises from task to task, so completion falls at each step.", "assumptions": ["Customization needs skill that the testers do not have"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the order of difficulty in the setup and with the missing experience and help.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Testers learn the editor in task 2 and use that practice in task 3.", "assumptions": ["Practice from one task outweighs the added demand"], "contradictsScenario": false, "standing": "wrong", "reason": "Task 3 asks for more, the testers get no help, and one task gives little practice.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A tool that generates whole sites can also apply edits on request, so laypeople finish all three tasks.", "assumptions": ["The testers customize by simple requests", "The tool carries the requests out reliably"], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds for a capable chat-driven tool with small edits. The text neither suggests nor excludes such a tool.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Newcomers stumble at first contact with the tool and improve when they know it.", "assumptions": ["The wizard is confusing"], "contradictsScenario": true, "standing": "wrong", "reason": "The wizard only asks questions and does the work itself, so it is the easiest step.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "lower / higher / lowest", "decidedBy": "The share of testers who complete each task", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["task 3 asks for more", "Which course"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says that testers \"customize that site\" but not how. If they type a request and the AI does the edit, completion can stay high (answer C). If they work in an editor, it falls (answer A). A player who knows recent chat-driven builders must guess.",
+      "recommendation": "Say how the testers customize, for example \"in the editor of the tool\"."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The phrase \"task 3 asks for more\" does not say more of what: more changes, harder changes or more pages.",
+      "recommendation": "Name the difference, for example \"task 3 asks for harder changes\"."
+    }
+  ],
+  "verdict": "reword"
+}

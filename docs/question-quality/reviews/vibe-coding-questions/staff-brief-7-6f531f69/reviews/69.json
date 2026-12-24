@@ -1,0 +1,94 @@
+{
+  "questionKey": "CCOceN+2buS9",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two earlier scores each predict part of the vibe coding results, and computer science predicts more. How must a forecast for similar students use the two scores?",
+  "inferredObjective": "The player can turn correlations and unique contributions into a choice of predictors and of their relative weight.",
+  "givenInformation": [
+    "100 university students vibe coded the same tasks.",
+    "The computer science score correlates at 0.39 with the results, and the writing score at 0.29.",
+    "Each score explains some differences that the other does not.",
+    "The unique part is about twice as large for computer science.",
+    "The forecast is for similar students and similar tasks."
+  ],
+  "explanationOnly": [
+    "The number of students, which only shows how certain the estimates are."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Each score adds information that the other lacks, so both belong in the forecast. The larger unique part and the larger correlation give computer science more weight.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The weights apply to scores on a common scale.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Correlations of 0.3 to 0.4 are modest but still improve a forecast.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The forecast must be simple, so one predictor is enough.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The question asks for the plan that fits the numbers, and the setup says that writing adds a part of its own."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Predictors often overlap, and the stronger one then carries nearly all the useful information. One score is also easier to collect.",
+      "assumptions": ["The writing score adds almost nothing beyond computer science."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that writing explains differences that computer science does not explain.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A regression with both predictors uses both unique parts, and the larger one receives the larger weight.",
+      "assumptions": ["The new students and tasks resemble those of the study."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It follows both facts: each score contributes, and the contribution of computer science is about double.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "With 100 people, estimated weights are uncertain, and equal weights often forecast nearly as well in practice.",
+      "assumptions": ["The difference between the two contributions is noise."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question asks for a fit to the reported numbers, and these show unequal contributions.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A correlation of 0.39 leaves about 85 percent of the variance unexplained, so a forecast for one person is poor.",
+      "assumptions": ["A predictor is useless below some high threshold."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A weak predictor still beats no predictor, and the task demands a forecast.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["This separate part"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"This separate part\" has no earlier noun to refer to. The reader connects it with \"some differences in the results that the other score does not explain\" only after a short pause. The meaning is then clear.",
+      "recommendation": "Name the thing, for example \"The part that only one score explains is about twice as large for computer science.\""
+    }
+  ],
+  "verdict": "keep"
+}

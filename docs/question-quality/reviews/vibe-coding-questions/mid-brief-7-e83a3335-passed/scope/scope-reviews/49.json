@@ -1,0 +1,100 @@
+{
+  "questionKey": "1TvDXqbzhO0m",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Coding agent sessions from open-source projects.",
+      "inEvidence": "Almost 18,000 open-source sessions, about 85 percent of them Claude Code.",
+      "standing": "match",
+      "explanation": "The setup names open-source projects as the source of the sessions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Sessions in which the person wrote all committed code.",
+      "inEvidence": "\"in 25 percent the human wrote all of it\", about committed code.",
+      "standing": "match",
+      "explanation": "The session in the answer meets the definition, because the person wrote the fix.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The dataset records who wrote the committed code, and that record does not show if the agent helped.",
+      "inEvidence": "The share of committed code by author.",
+      "standing": "match",
+      "explanation": "The question keeps authorship and usefulness apart, as the measure requires. The claim does not say what agents did in these sessions, but the question offers the search for the fault as a possible case and not as a finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "All code from the person does not prove a useless agent.",
+      "inEvidence": "A distribution of authorship, with no statement about value.",
+      "standing": "match",
+      "explanation": "The claim gives no support to the conclusion of the colleague, and the answer rejects that conclusion.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup limits the number to one dataset of open-source sessions.",
+      "inEvidence": "\"One 2026 dataset\", \"Open-source developers only\".",
+      "standing": "match",
+      "explanation": "The two limits that matter are visible in the first sentence of the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "25 percent as a fact about one dataset, and one session as a counterexample.",
+      "inEvidence": "Moderate grade, 25 percent in the dataset.",
+      "standing": "match",
+      "explanation": "The number belongs to \"a dataset\", and one possible counterexample needs no frequency.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"One 2026 dataset of almost 18,000 open-source sessions\" of \"Real coding agent use\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause is stated.",
+      "inEvidence": "Shares of sessions by author of the code.",
+      "severity": "none",
+      "explanation": "The question sorts a session into a category and tests an inference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One example session that fits the category.",
+      "inEvidence": "A share across many sessions.",
+      "severity": "none",
+      "explanation": "The question does not derive the result of one session from the 25 percent.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"In 25 percent of the sessions\".",
+      "inEvidence": "25 percent.",
+      "severity": "none",
+      "explanation": "The frequency is the measured one, and the question does not say how often an agent helps in such sessions.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task is explained.",
+      "inEvidence": "Authorship counts only.",
+      "severity": "none",
+      "explanation": "The answer names a type of session and not a reason for a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"coding agent sessions from open-source projects\"",
+      "inEvidence": "Open-source developers, mostly with Claude Code.",
+      "severity": "none",
+      "explanation": "The question stays inside the dataset. The share of one tool does not change how a session is sorted.",
+      "suggestedFix": ""
+    }
+  ]
+}

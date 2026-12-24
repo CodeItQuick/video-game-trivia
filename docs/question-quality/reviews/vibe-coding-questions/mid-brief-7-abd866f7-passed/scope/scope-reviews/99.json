@@ -1,0 +1,97 @@
+{
+  "questionKey": "oTj6HuHrj6Bo",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A team with a booking app that an AI tool built from prompts.",
+      "inEvidence": "One full-stack team on two systems, and interviews with product teams.",
+      "standing": "match",
+      "explanation": "The scenario is a product team with vibe-coded software.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The demo works, and the team lists the unstated requirements before the launch.",
+      "inEvidence": "\"Taking vibe-coded software toward production\", with effort on \"stating and auditing constraints\".",
+      "standing": "match",
+      "explanation": "The list before the launch is the work of stating constraints on the way to production.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The prompts left out that a failed transfer to the hotel calendar runs again.",
+      "inEvidence": "Left-out constraints \"such as tenant isolation, background processing and integration\".",
+      "standing": "match",
+      "explanation": "A repeated transfer to another system is an example of integration and background processing. The claim says that the generator leaves these out and that people must state them, which fits a requirement that no prompt stated.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The gap is behind the screens and not in what a user does on a screen.",
+      "inEvidence": "The named gaps are constraints of the system and not screen functions.",
+      "standing": "match",
+      "explanation": "The correct answer is on the side that the claim names, and the wrong answers are actions on a screen.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One app, with no use of access control as the gap.",
+      "inEvidence": "\"Small samples\", and access control as a vulnerability belongs to another topic.",
+      "standing": "match",
+      "explanation": "The question avoids the excluded topic, and the small samples do not change which gap is most probable here.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"most likely leave out\".",
+      "inEvidence": "Moderate grade, from an experience report and interviews.",
+      "standing": "match",
+      "explanation": "The question asks for the most probable gap and states no fixed rule.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"A 2026 experience report from one full-stack team on two systems, and the 2025 product team interviews\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The prompts describe screens, and a requirement behind the screens is absent.",
+      "inEvidence": "Reported gaps on the way to production.",
+      "severity": "none",
+      "explanation": "The question identifies a gap from the content of the prompts. It claims no measured effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The most likely gap for one app.",
+      "inEvidence": "Experience with two systems and interviews.",
+      "severity": "none",
+      "explanation": "\"Most likely\" does not make the gap certain for this app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"most likely\".",
+      "inEvidence": "Constraints that the generator leaves out.",
+      "severity": "none",
+      "explanation": "The question is weaker than \"always\", and the evidence gives no rate that it exceeds.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No error occurred, and all screens work.",
+      "inEvidence": "No benchmark difference.",
+      "severity": "none",
+      "explanation": "The question looks for a missing requirement and not for the reason of a failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An AI tool\" and a hotel app.",
+      "inEvidence": "Two systems of one team, and product teams.",
+      "severity": "none",
+      "explanation": "The scenario is a product on the way to production, as in the evidence, and it makes no statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

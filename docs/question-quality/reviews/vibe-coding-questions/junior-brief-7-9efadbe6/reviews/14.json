@@ -1,0 +1,91 @@
+{
+  "questionKey": "DCI8jF6a7JmH",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A blind programmer who hears the screen loses their own train of thought because the assistant offers code at every typing pause. Which single change to the assistant is the best first attempt to fix that?",
+  "inferredObjective": "The player connects the lost train of thought to unrequested interruptions, and gives the user control of when a suggestion appears.",
+  "givenInformation": [
+    "The colleague is blind and uses a screen reader that reads the screen aloud.",
+    "The assistant adds a code suggestion at each pause in the typing.",
+    "The colleague likes the speed of the assistant.",
+    "The colleague often loses track of the code that they planned to write."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The problem starts when a suggestion arrives at a pause that the colleague uses to think. A key press as the trigger removes the unrequested speech and keeps the assistant available when the colleague wants it.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The screen reader speaks the suggestions when they appear, so each one interrupts the colleague.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The suggestions at each pause are the cause of the lost plan.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The aim is to keep the speed that the colleague likes, so the change must shorten the time that each suggestion takes.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup names the lost plan as the problem and the speed as the part that already works."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A short summary lets a listener decide early whether the code that follows is worth attention.",
+      "assumptions": ["The colleague loses track because the suggested code is hard to understand by ear."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The explanation adds more speech to every pause, so the interruption becomes longer.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A suggestion that matches the plan disturbs it less than a suggestion that goes another way.",
+      "assumptions": ["Wrong suggestions, not their timing, break the concentration."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup reports no wrong code. An accurate suggestion still speaks over the thought at each pause.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Experienced screen reader users often listen at high speed, and a shorter interruption costs less memory.",
+      "assumptions": ["The length of the speech matters more than its arrival."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The interruption still comes at every pause without a request. The speech rate is also normally a setting of the screen reader, which the user already controls.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The colleague completes the thought and then asks for help, so pauses are quiet again and the assistant stays useful.",
+      "assumptions": ["One key press is a small cost for the colleague."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only change that removes the unrequested interruption that the setup describes.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "first",
+      "decidedBy": "The change that acts most directly on the lost plan of the colleague.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,115 @@
+{
+  "questionKey": "GQTVSfvhPPxq",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "GPT-4o and human developers did the same real requests from non-technical users. How many points lower did GPT-4o score?",
+  "inferredObjective": "The player recalls the gap between one model and humans on one 2025 comparison.",
+  "givenInformation": [
+    "The comparison is from 2025.",
+    "GPT-4o and human developers handled the same requests.",
+    "The requests were real and came from non-technical users.",
+    "GPT-4o was behind the humans."
+  ],
+  "explanationOnly": [
+    "The year 2025"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "GPT-4o was capable on small requests but weaker than a person on unclear ones, so a moderate gap is the most natural. The exact number is a guess.",
+  "confidence": 0.65,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The points are percentage points of the share of requests solved correctly.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The score that the comparison used"
+    },
+    {
+      "text": "The requests were small enough for GPT-4o to solve many of them.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The type and the size of the requests, or the human score"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The requests were complete freelance jobs, where models of that time failed most of the time.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "The type and the size of the requests"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Non-technical users ask for small scripts, which GPT-4o often solves, so humans lead by a moderate margin.",
+      "assumptions": ["The requests were small."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "A moderate gap agrees with the known ability of GPT-4o on short tasks.",
+      "resolvedBy": "The type of the requests and the score"
+    },
+    {
+      "answer": "B",
+      "argument": "Real requests are vague and need questions and context, and GPT-4o performed badly on realistic jobs.",
+      "assumptions": ["The requests were large or unclear."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "A large gap agrees with the results of GPT-4o on realistic long tasks, and the setup does not exclude such tasks.",
+      "resolvedBy": "The type of the requests and the score"
+    },
+    {
+      "answer": "C",
+      "argument": "On short scripts the model almost equals a developer.",
+      "assumptions": ["The requests were trivial."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs trivial requests, and real requests from non-technical users are often unclear.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The model fails almost every real job while the humans finish nearly all of them.",
+      "assumptions": ["Humans scored above 80 percent and the model scored near zero."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "GPT-4o solves at least a fair part of ordinary requests, so a gap of 80 points is not realistic.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "behind",
+      "decidedBy": "The score of each side on the same requests",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The name of the score and its scale"
+    }
+  ],
+  "secondReadWords": ["points"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "Gaps of 17 and 50 points both agree with the setup. Published results for GPT-4o show moderate gaps on short tasks and large gaps on realistic jobs.",
+      "recommendation": "Replace the question with one about why real requests from non-technical users are harder for a model than for a developer."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The answers use \"points\", and the text never says points of what. The setup also does not give the type of the requests.",
+      "recommendation": "If the number stays, state the score, the human result and the type of task."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The gap of one older model on one comparison is a number to recall, and it does not guide a choice at work.",
+      "recommendation": "Move the number to the explanation and ask for the conclusion that it supports."
+    }
+  ],
+  "verdict": "replace"
+}

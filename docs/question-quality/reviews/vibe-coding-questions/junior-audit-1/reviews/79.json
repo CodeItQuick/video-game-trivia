@@ -1,0 +1,53 @@
+{
+  "questionKey": "qotJf+3O5+cW",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "With human feedback after each failure and at most seven tries, what fraction of the 184 bioinformatics exercises did ChatGPT get right?",
+  "inferredObjective": "The player recalls a result figure, and behind it the idea that repeated feedback raises the success rate on small exercises.",
+  "givenInformation": ["The year is 2023.", "The model is ChatGPT.", "There were 184 bioinformatics exercises.", "Researchers gave feedback after each failed attempt.", "The limit in the question is seven attempts."],
+  "explanationOnly": ["The exact number of exercises", "The scientific field of the exercises"],
+  "selectedAnswer": "B",
+  "selectedReason": "I recall that the study reported about 75 percent on the first attempt and about 97 percent within seven attempts.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The exercises were short course tasks for beginners.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The level of the exercises" },
+    { "text": "The share counts exercises solved on any of the seven attempts.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for the share that was correct on the first attempt.", "answer": "C", "removedByText": true, "resolvedBy": "The question says \"within seven attempts\"." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A 2023 model without tools often repeated the same mistake, so half of the exercises stayed unsolved.", "assumptions": ["The exercises needed deep domain knowledge."], "contradictsScenario": false, "standing": "wrong", "reason": "The published result is much higher, because the exercises were introductory.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Seven tries with human feedback correct almost every fault in a short exercise.", "assumptions": ["The exercises were short."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the published total for seven attempts as I recall it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The model solves the simple exercises, and feedback does not rescue the hard ones.", "assumptions": ["A quarter of the exercises was beyond the model."], "contradictsScenario": false, "standing": "wrong", "reason": "This is close to the share for the first attempt, and the later attempts raised it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Bioinformatics is a narrow field with little training data for a model of 2023.", "assumptions": ["The exercises depended on rare knowledge."], "contradictsScenario": false, "standing": "wrong", "reason": "ChatGPT was already able to do most short Python exercises in 2023.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "blocker",
+      "explanation": "The question asks for the percentage of one old study. A skilled user of assistants cannot choose between 75 and over 95 percent without the paper, and the figure for a 2023 model guides no present decision.",
+      "recommendation": "Give the first-attempt share and the final share, and ask what the difference shows about specific feedback."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Bioinformatics exercises\" does not give the level. Beginner tasks lead to \"Over 95 percent\", and research tasks lead to a lower share.",
+      "recommendation": "Say that they were exercises from an introductory programming course."
+    },
+    {
+      "part": "answer B",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "\"Over 95 percent\" is the only answer that starts with \"Over\". The three others start with \"About\", so the different form points to B.",
+      "recommendation": "Use \"About\" with a number in all four answers."
+    }
+  ],
+  "verdict": "replace"
+}

@@ -1,0 +1,36 @@
+{
+  "questionKey": "hK0HhxP0GU97",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "When the same coding tasks were rewritten in weaker and stronger English, for how many of the tested models did the stronger English lead to better code?",
+  "inferredObjective": "The player knows that the language quality of a prompt affects the generated code, and that a change of model does not remove the effect.",
+  "givenInformation": ["The study rewrote 164 HumanEval prompts.", "The versions follow the CEFR levels of English.", "The study tested several models."],
+  "explanationOnly": ["The year is 2025.", "The number of prompts.", "The name HumanEval."],
+  "selectedAnswer": "A",
+  "selectedReason": "Models learn from mostly proficient technical English, so precise wording helps each of them. A general effect is more likely than one that a single model shows.",
+  "confidence": 0.82,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The effect had no exception among the tested models.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The result for each model, or the names and strength of the models." },
+    { "text": "Better code means code that passes more of the benchmark tests.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "All the models share similar training text, so all of them respond to clear and exact wording.", "assumptions": ["No tested model was robust to simple English."], "contradictsScenario": false, "standing": "defensible", "reason": "A shared cause gives a shared effect, and this fits the general experience with prompts.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Large models infer the meaning of weak English, while small ones do not, so the effect splits the group.", "assumptions": ["The group mixes strong and weak models in equal parts."], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs a special mix of models that the setup does not mention.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Most models saw these famous tasks in training, so only one still depends on the wording.", "assumptions": ["Memory of the benchmark hides the effect in the other models."], "contradictsScenario": false, "standing": "wrong", "reason": "Nothing in the setup sets one model apart, and wording affects code models in general.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Models handle typing errors and simple sentences well, so the level of English has no effect on correctness.", "assumptions": ["Each rewrite kept every requirement."], "contradictsScenario": false, "standing": "wrong", "reason": "Simpler vocabulary loses precision in a specification, and that lowers correctness.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "better English", "decidedBy": "The CEFR level of the prompt.", "isStated": true, "changesAnswer": false, "resolvedBy": "" },
+    { "word": "better code", "decidedBy": "The share of HumanEval tests that the code passes.", "isStated": false, "changesAnswer": false, "resolvedBy": "A statement that correctness on the tests is the measure." }
+  ],
+  "secondReadWords": ["HumanEval", "CEFR levels"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "setup", "category": "comprehension", "severity": "major", "explanation": "'CEFR levels of English' and 'HumanEval' have no explanation. Many software people do not know that CEFR is a scale of language proficiency, so they read the sentence twice.", "recommendation": "Write that the study rewrote coding prompts from beginner to fluent English, and move both names to the explanation." },
+    { "part": "question", "category": "sufficient-information", "severity": "major", "explanation": "'On how many models' asks for a count from one study. The setup says only 'several models', so an expert who expects the effect still guesses if one model was an exception.", "recommendation": "Ask what effect the level of English had on the correctness of the code, and give the count in the explanation." },
+    { "part": "question", "category": "comprehension", "severity": "minor", "explanation": "'better code' does not say if it means correct code or cleaner code.", "recommendation": "Write 'more correct code'." }
+  ],
+  "verdict": "reword"
+}

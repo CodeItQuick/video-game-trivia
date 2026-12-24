@@ -1,0 +1,9 @@
+{
+  "questionKey": "HmHYc+39g5J/",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both statements trace the failed test to a rule that the prompt does not contain. The written objective adds that the author knew the rule, and the setup shows this through the first program that passes. The player goes from a symptom to a cause, so diagnosis fits.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The symptom \"keeps both \\\"Ana\\\" and \\\"ana\\\"\" is about which names are the same, and \"did not say which names count as equal\" is the only answer about names. The other three are general prompt advice, so the match of symptom and answer is enough.", "suggestedFix": "Make one wrong answer also explain this symptom, for example a cause about the list that the student gave, and let the setup rule it out." }
+  ]
+}

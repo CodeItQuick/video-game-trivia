@@ -1,0 +1,43 @@
+{
+  "questionKey": "cTDgtlbxJ/qV",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Students who ask an LLM for more fixes more often end with a page that runs. Which comparison shows whether the fix requests themselves produce the working pages?",
+  "inferredObjective": "The player can tell a correlation from a cause and knows that random assignment is the comparison that isolates a cause.",
+  "givenInformation": [
+    "Students build web pages only with LLM code",
+    "The teacher counts fix requests for each student",
+    "Many requests go together with a page that runs",
+    "The link holds regardless of prior knowledge",
+    "The teacher wants to know if the requests are the cause"
+  ],
+  "explanationOnly": [
+    "Persistence, motivation or free time can raise both the requests and the success",
+    "Prior knowledge is only one of the possible common causes"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A draw spreads motivation, time and skill evenly over the two groups, so a difference in the number of running pages comes from the instruction to request fixes. The three other comparisons leave a different explanation open.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The groups are compared on whether their pages run", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The teacher can instruct one group of students and not the other", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The goal is a causal claim and not a stronger correlation", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The teacher wants to know if the observed link is stable in a bigger sample", "answer": "D", "removedByText": true, "resolvedBy": "The setup says that the teacher wants to know if the requests cause this" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It looks at both outcomes, so the teacher sees whether successful pages really had more requests behind them.", "assumptions": ["A difference in requests between outcomes shows a cause"], "contradictsScenario": true, "standing": "wrong", "reason": "It turns the known correlation around and adds no control over who makes requests.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Chance decides who gets the instruction, so traits such as persistence cannot explain the difference between the groups.", "assumptions": ["Enough students follow the instruction"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only comparison in which the students do not select their own number of requests and no other change happens at the same time.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The teacher changes one thing and looks at the pages before and after, which is an intervention and not only an observation.", "assumptions": ["Nothing else changes between the two periods"], "contradictsScenario": false, "standing": "wrong", "reason": "Students gain practice during a course, so later pages improve without the recommendation. The draw removes this and is better.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A larger course gives a more precise estimate and shows that the first result was not luck.", "assumptions": ["The link was doubtful because of a small sample"], "contradictsScenario": true, "standing": "wrong", "reason": "More students make the same self-selected correlation more precise and leave the cause unknown.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How well the comparison shows that the requests cause the running pages", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

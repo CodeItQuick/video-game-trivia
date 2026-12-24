@@ -1,0 +1,78 @@
+{
+  "questionKey": "D3Af+KVsfNxr",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "I need the five students who will probably write good prompts, with a clear task and enough context. Which data point predicts that?",
+  "inferredObjective": "The player knows that an understanding of how language models work, such as the limits of what a model knows in a chat, predicts good prompts better than general AI knowledge or frequent use.",
+  "givenInformation": [
+    "Forty students took a test with six sections.",
+    "One section asks how language models work, for example what a model can know in a chat.",
+    "Five sections ask about AI products, companies, risks, laws and history.",
+    "The five selected students must be likely to give a clear task and the necessary context."
+  ],
+  "explanationOnly": [
+    "The number of students in the class"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A person who knows that the model sees only what is in the chat also knows that the context must be in the prompt. The other sections test facts that do not affect how a person writes a request.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Knowledge of what a model can know in a chat leads people to supply context.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Frequent use of tools does not by itself produce clear prompts.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Practice builds skill, so students who use many tools have written more prompts.",
+      "assumptions": ["A count of tools measures the quality of practice"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The count shows variety of use. It does not show if the user gives context, and people can repeat poor prompts in many tools.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A total over six sections is a broader and more reliable measure than one section.",
+      "assumptions": ["All six sections relate to the skill in the same degree"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Five of the six sections cover companies, laws, history and similar facts, so they dilute the one relevant score.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A student who knows the products knows what each chatbot can do and can ask for it.",
+      "assumptions": ["Product knowledge includes how to write a request"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Knowledge of products helps to choose a tool. It does not tell the student which context the model lacks.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "This section tests what a model can know in a chat, which is the reason that a prompt needs context.",
+      "assumptions": ["Students apply what they know about the model when they write prompts"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only information with a direct link to the target behavior.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

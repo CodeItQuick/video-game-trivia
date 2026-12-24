@@ -1,0 +1,15 @@
+{
+  "explanationKey": "MD99MAXZJM+s",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The first sentence supports the server job: it \"does not depend on the open page\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The time limit, the progress bar, the small requests and the ten minutes are all on the screen. Tenant isolation and integration appear only as examples from the 2026 report.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the cause: the job is independent of the page, \"so the import finishes after the user leaves\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The last sentence says that a longer time limit still needs \"a page that stays open for ten minutes\", and the setup says that users close it.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The benefit of a job is stated as subject knowledge. The report is credited only with the shift of effort to constraints \"such as background processing, tenant isolation and integration\", as in the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says \"one full-stack team on two vibe-coded systems\", gives 2026 and 2025, and adds that \"both samples are small\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to put long work in a server job, and that a prompt must say how long work runs because the generator leaves such constraints out.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The import inside the web request, the ten minutes and the users who close the page are all in the setup, and the prompt is quoted there.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "questionKey": "BmuC1ItUS0TE",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Across 16 models, more testing during the build went together with more working apps. A colleague applies this to two apps from one model. What makes that use of the benchmark invalid?",
+  "inferredObjective": "The player knows that a pattern between models does not transfer to separate runs of one model.",
+  "givenInformation": [
+    "The benchmark compared 16 models",
+    "Models that tested more during the build made more working apps",
+    "The coding agent uses one model",
+    "It ran 40 tests for app A and 10 for app B, both during the build",
+    "The colleague expects that app A works better"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The benchmark relation is between models. The forecast is about two runs of one model, where the count can differ because one app is larger or had more trouble.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The benchmark reports the relation between models only, and not between the runs of one model",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A forecast can use a correlation without a proven cause",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the general weakness of an observational benchmark",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup points out that the agent uses one model, and the question is about a forecast and not about a cause"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A strong model may both test more and build better. With the model held constant, that explanation of the pattern disappears.",
+      "assumptions": ["The pattern was found between models"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It names the exact mismatch between the evidence and the forecast, and both sides of the mismatch are in the setup.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A final test run checks the finished app, while a test in the middle of a build checks an unfinished one.",
+      "assumptions": ["The benchmark found no link for tests during the build"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The benchmark did find a link for tests during the build, and the 40 and 10 tests also ran during the build.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The benchmark is only a comparison, and the colleague treats test runs as something that makes an app good.",
+      "assumptions": ["A prediction is valid only with a known cause"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The second half is false. A stable correlation in the same population can support a forecast without a cause.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "An agent that misreads a requirement writes a test with the same mistake, so 40 passes can prove little.",
+      "assumptions": ["The number of tests carries no information"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The benchmark shows that the number does carry information between models, so this is not the reason that it fails here.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,31 @@
+{
+  "questionKey": "nIDsHiBLv4Fa",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners see a failed test for the program that a model wrote from their prompt. How must the teacher plan the step in which they revise the prompt?",
+  "inferredObjective": "The player knows that beginners struggle to turn a failed test into a better description, so the revision needs support as much as the first prompt.",
+  "givenInformation": ["The students are beginners", "The problems fit their level", "Many first prompts fail", "Each student sees a failed test", "The next step is an edit of the prompt"],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "A failed test shows a wrong output, not the missing words of the prompt. Beginners who could not describe the task the first time have the same difficulty with the correction.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Beginners cannot easily translate a failed test into a change of the prompt.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The difficulty of the problems is not the cause.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The first prompts already show that precise description is hard for these students, and a revision also demands a diagnosis.", "assumptions": ["Support does not mean that the teacher writes the prompt"], "contradictsScenario": false, "standing": "defensible", "reason": "It treats the skill that the setup shows as weak, and its reason is true for beginners.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A concrete failed case is good feedback, and independent repair is how students learn.", "assumptions": ["The students can infer the gap in the prompt from the test"], "contradictsScenario": false, "standing": "wrong", "reason": "Its reason overstates the test. The test shows an input and a wrong output, and the student must still find which part of the description caused it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Many failures can mean that the tasks ask too much.", "assumptions": ["The students do not understand the problems"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the problems fit their skill level.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Model output varies, so a second run of the same prompt can pass.", "assumptions": ["The prompt was complete and the failure was chance"], "contradictsScenario": true, "standing": "wrong", "reason": "The planned step is an edit, and an unclear prompt stays unclear on a second run.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "answer D", "category": "distractor-quality", "severity": "minor", "explanation": "The question asks for a 'plan for the edit of the prompt', and D sends the prompt again with no edit, so it does not answer the question as asked.", "recommendation": "Change D to a small edit that blames the model, for example an added request for the model to be more careful." }
+  ],
+  "verdict": "keep"
+}

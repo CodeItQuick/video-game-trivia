@@ -1,0 +1,100 @@
+{
+  "questionKey": "+hFo8J5ssIf2",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One current commercial model and one code model from 2024.",
+      "inEvidence": "\"nine code models in 2024\" and current models such as GPT-5, Gemini 2.5 Pro and DeepSeek V3.2.",
+      "standing": "match",
+      "explanation": "Each model in the setup is an example of a group that the claim measured.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Requests for 200 short functions, the same in Chinese and in English.",
+      "inEvidence": "\"Function-level benchmarks\" with Chinese and English instructions.",
+      "standing": "match",
+      "explanation": "Short functions are function-level tasks, and the language pair is the studied pair.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How often the first answer is correct.",
+      "inEvidence": "Pass@1, which fell by at least 13 percent with Chinese instructions.",
+      "standing": "match",
+      "explanation": "A correct first answer is the plain description of pass@1.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "English does better than Chinese on the older model.",
+      "inEvidence": "\"Chinese instructions cut pass@1\" on the 2024 code models.",
+      "standing": "match",
+      "explanation": "The direction is the same, and the near equal result on the current model agrees with \"only a slight English advantage\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup limits the comparison to short functions and separates the two generations of models.",
+      "inEvidence": "Function-level benchmarks only, with a cost that shrinks on current commercial models.",
+      "standing": "match",
+      "explanation": "The question states both limits that change the answer: the task size and the age of the model.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"How do the two languages compare\" on one unnamed model, with the flat answer \"English does better than Chinese\".",
+      "inEvidence": "Moderate grade, from nine code models on benchmarks.",
+      "standing": "wider",
+      "explanation": "The question asks for the result of one run that the player cannot see, and it does not mark the answer as an expectation. The evidence makes this result likely for another model of 2024, not certain.",
+      "suggestedFix": "Ask \"Which result do you expect on the code model from 2024?\""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Function-level benchmarks: nine code models in 2024, three reasoning models on HumanEval-XL in 2026, and a 2026 Verilog benchmark\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The same requests differ only in language, and the pass rate differs.",
+      "inEvidence": "\"Chinese instructions cut pass@1\" on the same kind of tasks.",
+      "severity": "none",
+      "explanation": "The claim itself uses causal words for a controlled change of language, and the question states only the comparison.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One unnamed code model from 2024 does better in English, stated as a fact.",
+      "inEvidence": "A loss of at least 13 percent across nine code models of 2024.",
+      "severity": "minor",
+      "explanation": "The result of a group of models is given as certain for one model. The loss held across the nine models, so a player would believe and do the same with the exact finding.",
+      "suggestedFix": "Ask which result the player expects."
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The comparison is over 200 functions, not over each answer.",
+      "inEvidence": "A difference in the pass rate.",
+      "severity": "none",
+      "explanation": "The question does not say that each Chinese request fails or that each English request passes.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task is explained.",
+      "inEvidence": "Benchmark differences across many tasks.",
+      "severity": "none",
+      "explanation": "The question uses the benchmark for a rate across 200 functions, which is the correct level.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The result is for a code model from 2024, and Chinese is the only other language.",
+      "inEvidence": "Nine code models of 2024 with Chinese instructions.",
+      "severity": "none",
+      "explanation": "The question does not extend the loss to all models or to all languages.",
+      "suggestedFix": ""
+    }
+  ]
+}

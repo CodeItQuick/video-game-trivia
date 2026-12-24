@@ -1,0 +1,99 @@
+{
+  "questionKey": "beSzcRX4tZcH",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "What score did the top coding agent get on a 2026 benchmark of project tasks from specialized domains?",
+  "inferredObjective": "The player knows that even the best agent fails most tasks that need specialized domain knowledge.",
+  "givenInformation": [
+    "The benchmark is KOCO-BENCH, from 2026.",
+    "It uses project tasks in specialized domains.",
+    "Claude Code had the best score of the agents."
+  ],
+  "explanationOnly": [
+    "The name of the benchmark."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Specialized domains depend on knowledge that is rare in training data, so a low score is expected. A published best result of about 34 percent agrees with my memory.",
+  "confidence": 0.86,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The benchmark was hard enough that the winner stayed far below its usual scores.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement of the difficulty, or the score of the same agent on general tasks."
+    },
+    {
+      "text": "The score is the share of tasks that the agent solved.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The benchmark resembles the usual repository benchmarks, on which leading 2026 agents score high.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A sentence that compares this score with the scores on general benchmarks."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The best agent of 2026 is strong, and it can read the project before it writes code.",
+      "assumptions": ["The benchmark is almost solved."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A new benchmark on specialized domains has little purpose when an agent already solves nearly all of it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Domain frameworks and rules are rare in training data, and project tasks need several correct steps. The winner still fails most of them.",
+      "assumptions": ["Domain knowledge is the limit."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It fits the specialized domains and the figure that I recall.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Some extreme benchmarks defeat every agent.",
+      "assumptions": ["The tasks are out of reach for all agents."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A ranking with a clear best agent has little meaning when that agent solves almost nothing.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Leading agents reach about this level on popular repository benchmarks, and the setup says that this agent won.",
+      "assumptions": ["The specialized domains cost only some accuracy."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The setup gives no fact that excludes a moderate loss, so a person who follows agent benchmarks can pick it with good reason.",
+      "resolvedBy": "The score of the agent on general tasks, or a statement that most tasks failed."
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["KOCO-BENCH"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "'Claude Code was the best agent' and 'specialized domains' point in opposite directions, and no fact gives the difficulty. 'About 75 percent' is as well supported by the text as 'About a third'.",
+      "recommendation": "Ask for the direction of the result and not its size, for example how the score compared with general coding tasks."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "'How did Claude Code score on those tasks?' tests memory of a benchmark table. The useful lesson, the need to supply domain knowledge, is absent.",
+      "recommendation": "Ask what a team in a specialized domain must expect or do, and give the score in the explanation."
+    }
+  ],
+  "verdict": "reword"
+}

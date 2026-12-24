@@ -1,0 +1,15 @@
+{
+  "explanationKey": "Z8VvTZzopblH",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'The measured result is code that runs, and the mark is about the assignment' points to the missing link that the marked answer asks for.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Fix requests, running pages, the mark, the cause, web experience and another LLM all appear in the question. The frontend study is introduced as research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism of the gap: 'A page can run and still omit a part or do the wrong thing'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the player who asked about causation, it says 'A sign can be useful without a proof of the cause, so the cause does not decide this'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study result ends with 'regardless of prior knowledge', and it is given as 'more likely', not as a cause. The statements about the mark are general reasoning and claim no source.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "'In one 2025 study' and 'built a frontend through an LLM alone' give the single study, the year and the restriction on the students.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns not to accept a sign of running code as a measure of met requirements.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the link is with 'a page that runs' and that the mark is for 'how well each page meets the assignment'.", "suggestedFix": "" }
+  ]
+}

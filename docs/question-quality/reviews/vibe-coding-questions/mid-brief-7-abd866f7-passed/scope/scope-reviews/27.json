@@ -1,0 +1,100 @@
+{
+  "questionKey": "2shC02y2rIIN",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A nurse with little coding experience",
+      "inEvidence": "\"Domain experts with little or no coding experience\"",
+      "standing": "match",
+      "explanation": "A nurse is a domain expert, and one of the reports is about a clinical app.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One small app that counts office supplies, with eight requirements",
+      "inEvidence": "Single-purpose tools, one of them a clinical inventory app with eight requirements",
+      "standing": "match",
+      "explanation": "The setup keeps the narrow scope: one app, one purpose and the same number of requirements.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The time to reserve for a working app",
+      "inEvidence": "A working app that met all eight requirements in about 13 hours",
+      "standing": "match",
+      "explanation": "\"Some days\" is a careful reading of about 13 hours of work.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The nurse can build the app without a wait and without a programming course",
+      "inEvidence": "Such experts \"can build working single-purpose tools quickly\"",
+      "standing": "match",
+      "explanation": "The answer goes the same way as the finding, and the wrong answers about the wait and the course go against it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Another person tests the app before use",
+      "inEvidence": "\"Self-evaluated, narrow scope, and silent on long-term upkeep\"",
+      "standing": "match",
+      "explanation": "The independent test answers the self-evaluation limit. The question does not promise anything about upkeep.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "A recommendation to reserve some days and then test",
+      "inEvidence": "Moderate grade, case reports written by the builders",
+      "standing": "match",
+      "explanation": "The plan is a short trial with a check. It does not guarantee a success.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"case reports written by the builders\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No effect is attributed to the tool",
+      "inEvidence": "Reports of what two builders made",
+      "severity": "none",
+      "explanation": "The question recommends a plan and makes no causal statement.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A plan for one nurse",
+      "inEvidence": "Single cases that succeeded",
+      "severity": "none",
+      "explanation": "The answer reserves time and adds a test by another person, so the success of this nurse stays open.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The attempt is worth some days",
+      "inEvidence": "Experts \"can build\" such tools",
+      "severity": "none",
+      "explanation": "The question does not say that such an attempt always succeeds.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure occurs in the setup",
+      "inEvidence": "No benchmark is used",
+      "severity": "none",
+      "explanation": "There is no failed task to explain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"an AI tool\"",
+      "inEvidence": "One report names Claude Code on Claude Sonnet 4.6",
+      "severity": "minor",
+      "explanation": "The question leaves the tool open, although few tools were reported. The test by another person keeps the risk of a weaker tool small, so the action stays the same.",
+      "suggestedFix": "Write \"with a current AI coding agent\" in place of \"with an AI tool\"."
+    }
+  ]
+}

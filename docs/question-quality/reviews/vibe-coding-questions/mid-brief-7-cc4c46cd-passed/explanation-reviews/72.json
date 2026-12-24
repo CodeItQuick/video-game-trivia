@@ -1,0 +1,15 @@
+{
+  "explanationKey": "sKJey3jgPZZo",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"If such an app starts after IT installs the package, faulty code did not stop it\" is the test that the marked number performs.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the clean machine, the laptop, IT, the agent, the app size and the other 20 apps, which the player sees. The 300 apps are clearly those of a study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the rival cause, a package that the project does not list, and says how the installation separates that cause from faulty code.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For a player who counts apps by agent, it says that the agent \"can show where failures collect, but not why an app does not start\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The 68.3 percent and the half of the failures are tied to \"a 2026 study\" and match the evidence. \"So count these cases before you blame the code\" is visible advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says one 2026 study, 300 apps and three coding agents. The lower rate for Java changes how often apps fail, but not which number tests the manager's statement.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to rule out missing packages first: \"count these cases before you blame the code\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the working laptops, the clean machine and the followed setup steps. That a project \"can\" omit a package is general knowledge, and it is not claimed as a fact of these ten apps.", "suggestedFix": "" }
+  ]
+}

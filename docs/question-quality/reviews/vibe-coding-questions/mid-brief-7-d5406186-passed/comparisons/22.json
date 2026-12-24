@@ -1,0 +1,13 @@
+{
+  "questionKey": "1wt5NE7GrdHU",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that a request for error fixes helps students of each experience level. The answers are groups that get the advice, so practical-application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup says \"only an LLM writes the code\", and the goal is only \"a page that runs at the end\". No student has another way to repair an error, so general reasoning gives \"To both groups\". The reviewer used this same reasoning: nobody edits code by hand, so each student needs the LLM.",
+      "suggestedFix": "Give the students a second way to use their time on errors, such as a new prompt for the whole page, so that the tip is a real choice for each group."
+    }
+  ]
+}

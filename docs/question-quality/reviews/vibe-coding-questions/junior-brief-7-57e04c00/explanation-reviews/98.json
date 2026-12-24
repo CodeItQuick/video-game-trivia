@@ -1,0 +1,15 @@
+{
+  "explanationKey": "RnA2preBAfW3",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It starts from orders kept in the browser and says that this cause \"fits both observations\". It rejects each other cause.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The laptop demo, the separate phones and the day that passed are in the setup, and the rights, the simultaneous saves and the delay are the displayed answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the cause to the symptom: \"one laptop shows all orders of the demo, and each phone shows only its own\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Against missing rights it uses the demo: \"With too few rights, the manager sees no staff orders in the demo.\" The setup says that the manager did see them.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The diagnosis rests on the two observations. The study is reported only for polished interfaces, weak backends and the 60 percent ceiling, as in the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names six platforms and 2026, and adds that \"the authors describe their sample only\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Test a generated app on two devices before the launch\" is a concrete check that exposes this fault.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Each observation that it uses is in the setup. The browser storage is introduced with \"if\" as the cause under test, and the player sees it as an answer.", "suggestedFix": "" }
+  ]
+}

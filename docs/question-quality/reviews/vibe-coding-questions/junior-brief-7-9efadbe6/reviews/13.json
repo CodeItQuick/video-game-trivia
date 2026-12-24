@@ -1,0 +1,126 @@
+{
+  "questionKey": "+SKIopmvJ8+L",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A manager believes that 40 developers build software from prompts only in their free time. Which way to collect evidence best shows if they also do it at work?",
+  "inferredObjective": "The player can choose evidence about real, recent work behavior over indirect signs such as licenses, public projects or first motives.",
+  "givenInformation": [
+    "The manager has 40 professional developers.",
+    "The manager says that they vibe code only as a hobby, so no rules are necessary.",
+    "To vibe code is to build software from prompts.",
+    "In a 2026 survey, professional developers used vibe coding most in work contexts.",
+    "The goal is to know if the manager is right about these 40 people."
+  ],
+  "explanationOnly": [
+    "The result of the 2026 survey."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The claim is about what these people do at work. Their account of recent tasks shows the method that they used there. The other checks show hobby work, purchases or past motives.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The last five tasks are tasks at work.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The developers answer honestly.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A paid AI tool does not show how a developer uses it, and developers can use tools that the company does not pay for.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The check must show if the company supports AI tools at work.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup asks if the manager is right about what the 40 people do."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Public profiles are objective and need no cooperation, and many projects there support the hobby claim.",
+      "assumptions": [
+        "Work projects appear on public profiles."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Company code is normally private, so this check sees only the hobby side and cannot refute the claim.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "If the company pays for AI coding tools, somebody probably uses them at work.",
+      "assumptions": [
+        "A license means that its owner builds software from prompts."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A count of tools does not separate code completion from vibe coding, and it misses free or personal accounts.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Recent, concrete tasks are easy to remember and show the real method without a leading question.",
+      "assumptions": [
+        "The tasks are work tasks.",
+        "The answers are honest."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only check that observes the current work of the 40 people, which is what the claim denies.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The first reason shows if vibe coding started as a hobby or for the job.",
+      "assumptions": [
+        "The first reason still describes the use today."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A person can start for fun and later use the method at work each day, so the first motive does not test the claim.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most useful",
+      "decidedBy": "How directly the check shows if these 40 people vibe code at work.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "used vibe coding most in work contexts"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"In a 2026 survey, professional developers used vibe coding most in work contexts\" does not help to choose a check. The last sentence already limits the question to these 40 people. The phrase \"most in work contexts\" also needs a second read.",
+      "recommendation": "Move the survey sentence to the explanation."
+    },
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Their last five tasks\" does not say that these are tasks at work, and the difference between work and hobby is the point of the question.",
+      "recommendation": "Write \"their last five work tasks\"."
+    }
+  ],
+  "verdict": "keep"
+}

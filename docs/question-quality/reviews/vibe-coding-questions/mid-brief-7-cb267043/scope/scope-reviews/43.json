@@ -1,0 +1,100 @@
+{
+  "questionKey": "2pOSY43b8rn+",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two groups of learners who build a small app with one AI coding tool.",
+      "inEvidence": "78 AI-native learners who used Cursor on Claude 3.5 Sonnet.",
+      "standing": "match",
+      "explanation": "The setup says \"learners\", which is the group that the experiment studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Group 1 accepts changes freely. Group 2 must explain each change before it accepts it. Later, each learner changes the app without the AI.",
+      "inEvidence": "Free AI use against an explanation gate, then a maintenance task during an AI blackout.",
+      "standing": "match",
+      "explanation": "The setup repeats the two conditions and the blackout. The tutor is one specific form of the gate. The claim does not say who or what operated the gate, and the setup keeps the tutor from any judgment of the code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How well the app works, and how often the later change fails.",
+      "inEvidence": "Code that works as well as the code of scaffolded builders, and the failure rate on a maintenance task.",
+      "standing": "match",
+      "explanation": "Both parts of the correct answer are the two measures of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Group 1 has an equal app and more failures in the later change.",
+      "inEvidence": "Equal function, with 77 percent failure for free use against 39 percent with the gate.",
+      "standing": "match",
+      "explanation": "The free group fails more often in both the answer and the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A small app and one later change.",
+      "inEvidence": "Short tasks, not months of upkeep.",
+      "standing": "match",
+      "explanation": "The words \"small app\" and \"change the app\" describe a short task and do not suggest long upkeep.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What do you expect\" and \"fails more often\".",
+      "inEvidence": "Moderate grade, from one experiment with a large difference between the groups.",
+      "standing": "match",
+      "explanation": "The question asks for an expectation and the answer gives a relative rate without a number.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"A 2026 between-subjects experiment with 78 AI-native learners\". The mixed-methods study in the boundary only adds support for the maintenance problem."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The way in which a group accepts changes leads to a different failure rate.",
+      "inEvidence": "A between-subjects experiment compared free use with an explanation gate.",
+      "severity": "none",
+      "explanation": "The experimental design supports an effect of the condition on the failure rate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The answer compares group 1 with group 2.",
+      "inEvidence": "Failure rates of groups.",
+      "severity": "none",
+      "explanation": "The answer makes no statement about one learner.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The later change \"fails more often\".",
+      "inEvidence": "77 percent failed against 39 percent.",
+      "severity": "none",
+      "explanation": "\"More often\" is a relative frequency and not a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question predicts a group result and explains no single failure.",
+      "inEvidence": "The rates come from an experiment with people.",
+      "severity": "none",
+      "explanation": "No failure of one system is explained.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Learners with \"the same AI coding tool\".",
+      "inEvidence": "Learners with Cursor on Claude 3.5 Sonnet.",
+      "severity": "none",
+      "explanation": "The question stays with learners and one tool. It makes no statement about professionals or all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

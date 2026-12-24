@@ -1,0 +1,52 @@
+{
+  "questionKey": "pm49Fzdl2N1h",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "You can fund one kind of help for all student teams of an AI hackathon. Which help targets the factor that usually determines how well such teams do?",
+  "inferredObjective": "The player knows that teamwork, more than programming skill or the model, decides the results of student teams that build with AI.",
+  "givenInformation": [
+    "The hackathon lasts four weeks",
+    "Student teams build products with generative AI",
+    "The teams differ in programming skill",
+    "All teams use free AI models",
+    "The budget pays for one form of support for every team before the start"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "AI reduces the weight of programming skill, and in a project of four weeks student teams often fail on coordination. The question also points to teams as the unit that decides.",
+  "confidence": 0.77,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Collaboration decides the results of such teams more than skill, prompts or model quality", "kind": "missing", "changesAnswer": true, "resolvedBy": "An observation from earlier hackathons about what separated strong teams from weak teams" },
+    { "text": "The results are judged on the whole product and not on technical depth", "kind": "missing", "changesAnswer": true, "resolvedBy": "The criteria by which the hackathon judges the products" }
+  ],
+  "otherReadings": [
+    { "reading": "The setup names the difference in programming skill as the factor that separates the teams", "answer": "B", "removedByText": false, "resolvedBy": "A fact that teams of different skill reached similar results in earlier events" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Tested prompts give every team a working start and remove much trial and error.", "assumptions": ["Prompt quality limits the teams"], "contradictsScenario": false, "standing": "wrong", "reason": "Ready prompts rarely fit the different products of the teams, and they help only at the start of four weeks.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The teams differ in programming skill. A course that teaches work with AI raises weak teams and helps all teams judge the generated code.", "assumptions": ["Skill with code and AI separates strong teams from weak teams"], "contradictsScenario": false, "standing": "defensible", "reason": "The setup names this difference, and judgment of generated code matters in practice. No given fact makes teamwork the larger factor.", "resolvedBy": "An observation that skill did not separate the results of earlier teams" },
+    { "answer": "C", "argument": "Free models have limits on use and quality, and a stronger model improves each output for four weeks.", "assumptions": ["The free models limit the products"], "contradictsScenario": false, "standing": "wrong", "reason": "Every team has the same type of model, so the model does not explain differences between the results.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Four weeks of shared work need clear roles and regular communication, and AI already covers part of the coding.", "assumptions": ["Coordination is the usual weak point of student teams"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with common experience of student projects, but the text gives no evidence that ranks it over skill.", "resolvedBy": "An observation that earlier teams failed on coordination" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["what tends to decide the results of such student teams"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "The question relies on \"what tends to decide the results\", but no fact says what that is. The setup names only one difference, \"The teams differ in programming skill\", which supports answer B. An experienced organizer can defend B or D.",
+      "recommendation": "Add one observation from an earlier hackathon, for example that skilled and unskilled teams did equally well and that weak teams had split their work badly."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The text does not say how the \"results\" of the teams are judged. A technical score favors the course, and a score for the whole product favors teamwork.",
+      "recommendation": "Name the judging criterion in a few words."
+    }
+  ],
+  "verdict": "reword"
+}

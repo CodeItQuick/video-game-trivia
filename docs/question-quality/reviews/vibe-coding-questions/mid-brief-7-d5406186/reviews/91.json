@@ -1,0 +1,78 @@
+{
+  "questionKey": "PScRC65inRXM",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The grand total of a joined revenue report is right. Which extra check can reveal that an individual order was put under the wrong customer group?",
+  "inferredObjective": "The player knows that a correct total or row count does not prove a correct assignment, and that the assignment must be checked against its source.",
+  "givenInformation": [
+    "The script joins orders with a customer table.",
+    "It adds up revenue for each customer group.",
+    "The sum of all groups agrees with the accounts.",
+    "The open question is if each order is in the correct group."
+  ],
+  "explanationOnly": [
+    "Examples of joins that match the wrong key and still keep the total."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The customer table holds the true group of each customer. A comparison of the joined rows with it exposes a wrong assignment. Counts, reruns and monthly totals stay the same when an order moves between groups.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The customer table contains the group of each customer.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The joined orders keep the customer and the assigned group.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Row counts are the standard check after a join because they show lost and duplicate rows.",
+      "assumptions": ["The fault changes the number of rows"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "An order in the wrong group is still one row, so the count agrees.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A second run shows if the assignment is unstable, for example with an arbitrary match among duplicates.",
+      "assumptions": ["The join is not deterministic"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "A script with a fixed fault repeats the same wrong result.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The check looks up each order's customer in the source and compares the group.",
+      "assumptions": ["The group comes from that table"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only comparison at the level of the assignment.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A finer breakdown against an independent source finds errors that a grand total hides.",
+      "assumptions": ["The error moves revenue between months"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A wrong group leaves the month of the order unchanged, so each monthly total still agrees.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

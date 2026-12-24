@@ -1,0 +1,49 @@
+{
+  "questionKey": "qGnkYgzoUKHp",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Waiting for the model takes 24 percent of a session. A new model halves only that wait. By what share does the whole session shrink?",
+  "inferredObjective": "The player can apply Amdahl's law to a workflow: a speedup of one part saves only that part's share of the total, so a vendor's claim about the whole session does not follow.",
+  "givenInformation": [
+    "The team's sessions spend 24 percent of their time on the wait for the model.",
+    "The new model answers in half the time.",
+    "The rest of the work does not change.",
+    "The vendor promises sessions of half the length."
+  ],
+  "explanationOnly": [
+    "A 2025 study of seven vibe coding sessions found a wait of more than 20 percent."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Half of the 24 percent wait disappears, which is 12 percent of the session. The other 76 percent stays the same, so the session falls to 88 percent of its old length.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The 24 percent is the share of session time that the team waits for the model.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The other work keeps its length, and the builder does not fill the saved time with more prompts.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The wait falls in proportion to the answer time of the model.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The vendor's promise of half-length sessions is a fact to accept.", "answer": "B", "removedByText": true, "resolvedBy": "The setup calls it a promise, and says that the rest of the work does not change." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The wait is 24 percent of the session, and the new model attacks exactly that part, so the saving is that share.", "assumptions": ["The new model removes the wait completely."], "contradictsScenario": true, "standing": "wrong", "reason": "The model answers in half the time, not at once, so half of the wait remains.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The model is twice as fast and the vendor promises half the session length.", "assumptions": ["The whole session scales with the model's speed."], "contradictsScenario": true, "standing": "wrong", "reason": "The team spends 76 percent of the session on work that the setup says does not change, so a cut of 50 percent is impossible.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Half of a 24 percent share is 12 percent of the total, and nothing else moves.", "assumptions": ["The wait scales with the model's answer time."], "contradictsScenario": false, "standing": "defensible", "reason": "The arithmetic follows directly from the measured share, the halved time and the unchanged rest.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The saving lies between the vendor's 50 percent and the small share of the wait. The remaining 76 percent of the work, cut in half, gives 38.", "assumptions": ["The work outside the wait is the part that gets halved."], "contradictsScenario": true, "standing": "wrong", "reason": "The 76 percent is the part that stays the same, so half of it is not a saving.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "shorter", "decidedBy": "The new session length against the team's present session length, as a percentage of the present length.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"A 2025 study of seven vibe coding sessions found that builders waited for the model for more than 20 percent of the time\" gives a number that the calculation does not use. The team's own 24 percent is the only share that matters.",
+      "recommendation": "Move the study to the explanation, and say directly that the team waits for the model for 24 percent of a session."
+    }
+  ],
+  "verdict": "keep"
+}

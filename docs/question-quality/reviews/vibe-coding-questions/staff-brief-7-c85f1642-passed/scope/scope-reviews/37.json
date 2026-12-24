@@ -1,0 +1,97 @@
+{
+  "questionKey": "xOKRUPDICKP0",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Scripts for a physics simulator that AI models wrote.",
+      "inEvidence": "LAMMPS input scripts from eight LLMs, in a molecular dynamics evaluation.",
+      "standing": "match",
+      "explanation": "The setup describes the studied scripts without the name of the simulator.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The parser accepts about nine of ten scripts across all tasks. One of 80 scripts for the most complex task is correct. A loop returns parser errors.",
+      "inEvidence": "Scripts \"passed the parser 91 percent of the time, yet only 1 of 80 scripts for the most complex prompt was fully correct\".",
+      "standing": "match",
+      "explanation": "The setup keeps the two figures on their own bases: all tasks and the most complex task. The loop was not studied, but its stop signal is the parser, and the finding is about what the parser does not show.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Correct science in the scripts, apart from acceptance by the parser.",
+      "inEvidence": "Parser success and full correctness, reported apart.",
+      "standing": "match",
+      "explanation": "The goal of the lab is correctness, which is the second measure of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Acceptance by the parser does not show correct science.",
+      "inEvidence": "\"Generated code that runs can still be scientifically wrong\".",
+      "standing": "match",
+      "explanation": "The reason in the correct answer is the same statement, with the parser as the check.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The judgment holds for this simulator and this most complex task.",
+      "inEvidence": "\"Domain-specific scientific code\", and the correctness figure is for the most complex prompt.",
+      "standing": "match",
+      "explanation": "The question names \"this task\" and stays in the scientific domain.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The loop falls short, because scripts with wrong science \"can\" pass.",
+      "inEvidence": "Moderate grade, with a wide gap between parser success and correctness.",
+      "standing": "match",
+      "explanation": "The answer claims that the parser is not a sufficient check. It does not claim that the loop never yields a correct script.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "\"molecular dynamics evaluation of eight state-of-the-art models\" and \"a 2025 benchmark of open-source LLMs\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The loop does not reach the goal, because wrong scripts can pass its check.",
+      "inEvidence": "Scripts that passed the parser were still wrong.",
+      "severity": "none",
+      "explanation": "The \"because\" gives a logical limit of the check, which the evidence shows directly. It is not a causal effect from a correlation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A judgment of the loop for one lab.",
+      "inEvidence": "Rates across scripts and models.",
+      "severity": "none",
+      "explanation": "The answer does not say that one specific script is wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Scripts with wrong science can pass the parser.",
+      "inEvidence": "91 percent parser success and 1 of 80 fully correct.",
+      "severity": "none",
+      "explanation": "\"Can pass\" is weaker than the figures allow.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question judges a proposed loop.",
+      "inEvidence": "Scores of models on simulator tasks.",
+      "severity": "none",
+      "explanation": "The question does not use the scores to say why one script failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Several AI models and one physics simulator.",
+      "inEvidence": "Eight models and LAMMPS.",
+      "severity": "none",
+      "explanation": "The scope of the scenario is the scope of the evaluation.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "kP1UOjcOMVy+",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Beginners with a mentor, and first-year students in the cited study.",
+      "inEvidence": "Novices: 15 CS1 students with ChatGPT, and students in a Replit think-aloud study.",
+      "standing": "match",
+      "explanation": "Beginners who solve exercises are the novices of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Beginners solve exercises with an AI assistant.",
+      "inEvidence": "'Novices given an AI assistant' who work on a task.",
+      "standing": "match",
+      "explanation": "The learning situation and the type of tool agree with the studies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which rule helps beginners most to notice a wrong solution.",
+      "inEvidence": "What novices do: they 'hand it the whole task and rarely verify the solution'.",
+      "standing": "wider",
+      "explanation": "The claim measures habits. It has no result about a rule, about expected results worked out in advance, or about how many wrong solutions a beginner notices.",
+      "suggestedFix": "Ask 'Which rule addresses the habit that the study found?', or cite a finding about the effect of expected results."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Beginners verify too little, so the rule must add verification.",
+      "inEvidence": "Novices 'rarely verify the solution it returns'.",
+      "standing": "match",
+      "explanation": "The answer acts against the gap that the claim describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "'In a 2024 study, first-year students often pasted the full exercise'.",
+      "inEvidence": "15 students, with the full task pasted in about a third of cases.",
+      "standing": "match",
+      "explanation": "The setup names the year, the students and the tool. It omits the size and the rate, but 'often' is the word of the claim and the answer rests on the lack of verification.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One rule 'helps them most'.",
+      "inEvidence": "Moderate grade for the habit, and no evidence for a ranking of rules.",
+      "standing": "wider",
+      "explanation": "'Helps them most' states a ranking of effects as settled, and the boundary contains no comparison of rules.",
+      "suggestedFix": "Change the question to 'Which rule do you try first?'"
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'15 CS1 students with ChatGPT in 2024, about a third of cases pasting the full task, and a 2025 Replit think-aloud study of students'."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The rule makes beginners notice wrong solutions, more than the other three rules do.",
+      "inEvidence": "Observed habits of novices, with no intervention.",
+      "severity": "material",
+      "explanation": "'Which rule for each exercise helps them most?' predicts the effect of a teaching change. The correct answer depends on that effect, and the evidence shows only that verification is rare.",
+      "suggestedFix": "Ask 'Which rule makes them verify the solution themselves?', so that the answer rests on the observed gap and not on an untested effect."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The beginners of one mentor get a rule.",
+      "inEvidence": "Habits in small groups of students.",
+      "severity": "none",
+      "explanation": "The setup reports the habit for the study group and does not say that each beginner of the mentor has it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Students 'often pasted' and 'rarely verified'.",
+      "inEvidence": "'often hand it the whole task and rarely verify'.",
+      "severity": "none",
+      "explanation": "The setup repeats the frequency words of the claim and does not change them to always or never.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of one system is explained.",
+      "inEvidence": "Studies of student behavior.",
+      "severity": "none",
+      "explanation": "The question concerns the work habits of learners, and no benchmark is involved.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Beginners with an AI assistant.",
+      "inEvidence": "Students with ChatGPT and with Replit.",
+      "severity": "none",
+      "explanation": "The question stays with learners and does not extend the result to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

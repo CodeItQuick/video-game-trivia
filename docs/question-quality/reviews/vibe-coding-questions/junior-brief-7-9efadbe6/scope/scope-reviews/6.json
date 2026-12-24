@@ -1,0 +1,100 @@
+{
+  "questionKey": "R9P+BupqeUTm",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One beginner who reads short functions.",
+      "inEvidence": "32 CS1 students, called 'beginning programmers'.",
+      "standing": "match",
+      "explanation": "The beginner is an example of the group that was studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The beginner reads functions that other authors wrote, with the author shown as a classmate or an AI tool.",
+      "inEvidence": "Students read LLM-generated code, 'code the builder did not write'. No code by human authors is named.",
+      "standing": "match",
+      "explanation": "The reader did not write the code, as in the boundary. The comparison with classmates is not in the claim, but the setup supplies its result as a fact of the case, and the finding is needed only for the AI half.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The beginner finds or misses names that do not match the result of a function.",
+      "inEvidence": "Whether students 'understood what LLM-generated code does'.",
+      "standing": "match",
+      "explanation": "A reader finds such a name only after the reader understands what the function does, so the task is a form of the measured comprehension.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Trust in the AI tool leads to less careful reading and to missed faults.",
+      "inEvidence": "Low comprehension 'with automation bias among the causes'.",
+      "standing": "match",
+      "explanation": "Trust in the tool that lowers care is automation bias in plain words, and it acts on comprehension in the same direction.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The code is by other authors, and the mixed order and the equal commands remove other causes.",
+      "inEvidence": "Comprehension of one's own AI-assisted code is excluded, and automation bias is one cause among several.",
+      "standing": "match",
+      "explanation": "The setup respects the excluded case. It also does not say that automation bias is the only cause in general, because it builds a case in which the others do not fit.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Which cause explains these results best?'",
+      "inEvidence": "Moderate grade, one study with 160 task instances.",
+      "standing": "match",
+      "explanation": "'Best' asks for the strongest explanation of the given pattern and not for proof.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'32 CS1 students on 160 task instances' and 'understood ... in only 32.5 percent of task instances'. The words name a measured rate and no assigned conditions."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Trust in the AI tool is the cause of the missed names.",
+      "inEvidence": "The claim itself lists automation bias 'among the causes'.",
+      "severity": "none",
+      "explanation": "The question uses the causal words of the claim and asks only for the best explanation of a pattern that differs by author.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Explains the results of one beginner.",
+      "inEvidence": "A rate across 32 students.",
+      "severity": "none",
+      "explanation": "The results of this beginner are given, and the answer is the explanation that fits them best. No group rate is applied to the person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The beginner finds few of the wrong names in the AI functions.",
+      "inEvidence": "Comprehension in 32.5 percent of task instances.",
+      "severity": "none",
+      "explanation": "'Few' describes one case and does not say that beginners always miss such faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Explains the pattern of one person across 20 functions.",
+      "inEvidence": "A study of student comprehension, not of system failures.",
+      "severity": "none",
+      "explanation": "No benchmark difference is used, and 'explains best' asks for the most likely cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A beginner and an unnamed AI tool.",
+      "inEvidence": "CS1 students and LLM-generated code.",
+      "severity": "none",
+      "explanation": "The question stays with beginners and does not extend the result to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "fOsbdzVE1m63",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives turn on who locates the fault, the student or the AI tool. The four rules test that, because only one of them makes the student trace the wrong value. The player chooses a rule for a class, so practical-application fits.",
+  "flags": []
+}

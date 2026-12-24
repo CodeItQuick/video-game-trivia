@@ -1,0 +1,50 @@
+{
+  "questionKey": "YP3rYGWeW5LT",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Students know general facts about AI, but their prompts mention files and decisions that the chatbot never received. Which one added lesson topic repairs that habit?",
+  "inferredObjective": "The player knows that a model works from the text in its context, and traces prompts with absent context to a wrong mental model of this.",
+  "givenInformation": [
+    "The course covered AI products, uses and risks.",
+    "Scores for general AI knowledge are high.",
+    "Prompts for a data analysis are poor.",
+    "The prompts refer to files and earlier decisions that are not in the chat.",
+    "The teacher adds one topic."
+  ],
+  "explanationOnly": [
+    "The students use chatbots each day."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The fault is that the prompts lean on material that the model does not have. A student who understands that the answer comes from the supplied text knows that the files and decisions must be in the chat.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The chatbot has no other access to the files or the earlier decisions, such as a memory feature.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A model uses its training and the text of the conversation, and cannot see material outside them.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Students change their prompts when they understand how the model gets its information.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The fault is poor prompts in general, so a lesson about prompt wording is the direct remedy.", "answer": "C", "removedByText": true, "resolvedBy": "The setup names the specific fault: references to material that is nowhere in the chat." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A stronger product handles a vague data request better and asks for the absent file.", "assumptions": ["The choice of product causes the poor results."], "contradictsScenario": false, "standing": "wrong", "reason": "No product can read a file that nobody supplied, and the course already covered products.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The topic explains why a reference to absent material fails, which is the exact fault.", "assumptions": ["The model has only the text that it receives."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only topic that concerns what the model receives, and the fault is what the model did not receive.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Prompts are the problem, and phrases such as a request to ask for absent data can improve them.", "assumptions": ["Wording can replace the absent content."], "contradictsScenario": false, "standing": "wrong", "reason": "A careful tone does not supply the files or the decisions.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Students who inspect the answers find the invented content and then notice what the prompt lacked.", "assumptions": ["Students trace an error back to the prompt."], "contradictsScenario": false, "standing": "wrong", "reason": "This works on the output after the fault. The question asks for the topic that acts on the prompts.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most directly", "decidedBy": "How close the topic is to the cause of the named fault, the references to absent material.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"Students use chatbots each day\" adds no fact that the answer needs.",
+      "recommendation": "Delete the sentence, and start with the course."
+    }
+  ],
+  "verdict": "keep"
+}

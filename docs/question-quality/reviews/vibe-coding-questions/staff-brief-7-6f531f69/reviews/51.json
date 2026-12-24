@@ -1,0 +1,45 @@
+{
+  "questionKey": "Zn9pTFhecV83",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "You tested the start steps from a fresh clone, but on the machine where the agent already installed things. Which problem can remain unnoticed before a customer uses a new machine?",
+  "inferredObjective": "The player knows that a fresh clone isolates the repository but not the software installed on the machine.",
+  "givenInformation": [
+    "The agent built the app on your laptop and installed what it needed.",
+    "You clone the project into a new folder on the same laptop.",
+    "You follow the written steps, and the app starts.",
+    "The customer will use a new laptop."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "A database server that the agent installed belongs to the laptop and not to the folder. The app finds it in the test, and the new laptop does not have it.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A database server is installed for the whole machine, so a new folder still uses it.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A clone contains only committed files.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The source file in answer C is necessary for the start of the app.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement in answer C that the app loads the file at the start." }
+  ],
+  "otherReadings": [
+    { "reading": "The test checks only that the app starts, so any fault that appears after the start stays hidden. An uncommitted file of a page that loads later is such a fault.", "answer": "C", "removedByText": false, "resolvedBy": "Answer C must say that the app needs the file to start." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The server already runs on your laptop, so the app starts and the gap in the steps gives no sign.", "assumptions": ["The agent installed the server on the laptop"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the one fault that depends on the difference between the same laptop and a new laptop, which the setup stresses.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A process from the earlier work can still run in the background, so a missing command is not noticed.", "assumptions": ["An old process still runs"], "contradictsScenario": false, "standing": "edge-case", "reason": "You followed only the written steps and the app started, so normally no command is missing. The setup does not mention an old process.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The clone lacks the file, but the app loads that page only on demand. The start succeeds, and nobody sees the fault.", "assumptions": ["The app does not need the file at the start"], "contradictsScenario": false, "standing": "edge-case", "reason": "A missing file usually breaks the build or the start in a clone. It stays hidden only when the app loads it later.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A test in one folder does not prove that the code is correct everywhere.", "assumptions": ["The app starts in spite of the error"], "contradictsScenario": true, "standing": "wrong", "reason": "A syntax error in the first file stops the start, and the app started.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The test proves only that \"the app starts\". \"A source file that the agent did not commit\" can belong to a page that loads later, and then the test hides this fault too. The question asks what the test \"can\" hide, so the text does not exclude it.",
+      "recommendation": "Change answer C to \"A source file for the start that the agent did not commit\"."
+    }
+  ],
+  "verdict": "reword"
+}

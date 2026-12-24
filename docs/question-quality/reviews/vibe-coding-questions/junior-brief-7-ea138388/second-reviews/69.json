@@ -1,0 +1,118 @@
+{
+  "questionKey": "n0ORtP/+efMH",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A model passed 80 percent of the checks when it added five features to an existing, tested app. A colleague uses the same 80 percent as the forecast for a full rebuild of the app from nothing. Is that forecast too high, too low or about right?",
+  "inferredObjective": "The player knows that a success rate for features in an existing, tested codebase does not transfer to a whole app built from zero, where the model does worse.",
+  "givenInformation": [
+    "The model added five features to a stable, tested shop app.",
+    "The features passed 80 percent of their checks.",
+    "The same model must now build the whole shop app from an empty folder.",
+    "The colleague plans with an 80 percent pass rate again."
+  ],
+  "explanationOnly": [
+    "The name and the scores of a benchmark that compares feature work with whole-app builds.",
+    "The existing code gives the model structure, conventions and tests to follow.",
+    "Early mistakes in a whole-app build spread to the later parts."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The 80 percent comes from small additions to an app that already had a working structure and tests. In a whole build the model must make every design decision, connect all the parts and carry its early errors forward, so the pass rate is most likely lower than 80 percent.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The model is the same in both tasks.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "An existing, tested codebase gives a model patterns and feedback that help it more than the old code limits it.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The checks of the rebuild cover the behavior of the whole app and are about as strict as the checks of the features.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks if new projects in general are easier for a model than old, messy codebases.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the old app is stable and tested, and that the new task is the whole app and not one feature."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The features used the structure, the conventions and the tests of a working app. The rebuild has none of these and is a much larger task with many connected parts, so errors build up and fewer checks pass.",
+      "assumptions": [
+        "The checks of the rebuild are about as strict as the checks of the features."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The new task is larger and has no working base, and both facts lower the pass rate of a model.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Teams often report larger gains from AI tools on new projects than on old ones, because old code has hidden rules that a model breaks. An empty folder removes these limits.",
+      "assumptions": [
+        "The old code is hard to work with.",
+        "The new task has about the same size as the old one."
+      ],
+      "contradictsScenario": true,
+      "standing": "edge-case",
+      "reason": "The argument holds for a messy old codebase and for tasks of equal size. The setup gives a stable, tested app and a rebuild of the whole app.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A model has a limited context, and a large codebase uses part of it. An empty folder leaves the context free for the work.",
+      "assumptions": [
+        "The old code filled the context during the feature work.",
+        "The new code does not fill it during the rebuild."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A model reads only the files that a feature needs, and a whole-app build soon fills the context with its own new code.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The model, the product area and the kind of code are the same, so the last measured rate is the best available forecast.",
+      "assumptions": [
+        "The pass rate depends on the model and not on the task."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The pass rate depends on the task too, and the task changes from five additions to a whole app without a base.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The usual change in the pass rate of a model between feature work in an existing app and a whole-app build. The text gives the two tasks, and the player supplies the direction.",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": "Results of the same model on feature tasks and on whole-app builds."
+    },
+    {
+      "word": "too high / too low",
+      "decidedBy": "The planned 80 percent against the real pass rate of the rebuild.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

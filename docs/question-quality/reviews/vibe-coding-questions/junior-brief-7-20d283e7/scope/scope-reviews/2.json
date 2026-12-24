@@ -1,0 +1,100 @@
+{
+  "questionKey": "y0tAour74mEQ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A colleague who built a web shop from prompts, and \"most such builders\".",
+      "inEvidence": "Vibe coders in 101 practitioner sources, students in a think-aloud study, and hackathon participants.",
+      "standing": "match",
+      "explanation": "The colleague is one example of a person who builds from prompts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The colleague used the shop, and nobody read the code.",
+      "inEvidence": "Builders verify by running the app and \"rarely analyze or edit the code\".",
+      "standing": "match",
+      "explanation": "Opening pages, logging in and buying a product is a concrete form of a check by running the app.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A check by use most likely misses passwords stored as readable text.",
+      "inEvidence": "How builders check their apps. No result about which faults that check finds or misses.",
+      "standing": "wider",
+      "explanation": "The claim supports the setup, but the answer is about the faults that stay hidden. The missing fact is that use of an app shows faults in its visible behavior and not faults in how it stores data. The claim does not give that fact.",
+      "suggestedFix": "Add a ledger claim that a check by use leaves security or storage faults undetected, and cite it with this one."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Use without code reading leaves a fault unseen.",
+      "inEvidence": "Quality assurance is often skipped and code is rarely analyzed.",
+      "standing": "match",
+      "explanation": "Both present the practice as a gap in verification, and nothing in the claim points the other way.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No source or date is given for the habit of builders.",
+      "inEvidence": "Practitioner sources, students and a hackathon in 2025, with models not named.",
+      "standing": "match",
+      "explanation": "These limits do not change which of the four faults a check by use passes over.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"as most such builders do\" and \"most likely miss\".",
+      "inEvidence": "Vibe coders \"mostly verify by running the app\", with a moderate grade.",
+      "standing": "match",
+      "explanation": "\"Most\" follows \"mostly\", and the question asks only for the likely miss.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"grey literature review of 101 practitioner sources\", \"think-aloud study with students\" and \"hackathon observing limited engagement\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The kind of check decides which fault stays unseen.",
+      "inEvidence": "A description of verification habits.",
+      "severity": "none",
+      "explanation": "The question does not turn a correlation into a cause. The link between check and missed fault comes from the described steps, not from a measured association.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The setup states what this colleague did.",
+      "inEvidence": "What builders mostly do.",
+      "severity": "none",
+      "explanation": "The behavior of the colleague is a given fact of the scenario and is not derived from the group result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"most likely miss\"",
+      "inEvidence": "A frequent habit.",
+      "severity": "none",
+      "explanation": "The question asks for a likelihood and does not say that such a check always misses the fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No benchmark result explains the fault.",
+      "inEvidence": "No benchmark or corpus of system scores.",
+      "severity": "none",
+      "explanation": "The question compares four possible faults with the check that was done.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"most such builders\" check by use.",
+      "inEvidence": "Several sources: practitioners, students and hackathon participants.",
+      "severity": "none",
+      "explanation": "The evidence includes practitioners and more than one setting, so the phrase does not rest on students or on Replit alone.",
+      "suggestedFix": ""
+    }
+  ]
+}

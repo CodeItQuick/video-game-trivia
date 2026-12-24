@@ -1,0 +1,100 @@
+{
+  "questionKey": "PC1hTUkCWPcT",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a first programming course who write prompts for an AI model.",
+      "inEvidence": "917 introductory students in a prompt-centered course.",
+      "standing": "match",
+      "explanation": "The course type and the level of the students are the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Some exercises return a program that runs and has a bug that the teacher planted.",
+      "inEvidence": "Learners met \"a runnable bug in generated code\" in a course \"with injected bugs\".",
+      "standing": "match",
+      "explanation": "A planted bug in a program that runs is the injected runnable bug of the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of repairs that are code edits and not new prompts.",
+      "inEvidence": "Learners edit the code directly, or refine the prompt.",
+      "standing": "match",
+      "explanation": "The setup counts the same two repair actions that the claim contrasts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "More runnable bugs go with more code edits. Misleading prompts do not.",
+      "inEvidence": "A runnable bug goes with a direct edit, and a prompt fault \"leads them to refine the prompt\".",
+      "standing": "match",
+      "explanation": "The correct answer and the prompt-related wrong answers follow the two directions in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question stays with beginners in one course.",
+      "inEvidence": "One 2026 course, models not named.",
+      "standing": "match",
+      "explanation": "The scenario does not leave the course setting, and the unnamed model does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One change of the exercises gives a second explanation for the rise.",
+      "inEvidence": "Learners \"tend to\" edit the code. Moderate grade.",
+      "standing": "match",
+      "explanation": "The word \"also\" keeps the reading of the teacher open, so the change is a rival explanation and not the proven one.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"2,636 sessions from 917 introductory students in a 2026 prompt-centered course with injected bugs\". The bugs were injected, but the boundary does not say that students were assigned to the fault types"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The change of the exercises \"explains the rise in code edits\".",
+      "inEvidence": "The type of fault goes with the type of repair in course sessions. No assignment to conditions is stated.",
+      "severity": "minor",
+      "explanation": "\"Explains\" states an effect, while the boundary shows sessions without a stated assignment. The player still learns the right action: look at the fault type before a change in repairs is read as trust.",
+      "suggestedFix": "Ask \"Which change of the exercises could also explain the rise in code edits?\""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The share of repairs in a whole class.",
+      "inEvidence": "A tendency across many sessions.",
+      "severity": "none",
+      "explanation": "The setup uses percentages of a class, not the behavior of one student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The share rises from 30 to 60 percent.",
+      "inEvidence": "Learners \"tend to edit the code directly\".",
+      "severity": "none",
+      "explanation": "A higher share is what a tendency produces. The question does not say that each student edits the code.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The subject is the repair behavior of students.",
+      "inEvidence": "Course sessions, not benchmark scores of a system.",
+      "severity": "none",
+      "explanation": "No failed task of a system gets a cause from a score.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students in a first programming course.",
+      "inEvidence": "Introductory students.",
+      "severity": "none",
+      "explanation": "The finding about students stays with students.",
+      "suggestedFix": ""
+    }
+  ]
+}

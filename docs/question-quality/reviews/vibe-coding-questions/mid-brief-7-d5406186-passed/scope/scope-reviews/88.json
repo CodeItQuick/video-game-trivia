@@ -1,0 +1,100 @@
+{
+  "questionKey": "sq6ohomJsALO",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Games that coding agents generate, here a small puzzle game",
+      "inEvidence": "3,330 projects from 14 LLMs, 97 games across 11 genres built by coding agents, and board games from Claude 3.7 Sonnet",
+      "standing": "match",
+      "explanation": "A small puzzle game from an agent is one case of the generated games that were scored.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The agent builds from a specification and can start and play the game",
+      "inEvidence": "Projects scored against a specification, and agents that verified runtime behavior less well than they built",
+      "standing": "match",
+      "explanation": "Generation from a specification is the studied situation, and a check at runtime is part of the second benchmark.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The usual weakness is in the rules and the endings, not in whether the game starts",
+      "inEvidence": "'game rules and ending conditions are the hardest parts'",
+      "standing": "match",
+      "explanation": "The answer names endings and broken rules, the same two parts as the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A game that starts can still miss the specification",
+      "inEvidence": "Whether the project executes 'runs well ahead' of whether it meets the specification",
+      "standing": "match",
+      "explanation": "The option that only starts the game is wrong for the reason that the claim gives.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The line 'addresses' the weakness, with no promise that the agent then succeeds",
+      "inEvidence": "Coding agents built playable foundations better than they verified runtime behavior",
+      "standing": "match",
+      "explanation": "The limit on verification by agents does not change which line aims at the weak point.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'the usual weakness'",
+      "inEvidence": "'often not the game that was asked for', with a moderate grade over several benchmarks",
+      "standing": "match",
+      "explanation": "'Usual' states a tendency, as 'often' and 'hardest parts' do.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'Spec2Game, 14 LLMs and 3,330 generated projects', 'GameXpert-Bench, 97 games across 11 genres' and 'Boardwalk'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A line that addresses a known weakness",
+      "inEvidence": "Scores that show where generated games fail",
+      "severity": "none",
+      "explanation": "The question aims a check at the weak parts and does not state a measured gain from the line.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The weakness of 'games that agents generate'",
+      "inEvidence": "Results across thousands of projects",
+      "severity": "none",
+      "explanation": "The question names the group and does not say that this puzzle game has broken rules.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'usual weakness'",
+      "inEvidence": "'often' and 'the hardest parts'",
+      "severity": "none",
+      "explanation": "The word does not turn a frequent result into one that always occurs.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "A check planned before the game exists",
+      "inEvidence": "Benchmark scores across many games",
+      "severity": "none",
+      "explanation": "There is no failed game to explain, only a precaution against the common failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed coding agent",
+      "inEvidence": "14 LLMs in one benchmark, and coding agents in another",
+      "severity": "none",
+      "explanation": "The finding covers many models and genres, so it does not rest on one tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

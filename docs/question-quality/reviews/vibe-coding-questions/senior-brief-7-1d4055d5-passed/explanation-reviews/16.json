@@ -1,0 +1,15 @@
+{
+  "explanationKey": "lNW/4lpWf5EN",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The result \"degrades once the model chains more than a few calculations\", which supports lower reliability for the chain of 30.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Ten correct sheets, two calculations, the chain of 30, familiar rules and the view of the whole business all appear in the setup or the answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It supports the answer with a measured effect of chain length and with the weak results on whole spreadsheets. It does not say that an early error spoils later values, but the finding is a reason and not a repetition.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"Simple steps and familiar rules do not protect the model, because the length of the chain changes and not the steps\" tells the player that the difficulty of one step is the wrong thing to look at.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Each study is named with what it tested. \"So ten correct sheets ... say little\" is the conclusion, and the advice to check the chain is not presented as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says that the chain finding is from GPT models on \"small problem statements\", and that the other test had 18 agents on finance spreadsheets, both in 2026.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It ends with an action: \"Check the results along the chain before you use the model.\"", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup states that each calculation uses an earlier result and that none is harder than before. The explanation needs no other fact of the case.", "suggestedFix": "" }
+  ]
+}

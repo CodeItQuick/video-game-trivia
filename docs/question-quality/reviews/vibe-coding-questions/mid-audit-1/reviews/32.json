@@ -1,0 +1,98 @@
+{
+  "questionKey": "c9Skbl4JTBSE",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A team gives a coding agent only a plain-language feature request for a real repository. According to benchmarks from 2025, how will the attempt probably end?",
+  "inferredObjective": "The player knows that agents had low success rates on feature work in real repositories, and so plans for review and more specification.",
+  "givenInformation": [
+    "The task adds a feature.",
+    "The repository is real.",
+    "The agent gets a plain-language request only.",
+    "The evidence is a benchmark from 2025."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Benchmarks of feature addition from natural-language descriptions, such as NoCode-bench and FEA-Bench, reported that the best agents solved a clear minority of the tasks.",
+  "confidence": 0.83,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The evidence is a feature-addition benchmark and not an issue-fix benchmark such as SWE-bench Verified.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The name or the task type of the benchmark."
+    },
+    {
+      "text": "Success means that the change passes the tests of the repository.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The benchmark evidence of 2025 is the well-known SWE-bench Verified leaderboard, where top agents solved most tasks.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "A statement that the benchmark measured feature additions from plain-language descriptions."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A feature touches several files and needs unstated project conventions. Benchmarks of exactly this task reported low solve rates in 2025.",
+      "assumptions": ["The benchmark tested feature additions."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The scenario is feature addition, and the benchmarks nearest to it reported that most attempts failed.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Agents improved quickly, and a clear request can be enough for a small feature.",
+      "assumptions": ["No task in the benchmark failed."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "No repository benchmark of 2025 showed full success.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "By late 2025 the top agents solved more than two thirds of SWE-bench Verified, which uses real repositories and plain-language issues.",
+      "assumptions": ["SWE-bench Verified is the evidence that the question means."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "That benchmark holds mostly bug fixes, so it is weaker evidence for a feature. The question does not say which benchmark it uses.",
+      "resolvedBy": "The task type of the benchmark."
+    },
+    {
+      "answer": "D",
+      "argument": "An agent can stop and ask for more facts when the request is vague.",
+      "assumptions": ["The agent refuses unclear work."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Coding agents start work on nearly each request.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["the 2025 benchmark evidence"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "\"The 2025 benchmark evidence\" does not say which benchmark. A player who knows the high SWE-bench Verified scores of 2025 can pick \"Usually succeeds\" with good reason, while feature-addition benchmarks point to \"Usually fails\".",
+      "recommendation": "Say that the 2025 benchmark tested feature additions from plain-language descriptions."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Always succeeds\" and \"Never attempts\" are absolute claims that a person with some knowledge drops at once. Only \"Usually succeeds\" competes.",
+      "recommendation": "Replace the two absolute answers with plausible outcomes, for example a success rate near one half or success on single-file features only."
+    }
+  ],
+  "verdict": "reword"
+}

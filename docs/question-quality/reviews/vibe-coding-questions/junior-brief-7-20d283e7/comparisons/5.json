@@ -1,0 +1,7 @@
+{
+  "questionKey": "/uC85iePiZnu",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both name a silent failure: the script loses records and still ends cleanly. Both ask the player to recognize it from the symptoms. The question asks for \"the most likely cause\", so diagnosis fits. The player must know that a crash normally shows as an error, that code can drop bad input without one, and that an old page does not empty a database.",
+  "flags": []
+}

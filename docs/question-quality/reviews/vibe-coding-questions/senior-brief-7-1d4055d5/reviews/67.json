@@ -1,0 +1,55 @@
+{
+  "questionKey": "tE+5FMBPQvev",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In earlier hackathons men did most of the building, and both genders shared the idea work. Now all participants have the same AI tools. How does the reported tool use of women differ from that of men for coding and for brainstorming?",
+  "inferredObjective": "The player knows that equal access to AI tools does not by itself change who does which work, so the tool use follows the existing roles.",
+  "givenInformation": [
+    "Men did most of the technical building at past events",
+    "Women and men worked equally on the ideas",
+    "Each participant gets the same generative AI tools this year",
+    "The survey asks how much each person used the tools for coding and for brainstorming"
+  ],
+  "explanationOnly": [
+    "The hackathon study and its survey numbers",
+    "Reasons for the division of roles in teams, such as confidence and earlier experience"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "People use a tool in the work that they do. If the men still do most of the building, they use the tools more for code, and the equal work on ideas gives equal use for brainstorming.",
+  "confidence": 0.86,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The division of roles from the past events continues this year.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Access to the tools alone does not move people into a new role during a short event.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Women and men worked equally on the ideas.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The tools open the coding work to people who did not build before, so the earlier roles do not predict the use.", "answer": "A", "removedByText": true, "resolvedBy": "The setup gives the earlier roles as the only basis for a prediction and names no change except equal access." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A person with less coding practice gains the most from generated code, so women can use the tools more to join the building.", "assumptions": ["The tools change the division of roles at once"], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs a change of roles that the setup does not suggest.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The tool use follows the task. The tasks were unequal for the code and equal for the ideas, and nothing in the event changes this.", "assumptions": ["The roles continue"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only pattern that agrees with both facts about the past events.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Several surveys report lower general use of generative AI by women, which can include brainstorming.", "assumptions": ["The general gap in adoption also holds inside an event that gives the tools to all"], "contradictsScenario": false, "standing": "wrong", "reason": "Each participant has the tools, and the women share the idea work equally, so a gap for brainstorming has no support in the facts.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Equal access removes the barrier, so both groups use the tools in the same way.", "assumptions": ["Access was the cause of the earlier division"], "contradictsScenario": false, "standing": "wrong", "reason": "The earlier division was about roles in the team, and access to a tool does not remove it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The setup says that \"men did most of the technical building\" and that both \"worked equally on the ideas\". Answer B repeats these two facts, so a careful reader without software knowledge can map them to the answer.",
+      "recommendation": "Accept this as a reasoning question, or give the earlier roles in a less direct form."
+    },
+    {
+      "part": "answer D",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "Answer D says \"equally\" two times, while answers A and B say \"about equally\". The exact claim of D is easier to reject for a survey.",
+      "recommendation": "Write \"about equally\" in answer D also."
+    }
+  ],
+  "verdict": "keep"
+}

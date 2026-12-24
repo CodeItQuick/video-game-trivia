@@ -1,0 +1,13 @@
+{
+  "questionKey": "001VbVM0vvvR",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives describe a rule that follows likes and so removes the style that serves repair speed better. The player goes from a stated rule forward to its result, so prediction fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup ends with \"The goal of the course is faster repairs\", the question asks for the risk \"for this goal\", and only one answer has the words \"faster repairs\". A player can match the goal with the answer and needs no knowledge of proxy measures.",
+      "suggestedFix": "Give the wrong answers an effect on repair time too, so that the match of the words \"faster repairs\" does not select the answer."
+    }
+  ]
+}

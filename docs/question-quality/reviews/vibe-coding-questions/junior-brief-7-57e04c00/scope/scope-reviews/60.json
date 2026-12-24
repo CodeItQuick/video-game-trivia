@@ -1,0 +1,100 @@
+{
+  "questionKey": "rdDivY+AxwXQ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A developer who works with a coding agent",
+      "inEvidence": "GitHub Copilot traces of 3.2 million users, and 4,300 Claude Code and Codex sessions",
+      "standing": "match",
+      "explanation": "The traces come from coding agents in real use, which is the case in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A two-hour session with 12 messages, so there are gaps of minutes between turns",
+      "inEvidence": "Agent sessions with several turns, where \"the gaps between turns are user idle periods of minutes\"",
+      "standing": "match",
+      "explanation": "About ten minutes for each message fits quick agent turns with user gaps of minutes. It is not the streamed chat situation that the boundary keeps apart.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How session time divides between developer and agent, and so how the length changes",
+      "inEvidence": "Where the waits in a session sit",
+      "standing": "match",
+      "explanation": "The reason in the answer, \"the developer uses most of the time\", is the measured result. The small fall in length follows by arithmetic from a small agent share.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The developer side is the larger part",
+      "inEvidence": "\"the long waits sit at the user\" and agent turns \"complete quickly\"",
+      "standing": "match",
+      "explanation": "Both put the larger share on the side of the person.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "An agent session of the present time",
+      "inEvidence": "2026 agent workloads, and not the 2025 chat sessions where users waited for the model",
+      "standing": "match",
+      "explanation": "The setup says \"coding agent\", so a player does not learn this for streamed chat.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "What \"most likely\" happens to a session like this one",
+      "inEvidence": "Moderate grade from large production traces",
+      "standing": "match",
+      "explanation": "The question asks for the probable result and gives no exact number.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Production GitHub Copilot traces of 3.2 million users in June 2026, and 4,300 Claude Code and Codex sessions\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A change to a model that is two times as fast makes the session a little shorter",
+      "inEvidence": "Traces that show where time goes. No study changed the speed of the model and measured the session again",
+      "severity": "minor",
+      "explanation": "The question predicts the effect of a change from observed traces, and developers can react to a faster model in ways that the traces do not show. The belief that remains, that model speed is a small part of session time, is still the measured finding.",
+      "suggestedFix": "Add to the question: \"if the developer works in the same way as before\"."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"a session like this one\"",
+      "inEvidence": "A pattern over many sessions",
+      "severity": "none",
+      "explanation": "The question asks what is most likely, so the group pattern is not certain for this developer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"most likely\"",
+      "inEvidence": "A typical pattern of quick turns and long user gaps",
+      "severity": "none",
+      "explanation": "Sessions with long agent turns stay possible in the wording.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained",
+      "inEvidence": "Time traces",
+      "severity": "none",
+      "explanation": "The question is about duration, and no system fails a task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed coding agent in a company",
+      "inEvidence": "Three coding agents in production use",
+      "severity": "none",
+      "explanation": "The finding covers Copilot, Claude Code and Codex, so it does not rest on one tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

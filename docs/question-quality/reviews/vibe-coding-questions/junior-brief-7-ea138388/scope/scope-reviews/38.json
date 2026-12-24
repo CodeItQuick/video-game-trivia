@@ -1,0 +1,100 @@
+{
+  "questionKey": "Z8/ep6AwfOF0",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Marketing staff who cannot program.",
+      "inEvidence": "'marketing and sales professionals', described as people who cannot program.",
+      "standing": "match",
+      "explanation": "The staff belong directly to the studied group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The staff know that the AI often errs, and they check a data report that the AI made with code.",
+      "inEvidence": "Business users who were 'warned that the AI errs' verified AI-generated code.",
+      "standing": "match",
+      "explanation": "The knowledge of errors is the same as the warning. The report made with code is a concrete case of work that includes AI-generated code, and the ten hidden errors are the test in the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The staff miss several errors that need code knowledge and several that need only careful reading.",
+      "inEvidence": "Users 'still missed critical flaws, many needing no technical knowledge'.",
+      "standing": "match",
+      "explanation": "'Many needing no technical knowledge' supports misses among the reading errors, and the other missed flaws support misses among the code errors.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Knowledge that the AI errs does not lead to a reliable check.",
+      "inEvidence": "Users missed flaws in spite of the warning.",
+      "standing": "match",
+      "explanation": "The word 'still' in the claim gives the same relation between the warning and the misses.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Staff without programming skill, and no aid such as a new format.",
+      "inEvidence": "Reformatting in steps 'helped only partly'. Results for beginners are consistent.",
+      "standing": "match",
+      "explanation": "The scenario offers no aid, so the partial help does not change the expected result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'most likely', and 'several' errors.",
+      "inEvidence": "Moderate grade, 'cannot reliably verify'.",
+      "standing": "match",
+      "explanation": "'Several' gives no exact rate, and the question asks for the most likely result.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'A 2025 survey study of marketing and sales professionals'. The claim does not say that the researchers assigned the conditions."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question predicts the result of a check and gives no reason for the misses.",
+      "inEvidence": "Users without programming skill missed flaws after a warning.",
+      "severity": "none",
+      "explanation": "The answer repeats the observed result in a new case and does not name what produces it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One test with one staff group, 'most likely'.",
+      "inEvidence": "A result across business users.",
+      "severity": "none",
+      "explanation": "The result is for a group and is given as the likely one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The staff probably miss several errors of the two kinds.",
+      "inEvidence": "Users cannot verify 'reliably'.",
+      "severity": "none",
+      "explanation": "The question does not say that such staff always miss errors or find none.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The check by people is the subject, and no system failure is explained.",
+      "inEvidence": "A study of people, with no benchmark scores.",
+      "severity": "none",
+      "explanation": "No difference between systems is used in the scenario or the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Marketing staff with an AI tool that writes code.",
+      "inEvidence": "Marketing and sales professionals, with consistent results for beginners.",
+      "severity": "none",
+      "explanation": "The finding is applied to the professional group from which it comes, and no wider group is named.",
+      "suggestedFix": ""
+    }
+  ]
+}

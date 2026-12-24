@@ -1,0 +1,15 @@
+{
+  "explanationKey": "arPPZJhIviuJ",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It concludes \"so 14 of 20 is probably too high\", and both findings say that such frameworks are harder.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 14 of 20, the framework of the company, less code, fewer choices and tests of behavior are all displayed. The 392 tasks and eight frameworks belong to the cited research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "Two separate findings, on popularity and on conventions, are applied to the case with \"The framework of the company is both\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The last sentence accepts the true half, that tests check only behavior, and then shows the error: \"the behavior must come from code that uses the framework correctly\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"Found\" introduces each result, and \"probably\" marks the estimate for the company. \"The generated backends did not show this gain\" stays inside the finding about convention-heavy frameworks.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the benchmark, both years, the 392 backend tasks and the eight frameworks. The best score of one model in 2025 does not change the direction of the estimate.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to expect a lower pass rate when a result from a popular, minimal framework is carried to a rare one with many conventions.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That few developers know the framework and that it works through naming conventions is stated in the setup, so \"both\" rests on given facts.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "te6YkPlktf8a",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "40 small browser games that an AI model generated from written specifications.",
+      "inEvidence": "3,330 generated projects from 14 LLMs, 97 games across 11 genres, and generated board games.",
+      "standing": "match",
+      "explanation": "Small generated games with a specification are a case of the artifacts that were studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "36 of 40 games start without an error, and acceptance depends on the specification.",
+      "inEvidence": "Whether a project executes was compared with whether it meets the specification.",
+      "standing": "match",
+      "explanation": "The setup puts the player at the gap that the claim describes, between a game that runs and the game that was asked for.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Games that fail their specification in the rules or in the decision on the winner.",
+      "inEvidence": "Game rules and ending conditions are the hardest parts.",
+      "standing": "match",
+      "explanation": "\"Check the rules and the winner\" after a full match covers the rules and the ending condition.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "More games run than meet the specification, so a test of the rules removes the most games.",
+      "inEvidence": "Execution \"runs well ahead of\" conformance to the specification.",
+      "standing": "match",
+      "explanation": "The expected loss is on the side of conformance in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question gives no number for the games that the test removes.",
+      "inEvidence": "Results differ by benchmark, and one model produced 55.6 percent of board games with no errors.",
+      "standing": "match",
+      "explanation": "The boundary contains no limit that moves the largest expected loss to another test.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"do you expect to remove the most games\".",
+      "inEvidence": "Moderate grade, with three benchmarks that point the same way.",
+      "standing": "match",
+      "explanation": "The question asks for an expectation, which fits a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Spec2Game, 14 LLMs and 3,330 generated projects\", \"GameXpert-Bench, 97 games across 11 genres\" and \"Boardwalk\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question asks which test finds the most failures.",
+      "inEvidence": "Rates of execution and of conformance.",
+      "severity": "none",
+      "explanation": "The question gives no cause for the failures.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "An expectation for a set of 36 games.",
+      "inEvidence": "Rates across large sets of generated games.",
+      "severity": "none",
+      "explanation": "The word \"expect\" and the use of a set keep the result a likely one, and no single game is judged.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The full match is expected to remove the most games.",
+      "inEvidence": "A game that runs is \"often\" not the game that was asked for.",
+      "severity": "none",
+      "explanation": "The question does not say that each game fails or that the result is certain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question selects a test before any failure is known.",
+      "inEvidence": "Differences across benchmark tasks.",
+      "severity": "none",
+      "explanation": "The benchmark result directs a search and does not explain why one game failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One unnamed AI model.",
+      "inEvidence": "14 LLMs in one benchmark, and coding agents and Claude 3.7 Sonnet in two others.",
+      "severity": "none",
+      "explanation": "The evidence covers many models, so an unnamed model is a fair case.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "31snFN6bFZX/",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives look for the evidence that beginners checked the output of the assistant. The blind objective adds why: only a wrong program shows if a check took place. The question asks for the number that shows this.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind review says that no knowledge is necessary. Only one answer mentions 'wrong programs' that were 'handed in unchanged', which is the plain opposite of 'verify the programs before they hand them in'. Logic alone finds it.",
+      "suggestedFix": "Replace the weakest wrong answer, the one about messages for one exercise, with a number that also counts wrong programs but does not show a check, such as the share of wrong programs in the whole month."
+    }
+  ]
+}

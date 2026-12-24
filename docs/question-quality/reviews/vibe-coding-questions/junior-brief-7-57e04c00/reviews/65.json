@@ -1,0 +1,48 @@
+{
+  "questionKey": "F5VDbjJBW8RE",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A page gets worse over ten rounds in which a person only rates and a chat model decides what to do next. The question asks which change to this loop removes the probable reason for the decline.",
+  "inferredObjective": "The player knows that a person must hold the direction of an iterative build, and that a model can take the evaluation role with less harm.",
+  "givenInformation": [
+    "A page is built in many rounds.",
+    "A person rates each version.",
+    "A chat model reads the rating and writes the next instruction for the coding model.",
+    "The page after ten rounds is worse than in round two."
+  ],
+  "explanationOnly": [
+    "Experiments on repeated vibe coding compare loops that a person directs with loops that a model directs."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The person has the goal in mind but gives only a rating, so the model invents the direction in each round and the page drifts. If the person writes the instructions, the direction comes from the one who knows the goal.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The decline comes from the instructions that the model writes, and not from the coding model.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The chat model already sees the earlier versions and ratings, so that lost history is not the cause.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A sentence that says what the chat model sees in each round: only the last rating, or the full history." }
+  ],
+  "otherReadings": [
+    { "reading": "The chat model reads only the newest rating, so it does not know what made round two good. The cause is lost history.", "answer": "D", "removedByText": false, "resolvedBy": "Say that the chat model keeps all earlier versions and ratings in view." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A rating says how good the page is, but not where it must go. The person who knows the goal must give the direction, and a model can do the scoring.", "assumptions": ["Direction, not history, is the weak point of the loop."], "contradictsScenario": false, "standing": "defensible", "reason": "It moves the person to the step that decides each change, and the setup puts the model there.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A longer rating carries more of the intent of the person to the model.", "assumptions": ["The chat model turns a long rating into a faithful instruction."], "contradictsScenario": false, "standing": "wrong", "reason": "The model still selects the direction, and a longer judgment of the page is not an instruction.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A second model can find a vague or harmful instruction before it reaches the code.", "assumptions": ["The second model knows the goal."], "contradictsScenario": false, "standing": "wrong", "reason": "It adds one more model without the goal of the person, so the drift stays.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Round two was better, so the loop lost something good. A model that sees all versions can go back to what worked, and lost context over many rounds is a known failure of chat models.", "assumptions": ["The chat model sees only the newest rating now."], "contradictsScenario": false, "standing": "defensible", "reason": "The setup says only that the model 'reads the rating', which supports the view that it has no history.", "resolvedBy": "A fact in the setup that the chat model already sees each earlier version and rating." }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The probability of each cause of the decline: a model that directs, or a model without the history.", "isStated": false, "changesAnswer": true, "resolvedBy": "A fact that excludes lost history as the cause." }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "The setup says that the chat model 'reads the rating' and names no other input. A player who knows about lost context can conclude that the model forgot the good version of round two, and answer D repairs exactly that. Answer A is also defensible, and no fact makes one cause 'most likely'.",
+      "recommendation": "Add to the setup that the chat model sees all earlier versions and ratings, and change answer D so that it does not repeat this fact."
+    }
+  ],
+  "verdict": "reword"
+}

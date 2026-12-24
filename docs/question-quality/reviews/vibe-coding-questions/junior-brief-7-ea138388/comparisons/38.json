@@ -1,0 +1,7 @@
+{
+  "questionKey": "Z8/ep6AwfOF0",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives expect that warned staff who cannot program also miss errors that careful reading can find. The setup gives the start state and the hidden errors, and the player names the result, so prediction fits. The setup invites the tidy split between reading errors and code errors, so the text alone does not give the answer.",
+  "flags": []
+}

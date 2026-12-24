@@ -1,0 +1,100 @@
+{
+  "questionKey": "lwbJTG3VB7yE",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Nine colleagues 'from non-coders to professional developers' who vibe coded a tool.",
+      "inEvidence": "'Non-coders, novices and professional developers' in a survey of 162 vibe coders, and students on Replit.",
+      "standing": "match",
+      "explanation": "The colleagues cover the same range of experience as the vibe coders in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each builder tested the tool, reported errors and rated the quality of the tool.",
+      "inEvidence": "Builders judge the quality of vibe-coded software and evaluate, debug and verify it.",
+      "standing": "match",
+      "explanation": "Self-evaluation of one's own vibe-coded software is the situation of the claim. The company is only a setting.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The record that best points to faults that the builder missed.",
+      "inEvidence": "The capacity to 'evaluate, debug and verify' differs with experience, and the perceived quality is similar.",
+      "standing": "match",
+      "explanation": "A missed fault is a direct result of a weak capacity to verify. The similar perception also shows why the ratings do not separate the tools.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The experience of the builder tells where checks by the builder are weak.",
+      "inEvidence": "The capacity to verify 'differs with experience'.",
+      "standing": "match",
+      "explanation": "The question uses experience as the predictor, as the claim does. The boundary example also puts the advanced students ahead.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Small internal tools, with no named AI product.",
+      "inEvidence": "One survey and one think-aloud study with students on Replit.",
+      "standing": "match",
+      "explanation": "No limit in the boundary favors another record, and none stops the use of experience to set a test order.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Which record to use when there is time for only three tools.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question asks for the best basis for a choice under limited time. It does not promise that the three tools have faults.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'A 2026 survey of 162 vibe coders, and a 2025 think-aloud study'."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Experience is a record for the selection of tools.",
+      "inEvidence": "The capacity to verify varies with experience.",
+      "severity": "none",
+      "explanation": "A selection by experience needs only the association, and the question predicts no effect of a change in experience.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Three of nine tools are picked by the experience of the builder.",
+      "inEvidence": "A difference between groups with different experience.",
+      "severity": "none",
+      "explanation": "The pick sets a priority. The question does not say that a specific builder missed a fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Experience is the best of four records.",
+      "inEvidence": "The capacity differs with experience.",
+      "severity": "none",
+      "explanation": "The question ranks the records and does not present missed faults as certain for a group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task gets an explanation.",
+      "inEvidence": "No benchmark is part of the claim.",
+      "severity": "none",
+      "explanation": "The question looks for tools to test and not for the reason of a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Colleagues in a company, professional developers included.",
+      "inEvidence": "The survey covers non-coders, novices and professional developers.",
+      "severity": "none",
+      "explanation": "The claim itself includes professionals, so the finding does not rest on the Replit students alone.",
+      "suggestedFix": ""
+    }
+  ]
+}

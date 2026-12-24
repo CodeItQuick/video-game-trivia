@@ -1,0 +1,100 @@
+{
+  "questionKey": "0OZLZv1ysOVv",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A student in a first programming course who can read simple code",
+      "inEvidence": "\"917 introductory students\" in a prompt-centered course",
+      "standing": "match",
+      "explanation": "The student is one example of the introductory students that were studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The prompt is correct, the program runs, and it ignores the last number of the list",
+      "inEvidence": "\"a runnable bug in generated code\", separate from \"a wrong program caused by the prompt\"",
+      "standing": "match",
+      "explanation": "The setup excludes a fault in the prompt and describes a program that runs with a bug. That is the first of the two situations in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "\"a correct program at the next attempt\"",
+      "inEvidence": "\"succeed more often next attempt\"",
+      "standing": "match",
+      "explanation": "The goal in the setup is the measure of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "For this bug, a direct edit is a better step than a changed or repeated prompt",
+      "inEvidence": "Learners with a runnable bug \"tend to edit the code directly and succeed more often next attempt\"",
+      "standing": "wider",
+      "explanation": "The claim contrasts learners who meet a runnable bug with learners whose prompt caused the fault. It gives no success rate for an edit against a new prompt on the same bug, and the advice needs that comparison.",
+      "suggestedFix": "Change the question to \"Which next step fits what successful students usually do with such a bug?\""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A fault in the program of a course exercise",
+      "inEvidence": "A prompt-centered course \"with injected bugs\", models not named",
+      "standing": "match",
+      "explanation": "The studied bugs were injected, and the bug here comes from the model. The student sees a correct prompt and a faulty program in both cases, so the limit does not change the step.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which next step do you advise\"",
+      "inEvidence": "Grade moderate, \"tend to\" and \"more often\"",
+      "standing": "match",
+      "explanation": "Advice is a choice of the most promising step. The question does not say that the edit always succeeds.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"2,636 sessions from 917 introductory students in a 2026 prompt-centered course with injected bugs\": the bugs were injected, but the learners chose to edit the code or to refine the prompt"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The advice implies that a direct edit leads to success at the next attempt",
+      "inEvidence": "Learners with a runnable bug tended to edit and also succeeded more often. The choice to edit was not assigned",
+      "severity": "minor",
+      "explanation": "The claim puts the edit and the success together but does not isolate the effect of the edit. A player who learns the exact finding still edits the code here, because the setup says that the prompt already states each rule correctly.",
+      "suggestedFix": "Change the question to \"Which next step fits what successful students usually do with such a bug?\""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Advice to one student",
+      "inEvidence": "A tendency across 917 students",
+      "severity": "none",
+      "explanation": "The question asks for advice and does not promise the result for this student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "A recommended step toward a correct program",
+      "inEvidence": "\"succeed more often\"",
+      "severity": "none",
+      "explanation": "No word in the question or in the answer makes the success sure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The fault is at the end of the loop",
+      "inEvidence": "Course sessions, not a benchmark across tasks",
+      "severity": "none",
+      "explanation": "The place of the fault comes from the symptom in the setup, the ignored last number. It does not come from a general rate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A student in an introductory course with an unnamed model",
+      "inEvidence": "Introductory students, \"Models not named\"",
+      "severity": "none",
+      "explanation": "The question stays with beginners in a course and does not advise professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

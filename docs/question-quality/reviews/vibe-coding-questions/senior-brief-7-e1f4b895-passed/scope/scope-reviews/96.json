@@ -1,0 +1,100 @@
+{
+  "questionKey": "GoWHf+QuwP3c",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Beginners who use ChatGPT.",
+      "inEvidence": "37 students with ChatGPT, 30 novices with GPT-4o, and engineering students with generated MATLAB code.",
+      "standing": "match",
+      "explanation": "The beginners and the tool of the setup are in the studied groups.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The task is one that ChatGPT cannot solve directly, and each student sends many messages.",
+      "inEvidence": "\"a task it could not solve directly\", with repeated prompting.",
+      "standing": "match",
+      "explanation": "The setup repeats the studied situation: a hard task and a long series of messages with new code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Messages that name the line and the reason show diagnosis. Message count does not.",
+      "inEvidence": "Novices submit the wrong code and ask for a fix \"instead of diagnosing the fault\".",
+      "standing": "match",
+      "explanation": "The claim separates repeated submission from diagnosis of the fault. The answer uses that separation to say which message would count as diagnosis.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Many messages with new code are not a sign of independent diagnosis.",
+      "inEvidence": "The loop of repeated requests replaces diagnosis.",
+      "standing": "match",
+      "explanation": "The doubt about the statement of the teacher goes the same way as the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No statement about what the students learned.",
+      "inEvidence": "The learning outcomes of the studies belong to another ledger topic.",
+      "standing": "match",
+      "explanation": "The question stays with the content of the messages and does not enter the learning outcomes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Which content \"supports\" the statement.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "\"Supports\" asks for evidence in favor, not for proof, and the question does not say what these students really did.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"37 students with ChatGPT in 2025 on a task it could not solve directly, 30 novices with GPT-4o in 2024 who relied on repeated prompting\". The boundary describes behavior and names no assigned conditions"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No effect of ChatGPT on the students is stated.",
+      "inEvidence": "Observed behavior on a hard task.",
+      "severity": "none",
+      "explanation": "The question asks what counts as evidence for a statement, not what produced the behavior.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The behavior of this class stays open until the messages are read.",
+      "inEvidence": "Results about groups of novices.",
+      "severity": "none",
+      "explanation": "The question does not say that these students failed to diagnose. It tells the teacher where to look.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Some student messages can contain a diagnosis.",
+      "inEvidence": "Novices fall into the loop instead of diagnosing.",
+      "severity": "none",
+      "explanation": "The answer allows for students who do diagnose, so it does not make the loop universal.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The setup says only that ChatGPT cannot solve the task directly.",
+      "inEvidence": "The task was one that the model could not solve directly.",
+      "severity": "none",
+      "explanation": "The failure of the model is a given and gets no explanation from a benchmark.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Beginners with ChatGPT.",
+      "inEvidence": "Students and novices with ChatGPT and GPT-4o.",
+      "severity": "none",
+      "explanation": "The question does not extend the result to professionals or to other tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

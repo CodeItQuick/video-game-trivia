@@ -1,0 +1,15 @@
+{
+  "explanationKey": "0Ti/2nSySpaX",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Technical expertise predicted success, and AI familiarity and communication skill did not\" leads to \"So student B has the better chance\", which is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Clear texts, daily use, the programming knowledge of student B and the idea that ChatGPT divides the work are all displayed. The study of 36 students is given as research and not as the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why programming knowledge matters: without it, learners \"could not turn a task into requests that the model could act on\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It accepts that clear texts look like the natural advantage, then says that \"they do not tell a person which parts an app needs\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The two findings are tied to their studies and match the evidence. The conclusion about student B starts with \"So\", and the last sentence calls it \"a tendency and not a rule\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"The studies are small and used the ChatGPT versions of their time\" gives the sample and age limits, and the text names students from other subjects as the population.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to expect more from some technical knowledge than from chat habit or good prose, because \"the person still decides what to request\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the habits, the writing skill and the programming knowledge of both students. That an app has parts to request is subject knowledge.", "suggestedFix": "" }
+  ]
+}

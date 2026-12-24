@@ -1,0 +1,37 @@
+{
+  "questionKey": "V5hUc26FxMJP",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A vendor demo showed only successful feature prompts. Which second demo covers the sort of prompt that students will send most often in real use?",
+  "inferredObjective": "The player knows that prompts about faults make up the largest part of student vibe coding, and that a demo without failures hides this.",
+  "givenInformation": [
+    "You choose an AI app builder for students who will vibe code web apps.",
+    "The vendor added ten features with ten prompts, and each one worked.",
+    "You can ask for one more demo."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "In practice, students spend most prompts on reports and repairs of things that do not work. The first demo showed none of these.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Students send more prompts about faults than prompts for new features.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The ten successes in the demo are not typical for students.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for the demo with the hardest test of the tool.", "answer": "B", "removedByText": true, "resolvedBy": "The question names the kind of prompt that the students send most as the criterion." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Students are there to learn, so they ask the tool to explain the code.", "assumptions": ["Students who vibe code study the code."], "contradictsScenario": false, "standing": "wrong", "reason": "Students who vibe code mostly look at the running app and seldom ask about the code.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An app grows with features, so feature prompts look like the main activity, and size makes them harder.", "assumptions": ["Feature prompts are more frequent than repair prompts."], "contradictsScenario": false, "standing": "wrong", "reason": "One feature request often leads to several repair prompts, so repairs are more frequent. Student apps are also seldom much larger.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Each project starts from a short description, and students can start several projects.", "assumptions": ["Students restart often."], "contradictsScenario": false, "standing": "wrong", "reason": "A start occurs once per app, while other prompts repeat many times.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Features fail often in real use, and each failure needs one or more prompts.", "assumptions": ["Failures are common for students."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the prompt that repeats most in student work.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most", "decidedBy": "The number of prompts of each kind that the students send", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

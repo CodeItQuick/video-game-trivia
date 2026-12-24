@@ -1,0 +1,47 @@
+{
+  "questionKey": "TENFaMDc42lJ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A manager claims that a generated prototype is almost ready for production because its screens are complete and liked. Which number checks that claim best?",
+  "inferredObjective": "The player knows that finished screens of a prototype hide missing integration work, and that connections to real systems show production readiness.",
+  "givenInformation": [
+    "The app is a vibe coded prototype for room bookings in one company",
+    "All 12 screens are complete",
+    "Users like the screens",
+    "The manager claims 90 percent readiness for production"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "A booking app in production needs real calendar data and real logins. Prototype screens often run on sample data, so this count measures the work that the claim ignores.",
+  "confidence": 0.86,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Screens of a prototype can look complete while they use sample data", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The production app must use the calendar and login systems of the company", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "\"Finish their tasks\" in answer D means a completed flow in the prototype, not a real booking in the live calendar", "kind": "missing", "changesAnswer": true, "resolvedBy": "Words in answer D that say where the users finish the tasks" }
+  ],
+  "otherReadings": [
+    { "reading": "A user finishes a task only when a real room is booked, so the count of answer D already includes the live systems and all other working behavior", "answer": "D", "removedByText": false, "resolvedBy": "Say in answer D that the tasks are finished in the prototype or in a user test" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Integration with the real systems is the part that a prototype fakes. The count shows how much of the app is more than a picture.", "assumptions": ["Some screens still use sample data"], "contradictsScenario": false, "standing": "defensible", "reason": "It measures a production need that complete and popular screens do not show.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A screen that fails in a demo is surely not ready, so the count finds clear gaps.", "assumptions": ["The demo exercises production conditions"], "contradictsScenario": false, "standing": "wrong", "reason": "A demo follows a prepared path on prototype data, so a pass says little about production.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Company software must follow the design rules before a release.", "assumptions": ["Design is the main open work"], "contradictsScenario": false, "standing": "wrong", "reason": "It measures appearance again, which is the part that the report already covers.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Production software exists so that users finish tasks. If they book real rooms, the integration must work as well.", "assumptions": ["A finished task is a real booking"], "contradictsScenario": false, "standing": "defensible", "reason": "With a real booking as the finished task, this outcome is broader than the count in A. The text does not exclude that meaning.", "resolvedBy": "Say that the users finish the tasks in the prototype" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How well the count measures readiness for production", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "one-defensible-answer",
+      "severity": "major",
+      "explanation": "\"Let the users finish their tasks\" has two meanings. In a prototype test it is a click path on sample data. In real use it is a booked room, which needs the live calendar and login, so D then measures readiness at least as well as A.",
+      "recommendation": "Limit answer D to the prototype, for example with \"in a test of the prototype\"."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "C7P7WvAGwja7",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Office staff who cannot program and ask for small tools.",
+      "inEvidence": "\"real prompts from non-technical users\".",
+      "standing": "match",
+      "explanation": "Staff without programming skill are non-technical users, and their requests are real prompts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "GPT-4o writes the code, no developer corrects it, and a platform deploys each tool automatically.",
+      "inEvidence": "GPT-4o on a function-as-a-service platform, with \"deployment abstracted away\".",
+      "standing": "match",
+      "explanation": "The model and the automatic deployment are those of the study. The earlier period with manual deployment is only background.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The part of the tools that work as asked.",
+      "inEvidence": "Working code built and deployed for 71.47 percent of the prompts.",
+      "standing": "match",
+      "explanation": "Both count requests that end in a working, deployed tool.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Automatic deployment leaves a large part of the requests unsolved.",
+      "inEvidence": "\"Even with deployment abstracted away\", more than a quarter of the prompts had no working result.",
+      "standing": "match",
+      "explanation": "The answer keeps both parts of the finding: a majority works, and failures remain after deployment is no longer a task.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "GPT-4o is named, and the requests are for small tools.",
+      "inEvidence": "One 2025 study with GPT-4o on one kind of platform. Another platform reached 14.55 percent.",
+      "standing": "match",
+      "explanation": "The answer names the model again, so a player does not transfer the rate to other models. The low figure belongs to another existing app platform and not to a platform that only takes over deployment.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What do you expect\", with \"most\" and \"many\".",
+      "inEvidence": "Moderate grade, one study, 71.47 percent.",
+      "standing": "match",
+      "explanation": "The answer is an expectation in broad words and gives no exact rate for this office.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"working code for 71.47 percent of real prompts\", against \"88.99 percent for humans\" and an existing platform with \"14.55 percent on the same prompts\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The result to expect after deployment becomes automatic.",
+      "inEvidence": "The success rate with automatic deployment.",
+      "severity": "none",
+      "explanation": "The answer describes the level of success in the new state and does not say how much of it the platform caused.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "An expectation for the tools of one office.",
+      "inEvidence": "A rate across many prompts.",
+      "severity": "none",
+      "explanation": "The question asks what to expect over all future tools, not if one given tool works.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Most work as asked\", with many failures.",
+      "inEvidence": "Success on 71.47 percent.",
+      "severity": "none",
+      "explanation": "The answer states both the frequent result and its exceptions.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Failures are expected on some requests, without a reason for any one of them.",
+      "inEvidence": "Total scores on a set of prompts.",
+      "severity": "none",
+      "explanation": "The correct answer gives a rate in words and explains no single failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "GPT-4o with a platform that deploys automatically.",
+      "inEvidence": "GPT-4o on a function-as-a-service platform.",
+      "severity": "none",
+      "explanation": "The question stays with the studied model and the studied kind of user, and it makes no statement about all AI tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

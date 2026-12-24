@@ -1,0 +1,15 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "results": [
+    {
+      "position": 81,
+      "questionKey": "r/+2ljnpF1i4",
+      "explanationKey": "5MiMlgSSQvgF",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    }
+  ]
+}

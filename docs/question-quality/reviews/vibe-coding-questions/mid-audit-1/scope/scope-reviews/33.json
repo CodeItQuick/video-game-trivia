@@ -1,0 +1,100 @@
+{
+  "questionKey": "NFWKE/IjApge",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Models in 2025 on HumanEval and on Web-Bench.",
+      "inEvidence": "\"Web-Bench in 2025 against a HumanEval Pass@1 of 99.4 percent\".",
+      "standing": "match",
+      "explanation": "The year, both benchmarks and the 99.4 percent score are the same in the setup and the boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A move from function-level tasks to whole web projects.",
+      "inEvidence": "A move from \"function-level scores\" to \"whole applications\".",
+      "standing": "match",
+      "explanation": "A whole web project is a case of a whole application, and Web-Bench is one of the two named sources.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How much of the function-level score held on whole projects.",
+      "inEvidence": "The scores \"do not carry over to whole applications\".",
+      "standing": "match",
+      "explanation": "Both compare benchmark scores at two levels. The claim gives no Web-Bench number, because the 45 percent limit is from RAL-Bench, but the question does not state a number.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The score fell on whole projects.",
+      "inEvidence": "Near-saturated scores do not carry over.",
+      "standing": "match",
+      "explanation": "\"Barely carried\" and \"do not carry over\" both say that the high score was lost.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names the year and the two benchmarks.",
+      "inEvidence": "Zero-shot runs for RAL-Bench in 2026, and Web-Bench in 2025.",
+      "standing": "match",
+      "explanation": "The zero-shot limit belongs to the benchmark that the question does not use, so its absence misleads nobody.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Barely carried\", as a past result of one comparison.",
+      "inEvidence": "Moderate grade, with a flat \"do not carry over\".",
+      "standing": "match",
+      "explanation": "\"Barely\" is slightly softer than the words of the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"RAL-Bench with 16 frontier models in 2026, zero-shot, and Web-Bench in 2025\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The score did not hold on another benchmark.",
+      "inEvidence": "A comparison of scores on two levels.",
+      "severity": "none",
+      "explanation": "The question asks \"How well\" the score carried over and names no cause for the drop.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"Models\" in general on two benchmarks.",
+      "inEvidence": "Scores of models on those benchmarks.",
+      "severity": "none",
+      "explanation": "No result is promised for one project or one model.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "A reported result in the past tense.",
+      "inEvidence": "The claim reports the same result without exceptions.",
+      "severity": "none",
+      "explanation": "The question does not turn a rate into a rule for each task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Aggregate scores only.",
+      "inEvidence": "Aggregate scores across tasks.",
+      "severity": "none",
+      "explanation": "The question does not use the gap to explain why one task failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Models of 2025, on HumanEval and Web-Bench.",
+      "inEvidence": "The same two benchmarks, with RAL-Bench and 16 models as added support.",
+      "severity": "none",
+      "explanation": "The question stays with the named benchmarks and the named year.",
+      "suggestedFix": ""
+    }
+  ]
+}

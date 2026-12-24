@@ -1,0 +1,100 @@
+{
+  "questionKey": "1wt5NE7GrdHU",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In a class where an LLM writes all page code, who benefits from the advice to ask the LLM for error fixes: beginners, experienced students, both or neither?",
+  "inferredObjective": "The player knows that a request to the LLM to repair errors helps users of each experience level to reach a running page.",
+  "givenInformation": [
+    "Only an LLM writes the code.",
+    "The class has students with web experience and beginners.",
+    "Many pages show errors during the work.",
+    "The tip is to ask the LLM to fix the errors.",
+    "The goal is a page that runs at the end."
+  ],
+  "explanationOnly": [
+    "The classroom study that related prompt types to running pages"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Nobody edits code by hand, so each student needs the LLM to repair errors, and the running page is a check that a beginner can do too.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "A repair request to an LLM removes errors more often than it adds them.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Students cannot repair the code by hand.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Success is a page that runs, not an understanding of the code.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The teacher wants the students to learn to debug, so the tip goes only to those who already can.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the goal is a page that runs at the end."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The LLM is the only author of the code, so a repair prompt is the normal route for all, and beginners profit without knowledge of the cause.",
+      "assumptions": ["Repair prompts usually help"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It fits the rule about who writes code and the stated goal for both groups.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Experienced students diagnose a fault on their own and send a precise instruction, so the generic tip gives them nothing new.",
+      "assumptions": ["Diagnosis alone repairs the page"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Even with the cause known, only the LLM writes code, so they must still ask it for the fix.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Repair loops sometimes break parts that worked, so the tip can lead students in circles.",
+      "assumptions": ["New errors are the usual outcome"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Regressions happen, but \"usually\" is false for simple pages, and the students have no other way to repair the code.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A beginner can accept a fix that hides a fault, and only an experienced student sees that.",
+      "assumptions": ["A judgment of the code is necessary for the goal"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The goal is a page that runs, and a beginner sees if the error is gone.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"To which students does the teacher give the tip\" sounds like a question about what happened, but the setup does not report it. The player must decide what is the best choice.",
+      "recommendation": "Ask for the choice that serves the goal, for example \"Which students must get the tip, so that the most pages run?\""
+    }
+  ],
+  "verdict": "keep"
+}

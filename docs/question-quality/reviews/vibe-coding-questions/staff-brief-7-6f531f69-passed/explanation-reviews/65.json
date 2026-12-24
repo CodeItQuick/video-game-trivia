@@ -1,0 +1,15 @@
+{
+  "explanationKey": "r567Wb0TgNaa",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"advanced students gave the AI tool far more context about the codebase\" points in the same direction as the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It returns to the displayed case with \"both students can see the wrong total\" and treats the goal-only request, the new page and the style rules, which are all displayed answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a finding and a mechanism: the capacity to evaluate and debug differs with experience, so the advanced student \"can add more about the code behind it\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It says that a request with only the goal \"needs no knowledge of the code, so experience does not lead to it\". The think-aloud result also contradicts the idea that advanced students leave the context out.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Both studies are named with their results, and \"So both students can see the wrong total\" starts the application to the scenario. No result goes beyond the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names a 2025 think-aloud study on Replit with students, and a 2026 survey of 162 vibe coders. The scenario is also about students, so the population fits.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to expect that people with less experience see a fault but tell the tool less about the code behind it. The lesson is an expectation and not an instruction, which is enough here.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The levels of the students, the same tool and the visible wrong total are all in the setup. The explanation adds only research and subject knowledge.", "suggestedFix": "" }
+  ]
+}

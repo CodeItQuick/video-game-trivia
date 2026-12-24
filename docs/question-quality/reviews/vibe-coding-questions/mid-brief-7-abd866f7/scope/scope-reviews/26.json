@@ -1,0 +1,100 @@
+{
+  "questionKey": "fdKK3cK7N7Wx",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Developers with no accessibility training who use an AI coding assistant",
+      "inEvidence": "\"Developers without accessibility training\", 16 developers and 20 novice developers",
+      "standing": "match",
+      "explanation": "The setup names the same lack of training and the same type of tool.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "They build pages, and the assistant names manual steps such as real alt text",
+      "inEvidence": "Work with GitHub Copilot, which suggests manual steps such as replacing placeholder alt text",
+      "standing": "match",
+      "explanation": "The setup repeats the studied situation, including the alt text.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A plan that fits the habits: who makes the request, and who catches the manual steps",
+      "inEvidence": "Developers rarely ask for accessible code and skip the manual steps",
+      "standing": "match",
+      "explanation": "The question asks which plan \"fits the usual habits\". It does not say that the plan was tested, and each half of the answer covers one measured habit.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Do not rely on the developer for the request or for the manual steps",
+      "inEvidence": "Both actions are usually absent",
+      "standing": "match",
+      "explanation": "Each wrong answer relies on at least one action that the finding says developers skip or rarely do.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No tool name, sample size or level of experience",
+      "inEvidence": "One tool, small samples, one research group, 20 of the participants novices",
+      "standing": "match",
+      "explanation": "The limit that matters for the use, no accessibility training, is in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"usual habits of such developers\"",
+      "inEvidence": "\"rarely ask\" and \"skip\", moderate grade",
+      "standing": "match",
+      "explanation": "\"Usual\" leaves room for exceptions, as \"rarely\" does.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"a 2024 formative study of 16 developers and a 2025 controlled study of 20 novice developers\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The plan fits the habits",
+      "inEvidence": "Two observed habits",
+      "severity": "none",
+      "explanation": "The question predicts no measured improvement from the plan.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The usual habits of such developers guide a plan for a team",
+      "inEvidence": "Habits of groups of developers",
+      "severity": "none",
+      "explanation": "The question refers to the group habit and does not state that each person on the team skips the steps.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"usual habits\"",
+      "inEvidence": "\"rarely ask\"",
+      "severity": "none",
+      "explanation": "A frequent behavior stays a frequent behavior.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed page is explained",
+      "inEvidence": "Studies of developers, not a benchmark",
+      "severity": "none",
+      "explanation": "The question looks forward to a plan and does not explain one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"an AI coding assistant\" and developers of a company",
+      "inEvidence": "GitHub Copilot, and novices in the controlled study",
+      "severity": "minor",
+      "explanation": "One tool stands for all assistants. The habits belong to the people, and the plan is the same for a player who knows the exact tool.",
+      "suggestedFix": "Write \"an AI coding assistant such as GitHub Copilot\"."
+    }
+  ]
+}

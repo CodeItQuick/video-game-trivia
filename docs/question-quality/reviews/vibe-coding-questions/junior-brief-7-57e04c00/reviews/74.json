@@ -1,0 +1,37 @@
+{
+  "questionKey": "xtJLPz0RPwbL",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A sales total is too high after 5,000 sales were joined to a customer list and became 7,000 rows. What in the data caused that?",
+  "inferredObjective": "The player can recognize a join that multiplies rows because the lookup side has duplicate keys, and can use the row count as evidence.",
+  "givenInformation": [
+    "The code reports 1.4 million dollars and the published figure is 1.0 million",
+    "The code loads 5,000 sales",
+    "The code adds the region of each customer from a customer list",
+    "The table has 7,000 rows after that step"
+  ],
+  "explanationOnly": ["The code was written by AI"],
+  "selectedAnswer": "C",
+  "selectedReason": "A lookup that adds a region must keep 5,000 rows. Growth to 7,000 means that some sales matched more than one customer row, so their amounts are counted again. The total grew by the same 40 percent.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A join returns one row for each match, so a repeated customer repeats the sale", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The row count grew during the step that adds the region", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The published figure is correct", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Missing matches are a common join fault and they do make totals wrong.", "assumptions": ["Unmatched sales add rows or money"], "contradictsScenario": true, "standing": "wrong", "reason": "An unmatched sale is dropped or keeps an empty region. Neither result adds 2,000 rows or raises the total.", "resolvedBy": "" },
+    { "answer": "B", "argument": "If the code includes sales of another period, its total is above the published one.", "assumptions": ["The extra sales are among the 5,000 loaded rows"], "contradictsScenario": true, "standing": "wrong", "reason": "It can explain a high total, but not the growth from 5,000 loaded sales to 7,000 rows.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Each duplicate customer row makes one more copy of each of that customer's sales, so both rows and dollars grow.", "assumptions": ["The code joins on the customer"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that explains the extra rows and the higher total together.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Inconsistent region names are a frequent data fault and they split groups in a report.", "assumptions": ["The spelling variants also create a second row for one customer"], "contradictsScenario": false, "standing": "wrong", "reason": "A second spelling splits a region subtotal but adds no row. It adds rows only when a customer is also listed twice, which is answer C.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The evidence of the row count before and after the region step", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

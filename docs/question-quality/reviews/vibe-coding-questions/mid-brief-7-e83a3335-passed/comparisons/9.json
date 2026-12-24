@@ -1,0 +1,13 @@
+{
+  "questionKey": "8w0SmQfcPumE",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate what builders say about their software from their ability to check it. The reviewer adds the consequence, a deeper review for the non-coder, which is a wider statement of the same concept. The question text asks for that difference.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind review marks the question as answerable without knowledge. The setup contrasts \"a professional developer\" with \"a colleague who cannot code\", and only \"Their ability to find faults in their tool\" is a skill that follows from that contrast. The three other answers are attitudes.",
+      "suggestedFix": "Replace one attitude answer with another skill that differs between a coder and a non-coder but that a review of the finished tool does not depend on, so that the player must know which ability matters."
+    }
+  ]
+}

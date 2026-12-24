@@ -1,0 +1,103 @@
+{
+  "questionKey": "tRXB006oYrc0",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Experts in other fields say that they quickly built small tools that work. In those published accounts, who judged that the tools work?",
+  "inferredObjective": "The player notices that a success story is self-reported and treats it as weak evidence.",
+  "givenInformation": [
+    "The builders are domain experts with little coding experience.",
+    "They reported that they built working tools fast.",
+    "Each tool has a single purpose.",
+    "One example is an omics analysis platform."
+  ],
+  "explanationOnly": [
+    "The omics example."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The setup says that the experts themselves reported the tools as working. A case report normally has no outside evaluation.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The people who built the tools also wrote the reports.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A case report seldom includes an independent evaluation.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Software in the life sciences can need approval, so a regulator looks at it.",
+      "assumptions": ["The tools were used for clinical decisions."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A small research tool that was built fast does not go through approval, and the setup mentions none.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Biomedical fields test claims with controlled trials, so a claim of success has one behind it.",
+      "assumptions": ["Someone ran a trial of the tool."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A case report is a different and weaker type of evidence than a trial, and a trial is not a 'who'.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The same people built the tool, used it and wrote that it works.",
+      "assumptions": ["No outside person tested the tool for the report."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It follows from 'Domain experts ... reported', and it matches the usual form of such accounts.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A journal can ask for an outside check of the code before it publishes the account.",
+      "assumptions": ["The journal required a code audit."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Such audits exist but are rare, and nothing in the setup points to one.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [
+    "omics",
+    "the case reports"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup says that the experts 'reported' their own success, and the tools are small and fast to build. 'Regulatory bodies' and 'Randomized trials' are out of proportion to that. Only 'Independent auditors' stays possible.",
+      "recommendation": "Use evaluators that fit a small research tool, for example colleagues in the same lab or the reviewers of the journal."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'the case reports' has no earlier mention. The setup speaks only of experts who 'reported', so the player goes back to look for the reports. 'omics' is also a term that most software people do not know.",
+      "recommendation": "Name the case reports in the setup, and replace 'omics analysis platform' with 'a tool that analyzes lab data'."
+    },
+    {
+      "part": "answer B",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "The question starts with 'Who', and 'Randomized trials' is a method and not a person or a group.",
+      "recommendation": "Replace it with a group of people."
+    }
+  ],
+  "verdict": "reword"
+}

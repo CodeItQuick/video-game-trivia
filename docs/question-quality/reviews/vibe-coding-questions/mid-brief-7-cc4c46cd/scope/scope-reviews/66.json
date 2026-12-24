@@ -1,0 +1,100 @@
+{
+  "questionKey": "7USWPKooW0vF",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A code model from 2024 that receives requests in Chinese or English.",
+      "inEvidence": "Nine code models in 2024, tested with Chinese and English instructions.",
+      "standing": "match",
+      "explanation": "The model year, the model type and the language pair are the ones that were studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Requests for short functions, by developers who write both languages equally well.",
+      "inEvidence": "Function-level benchmarks with the same tasks in different languages.",
+      "standing": "match",
+      "explanation": "\"Short functions\" fits the function-level tasks. Equal writing skill removes the difficulty that non-native speakers had with programming terms, so the language of the request is the difference that remains.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Older models \"solve more tasks from English requests\".",
+      "inEvidence": "Chinese instructions cut pass@1 by at least 13 percent.",
+      "standing": "match",
+      "explanation": "Pass@1 is the share of tasks that the model solves at the first attempt, which is what the answer states.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "English gives better results than Chinese on the older model, and equal results on the commercial model of 2026.",
+      "inEvidence": "Chinese costs accuracy, and the cost shrinks to a slight English advantage with current commercial models.",
+      "standing": "match",
+      "explanation": "Both the English advantage and its decrease in newer commercial models go the same way.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The advice is for the older model only, with short functions.",
+      "inEvidence": "Function-level benchmarks, with commercial models near parity.",
+      "standing": "match",
+      "explanation": "The setup contrasts the two model generations and names short functions, so a player does not learn to use English with each model.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "A recommendation for English, with the reason that older models solve more tasks.",
+      "inEvidence": "Moderate grade, with a loss of at least 13 percent across nine models.",
+      "standing": "match",
+      "explanation": "The loss was present across all nine models, so a plain recommendation and a comparative \"more tasks\" fit the strength of the evidence.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Function-level benchmarks: nine code models in 2024, three reasoning models on HumanEval-XL in 2026, and a 2026 Verilog benchmark\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Ask in English \"because older code models solve more tasks from English requests\".",
+      "inEvidence": "The benchmarks changed the language of the instructions and measured pass@1.",
+      "severity": "none",
+      "explanation": "The word \"because\" gives a measured difference as the reason for advice. The claim itself says that Chinese instructions cut pass@1.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team chooses a language for one older model.",
+      "inEvidence": "At least 13 percent loss across nine code models.",
+      "severity": "none",
+      "explanation": "The answer states the general result for older models as a reason, and it promises no result for one request.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Older models \"solve more tasks\" from English.",
+      "inEvidence": "A lower pass rate with Chinese, and not a failure of each Chinese request.",
+      "severity": "none",
+      "explanation": "\"More tasks\" is a rate. The absolute version, that older models cannot read Chinese, is a wrong answer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question asks for a choice of language before the work starts.",
+      "inEvidence": "A benchmark difference across many tasks.",
+      "severity": "none",
+      "explanation": "No failed task is present, so the question does not use the benchmark to explain one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"Older code models\" as a group, in a case with a model from 2024.",
+      "inEvidence": "Nine code models in 2024, plus open-source models that lost up to 23.9 percent on Verilog.",
+      "severity": "none",
+      "explanation": "The finding covers a group of models of that year and not one model, and the setup fixes the year to 2024.",
+      "suggestedFix": ""
+    }
+  ]
+}

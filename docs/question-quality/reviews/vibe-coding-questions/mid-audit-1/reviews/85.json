@@ -1,0 +1,93 @@
+{
+  "questionKey": "seJArmHx8E/4",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners could not easily prompt a code model to solve certain problems. Were those problems suitable for beginners or too difficult?",
+  "inferredObjective": "The player knows that beginners have trouble with prompts even for problems that match their course level.",
+  "givenInformation": [
+    "The study is from 2024.",
+    "It had 120 beginning coders.",
+    "They struggled to write prompts that worked."
+  ],
+  "explanationOnly": [
+    "The year, the number of participants and the name of the study."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The study of students who completed a first programming course used problems of that course level. The difficulty was in the description of the problem to the model.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The researchers selected problems that match an introductory course.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Hard problems explain why the participants struggled.",
+      "assumptions": ["The researchers gave advanced problems to beginners."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A study of beginners at graduate level measures nothing useful about their prompts.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The result is of interest because the students could solve such problems and still could not describe them to a model.",
+      "assumptions": ["The problems match an introductory course."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only design that separates skill in prompts from the difficulty of the problem.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The researchers wanted to see if a model lifts beginners to expert work.",
+      "assumptions": ["The purpose was to test the limit of assistance."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup reports trouble with prompts, and expert problems hide the cause of that trouble.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "People use a model for work that they cannot do alone, so the problems were above their skill.",
+      "assumptions": ["The study copied that use."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A person who knows such studies expects course-level tasks for course-level participants.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["working prompts that made a code model solve problems"],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "'Graduate level', 'Expert level' and 'Far beyond it' all say 'too hard'. 'At their level' is the only different answer, so the set shows it.",
+      "recommendation": "Use a scale with separate steps, such as below, at, a little above and far above their level."
+    },
+    {
+      "part": "answers",
+      "category": "one-defensible-answer",
+      "severity": "minor",
+      "explanation": "For a beginner, graduate and expert problems are also far beyond the skill, so three options overlap.",
+      "recommendation": "The same scale with separate steps removes the overlap."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for a design detail of the study. The useful lesson is the cause of the failed prompts.",
+      "recommendation": "Give the level of the problems in the setup, and ask what the struggle shows."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "ETkXNWKDLXfR",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that an equal share of users does not show equal use for technical building. The question asks for the table that tests this step, and the blind review describes the same action. A shown result and a claim that goes past it make evidence-interpretation the correct type.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The statement says \"for technical building\", and \"The tasks that each group gave to AI\" is the only answer about the purpose of the use, so a match of the claim to the table is sufficient.",
+      "suggestedFix": "Replace one table of amount with a table that also touches technical work but does not test the claim, for example the technical roles of the women and men who used AI."
+    }
+  ]
+}

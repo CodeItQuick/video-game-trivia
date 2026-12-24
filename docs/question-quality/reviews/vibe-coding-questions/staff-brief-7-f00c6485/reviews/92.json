@@ -1,0 +1,52 @@
+{
+  "questionKey": "+Ebq4QiVp0SY",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A screen-reading AI tester of unknown quality reported 40 bugs on 12 screens and nothing on 18 others. Must the team confirm the reports before repair, and must it still test the silent screens?",
+  "inferredObjective": "The player knows that a vision-language testing agent both reports bugs that do not exist and misses real ones, so neither of its outputs replaces a check.",
+  "givenInformation": [
+    "The agent is a vision-language model that looks at screens and clicks",
+    "It filed 40 reports about 12 of 30 screens",
+    "It wrote 'no bugs found' for the other 18 screens",
+    "Nobody measured the quality of the agent",
+    "The team has time for each check",
+    "The team wants to skip only work that the agent made unnecessary"
+  ],
+  "explanationOnly": [
+    "Measured precision and recall of such agents",
+    "Typical false reports, such as a slow page read as a broken page"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Agents of this type give false reports and miss many defects. A reproduction removes the false reports, and silence about a screen is no evidence that it works.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Vision-language agents report some bugs that are not real.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "They miss a relevant share of the real bugs.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The team has the time for both checks.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The wish to skip work means that the plan must save at least one of the two checks.", "answer": "A", "removedByText": true, "resolvedBy": "The setup limits the wish to work that the agent made unnecessary and says that the time is enough." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The agent visited the 18 screens as a user does and found nothing, so the effort belongs to the reports, which can be false.", "assumptions": ["The agent finds nearly all bugs of a screen"], "contradictsScenario": true, "standing": "wrong", "reason": "The ability to find bugs was never measured, and such agents miss functional defects that a screen does not show.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The night run already did the test work, so the team gets the largest saving when it acts on the output.", "assumptions": ["The agent is reliable in both directions"], "contradictsScenario": true, "standing": "wrong", "reason": "It trusts two outputs of an unmeasured agent.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A reproduction protects the code from repairs of bugs that do not exist, and a test of the quiet screens finds what the agent missed.", "assumptions": ["The agent errs in both directions"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the known errors of these models, and the available time allows it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A report comes from an event that the agent saw on the screen, so it is stronger evidence than silence. The developer sees the fault during the repair anyway.", "assumptions": ["Nearly all reports are real"], "contradictsScenario": false, "standing": "wrong", "reason": "These models misread screens and expected behavior. A direct repair of a false report changes correct code.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "fits", "decidedBy": "The checks that stay necessary with the errors of such an agent, given enough time", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "'Nobody measured how well this agent works' together with 'enough time for each check' leads a careful reader to the most cautious plan, without knowledge of the errors of such agents.",
+      "recommendation": "Remove the sentence 'Nobody measured how well this agent works.' The question already asks about 'an agent of this type'."
+    }
+  ],
+  "verdict": "keep"
+}
