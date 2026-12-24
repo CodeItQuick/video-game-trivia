@@ -210,4 +210,13 @@ function rankedReports(reports) {
     return byQuestion.values().toArray().toSorted((first, second) => defectCount(second) - defectCount(first));
 }
 
-module.exports = { InMemoryLearnerStore, PostgresLearnerStore, createLearnerStore, rankedReports };
+/**
+How many defects the players reported on each question, by its key. QUIZ-1249.
+*/
+function defectCounts(reports) {
+    const defects = reports.filter(report => isDefect(report));
+    const byKey = Map.groupBy(defects, report => report.questionKey);
+    return Object.fromEntries([...byKey].map(([key, own]) => [key, own.length]));
+}
+
+module.exports = { InMemoryLearnerStore, PostgresLearnerStore, createLearnerStore, defectCounts, rankedReports };

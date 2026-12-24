@@ -56,6 +56,17 @@ class InMemoryAnswerHistory {
         return open.map(({ sessionId, questionerType, questionKey }) => ({ sessionId, questionerType, questionKey }));
     }
 
+    /**
+    QUIZ-1249. How often each question was shown, by its key. An answer from
+    before the displays were kept is a display too.
+    */
+    async displayCounts() {
+        const sittings = new Map([...this.#displays, ...this.#events].map(row => [JSON.stringify([row.playerId, row.sessionId, row.questionKey]), row.questionKey]));
+        const counts = {};
+        for (const key of sittings.values()) {counts[key] = (counts[key] ?? 0) + 1;}
+        return counts;
+    }
+
     async eventsFor(playerId) {
         const own = this.#events.filter(row => row.playerId === playerId).map(row => row.event);
         return own.toSorted((first, second) => Date.parse(first.answeredAt) - Date.parse(second.answeredAt));
@@ -147,6 +158,17 @@ class PostgresAnswerHistory {
             [playerId]
         );
         return rows.map(row => ({ sessionId: row.session_id, questionerType: row.questioner_type, questionKey: row.question_key }));
+    }
+
+    async displayCounts() {
+        const rows = await this.#sql.query(
+            `SELECT question_key, count(*)::int AS displays FROM (
+                 SELECT player_id, session_id, question_key FROM question_display
+                 UNION
+                 SELECT player_id, session_id, question_key FROM answer_event
+             ) shown GROUP BY question_key`
+        );
+        return Object.fromEntries(rows.map(row => [row.question_key, row.displays]));
     }
 
     // ponytail: reads the whole history of a player for each page. One player

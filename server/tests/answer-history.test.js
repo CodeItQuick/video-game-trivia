@@ -131,6 +131,19 @@ describe('InMemoryAnswerHistory displays', () => {
     });
 });
 
+describe('InMemoryAnswerHistory displayCounts', () => {
+    it('counts each sitting once, and an answer with no display too', async () => {
+        const history = new InMemoryAnswerHistory();
+        await history.display('player-1', shown('sitting-1', 'key-1'));
+        await history.record('player-1', answer({ sessionId: 'sitting-1', questionKey: 'key-1' }));
+        await history.record('player-2', answer({ sessionId: 'sitting-2', questionKey: 'key-1' }));
+        await history.display('player-2', shown('sitting-2', 'key-2'));
+
+        const counts = await history.displayCounts();
+        expect(counts).toEqual({ 'key-1': 2, 'key-2': 1 });
+    });
+});
+
 describe('activeMsOf', () => {
     it.each([['1500', 1500], [0, 0], [86_400_000, 86_400_000]])('reads %s', (value, time) => {
         const read = activeMsOf(value);
@@ -149,6 +162,7 @@ describe('PostgresAnswerHistory with a database that is down', () => {
         ['eventsFor', history => history.eventsFor('player-1')],
         ['display', history => history.display('player-1', answer())],
         ['abandonedFor', history => history.abandonedFor('player-1')],
+        ['displayCounts', history => history.displayCounts()],
         ['forget', history => history.forget('player-1')],
         ['reassign', history => history.reassign('player-1', 'player-2')],
     ])('fails out loud on %s', async (_name, call) => {

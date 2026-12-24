@@ -17,18 +17,10 @@ import { parseArgs } from 'node:util';
 import { changedQuestions } from './bank-history.mjs';
 import { added, changesBetween, dimensionsOf, measureOf } from './question-report/measure.mjs';
 import { bankFolders, readBanks } from './read-bank.mjs';
-import { REPOSITORY, runScript } from './run-script.mjs';
+import { REPOSITORY, jsonOf } from './run-script.mjs';
 import { table } from './table.mjs';
 
 const BASELINE = path.join(REPOSITORY, 'docs/question-quality/bank-baseline.json');
-
-async function jsonOf(script, ...given) {
-    const { exitCode, output, errors } = await runScript(`domain/scripts/${script}`, ...given, '--json');
-    // The rules exit 1 for an Error, and the report counts it.
-    // A script that crashes exits 1 too, and prints no JSON.
-    if (exitCode > 1 || !output.startsWith('{')) {throw new Error(`${script} did not run: ${errors}`);}
-    return JSON.parse(output);
-}
 
 function questionsOf(targets, since) {
     const read = targets.flatMap(target => readBanks(target).banks);

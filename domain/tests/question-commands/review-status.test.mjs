@@ -28,8 +28,8 @@ describe('statusesOf', () => {
 
     const statusOf = async (raw, ledger = claims, studies = ['1']) => {
         const sources = { reviews: await readReviews(folder), claimsOf: () => ledger.map(one => ({ ...one, sources: studies, questions: [] })), explanations: explanationStatuses(folder) };
-        const [{ status, why, unfinished }] = statusesOf(placed('llm-apis-questions/senior.ts', [raw]), sources);
-        return { status, why, unfinished };
+        const [{ status, why, unfinished, critical }] = statusesOf(placed('llm-apis-questions/senior.ts', [raw]), sources);
+        return { status, why, unfinished, critical };
     };
 
     it('approves the question that each review kept', async () => {
@@ -100,6 +100,6 @@ describe('statusesOf', () => {
         const { slots } = JSON.parse(readFileSync(path.join(REVIEWS, 'senior-90/key.json'), 'utf8')).questions[0];
         const original = { setup, question: stem, ...Object.fromEntries(answers.map(({ label, text }) => [slots[label], text])) };
 
-        expect(await statusOf(original)).toMatchObject({ status: 'replacement' });
+        expect(await statusOf(original)).toMatchObject({ status: 'replacement', critical: ['context-missing'] });
     });
 });

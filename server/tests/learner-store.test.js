@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 
 const thisModuleUrl = import.meta.url;
 const require = createRequire(thisModuleUrl);
-const { InMemoryLearnerStore, rankedReports } = require('../src/learner-store');
+const { InMemoryLearnerStore, defectCounts, rankedReports } = require('../src/learner-store');
 
 const REPORT = { questionerType: 'security', questionKey: 'key-1', topic: 'Injection', questionText: 'What stops an injection?', reason: 'unclear', comment: '' };
 
@@ -93,5 +93,13 @@ describe('rankedReports', () => {
         const clear = { ...REPORT, questionKey: 'key-2', questionText: 'What is a nonce?', reason: 'clear' };
         const ranked = rankedReports([clear, { ...clear, playerId: 'player-2' }, REPORT]);
         expect(ranked.map(question => question.questionText)).toEqual(['What stops an injection?', 'What is a nonce?']);
+    });
+});
+
+describe('defectCounts', () => {
+    it('counts the defects of each question, and leaves out a question that players call clear', () => {
+        const other = { ...REPORT, questionKey: 'key-2', reason: 'clear' };
+        const counts = defectCounts([REPORT, { ...REPORT, playerId: 'player-2' }, other]);
+        expect(counts).toEqual({ 'key-1': 2 });
     });
 });

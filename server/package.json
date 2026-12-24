@@ -11,6 +11,7 @@
     "migrate": "node --env-file-if-exists=.env scripts/migrate.mjs",
     "check:schema": "node --env-file-if-exists=.env scripts/check-schema.mjs",
     "list:reports": "node --env-file-if-exists=.env scripts/list-reports.mjs",
+    "question:usage": "node --env-file-if-exists=.env scripts/question-usage.mjs",
     "coverage": "vitest run --coverage --coverage.reporter=text --coverage.reporter=json-summary",
     "mutate": "stryker run --buildCommand \"\" --mutate",
     "lint": "eslint tests src"

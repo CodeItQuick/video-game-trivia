@@ -80,6 +80,36 @@ of E103 changed. The report lists each count that is different now. It compares 
 `--changed` gives no comparison. With no target, it also names a bank that does not exist now. `node domain/scripts/question-report.mjs --save` writes a new baseline.
 Save one only when a round of changes ends, because the old numbers are then only in git.
 
+## The ranking
+
+`node domain/scripts/rank-questions.mjs` ranks the bank files by how much they need a fix. One file is one
+unit of work, so name a file to get each of its questions with the reasons. It joins the rules and the
+reviews, and it changes no bank file. It exits 0 for each ranking.
+
+| Level | Meaning |
+|---|---|
+| `factual` | A review confirmed that the key is wrong, or that the evidence contradicts it |
+| `critical` | A review confirmed another critical defect, such as two defensible answers, or a rule finds an Error of that kind |
+| `defect` | A rule gives a Warning, a review did not keep the question, or a player reported it |
+| `cosmetic` | Only the brevity or the style is wrong |
+| `keep` | No rule and no review found a defect. The ranking leaves it out |
+
+Inside a level, the order is: the player reports, the first role test, the displays, then the number of
+defects. The first role test is the easy tier of the track that `/` opens. A Review severity asks a reader and
+breaks no rule, so it gives no level. `keep` does not mean that a review approved the question.
+
+The reports and the displays are in the database. To count them, write them to a file first:
+
+```powershell
+npm run -s question:usage --prefix server > usage.json
+```
+
+```powershell
+node domain/scripts/rank-questions.mjs --usage usage.json
+```
+
+The file holds the keys of the questions and two counts, and no player.
+
 ## Exit codes
 
 | Code | Meaning |

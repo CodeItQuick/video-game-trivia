@@ -19,3 +19,14 @@ export function runScript(...command) {
         });
     });
 }
+
+/**
+The JSON result of a question script of domain/scripts.
+*/
+export async function jsonOf(script, ...given) {
+    const { exitCode, output, errors } = await runScript(`domain/scripts/${script}`, ...given, '--json');
+    // The rules exit 1 for an Error, and that is a result.
+    // A script that crashes exits 1 too, and prints no JSON.
+    if (exitCode > 1 || !output.startsWith('{')) {throw new Error(`${script} did not run: ${errors}`);}
+    return JSON.parse(output);
+}

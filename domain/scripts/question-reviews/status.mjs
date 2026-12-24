@@ -128,7 +128,7 @@ function missingReview(review, raw, explanations) {
 function finished(review, raw, evidence, explanations) {
     const { verdict } = review;
     if (!verdict) {return { status: 'pending', why: review.promptVersion === PROMPT_VERSION ? 'its reviews give no verdict. Run verdict-reviews.mjs' : `no verdict of ${review.promptVersion} is stored. Review it again with --again` };}
-    if (verdict.missing) {return { status: 'pending', why: `it needs ${verdict.missing}` };}
+    if (verdict.missing) {return { status: 'pending', why: `it needs ${verdict.missing}`, isUnconfirmed: true };}
     // The score takes all points of the evidence when that review is absent, so a low score alone proves
     // no defect of the question. A critical defect does.
     const scopeProblem = missingScope(review, raw, evidence);
@@ -139,7 +139,7 @@ function finished(review, raw, evidence, explanations) {
         if (scopeProblem) {return { status: 'pending', why: scopeProblem };}
         if (critical.length > 0) {return { status: 'pending', why: 'the explanation changed after the review that found its defect' };}
     }
-    if (verdict.verdict !== 'keep') {return { status: OF_VERDICT[verdict.verdict], why: verdict.why };}
+    if (verdict.verdict !== 'keep') {return { status: OF_VERDICT[verdict.verdict], why: verdict.why, critical: critical.filter(one => !isGone(one)).map(one => one.kind) };}
     const missing = missingReview(review, raw, explanations);
     if (missing) {return { status: 'pending', why: missing };}
     const explanation = raw.explanation?.trim() ? explanations.get(explanationKeyOf(raw)) : 'approved';

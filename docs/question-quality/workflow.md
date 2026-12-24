@@ -88,6 +88,7 @@ repository root. `S` is
 | Guesses | `node domain/scripts/guess-keys.mjs [<bank> ...]`, or `npm run questions:guessability` | Which banks, tiers, roles and topics let a person guess the key from the answers alone. For one bank, it names the questions. It never exits 1 |
 | Types | `node domain/scripts/question-types.mjs [<bank> ...]` | How many questions of each assessment type a bank has, against the target of `domain/scripts/question-types/targets.json`. It never exits 1. Step 4 reads it before a new round |
 | Report | `node domain/scripts/question-report.mjs [<bank> ...]`, or `npm run questions:report` | All of these numbers for each bank, and the changes since [the baseline](bank-baseline.json). It never exits 1 |
+| Ranking | `node domain/scripts/rank-questions.mjs [<bank> ...]` | The bank files by how much they need a fix, and the reasons for each question of one file |
 | Rule quality | `node domain/scripts/measure-rules.mjs`, or `npm run questions:regression` | The rules themselves, on the 106 questions of [the regression set](regression-set.md). Run it after a change to a rule |
 | Ledger | `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/<area>.md`, or `npm run questions:validate-evidence` | The ledger and its references |
 | Citations | `npm run check:citations` | Each reference resolves to a question |
