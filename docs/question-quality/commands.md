@@ -26,12 +26,43 @@ Put `--` before the targets and the flags, because npm keeps the flags that come
 | `questions:lint` | `domain/scripts/question-rules.mjs` | A bank, or one question such as `rookie.ts#3` | A question has an Error that nobody accepted. A Warning and a Review exit 0 |
 | `questions:validate-skills` | `validate-question-skills.mjs` of `sharpening-quiz-questions` | A skill folder | A question skill has a problem, or the target is not a question skill |
 | `questions:validate-evidence` | `validate-ledger.mjs`, `generate-citations.mjs --check` and `validate-citation-wiring.mjs` | A bank, or a ledger | A ledger fails, a citation is stale, or an area is not enabled |
+| `questions:review:blind` | `domain/scripts/review-questions.mjs`, which runs `blind-questions.ts` | A bank | Never. It prepares work for agents |
 | `questions:guessability` | `domain/scripts/guess-keys.mjs` | A bank | Never. The report is work for a person |
 | `questions:regression` | `domain/scripts/measure-rules.mjs` | A rule file or the folder of the rules | A rule lost a defect, or flags a good question that it did not flag before |
 | `questions:check` | All of the above, and `check-questions.ts` | A bank | One of the checks exits 1 |
 
 With `--changed`, `questions:validate-skills` reads only the changed skills, and
 `questions:regression` runs only when a rule changed. The citations and the wiring are always checked whole.
+
+## The blind review and its approvals
+
+`questions:review:blind` prepares the next batch of blind reviews, and an agent for each question does
+the review. `--batch <number>` is the largest number of questions of a run, and 10 is the default. The
+reviews that an earlier run started count in that number, and the command names their folder.
+
+The command gives no review to these questions:
+
+- A question with an Error that nobody accepted. The rules run first.
+- A question with a finished review of its present words. After a change of the brief, `--again` takes it
+  again. Name a file or a folder to choose the questions.
+
+An approval has no store of its own. Each folder of `docs/question-quality/reviews/` holds the key of the
+question, the version of the brief, the words and the claims. The command compares them with the bank.
+`node domain/scripts/review-questions.mjs --status` gives one status to each question:
+
+| Status | Meaning |
+|---|---|
+| `approved` | Each review of the present content ran, and the verdict is keep |
+| `revision` | The verdict is reword, or the explanation review failed |
+| `replacement` | The verdict is replace |
+| `person` | The verdict is escalate |
+| `pending` | A review did not run, did not finish, or read other words, another claim or another explanation |
+
+A low score with no evidence scope review gives `pending`, because the score takes the
+points of the evidence away until that review runs.
+
+`questions:check` lists each new or changed question that is pending. That list does not fail the check, because
+the review comes after the checks.
 
 ## Exit codes
 

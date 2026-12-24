@@ -165,7 +165,8 @@ function save(file, value) {
 
 const ledgers = new Map();
 
-function claimsOfArea(area) {
+/** The ledger rows of an area, or none when the area has no ledger. */
+export function claimsOfArea(area) {
     if (!ledgers.has(area)) {
         const file = join(LEDGERS, `${area}.md`);
         ledgers.set(area, existsSync(file) ? parseLedger(readFileSync(file, 'utf8')).claims : []);

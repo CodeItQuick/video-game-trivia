@@ -50,10 +50,21 @@ Work on **one bank file for each run**.
 Review each new or changed question one time or more. `git diff` on the bank file shows them. A
 whole file is too many for one run: a file of 100 questions is 100 agents.
 
+From the repository root, `npm run questions:review:blind -- domain/src/<area>-questions/<file>.ts --changed`
+does the choice and step 2 together. It leaves out a question with an Error of the rules and a
+question with a finished review of the present words. It names the folder of a review that started
+and did not finish. **Continue in that folder first.** `--batch 10` is the largest number of questions of a
+run. After a change of the brief, `--again` also takes the questions that an older version reviewed.
+An edit of the words, the claim or the explanation ends an approval. `docs/question-quality/commands.md`
+gives the rules.
+
 Each of them needs an `intent` before step 2, because step 2 copies it to
 `key.json`. If one has none, `sharpening-quiz-questions` writes it first.
 
 ### 2. Write the blind form
+
+For questions that you name by hand, use the script below. Use the folder of `questions:review:blind`
+in each later step if that command wrote the form.
 
 ```
 cd domain

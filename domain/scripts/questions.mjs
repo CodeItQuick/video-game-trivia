@@ -2,6 +2,7 @@
 // Runs one question check, or all of them, for the `npm run questions:*` commands. QUIZ-1239.
 //
 //     node domain/scripts/questions.mjs <command> [target ...] [--changed] [--base <git ref>] [--json]
+//     node domain/scripts/questions.mjs review:blind [target ...] [--batch 10] [--again]
 //
 // docs/question-quality/commands.md lists the commands, their targets and their exit codes. This
 // file holds no check. It gives the targets and the flags to the script of each check.
@@ -24,7 +25,8 @@ const passed = output => ({ exitCode: 0, output });
 
 function run(...command) {
     return new Promise(resolve => {
-        execFile(process.execPath, command, { cwd: REPOSITORY, maxBuffer: 256 * 1024 * 1024 }, (error, output, errors) => {
+        // Node warns on each TypeScript module of `domain`, and the warning is not about the questions.
+        execFile(process.execPath, ['--disable-warning=MODULE_TYPELESS_PACKAGE_JSON', ...command], { cwd: REPOSITORY, maxBuffer: 256 * 1024 * 1024 }, (error, output, errors) => {
             // The code of an error that is not an exit code, such as ENOENT, is a text.
             const failed = Number.isSafeInteger(error?.code) ? error.code : 2;
             resolve({ exitCode: error ? failed : 0, output, errors });
@@ -51,6 +53,17 @@ function ledgersOf(targets, changed) {
 
 const flags = ({ reference, json }) => [...(reference ? ['--since', reference] : []), ...(json ? ['--json'] : [])];
 
+/**
+The new and changed questions that wait for a review. With no ref to compare with, no question is new.
+*/
+function pendingReviews({ targets, reference }) {
+    try {
+        return run('domain/scripts/review-questions.mjs', ...targets, '--status', '--since', reference ?? defaultReference(REPOSITORY));
+    } catch (error) {
+        return passed(`${error.message}\n`);
+    }
+}
+
 const CHECKS = {
     'rules': options => run('domain/scripts/question-rules.mjs', ...options.targets, ...flags(options)),
     'guesses': options => run('domain/scripts/guess-keys.mjs', ...options.targets, ...flags(options)),
@@ -59,6 +72,7 @@ const CHECKS = {
         if (changed && skills.length === 0) {return passed('No question skill changed\n');}
         return run(`${SKILLS}/sharpening-quiz-questions/scripts/validate-question-skills.mjs`, ...(targets.length > 0 ? targets : skills), ...(json ? ['--json'] : []));
     },
+    'review:blind': options => run('domain/scripts/review-questions.mjs', ...options.targets, ...flags(options), '--batch', options.batch, ...(options.again ? ['--again'] : [])),
     'regression': ({ targets, changed, json }) => {
         if (changed && !isRuleChanged(changed)) {return passed('No rule changed\n');}
         return run('domain/scripts/measure-rules.mjs', ...targets, ...(json ? ['--json'] : []));
@@ -81,16 +95,20 @@ function evidenceChecks({ targets, changed }) {
 const wholeRepository = options => ({ ...options, targets: [], json: false });
 const asText = options => ({ ...options, json: false });
 
+const REVIEWS = 'reviews of the new questions';
+
 const COMMANDS = {
     'lint': () => [['rules', CHECKS.rules]],
     'validate-skills': () => [['skills', CHECKS.skills]],
     'validate-evidence': options => evidenceChecks(options),
+    'review:blind': () => [['blind review', CHECKS['review:blind']]],
     'guessability': () => [['guesses', CHECKS.guesses]],
     'regression': () => [['regression', CHECKS.regression]],
     'check': options => [
         ['rules', () => CHECKS.rules(asText(options))],
         ['guesses', () => CHECKS.guesses(asText(options))],
         ['questions', CHECKS.questions],
+        [REVIEWS, pendingReviews],
         // A target of this command is a bank, and these two checks read no bank.
         ['skills', () => CHECKS.skills(wholeRepository(options))],
         ['regression', () => CHECKS.regression(wholeRepository(options))],
@@ -99,7 +117,7 @@ const COMMANDS = {
 };
 
 // One check of one command prints as the script prints it, so `--json` is the JSON of that script.
-const WITH_OWN_OUTPUT = new Set(['lint', 'validate-skills', 'guessability', 'regression']);
+const WITH_OWN_OUTPUT = new Set(['lint', 'validate-skills', 'review:blind', 'guessability', 'regression']);
 
 /**
 Runs the checks four at a time, because each one is a process of its own.
@@ -136,6 +154,9 @@ function print(command, all, json) {
         console.log(`\n${check}: exit code ${exitCode}\n${withoutWarnings(output)}${errors}`);
     }
     for (const { check, exitCode } of all) {console.log(`${exitCode === 0 ? 'passes' : 'FAILS '}  ${check}`);}
+    // A question that waits for a review is no defect, so this check passes and still prints.
+    const reviews = all.find(one => one.check === REVIEWS && one.exitCode === 0);
+    if (reviews) {console.log(`\n${REVIEWS}:\n${reviews.output.trimEnd()}`);}
 }
 
 /**
@@ -146,17 +167,21 @@ const exitCodeOf = all => Math.min(2, Math.max(...all.map(one => one.exitCode)))
 async function main() {
     const { values, positionals } = parseArgs({
         allowPositionals: true,
-        options: { changed: { type: 'boolean' }, base: { type: 'string' }, json: { type: 'boolean' } },
+        options: {
+            changed: { type: 'boolean' }, base: { type: 'string' }, json: { type: 'boolean' },
+            batch: { type: 'string' }, again: { type: 'boolean' },
+        },
     });
     const [command, ...targets] = positionals;
     const checksOf = COMMANDS[command];
     if (!checksOf) {throw new Error(`usage: node domain/scripts/questions.mjs <${Object.keys(COMMANDS).join('|')}> [target ...] [--changed] [--base <git ref>] [--json]`);}
+    if (command !== 'review:blind' && (values.batch !== undefined || values.again)) {throw new Error('--batch and --again are flags of review:blind only');}
     const absent = targets.find(target => !existsSync(target.replace(/#\d+$/, '')));
     if (absent) {throw new Error(`${absent} does not exist`);}
     const isCompared = values.changed || values.base !== undefined;
     const reference = isCompared ? values.base ?? defaultReference(REPOSITORY) : undefined;
     const changed = reference && changedFiles(REPOSITORY, mergeBase(REPOSITORY, reference));
-    const options = { targets: targets.map(target => path.resolve(target)), reference, changed, json: values.json };
+    const options = { targets: targets.map(target => path.resolve(target)), reference, changed, json: values.json, batch: values.batch ?? '10', again: values.again };
     const all = await results(checksOf(options), options);
     print(command, all, values.json);
     return exitCodeOf(all);
