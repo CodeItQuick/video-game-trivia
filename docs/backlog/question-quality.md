@@ -2923,7 +2923,13 @@ sittings.
 ---
 
 ### QUIZ-1245 · Calculate the metrics of a question from the history
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-24. `domain/src/question-metrics.ts` holds one pure function for each metric, and
+`domain/tests/question-metrics.test.ts` tests each one. `npm run -s question:metrics --prefix server` prints
+the metrics as JSON, one entry for each `questionKey`, and names no player. A metric from fewer than 30
+answers has `isEnough: false`. A wrong answer is rare below 5% of 30 answers or more.
+`docs/question-quality/commands.md` explains each metric. No test ran the two SQL queries of `everyone()`
+against a Postgres database, because none was available.
 **Depends on:** QUIZ-1244
 **Discovered by:** the user's specification on 2026-12-21, section E100.3.
 
@@ -3225,7 +3231,7 @@ nobody looked up a fact. QUIZ-1278 changes only explanations, so these stay.
 | QUIZ-1242 | Print one quality report for all banks | E102 Question Generation Pipeline and CI Integration | P2 | Yes |
 | QUIZ-1243 | Let a player report a confusing question | E100 Learner Feedback and Question Analytics | P1 | Yes |
 | QUIZ-1244 | Store the answer order and the active time of each answer | E100 Learner Feedback and Question Analytics | P2 | Yes |
-| QUIZ-1245 | Calculate the metrics of a question from the history | E100 Learner Feedback and Question Analytics | P2 | No |
+| QUIZ-1245 | Calculate the metrics of a question from the history | E100 Learner Feedback and Question Analytics | P2 | Yes |
 | QUIZ-1246 | Flag a question that the data says is defective | E100 Learner Feedback and Question Analytics | P2 | No |
 | QUIZ-1247 | Print the questions that most need a review | E100 Learner Feedback and Question Analytics | P2 | No |
 | QUIZ-1248 | Measure every bank, and change none | E103 Existing Question Bank Remediation | P1 | Yes |

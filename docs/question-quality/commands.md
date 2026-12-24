@@ -110,6 +110,29 @@ node domain/scripts/rank-questions.mjs --usage usage.json
 
 The file holds the keys of the questions and two counts, and no player.
 
+## The metrics of a question
+
+`question:metrics` prints as JSON how each question works for the players. It reads each answer, display and
+report, and it changes nothing. The output names no player.
+
+```powershell
+npm run -s question:metrics --prefix server > metrics.json
+```
+
+Each version of a question has its own entry. A version is a `questionKey`, so a cosmetic edit that keeps
+the `id` stays in one entry (ADR 0006). Each metric has a `value`, the `sample` behind it, and `isEnough`.
+**`isEnough` is false below 30 answers. Do not act on such a number.** A metric with no `value` had nothing
+to measure.
+
+| Metric | Meaning |
+|---|---|
+| `firstTryAccuracy`, `repeatAccuracy` | The share of correct answers on the first answer of a player, and on each later one |
+| `medianActiveMs`, `slowActiveMs` | The median and the 90th percentile of the active time |
+| `abandonRate` | The share of the displays with no answer in the same sitting. A question that is on a screen now counts too |
+| `confusionPer100`, `feedbackPer100` | The reports of confusion, and all reports, for each 100 exposures. A player has one report for each question, and the last one counts |
+| `discrimination` | From -1 to 1: the correlation of the answer with the score of the rest of the quiz sitting. A number below 0 means that strong players miss it more |
+| `distractors` | The share of the answers for each wrong answer. `isRare` is below 5% of 30 answers or more |
+
 ## Exit codes
 
 | Code | Meaning |
