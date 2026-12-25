@@ -5,7 +5,7 @@ import path from 'node:path';
 import process from 'node:process';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { readBankFile } from '../scripts/read-bank.mjs';
-import { compareCases, comparisonText, expectedProblems, reviewProblems } from '../scripts/transfer-cases/compare.mjs';
+import { compareCases, comparisonText, exitCodeOf, expectedProblems, reviewProblems } from '../scripts/transfer-cases/compare.mjs';
 
 const COMMAND = path.join(import.meta.dirname, '../scripts/compare-transfer-cases.mjs');
 const FIXTURES = path.join(import.meta.dirname, '../../docs/question-quality/fixtures');
@@ -81,6 +81,19 @@ describe('the comparison of reviews with the expected outcomes', () => {
             'Missing reviews: 1 of 4',
             '  unread',
         ].join('\n'));
+    });
+});
+
+describe('the exit code of a comparison', () => {
+    it.each([
+        ['a correct case and a known miss', ['correct', 'known miss'], ['brief-2'], 'brief-2', 0],
+        ['reviews of any brief, when no version is asked', ['correct'], ['brief-1'], undefined, 0],
+        ['a false pass', ['correct', 'false pass'], ['brief-2'], 'brief-2', 1],
+        ['a false rejection', ['correct', 'false rejection'], ['brief-2'], 'brief-2', 1],
+        ['a missing review', ['correct', 'missing'], ['brief-2'], 'brief-2', 1],
+        ['one review of an older brief', ['correct'], ['brief-2', 'brief-1'], 'brief-2', 1],
+    ])('for %s', (_, results, versions, version, code) => {
+        expect(exitCodeOf(results.map(result => ({ result })), versions, version)).toBe(code);
     });
 });
 

@@ -63,6 +63,14 @@ export function compareCases(cases, correct, reviews) {
     return cases.map(one => ({ case: one.case, expected: one.expected, categories: one.categories ?? [], ...resultOf(one, correct[one.case], reviews[one.case]) }));
 }
 
+/**
+The exit code of a comparison: 0 when each case is correct or a known miss. With `version`, each review must be of that brief.
+*/
+export function exitCodeOf(rows, versions, version) {
+    const isPresent = version === undefined || versions.every(one => one === version);
+    return isPresent && rows.every(one => ['correct', 'known miss'].includes(one.result)) ? 0 : 1;
+}
+
 function lineOf({ case: name, verdict, choseKey, defects }) {
     const found = defects.length > 0 ? `serious findings: ${defects.join(', ')}` : 'no serious finding';
     return `  ${name}: ${verdict}, chose ${choseKey ? 'the key' : 'an answer that is not the key'}, ${found}`;

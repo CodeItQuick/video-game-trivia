@@ -23,7 +23,7 @@ import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { PROMPT_VERSION } from '../../.claude/skills/reviewing-question-clarity/scripts/review-schema.mjs';
 import { readBankFile, wordsOf } from './read-bank.mjs';
-import { compareCases, comparisonText, expectedProblems, reviewProblems } from './transfer-cases/compare.mjs';
+import { compareCases, comparisonText, exitCodeOf, expectedProblems, reviewProblems } from './transfer-cases/compare.mjs';
 
 const DOMAIN = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FIXTURES = path.join(DOMAIN, '../docs/question-quality/fixtures');
@@ -107,9 +107,8 @@ function compare(folder, { isJson, version }) {
     const rows = compareCases(cases, correct, reviews);
     const versions = [...new Set(read.filter(one => one.review).map(one => one.review.promptVersion ?? 'no version'))];
     console.log(isJson ? JSON.stringify({ promptVersions: versions, cases: rows }, undefined, 2) : `Reviewer: ${versions.join(', ') || 'no review'}\n${comparisonText(rows)}`);
-    const isPresent = version === undefined || versions.every(one => one === version);
-    if (!isPresent) {console.log(`The stored run is not of ${version}. Run the cases again, as docs/question-quality/transfer-cases.md says`);}
-    return isPresent && rows.every(one => ['correct', 'known miss'].includes(one.result)) ? 0 : 1;
+    if (version !== undefined && versions.some(one => one !== version)) {console.log(`The stored run is not of ${version}. Run the cases again, as docs/question-quality/transfer-cases.md says`);}
+    return exitCodeOf(rows, versions, version);
 }
 
 function main() {
