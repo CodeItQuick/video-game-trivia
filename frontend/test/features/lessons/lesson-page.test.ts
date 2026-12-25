@@ -96,6 +96,17 @@ const progressBodies = () => {
   return bodies;
 };
 
+// Each request that is not a read, to any address, with its path and its body.
+const sentRequests = () => {
+  const calls = vi.mocked(fetch).mock.calls;
+  const writes = calls.filter(([, init]) => init?.method !== undefined && init.method !== 'GET');
+  const requests = writes.map(([url, init]) => {
+    const { pathname } = new URL(String(url));
+    return [pathname, init?.body];
+  });
+  return requests;
+};
+
 const guessOnStepTwo = async (wrapper: Awaited<ReturnType<typeof mountLesson>>, guess: number) => {
   const slider = wrapper.find('.gap-slider');
   await slider.setValue(guess);
@@ -768,10 +779,13 @@ describe('LessonPage findings', () => {
     await flushPromises();
 
     const heading = textAt(wrapper, 'h1');
-    const bodies = progressBodies();
+    const sent = sentRequests();
     expect(truthResult).toBe('Wrong. You said false. The statement is true.');
     expect(heading).toBe('Second');
-    expect(bodies).toEqual(['{"completed":false,"step":2}', '{"completed":false,"step":3}']);
+    expect(sent).toEqual([
+      ['/api/lessons/tool-selection/progress', '{"completed":false,"step":2}'],
+      ['/api/lessons/tool-selection/progress', '{"completed":false,"step":3}'],
+    ]);
   });
 
   it('sends no result of a wrong guess, and still opens the next step', async () => {
@@ -784,9 +798,12 @@ describe('LessonPage findings', () => {
     await flushPromises();
 
     const heading = textAt(wrapper, 'h1');
-    const bodies = progressBodies();
+    const sent = sentRequests();
     expect(heading).toBe('First');
-    expect(bodies).toEqual(['{"completed":false,"step":2}', '{"completed":false,"step":3}']);
+    expect(sent).toEqual([
+      ['/api/lessons/tool-selection/progress', '{"completed":false,"step":2}'],
+      ['/api/lessons/tool-selection/progress', '{"completed":false,"step":3}'],
+    ]);
   });
 
   it('shows the new guess after the reader goes back and guesses again', async () => {
