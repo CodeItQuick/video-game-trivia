@@ -30,7 +30,8 @@ Below the tables, the command lists these questions and scenarios:
 
 - The questions with no intent.
 - The questions with no objective.
-- The mapped questions whose words changed after the mapping.
+- The mapped questions whose question sentence or answers changed after the mapping. A change of the setup alone is not in this
+  list, because a version does not hold the setup (ADR 0006).
 - The mapped keys that the bank does not hold.
 - The scenarios of the catalogue with no question, when the target is a whole bank. Another file can hold a scenario that
   one file does not use.
