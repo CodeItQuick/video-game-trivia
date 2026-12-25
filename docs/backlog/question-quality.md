@@ -3063,6 +3063,9 @@ baseline, and the cost of the next bank is known.
 **Changed 2026-12-25:** E105 wins over this epic. The open bank tickets, QUIZ-1294 to QUIZ-1321, wait for QUIZ-1333 and start
 only if it recommends to expand. Their counts of defects come from the old rules, so count again before a bank starts.
 
+**Changed 2026-12-25, later that day:** E106 wins over this epic and over E105. The open bank tickets now wait for QUIZ-1349, which gives them
+their procedure or closes them.
+
 ### QUIZ-1248 · Measure every bank, and change none
 **Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Shipped:** 2026-12-24. `docs/question-quality/bank-baseline.json` holds the counts of each
@@ -3927,6 +3930,8 @@ stated facts and relevant prerequisites. An unseen experimental outcome cannot
 decide it. Blind inputs exclude mappings, keys and evidence. Use the existing
 review, analytics and fixture infrastructure.
 
+**What replaces E105.** E106 changes the length, the wording and the technical depth of a question. Its table names each old rule.
+
 **What E105 replaces.** Added 2026-12-25. When an older story or document disagrees with E105, E105 wins. Each changed story
 has a **Changed 2026-12-25** note. The documents that still hold an old rule have these owners:
 
@@ -4119,6 +4124,282 @@ miss is `panel-ambiguity`, and `docs/question-quality/transfer-cases.md` names i
 - If the brief changes, give it a new version and run all 12 cases again. The other ten results must not get worse.
 - `node domain/scripts/compare-transfer-cases.mjs <folder>` exits 0 on the last run, or the page names each miss that stays and says why.
 
+---
+
+## E106 — Reduce Reading Effort and Increase Technical Depth
+
+Make the question easy to understand and difficult to answer.
+
+Filed on 2026-12-25 from acceptance criteria that the user wrote.
+[The criteria page](../question-quality/e106-acceptance-criteria.md) holds all 156 of them, word for word, with a number for each
+one. **Covers** in a story names the numbers that it must meet. When a story and that page disagree, the page wins.
+
+**The problem, measured on 2026-12-25.** This is the Vibe Coding bank after QUIZ-1333. The columns count 400 questions.
+
+| Measure | Target of E106 | Now |
+|---|---|---|
+| Mean words of the setup, the question and the answers | 60 to 85 | 124 |
+| Questions with 60 to 85 words | Most | 1 |
+| Questions with more than 100 words | Each one has a reason | 364 |
+| Setups with more than 60 words | Each one has a reason | 245 |
+| Questions that need software knowledge | 70% or more | Not measured |
+
+Criterion 15.3 asks for 35% fewer words. From 124 words, that is 81 words or fewer. The bank had 98 words before QUIZ-1333, and
+35% fewer than that is 64. The baseline is the present bank, because players see that one.
+
+**The measure.** The pilot file has a mean of 81 words or fewer, 70% or more of its questions need software knowledge, and
+developers confirm that they understand a question on the first read.
+
+**What exists already.** These parts need a change and not a new tool: the word budgets (QUIZ-1203), the question rules (E94), the
+reasons behind each wrong answer (QUIZ-1212), the guess strategies (E99), the blind review (E95), the rubric (E98), the regression set
+(E101), the gate on changed questions (QUIZ-1332) and the ranking (QUIZ-1249).
+
+**What E106 replaces.** When an older story or document disagrees with E106, E106 wins. E105 keeps each rule that is not in this table.
+
+| Old rule | Where it is | Rule of E106 | Owner |
+|---|---|---|---|
+| Prefer Simplified Technical English in a question | `docs/question-quality/author-brief.md`, `drafting-a-puzzle.md` | Write as a developer talks. "The developer's laptop", and not "the laptop of the builder" | QUIZ-1339 |
+| Explain a term that a developer possibly does not know | `author-brief.md`, `language-rules.md` | Use the established term. Explain only a term outside the objective | QUIZ-1339 |
+| Set each question in a different trade, such as a pottery studio | `author-brief.md`, the situations of the catalogue | Leave the business out when it changes no reasoning | QUIZ-1339 |
+| A setup of 100 words and a total of 180 are normal for a scenario | `word-budgets.json` | More than 60 or 100 words needs a written reason | QUIZ-1338 |
+| Nobody counts how many questions need no software knowledge | `reviewer-brief.md`, `rubric.md` | One such question can still pass. A bank with more than 30% of them gets a Warning | QUIZ-1342, QUIZ-1346 |
+
+**Two limits on the criteria:**
+
+- Criterion 15.1 names the skill `research-backed-questions`. In this repository, that skill checks the work-style survey only, and
+  it excludes the technical banks. So the research rules go into `evidence-based-practice-questions` and
+  `designing-learning-objectives`. `research-backed-questions` gets the wording rules, because its items have words too.
+- Criterion 13.5 keeps the identifier while the objective is the same. ADR 0006 gives a new one after a changed fact. QUIZ-1347
+  asks the user which rule wins, before the first rewrite.
+
+**Order.** QUIZ-1338 to QUIZ-1341 and QUIZ-1343 need nothing and can run in parallel. QUIZ-1336 of E2 comes before QUIZ-1344. No
+bank changes before QUIZ-1347. The bank tickets of E103, QUIZ-1294 to QUIZ-1321, wait for the decision of QUIZ-1349.
+
+### QUIZ-1338 · Measure the reading effort of each question
+**Type:** Feature | **Priority:** P1
+**Covers:** 1.1 to 1.11, 2.2, 2.3, 12.2, 12.8, 12.10
+**Discovered by:** the user on 2026-12-25. The Vibe Coding questions grew from 98 to 124 words in QUIZ-1333, and each check passed.
+
+**Value alone:** an author sees which questions of a bank take too long to read, before anyone rewrites one.
+
+**Acceptance Criteria:**
+- `word-budgets.json` holds the targets and the limits of section 1. The scripts that read it hold no number of their own
+- A setup of more than 60 words, a question of more than 100 words and an answer of more than 15 words each give a Warning. A
+  written reason in `exceptions` accepts it, and an exception with no reason fails
+- A Warning on length or on the reading grade never gives exit 1
+- The report prints the mean words of an answer, and the reading grade of the prose with the technical terms left out
+- Code, logs and tables have their own count, and they add nothing to the prose count
+- The report gives the expected words of a ten-question quiz of the bank, against 600 to 850
+- `questions:report` compares these numbers with a saved baseline. The baseline of the present Vibe Coding bank is saved
+- A short question gets no Warning for too few words. A test shows that a deleted necessary fact is not a repair for a length Warning
+
+### QUIZ-1339 · Write a question in the words of a developer
+**Type:** Feature | **Priority:** P1
+**Covers:** 2.1, 2.4 to 2.9, 3.1, 3.3 to 3.10, 4.1 to 4.9, 5.1, 5.6, 5.8 to 5.10, 7.1 to 7.6, 7.9, 8.1 to 8.9, 9.1, 9.2, 9.5 to 9.8, 9.11 to 9.13, 9.15, 10.6 to 10.8, 14.11, 15.1
+**Discovered by:** the user on 2026-12-25. The author brief asks for Simplified Technical English, and it produces text such as
+"the laptop of the builder" and "draw the chats by lot".
+
+**Value alone:** the next author writes a short, natural question without a correction by the user.
+
+**Acceptance Criteria:**
+- The guiding principle of the criteria page is near the top of `sharpening-quiz-questions`, `evidence-based-practice-questions`,
+  `designing-learning-objectives` and the author brief
+- The author brief, `language-rules.md`, `drafting-a-puzzle.md` and `context-checklist.md` hold the rules of sections 2, 3, 4 and 8. The six
+  transformations of section 2 are examples. The old rules of the table above are gone
+- The brief names software developers as the audience, and it lists the preferred competencies of section 5
+- The brief asks first if code, a log, a configuration or a table says the scenario in fewer words than prose
+- A study name, a year and a sample size go to the explanation. The setup has one only when the answer needs it
+- `examples/` has three pairs of a long question and its short form, with the same objective and the same key
+- Two fresh agents write ten questions each, one with the old brief and one with the new one. The ticket records the mean words, the
+  verdicts and the unnatural phrases of both sets
+- `questions:validate-skills` passes
+
+### QUIZ-1340 · Give each question a technical difficulty and the knowledge that it needs
+**Type:** Feature | **Priority:** P1
+**Covers:** 5.2 to 5.5, 5.11, 6.1, 6.2, 6.4 to 6.6, 6.8, 6.9
+**Discovered by:** the user on 2026-12-25. The tier of a question is only the file that holds it. Nothing says which reasoning a tier needs.
+
+**Value alone:** a maintainer can say how many questions of a bank need software knowledge, and how many ask only for recall.
+
+**Acceptance Criteria:**
+- One rubric page defines Beginner, Intermediate, Advanced and Expert, with the reasoning of section 6 and two examples of each. All banks use it
+- The four tiers map to the four levels in one place: junior, mid, senior and staff. No question gets a second difficulty field
+- `intent` records if the question needs software knowledge, and if the player recalls, applies, analyzes or evaluates. The check
+  asks for both on a new or changed question
+- A recall question in the senior or staff tier fails the check
+- The report gives three shares for a bank: software knowledge against 70%, apply or higher against 60%, and recall against 20%
+- An introductory or nontechnical objective can carry a written exception, and the report counts these apart
+- The rubric says that a rare term or a longer text does not raise the level
+
+### QUIZ-1341 · Keep examples of long, shallow and unnatural questions as fixed tests
+**Type:** Feature | **Priority:** P1
+**Covers:** 14.1 to 14.7
+**Discovered by:** the user on 2026-12-25. The 106 judged questions of E101 have no example of a simple question in complicated words.
+
+**Value alone:** a maintainer can test any reviewer or rule against defects that the user named.
+
+**Acceptance Criteria:**
+- A separate fixture group holds two or more examples of each kind in 14.1 to 14.7. Real questions of the banks come first
+- One group has short and technically difficult questions that must pass. One has longer questions that pass with a written reason
+- One group has correct technical terms, such as "transitive dependency", that no rule can flag
+- Each example has its expected result and the reason, written before any reviewer reads it. The user confirms them
+- Half of the examples are for measurement only, as `docs/question-quality/regression-set.md` says
+- The present rules and `reviewer-brief-8` run on the group one time. The ticket records what they miss
+
+### QUIZ-1342 · Review the reading effort and the technical depth apart
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-1340, QUIZ-1341
+**Covers:** 2.10, 3.2, 5.7, 6.3, 7.11, 9.14, 10.1 to 10.3, 11.1 to 11.12, 12.3, 12.7, 14.8
+**Discovered by:** the user on 2026-12-25. The blind review approved all 400 Vibe Coding questions, with a mean clarity of 18.9 of 20.
+
+**Value alone:** a reviewer reports a question that is long and easy, which passes today.
+
+**Acceptance Criteria:**
+- The blind reviewer names each sentence that changes no reasoning when it is removed, and each phrase that a developer does not say
+- The reviewer names the knowledge that the answer needs. It says separately if a developer, and if an intelligent reader with no
+  software knowledge, can find the key
+- The reviewer gives a difficulty level from the rubric of QUIZ-1340 without the tier. A difference from the tier is a finding
+- The reading effort is low, medium or high. It has its own field, and it never changes the difficulty level
+- The reviewer checks that code, logs and configuration are correct
+- Each finding has a reason and a suggested correction. The output marks each judgment as a judgment, and each measured number as measured
+- The brief and the rubric get new versions. An old approval stays valid for a question that did not change
+- On QUIZ-1341, the new brief finds more of the defects than `reviewer-brief-8`, and it rejects no more of the good questions. The 13
+  cases of QUIZ-1328 do not get worse
+- The key, the tier and the intent stay out of the blind input
+
+### QUIZ-1343 · Find a key that is only the careful or the generic advice
+**Type:** Feature | **Priority:** P2
+**Covers:** 9.9, 9.10, 10.4, 10.5
+**Discovered by:** the user on 2026-12-25. The strategies of `guess-keys.mjs` look at the form of an answer. None picks "add a test"
+or "ask an expert".
+
+**Value alone:** a maintainer knows if a player can pass a bank by always choosing the most careful answer.
+
+**Acceptance Criteria:**
+- `guess-keys.mjs` has two new strategies: the answer with generic advice, such as a test, a review or an expert, and the most
+  careful or complete answer
+- A strategy that a word list cannot decide goes to a fresh agent that sees only the four answers. The report names which kind each one is
+- The report gives the accuracy, the interval and the sample size for each bank, as the other strategies do
+- The report names the questions behind a result that is better than chance
+
+### QUIZ-1344 · Show code and logs in a question
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-1336
+**Covers:** 7.10, 7.12
+**Discovered by:** the user on 2026-12-25. Each screen shows the setup as one plain paragraph, so an author must describe code in prose.
+
+**Value alone:** a player reads four lines of code in place of 60 words about the code.
+
+**Acceptance Criteria:**
+- A setup can hold a code, log or configuration block with a named language. A question with no block looks the same as before
+- The quiz, the practice page, the review screen and the boss fight show the block with its line breaks and a fixed-width font
+- The block scrolls inside itself on a phone, a keyboard can reach it, and a screen reader gets a label
+- The app shows the block as text, and never as HTML
+- The build parses JavaScript, TypeScript and JSON blocks and fails on a syntax error. `intent` can say that the error is on purpose
+- A block of more than 12 lines gives a Warning
+- One real question uses a block, and it passed its reviews
+- The `interface-review` skill ran on the change
+
+### QUIZ-1345 · Show a table or an ordered list in a question
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1344
+**Covers:** 7.7, 7.8, 7.12
+**Discovered by:** the user on 2026-12-25. Some setups compare several values, or give the steps of an outage, in one paragraph.
+
+**Value alone:** a player compares values in a table and does not keep them in memory.
+
+**Acceptance Criteria:**
+- A setup can hold a table with a header row, and an ordered list
+- The four screens of QUIZ-1344 show both. A table stays readable on a phone, and a screen reader reads its headers
+- The word count of QUIZ-1338 counts the cells apart from the prose
+- One real question uses a table and one uses a list, and both passed their reviews
+- The `interface-review` skill ran on the change
+
+### QUIZ-1346 · Rank and gate questions by reading effort and technical depth
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-1338, QUIZ-1340, QUIZ-1342
+**Covers:** 12.1, 12.4 to 12.6, 12.9, 13.1 to 13.4, 14.9, 14.10
+**Discovered by:** the user on 2026-12-25. `rank-questions.mjs` orders a bank by its defects, and it does not know length or depth.
+
+**Value alone:** a maintainer gets the list of questions to rewrite first, and the questions to leave alone.
+
+**Acceptance Criteria:**
+- `rank-questions.mjs` puts a question with a high reading effort and a low technical depth first
+- A question that meets the criteria is in a list of questions to keep. The ranking changes no question
+- One JSON record for each question holds each metric of the table in section 12, the question key and its lesson. A metric that
+  nobody measured is unknown, and not zero
+- Each finding is blocking or advisory. A wrong fact, a wrong key and a second defensible answer block. Length and reading grade do not
+- `questions:check -- --changed` runs the new checks, and a blocking failure fails the pull request
+- `questions:report` gives one summary for each bank, with the shares of QUIZ-1340. A bank below a share gets a Warning
+- `docs/question-quality/commands.md` and `workflow.md` explain the new output
+
+### QUIZ-1347 · Rewrite one Vibe Coding file as the pilot
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-1336, QUIZ-1338, QUIZ-1339, QUIZ-1340, QUIZ-1341, QUIZ-1342, QUIZ-1344, QUIZ-1346
+**Covers:** 9.3, 9.4, 13.5 to 13.10, 15.2 to 15.7
+**Discovered by:** the user on 2026-12-25. QUIZ-1333 replaced all 400 questions in one go, for 21.8 million tokens, before a player saw
+one. One file of 100 questions tests the new rules for less, and the other three files keep collecting player results.
+
+**Value alone:** players get 100 shorter and more technical questions, and the user can compare them with 300 old ones.
+
+**Acceptance Criteria:**
+- The user picks the file, and decides if criterion 13.5 or ADR 0006 gives the identifier. The ADR records the decision
+- Each of the 100 questions has a review by the new tools before a change. A question that meets the criteria stays
+- A rewritten question keeps its position, its objective and its evidence. A question with another competency gets a new identity
+- Each wrong answer has a written reason why a developer picks it, and why it is weaker
+- The mean is 81 words or fewer. Each longer exception has a reason
+- 70% or more of the questions need software knowledge, and each exception has a reason
+- No wrong key, wrong fact or second defensible answer is open. Past answers of players are still in their history
+- A report compares both versions: words, difficulty, clarity, wrong answers, guesses and cost. Fresh reviewers compare the depth
+  of each pair without knowing which version is new
+- The ticket recommends to expand, revise or stop
+
+### QUIZ-1348 · Let developers judge the rewritten questions
+**Type:** Spike | **Priority:** P1
+**Depends on:** QUIZ-1347
+**Covers:** 15.8, 15.9
+**Discovered by:** the user on 2026-12-25. Agents wrote and reviewed each question of the bank, and no developer judged them.
+
+**Value alone:** the user knows if a developer finds the questions clear and difficult, before 300 more are written.
+
+**Acceptance Criteria:**
+- Three or more developers of different levels do the same ten old and ten new questions, in mixed order. The user finds them
+- Each person reads the setup and the question first, and says when they understand it. Only then do they see the answers. The
+  two times are recorded apart
+- Each person rates the clarity, the difficulty and what they learned, and says which words stopped them
+- `docs/question-quality/` holds the protocol and the results, with no name of a person
+- The result says what it cannot prove with so few people. An agent does not replace a person in this ticket
+
+### QUIZ-1349 · Decide on the other files and the other banks
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-1347, QUIZ-1348
+**Covers:** 13.10, 15.2 to 15.5, 15.7
+**Discovered by:** the user on 2026-12-25. The criteria ask for the whole Vibe Coding bank before the other tracks.
+
+**Value alone:** the whole Vibe Coding bank follows one standard, and each later bank has a procedure and a known cost.
+
+**Acceptance Criteria:**
+- The user decides from QUIZ-1347 and QUIZ-1348 to expand, revise or stop. The ticket records the decision and its reason
+- After a decision to expand, the other three files meet the criteria of QUIZ-1347. Each file has its own pull request
+- `docs/question-quality/remediation.md` holds the new procedure and its measured cost for each question
+- QUIZ-1294 to QUIZ-1321 name the new procedure, or this ticket closes them with the reason
+
+### QUIZ-1350 · Give a ten-question quiz a planned mix of difficulty
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-1340
+**Covers:** 6.7, 6.9
+**Discovered by:** the user on 2026-12-25. The criteria ask for two Beginner, five Intermediate and three Advanced questions. The quiz draws at random.
+
+**Value alone:** two players who take the same quiz meet the same mix of difficulty.
+
+**Acceptance Criteria:**
+- A quiz of ten questions on one bank draws two junior, five mid and three senior questions. One setting holds the mix
+- A drafted topic, a repeated mistake and a tier with too few unseen questions still work, and a test covers each one
+- The role test and the skill rating keep their own order. The ticket says which quizzes use the mix
+- Staff questions stay reachable, and the ticket says how
+
+---
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
@@ -4255,3 +4536,16 @@ miss is `panel-ambiguity`, and `docs/question-quality/transfer-cases.md` names i
 | QUIZ-1333 | Pilot the new approach on the Vibe Coding quiz | E105 Teach Transferable Concepts in Developer Quizzes | P1 | Yes |
 | QUIZ-1334 | Settle the two test questions where the new reviewer disagrees with the expected result | E105 Teach Transferable Concepts in Developer Quizzes | P1 | Yes |
 | QUIZ-1335 | QQ029 asks for a claim where the guide of the assessment types does not | E101 Question Quality Regression Suite | P3 | No |
+| QUIZ-1338 | Measure the reading effort of each question | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
+| QUIZ-1339 | Write a question in the words of a developer | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
+| QUIZ-1340 | Give each question a technical difficulty and the knowledge that it needs | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
+| QUIZ-1341 | Keep examples of long, shallow and unnatural questions as fixed tests | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
+| QUIZ-1342 | Review the reading effort and the technical depth apart | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
+| QUIZ-1343 | Find a key that is only the careful or the generic advice | E106 Reduce Reading Effort and Increase Technical Depth | P2 | No |
+| QUIZ-1344 | Show code and logs in a question | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
+| QUIZ-1345 | Show a table or an ordered list in a question | E106 Reduce Reading Effort and Increase Technical Depth | P2 | No |
+| QUIZ-1346 | Rank and gate questions by reading effort and technical depth | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
+| QUIZ-1347 | Rewrite one Vibe Coding file as the pilot | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
+| QUIZ-1348 | Let developers judge the rewritten questions | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
+| QUIZ-1349 | Decide on the other files and the other banks | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
+| QUIZ-1350 | Give a ten-question quiz a planned mix of difficulty | E106 Reduce Reading Effort and Increase Technical Depth | P3 | No |
