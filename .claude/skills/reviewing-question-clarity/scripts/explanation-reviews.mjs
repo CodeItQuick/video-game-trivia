@@ -1,4 +1,4 @@
-// Checks the explanation reviews of a folder, and records which ones are approved. QUIZ-1226.
+// Checks the explanation reviews of a folder, and records which ones are approved. QUIZ-1226 and QUIZ-1327.
 //
 //   node .claude/skills/reviewing-question-clarity/scripts/explanation-reviews.mjs <review folder>
 //
@@ -6,6 +6,8 @@
 // explanation-reviews/<position>.json for each question. The script writes
 // explanation-results.json. Rule QQ031 of check-questions.ts reads its `status` by
 // `explanationKey`, so a rewrite of the question or the explanation has no approval.
+// A row of an older brief stays in explanation-results.json and counts for the text that it
+// read. A new review must fit the present brief, so no changed text gets an old approval.
 //
 // Exits 1 when a review is missing or does not fit the schema, and when an
 // explanation is blocked.
@@ -15,12 +17,14 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { readEach, schemaProblems } from './review-schema.mjs';
 
-export const EXPLANATION_PROMPT_VERSION = 'explanation-brief-1';
-// A failure of one of these two is a contradictory or a stale explanation.
-const BLOCKING = ['agrees-with-key', 'agrees-with-text'];
+export const EXPLANATION_PROMPT_VERSION = 'explanation-brief-2';
+// A failure of one of these is a contradictory or a stale explanation, or one that invents a fact or a cause.
+const BLOCKING = ['agrees-with-key', 'agrees-with-text', 'adds-no-premise', 'adds-no-cause'];
 export const CHECKS = [
-    ...BLOCKING, 'explains-key', 'answers-distractor', 'separates-inference', 'states-limits', 'states-lesson', 'adds-no-premise',
+    ...BLOCKING, 'explains-key', 'answers-distractor', 'separates-inference', 'states-limits', 'states-lesson', 'starts-with-principle', 'transfers',
 ];
+const TRANSFERRED = 'new-situation';
+export const TRANSFER_KINDS = [TRANSFERRED, 'paraphrase', 'paper-ranking', 'no-principle'];
 
 const text = { type: 'string', minLength: 1 };
 
@@ -31,6 +35,10 @@ export const EXPLANATION_SCHEMA = {
         explanationKey: text,
         promptVersion: { type: 'string', enum: [EXPLANATION_PROMPT_VERSION] },
         strongestDistractor: { type: 'string', enum: ['a', 'b', 'e'] },
+        transfer: {
+            type: 'object',
+            properties: { principle: text, situation: text, action: text, difference: text, stopsWhere: text, kind: { type: 'string', enum: TRANSFER_KINDS } },
+        },
         checks: {
             type: 'array',
             items: {
@@ -52,12 +60,16 @@ export function explanationReviewProblems(review, question) {
     if ([...checked].sort().join() !== [...CHECKS].sort().join()) {
         problems.push(`review.checks has '${checked.join()}', not each of '${CHECKS.join()}' one time`);
     }
+    const { kind } = review.transfer;
+    if (review.checks.some(one => one.check === 'transfers' && one.passes !== (kind === TRANSFERRED))) {
+        problems.push(`review.checks and review.transfer disagree: transfers passes only for '${TRANSFERRED}', and the kind is '${kind}'`);
+    }
     const withoutFix = review.checks.filter(one => !one.passes && one.suggestedFix.trim() === '');
     problems.push(...withoutFix.map(one => `review.checks fails ${one.check}, and it has no suggestedFix`));
     return problems;
 }
 
-/** `blocked` for a contradictory or a stale explanation, `revise` for another failure, or `approved`. */
+/** `blocked` for a failure of a blocking check, `revise` for another failure, or `approved`. */
 export function statusOf(review) {
     const failed = review.checks.filter(one => !one.passes);
     if (failed.some(one => BLOCKING.includes(one.check))) return 'blocked';
@@ -69,8 +81,8 @@ export function explanationResults(questions, reviews) {
     return questions.map(({ position, questionKey, explanationKey }) => {
         const review = reviews[position];
         const failures = review.checks.filter(one => !one.passes).map(({ check, reason, suggestedFix }) => ({ check, reason, suggestedFix }));
-        const { promptVersion, strongestDistractor } = review;
-        return { position, questionKey, explanationKey, promptVersion, status: statusOf(review), strongestDistractor, failures };
+        const { promptVersion, strongestDistractor, transfer } = review;
+        return { position, questionKey, explanationKey, promptVersion, status: statusOf(review), strongestDistractor, transfer, failures };
     });
 }
 
