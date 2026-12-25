@@ -4376,9 +4376,12 @@ or "ask an expert".
 - The report names the questions behind a result that is better than chance
 
 ### QUIZ-1344 · Show code and logs in a question
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-1336
 **Covers:** 7.10, 7.12
+**Shipped:** 2026-12-25. A setup can hold a fenced block with one of 14 languages. `domain/src/setup-parts.ts` reads it, and `QuestionSetup.vue` shows it as text on
+each screen that shows a question. The build fails on a block that it cannot read, and on a syntax error in JavaScript, TypeScript or JSON, unless
+`intent.hasSyntaxErrorOnPurpose` is true. Rule QQ038 warns at more than 12 lines. `concurrent-novice.ts#67` uses a block, and its verdict is `keep`.
 **Discovered by:** the user on 2026-12-25. Each screen shows the setup as one plain paragraph, so an author must describe code in prose.
 
 **Value alone:** a player reads four lines of code in place of 60 words about the code.
@@ -4677,7 +4680,7 @@ to correct.
 | QUIZ-1341 | Keep examples of long, shallow and unnatural questions as fixed tests | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
 | QUIZ-1342 | Review the reading effort and the technical depth apart | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
 | QUIZ-1343 | Find a key that is only the careful or the generic advice | E106 Reduce Reading Effort and Increase Technical Depth | P2 | Yes |
-| QUIZ-1344 | Show code and logs in a question | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
+| QUIZ-1344 | Show code and logs in a question | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
 | QUIZ-1345 | Show a table or an ordered list in a question | E106 Reduce Reading Effort and Increase Technical Depth | P2 | No |
 | QUIZ-1346 | Rank and gate questions by reading effort and technical depth | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
 | QUIZ-1347 | Rewrite one Vibe Coding file as the pilot | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
