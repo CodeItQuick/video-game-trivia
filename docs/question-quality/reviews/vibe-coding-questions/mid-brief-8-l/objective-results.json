@@ -1,0 +1,21 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 44,
+      "questionKey": "cmzdAJJpFqKe",
+      "sameConcept": true,
+      "reason": "Both objectives limit the work of a new tool to the kinds of cases that its check covered. The reviewer adds that the unchecked kind goes to the proven method, which is the same choice in more detail. The text tests this: the check had only whole loaves, and the player assigns the 20 cake orders. The player chooses a plan under a limit of 40 paper orders, so practical-application fits.",
+      "flags": []
+    },
+    {
+      "position": 68,
+      "questionKey": "v432rbLE/b+E",
+      "sameConcept": true,
+      "reason": "Both objectives separate what a group tendency about the builder supports from what only a test of the app shows. The reviewer names the order of tests as the supported decision, which is the case in the text. The player finds where the idea applies and where it stops, so conceptual-understanding fits. The setup gives the study result, so the player needs no memory of it.",
+      "flags": []
+    }
+  ]
+}

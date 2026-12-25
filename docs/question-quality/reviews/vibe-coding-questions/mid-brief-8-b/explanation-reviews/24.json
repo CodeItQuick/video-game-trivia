@@ -1,0 +1,26 @@
+{
+  "explanationKey": "c31KK3eG+tra",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "When changes to one part leave the symptom exactly as it was, the cause is outside that part. Look at what stayed constant.",
+    "situation": "A daily sales email arrives exactly one hour late. The team made the query faster, moved the job to a larger server and shortened the email. The job now finishes in two minutes and not in twenty, but the email is still exactly one hour late.",
+    "action": "Stop the work on speed, and examine something that none of the changes touched, such as the time zone of the schedule.",
+    "difference": "The task is to explain a delay of a scheduled job, not a cut print. The deciding fact is a delay that stays constant while the run time falls, and there is no size or position in it.",
+    "stopsWhere": "It gives wrong advice when the changes never reached the running system. Then the symptom stays the same although the changed part is the cause.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A setting that says '50 mm of paper' cuts each tag at that place\" supports the paper setting that is narrower than the roll.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The four repairs, the margins, the 60 mm roll and the stop at 50 mm are the displayed facts, and each rejected cause is one of the displayed answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the fixed limit to the setting, which cuts at 50 mm \"wherever the tag starts\". So it explains why the repairs moved the tag but not the cut.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the tag that is too wide, it says that the print \"runs to the edge of the roll at 60 mm, and not to a line before it\". This contradicts the stop at 50 mm.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The reasoning rests on the print facts only, and no research is reported.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, so no limit of a study applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"ask what stayed the same through all the failed repairs\" before the next request to the AI.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The moved tag, the constant 50 mm and the changed right margin are all in the setup. The effect of a paper setting is knowledge of print software.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause in the text is the cause of the print fault in the scenario, not of a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"If you move one thing and the fault stays in its place, the fault belongs to something else\", and then says that the tag moved and the stop did not.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The search for the constant factor redirects the work on the late email, which is a timing problem and not a print problem.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "rubricVersion": "rubric-2",
+  "promptVersion": "reviewer-brief-8",
+  "verdicts": [
+    {
+      "position": 17,
+      "questionKey": "y8OQoUw4BuBD",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 18,
+      "questionKey": "+PTQwKpYgSQH",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 24,
+      "questionKey": "VWczWtIFyq4Q",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 34,
+      "questionKey": "+1DcNQcUDur/",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 39,
+      "questionKey": "3lI3P8EGGWrD",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: In \"Its plan always puts a dog there\", \"Its\" refers to the AI tool, which is two sentences back. The nearer nouns are the request and the kennel.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 47,
+      "questionKey": "QnvHlNFeY8Oy",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: answer C: \"The two parts write a date in a different order\" is not exact. The chart reads the date that the import writes, and the answer does not say what is in a different order.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 48,
+      "questionKey": "DiVPAehbhNq7",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 56,
+      "questionKey": "5PY1ZDHYSOuG",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 61,
+      "questionKey": "pBf7Tdghz/WQ",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 73,
+      "questionKey": "O9bKZSKiLJ8o",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: answer B: The word \"left\" in \"a file that the clinic left in March\" can mean \"stopped using\" or \"put somewhere\". Both meanings lead to the same answer, but the first one is the precise fault.",
+        "Question clarity: minor: setup: The sentences \"You ask it three times if the backup works. Each time, it reads the log and gives you a longer yes.\" add no fact that the choice between the faults needs.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 81,
+      "questionKey": "v0b59+ZgWTgM",
+      "score": 80,
+      "verdict": "reword",
+      "why": "The score is 80 of 100, and that gives keep with small improvements. A critical defect overrides the score: premise-not-disclosed. The blind reviewer said keep.",
+      "critical": [
+        {
+          "kind": "premise-not-disclosed",
+          "reason": "\"So a whole month of overlap costs less than one day without bookings\" needs the full monthly price. The setup gives only the raise of $40. A month of overlap costs the old price plus $40, and the old price is not displayed. \"Saves $40\" has the same gap, because a closed account saves the full price. Fix: Give the full price in the setup, for example \"raises its price by $40, to $90 a month\", and compare that full price with $300 in the explanation."
+        }
+      ],
+      "improvements": [
+        "Question clarity: minor: answer A: The words \"the new company\" refer to a company that the setup never mentions. The setup says only that the owner wants to leave and that a developer moves the app.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Natural language: minor: answer C: Only this answer gives a reason, \"so that no booking changes during the work\", and it is clearly longer than the other three."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 99,
+      "questionKey": "JKxL2JTqlPIS",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    }
+  ]
+}

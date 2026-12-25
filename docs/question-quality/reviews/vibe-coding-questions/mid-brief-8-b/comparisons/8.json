@@ -1,0 +1,7 @@
+{
+  "questionKey": "+IKVjUT06YSZ",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to use the point where the fault starts for each group to find the cause of the wrong day. The reviewer adds the detail that the hour is converted and the date is not, which is a narrower statement of the same concept. The answers are causes, so diagnosis fits. The player needs only the clock differences and midnight, which the written knowledge lists.",
+  "flags": []
+}

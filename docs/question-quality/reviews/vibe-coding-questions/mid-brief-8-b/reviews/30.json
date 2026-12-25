@@ -1,0 +1,104 @@
+{
+  "questionKey": "EtDypnoITCSA",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The price part charges three hours for a two-hour booking. I check the receipt with an expected total that starts from that same price. What does the comparison give?",
+  "inferredObjective": "The player can predict that a test hides an upstream fault when its expected value uses the output of the faulty part.",
+  "givenInformation": [
+    "The correct price is $10 an hour.",
+    "The price part charges one hour too many.",
+    "The receipt part adds 10% tax to that price.",
+    "The test books two hours.",
+    "The expected total uses the price that the tool shows, plus the tax by hand."
+  ],
+  "explanationOnly": [
+    "An AI tool built the price part",
+    "Nobody checked the price part"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The tool shows $30 for two hours. The hand total and the receipt both add $3 of tax to it, so both are $33 and the fault in the price stays hidden.",
+  "confidence": 0.98,
+  "inferredConcept": "An expected value that comes from the system under test inherits its faults, so agreement does not prove correctness.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "it charges one hour too many",
+    "You take the price that the tool shows"
+  ],
+  "assumedKnowledge": [
+    "Simple arithmetic with a percentage"
+  ],
+  "assumptions": [
+    {
+      "text": "The receipt part adds the tax correctly.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The price that the tool shows is the price that the receipt part takes.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The total by hand starts from the correct price of two hours at $10.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup says \"You take the price that the tool shows\"."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The correct total is $22 and the receipt says $33, so a check by hand finds $11 too much.",
+      "assumptions": [
+        "The hand total uses the correct price."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The hand total starts from the $30 of the tool, so the two totals are equal.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The receipt part does its own task correctly, and two hours with tax cost $22.",
+      "assumptions": [
+        "The tool shows $20 for two hours."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The tool charges an extra hour, so the amount in the comparison is $33 and not $22.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Both sides start from $30 and add 10%, so they agree at $33, although the customer pays too much.",
+      "assumptions": [
+        "The tax is added correctly on both sides."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The amount and the reason both follow from the described faulty price and the described test.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The extra hour adds $1 of tax, which a check of the tax part would show.",
+      "assumptions": [
+        "The hand tax uses two hours, and the receipt tax uses three."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The tax by hand is added to the same $30, so both taxes are $3.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

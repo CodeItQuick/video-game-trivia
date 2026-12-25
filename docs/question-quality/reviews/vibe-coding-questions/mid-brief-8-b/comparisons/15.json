@@ -1,0 +1,7 @@
+{
+  "questionKey": "BofIsq8EYmyf",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to separate what a frequent habit of agents supports from a certain claim about one untested dashboard. The question asks which conclusion \"goes further than these facts\", so it tests this directly. The answers are conclusions from shown evidence, which fits evidence-interpretation. The setup gives the test result, so no study knowledge is necessary, and one supported answer is also a firm statement, so tone alone does not show the key.",
+  "flags": []
+}

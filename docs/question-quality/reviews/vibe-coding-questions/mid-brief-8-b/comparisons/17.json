@@ -1,0 +1,7 @@
+{
+  "questionKey": "CALfXGzb7oSu",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements ask the player to compare two installs and to find the package fault from their one difference. The reviewer names the wrong dependency group, which is a narrower form of the same objective. The answers are causes of a symptom, so diagnosis fits. The setup explains the two groups but does not say which one holds chart-kit, so the player must reason from the results of Ana and Ben.",
+  "flags": []
+}

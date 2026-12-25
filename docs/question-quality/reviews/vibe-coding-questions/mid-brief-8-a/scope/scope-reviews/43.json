@@ -1,0 +1,100 @@
+{
+  "questionKey": "v1w4/HqaMdmZ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two tools that an AI built from prompts: a prototype of a screen, and a calculator for the load of a ride.",
+      "inEvidence": "Vibe coding for prototypes and user-interface work, and for safety-critical use.",
+      "standing": "match",
+      "explanation": "The map screen and the weight calculator are examples of the two ends that the claim names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Somebody decides if a tool can go into use, with a review of evidence by type of use.",
+      "inEvidence": "A review of 28 peer-reviewed and 19 grey sources that describes where evidence exists.",
+      "standing": "match",
+      "explanation": "The setup uses the review for what it is: a map of the evidence by type of use.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The amount of evidence: the most for prototypes and screens, the least for tools that can injure people.",
+      "inEvidence": "Evidence is strongest for prototypes and user-interface work and weakest for production, data-intensive and safety-critical use.",
+      "standing": "match",
+      "explanation": "The question speaks of evidence and not of faults, as the boundary requires. The claim puts safety-critical use in the weakest group with two others and does not rank it alone, but this does not change the comparison with prototypes or the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Less evidence for the dangerous tool, more for the prototype.",
+      "inEvidence": "Weakest for safety-critical use, strongest for prototypes.",
+      "standing": "match",
+      "explanation": "The order is the same in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The wrong answers say that such tools are wrong more often, or that the review found serious faults.",
+      "inEvidence": "\"Describes where evidence exists, not a measured failure rate\".",
+      "standing": "match",
+      "explanation": "The question tests the main limit directly, because it rejects the failure rate as a reason.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Little evidence covers such tools\", and a wrong weight \"can\" injure people.",
+      "inEvidence": "Moderate grade, with evidence that \"remains limited\".",
+      "standing": "match",
+      "explanation": "The answer claims a gap in the evidence and a possible harm. It does not claim that the calculator is wrong.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A multivocal review of 28 peer-reviewed and 19 grey sources\" and \"a 2026 mixed-methods study of 85 surveyed users and 39 interviews\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A wrong weight can injure people.",
+      "inEvidence": "The type of use is safety-critical.",
+      "severity": "none",
+      "explanation": "The possible harm is a fact of the scenario about a ride. The question does not say that the way of building causes faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Hold back this calculator.",
+      "inEvidence": "Weak evidence for the whole type of use.",
+      "severity": "none",
+      "explanation": "The reason stays at the level of \"such tools\" and does not state that this calculator has a fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The option about tools that turn out wrong more often is a wrong answer.",
+      "inEvidence": "No measured failure rate.",
+      "severity": "none",
+      "explanation": "The question claims no higher rate of failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Both tools passed their test, and nothing failed.",
+      "inEvidence": "A review and a survey.",
+      "severity": "none",
+      "explanation": "There is no failure that the player has to explain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The review applies to \"this way of building\".",
+      "inEvidence": "The review covers vibe coding across 47 sources.",
+      "severity": "none",
+      "explanation": "The scope of the statement is the scope of the review, not one tool or one model.",
+      "suggestedFix": ""
+    }
+  ]
+}

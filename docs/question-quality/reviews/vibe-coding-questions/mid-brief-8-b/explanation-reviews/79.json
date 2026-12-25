@@ -1,0 +1,26 @@
+{
+  "explanationKey": "NGlOLTS9ksgg",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A person who already knows the missing part fills a gap without notice, so a check by that person cannot find the gap.",
+    "situation": "A designer made a new payment screen with three icons and no labels. She completes a payment in ten seconds and wants to release the screen. The customers never saw these icons.",
+    "action": "Do not use her fast payment as evidence that the icons are clear. Watch a few people who never saw the screen, and note where they stop.",
+    "difference": "The task is the release of a screen, not the check of written steps. The deciding fact is that the only tester chose the meaning of the icons.",
+    "stopsWhere": "It gives no advice about faults that stop everybody, such as a button that does nothing. The maker finds these alone, and a new person is not necessary.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"You know which service is the usual one, so you restart it\" explains how the unnamed service survives the run by the author.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the usual service, the typing error, the key, the deleted page and the empty laptop, which the player sees. It names them by content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives both halves of the reason: memory fills the gap for the writer, and \"A colleague has only the page, and the page does not say it\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the key in the wrong place, it says that a key that does not exist yet \"cannot be pasted, and you kept the written order\", so the writer also stops there.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text refers to no study, so no advice can read as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` is empty. The text still says what the empty laptop did not remove, which is \"what you know\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player gets a clear action: give the notes to a person who did not build the app, watch, and \"write down each question\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that you wrote the notes for your own app and followed them exactly. The knowledge of the usual service follows from that.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding. The role of memory explains the scenario and not a result.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one says that your own memory fills a gap in a text. Sentence two connects it to the service that you know.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The blind spot of the maker decides how to test icons on a payment screen, where no notes exist.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "nF9eSkFWM3/K",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An advice app that a doctor built with an AI tool.",
+      "inEvidence": "A clinician-built app in a single-case report.",
+      "standing": "match",
+      "explanation": "The scenario retells the case that the boundary describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "78 cases pass, users like the app, and a second doctor finds 17 wrong expected results.",
+      "inEvidence": "The app \"passed all 78 automated cases and scored 92 on usability, yet independent review corrected 17 expected results\".",
+      "standing": "match",
+      "explanation": "The numbers, the usability and the independent review agree. The plan to open the app to every patient is an added detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Wrong advice that passed the cases without a crash.",
+      "inEvidence": "\"Plausible but incomplete or incorrect outputs, not crashes\".",
+      "standing": "match",
+      "explanation": "The report says that the expected results were corrected. It does not say in words that the app gave the same wrong output, but this follows because each case compares the two and passed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A wrong expected result lets wrong advice pass.",
+      "inEvidence": "All cases passed, and the review then corrected expected results.",
+      "standing": "match",
+      "explanation": "The passes came first and the corrections later, and the defect stayed silent in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One app, with no statement about other apps.",
+      "inEvidence": "Two single-case reports, with models not named.",
+      "standing": "match",
+      "explanation": "The question stays with one case. The privacy breach of the report is left out, and it does not change why the 17 cases passed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "A firm reason for 17 passes in this one app.",
+      "inEvidence": "Moderate grade on two cases.",
+      "standing": "match",
+      "explanation": "The firm answer is a logical result of how the cases compare advice with an expected result, so it needs no wider evidence.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Two 2026 single-case reports\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The cases passed because the app and the expected results were wrong in the same way.",
+      "inEvidence": "Passed cases with expected results that a review corrected.",
+      "severity": "none",
+      "explanation": "The reason is how a comparison works, which the setup defines. It is not a cause drawn from a correlation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "17 cases of one app.",
+      "inEvidence": "The same 17 cases of one reported app.",
+      "severity": "none",
+      "explanation": "The evidence is itself a single case, so no group result is moved to one app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "What occurred in this app.",
+      "inEvidence": "What occurred in the report.",
+      "severity": "none",
+      "explanation": "The question gives no frequency for other test sets.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Why the wrong cases passed.",
+      "inEvidence": "A case report with a hand review.",
+      "severity": "none",
+      "explanation": "The explanation uses the review of these cases and not a difference that a benchmark measured.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI tool in one medical app.",
+      "inEvidence": "One clinician-built app, with models not named.",
+      "severity": "none",
+      "explanation": "The question does not carry the case over to all AI-built apps.",
+      "suggestedFix": ""
+    }
+  ]
+}

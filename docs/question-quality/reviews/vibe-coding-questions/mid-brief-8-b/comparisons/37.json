@@ -1,0 +1,7 @@
+{
+  "questionKey": "cTFLkMBwMLj7",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author wants the untested path with the most expensive fault, and the reviewer ranks untested cases by the damage of a failure. This is one concept and one task. The setup sets a frequent fault that takes a minute to repair against the end of the insurance, so the player must weigh cost. The player chooses an action under a limit of one test, which fits practical-application.",
+  "flags": []
+}

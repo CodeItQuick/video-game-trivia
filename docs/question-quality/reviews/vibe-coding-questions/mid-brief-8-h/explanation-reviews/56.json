@@ -1,0 +1,26 @@
+{
+  "explanationKey": "bsBDdbJA5ses",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A tendency across many results supports a choice between the sources of those results. It does not verify one result, and it does not prove a cause.",
+    "situation": "A report on 200 suppliers shows that suppliers with more internal inspections tend to ship fewer bad parts. A supplier with many inspections sent a pallet of brake parts this morning, and nobody at your plant measured a part.",
+    "action": "Use the report to decide which supplier to ask for a quote. Measure parts from this pallet before you accept it.",
+    "difference": "The task is the acceptance of a physical delivery, and the data is about suppliers. The deciding fact is that no part of this pallet was measured, not that a generated file is unopened.",
+    "stopsWhere": "It gives no clear advice when a check of the single result is impossible, for example a forecast for next year. The average is then the best available guide for the single case.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the comparison \"can guide a choice between models\" and gives \"a reason to try the model that tests its own work more\", which is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The file, the 16 models, the tests to request and the rows are all displayed. The year and the correlation of 0.72 are details of the finding, not of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a reason: the benchmark \"compares models across many whole apps\", so the level of the data matches the level of the decision.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who would send the export unopened reads that the result \"says nothing about the one file on your disk\", because a good model can still build an app that fails.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is marked with \"In this 2026 benchmark of 16 models\" and \"went together with\". The advice follows as \"That gives a reason to try\", with \"it is not a guarantee\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 16 models and the correlational nature: \"a link between two things is not proof that one causes the other\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The lesson is an action and not a score: use such a result \"to pick a tool, and open the file to judge the file\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The unopened file, the comparison of models and the tendency are in the setup. The 0.72 is research detail, and the answer does not need it.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not tell why models with more self-testing did better, and it warns that the link does not prove a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the general idea about an average and one single result. The second sentence gives the deciding fact, that the benchmark compares models. The number comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea separates the choice of a supplier from the acceptance of one pallet, which is a different task with a different deciding fact.", "suggestedFix": "" }
+  ]
+}

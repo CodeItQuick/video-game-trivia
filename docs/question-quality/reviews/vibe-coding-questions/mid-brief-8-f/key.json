@@ -1,0 +1,547 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798201012368",
+  "questions": [
+    {
+      "position": 3,
+      "questionKey": "PfruopkX1vOn",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Whole-App Generation",
+        "Old Copy"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose a page that does not read the stored data, although the save worked.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a database stores the data of an app",
+          "a page can show a copy of stored data"
+        ],
+        "essentialContext": [
+          "Decisive clue: the label from the database has the new address, and a later reload still shows the old one",
+          "the label was printed after the first reload"
+        ],
+        "misconceptionTested": "a reload always shows what the app stored",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A reload is a complete test of the save.",
+            "whyPlausible": "A reload does often show that a change was never stored.",
+            "whyIncorrect": "The label comes from the database, and it has the new address.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "An old text after a reload only needs more time.",
+            "whyPlausible": "A save can take longer than the first reload.",
+            "whyIncorrect": "The page still shows the old address after the database has the new one.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A reload can write the old text of the page into the database.",
+            "whyPlausible": "The old address did come back at the moment of the reload.",
+            "whyIncorrect": "The label was printed after the reload, and it has the new address.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 9,
+      "questionKey": "PSZFifG2CceN",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "Missing Value"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose a difference between two results as a fact that the request leaves out.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "an average is the sum divided by a count",
+          "the AI sees only the request and the files that it receives"
+        ],
+        "essentialContext": [
+          "Decisive clue: Leo has three scores of 8 and one missed dive, so 24 points give 8.0 or 6.0",
+          "both pages agree on Mia, who did all four dives",
+          "the request and the score sheet are the same"
+        ],
+        "misconceptionTested": "if two pages from one request differ, then one of them has a mistake in its calculation",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "There is one correct number of dives, so one page must be wrong.",
+            "whyPlausible": "The two pages do divide by different numbers.",
+            "whyIncorrect": "The request does not say if a missed dive counts, so three and four both follow it.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A different result means that the data was read differently.",
+            "whyPlausible": "A tool can misread one number of a sheet, and only one diver is affected.",
+            "whyIncorrect": "Three scores of 8 give exactly 8.0 over three dives and exactly 6.0 over four dives.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A small gap between two calculated numbers comes from rounding.",
+            "whyPlausible": "The request does leave out the rounding, and rounding does cause small differences.",
+            "whyIncorrect": "Leo's averages differ by two full points, and rounding cannot change 8.0 into 6.0.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 10,
+      "questionKey": "PneuTIdJONWv",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Iteration & Repair",
+        "Comparing Cases"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose failed uploads by the one difference that the error follows.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a mid-level developer who builds with an AI tool",
+        "requiredKnowledge": [
+          "a difference that is present in cases that work does not explain the failure alone"
+        ],
+        "essentialContext": [
+          "Decisive clue: on your computer, a photo of 30 MB works and a scan of 3 MB fails",
+          "the first scans were 30 MB, and the first photos were 3 MB",
+          "both customers used the same model of scanner"
+        ],
+        "misconceptionTested": "the most visible difference between two cases is the cause",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A large file is the usual reason for a failed upload, so it is the reason here.",
+            "whyPlausible": "The files of the customers were ten times larger, and many sites have a size limit.",
+            "whyIncorrect": "Your photo of 30 MB works, and a scan of 3 MB fails.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A fault that only customers report comes from their computers or accounts.",
+            "whyPlausible": "The first uploads did work for you and fail for them.",
+            "whyIncorrect": "The scan of 3 MB also fails when you upload it on your own computer.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Failures at different sizes need different causes.",
+            "whyPlausible": "An app can have a size limit and a problem with a file type at the same time.",
+            "whyIncorrect": "The photo of 30 MB works, so no size limit is visible, and the origin of the file explains both failures.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 20,
+      "questionKey": "puc9gaCy+5Ew",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Checking Unread Code",
+        "Trusted Records"
+      ],
+      "intent": {
+        "learningObjective": "Interpret different verdicts on the same result, and distinguish an opinion from a known answer.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a person can remember a total incorrectly"
+        ],
+        "essentialContext": [
+          "Decisive clue: all three saw the same 182 hours, and they judged it from memory",
+          "two accept the total, and one does not",
+          "the paper log has a hand-made total for each month of last year"
+        ],
+        "misconceptionTested": "enough people who accept a result make it correct",
+        "evidenceClaimIds": [
+          "vibe_coding-36"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The majority of the testers is right.",
+            "whyPlausible": "Two people who agree feel more reliable than one.",
+            "whyIncorrect": "All three judged from memory, so nothing shows whose memory of June is correct.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A complaint of a tester proves a fault.",
+            "whyPlausible": "A person who objects often did see a real problem.",
+            "whyIncorrect": "The complaint rests on memory, and two colleagues with the same total do not share it.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "More opinions turn into a proof.",
+            "whyPlausible": "A larger group does help in many surveys.",
+            "whyIncorrect": "Ten more colleagues also have no correct total for June, and the log has one.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 29,
+      "questionKey": "n6+EzQmFkCw7",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "Hidden Steps"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose which step of a report is wrong from the results between the steps.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "an average is the total divided by a count"
+        ],
+        "essentialContext": [
+          "Decisive clue: the total is correct, and the village table has nine rows for eight villages",
+          "the report shows 800 kg, and the correct average is 900 kg",
+          "the report reads 240 deliveries"
+        ],
+        "misconceptionTested": "a result that is too low means that some data is missing",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A low result means that the import lost some rows.",
+            "whyPlausible": "Missing deliveries do lower an average.",
+            "whyIncorrect": "The total of 7,200 kg is the same as on your paper.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A mistake between two villages changes the average of all villages.",
+            "whyPlausible": "The total does stay correct after such a swap, and the fault is in the same step.",
+            "whyIncorrect": "A swap adds no row, so 7,200 kg over eight villages still gives 900 kg.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "With a correct total, the last step must divide by the wrong thing.",
+            "whyPlausible": "The divided number is where the average goes wrong.",
+            "whyIncorrect": "The total divided by 240 deliveries gives 30 kg, and the report shows 800 kg.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 37,
+      "questionKey": "cTFLkMBwMLj7",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Checking Unread Code",
+        "Cost of a Fault"
+      ],
+      "intent": {
+        "learningObjective": "Choose the untested path whose fault costs the most.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a test with adults does not try the age rule",
+          "the loss of the insurance costs a gym more than minutes of desk work"
+        ],
+        "essentialContext": [
+          "Decisive clue: the desk can repair a bad account in a minute, and a pass for a person under 16 ends the insurance",
+          "each of the ten tests used a new adult and a correct address",
+          "many customers on Monday already have an account",
+          "there is time for one more test"
+        ],
+        "misconceptionTested": "the most frequent untested case is the one to test next",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The most frequent case is always the most important test.",
+            "whyPlausible": "Many customers on Monday already have an account, and no test tried that.",
+            "whyIncorrect": "The desk repairs each bad account in a minute, and the insurance does not come back.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Wrong input is the first thing to test after correct input.",
+            "whyPlausible": "People do mistype addresses, and all ten tests used correct ones.",
+            "whyIncorrect": "A wrong address leaves a bad account, which costs the desk a minute.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The technically difficult case is the most dangerous one.",
+            "whyPlausible": "Two sign-ups at the same time do cause faults that are hard to find.",
+            "whyIncorrect": "The result is again a bad account that the desk can repair in a minute.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 66,
+      "questionKey": "l5mQv6oX5j9R",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "Missing Voices"
+      ],
+      "intent": {
+        "learningObjective": "Interpret how much of a planning record speaks for the people who will use the tool.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a novice is a person who starts to learn a skill"
+        ],
+        "essentialContext": [
+          "Decisive clue: the survey treats non-developers and novices as two groups with different reasons",
+          "the shop owners never programmed",
+          "eight chats are from professionals, and two are from students who learn to program"
+        ],
+        "misconceptionTested": "a beginner in programming can speak for a person who does not want to program",
+        "evidenceClaimIds": [
+          "vibe_coding-03"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "People who use the same kind of tool want the same thing from it.",
+            "whyPlausible": "All ten writers do have experience with requests in plain words.",
+            "whyIncorrect": "The survey found different reasons in the three groups, and no writer is a non-developer.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The people with the most skill can speak for all users.",
+            "whyPlausible": "Professionals do know which features such a tool can have.",
+            "whyIncorrect": "Professionals are a separate group in the survey, with other reasons than non-developers.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Everybody who is new to programming has the same aim.",
+            "whyPlausible": "Students and shop owners both know little about code.",
+            "whyIncorrect": "The students learn to program, so they are novices, and the survey separates novices from non-developers.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 70,
+      "questionKey": "PBUjjaWznFaB",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Whole-App Generation",
+        "Shared Data"
+      ],
+      "intent": {
+        "learningObjective": "Choose the test that separates a fault in the old code from a fault that the new version wrote into shared data.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "an import writes data that stays after the import ends",
+          "an old version of an app can read data that a newer version wrote"
+        ],
+        "essentialContext": [
+          "Decisive clue: both versions read the same singer data on one server",
+          "the import ran yesterday, before the test with version 6",
+          "version 6 shows the same doubles"
+        ],
+        "misconceptionTested": "a fault that also appears in the old version was always there",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A computer that never ran the new version is free of its effects.",
+            "whyPlausible": "A clean computer does remove files that a program left there.",
+            "whyIncorrect": "The singer data is on one server, so the other laptop reads the same data.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A feature has no effect after somebody switches it off.",
+            "whyPlausible": "To switch off one part is a common way to find a fault in the code.",
+            "whyIncorrect": "The import ran yesterday, and the data that it wrote is still on the server.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "An older version of the code is enough to go back in time.",
+            "whyPlausible": "An older version does help to find when a fault entered the code.",
+            "whyIncorrect": "Version 5 also reads the data that the import changed, so doubles there have the same two causes.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 71,
+      "questionKey": "ciRh9HXxz7C3",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Whole-App Generation",
+        "Exact Standard"
+      ],
+      "intent": {
+        "learningObjective": "Choose a trial that has the same kind of input as the real work.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "an AI agent must fill in what its input does not say"
+        ],
+        "essentialContext": [
+          "Decisive clue: each benchmark task came with a precise official standard, and the office gives one page of wishes",
+          "nobody will write exact rules for the app",
+          "the benchmark tasks have 1,000 to 10,000 lines"
+        ],
+        "misconceptionTested": "a good score on large programs is enough to trust a tool with each large app",
+        "evidenceClaimIds": [
+          "vibe_coding-63"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A part of the own app is a fair trial with each kind of input.",
+            "whyPlausible": "The app does need a calendar.",
+            "whyIncorrect": "The real work starts from a page of wishes, and this trial gives the agent exact rules.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A result that you can repeat yourself is a result for your own app.",
+            "whyPlausible": "To repeat a result is a good way to check the words of a seller.",
+            "whyIncorrect": "A benchmark task comes with a precise standard, and the rental app has none.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Many small results on the right subject add up to a result for the app.",
+            "whyPlausible": "The app does calculate with dates and prices.",
+            "whyIncorrect": "A short puzzle asks for one exact result, and the app must grow from a page of wishes.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 82,
+      "questionKey": "PMV1WoSslc3W",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Prototype to Production",
+        "Keyboard Users"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose why a keyboard user cannot use a control that each tester used with a mouse.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "typed letters go to the control that has the focus"
+        ],
+        "essentialContext": [
+          "Decisive clue: one press of Tab moves her from the name field to the email field, past the calendar",
+          "the calendar is between the two fields",
+          "the testers picked a day before they typed an email address"
+        ],
+        "misconceptionTested": "if each tester could pick a day, the calendar works for everybody",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A control that seems to be passed is only missing its visible frame.",
+            "whyPlausible": "Many pages do hide the frame that shows the focus.",
+            "whyIncorrect": "Her letters appear in the email field, so the focus is there and not on the calendar.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A control that a user cannot use waits for another field.",
+            "whyPlausible": "Some forms do unlock their fields one after the other.",
+            "whyIncorrect": "The testers picked a day before they typed an email address.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A keyboard problem always means that a key does nothing on the control.",
+            "whyPlausible": "Controls that only react to a click do often ignore Enter.",
+            "whyIncorrect": "Tab takes her past the calendar, so she is never on it to press Enter.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

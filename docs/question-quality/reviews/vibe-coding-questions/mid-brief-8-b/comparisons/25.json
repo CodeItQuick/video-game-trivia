@@ -1,0 +1,7 @@
+{
+  "questionKey": "27a1exCoVwra",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask what a 50-hour run with growing memory proves about a full week. The setup shows the result and its limiting detail, and the player says what it supports, so evidence-interpretation fits. The run data is in the text, so no knowledge of a study is necessary, and each answer has a reason that the player must weigh against that data.",
+  "flags": []
+}

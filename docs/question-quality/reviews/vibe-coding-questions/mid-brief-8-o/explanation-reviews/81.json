@@ -1,0 +1,26 @@
+{
+  "explanationKey": "PgpIhKJYzwgn",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Compare the cost of a gap in service with the cost of an overlap. If the gap costs more, keep the old service until the new one does the real work.",
+    "situation": "A clinic replaces its only on-call nurse line contractor. The new contractor needs two weeks to train its staff. The old contract costs $200 a week, and each missed night of cover costs the clinic about $1,000 for an emergency agency.",
+    "action": "Keep the old contractor under contract until the new staff answer real calls at night, and then end the old contract.",
+    "difference": "The task is the handover of work between people, with no app, export or hosting. The deciding fact is that trained staff do not yet answer calls, and not that a copy of an app never ran elsewhere.",
+    "stopsWhere": "It gives no overlap when the overlap costs more than the gap, for example when an old system leaks customer data each day. It also does not say how to keep two live systems from holding different records.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Keep the old service until the new one does its work\" is the marked moment, when the app takes real bookings at the new company. No sentence supports an earlier close.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The week of work, the $300 a day, the $90 a month, the Friday deadline and the export are all in the setup. The explanation names each wrong answer by its content and not by a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a cost comparison: \"a whole month of overlap costs less than one day without bookings\". That is the reason to wait for the new app.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who waits only for files that open learns that they \"do not show that the app runs, because nobody ever started it outside the platform\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research. It works from the prices in the setup.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, so there is no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to overlap two services when a gap is dearer, and to \"start a copy of the app in a second place\" before a deadline makes it urgent.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Each fact that carries the answer is in the setup. The remark that the developer can copy the last new bookings at the end is general knowledge of a data move, and the setup already says that bookings can be exported.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so no cause is given for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the rule on gap and overlap. The second gives the deciding facts: about a week of work and about $300 for each day without bookings.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The comparison of gap cost and overlap cost decides a handover between two staff contractors, which has a different task and a different deciding fact.", "suggestedFix": "" }
+  ]
+}

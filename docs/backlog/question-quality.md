@@ -584,15 +584,15 @@ version, so that the fixtures run one time and not two.
 **Discovered by:** the new junior bank of QUIZ-1333 on 2026-12-25. `assessment-types.md` asks for a claim only when an
 `evidence-interpretation` question shows a published study. QQ029 in `domain/scripts/checks/question-check.ts`
 asks for one from each question of that type. Eight questions interpret a log or a test in their setup, with
-no study. They got another type to pass the rule. The review of the objectives then said that the type of two of them,
-`junior.ts#22` and `junior.ts#91`, does not fit.
+no study. They got another type to pass the rule. The review of the objectives then said that the type of three of them,
+`junior.ts#22`, `junior.ts#91` and `mid.ts#87`, does not fit.
 
 **Value alone:** an author gives the type that the player needs, and not the type that the rule accepts.
 
 **Acceptance Criteria:**
 - QQ029 accepts an `evidence-interpretation` question with no claim. It still asks for one from `research-calibration`
 - A test holds both cases
-- `junior.ts#22` and `junior.ts#91` of the Vibe Coding bank have the type `evidence-interpretation` again, with a new review of the objective
+- `junior.ts#22`, `junior.ts#91` and `mid.ts#87` of the Vibe Coding bank have the type `evidence-interpretation` again, with a new review of the objective
 
 ---
 

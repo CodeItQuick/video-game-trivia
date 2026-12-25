@@ -1,0 +1,32 @@
+{
+  "questionKey": "nF9eSkFWM3/K",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Seventeen test cases had a medically wrong expected result, and they were green. How is that possible?",
+  "inferredObjective": "The player understands that a passing test shows agreement with its expected value, not that the value is right.",
+  "givenInformation": ["Each case compares the app's advice with an expected result", "All 78 cases pass", "The expected result is medically wrong in 17 cases", "The app never crashed"],
+  "explanationOnly": ["Users like the app", "Who built the app and with what tool"],
+  "selectedAnswer": "A",
+  "selectedReason": "A case passes when the advice matches the expected result. In these cases that result is wrong, so the matching advice is wrong too.",
+  "confidence": 0.97,
+  "inferredConcept": "A check is only as good as the reference that it compares with.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Each case compares the advice of the app with an expected result", "All 78 pass", "the expected result is medically wrong in 17 of them"],
+  "assumedKnowledge": ["A test case passes when the actual and the expected result agree"],
+  "assumptions": [
+    { "text": "The comparison fails when the advice differs in meaning from the expected result.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Agreement with a wrong reference gives a pass and hides the wrong advice.", "assumptions": ["The comparison works as described"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows directly from how the cases compare and from the wrong expected results.", "resolvedBy": "" },
+    { "answer": "B", "argument": "AI output can vary, so the advice at test time can differ from later advice.", "assumptions": ["The advice changed after the test"], "contradictsScenario": true, "standing": "wrong", "reason": "Correct advice does not match a wrong expected result, so these cases would have failed.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Many generated tests only show that the code runs, and this app never crashed.", "assumptions": ["The cases do not look at the advice"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that each case compares the advice with a result.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Test suites often leave parts of an app uncovered, and faults hide there.", "assumptions": ["The 17 cases ran only correct parts"], "contradictsScenario": true, "standing": "wrong", "reason": "The 17 cases matched wrong results, so they did reach wrong advice.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

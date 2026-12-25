@@ -1,0 +1,247 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798201012368",
+  "questions": [
+    {
+      "position": 3,
+      "questionKey": "PfruopkX1vOn",
+      "setup": "A member of a seed club changes her address in the club app, and the page shows the new one. She reloads the page, and the old address is back. An hour later, the office prints a label from the app database. It has the new address. She reloads again, and the page still shows the old one.",
+      "question": "What do the label and both reloads show about her change?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The app stored it late, because the label came after the first reload"
+        },
+        {
+          "label": "B",
+          "text": "The app stored it, but the reload put the old address back"
+        },
+        {
+          "label": "C",
+          "text": "The app did not store it, because a reload shows what is stored"
+        },
+        {
+          "label": "D",
+          "text": "The app stored it, but the page reads it from another place"
+        }
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "PSZFifG2CceN",
+      "setup": "You and Ines send the same request to an AI tool: \"Show the average score of each diver.\" You both enter the same score sheet, with four dives in the contest. Both pages show 7.5 for Mia, who did all four. Leo got 8 points for each of his first three dives, and he missed the last one. Your page shows 8.0 for him, and her page shows 6.0.",
+      "question": "What explains the two different averages for Leo?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The request does not say how to round an average"
+        },
+        {
+          "label": "B",
+          "text": "One page divides his points by a wrong number of dives"
+        },
+        {
+          "label": "C",
+          "text": "The request does not say how a missed dive counts"
+        },
+        {
+          "label": "D",
+          "text": "One page reads a wrong score for one of his dives"
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "PneuTIdJONWv",
+      "setup": "Your site for old maps accepts your own photos of 3 MB. Two customers get an error with their scans of 30 MB. Both scans come from the same model of scanner. On your own computer, you now upload two more files. A photo of 30 MB works. A scan of 3 MB from one of the customers gives the error.",
+      "question": "Which conclusion about the failed uploads do you put in the report for the AI?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The error follows the customers, because uploads failed for them and worked for you"
+        },
+        {
+          "label": "B",
+          "text": "The error has two causes, because a large scan and a small scan fail for different reasons"
+        },
+        {
+          "label": "C",
+          "text": "The error follows the size, because the customers sent much larger files than you did"
+        },
+        {
+          "label": "D",
+          "text": "The error follows the scanner, because its files fail at both sizes and photos do not"
+        }
+      ]
+    },
+    {
+      "position": 20,
+      "questionKey": "puc9gaCy+5Ew",
+      "setup": "An AI tool built a page that adds up the hours of your saw. Three colleagues enter the same days of June last year, and each one sees 182 hours. They judge the total from memory. Two accept it, and one calls it too low. Last year, the mechanic added up each month by hand in a paper log.",
+      "question": "Which conclusion fits the three verdicts on the page?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Three testers are too few, so ask ten more colleagues"
+        },
+        {
+          "label": "B",
+          "text": "The verdict depends on the tester, so compare 182 with the log"
+        },
+        {
+          "label": "C",
+          "text": "One colleague remembers June badly, so accept the 182 hours"
+        },
+        {
+          "label": "D",
+          "text": "The page loses some hours, so ask the AI tool to repair it"
+        }
+      ]
+    },
+    {
+      "position": 29,
+      "questionKey": "n6+EzQmFkCw7",
+      "setup": "One request to an AI tool made a report for a food bank. It reads 240 deliveries, adds them for each village, and divides the total by the number of villages. The report shows only the last result, an average of 800 kg. By hand you get 900 kg for your eight villages. You ask the tool to show the steps between. The total is 7,200 kg, as on your paper, and the village table has nine rows.",
+      "question": "Which fault in the steps explains the low average of the food bank?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The second step puts one village into two rows"
+        },
+        {
+          "label": "B",
+          "text": "The first step misses some of the deliveries"
+        },
+        {
+          "label": "C",
+          "text": "The second step swaps the deliveries of two villages"
+        },
+        {
+          "label": "D",
+          "text": "The last step divides by deliveries and not by villages"
+        }
+      ]
+    },
+    {
+      "position": 37,
+      "questionKey": "cTFLkMBwMLj7",
+      "setup": "An AI tool built the sign-up form of your climbing gym. It passed ten tests, each with a new adult and a correct email address. Many of the customers on Monday already have an account. The desk can repair a bad account in a minute. Your insurance ends if the form gives a pass to anybody under 16.",
+      "question": "You have time for one more test, so whose sign-up do you try?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A customer who is fifteen years old"
+        },
+        {
+          "label": "B",
+          "text": "A customer who already has an account"
+        },
+        {
+          "label": "C",
+          "text": "Two customers who sign up at the same time"
+        },
+        {
+          "label": "D",
+          "text": "A customer who mistypes the email address"
+        }
+      ]
+    },
+    {
+      "position": 66,
+      "questionKey": "l5mQv6oX5j9R",
+      "setup": "Your team makes a tool that builds apps from plain requests. The next version is for shop owners who never programmed. To choose its first feature, the team reads ten of its own chats with an AI. Eight are from professional developers, and two are from students who learn to program. In a 2026 survey, non-developers, novices and professionals came to such tools for different reasons.",
+      "question": "How many of the ten chats can the team count as the voice of the shop owners?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "None, because both groups can have other reasons than the owners"
+        },
+        {
+          "label": "B",
+          "text": "Two, because students are new to programming like the owners"
+        },
+        {
+          "label": "C",
+          "text": "All ten, because each writer built an app from plain requests"
+        },
+        {
+          "label": "D",
+          "text": "Eight, because professionals know best what such a tool needs"
+        }
+      ]
+    },
+    {
+      "position": 70,
+      "questionKey": "PBUjjaWznFaB",
+      "setup": "Version 7 of your choir app can import singers from a spreadsheet. You ran the import one time, yesterday. Today the list page shows some singers twice. You kept version 6, and its list page shows them twice too. Both versions read the same singer data on one server.",
+      "question": "Which test shows if the import or an older fault in the list page doubles the singers?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Version 6, with the data from before the import"
+        },
+        {
+          "label": "B",
+          "text": "Version 7, with the import switched off"
+        },
+        {
+          "label": "C",
+          "text": "Version 6, on a laptop that never ran version 7"
+        },
+        {
+          "label": "D",
+          "text": "Version 5, with the same steps as on version 6"
+        }
+      ]
+    },
+    {
+      "position": 71,
+      "questionKey": "ciRh9HXxz7C3",
+      "setup": "A boat rental office gives you one page of wishes for an app with accounts, bookings and a calendar. You must build from this page, because nobody will write exact rules. A seller shows you SWE-AGI, a 2026 benchmark. The best AI agent solved 19 of 22 tasks of 1,000 to 10,000 lines, and each task came with a precise official standard. You have one afternoon to try this agent.",
+      "question": "Which trial tells you the most about this agent for the boat rental app?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Let it repeat a task of 5,000 lines from the benchmark"
+        },
+        {
+          "label": "B",
+          "text": "Let it solve twenty short puzzles about dates and prices"
+        },
+        {
+          "label": "C",
+          "text": "Let it build the calendar from a precise official calendar standard"
+        },
+        {
+          "label": "D",
+          "text": "Let it build the bookings from the page of the office"
+        }
+      ]
+    },
+    {
+      "position": 82,
+      "questionKey": "PMV1WoSslc3W",
+      "setup": "On your ferry page, the calendar is between the name field and the email field. The testers used a mouse, and they picked a day before they typed an email address. One regular customer uses only the keyboard, where the Tab key moves her to the next control. She types her name, presses Tab one time and types again. Her letters appear in the email field.",
+      "question": "What most likely keeps this customer from picking a day?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The calendar is not one of the controls that Tab stops at"
+        },
+        {
+          "label": "B",
+          "text": "The calendar opens with a click, but it ignores the Enter key"
+        },
+        {
+          "label": "C",
+          "text": "The calendar stays locked until the email field is filled in"
+        },
+        {
+          "label": "D",
+          "text": "The calendar has the focus, but the page does not show it"
+        }
+      ]
+    }
+  ]
+}

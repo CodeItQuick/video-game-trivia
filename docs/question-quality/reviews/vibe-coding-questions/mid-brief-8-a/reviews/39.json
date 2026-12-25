@@ -1,0 +1,50 @@
+{
+  "questionKey": "DKP0XDaxGgWD",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A colleague replaced a long, contradictory request with a short one. The door problem went away, but two dogs now share a kennel. Why?",
+  "inferredObjective": "The player can see that a fresh, shorter request loses requirements that existed only as corrections in the old one.",
+  "givenInformation": [
+    "The old request had 20 lines, and two disagreed about the door kennel.",
+    "Since the correction in line 9, each dog had its own kennel.",
+    "The new request lists 12 dogs and 15 kennels and keeps the door kennel empty.",
+    "The new plan leaves the door free, but two dogs share a kennel."
+  ],
+  "explanationOnly": ["The old plan always put a dog in the door kennel"],
+  "selectedAnswer": "D",
+  "selectedReason": "Line 9 gave the rule of one dog for each kennel. The described six lines do not contain it, and 14 usable kennels are enough for 12 dogs.",
+  "confidence": 0.96,
+  "inferredConcept": "A clean restart removes conflicts, but it also drops learned constraints that nobody carries over.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Since your correction in line 9, each dog has its own kennel", "They list the 12 dogs and the 15 kennels, and they keep the kennel at the door empty"],
+  "assumedKnowledge": ["An AI tool does not know a rule that is absent from its request"],
+  "assumptions": [
+    { "text": "The description of the six lines covers all the rules in them.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The new request starts with no memory of the old corrections.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The colleague did carry over the rule of line 9, and the tool ignored it.", "answer": "A", "removedByText": true, "resolvedBy": "The setup describes the six lines as the dogs, the kennels and the empty door kennel, with no rule about sharing." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "AI tools do drop one constraint while they satisfy another, and the door rule is new to this plan.", "assumptions": ["The new request holds a rule about sharing"], "contradictsScenario": true, "standing": "wrong", "reason": "The described lines give no such rule, so there is nothing to forget.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An empty kennel reduces the space, and a shelter with too little space must double up.", "assumptions": ["Fewer than 12 kennels remain"], "contradictsScenario": true, "standing": "wrong", "reason": "Fifteen less one leaves fourteen kennels for twelve dogs.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Contradictory lines caused the earlier trouble, so the same cause can be at work again.", "assumptions": ["Two of the six lines conflict"], "contradictsScenario": true, "standing": "wrong", "reason": "Two lists and one door rule do not conflict, and the door result is correct.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The sharing stopped only when line 9 was added. The restart left that line out, and the sharing came back.", "assumptions": ["The six lines have no rule about sharing"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits both the history of line 9 and the described content of the new lines.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The evidence in the setup: the effect of line 9, the content of the six lines and the two counts.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In \"Its plan always puts a dog there\", the nearest noun for \"Its\" is \"Your request\" and not the tool. The meaning is recoverable, but the referent is loose.",
+      "recommendation": "Write \"The plan of the tool\" in place of \"Its plan\"."
+    }
+  ],
+  "verdict": "keep"
+}

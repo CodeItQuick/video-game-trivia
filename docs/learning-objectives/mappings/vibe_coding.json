@@ -700,6 +700,706 @@
       "file": "junior.ts",
       "objectiveId": "vibe_coding.include-the-people-the-demo-left-out",
       "scenarioId": "vibe_coding.include-the-people-the-demo-left-out.grandparents"
+    },
+    {
+      "questionKey": "OIvkKIgdpgWu",
+      "version": "OIvkKIgdpgWu",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.check-the-data-behind-the-screen",
+      "scenarioId": "vibe_coding.check-the-data-behind-the-screen.booking-gone"
+    },
+    {
+      "questionKey": "OJFxg/zuIHqj",
+      "version": "OJFxg/zuIHqj",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.check-the-data-behind-the-screen",
+      "scenarioId": "vibe_coding.check-the-data-behind-the-screen.stock-count"
+    },
+    {
+      "questionKey": "PfruopkX1vOn",
+      "version": "PfruopkX1vOn",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.check-the-data-behind-the-screen",
+      "scenarioId": "vibe_coding.check-the-data-behind-the-screen.reload-lost"
+    },
+    {
+      "questionKey": "vnrSY2boptkh",
+      "version": "vnrSY2boptkh",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.report-the-fault-with-its-facts",
+      "scenarioId": "vibe_coding.report-the-fault-with-its-facts.empty-cart"
+    },
+    {
+      "questionKey": "dl5q5JZdP2nN",
+      "version": "dl5q5JZdP2nN",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.check-against-a-known-answer",
+      "scenarioId": "vibe_coding.check-against-a-known-answer.dose-table"
+    },
+    {
+      "questionKey": "CmOrRJxWuk2n",
+      "version": "CmOrRJxWuk2n",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.list-what-production-adds",
+      "scenarioId": "vibe_coding.list-what-production-adds.two-schools"
+    },
+    {
+      "questionKey": "vrr28F8DP81a",
+      "version": "vrr28F8DP81a",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.say-what-the-ai-cannot-know",
+      "scenarioId": "vibe_coding.say-what-the-ai-cannot-know.late-fee"
+    },
+    {
+      "questionKey": "+IKVjUT06YSZ",
+      "version": "+IKVjUT06YSZ",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.report-the-fault-with-its-facts",
+      "scenarioId": "vibe_coding.report-the-fault-with-its-facts.wrong-day"
+    },
+    {
+      "questionKey": "PSZFifG2CceN",
+      "version": "PSZFifG2CceN",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.say-what-the-ai-cannot-know",
+      "scenarioId": "vibe_coding.say-what-the-ai-cannot-know.two-invoices"
+    },
+    {
+      "questionKey": "PneuTIdJONWv",
+      "version": "PneuTIdJONWv",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.report-the-fault-with-its-facts",
+      "scenarioId": "vibe_coding.report-the-fault-with-its-facts.works-for-me"
+    },
+    {
+      "questionKey": "8tGjLLFHHlnW",
+      "version": "8tGjLLFHHlnW",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.say-what-the-ai-cannot-know",
+      "scenarioId": "vibe_coding.say-what-the-ai-cannot-know.same-word-two-meanings"
+    },
+    {
+      "questionKey": "YQSO+PO7kWZz",
+      "version": "YQSO+PO7kWZz",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.say-what-the-ai-cannot-know",
+      "scenarioId": "vibe_coding.say-what-the-ai-cannot-know.house-rule"
+    },
+    {
+      "questionKey": "ayQaoNskA4rf",
+      "version": "ayQaoNskA4rf",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.say-what-the-ai-cannot-know",
+      "scenarioId": "vibe_coding.say-what-the-ai-cannot-know.translated-request"
+    },
+    {
+      "questionKey": "E6OKO8YdEZCP",
+      "version": "E6OKO8YdEZCP",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.split-the-app-into-checkable-parts",
+      "scenarioId": "vibe_coding.split-the-app-into-checkable-parts.recipe-scaler"
+    },
+    {
+      "questionKey": "BofIsq8EYmyf",
+      "version": "BofIsq8EYmyf",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.check-the-data-behind-the-screen",
+      "scenarioId": "vibe_coding.check-the-data-behind-the-screen.sample-rows"
+    },
+    {
+      "questionKey": "HrMAn2G0ItLT",
+      "version": "HrMAn2G0ItLT",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.check-the-data-behind-the-screen",
+      "scenarioId": "vibe_coding.check-the-data-behind-the-screen.email-never-sent"
+    },
+    {
+      "questionKey": "y8OQoUw4BuBD",
+      "version": "y8OQoUw4BuBD",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.start-the-app-on-a-clean-machine",
+      "scenarioId": "vibe_coding.start-the-app-on-a-clean-machine.colleague-laptop"
+    },
+    {
+      "questionKey": "+PTQwKpYgSQH",
+      "version": "+PTQwKpYgSQH",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.check-against-a-known-answer",
+      "scenarioId": "vibe_coding.check-against-a-known-answer.average-rating"
+    },
+    {
+      "questionKey": "dCJOTo7PoeMb",
+      "version": "dCJOTo7PoeMb",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.check-against-a-known-answer",
+      "scenarioId": "vibe_coding.check-against-a-known-answer.edge-of-the-rule"
+    },
+    {
+      "questionKey": "puc9gaCy+5Ew",
+      "version": "puc9gaCy+5Ew",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.check-against-a-known-answer",
+      "scenarioId": "vibe_coding.check-against-a-known-answer.old-system-record"
+    },
+    {
+      "questionKey": "wj26Wt094bWT",
+      "version": "wj26Wt094bWT",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.check-against-a-known-answer",
+      "scenarioId": "vibe_coding.check-against-a-known-answer.two-apps-agree"
+    },
+    {
+      "questionKey": "1MEDJif8vpO/",
+      "version": "1MEDJif8vpO/",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.report-the-fault-with-its-facts",
+      "scenarioId": "vibe_coding.report-the-fault-with-its-facts.screenshot-only"
+    },
+    {
+      "questionKey": "Y8fkEZyR0zrY",
+      "version": "Y8fkEZyR0zrY",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.report-the-fault-with-its-facts",
+      "scenarioId": "vibe_coding.report-the-fault-with-its-facts.too-much-text"
+    },
+    {
+      "questionKey": "VWczWtIFyq4Q",
+      "version": "VWczWtIFyq4Q",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.stop-a-repair-loop",
+      "scenarioId": "vibe_coding.stop-a-repair-loop.printer-label"
+    },
+    {
+      "questionKey": "27a1exCoVwra",
+      "version": "27a1exCoVwra",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.list-what-production-adds",
+      "scenarioId": "vibe_coding.list-what-production-adds.slow-on-friday"
+    },
+    {
+      "questionKey": "mQUk6cYtO3I7",
+      "version": "mQUk6cYtO3I7",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.list-what-production-adds",
+      "scenarioId": "vibe_coding.list-what-production-adds.two-at-once"
+    },
+    {
+      "questionKey": "5ZBcbHsEPa3z",
+      "version": "5ZBcbHsEPa3z",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.list-what-production-adds",
+      "scenarioId": "vibe_coding.list-what-production-adds.other-system-fails"
+    },
+    {
+      "questionKey": "joQKriTtQ6om",
+      "version": "joQKriTtQ6om",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.list-what-production-adds",
+      "scenarioId": "vibe_coding.list-what-production-adds.last-year-data"
+    },
+    {
+      "questionKey": "n6+EzQmFkCw7",
+      "version": "n6+EzQmFkCw7",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.split-the-app-into-checkable-parts",
+      "scenarioId": "vibe_coding.split-the-app-into-checkable-parts.club-report"
+    },
+    {
+      "questionKey": "EtDypnoITCSA",
+      "version": "EtDypnoITCSA",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.split-the-app-into-checkable-parts",
+      "scenarioId": "vibe_coding.split-the-app-into-checkable-parts.shared-first-step"
+    },
+    {
+      "questionKey": "iSmvIwfOEn7W",
+      "version": "iSmvIwfOEn7W",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.split-the-app-into-checkable-parts",
+      "scenarioId": "vibe_coding.split-the-app-into-checkable-parts.too-small-to-split"
+    },
+    {
+      "questionKey": "fKcmN7jV5tjn",
+      "version": "fKcmN7jV5tjn",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.start-the-app-on-a-clean-machine",
+      "scenarioId": "vibe_coding.start-the-app-on-a-clean-machine.contest-entry"
+    },
+    {
+      "questionKey": "fTrY1Kd09APS",
+      "version": "fTrY1Kd09APS",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.start-the-app-on-a-clean-machine",
+      "scenarioId": "vibe_coding.start-the-app-on-a-clean-machine.new-computer"
+    },
+    {
+      "questionKey": "+1DcNQcUDur/",
+      "version": "+1DcNQcUDur/",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.start-the-app-on-a-clean-machine",
+      "scenarioId": "vibe_coding.start-the-app-on-a-clean-machine.secret-setting"
+    },
+    {
+      "questionKey": "R2VYAVz+S3Mu",
+      "version": "R2VYAVz+S3Mu",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.name-what-a-passed-check-did-not-see",
+      "scenarioId": "vibe_coding.name-what-a-passed-check-did-not-see.image-text"
+    },
+    {
+      "questionKey": "AlWYDHx6kydj",
+      "version": "AlWYDHx6kydj",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.name-what-a-passed-check-did-not-see",
+      "scenarioId": "vibe_coding.name-what-a-passed-check-did-not-see.same-screenshot"
+    },
+    {
+      "questionKey": "cTFLkMBwMLj7",
+      "version": "cTFLkMBwMLj7",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.name-what-a-passed-check-did-not-see",
+      "scenarioId": "vibe_coding.name-what-a-passed-check-did-not-see.only-the-happy-path"
+    },
+    {
+      "questionKey": "wEAdeWElEr54",
+      "version": "wEAdeWElEr54",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.name-what-a-passed-check-did-not-see",
+      "scenarioId": "vibe_coding.name-what-a-passed-check-did-not-see.wrong-game-rule"
+    },
+    {
+      "questionKey": "3lI3P8EGGWrD",
+      "version": "3lI3P8EGGWrD",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.stop-a-repair-loop",
+      "scenarioId": "vibe_coding.stop-a-repair-loop.failing-prompt"
+    },
+    {
+      "questionKey": "5O2y31DLaTJk",
+      "version": "5O2y31DLaTJk",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.stop-a-repair-loop",
+      "scenarioId": "vibe_coding.stop-a-repair-loop.two-faults-swap"
+    },
+    {
+      "questionKey": "JZRyTmSr6mxM",
+      "version": "JZRyTmSr6mxM",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.stop-a-repair-loop",
+      "scenarioId": "vibe_coding.stop-a-repair-loop.new-fact-arrives"
+    },
+    {
+      "questionKey": "yIqMg+GrWc0v",
+      "version": "yIqMg+GrWc0v",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.stop-a-repair-loop",
+      "scenarioId": "vibe_coding.stop-a-repair-loop.deadline-tonight"
+    },
+    {
+      "questionKey": "v1w4/HqaMdmZ",
+      "version": "v1w4/HqaMdmZ",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.match-the-release-to-the-cost-of-a-fault",
+      "scenarioId": "vibe_coding.match-the-release-to-the-cost-of-a-fault.lunch-and-pay"
+    },
+    {
+      "questionKey": "cmzdAJJpFqKe",
+      "version": "cmzdAJJpFqKe",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.match-the-release-to-the-cost-of-a-fault",
+      "scenarioId": "vibe_coding.match-the-release-to-the-cost-of-a-fault.beside-the-old-tool"
+    },
+    {
+      "questionKey": "nF9eSkFWM3/K",
+      "version": "nF9eSkFWM3/K",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.match-the-release-to-the-cost-of-a-fault",
+      "scenarioId": "vibe_coding.match-the-release-to-the-cost-of-a-fault.who-sees-the-fault"
+    },
+    {
+      "questionKey": "9guqanjOtTNO",
+      "version": "9guqanjOtTNO",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.match-the-release-to-the-cost-of-a-fault",
+      "scenarioId": "vibe_coding.match-the-release-to-the-cost-of-a-fault.small-group-first"
+    },
+    {
+      "questionKey": "QnvHlNFeY8Oy",
+      "version": "QnvHlNFeY8Oy",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.split-the-app-into-checkable-parts",
+      "scenarioId": "vibe_coding.split-the-app-into-checkable-parts.parts-pass-whole-fails"
+    },
+    {
+      "questionKey": "DiVPAehbhNq7",
+      "version": "DiVPAehbhNq7",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.give-direction-to-the-one-with-the-facts",
+      "scenarioId": "vibe_coding.give-direction-to-the-one-with-the-facts.clinic-form"
+    },
+    {
+      "questionKey": "MpstV73FPAc+",
+      "version": "MpstV73FPAc+",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.give-direction-to-the-one-with-the-facts",
+      "scenarioId": "vibe_coding.give-direction-to-the-one-with-the-facts.map-colors"
+    },
+    {
+      "questionKey": "BTKMBSw9jmWn",
+      "version": "BTKMBSw9jmWn",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.give-direction-to-the-one-with-the-facts",
+      "scenarioId": "vibe_coding.give-direction-to-the-one-with-the-facts.team-with-roles"
+    },
+    {
+      "questionKey": "31/v18DLm7RP",
+      "version": "31/v18DLm7RP",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.start-the-app-on-a-clean-machine",
+      "scenarioId": "vibe_coding.start-the-app-on-a-clean-machine.build-passed"
+    },
+    {
+      "questionKey": "PMrzE3UQHTBv",
+      "version": "PMrzE3UQHTBv",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.grow-from-a-version-that-works",
+      "scenarioId": "vibe_coding.grow-from-a-version-that-works.quiz-night"
+    },
+    {
+      "questionKey": "8b+7Vn8LYm00",
+      "version": "8b+7Vn8LYm00",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.grow-from-a-version-that-works",
+      "scenarioId": "vibe_coding.grow-from-a-version-that-works.broken-login"
+    },
+    {
+      "questionKey": "zqskfsV4AqgJ",
+      "version": "zqskfsV4AqgJ",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.grow-from-a-version-that-works",
+      "scenarioId": "vibe_coding.grow-from-a-version-that-works.existing-app-or-new"
+    },
+    {
+      "questionKey": "LiUIF1tPy/He",
+      "version": "LiUIF1tPy/He",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.name-what-a-passed-check-did-not-see",
+      "scenarioId": "vibe_coding.name-what-a-passed-check-did-not-see.tester-count"
+    },
+    {
+      "questionKey": "5PY1ZDHYSOuG",
+      "version": "5PY1ZDHYSOuG",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.get-a-check-that-is-independent",
+      "scenarioId": "vibe_coding.get-a-check-that-is-independent.export-done"
+    },
+    {
+      "questionKey": "rXZTKmoCuppT",
+      "version": "rXZTKmoCuppT",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.get-a-check-that-is-independent",
+      "scenarioId": "vibe_coding.get-a-check-that-is-independent.bug-list"
+    },
+    {
+      "questionKey": "FtNs5gBiKtOi",
+      "version": "FtNs5gBiKtOi",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.get-a-check-that-is-independent",
+      "scenarioId": "vibe_coding.get-a-check-that-is-independent.tests-by-the-author"
+    },
+    {
+      "questionKey": "cZ9edxDj4STG",
+      "version": "cZ9edxDj4STG",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.repair-where-the-fault-started",
+      "scenarioId": "vibe_coding.repair-where-the-fault-started.wrong-label"
+    },
+    {
+      "questionKey": "1VkSzDiA+JxE",
+      "version": "1VkSzDiA+JxE",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.repair-where-the-fault-started",
+      "scenarioId": "vibe_coding.repair-where-the-fault-started.sorted-names"
+    },
+    {
+      "questionKey": "pBf7Tdghz/WQ",
+      "version": "pBf7Tdghz/WQ",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.repair-where-the-fault-started",
+      "scenarioId": "vibe_coding.repair-where-the-fault-started.rule-changed"
+    },
+    {
+      "questionKey": "fbSGpjDxLCJf",
+      "version": "fbSGpjDxLCJf",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.match-the-release-to-the-cost-of-a-fault",
+      "scenarioId": "vibe_coding.match-the-release-to-the-cost-of-a-fault.no-way-back"
+    },
+    {
+      "questionKey": "NqdoAsl2xafG",
+      "version": "NqdoAsl2xafG",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.arrange-who-repairs-it-later",
+      "scenarioId": "vibe_coding.arrange-who-repairs-it-later.volunteer-leaves"
+    },
+    {
+      "questionKey": "DAUGrqBr1M9I",
+      "version": "DAUGrqBr1M9I",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.arrange-who-repairs-it-later",
+      "scenarioId": "vibe_coding.arrange-who-repairs-it-later.keep-or-retire"
+    },
+    {
+      "questionKey": "UmzCMMZSKZKb",
+      "version": "UmzCMMZSKZKb",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.give-direction-to-the-one-with-the-facts",
+      "scenarioId": "vibe_coding.give-direction-to-the-one-with-the-facts.written-goal"
+    },
+    {
+      "questionKey": "l5mQv6oX5j9R",
+      "version": "l5mQv6oX5j9R",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.give-direction-to-the-one-with-the-facts",
+      "scenarioId": "vibe_coding.give-direction-to-the-one-with-the-facts.silent-member"
+    },
+    {
+      "questionKey": "mvHeWTKlmBT3",
+      "version": "mvHeWTKlmBT3",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.match-the-work-to-the-person-who-can-judge-it",
+      "scenarioId": "vibe_coding.match-the-work-to-the-person-who-can-judge-it.nurse-and-developer"
+    },
+    {
+      "questionKey": "v432rbLE/b+E",
+      "version": "v432rbLE/b+E",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.match-the-work-to-the-person-who-can-judge-it",
+      "scenarioId": "vibe_coding.match-the-work-to-the-person-who-can-judge-it.confident-beginner"
+    },
+    {
+      "questionKey": "BBOrvC1sB6ub",
+      "version": "BBOrvC1sB6ub",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.grow-from-a-version-that-works",
+      "scenarioId": "vibe_coding.grow-from-a-version-that-works.two-that-need-each-other"
+    },
+    {
+      "questionKey": "PBUjjaWznFaB",
+      "version": "PBUjjaWznFaB",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.grow-from-a-version-that-works",
+      "scenarioId": "vibe_coding.grow-from-a-version-that-works.fault-from-before"
+    },
+    {
+      "questionKey": "ciRh9HXxz7C3",
+      "version": "ciRh9HXxz7C3",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.judge-a-tool-on-work-like-yours",
+      "scenarioId": "vibe_coding.judge-a-tool-on-work-like-yours.short-puzzle-score"
+    },
+    {
+      "questionKey": "xEydD9nziyD5",
+      "version": "xEydD9nziyD5",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.judge-a-tool-on-work-like-yours",
+      "scenarioId": "vibe_coding.judge-a-tool-on-work-like-yours.rare-framework"
+    },
+    {
+      "questionKey": "O9bKZSKiLJ8o",
+      "version": "O9bKZSKiLJ8o",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.get-a-check-that-is-independent",
+      "scenarioId": "vibe_coding.get-a-check-that-is-independent.confident-answer"
+    },
+    {
+      "questionKey": "394BvG6fklxq",
+      "version": "394BvG6fklxq",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.get-a-check-that-is-independent",
+      "scenarioId": "vibe_coding.get-a-check-that-is-independent.expert-for-an-hour"
+    },
+    {
+      "questionKey": "xta7JE5ZeGuZ",
+      "version": "xta7JE5ZeGuZ",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.ask-for-the-steps-between",
+      "scenarioId": "vibe_coding.ask-for-the-steps-between.wrong-total-somewhere"
+    },
+    {
+      "questionKey": "GxFr0smFIhQ8",
+      "version": "GxFr0smFIhQ8",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.repair-where-the-fault-started",
+      "scenarioId": "vibe_coding.repair-where-the-fault-started.only-one-place"
+    },
+    {
+      "questionKey": "T+c5Ir5Ccx2A",
+      "version": "T+c5Ir5Ccx2A",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.repair-where-the-fault-started",
+      "scenarioId": "vibe_coding.repair-where-the-fault-started.clear-explanation"
+    },
+    {
+      "questionKey": "2SPX/yYaqUQn",
+      "version": "2SPX/yYaqUQn",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.keep-the-decisions-outside-the-chat",
+      "scenarioId": "vibe_coding.keep-the-decisions-outside-the-chat.monday-session"
+    },
+    {
+      "questionKey": "BXASCxtJcK5x",
+      "version": "BXASCxtJcK5x",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.arrange-who-repairs-it-later",
+      "scenarioId": "vibe_coding.arrange-who-repairs-it-later.notes-never-tried"
+    },
+    {
+      "questionKey": "7L170ijCM9Za",
+      "version": "7L170ijCM9Za",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.arrange-who-repairs-it-later",
+      "scenarioId": "vibe_coding.arrange-who-repairs-it-later.ai-not-available"
+    },
+    {
+      "questionKey": "v0b59+ZgWTgM",
+      "version": "v0b59+ZgWTgM",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.arrange-who-repairs-it-later",
+      "scenarioId": "vibe_coding.arrange-who-repairs-it-later.platform-ends"
+    },
+    {
+      "questionKey": "PMV1WoSslc3W",
+      "version": "PMV1WoSslc3W",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.include-the-people-the-demo-left-out",
+      "scenarioId": "vibe_coding.include-the-people-the-demo-left-out.keyboard-only"
+    },
+    {
+      "questionKey": "mJ83SUrC3Cpl",
+      "version": "mJ83SUrC3Cpl",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.match-the-work-to-the-person-who-can-judge-it",
+      "scenarioId": "vibe_coding.match-the-work-to-the-person-who-can-judge-it.first-project"
+    },
+    {
+      "questionKey": "Lkz7UX9SSkHx",
+      "version": "Lkz7UX9SSkHx",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.match-the-work-to-the-person-who-can-judge-it",
+      "scenarioId": "vibe_coding.match-the-work-to-the-person-who-can-judge-it.expert-of-the-subject"
+    },
+    {
+      "questionKey": "VbmRP3V9MMKQ",
+      "version": "VbmRP3V9MMKQ",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.match-the-work-to-the-person-who-can-judge-it",
+      "scenarioId": "vibe_coding.match-the-work-to-the-person-who-can-judge-it.how-much-to-read"
+    },
+    {
+      "questionKey": "hu3aX47EzmZM",
+      "version": "hu3aX47EzmZM",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.judge-a-tool-on-work-like-yours",
+      "scenarioId": "vibe_coding.judge-a-tool-on-work-like-yours.picture-to-page"
+    },
+    {
+      "questionKey": "qJmvtdAKHxEy",
+      "version": "qJmvtdAKHxEy",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.judge-a-tool-on-work-like-yours",
+      "scenarioId": "vibe_coding.judge-a-tool-on-work-like-yours.free-or-paid-model"
+    },
+    {
+      "questionKey": "qCzTsvCEgd+q",
+      "version": "qCzTsvCEgd+q",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.judge-a-tool-on-work-like-yours",
+      "scenarioId": "vibe_coding.judge-a-tool-on-work-like-yours.one-lucky-run"
+    },
+    {
+      "questionKey": "riNVmiTZ/VXT",
+      "version": "riNVmiTZ/VXT",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.ask-for-the-steps-between",
+      "scenarioId": "vibe_coding.ask-for-the-steps-between.joined-lists"
+    },
+    {
+      "questionKey": "kpQzvARnSZjq",
+      "version": "kpQzvARnSZjq",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.ask-for-the-steps-between",
+      "scenarioId": "vibe_coding.ask-for-the-steps-between.words-for-a-query"
+    },
+    {
+      "questionKey": "XyMI5aH1yQUD",
+      "version": "XyMI5aH1yQUD",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.ask-for-the-steps-between",
+      "scenarioId": "vibe_coding.ask-for-the-steps-between.chart-looks-right"
+    },
+    {
+      "questionKey": "pVOWvEk3y5Ap",
+      "version": "pVOWvEk3y5Ap",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.ask-for-the-steps-between",
+      "scenarioId": "vibe_coding.ask-for-the-steps-between.which-step-to-show"
+    },
+    {
+      "questionKey": "cUXHEk/Dt1AH",
+      "version": "cUXHEk/Dt1AH",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.keep-the-decisions-outside-the-chat",
+      "scenarioId": "vibe_coding.keep-the-decisions-outside-the-chat.long-chat"
+    },
+    {
+      "questionKey": "s1RKfTGnyxdy",
+      "version": "s1RKfTGnyxdy",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.keep-the-decisions-outside-the-chat",
+      "scenarioId": "vibe_coding.keep-the-decisions-outside-the-chat.old-note"
+    },
+    {
+      "questionKey": "8jEGQ2UZAjzr",
+      "version": "8jEGQ2UZAjzr",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.keep-the-decisions-outside-the-chat",
+      "scenarioId": "vibe_coding.keep-the-decisions-outside-the-chat.two-builders"
+    },
+    {
+      "questionKey": "7Rbb0sat6ole",
+      "version": "7Rbb0sat6ole",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.keep-the-decisions-outside-the-chat",
+      "scenarioId": "vibe_coding.keep-the-decisions-outside-the-chat.back-after-a-break"
+    },
+    {
+      "questionKey": "wmUNa8vZEhRz",
+      "version": "wmUNa8vZEhRz",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.include-the-people-the-demo-left-out",
+      "scenarioId": "vibe_coding.include-the-people-the-demo-left-out.asked-for-accessible"
+    },
+    {
+      "questionKey": "GGBtQhS4895R",
+      "version": "GGBtQhS4895R",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.include-the-people-the-demo-left-out",
+      "scenarioId": "vibe_coding.include-the-people-the-demo-left-out.advice-skipped"
+    },
+    {
+      "questionKey": "JKxL2JTqlPIS",
+      "version": "JKxL2JTqlPIS",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.include-the-people-the-demo-left-out",
+      "scenarioId": "vibe_coding.include-the-people-the-demo-left-out.bright-sunlight"
+    },
+    {
+      "questionKey": "V5hnlJrMdYfm",
+      "version": "V5hnlJrMdYfm",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.include-the-people-the-demo-left-out",
+      "scenarioId": "vibe_coding.include-the-people-the-demo-left-out.grandparents"
     }
   ],
   "lessons": [

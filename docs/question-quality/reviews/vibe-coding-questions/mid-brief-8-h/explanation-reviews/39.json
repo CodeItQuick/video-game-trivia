@@ -1,0 +1,26 @@
+{
+  "explanationKey": "XUJBrg3uTjAi",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A fresh start drops the good decisions of the old version together with the bad ones, so carry over each old decision that is still valid.",
+    "situation": "A team replaces an old signup form with a new, clean one. The old code had a check, added after a complaint, that blocks a second account with the same email address. The new form has no such check, and duplicate accounts appear.",
+    "action": "Keep the new form and add the lost check to it. Then read the fixes in the history of the old form, and move each one that still applies.",
+    "difference": "The task is a rewrite of code, and not a shorter request to an AI tool. The deciding fact is a fix that exists only in the history of the old code.",
+    "stopsWhere": "It gives no help when the new fault concerns something that the old version never handled, because there is then no old rule to take over.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The six new lines do not hold that rule\" says the same as the marked answer: a rule from an old correction is absent.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Line 9, the six lines, the 20 lines, the 12 dogs and the door are displayed. The 14 kennels are the 15 of the setup minus the empty one.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the timing to the fault: the dogs got their own kennels \"only after line 9 of the old request\", and the new request does not contain that line.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Forgetfulness of the tool is a popular explanation. \"The tool did not forget a rule, because nobody gave it that rule this time\" answers it.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Nothing is presented as a study result. The text argues from the two requests.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence is attached to the question, so the check has nothing to require.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"first read the old corrections, and take over each one that is still true\" before a restart.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says what the six lines list and what line 9 did. The absence of the rule follows from that description and is not a new fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains only the shared kennel in the scenario, and it cites no finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one says that a fresh request \"also loses the correct rules of the old one\". Sentence two gives the fact about line 9 and the six new lines.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The loss of good rules at a restart also explains and repairs a rewritten signup form that lost an old check.", "suggestedFix": "" }
+  ]
+}

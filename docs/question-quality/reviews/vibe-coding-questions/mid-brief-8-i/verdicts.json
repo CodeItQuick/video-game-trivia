@@ -1,0 +1,33 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "rubricVersion": "rubric-2",
+  "promptVersion": "reviewer-brief-8",
+  "verdicts": [
+    {
+      "position": 49,
+      "questionKey": "MpstV73FPAc+",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 91,
+      "questionKey": "XyMI5aH1yQUD",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The setup says that the page \"adds up the daily counts\", and that weeks of counts are absent, but each month has \"a normal number\". A plain sum with absent weeks is low, so a reader stops to ask how the number can be normal. The answer stays the same.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    }
+  ]
+}

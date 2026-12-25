@@ -1,0 +1,100 @@
+{
+  "questionKey": "wmUNa8vZEhRz",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI-generated booking page and a blind patient with a screen reader",
+      "inEvidence": "300 LLM-generated UIs and screen reader users",
+      "standing": "match",
+      "explanation": "The page is one generated interface, and the patient is one screen reader user.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An automatic checker accepts any text as a label and reports no fault",
+      "inEvidence": "Syntactic checkers cannot see semantic violations",
+      "standing": "match",
+      "explanation": "A checker that looks only for the presence of text is a syntactic checker, and the page passed it as in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Labels that exist but are possibly useless to hear",
+      "inEvidence": "Semantic violations, such as meaningless alt text",
+      "standing": "match",
+      "explanation": "The claim gives alt text as an example of text without meaning. A field label without meaning is the same type of semantic fault.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A clean report does not show that the labels help",
+      "inEvidence": "An interface can pass the checks and still fail screen reader users",
+      "standing": "match",
+      "explanation": "Both say that a pass does not prove use by a screen reader user.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A checker with a stated, simple rule",
+      "inEvidence": "Models of 2025 to 2026, and checkers that are syntactic",
+      "standing": "match",
+      "explanation": "The setup says how this checker works, so a player does not apply the answer to a checker that judges meaning.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The words are \"possibly useless\"",
+      "inEvidence": "Moderate grade, with \"can pass\" and \"still fail\"",
+      "standing": "match",
+      "explanation": "\"Possibly\" has the same strength as \"can\" in the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2026 analysis of 300 LLM-generated UIs\" and \"a 2025 evaluation of ChatGPT and Claude output\" with expert review"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "What a clean report does and does not show",
+      "inEvidence": "Violations that checkers cannot see",
+      "severity": "none",
+      "explanation": "The question asks for the meaning of a report and names no cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One patient on one page",
+      "inEvidence": "541 violations across 300 UIs",
+      "severity": "none",
+      "explanation": "The answer does not say that this page has a useless label. It says only that this is possible.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Possibly useless words",
+      "inEvidence": "An interface \"can\" pass and still fail",
+      "severity": "none",
+      "explanation": "A possibility stays a possibility.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No fault is known on this page yet",
+      "inEvidence": "A count of violations in many UIs",
+      "severity": "none",
+      "explanation": "Nobody tried the page by ear, so the question explains no failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A page from an AI without a name",
+      "inEvidence": "Three commercial models, and ChatGPT and Claude output",
+      "severity": "none",
+      "explanation": "The limit of the report comes from the rule of the checker in the setup, and not from the AI that made the page.",
+      "suggestedFix": ""
+    }
+  ]
+}

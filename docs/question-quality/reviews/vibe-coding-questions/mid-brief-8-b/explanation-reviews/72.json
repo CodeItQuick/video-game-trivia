@@ -1,0 +1,26 @@
+{
+  "explanationKey": "3RsOJYv07gqt",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "When a general ranking does not predict special work, keep all candidates and give each the same trial on that work.",
+    "situation": "A clinic needs a translator for surgery reports. Three translators have scores from a general language exam. The exam has no medical text, and the clinic can pay for three sample pages.",
+    "action": "Ask each translator for the same page of a surgery report, and do not remove the one with the lowest exam score before that.",
+    "difference": "The task is the choice of a person for medical translation, not of a tool for old code. The deciding fact is that the exam has no medical text, not a study of models on special frameworks.",
+    "stopsWhere": "It gives no workable plan when there are far more candidates than trials. A weak general ranking is then still a reasonable way to make a short list.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Each candidate needs the same trial on that work\" is the marked plan in general form.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Places 1, 4 and 9, the old framework, the popular framework and the three tools are in the text. The 34.2 percent is given as a research result and not as a fact of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that each tool can be the best one in the old framework, and that one common task there \"compares all three\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The player who split the time between places 1 and 4 reads that this plan \"removes the last tool only because of the general ranking\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It keeps the careful words \"did not consistently lead\", describes the two benchmarks in their own sentences, and starts the advice with \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the ten models, the 12 fields and the years, and it warns that \"One small task is still weak proof\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The lesson is a method: a ranking suggests candidates, and the framework of the team chooses between them.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The three places, the old framework and the study of 12 fields are already in the setup. The benchmark details come from research and do not decide the plan.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why the general leaders lost their lead on special frameworks.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that a general rank does not give the order on special work. The second connects the inconsistent leaders to places 1, 4 and 9 of this scenario.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule of one common trial on the special work decides how a clinic selects a medical translator.", "suggestedFix": "" }
+  ]
+}

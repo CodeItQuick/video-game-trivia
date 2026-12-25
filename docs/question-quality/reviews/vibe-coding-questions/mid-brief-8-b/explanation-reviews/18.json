@@ -1,0 +1,26 @@
+{
+  "explanationKey": "ClP4B6BGaDz9",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "To find a rule that you cannot see, calculate what each candidate rule gives on a very small input, and keep the rule that matches the output.",
+    "situation": "A payroll export gives shift lengths, and the documentation does not say how it rounds minutes. A shift of 7 minutes shows as 0, one of 8 minutes shows as 15, and one of 22 minutes shows as 15. The team must choose between round down, round up and round to the nearest quarter of an hour.",
+    "action": "Calculate each candidate for the three shifts. Round down fails at 8 and round up fails at 7, so the export rounds to the nearest quarter.",
+    "difference": "The task is to find a rounding rule for time, and not the treatment of an absent value in an average. The deciding fact is the output on the two sides of a rounding point, and not a pull toward the middle of a scale.",
+    "stopsWhere": "It gives no answer when the real rule is not among the candidates, or when two candidates give the same output on the chosen case. Then the person needs other cases or the code.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "13 divided by 3 is 4.3 and 5 divided by 3 is 1.7, so the calculation with a 3 matches both displayed results.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The ratings, the 4.3, the 1.7 and the 3.9 are the numbers of the setup, and each rejected rule is one that the player sees.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It works out both classes with a 3 and shows that the results equal the report.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The overall average also pulls both classes toward the middle, but the text shows that it gives \"4.6 and 2.0\", which does not match.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "All numbers come from the scenario or from arithmetic, and no research is reported.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no research claim, so no limit applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a usable habit: \"pick two tiny cases with opposite values, work them out on paper, and compare them with the report\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Each input of the calculations is in the setup, and the explanation adds only their results.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains arithmetic in one report and gives no cause for a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the method for a hidden rule, and sentence two points to the two small classes that a person can work out by hand. The exact results follow at once.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The method of candidate rules on a tiny input also finds an undocumented rounding rule in a payroll export.", "suggestedFix": "" }
+  ]
+}

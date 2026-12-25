@@ -1,0 +1,26 @@
+{
+  "explanationKey": "sEHxdvbwLTSQ",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "The place of a limit is proved only by the two neighboring values, one on each side of it, because a wider gap leaves room for an error.",
+    "situation": "Logs must be deleted after 30 full days. A cleanup job ran last night, and a colleague saw that logs of 5 days still exist and logs of 90 days are gone. An auditor asks if the job keeps to the policy.",
+    "action": "Look for the log that is exactly 30 days old and for the one that is 31 days old. The first must still exist and the second must be gone.",
+    "difference": "The task is to audit what a job left on a disk, and not to choose two trial orders on a page. The deciding fact is the age of stored files under a retention policy, and not a price for a quantity.",
+    "stopsWhere": "It gives too little when a rule has more than one change point, such as a price that falls and then rises again. Two neighbors at one limit say nothing about the other limits.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"If nine mugs cost the full price and ten mugs cost the lower price, the change has only one possible place\" supports the marked pair.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It names the pairs by their mug numbers, and the 72 and 60 euros follow from the displayed prices.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that the rule changes between nine and ten, so correct prices at both values leave no other start.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The pair around the limit with a gap is refuted with a concrete case: it misses \"a page that starts it too late, at eleven\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text reports no study, and its claims are deductions from the price rule.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No claim is listed as evidence, so there is no boundary to repeat.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"write down the results on both sides\" of a limit before the app is opened.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That the page has one change point and that three and forty mugs were correct are both in the setup. The start at eight or eleven is an example of a possible fault.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives no research finding and therefore no cause for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The rule about the two nearest values comes first, and \"The rule changes between nine and ten mugs\" follows in the second sentence.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The two nearest values also decide which files to look at in an audit of a retention job.", "suggestedFix": "" }
+  ]
+}

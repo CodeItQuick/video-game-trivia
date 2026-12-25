@@ -1,0 +1,43 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 49,
+      "questionKey": "MpstV73FPAc+",
+      "explanationKey": "sIC34qjsNHQ7",
+      "setup": "An AI coding tool writes code that draws an old trail map from a photo. In trial 1, the tool listed the differences after each round and wrote the next instruction. You checked its lists, and they were correct. Still, each round moved the map further from the photo. In trial 2, you listed the differences and wrote the instructions. Each round came closer, but the lists took 40 of your 50 minutes.",
+      "question": "Which plan for trial 3 is most likely to bring the map closer to the photo and to take less of your time?",
+      "correctAnswer": "The tool lists the differences, and you write the instructions",
+      "wrongAnswers": {
+        "a": "You list the differences, and the tool writes the instructions",
+        "b": "You list the differences, and you write shorter instructions",
+        "e": "The tool does both jobs, and it starts from your last map"
+      },
+      "explanation": "A loop with an AI has two jobs, a comparison and a new instruction. Each job can go to a different side. The lists of the tool were correct in trial 1, and the map still moved away. So the instructions were the weak part, and not the comparison. In trial 2 your instructions worked, and the lists took most of your time. The two results together suggest that the tool can take over the lists, and that you keep the instructions. The opposite split keeps your slow job and gives the tool the job that failed. Shorter instructions save little, because they were only 10 of the 50 minutes. A better first map does not repair instructions that lead away from the photo. In 20 experiments with 737 people, published in 2026, instructions from people beat instructions from an AI. Mixed teams did best when people instructed and the AI evaluated. Next time a loop with an AI goes wrong, find out which of the two jobs failed before you take back both.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-29",
+          "claim": "Human-led instruction beats AI-led instruction in vibe coding: AI-provided instructions often collapsed performance, and hybrids did best when humans gave the instructions and the AI evaluated",
+          "grade": "moderate",
+          "boundary": "20 experiments with 737 participants, 2026. Models not named in the abstract"
+        }
+      ]
+    },
+    {
+      "position": 91,
+      "questionKey": "XyMI5aH1yQUD",
+      "explanationKey": "/kw5G0qpG+8E",
+      "setup": "An AI built a page that shows the visits to a swimming pool. It adds up the daily counts from the door into one number for each month. The door counter was broken and sent nothing for a few full weeks this year. Nobody wrote down when. The chart still has a normal number for each of the twelve months, and its line is smooth. You must tell the city which months it cannot trust.",
+      "question": "What do you ask the page to show, to find the months that the city cannot trust?",
+      "correctAnswer": "The number of days with a door count in each month",
+      "wrongAnswers": {
+        "a": "The exact number of visits behind each month",
+        "b": "The months that differ most from their neighbors",
+        "e": "The code that draws the line, with a comment on each step"
+      },
+      "explanation": "A gap that was filled with guesses looks like real data, so only a count of the real records shows it. The counter lost full weeks, so some months must have low sums, but the line is smooth. Something between the daily counts and the chart filled the gap. The number of days with a door count comes from before that step, so a month with only nine counted days shows itself. The number behind each month already contains the filled days, and all twelve look normal. The months that differ most from their neighbors do not help, because a filled month fits between them. The code can show that a gap gets a guess, but the dates of the gap are in the data and not in the code. Next time a chart looks better than its source, ask how many real records are behind each point.",
+      "evidence": []
+    }
+  ]
+}

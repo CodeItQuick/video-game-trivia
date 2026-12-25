@@ -1,0 +1,97 @@
+{
+  "questionKey": "AP9aWBVbNakn",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "16 AI models, and the choice between models.",
+      "inEvidence": "16 frontier models of 2026 in Vibe Code Bench.",
+      "standing": "match",
+      "explanation": "The unit of the finding is the model, and the correct answer is a choice of 'Which model to try first'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Models built whole web apps and tested their own work.",
+      "inEvidence": "'Self-testing during generation' of applications.",
+      "standing": "match",
+      "explanation": "The setup describes the studied situation. The invoice export is only one file, but the correct answer does not apply the result to that file.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Each app got a score 'from the outside', and the result is the number of apps that worked.",
+      "inEvidence": "'end-to-end accuracy' of the generated applications.",
+      "standing": "match",
+      "explanation": "A score from the outside is a plain form of an end-to-end measure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Models that tested more also tended to build more apps that worked.",
+      "inEvidence": "A Pearson correlation of 0.72.",
+      "standing": "match",
+      "explanation": "'also tended to' states a positive association with no cause.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The result cannot decide if this file is safe, how many tests to request or which rows to check.",
+      "inEvidence": "'Correlational', across 16 models.",
+      "standing": "match",
+      "explanation": "The wrong answers are the uses that a correlation between models does not support, so the question teaches the limit.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The result 'can guide' which model to 'try first'.",
+      "inEvidence": "Moderate grade, correlation of 0.72.",
+      "standing": "match",
+      "explanation": "A first trial is a weak commitment that a predictor of this strength supports.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "mixed", "basis": "'Vibe Code Bench, 16 frontier models of 2026' is a benchmark, and 'Correlational' with 'a Pearson correlation of 0.72' is an observational analysis of its scores" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "'Models that tested their own work more also tended to build more apps that worked.'",
+      "inEvidence": "'Correlational'.",
+      "severity": "none",
+      "explanation": "The setup states the association, and the option about more tests for this export is a wrong answer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The file of the shop gets no verdict from the benchmark.",
+      "inEvidence": "A relation across 16 models.",
+      "severity": "none",
+      "explanation": "The question rejects the use of the result for one file.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'tended to' and 'try first'.",
+      "inEvidence": "A correlation of 0.72, which leaves exceptions.",
+      "severity": "none",
+      "explanation": "Both phrases leave room for a model that tests much and still does worse.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No fault in the export is explained.",
+      "inEvidence": "Scores across many apps.",
+      "severity": "none",
+      "explanation": "The question asks for a decision and not for the cause of a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The result guides a first trial in 'your work with AI'.",
+      "inEvidence": "16 frontier models that built web applications.",
+      "severity": "none",
+      "explanation": "The setup states that the task was whole web apps, and the answer only orders the trials of models.",
+      "suggestedFix": ""
+    }
+  ]
+}

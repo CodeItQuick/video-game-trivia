@@ -1,0 +1,26 @@
+{
+  "explanationKey": "loTZ1l+3PTgf",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A difference between two candidates says something about the candidates only when the task, the help and the measure were equal for both.",
+    "situation": "A team compares two database indexes. The query with index A ran in 40 ms on its fifth run, when the data was already in memory. The query with index B ran in 300 ms on its first run after a restart. The team must choose an index today.",
+    "action": "Do not choose yet. Measure index B on a warm fifth run too, or measure both after a restart, and only then compare the times.",
+    "difference": "The task is a choice of an index and not of an AI product. The unequal condition is the state of the cache, and not the number of human corrections.",
+    "stopsWhere": "The principle gives no advice when the two candidates cannot get equal help, for example when one tool accepts no follow-up messages. Then the team must compare the total cost of a finished result.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"If the cheap version gets three rounds too, both versions have the same request, the same help and the same checks\" supports the score after three rounds.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The nine of ten, the six of ten, the three rounds, the second page, the extra checks and the public ranking are all in the displayed text. No answer is named by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that one score came after corrections and the other from a first answer, so \"the gap can come from the model or from the corrections\". Equal rounds remove the second cause.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the second page it says that \"her score has no partner for that page\", so a player sees that the new number has nothing to stand against.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research. The scores belong to the scenario.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Write down how many corrections each tool gets before the trial starts\" is a thing to do in the next trial.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the three rounds, the first answer, the same request and the same checks. The explanation uses only these facts.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding is reported, so no cause of a finding is given. For the gap in the scenario it leaves both causes open.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea of the same task, help and checks. Sentence two gives the deciding fact: three rounds of corrections against a first answer.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule of equal conditions decides what to measure in a comparison of two indexes with a warm and a cold cache.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "N0n/t8+rmFOS",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Agreement between a result and its reference proves nothing when the reference is wrong, so somebody independent must check the reference.",
+    "situation": "An accountant must sign a yearly report. The sales total and the bank summary agree to the cent. Both sheets convert foreign money with one table of rates that an assistant typed by hand, and nobody checked that table.",
+    "action": "Do not sign on the agreement alone. Let another person compare the typed rates with the published rates first.",
+    "difference": "The task is a decision to sign, not an explanation of passed test cases. The deciding fact is one shared input behind two totals, and there is no expected result that an expert wrote.",
+    "stopsWhere": "It gives no advice when the reference is right but the check covers too few cases. Then a review of the reference finds nothing, and the gap stays.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The 17 cases passed, and their expected results were wrong, so the app gave the same wrong advice\" is the marked answer with its derivation.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 78 cases, the 17 wrong expected results and the comparison of advice match the setup. The case report is introduced separately as a report from 2026.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: a case passes when the advice \"equals the expected result\", so a pass against a wrong result needs the same mistake.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the idea that the cases missed the faulty parts, it says \"The cases did reach the wrong advice, because they compared it\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The report is limited to what the evidence has: 78 passed cases, a good user score and 17 corrected results. The advice follows after \"Next time\" and does not read as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"That is one app, so it gives no rate for others\" states the single-case limit, and the year is given.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"let another expert check the expected results\" before a wider release.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Each step uses the setup: the comparison, the passes and the wrong expected results. Nothing new about this doctor or her app is needed.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why the expected results in the case report were wrong. The mechanism of a pass is knowledge of how tests work.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"A test with a wrong expected result passes only if the app makes the same mistake\" and then the pass condition of these cases. The case report comes near the end.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a pass hides a fault when \"nothing disagrees\" decides what the accountant must check before a signature.", "suggestedFix": "" }
+  ]
+}

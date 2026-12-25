@@ -1,0 +1,39 @@
+{
+  "questionKey": "l5mQv6oX5j9R",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A team wants to learn what shop owners without programming experience need. It has chats from professionals and programming students. How many of those chats stand for the shop owners?",
+  "inferredObjective": "The player judges if a sample of users represents the target users before a product decision depends on it.",
+  "givenInformation": [
+    "The next version is for shop owners who never programmed",
+    "Eight chats are from professional developers and two from students who learn to program",
+    "A survey found that non-developers, novices and professionals came to such tools for different reasons"
+  ],
+  "explanationOnly": ["The survey is from 2026"],
+  "selectedAnswer": "A",
+  "selectedReason": "The owners are non-developers. The students are novices and the others are professionals, and the survey separates all three groups by their reasons.",
+  "confidence": 0.94,
+  "inferredConcept": "Evidence from one user group does not represent another group with different goals.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["shop owners who never programmed", "two are from students who learn to program", "non-developers, novices and professionals came to such tools for different reasons"],
+  "assumedKnowledge": ["User research must sample the target users"],
+  "assumptions": [
+    { "text": "The students belong to the novices of the survey, and the shop owners to the non-developers", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The reasons of a user matter for the choice of a first feature", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Beginners of every kind form one group, so the students stand for the owners", "answer": "B", "removedByText": true, "resolvedBy": "The survey sentence lists non-developers and novices as separate groups with different reasons" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "No chat comes from a non-developer, and the survey says that the groups differ in their reasons.", "assumptions": ["Students who learn to program are novices"], "contradictsScenario": false, "standing": "defensible", "reason": "Each chat belongs to a group that the survey separates from the owners.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Students have little experience, so they meet many of the same difficulties as the owners.", "assumptions": ["Low experience is enough to share the same reasons"], "contradictsScenario": true, "standing": "wrong", "reason": "Students want to learn to program. The survey gives novices and non-developers different reasons.", "resolvedBy": "" },
+    { "answer": "C", "argument": "All the writers used the same kind of tool in the same way.", "assumptions": ["The same method means the same needs"], "contradictsScenario": true, "standing": "wrong", "reason": "The survey says that the reasons differ between groups that all use such tools.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Professionals can judge the quality of a tool and name its gaps.", "assumptions": ["Expert opinion can replace the voice of the target user"], "contradictsScenario": true, "standing": "wrong", "reason": "The question is about whose voice the chats carry, and professionals are the group farthest from the owners.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

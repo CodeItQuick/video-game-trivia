@@ -1,0 +1,7 @@
+{
+  "questionKey": "GGBtQhS4895R",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the result that a user meets when nobody does the manual step after generated content. The reviewer says \"a user\" where the author says \"a blind visitor\", which is only a wider statement. The answers are results of a stated condition, so prediction fits. The setup gives the study behavior that the player must apply, and the path from a skipped step to the spoken sentence is a mechanism, so no memory of the study is necessary.",
+  "flags": []
+}

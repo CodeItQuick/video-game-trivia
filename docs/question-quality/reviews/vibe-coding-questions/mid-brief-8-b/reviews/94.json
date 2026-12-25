@@ -1,0 +1,97 @@
+{
+  "questionKey": "s1RKfTGnyxdy",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The project file describes one clinic and fixes the booking at three fields. With a second clinic open, which edit makes later AI chats produce bookings that work?",
+  "inferredObjective": "The player can update a changed fact in an instruction file and also each rule that depended on the old fact.",
+  "givenInformation": [
+    "Each new chat reads the file and follows each sentence.",
+    "The file says that there is one clinic.",
+    "The file says that a booking has exactly the fields date, animal and owner.",
+    "A second clinic opened last month.",
+    "Owners still pay by card at both clinics."
+  ],
+  "explanationOnly": [
+    "The second clinic opened last month, and not at another time."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "With two clinics, a booking must say which clinic it is for. The word \"exactly\" prevents a chat from the addition of that field, so both the clinic sentence and the field list must change.",
+  "confidence": 0.97,
+  "inferredConcept": "When a fact changes, also change the rules that were true only because of that fact.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "it follows each sentence",
+    "A booking has exactly three fields: date, animal and owner",
+    "Last month you opened a second clinic"
+  ],
+  "assumedKnowledge": [
+    "A booking for a business with two locations must record the location."
+  ],
+  "assumptions": [
+    {
+      "text": "A booking belongs to one clinic, and staff and owners must know which one.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A chat does not add a field that the file excludes.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The words \"follows each sentence\" and \"exactly three fields\"."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A false sentence does harm, and a chat that asks gets the present state from a person.",
+      "assumptions": [
+        "The chat asks, and then ignores the fixed field list."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The sentence with exactly three fields stays, so the bookings still have no clinic.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The clinic sentence is the only one that is plainly false now, and the smallest edit corrects it.",
+      "assumptions": [
+        "The chat infers the clinic field from the number of clinics."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The file still limits a booking to three fields, and the chat follows that sentence.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "It corrects the fact and also the field list that depended on one clinic.",
+      "assumptions": [
+        "A booking needs its location."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only edit after which the file permits a booking that names its clinic.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The opening date tells a chat which older bookings belong to the first clinic.",
+      "assumptions": [
+        "The need is to interpret old bookings."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The date does not say where a new booking takes place, and the three-field rule stays.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

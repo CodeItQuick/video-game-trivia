@@ -1,0 +1,126 @@
+{
+  "questionKey": "MpstV73FPAc+",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two trials split the same loop in two ways. The tool alone found the differences correctly but steered badly, and the person alone steered well but spent most of the time on the lists. The question asks which split of the two jobs keeps the progress and cuts the person's time.",
+  "inferredObjective": "The player can use the results of two trials to find which job the tool does well and which job the person must keep, then divide the work on that basis.",
+  "givenInformation": [
+    "The tool writes code that draws a trail map from a photo.",
+    "In trial 1 the tool listed the differences and wrote the next instruction.",
+    "The tool's lists were checked and were correct.",
+    "In trial 1 each round moved the map further from the photo.",
+    "In trial 2 the person listed the differences and wrote the instructions.",
+    "In trial 2 each round came closer.",
+    "The lists took 40 of the person's 50 minutes in trial 2.",
+    "The plan must bring the map closer and take less of the person's time."
+  ],
+  "explanationOnly": [
+    "The map is old and is a trail map."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The tool's lists were correct, so the failure of trial 1 came from its instructions. The person's instructions worked, and the lists were 40 of the 50 minutes. The tool must take the lists and the person must keep the instructions.",
+  "confidence": 0.97,
+  "inferredConcept": "Divide work between a person and a tool by the measured strength of each one at each step, and delegate the costly step that the tool does reliably.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "You checked its lists, and they were correct",
+    "each round moved the map further from the photo",
+    "Each round came closer, but the lists took 40 of your 50 minutes"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The tool's lists were correct in trial 1, so the bad direction came from its instructions.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that the lists were checked and were correct."
+    },
+    {
+      "text": "The lists were the large cost of trial 2, and the instructions took at most the other 10 minutes.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that the lists took 40 of the 50 minutes."
+    },
+    {
+      "text": "The tool lists differences as well in trial 3 as it did in trial 1, so a full check of each list is not needed.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The last map of trial 2 is closer to the photo than any earlier one, and the tool alone costs almost none of the person's time.",
+      "assumptions": [
+        "A better start stops the tool from moving away from the photo."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The tool's own instructions made the map worse in each round of trial 1. A better start changes the first map and not the step that failed.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "It joins the part of trial 1 that worked with the part of trial 2 that worked, and it removes the 40-minute job from the person.",
+      "assumptions": [
+        "The tool continues to list differences correctly."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Both goals follow from the trial results: the person's instructions gave progress, and the tool's correct lists replace the costly work.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A person sees the photo best, and the tool knows its own code, so it can turn a careful human list into an instruction and save some writing time.",
+      "assumptions": [
+        "The tool's instructions failed only because of its lists."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The tool already had correct lists and still wrote instructions that made the map worse. This split also leaves the 40 minutes with the person.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The method of trial 2 is the only one that made progress, so the safe plan is to repeat it and trim the writing.",
+      "assumptions": [
+        "The instructions took a large part of the time."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The instructions were at most 10 of the 50 minutes. Shorter ones save little, and B removes the much larger cost.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The results of trials 1 and 2 for each of the two jobs.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "word": "closer",
+      "decidedBy": "The direction of the map toward the photo from round to round.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "word": "less of your time",
+      "decidedBy": "The 50 minutes of trial 2, of which the lists took 40.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

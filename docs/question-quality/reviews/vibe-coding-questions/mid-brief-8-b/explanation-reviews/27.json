@@ -1,0 +1,26 @@
+{
+  "explanationKey": "5MPwPZbHkhGg",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "The untried part of a plan holds most of the uncertainty about its date, so try a small piece of it first. More work on known parts teaches little.",
+    "situation": "A team must move 40 internal reports to a new server before a contract ends in six weeks. Thirty reports moved without trouble in half a day each. The last ten use an old encryption module, and nobody has checked if it runs on the new server.",
+    "action": "Move one of the reports with the encryption module now, before the team polishes the thirty reports or promises the date.",
+    "difference": "The task is the order of a migration, not the next step for a prototype. The deciding fact is an old module with unknown compatibility, and there is no invented data and no outside company.",
+    "stopsWhere": "It misleads when the untried part is small and optional, because a team can drop it. Then a known but long task decides the date.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"One finished screen on the real system shows that this week\" recommends the same work as the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The ten screens, the hour for each, the invented file, the larger file and the late file are displayed. The interviews and the survey are presented as separate studies.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says what the real connection reveals and nothing else does: how the system \"lets you in, what it sends or how long the connection takes\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It grants that a file that answers late is a useful test, and then says why it is not enough: it still runs \"against a file that you wrote\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The argument about the date comes first from the scenario. The studies are then said to \"point the same way\" with the bottleneck that the claim names, and the advice is a separate last sentence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the 22 product team members, the 85 surveyed users and both years. The missing model names in the boundary do not change what the player does.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Connect one small part to the real system before you promise a date\" is a direct instruction for planning.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that nobody connected anything to the wholesaler, that the file is invented and that the remaining screens are similar. The explanation adds no other fact of the project.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It states that integration was the main bottleneck in the studies, and it does not say why that was so.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that the untried part tells the most about a date, and the second identifies it as the connection to the wholesaler.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about the untried part sets the order of the report migration, which has a different task and a different unknown.", "suggestedFix": "" }
+  ]
+}

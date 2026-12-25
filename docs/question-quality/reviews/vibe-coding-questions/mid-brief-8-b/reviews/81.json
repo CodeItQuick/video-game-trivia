@@ -1,0 +1,36 @@
+{
+  "questionKey": "9LUVGvfArxen",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The owner wants to leave the platform that runs her booking app. At what point does it cost her least to end the old account?",
+  "inferredObjective": "The player can weigh a small extra subscription cost against the loss from downtime, and keeps the old system until the replacement does the real work.",
+  "givenInformation": ["Bookings come only through the app", "The platform runs the app", "The price rises by $40 a month on Friday", "The code and the bookings can be exported", "The app never ran elsewhere", "A move takes a developer about a week", "A day without bookings costs about $300"],
+  "explanationOnly": ["An AI platform built the app"],
+  "selectedAnswer": "B",
+  "selectedReason": "The old account is the only source of bookings until the app works elsewhere. A week without bookings costs about $2,100, and the higher price costs only $40 a month more.",
+  "confidence": 0.97,
+  "inferredConcept": "Retire a running system only after its replacement is proven in real use, because downtime costs more than a short overlap.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["takes bookings only through an app that an AI platform built and runs", "raises its price by $40 a month", "a developer needs about a week to move it", "Each day without bookings costs the school about $300"],
+  "assumedKnowledge": ["An export is a copy of files and not a running app"],
+  "assumptions": [
+    { "text": "The app stops when the old account closes", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Exported code takes no bookings until somebody hosts it", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The old account can stay open during the move at the raised price", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "She has all her data and code, and she never pays the raised price.", "assumptions": ["Bookings continue without the platform"], "contradictsScenario": true, "standing": "wrong", "reason": "The platform runs the only booking channel, so about a week at $300 a day is lost to save $40.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Bookings never stop, and the overlap costs only a small part of the subscription.", "assumptions": ["The old account stays open during the move"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only moment with no gap in bookings, and the overlap costs far less than one lost day.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Files that open prove that the export is complete, so the platform is no longer needed for a copy.", "assumptions": ["Readable files are enough to take bookings"], "contradictsScenario": true, "standing": "wrong", "reason": "Files that open do not run, and the move still needs about a week.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A freeze of the data prevents bookings that exist in the old copy only.", "assumptions": ["Lost bookings during the move cost less than late changes to reconcile"], "contradictsScenario": true, "standing": "wrong", "reason": "The freeze lasts about a week and costs about $300 each day.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "the least", "decidedBy": "The total money lost, from lost bookings and the subscription", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

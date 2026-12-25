@@ -1,0 +1,26 @@
+{
+  "explanationKey": "FG93ZZIPdB4I",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "With little time, attend first to the fault that nobody can undo, before the faults that are frequent and cheap.",
+    "situation": "A developer has ten minutes to read a large AI change before a release. One part changes the wording of many buttons, and a wrong word is a quick edit. Another part is a short script that deletes old customer files, and no copy of the files exists.",
+    "action": "Read the delete script first, although it is short and runs one time. Leave the button texts for later.",
+    "difference": "The task is the order of a code review, not the choice of a test user. The deciding fact is a deletion with no copy, not an insurance rule about age.",
+    "stopsWhere": "It gives no clear order when each fault can be undone, or when the frequent cheap fault adds up to more than the rare one. Then a person must estimate frequency and cost together.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It puts the pass for a fifteen-year-old first, because the desk \"cannot bring back the insurance\" after it.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the four sign-ups that the player sees, the ten tests with adults, the Monday customers and the one-minute repair.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It compares a loss that nobody can undo with faults that cost a minute, after it notes that none of the four was tried.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It grants that a second account \"probably happens more often on Monday\" and then says that each one costs only a minute.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "There is no reported study. The guess about Monday is marked with \"probably\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty. The text still notes that \"one test does not cover each path\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player can write beside passed tests \"what they did not try, and what a fault there costs\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The end of the insurance and the one-minute repair of a bad account are in the setup. The mistyped address and the double sign-up are only placed under that stated repair.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains a choice of a test and no research result, so no unsupported cause occurs.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one ranks a fault that nobody can undo above cheap ones. Sentence two gives the repair time and the lost insurance.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The ranking by what nobody can undo also sets the reading order for a code change with a delete script.", "suggestedFix": "" }
+  ]
+}

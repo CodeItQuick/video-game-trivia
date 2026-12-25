@@ -1,0 +1,35 @@
+{
+  "questionKey": "BTKMBSw9jmWn",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A request to the AI held facts from two experts, and a family was then stopped at the gate. What did the team fail to do earlier?",
+  "inferredObjective": "The player can see that two correct inputs conflict, and that someone must compare them before they go into a request.",
+  "givenInformation": ["Ana knows the visitors, and Ben knows the old ticket system", "Cem collects the facts and writes the requests", "The request says that each person shows a ticket", "The request says that one order has one ticket", "The app asks each person for a ticket", "A family of four has one ticket, so three people wait"],
+  "explanationOnly": ["The kind of event"],
+  "selectedAnswer": "D",
+  "selectedReason": "Both facts are in the request, so Cem had both. Together they mean that a family with one order has too few tickets. Nobody put the two sentences side by side and saw it.",
+  "confidence": 0.94,
+  "inferredConcept": "Collected facts from different experts must be checked against each other, because each can be right alone and conflict together.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Families arrive together, and each person shows a ticket", "The old system holds one ticket for each order", "the app asks each person for a ticket"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The sentence about families came from Ana, and the sentence about orders came from Ben.", "kind": "stated", "changesAnswer": false, "resolvedBy": "The setup gives the knowledge of each person and says that Cem collects their facts." },
+    { "text": "A comparison would have shown the conflict.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The tool used the first sentence and ignored the one about orders.", "answer": "A", "removedByText": true, "resolvedBy": "The behavior at the gate fits both sentences: each person must show a ticket, and the order has one ticket." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The app asks each person for a ticket as if it did not know that an order has only one, and nobody reviewed that.", "assumptions": ["The sentence about orders demanded another behavior"], "contradictsScenario": true, "standing": "wrong", "reason": "The sentence about orders states a fact and asks for no other behavior. The app does what the request says, so no sentence is visibly skipped.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The gate fails on tickets for each order, so this fact seems to be missing.", "assumptions": ["The request lacks the fact about orders"], "contradictsScenario": true, "standing": "wrong", "reason": "The second sentence of the request states this fact.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A family is stopped, so the team seems not to know that families come together.", "assumptions": ["The request lacks the fact about families"], "contradictsScenario": true, "standing": "wrong", "reason": "The first sentence of the request states this fact.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Both facts reached the request, and their conflict was visible there before the app was built.", "assumptions": ["The team had not discussed the conflict"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains why correct facts and an obedient app still stopped the family.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

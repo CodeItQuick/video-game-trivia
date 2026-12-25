@@ -1,0 +1,7 @@
+{
+  "questionKey": "+PTQwKpYgSQH",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to calculate small cases by hand and to find the hidden rule for a missing value. The player goes from the shown averages of 4.3 and 1.7 back to the rule that produced them, so diagnosis fits. The setup gives all the numbers, and only the calculation of an average is necessary.",
+  "flags": []
+}

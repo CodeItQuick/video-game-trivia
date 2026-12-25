@@ -1,0 +1,26 @@
+{
+  "explanationKey": "atK+qeO1NtbV",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A processed result can hide missing input. Count the real records behind each part of the result to find the parts that rest on little or nothing.",
+    "situation": "A shop shows an average star rating for each product. Products with no reviews get the average of their category, and the page does not say so. A buyer must decide which ratings can support a large order.",
+    "action": "Ask for the number of real reviews behind each rating, and do not rely on the ratings with zero or very few reviews.",
+    "difference": "The task is a purchase decision over products, not a report about months. The deciding fact is a default value for products that never had data, not a sensor that stopped.",
+    "stopsWhere": "The count gives no warning when the records exist but are wrong, for example when a sensor counts each person two times. Each day then has a record, and the total is still false.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Only a count of the real records shows it\" and \"a month with only nine counted days shows itself\" support the number of days with a door count.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the lost weeks, the smooth line and the displayed answers. The \"nine counted days\" is an example of what the count can show, and it is not presented as a fact of the pool.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason that the count of days \"comes from before that step\", so the filled gap cannot hide in it.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who wanted the exact numbers reads that this is \"the filled number, and it looks as normal as the line\". The support for that sentence is judged in `adds-no-premise`.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text contains no research result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence is attached, so no limit of a study is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Ask how many real records are behind each point\" is a question that a player can use on the next chart.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": false, "reason": "\"The exact number behind each month is the filled number\" is a new fact, and it is the reason against the exact numbers. The setup says only that the page adds up the daily counts and that the line is smooth. A chart can also smooth the line over low monthly sums, and then the exact numbers show the low months.", "suggestedFix": "Change the setup, not the explanation: say that the monthly numbers behind the line also look normal, for example \"The chart still has a normal number for each of the twelve months.\"" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No finding of a study is explained. The filled gap is a statement about the page, not about research.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one says that a filled gap looks like real data and that a count of real records reveals it. Sentence two adds the lost weeks and the smooth line.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The count of real records behind a result also decides which product ratings a buyer can use.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "dW2BlDtYcfBr",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "People apply rules that they cannot list, so ask for the reason behind one concrete decision and reuse that reason.",
+    "situation": "You write alert settings for a service. The senior operator says that she follows no fixed method. Last month she ignored five alerts and got out of bed for two. The log shows all seven, without her reasons.",
+    "action": "Ask what made her act on the two alerts and ignore the five. Turn her reasons into conditions for the alert settings.",
+    "difference": "The task is to set alert conditions, and the deciding facts are the alerts that a person ignored or acted on. Nobody corrects a generated plan here.",
+    "stopsWhere": "It gives wrong advice when the decision had a reason that applies only once, such as a sick colleague. A rule made from that reason then damages later results.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It recommends the question about \"what was wrong with each old station\", which is the marked message.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The denial of rules, the three moves and the weekly plan are in the setup. The rejected requests match the displayed messages about all rules, marks and stations for next week.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that the three changes are \"the places where such a rule shows itself\", and that the manager can answer from a real case.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The player who asks for each rule learns that this \"repeats a question that she already answered with \\\"none\\\"\", and that people often cannot list their rules.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The sentence about people who cannot list their rules is general knowledge and is not presented as a result of a study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No claim is attached to the question, so no limit is absent.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It ends with a practice: when a person corrects a result by hand, \"ask about the reason for that change, and add it to the request\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that she claims no rules, that she moved three people and that she did not mention her reasons. The explanation needs no other fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains the behavior of the manager in the scenario and cites no finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence contrasts a list of rules with the explanation of one decision. The second gives the deciding fact: she \"says that she has no rules, and then she corrects the plan\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea also finds alert conditions from the past reactions of an operator, which is another task with another kind of evidence.", "suggestedFix": "" }
+  ]
+}

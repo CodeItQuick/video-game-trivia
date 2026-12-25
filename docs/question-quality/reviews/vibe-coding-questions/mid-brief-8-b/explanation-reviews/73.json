@@ -1,0 +1,26 @@
+{
+  "explanationKey": "VMMe+V4SR/gl",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A report of success shows that a step finished, not that it used the right input, so inspect the result for a recent known item.",
+    "situation": "A job sends the weekly price list to shops, and its status says \"sent to 12 of 12 shops\". A shop calls because a price that changed on Monday is still the old one in its list.",
+    "action": "Open the list that was sent and look for the Monday price. If it is absent, find which source the job reads, and do not send the same list again.",
+    "difference": "The task is the delivery of prices to shops, not the protection of data by a backup. The deciding fact is an old price in a delivered list, not the date of the newest record in a copy.",
+    "stopsWhere": "It gives no help when the source is right and the fault is in a later step, for example when the shop shows a stored older list.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"It copies a whole file, and that file gets no new visits\" describes a file that the clinic left in March.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 40 of 40 MB, the date of last night, the March visits and the three replies of the AI are all in the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It joins the clues: the date shows that the job runs, the size shows a whole file, and the March data shows an old source.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For a job that ends too early, it says that such a job \"does not copy 40 of 40 MB\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It uses only the log and the copy, and it cites no study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence claim exists for this question, so no limit applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to open the copy and \"look for something that you added yesterday\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "\"The clinic writes its visits to another place now\" is a conclusion from the daily visits and the March data in the setup, not a new fact that the answer needs.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains a backup fault and not a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with a job that finishes with no error on the wrong source, and then gives the complete, recent copy with data that ends in March.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The split between a finished step and a right source decides what to inspect when shops get an old price list.", "suggestedFix": "" }
+  ]
+}

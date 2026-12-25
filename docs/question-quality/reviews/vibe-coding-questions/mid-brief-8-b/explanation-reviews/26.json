@@ -1,0 +1,26 @@
+{
+  "explanationKey": "+hUkPj1w/EJL",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "If two actors read a value, change their own copy and save it in the same period, the later save can erase the earlier change.",
+    "situation": "You plan a profile page where support staff and customers can both edit one customer record. The page loads the whole record, and the save button writes the whole record back. Support often corrects an address while the customer is on the page to change a phone number.",
+    "action": "Before the release, change the save so that it writes only the changed field or refuses a record that changed since it was loaded. Test it with two open sessions.",
+    "difference": "The task is to review a design before release, not to explain a wrong count. The deciding fact is that a save writes a whole record back, so an unrelated field is lost, and no sum shows the loss.",
+    "stopsWhere": "It gives no advice when each user only adds a separate new entry, such as a line in a list of sales, because no earlier value is replaced.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The example in which both tills read 50 and both save 49 shows sales that start from the same count and a lost result.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the second till, the complete list of 60 sales, the similar sales and the calm pace. The numbers 50 and 49 stand in an \"if\" example and are not presented as facts of the shop.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It walks through read, take off and save for two tills, and arrives at \"one bottle too many stays in the count\". This gives the direction of the error too.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Against sales that were kept on a device, it says that they \"would be missing from the list, but the list holds all 60\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It says openly that \"no study is behind this answer\", so nothing reads as a research result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, and the text claims no finding that needs a limit.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to find each value that the app \"reads, changes and saves\" and to test it with two people at once.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The steps of a sale, the second till, the equal number of sales and the complete list are all in the setup before the explanation uses them.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The lost save is how software works, and there is no research finding to explain.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with the general case of two users who read, change and save a number, and then names the second till as the one change between the days.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The read, change and save pattern decides the design of the shared customer record, where no count is involved.", "suggestedFix": "" }
+  ]
+}

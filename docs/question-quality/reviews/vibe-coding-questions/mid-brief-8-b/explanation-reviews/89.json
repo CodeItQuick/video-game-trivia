@@ -1,0 +1,26 @@
+{
+  "explanationKey": "GpYnq12acOd8",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Records that appear more than once pull an average toward their own values, and the average itself does not show this. The number of rows shows it.",
+    "situation": "A service retries a failed upload up to five times and writes one log line for each try. The slow uploads are the ones that time out and retry. A dashboard reports the average upload time for each user request from the log lines.",
+    "action": "Expect an average that is too high, because the slow requests have more lines. Compare the number of log lines with the number of distinct requests before you trust the dashboard.",
+    "difference": "No join and no equal names are involved. The repeats come from retries in a log, and the deciding fact is that slow requests write more lines.",
+    "stopsWhere": "The principle predicts no shift when the repeated records have the same average as the rest, or when each record repeats equally often. The row count is then wrong and the average is still correct.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The average moves from about 41 to about 43, so it is too high\" agrees with the marked answer. The numbers are right: 2060 / 50 is 41.2 and 2420 / 56 is 43.2.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The three Ana Silva rows, the 47 others and the 60 hours are displayed. The 56 rows and the nine rows are calculated from these facts.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the mechanism: three rows find three addresses each, so \"three people become nine rows\" of 60 hours while the others keep one row.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It accepts the true half of the wrong answer and corrects the rest: \"the page does divide by more rows, but the sum grows too, and it grows by rows of 60\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is mentioned. All results are arithmetic on the numbers of the setup.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, so there is no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"ask for the number of joined rows, and compare it with the 50 people\", which finds the fault without a look at the code.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the join on the name, the number of equal names and the hours of both groups. The explanation adds only sums.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding here. The multiplied rows are the normal behavior of a join.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that an average moves toward repeated values. The second gives the fact that each of three rows finds three addresses.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of repeated records that pull an average also predicts a wrong upload time from a log with retries.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "+k5nUhkzpQw1",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "When the same thing fails once and then works, look for what changed between the two tries. Anything that stayed the same cannot explain the difference.",
+    "situation": "An upload of a photo fails in the office at noon. The same person sends the same photo with the same app and account at 13:00, and it works. Between the two tries, a colleague ended a large backup on the office network.",
+    "action": "Examine the load on the network first, and do not change the photo, the app or the account.",
+    "difference": "The task is to find the cause of a failed upload, with no start order and no new computer. The deciding fact is a backup that ended, not a database that became ready.",
+    "stopsWhere": "If a fault appears at random, for example one time in ten, a good second try can occur with no relevant change, and the principle points to an innocent difference.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So the start file runs the app too early, and it needs to wait for the database\" says the same as the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The second start, the settings, the ready database and the old computer are in the setup, and the package, the address and the version are in the answers. The benchmark is presented as separate research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It isolates the one difference between the two starts, and it adds why the old computer hid it: \"the database was already running each time\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "An address that fits only the old computer is a common fault after a move. The text says that a wrong address \"also stops the second start, and that start worked\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The benchmark sentences report only the seven models, the 136 tasks and the stage with the most failures, as the claim does. The advice starts apart from them with \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year and the size, and it says that the benchmark \"did not study start files on home computers\". That is the limit that matters for this scenario.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"stop everything that already runs before you test a start file\", which is a concrete step.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the database that runs day and night, the ready message after ten seconds and the good second start with the same settings.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The text gives no reason for the failures in the benchmark. It says only that the benchmark \"counted these failures\".", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The opening rule is about what changed between two tries, and the next sentence names the one change, \"the database was ready\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The search for the one change between a failed and a good try also decides where to look after a failed photo upload.", "suggestedFix": "" }
+  ]
+}

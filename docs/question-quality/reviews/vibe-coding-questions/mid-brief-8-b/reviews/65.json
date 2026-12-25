@@ -1,0 +1,41 @@
+{
+  "questionKey": "UmzCMMZSKZKb",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "An AI tool works alone against a fixed list. The owner of the list can answer once. Which event is one that neither the tool nor the list can settle?",
+  "inferredObjective": "The player tells apart an event that the tool can handle from the criteria and an event that shows that the criteria themselves are wrong.",
+  "givenInformation": [
+    "The list fixes the width, the shade of red and the text size, without reasons",
+    "The brewer accepts every label that meets the list",
+    "The tool measures and corrects labels without help",
+    "The brewer answers only one question this week"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "If the width on the list does not fit the bottle, a label that meets the list is useless. Only the brewer can change the list. The tool can settle each other event from the list.",
+  "confidence": 0.95,
+  "inferredConcept": "Escalate to the owner when the acceptance criteria conflict with reality, and not when the criteria already decide.",
+  "solutionMethod": "elimination",
+  "decisiveClues": ["The brewer accepts every label that meets the list", "measures them and corrects them without help", "answers only one question"],
+  "assumedKnowledge": ["A label must fit on its bottle", "The owner of a requirement decides about a change to it"],
+  "assumptions": [
+    { "text": "The tool can correct a wrong width by itself", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The labels are for the new bottles", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The tool cannot choose a new width without the brewer", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A finished label breaks a written requirement, and the brewer wants to know about defects.", "assumptions": ["The tool cannot repair the width"], "contradictsScenario": true, "standing": "wrong", "reason": "The tool measures and corrects labels without help, and the list already gives the right width.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Taste matters on a label, so the brewer can want to choose between two designs.", "assumptions": ["The brewer has a preference beyond the list"], "contradictsScenario": true, "standing": "wrong", "reason": "The brewer accepts every label that meets the list, so either one is fine.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The list and the bottle conflict. No correction by the tool gives a label that meets the list and also fits.", "assumptions": ["The labels go on the new bottles"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only event where the list itself must change, and the brewer owns the list.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The list gives no reason for the red, so a better shade can be welcome.", "assumptions": ["The shade on the list is open to change"], "contradictsScenario": true, "standing": "wrong", "reason": "The list fixes the shade, and a label with that shade is accepted. The rating of the tool blocks nothing.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "worth", "decidedBy": "The event that the tool cannot settle from the list and its own corrections", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

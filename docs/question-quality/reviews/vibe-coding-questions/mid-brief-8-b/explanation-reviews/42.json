@@ -1,0 +1,26 @@
+{
+  "explanationKey": "BnWj+Pm2qKQ8",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Start from what the receiver will use, and deliver only that. Extra private detail is a risk, and a broken part that the receiver does not need can wait.",
+    "situation": "An outside supplier investigates why one order fails in your shop. The supplier asks for data. A colleague has a complete copy of the customer database ready to send. The log shows the failed order, and its error does not depend on the name of the customer.",
+    "action": "Send only the log lines of the failed order, without the name of the customer, and keep the database copy inside the company.",
+    "difference": "The task is to help an outside party to find a fault, with no report, no deadline and no broken export. The deciding fact is that one order without a name is enough for the investigation.",
+    "stopsWhere": "It gives little help when nobody knows yet what the receiver needs, such as an open audit that can ask for any record. A minimal delivery can then leave out the important part.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the board \"needs four numbers\", that they are on the screen, and that the cause of the export fault can wait for tomorrow. This is the marked plan.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The four districts, the 900 deliveries, the pictures and the export match the displayed words. A \"sixth request\" follows from the five repairs.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives two reasons: the four correct totals satisfy the comparison, and private details beyond them add a risk.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the plan with the sheet it says that the copy \"takes hours and invites mistakes, only to calculate totals that you already have\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "All of the text is reasoning about the scenario, and no research is cited.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no evidence, so there is no boundary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to ask, near a deadline, what the reader really needs and whether a way exists without the broken part.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The correct totals, the comparison of districts, the privacy rule and the five repairs with no cause are in the setup. The time and the mistakes of a manual copy are general knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no finding from research to explain.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The opening says that a report needs only what its reader uses, and the next sentence gives the deciding fact: the board compares districts and needs four numbers.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea to deliver only what the receiver uses decides which data to send to the supplier.", "suggestedFix": "" }
+  ]
+}

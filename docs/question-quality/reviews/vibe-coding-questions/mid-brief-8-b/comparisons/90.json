@@ -1,0 +1,7 @@
+{
+  "questionKey": "kpQzvARnSZjq",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives separate what a check of rows against the step sentences finds from what it cannot find, a sentence that does not match the request. The player must find the limit of a check in a case, which is conceptual understanding. The setup gives the fee rule and the step but does not say that they conflict.",
+  "flags": []
+}

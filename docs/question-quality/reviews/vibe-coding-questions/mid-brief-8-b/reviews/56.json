@@ -1,0 +1,38 @@
+{
+  "questionKey": "AP9aWBVbNakn",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A benchmark found a link, across models, between self-testing and working apps. Which of four choices does that link help with?",
+  "inferredObjective": "The player can limit a result about differences between models to decisions about models, and not apply it to one piece of output.",
+  "givenInformation": [
+    "The AI tested the invoice export many times and reports that all tests pass",
+    "You have not opened the file",
+    "The benchmark had 16 models that built whole web apps, with a score from the outside",
+    "Models that tested their own work more tended to build more working apps"
+  ],
+  "explanationOnly": ["The exact number of models"],
+  "selectedAnswer": "D",
+  "selectedReason": "The result compares models by how much they test themselves. It can guide the choice of a model, and it says nothing about one file, its rows or a dose of tests.",
+  "confidence": 0.95,
+  "inferredConcept": "A trend across a group supports a choice between members of the group, not a verdict about one case",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Models that tested their own work more also tended to build more apps that worked", "16 AI models"],
+  "assumedKnowledge": ["A trend between groups does not prove a single output and does not prove a cause"],
+  "assumptions": [
+    { "text": "The result is a comparison between models", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A tendency is enough to pick a first model to try", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Much self-testing goes with work that functions, and this export had many tests.", "assumptions": ["A trend across models clears one file"], "contradictsScenario": false, "standing": "wrong", "reason": "A tendency allows many failures, and the scores came from an outside check that this file did not get.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Limited time needs a priority, and a benchmark shows where AI fails.", "assumptions": ["The result says where faults occur"], "contradictsScenario": true, "standing": "wrong", "reason": "The reported result has no information about the place of faults in a file.", "resolvedBy": "" },
+    { "answer": "C", "argument": "If more tests go with better apps, a request for more tests can help.", "assumptions": ["The link is a cause, and it holds inside one model for one export"], "contradictsScenario": false, "standing": "wrong", "reason": "The benchmark observed how models differ. It did not change the number of tests, and it gives no number for a fault.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The result ranks models by a habit that goes with success, and a first try is a cheap use of a tendency.", "assumptions": ["The trend has some value outside whole web apps"], "contradictsScenario": false, "standing": "defensible", "reason": "It uses the same unit of comparison as the benchmark, and \"try first\" claims no more than a tendency.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

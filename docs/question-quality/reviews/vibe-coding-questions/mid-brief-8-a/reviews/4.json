@@ -1,0 +1,104 @@
+{
+  "questionKey": "vnrSY2boptkh",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The known failure is a reload while signed out. Which pair of extra results tells the AI which of those conditions the failure needs?",
+  "inferredObjective": "The player can choose contrasting test results that each change one condition of a known failure, so that a bug report isolates its trigger.",
+  "givenInformation": [
+    "Signed out, a reload empties the cart",
+    "The cart must keep the fern",
+    "The message has space for two more results"
+  ],
+  "explanationOnly": [
+    "The shop sells plants"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The first result changes only the action and the fern stays, so the reload matters. The second changes only the sign-in state and the fern stays, so being signed out matters. Together they isolate both conditions.",
+  "confidence": 0.95,
+  "inferredConcept": "A passing case that differs from the failure in one condition shows that the failure depends on that condition.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "Signed out, I add a fern and reload the page",
+    "what the loss of the fern depends on"
+  ],
+  "assumedKnowledge": [
+    "A comparison isolates a cause when only one condition changes"
+  ],
+  "assumptions": [
+    {
+      "text": "The failure in the message is the baseline for the comparison",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "\"A page change\" means that the user goes to another page of the shop",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Two working cases show the AI that the signed-in cart is healthy.",
+      "assumptions": [
+        "The sign-in state is the only condition of interest"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It shows the effect of signing in, but nothing shows if a signed-out cart survives without a reload. Answer B covers both conditions.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Each result differs from the failure in one condition and each one passes, so both conditions are shown to matter.",
+      "assumptions": [
+        "The rest of the test is the same"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only pair that isolates the reload and the signed-out state.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Failures on other devices show that the fault is not in one browser.",
+      "assumptions": [
+        "The device is a suspected cause"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It tells what the loss does not depend on. It gives no case in which the fern stays.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The same loss with one and ten ferns rules out the quantity.",
+      "assumptions": [
+        "The quantity is a suspected cause"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It only repeats the failure with other amounts, so the needed condition stays unknown.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [
+    "a page change"
+  ],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"a page change\" in answers A and B can mean a move to another page or an edit of the page. The first meaning becomes clear only on a second read.",
+      "recommendation": "Write that the user opens another page."
+    }
+  ],
+  "verdict": "keep"
+}

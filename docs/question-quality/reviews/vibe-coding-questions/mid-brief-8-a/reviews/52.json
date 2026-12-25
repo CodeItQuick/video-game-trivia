@@ -1,0 +1,41 @@
+{
+  "questionKey": "PMrzE3UQHTBv",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "With 24 hours, one hour per request, two extra hours per failure and a 30 percent success rate, how many features get done?",
+  "inferredObjective": "The player can turn a success rate and a repair cost into a realistic plan.",
+  "givenInformation": [
+    "24 independent additions, done one at a time",
+    "One hour for a request with its check",
+    "Two more hours for the repair of a failure",
+    "24 hours in total",
+    "About 30 percent of the requests succeed"
+  ],
+  "explanationOnly": ["The name and the year of the benchmark", "The best pair of agent and model gave the rate"],
+  "selectedAnswer": "D",
+  "selectedReason": "The mean cost is 1 + 0.7 x 2 = 2.4 hours for each addition, and 24 / 2.4 = 10.",
+  "confidence": 0.95,
+  "inferredConcept": "The expected cost of a task includes the rework of the attempts that fail",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["takes one hour", "takes two more hours", "24 hours before the first race", "about 30 percent"],
+  "assumedKnowledge": ["The calculation of an average cost from a rate"],
+  "assumptions": [
+    { "text": "The success rate for this app is about 30 percent", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A repair of two hours finishes the failed addition", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Send all 24 requests and count only those that succeed with no repair", "answer": "A", "removedByText": true, "resolvedBy": "The setup gives a repair time for a failed addition and says that you add them one at a time, and the question asks how many you can finish" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Thirty percent of 24 requests is about 7, and the 24 requests use all the hours.", "assumptions": ["No failed addition gets a repair"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup includes repairs, and a plan with repairs finishes about 10, which is more.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One hour for each request gives 24 additions in 24 hours.", "assumptions": ["Each request succeeds at once"], "contradictsScenario": true, "standing": "wrong", "reason": "About 70 percent of the requests fail and cost two more hours each.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One hour plus 30 percent of two hours is 1.6 hours, and this gives 15 additions.", "assumptions": ["Thirty percent is the failure rate"], "contradictsScenario": true, "standing": "wrong", "reason": "It swaps the rates. The setup says that 30 percent succeeded.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Ten additions cost 10 hours of requests and 14 hours of repairs for the seven failures, which is 24 hours.", "assumptions": ["The rate of the benchmark holds, and each repair works"], "contradictsScenario": false, "standing": "defensible", "reason": "It uses each given number and fills the 24 hours exactly.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

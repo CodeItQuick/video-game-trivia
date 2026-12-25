@@ -1,0 +1,464 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798202371940",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T12:42:28.662Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 17,
+      "questionKey": "y8OQoUw4BuBD",
+      "tags": [
+        "Whole-App Generation",
+        "Package Groups"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can use the difference between two installs to find a package that is declared in the wrong dependency group.",
+      "inferredConcept": "Something that is needed at run time must be declared as a run-time dependency, and a comparison of two setups that differ in one thing isolates the cause.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "Ana installs both groups, and the app starts",
+        "he installs the first group",
+        "the app stops with \"chart-kit is missing\""
+      ],
+      "assumedKnowledge": [
+        "An install fetches only the packages that the chosen groups name"
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 18,
+      "questionKey": "+PTQwKpYgSQH",
+      "tags": [
+        "Checking Unread Code",
+        "Missing Values"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.99,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can recompute a small result by hand to discover a silent rule for missing data.",
+      "inferredConcept": "A plausible total can hide a silent substitution for missing data, and a few small cases with a known answer expose it.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "The bread class has the ratings 5, 5 and none, and the report shows 4.3",
+        "The soup class has 1, 1 and none, and the report shows 1.7"
+      ],
+      "assumedKnowledge": [
+        "How to compute an average"
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 24,
+      "questionKey": "VWczWtIFyq4Q",
+      "tags": [
+        "Iteration & Repair",
+        "What Stays The Same"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can see that a symptom which does not react to a series of repairs has its cause outside the thing that the repairs change.",
+      "inferredConcept": "When the symptom stays constant while one variable changes, the cause is a fixed limit elsewhere and not that variable.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "a roll that is 60 mm wide",
+        "Each repair moved the tag",
+        "the print still stops 50 mm from the left edge"
+      ],
+      "assumedKnowledge": [
+        "A print system has a paper size setting, and it cuts content outside that size"
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 34,
+      "questionKey": "+1DcNQcUDur/",
+      "tags": [
+        "Whole-App Generation",
+        "Payment Key"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The absent file makes the app crash when it tries to read the key",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "\"With no key, the app uses the test mode\", and the theater starts the app and a visitor buys a ticket"
+        }
+      ],
+      "inferredObjective": "The player can trace a missing configuration file through a silent fallback to its business effect.",
+      "inferredConcept": "A silent default for missing configuration hides a failure, because the system appears to work while it does not do the real job.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "With no key, the app uses the test mode",
+        "accepts each card and moves no money",
+        "gets all files except your settings file"
+      ],
+      "assumedKnowledge": [],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 39,
+      "questionKey": "3lI3P8EGGWrD",
+      "tags": [
+        "Iteration & Repair",
+        "Fresh Start"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that a fresh, shorter prompt loses the rules that earlier corrections added, unless someone carries them over.",
+      "inferredConcept": "A clean restart removes contradictions, but it also removes each requirement that lived only in the old history.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "Since your correction in line 9, each dog has its own kennel",
+        "They list the 12 dogs and the 15 kennels, and they keep the kennel at the door empty"
+      ],
+      "assumedKnowledge": [
+        "A new request to an AI tool does not carry the rules of the old one"
+      ],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 47,
+      "questionKey": "QnvHlNFeY8Oy",
+      "tags": [
+        "Builders & Skills",
+        "Joined Parts"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can recognize a swap of day and month from its symptoms, and can see that two correct parts can disagree on a format.",
+      "inferredConcept": "Parts that pass their own checks can still fail together when they do not agree on the format of the data that they exchange.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "Visits on 4 March appear at 3 April",
+        "visits on 5 March appear at 3 May",
+        "visits on 20 March are missing"
+      ],
+      "assumedKnowledge": [
+        "Some date formats put the day first and others put the month first"
+      ],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 48,
+      "questionKey": "DiVPAehbhNq7",
+      "tags": [
+        "Builders & Skills",
+        "Form Fields"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can separate low use from low importance, and can ask the person who uses the data before a removal.",
+      "inferredConcept": "How often a thing is used does not show what depends on it, so ask the person who relies on it before you remove it.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "no guest may miss a tour",
+        "and nothing else",
+        "The company has no fax",
+        "The guide reads each form, sets the meeting time, and answers messages tonight"
+      ],
+      "assumedKnowledge": [
+        "A ferry timetable can limit when a guest can meet the guide"
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 56,
+      "questionKey": "5PY1ZDHYSOuG",
+      "tags": [
+        "Checking Unread Code",
+        "Self Tests"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks what to do with the present export, because the setup starts with it.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The words \"this benchmark result\" and \"your work with AI\" ask for the use of the result, and the result covers models."
+        }
+      ],
+      "inferredObjective": "The player can match a tendency across AI models to a decision of the same kind, and does not use it as proof about one unchecked file.",
+      "inferredConcept": "A correlation across a group guides a choice between members of the group, but it does not verify a single result.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "Models that tested their own work more also tended to build more apps that worked.",
+        "let 16 AI models build whole web apps",
+        "You have not opened the file."
+      ],
+      "assumedKnowledge": [
+        "A tendency across many cases does not prove a single case"
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 61,
+      "questionKey": "pBf7Tdghz/WQ",
+      "tags": [
+        "Iteration & Repair",
+        "Changed Rule"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.93,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The AI works on the existing ticket page again and overwrites the manual change.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The words \"a separate page for groups\" show that the first page stays as it is."
+        }
+      ],
+      "inferredObjective": "The player sees that a fix in generated code leaves the source request old, so the next page built from that request gets the old rule.",
+      "inferredConcept": "A fix in a derived output does not reach other outputs that come from the same uncorrected source.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "You changed the number in the code",
+        "You give it the March request again, and no code."
+      ],
+      "assumedKnowledge": [],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 73,
+      "questionKey": "O9bKZSKiLJ8o",
+      "tags": [
+        "Checking Unread Code",
+        "Backups"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The March date alone shows that the job stopped in March.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The words \"The log of last night\" and \"the copy with the date of last night\" show that the job still runs."
+        }
+      ],
+      "inferredObjective": "The player combines a success log with the content of the backup, and finds that the job completes correctly on the wrong source file.",
+      "inferredConcept": "A process can report success on the wrong input, so a check must look at the content of the output.",
+      "solutionMethod": "elimination",
+      "decisiveClues": [
+        "Visits file: 40 of 40 MB copied.",
+        "the copy with the date of last night",
+        "The newest visit in the copy is from March."
+      ],
+      "assumedKnowledge": [
+        "A copy job can point to a file that is no longer in use"
+      ],
+      "categories": [
+        "brevity",
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 81,
+      "questionKey": "v0b59+ZgWTgM",
+      "tags": [
+        "Prototype to Production",
+        "Leaving a Platform"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks how to avoid the price rise.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The question asks what costs the school the least, and the setup gives $300 for each day without bookings."
+        }
+      ],
+      "inferredObjective": "The player compares the small cost of an overlap with the large cost of downtime, and keeps the old service until the new one is proven in use.",
+      "inferredConcept": "Keep the old system until its replacement works in real use, when downtime costs more than the overlap.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "raises its price by $40 a month",
+        "a developer needs about a week to move it",
+        "Each day without bookings costs the school about $300.",
+        "takes bookings only through an app that an AI platform built and runs"
+      ],
+      "assumedKnowledge": [
+        "Exported code does not take bookings until somebody runs it"
+      ],
+      "categories": [
+        "comprehension",
+        "consistent-style"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 99,
+      "questionKey": "JKxL2JTqlPIS",
+      "tags": [
+        "Prototype to Production",
+        "Place of Use"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The best test always uses a real user, wherever the test takes place.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The words \"the same phones and equally good eyes\" remove the person as a cause, and the question says \"at work\"."
+        }
+      ],
+      "inferredObjective": "The player finds the condition that differs between the test and the real use, and chooses the test that reproduces it.",
+      "inferredConcept": "A test predicts real use only if it reproduces the condition that differs from the earlier test.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "the same phones and equally good eyes",
+        "at noon, on open grass in full sun",
+        "one sunny lunch break"
+      ],
+      "assumedKnowledge": [
+        "Bright sunlight reduces the contrast that a person sees on a screen"
+      ],
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

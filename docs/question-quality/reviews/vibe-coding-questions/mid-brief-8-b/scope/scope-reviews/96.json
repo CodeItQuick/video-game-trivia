@@ -1,0 +1,100 @@
+{
+  "questionKey": "7Rbb0sat6ole",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A person who builds a shop with an AI",
+      "inEvidence": "Vibe coding in practice, from 47 sources and recorded sessions",
+      "standing": "match",
+      "explanation": "The builder of the bakery shop is one example of the studied practice.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Rounds of a change, a check and a revision, with a break in the middle of a round",
+      "inEvidence": "An iterative loop of generation, evaluation and revision",
+      "standing": "match",
+      "explanation": "The three steps are the same. The break and the project notes are added details, and the setup gives all that the player needs about them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which step of the round has a record",
+      "inEvidence": "The steps that form the loop",
+      "standing": "match",
+      "explanation": "The claim makes evaluation a step of its own after generation. The note comes \"as soon as\" the AI saves, so it records the first step only. The claim does not study notes, but the setup supplies this fact.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The change comes first, and the check comes after it",
+      "inEvidence": "Generation, then evaluation, then revision",
+      "standing": "match",
+      "explanation": "The order of the steps is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "What one line in the notes shows",
+      "inEvidence": "Sources to October 2025 and two qualitative studies",
+      "standing": "match",
+      "explanation": "The boundary has no limit that changes how to read the line, and the question does not say how good the AI's notes are in general.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "No check is on record",
+      "inEvidence": "Moderate grade for the loop",
+      "standing": "match",
+      "explanation": "The answer speaks only of the record. It leaves open if a check took place.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A multivocal review of 47 sources\" and \"two 2025 qualitative studies of recorded sessions\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The meaning of a line in the notes",
+      "inEvidence": "A description of a practice",
+      "severity": "none",
+      "explanation": "The question states no effect of one thing on another.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The setup says that this builder works in rounds",
+      "inEvidence": "Practice in general is a loop",
+      "severity": "none",
+      "explanation": "The loop is a given fact of this case. It is not derived from the general finding.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "One line shows a saved change and no check",
+      "inEvidence": "No frequency is given",
+      "severity": "none",
+      "explanation": "The question does not say that such notes are always wrong or that checks are always missing.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure occurs in the story",
+      "inEvidence": "No scores of systems",
+      "severity": "none",
+      "explanation": "There is no failed task to explain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One builder and one AI",
+      "inEvidence": "A review of many sources about vibe coding",
+      "severity": "none",
+      "explanation": "The step goes from a general practice to one example, and not from one tool to all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

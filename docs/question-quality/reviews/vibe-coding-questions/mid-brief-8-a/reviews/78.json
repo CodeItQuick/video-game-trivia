@@ -1,0 +1,41 @@
+{
+  "questionKey": "2SPX/yYaqUQn",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A rounding choice from one AI session does not appear in later sessions, and each session is consistent inside. What one cause fits that pattern?",
+  "inferredObjective": "The player can use the pattern of failures to see that a decision was never stored where new sessions read it.",
+  "givenInformation": [
+    "The rounding was settled in one session on Friday morning.",
+    "Two new sessions on Friday afternoon rounded in another way.",
+    "The first session on Monday also rounded in another way.",
+    "Each session keeps one way of rounding from start to end."
+  ],
+  "explanationOnly": ["The app is a large shop app", "One person builds it alone"],
+  "selectedAnswer": "C",
+  "selectedReason": "All new sessions miss the decision, and the difference starts at the border between sessions. A new session does not see an old chat, so a rule that is only there is lost.",
+  "confidence": 0.98,
+  "inferredConcept": "A decision that lives only in one conversation does not reach the next one, so it needs a shared written place.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["Two new sessions that afternoon rounded in another way", "Each session keeps its own way of rounding from its first price to its last"],
+  "assumedKnowledge": ["A new AI session normally starts without the chat of earlier sessions."],
+  "assumptions": [
+    { "text": "New sessions do not read the earlier chat.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The difference was present before the weekend.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Rounding does not change within a session.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks only about the session on Monday.", "answer": "A", "removedByText": true, "resolvedBy": "The question says \"in all of these sessions\"." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Tools change without notice, and the session on Monday differs from Friday morning.", "assumptions": ["The change began at the weekend."], "contradictsScenario": true, "standing": "wrong", "reason": "Two sessions already differed on Friday afternoon.", "resolvedBy": "" },
+    { "answer": "B", "argument": "AI output varies from one request to the next, so different rounding is no surprise.", "assumptions": ["Prices inside one session differ too."], "contradictsScenario": true, "standing": "wrong", "reason": "Each session is consistent from its first price to its last.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Every later session starts without the decision, picks its own rounding and then stays with it.", "assumptions": ["Nobody saved the rule in the project."], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the Friday sessions, the Monday session and the consistency inside each one.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Long chats do lose early instructions, and a large app needs long chats.", "assumptions": ["The rounding changes late in a session."], "contradictsScenario": true, "standing": "wrong", "reason": "The other rounding is there from the first price, so no session loses the rule on the way.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

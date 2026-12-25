@@ -1,0 +1,55 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798202547280",
+  "questions": [
+    {
+      "position": 44,
+      "questionKey": "cmzdAJJpFqKe",
+      "setup": "A bakery gets 200 orders each evening, and a new app adds them up. You checked ten orders, all for whole loaves, and the app was right. Tonight 20 of the 200 orders are for cake by weight, and the other 180 are for whole loaves. The old way on paper is correct, and it stays for one more week. The staff has time for 40 orders on paper before the baking starts at two. A wrong sum means that a cafe gets the wrong goods.",
+      "question": "Which plan for tonight uses the app as widely as your check supports?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Paper for 40 orders picked by chance, and the app for the rest"
+        },
+        {
+          "label": "B",
+          "text": "The app for all orders, and paper for the 20 cake orders tomorrow"
+        },
+        {
+          "label": "C",
+          "text": "Paper for the 20 cake orders, and the app for the rest"
+        },
+        {
+          "label": "D",
+          "text": "Paper for the 40 largest orders, and the app for the rest"
+        }
+      ]
+    },
+    {
+      "position": 68,
+      "questionKey": "v432rbLE/b+E",
+      "setup": "In a student course, Mara and Leo each built a shop app from requests to an AI. Both rate their own app eight out of ten. They write equally well, but Mara has the higher grade in computer science. In a 2026 study of 100 students, higher achievement in computer science went with better results in such work. Nobody tested the two apps yet.",
+      "question": "Which decision about the two apps can the teacher base on the grades alone?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Which of the two apps can go online without a test"
+        },
+        {
+          "label": "B",
+          "text": "Which of the two apps works better for a customer"
+        },
+        {
+          "label": "C",
+          "text": "Which of the two apps gets the first test today"
+        },
+        {
+          "label": "D",
+          "text": "Which of the two students gave the correct rating"
+        }
+      ]
+    }
+  ]
+}

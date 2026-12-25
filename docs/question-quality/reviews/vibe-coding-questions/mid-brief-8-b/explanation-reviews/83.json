@@ -1,0 +1,26 @@
+{
+  "explanationKey": "UoVlMMLCXLVS",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Give a tool the work whose wrong results you can recognize yourself, and do not go by how simple the work looks.",
+    "situation": "A team lead wants to let an AI assistant handle one kind of support ticket with no review by a specialist. She answered password tickets for years. The short tickets about medical device rules look easy, but nobody on her team knows those rules.",
+    "action": "Start with the password tickets, because she can see a bad reply there, and leave the short tickets about the rules for later.",
+    "difference": "The task is to delegate replies to customers, not to choose a page to build. Her own years of experience decide it, and not a second calculation on paper.",
+    "stopsWhere": "It does not say what to do when no candidate has a result that the person can judge. It also ignores harm: a mistake that you recognize too late can still be expensive.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It supports the firewood page, because Tomas \"can compare the page with his own number\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Firewood, Polish rules, phone numbers and the tourist tax are the four displayed choices, and none is named by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the independent paper result of each Friday, which shows a wrong number from the page.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the phone numbers it says that the page \"can seem to work while other people can open the list, and he does not see that\". This names the fault that he cannot notice.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research, and it says openly that \"No study decides this question\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The list of evidence is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player gets a question to ask before a first project: \"which wrong result you can recognize without help\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the paper calculation, the one language and the unstudied tax rules. That a stored list can be open to others is knowledge of software.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No finding is reported, so there is none to explain.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the risk of a result that you cannot judge, and the next sentence gives the weekly paper calculation of Tomas.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The test of a recognizable wrong result also selects the first support tickets to hand to an assistant.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "KDPwaTkcbSpG",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "When you can close only one gap, close the one that changes the result of a case that comes soon.",
+    "situation": "A team moves a customer database on Friday and has one hour with the retired author of the old system. Nobody knows what status code 7 means, or how the yearly archive works. The records that move on Friday include 3,000 with code 7, and the archive runs in ten months.",
+    "action": "Use the hour to ask about code 7, and leave the archive for later.",
+    "difference": "The task is a data move with missing knowledge about an old system, not an unclear price rule in a request. The deciding fact is which records move on Friday, not two readings of one sentence.",
+    "stopsWhere": "It gives the wrong advice when a later gap costs much more or can never be closed again, because the principle looks only at what comes first.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It names the gap in the discount rule, '10% off the price of the third dog, or 10% off the price of all three', which the marked question closes.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the Ruiz family, the noon pickup, the week and the fourth dog as displayed. 'The other three questions' refers to the set of wrong answers, not to a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The Ruiz bill 'uses the discount rule', and that rule can give two amounts, so this answer changes a bill of tomorrow.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who asked about a larger discount reads that 'nobody has a fourth dog', so that gap changes no bill tomorrow.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The advice stands on the facts of the scenario, and the explanation claims no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "Nothing is listed in the evidence, so the check has no boundary to apply.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a method: take the cases that come first, work out each bill by hand, and ask 'where you can get two amounts'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The number of dogs, the nights and the noon pickup are in the setup. The two readings follow from the words '10% off'.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding in the text, so no cause for one is given.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence tells which gap to close, and the second says that the bill of the Ruiz family uses the discount rule.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The choice of the gap that the next case meets also decides what to ask in one hour before a data move.", "suggestedFix": "" }
+  ]
+}

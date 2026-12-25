@@ -1,0 +1,222 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "results": [
+    {
+      "position": 17,
+      "questionKey": "y8OQoUw4BuBD",
+      "explanationKey": "svevLvpg1S4/",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "When something works in one place and fails in another, list what the two places share and what differs, and look for the cause in the difference.",
+        "situation": "A nightly export runs without a fault for the Oslo office and stops halfway for the Madrid office. Both offices use the same version of the program and the same type of server. The only difference is that customer names in Madrid contain accented letters.",
+        "action": "Set aside the program version and the server, because both offices share them. Examine how the export handles accented letters first.",
+        "difference": "The task is to find a fault in the handling of data, and not a wrong entry in a package list. The deciding fact is the content of the records, and not which packages were installed.",
+        "stopsWhere": "It gives no clear advice when the two places differ in many ways at once, or when the fault occurs at random in both places, because no single difference then points to the cause.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 18,
+      "questionKey": "+PTQwKpYgSQH",
+      "explanationKey": "Qr+TMg5gkNEG",
+      "promptVersion": "explanation-brief-2",
+      "status": "revise",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "To discover a rule that a program does not show, compute what each candidate rule gives on a few tiny inputs, and keep the rule that matches all the outputs.",
+        "situation": "A shipping page charges 4 euros for a parcel of 1.0 kg, 8 euros for 1.2 kg and 8 euros for 2.0 kg. Nobody knows if it charges by exact weight, by the nearest kilogram or by each started kilogram.",
+        "action": "Compute the price of the three parcels under each rule. Exact weight gives 4.80 for 1.2 kg and the nearest kilogram gives 4, so only the charge for each started kilogram matches.",
+        "difference": "The task is to find how a price rounds a weight, and not how an average fills a gap. The deciding fact is the jump just above a whole kilogram, and no value is missing.",
+        "stopsWhere": "It gives no answer when the true rule is not among the candidates, or when two rules give the same result on the chosen cases. A different case is then necessary.",
+        "kind": "new-situation"
+      },
+      "failures": [
+        {
+          "check": "starts-with-principle",
+          "reason": "The first sentence gives the general idea. The second, \"Work out both small classes by hand\", is an instruction and not the deciding fact. That fact, the bread class pulled down from 5 and the soup class pulled up from 1, comes only in the third sentence.",
+          "suggestedFix": "Delete \"Work out both small classes by hand.\", so that the sentence about the bread class and the soup class becomes the second sentence."
+        }
+      ]
+    },
+    {
+      "position": 24,
+      "questionKey": "VWczWtIFyq4Q",
+      "explanationKey": "RNXGQOjVq8OY",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "If you change one thing and the symptom does not react, the cause is in something that you did not change.",
+        "situation": "Uploads of large videos fail after exactly 30 seconds. The team made the upload code faster three times, and more data arrives before each failure, but the failure still comes at 30 seconds.",
+        "action": "Stop the work on the upload code. Look for a time limit of 30 seconds in a part that nobody changed, such as the proxy in front of the server.",
+        "difference": "The task is to find a time limit in a network path, and not a size setting for a printer. The deciding fact is a constant duration while the amount of data grows.",
+        "stopsWhere": "It misleads when the changes never took effect, for example when an old version still runs. The symptom then stays the same although the changed part is the cause.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 34,
+      "questionKey": "+1DcNQcUDur/",
+      "explanationKey": "2ySpYdJKDQtE",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "A program with a fallback can hide a missing part. A run without an error is then no proof that the real work occurs, so follow one real case to its final result.",
+        "situation": "A backup job writes to a network drive. When the drive is not connected, the job writes to a temporary folder that is emptied each night, and it reports success. The drive was disconnected last week, and the job reports success each day.",
+        "action": "Do not trust the success report. Look for a recent file on the network drive and restore it, and make the job stop with a message when the drive is absent.",
+        "difference": "The task is to decide if a success report is reliable, and not to predict a sale. The deciding fact is a lost connection to a drive, and not a file that was left out of a delivery.",
+        "stopsWhere": "It does not apply when the fallback does the full work, such as a second server with the same data. A stop with an error then causes harm for no benefit.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 39,
+      "questionKey": "3lI3P8EGGWrD",
+      "explanationKey": "XUJBrg3uTjAi",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "A fresh start drops the good decisions of the old version together with the bad ones, so carry over each old decision that is still valid.",
+        "situation": "A team replaces an old signup form with a new, clean one. The old code had a check, added after a complaint, that blocks a second account with the same email address. The new form has no such check, and duplicate accounts appear.",
+        "action": "Keep the new form and add the lost check to it. Then read the fixes in the history of the old form, and move each one that still applies.",
+        "difference": "The task is a rewrite of code, and not a shorter request to an AI tool. The deciding fact is a fix that exists only in the history of the old code.",
+        "stopsWhere": "It gives no help when the new fault concerns something that the old version never handled, because there is then no old rule to take over.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 47,
+      "questionKey": "QnvHlNFeY8Oy",
+      "explanationKey": "UHVBppvp6jUT",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "Two parts that are each correct can give a different meaning to the same value, so test the connection with known values from start to end.",
+        "situation": "A scale program sends parcel weights to a label program. Each one passed its own tests. A parcel of 2 kg from the scale gets a label that says 2 g, and the postage is too low.",
+        "action": "Do not repair the scale or the label program alone. Compare the unit that one sends with the unit that the other expects, agree on one, and send a few known parcels through both.",
+        "difference": "The task concerns a unit of weight and a wrong price, and not the order of the parts of a date. The deciding fact is a value that is wrong by a factor of 1000.",
+        "stopsWhere": "It does not find the fault when one part is wrong alone, or when the connection loses data because of a network failure. The meaning of the value is then not the problem.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 48,
+      "questionKey": "DiVPAehbhNq7",
+      "explanationKey": "IoRpBM31uCKa",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "Low use does not show low importance. Before a removal, ask the person who acts on the thing, because a count of use cannot show what that person does with it.",
+        "situation": "A finance team has a monthly alert that fired twice in two years. A log tool lists it as noise and proposes to delete it. The on-call accountant is the only person who receives it, and she is at her desk today.",
+        "action": "Do not delete the alert because of its low count. Ask the accountant what she does when it fires, and decide from her answer.",
+        "difference": "The task is the removal of an alert, not the edit of a form. The deciding fact is the response of a person to a rare event, not a detail that a customer types for a schedule.",
+        "stopsWhere": "It gives no advice when nobody knows who acts on the thing, or when that person cannot answer before the deadline. A reversible trial removal or a safe default must then decide.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 56,
+      "questionKey": "5PY1ZDHYSOuG",
+      "explanationKey": "bsBDdbJA5ses",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A tendency across many results supports a choice between the sources of those results. It does not verify one result, and it does not prove a cause.",
+        "situation": "A report on 200 suppliers shows that suppliers with more internal inspections tend to ship fewer bad parts. A supplier with many inspections sent a pallet of brake parts this morning, and nobody at your plant measured a part.",
+        "action": "Use the report to decide which supplier to ask for a quote. Measure parts from this pallet before you accept it.",
+        "difference": "The task is the acceptance of a physical delivery, and the data is about suppliers. The deciding fact is that no part of this pallet was measured, not that a generated file is unopened.",
+        "stopsWhere": "It gives no clear advice when a check of the single result is impossible, for example a forecast for next year. The average is then the best available guide for the single case.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 61,
+      "questionKey": "pBf7Tdghz/WQ",
+      "explanationKey": "XoXFJ89/N6Pp",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A repair of an output leaves its source instruction unchanged, so a later output from that source has the old error again. Correct the source too.",
+        "situation": "A technician fixes a wrong time zone by hand on one running server. The setup script that created the server still has the old time zone. Next week the team creates three more servers with that script.",
+        "action": "Correct the time zone in the setup script before the three servers are created, and keep the fix on the running server.",
+        "difference": "The task is the creation of servers, and no AI and no business rule take part. The deciding fact is that a script, not a written request, creates the next machines.",
+        "stopsWhere": "It gives no useful advice when the source is never used again, for example a script for one migration that is complete. A correction of that source then has little value.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 73,
+      "questionKey": "O9bKZSKiLJ8o",
+      "explanationKey": "99FsoUM+fNCg",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A process can succeed on the wrong input, and its success message does not show that. Look at the content of the output for something recent that you know.",
+        "situation": "A sales dashboard shows \"Refresh complete\" each morning with a green mark. A manager closed a large sale yesterday, and the total did not change. The dashboard has a setting that names the database to read.",
+        "action": "Do not trust the green mark. Search the dashboard for yesterday's sale, and when it is absent, examine which database the setting names.",
+        "difference": "The task is to judge a live report, not to find the fault of a backup. The deciding fact is one known sale that is absent, not a file size and a date on a copy.",
+        "stopsWhere": "It does not help when the source is correct and the fault is in a later calculation. The recent record is then present, and the result is still wrong.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 81,
+      "questionKey": "v0b59+ZgWTgM",
+      "explanationKey": "pLLUcL8KcA7Y",
+      "promptVersion": "explanation-brief-2",
+      "status": "blocked",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "When a gap in service costs more than a time with two services, keep the old one until the new one does the real work.",
+        "situation": "A clinic changes its phone provider. Two contracts for one month cost $200 in total. A day without calls loses about 30 appointments, and the new provider did not yet connect one call to the clinic's number.",
+        "action": "Keep the old contract until patients reach the clinic through the new provider, and then cancel it.",
+        "difference": "The task is the transfer of a phone number, with no code and no export. The deciding fact is that no call came through the new provider, together with the loss of appointments.",
+        "stopsWhere": "It gives the opposite advice when the overlap costs more than the gap, for example an expensive data center contract for a tool that nobody uses at the weekend.",
+        "kind": "new-situation"
+      },
+      "failures": [
+        {
+          "check": "adds-no-premise",
+          "reason": "\"So a whole month of overlap costs less than one day without bookings\" needs the full monthly price. The setup gives only the raise of $40. A month of overlap costs the old price plus $40, and the old price is not displayed. \"Saves $40\" has the same gap, because a closed account saves the full price.",
+          "suggestedFix": "Give the full price in the setup, for example \"raises its price by $40, to $90 a month\", and compare that full price with $300 in the explanation."
+        }
+      ]
+    },
+    {
+      "position": 99,
+      "questionKey": "JKxL2JTqlPIS",
+      "explanationKey": "occs6GCgsoKa",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Find the condition that makes real use different from the earlier test, and copy that condition in the next test. More tests in the old condition add little.",
+        "situation": "An upload page works each time on the fast office network. Field engineers have the same laptops and send the same files, but they work on a weak mobile connection in a tunnel. There is time for one more test.",
+        "action": "Send one of the same files through a weak or limited connection. Do not repeat the upload in the office with more people.",
+        "difference": "The task is to test if an upload completes, not if a person can read a screen. The deciding condition is the quality of the network, not the light.",
+        "stopsWhere": "It gives no clear advice when many conditions differ at the same time, or when nobody knows how real use differs. An observation of real users at their work must then come first.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

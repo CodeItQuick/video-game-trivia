@@ -1,0 +1,696 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 1,
+      "questionKey": "OIvkKIgdpgWu",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to explain one missing booking from the records that are present and absent. The reviewer names the rejected save and the rival causes, which is the written diagnosis in more detail. The question asks what 'most likely happened', and the answers are causes, so diagnosis fits. The player reasons from the taken hour and from the bookings of Lena and Ida.",
+      "flags": []
+    },
+    {
+      "position": 2,
+      "questionKey": "OJFxg/zuIHqj",
+      "sameConcept": true,
+      "reason": "Both objectives are about a check that exposes a lost update when two open pages hold an old count. The reviewer states it more widely, as a check that copies the real overlap of use. The answers are actions under a ten-minute limit, so practical application fits. The setup gives the result of the 2026 test, and the player needs the mechanism of an old page to separate the two checks that sell on both phones.",
+      "flags": []
+    },
+    {
+      "position": 3,
+      "questionKey": "PfruopkX1vOn",
+      "sameConcept": true,
+      "reason": "The written objective separates a failed save from a page that does not read the stored data. The reviewer puts the fault in the read path and not in the save, which is the same distinction. The text tests it with a label from the database and a reload after the label. Only the assessment type does not fit.",
+      "flags": [
+        {
+          "kind": "different-type",
+          "explanation": "The player goes from symptoms, the new address on the label and the old address after 'both reloads', back to the fault that explains them. The four answers are rival accounts of what went wrong, such as 'The app stored it late' and 'the page reads it from another place'. No answer states what an idea covers or where it stops, so this is a diagnosis and not conceptual understanding.",
+          "suggestedFix": "Change the assessment type to `diagnosis`, and start the objective with 'Diagnose'. The question text can stay."
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "questionKey": "vnrSY2boptkh",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to choose test results that show the conditions of a fault. The reviewer adds that each result changes one condition, which is the written required knowledge. The player selects two results for a message with limited space, so practical application fits. The choice needs a comparison of each result with the failed test, and not a term or a study.",
+      "flags": []
+    },
+    {
+      "position": 5,
+      "questionKey": "dl5q5JZdP2nN",
+      "sameConcept": true,
+      "reason": "The written 'known case that separates two versions' is the reviewer's input where the versions differ and a trusted value exists. The answers are four tests to run, so practical application fits. The player combines the 10 kg limit with the orders in the paper table, and each wrong test lacks either a difference or a trusted amount. The text needs no study result.",
+      "flags": []
+    },
+    {
+      "position": 6,
+      "questionKey": "CmOrRJxWuk2n",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the part of the app that a new separation rule does not reach. The reviewer calls it a data path outside the user interface, which is the nightly job. The question asks which event 'can still show' the data of the other company, so it tests where the rule stops, and conceptual understanding fits. The setup says where the comparison is, but the player must conclude that the job does not pass through a page.",
+      "flags": []
+    },
+    {
+      "position": 7,
+      "questionKey": "vrr28F8DP81a",
+      "sameConcept": true,
+      "reason": "The written objective is the choice of the missing fact that changes the next cases. The reviewer describes the same choice as the ambiguity that affects the next real cases. The player picks one question for the owner under a limit of one answer, so practical application fits. The wrong answers fall away on the facts of the two families, which is sound elimination, and the player must see that '10% off' has no stated base.",
+      "flags": []
+    },
+    {
+      "position": 8,
+      "questionKey": "+IKVjUT06YSZ",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to use the point where the fault starts for each group to find the cause of the wrong day. The reviewer adds the detail that the hour is converted and the date is not, which is a narrower statement of the same concept. The answers are causes, so diagnosis fits. The player needs only the clock differences and midnight, which the written knowledge lists.",
+      "flags": []
+    },
+    {
+      "position": 9,
+      "questionKey": "PSZFifG2CceN",
+      "sameConcept": true,
+      "reason": "The author writes about a fact that the request leaves out, and the reviewer writes about a case that the request leaves open. Both ask the player to trace two different results to that gap and not to a calculation fault. The question asks what explains the averages, so diagnosis fits. The player divides 24 points by three and by four, which needs only the listed knowledge of an average.",
+      "flags": []
+    },
+    {
+      "position": 10,
+      "questionKey": "PneuTIdJONWv",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the one difference that agrees with every failed and successful upload. The reviewer also names the two control tests, which are the means to that end. Each answer names what the error follows, so diagnosis fits, although the question speaks of a conclusion. The player eliminates the size and the customers from the stated uploads, and that is sound reasoning.",
+      "flags": []
+    },
+    {
+      "position": 11,
+      "questionKey": "8tGjLLFHHlnW",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to separate outputs that a double meaning changes from outputs that it does not change. The reviewer names the business day, and the author states the general form. The player shows where the ambiguity matters and where it stops, so conceptual understanding fits. The setup gives both meanings and the opening hours, and the player must apply them to each list.",
+      "flags": []
+    },
+    {
+      "position": 12,
+      "questionKey": "YQSO+PO7kWZz",
+      "sameConcept": true,
+      "reason": "The author asks for the question that brings out a rule that one person knows. The reviewer asks for the same act and calls the rule a tacit requirement, with past corrections as the way to reach it. The player chooses one message under the limit of one reply, so practical application fits. The choice needs the insight that a reason behind a real change gives a reusable rule, which the written knowledge covers.",
+      "flags": []
+    },
+    {
+      "position": 13,
+      "questionKey": "ayQaoNskA4rf",
+      "sameConcept": true,
+      "reason": "The author asks the player to interpret a fault that stays after a translation. The reviewer asks the player to separate an effect of the language from an absent requirement, which is the interpretation that the author wants. The player says what the test and the two pages support, so evidence interpretation fits. The setup states the direction of the 2024 result, so no knowledge of the study is necessary.",
+      "flags": []
+    },
+    {
+      "position": 14,
+      "questionKey": "E6OKO8YdEZCP",
+      "sameConcept": true,
+      "reason": "Both objectives ask what to build next when an early step has a known fault that later steps receive. The reviewer names the correction step itself, and the author names the choice and the short time, so one statement is narrower than the other. The answers are actions under a deadline, so practical application fits. The player combines the failed prompts, the cards beside the dyer and the purchase tomorrow, and no term or study result decides the answer.",
+      "flags": []
+    },
+    {
+      "position": 15,
+      "questionKey": "BofIsq8EYmyf",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to separate what a frequent habit of agents supports from a certain claim about one untested dashboard. The question asks which conclusion \"goes further than these facts\", so it tests this directly. The answers are conclusions from shown evidence, which fits evidence-interpretation. The setup gives the test result, so no study knowledge is necessary, and one supported answer is also a firm statement, so tone alone does not show the key.",
+      "flags": []
+    },
+    {
+      "position": 16,
+      "questionKey": "HrMAn2G0ItLT",
+      "sameConcept": true,
+      "reason": "The author wants the check that makes a hidden failure happen again, and the reviewer names a deliberate repeat of the failure that must trigger the error. That is one concept and one task. The four answers are actions, so practical-application fits. The player needs to know that a wrong password causes a refusal, which the author lists as expected knowledge, and each wrong check is a plausible test of something else.",
+      "flags": []
+    },
+    {
+      "position": 17,
+      "questionKey": "CALfXGzb7oSu",
+      "sameConcept": true,
+      "reason": "Both statements ask the player to compare two installs and to find the package fault from their one difference. The reviewer names the wrong dependency group, which is a narrower form of the same objective. The answers are causes of a symptom, so diagnosis fits. The setup explains the two groups but does not say which one holds chart-kit, so the player must reason from the results of Ana and Ben.",
+      "flags": []
+    },
+    {
+      "position": 18,
+      "questionKey": "re17mZrTu96y",
+      "sameConcept": true,
+      "reason": "The author and the reviewer both describe a hand calculation on small cases that shows how a report handles a missing value. The question asks exactly for that treatment. It goes from the shown results 4.3 and 1.7 back to the hidden rule, so diagnosis fits. Each answer is a real way to treat an empty value, and only the calculation separates them.",
+      "flags": []
+    },
+    {
+      "position": 19,
+      "questionKey": "dCJOTo7PoeMb",
+      "sameConcept": true,
+      "reason": "The two inputs that prove where a rule starts are the test values on the two sides of its limit, so the objectives agree. The player chooses two orders under a limit of two more tries, which is practical-application. The setup gives the rule \"Ten or more\" but not the test method, and the pair of nine and eleven is a credible wrong choice that needs thought to reject.",
+      "flags": []
+    },
+    {
+      "position": 20,
+      "questionKey": "puc9gaCy+5Ew",
+      "sameConcept": true,
+      "reason": "Both objectives separate the opinion of a tester from an independent known answer. The reviewer puts the weight on the comparison with the log, and the author puts it on the reading of the verdicts, but the key contains both steps. The question asks which conclusion \"fits the three verdicts\", so evidence-interpretation fits, although each answer also names a next action. The player reasons from the equal 182 hours, the memory and the paper log, and needs no study result.",
+      "flags": []
+    },
+    {
+      "position": 21,
+      "questionKey": "wj26Wt094bWT",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to separate a check from an independent source from a check that repeats the request. The text tests this: three amounts start from the remembered request, and one starts from the contract. The player shows where agreement stops being evidence, so conceptual-understanding fits.",
+      "flags": []
+    },
+    {
+      "position": 22,
+      "questionKey": "1MEDJif8vpO/",
+      "sameConcept": true,
+      "reason": "The written objective and the blind objective both name the input and the intended result as the missing facts of a report. The player selects a question to put above the message box under the stated limits of what the assistant sees, so practical-application fits. The setup says what is visible, and the player must still work out what is missing.",
+      "flags": []
+    },
+    {
+      "position": 23,
+      "questionKey": "Y8fkEZyR0zrY",
+      "sameConcept": true,
+      "reason": "Both statements ask the player to tell an observed contrast from a location or a reason. The written one also names the design of the page, which is the wrong answer about the number of parcels, so it is only a little wider. The answers say what the new sentences do and do not give, and that is conceptual-understanding.",
+      "flags": []
+    },
+    {
+      "position": 24,
+      "questionKey": "Bs413ExpEmwz",
+      "sameConcept": true,
+      "reason": "Both objectives use the thing that stayed constant through failed repairs to find a cause outside the changed part. The answers are four causes, and the player goes from the fixed stop at 50 mm back to one of them, so diagnosis fits. The setup gives the symptom and does not state the cause.",
+      "flags": []
+    },
+    {
+      "position": 25,
+      "questionKey": "27a1exCoVwra",
+      "sameConcept": true,
+      "reason": "Both objectives ask what a 50-hour run with growing memory proves about a full week. The setup shows the result and its limiting detail, and the player says what it supports, so evidence-interpretation fits. The run data is in the text, so no knowledge of a study is necessary, and each answer has a reason that the player must weigh against that data.",
+      "flags": []
+    },
+    {
+      "position": 26,
+      "questionKey": "mQUk6cYtO3I7",
+      "sameConcept": true,
+      "reason": "The reviewer names a lost update between two clients, and the written objective describes the same fault without the term. The player goes from the three extra bottles, the second till and the complete sales list back to a cause, so diagnosis fits. The question does not need the technical term, and the player must combine the steps of a sale with overlapping tills.",
+      "flags": []
+    },
+    {
+      "position": 27,
+      "questionKey": "5ZBcbHsEPa3z",
+      "sameConcept": true,
+      "reason": "The blind objective is the wider form: put the largest unknown of the plan first. The written objective names that unknown in this case, the outside system behind the invented data. In both, the player chooses the same work for the same reason. The answers are four actions under a launch date, so practical-application fits.",
+      "flags": []
+    },
+    {
+      "position": 28,
+      "questionKey": "joQKriTtQ6om",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to choose a design in which the transfer does not grow with the stored log. The reviewer names the method, a filter before the transfer, and the author names the goal, a fast page after years. The answers are actions under limits, so practical-application fits. The player compares each change with the ten years, the entry of an hour ago and the inspector, which is sound reasoning.",
+      "flags": []
+    },
+    {
+      "position": 29,
+      "questionKey": "n6+EzQmFkCw7",
+      "sameConcept": true,
+      "reason": "Both objectives use the results between the steps to find the faulty step. The text tests this: the correct total clears the first step, and nine rows for eight villages point to the second. The answers are causes of a low average, so diagnosis fits. The necessary division is simple, and the setup gives each number.",
+      "flags": []
+    },
+    {
+      "position": 30,
+      "questionKey": "EtDypnoITCSA",
+      "sameConcept": true,
+      "reason": "The author and the reviewer both describe a test whose expected value comes from a faulty earlier part, and both ask for its result. The player must see that the hand total starts from the price of the tool, and then calculate $33 on both sides. The answers are results of a described procedure, so prediction fits. The setup states the extra hour but not the outcome of the test.",
+      "flags": []
+    },
+    {
+      "position": 31,
+      "questionKey": "iSmvIwfOEn7W",
+      "sameConcept": true,
+      "reason": "Both objectives separate a chain of dependent calculations from size or repetition. The reviewer adds the use of the limited checking time, which is a wider statement of the same idea. The question has the form of a choice, but the player decides it by where the idea of a chain applies, so conceptual-understanding fits as well as practical-application. The setup gives the test result and defines a chain, so no knowledge of the study is necessary.",
+      "flags": []
+    },
+    {
+      "position": 32,
+      "questionKey": "fKcmN7jV5tjn",
+      "sameConcept": true,
+      "reason": "Both objectives ask for a check of the real deliverable in the environment of the receiver. The wrong answers each lose one of the two conditions, the upload file or the empty machine, so the text tests the written objective. The player chooses one action in one hour, so practical-application fits. The knowledge that a course kit can supply a missing part is in the list of the author.",
+      "flags": []
+    },
+    {
+      "position": 33,
+      "questionKey": "fTrY1Kd09APS",
+      "sameConcept": true,
+      "reason": "Both objectives diagnose a start that comes too early, which a service that always ran on the old computer hid. The player goes from the failed start, the later ready message and the good second start back to the missing wait. The answers are causes, so diagnosis fits. The setup gives the order of events but does not name the fault, and the second start excludes the other causes on substance.",
+      "flags": []
+    },
+    {
+      "position": 34,
+      "questionKey": "WLhAudS2KPp+",
+      "sameConcept": true,
+      "reason": "Both objectives follow a missing setting through an app that continues without it, up to the effect on a sale. The setup states what the test mode does, but the player must still connect the absent settings file with the absent key and then with that mode. This is reasoning from stated facts and not a giveaway. The answers are results of the first sale, so prediction fits.",
+      "flags": []
+    },
+    {
+      "position": 35,
+      "questionKey": "R2VYAVz+S3Mu",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to limit the conclusion from a passed check to the conditions that it tests. The reviewer states it for any check, and the author states it for a label check. The text asks what the second pass proves, so it tests this limit. The answers are possible conclusions about what the check covers, which fits conceptual-understanding.",
+      "flags": []
+    },
+    {
+      "position": 37,
+      "questionKey": "cTFLkMBwMLj7",
+      "sameConcept": true,
+      "reason": "The author wants the untested path with the most expensive fault, and the reviewer ranks untested cases by the damage of a failure. This is one concept and one task. The setup sets a frequent fault that takes a minute to repair against the end of the insurance, so the player must weigh cost. The player chooses an action under a limit of one test, which fits practical-application.",
+      "flags": []
+    },
+    {
+      "position": 38,
+      "questionKey": "wEAdeWElEr54",
+      "sameConcept": true,
+      "reason": "Both statements explain a missed fault by a part of the program that the test did not reach. The player compares the ten turns of Monday with the complete games of Friday and goes back from the symptom to a cause, which fits diagnosis. The four complete games and the equal number of players rule out two wrong causes on substance, so the answer needs reasoning from the facts.",
+      "flags": []
+    },
+    {
+      "position": 39,
+      "questionKey": "DKP0XDaxGgWD",
+      "sameConcept": true,
+      "reason": "The author names a new fault that comes from a rule in the old request, and the reviewer names the loss of requirements that lived only in old corrections. The concept is the same. The player must connect line 9 with the content of the six new lines and find the cause of the shared kennel, which fits diagnosis. The count of 15 kennels for 12 dogs lets the player reject the lack of space by a calculation.",
+      "flags": []
+    },
+    {
+      "position": 40,
+      "questionKey": "5O2y31DLaTJk",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the result of a change to something that two parts share. The reviewer adds that a limit on one folder does not protect the search, which is a narrower statement of the same idea. The setup gives the start state, the change and the opposite needs, and the player works out the result, which fits prediction.",
+      "flags": []
+    },
+    {
+      "position": 41,
+      "questionKey": "JZRyTmSr6mxM",
+      "sameConcept": true,
+      "reason": "Both objectives separate a request that adds a fact from a request that only gives old facts in new words. The player must find the property that holds for the fourth request and not for the third. The other three properties hold for both, so elimination is on substance. The question asks for a difference between two cases, which fits conceptual-understanding.",
+      "flags": []
+    },
+    {
+      "position": 42,
+      "questionKey": "yIqMg+GrWc0v",
+      "sameConcept": true,
+      "reason": "The author asks for a smaller goal that meets the deadline without the broken part, and the reviewer asks for a small manual step around a broken feature that meets the real need. These are the same concept and the same choice. The player selects a plan under a deadline, a privacy limit and a failed export, which fits practical-application. The wrong plans fail on these stated limits and not on their style.",
+      "flags": []
+    },
+    {
+      "position": 43,
+      "questionKey": "v1w4/HqaMdmZ",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to separate thin evidence from proof of faults, and to weigh it with the harm. The text tests this, because two wrong answers read the small amount of evidence as a higher fault rate or as faults found. The stem \"do these facts support\" also fits evidence-interpretation, but the player shows where the idea of missing evidence stops, so the written type fits too. The key stays close to the last sentences of the setup, but a player who holds the misconception still picks a wrong answer.",
+      "flags": []
+    },
+    {
+      "position": 45,
+      "questionKey": "nF9eSkFWM3/K",
+      "sameConcept": true,
+      "reason": "The written objective asks why wrong output stayed hidden behind passing tests. The reviewer names the reason behind it: a pass shows agreement with an expected value that can be wrong. This is one concept, stated once as a diagnosis and once as the idea. The answers are causes, so diagnosis fits. The player combines the comparison, the passes and the 17 wrong expected results, and the setup does not state the cause.",
+      "flags": []
+    },
+    {
+      "position": 47,
+      "questionKey": "pQhkepNgGyVD",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the diagnosis of a fault between two parts that passed their own checks. The reviewer names the data format, which is a narrower statement of the same concept. The answers are causes, and the swapped dates with the missing 20 March separate them, so diagnosis fits. The player needs only the two common orders of day and month, which the author lists as required knowledge.",
+      "flags": []
+    },
+    {
+      "position": 48,
+      "questionKey": "C0xIeeopqAOT",
+      "sameConcept": true,
+      "reason": "The written objective is to choose who decides on a cut from what each side knows. The reviewer states the same act: keep the unknown field open and ask the person who knows its purpose. The answers are actions under the limits of tonight, so practical-application fits. The player must connect the ferry with the meeting time and see that the tool read only forms. No answer wins by its style.",
+      "flags": []
+    },
+    {
+      "position": 50,
+      "questionKey": "BTKMBSw9jmWn",
+      "sameConcept": true,
+      "reason": "Both objectives are about two correct facts that conflict and that nobody compared. The answers are causes of a visible failure, so diagnosis fits. The player finds both facts in the request, which rules out a missing fact, and sees that the app follows them, which rules out a skipped sentence. This is sound reasoning from the setup, and the setup does not say that a comparison was missing.",
+      "flags": []
+    },
+    {
+      "position": 51,
+      "questionKey": "31/v18DLm7RP",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to separate what a build shows from what the use of the app shows. The question asks for the limit of a practice that a teammate trusts too much, so conceptual-understanding fits. The player needs to know that a build does not run the app, which is the required knowledge of the author. The setup gives the 2026 result in words, so no study result is needed from memory.",
+      "flags": []
+    },
+    {
+      "position": 52,
+      "questionKey": "PMrzE3UQHTBv",
+      "sameConcept": true,
+      "reason": "The written objective is an estimate of how many additions fit when many first tries fail. The reviewer describes the same step: turn a success rate and a repair cost into a plan. The setup gives the measured rate, and the answers are four amounts on one scale, so research-calibration fits. The player needs a short calculation with displayed numbers, and no answer repeats the 30 percent.",
+      "flags": []
+    },
+    {
+      "position": 53,
+      "questionKey": "8b+7Vn8LYm00",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to find the change that broke old data from the pattern of the missing records. The text tests this: three changes shipped together, and only the date format fits a cut after day 12 in three separate months. The answers are causes of a symptom, so diagnosis fits. The player needs the 12 months of a year and reasoning from the dates, which the author expects.",
+      "flags": []
+    },
+    {
+      "position": 55,
+      "questionKey": "LiUIF1tPy/He",
+      "sameConcept": true,
+      "reason": "The author wants a diagnosis of a fault that many tests on one kind of device cannot show. The reviewer names the condition that differs between good and bad cases and a fault that depends on it, which is the same task in wider words. The question asks for a fault that fits \"the phone bookings and also the eight clean tests\", so the text tests it. The answers are causes, and the turned phone separates them by reasoning.",
+      "flags": []
+    },
+    {
+      "position": 56,
+      "questionKey": "AP9aWBVbNakn",
+      "sameConcept": true,
+      "reason": "Both statements ask which decision a link between self-testing and working apps can support, and both limit it to a choice of model instead of a verdict on one file. The setup shows the result and its unit, 16 models, so the player needs no knowledge of the study. The player says what the data supports and no more, which is evidence interpretation. The key shares words with the setup, but so does the answer about a file whose tests all pass, so a match of words does not decide it.",
+      "flags": []
+    },
+    {
+      "position": 57,
+      "questionKey": "rXZTKmoCuppT",
+      "sameConcept": true,
+      "reason": "The author asks for the checking time for each real bug, and the reviewer asks to turn a false report rate into the cost of one true finding. That is one calculation with one purpose. The setup supplies the 85 percent and the 15 minutes, so the answer needs no memory of the study. The player turns the size of a measured result into an amount for a plan, which is research calibration, and each wrong amount comes from a plausible wrong input.",
+      "flags": []
+    },
+    {
+      "position": 58,
+      "questionKey": "FtNs5gBiKtOi",
+      "sameConcept": true,
+      "reason": "Both objectives separate the faults that tests catch from the fault that tests and code share through one wrong idea. The text tests this with a wrong Monday payment that a test catches and a wrong Sunday payment that the tests accept. The question asks where the protection of such tests stops, so conceptual understanding fits. The words \"wrong payment\" exclude the correct double pay on Sunday, and that step is part of the concept and not a hard sentence.",
+      "flags": []
+    },
+    {
+      "position": 59,
+      "questionKey": "cZ9edxDj4STG",
+      "sameConcept": true,
+      "reason": "The author asks for a choice between a repair by hand and a request, based on what each one changes in tested code. The reviewer asks for the edit with the smallest effect and a retest that matches it, which is the same concept with the retest stated. The answers are actions, and the ten minutes, the hour of tests and the full rewrite are the limits, so practical application fits. The player combines these facts, and the setup does not state the action.",
+      "flags": []
+    },
+    {
+      "position": 60,
+      "questionKey": "1VkSzDiA+JxE",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to assign each wrong result to an incomplete request or to code that breaks a clear instruction. The text tests this, because the first four names follow \"by name\" and bruno breaks the rule on small and capital letters. The answers are sources of a fault, so diagnosis fits.",
+      "flags": []
+    },
+    {
+      "position": 61,
+      "questionKey": "EKaWADZCPVDe",
+      "sameConcept": true,
+      "reason": "The written objective separates what a code correction changes from what stays in the request. The reviewer names the same gap as a stale source request behind repaired code. The answers state what a correction, a request or a test does and does not cover, so conceptual understanding fits.",
+      "flags": []
+    },
+    {
+      "position": 62,
+      "questionKey": "fbSGpjDxLCJf",
+      "sameConcept": true,
+      "reason": "Both statements ask which effects of a bad release stay after a return to the old version. The player works forward from the switch at noon on Wednesday, with the daily trip at six, to the bills that stay wrong. That is a prediction from stated conditions.",
+      "flags": []
+    },
+    {
+      "position": 63,
+      "questionKey": "NqdoAsl2xafG",
+      "sameConcept": true,
+      "reason": "The written objective is a wider statement of what the reviewer inferred: the change of a new maintainer does not reach the users, because it went to a second copy. The player goes from the old time on new phones back to a cause, and each wrong cause conflicts with a symptom, so diagnosis fits.",
+      "flags": []
+    },
+    {
+      "position": 64,
+      "questionKey": "DAUGrqBr1M9I",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the amount of help that follows from a completion rate, applied only to the sites that change. The setup supplies the 33 percent, and the player turns it into a number of helpers on one scale, so research calibration fits and no memory of the study is necessary.",
+      "flags": []
+    },
+    {
+      "position": 65,
+      "questionKey": "UmzCMMZSKZKb",
+      "sameConcept": true,
+      "reason": "The written objective separates a check against a goal from a change of the goal. The reviewer separates events that the criteria settle from an event that shows that the criteria are wrong, which is the same distinction. The four events test where a written list stops, so conceptual understanding fits.",
+      "flags": []
+    },
+    {
+      "position": 66,
+      "questionKey": "l5mQv6oX5j9R",
+      "sameConcept": true,
+      "reason": "Both objectives ask if a record from some users represents the people who will use the tool. The player must see that the owners are non-developers and that no chat comes from that group.",
+      "flags": [
+        {
+          "kind": "different-type",
+          "explanation": "The setup gives no size of an effect. It says only that the three groups \"came to such tools for different reasons\". The player does not turn a measured size into an amount, but says what ten chats from other groups support, and the answers are conclusions with a \"because\". A sample that differs from the target users is a case of evidence interpretation.",
+          "suggestedFix": "Change the assessment type to evidence-interpretation, and change the verb of the objective from \"Estimate\" to \"Interpret\"."
+        }
+      ]
+    },
+    {
+      "position": 67,
+      "questionKey": "mvHeWTKlmBT3",
+      "sameConcept": true,
+      "reason": "Both objectives give the short time of an expert to the faults that only this expert can see. The question asks for exactly that, with \"mistakes that the developer cannot notice\". The player chooses an action in a 20-minute limit, so practical-application fits.",
+      "flags": []
+    },
+    {
+      "position": 68,
+      "questionKey": "/jJ2nSKOS6wG",
+      "sameConcept": true,
+      "reason": "The written objective separates what builder skill predicts from what a test shows. The reviewer names the same limit: a group tendency guides priority and does not verify one app. The question asks what the grades alone can support, so conceptual-understanding fits, although evidence-interpretation is near. The setup gives the direction of the study result, so no hidden result is necessary.",
+      "flags": []
+    },
+    {
+      "position": 69,
+      "questionKey": "BBOrvC1sB6ub",
+      "sameConcept": true,
+      "reason": "Both statements ask for small releases that are usable without the next one. The player must combine the one-day loan, the week between versions and the wish for few causes to choose a plan. This is a choice of action under limits, as practical-application requires.",
+      "flags": []
+    },
+    {
+      "position": 70,
+      "questionKey": "PBUjjaWznFaB",
+      "sameConcept": true,
+      "reason": "Both objectives separate a fault of old code from an effect that the new version left in shared data. The reviewer adds the method, old code on old data, which is the same concept in a more specific form.",
+      "flags": [
+        {
+          "kind": "different-type",
+          "explanation": "The question asks \"Which test shows if the import or an older fault in the list page doubles the singers?\", and each answer is a test to run, such as \"Version 7, with the import switched off\". The player chooses an action in one case and does not state what an idea covers.",
+          "suggestedFix": "Change the assessment type to practical-application, and start the objective with \"Choose the test that separates\"."
+        }
+      ]
+    },
+    {
+      "position": 71,
+      "questionKey": "ciRh9HXxz7C3",
+      "sameConcept": true,
+      "reason": "The author wants a trial with the same kind of input as the real work, and the reviewer wants a trial that reproduces the condition where the work differs from the benchmark. In this text, that condition is the input: one page of wishes against a precise standard. The player chooses a trial for one afternoon, which is practical-application, and the setup supplies the benchmark result.",
+      "flags": []
+    },
+    {
+      "position": 72,
+      "questionKey": "xEydD9nziyD5",
+      "sameConcept": true,
+      "reason": "Both objectives plan a short, fair trial of tools when a general ranking is weak evidence for the framework. The player divides six hours between three tools, so practical-application fits. The setup states that general leaders did not consistently lead on special frameworks, so the player needs no knowledge of the study.",
+      "flags": []
+    },
+    {
+      "position": 73,
+      "questionKey": "Yut/cQpJS1qj",
+      "sameConcept": true,
+      "reason": "Both objectives find a backup fault from the content of the copy while the log reports success. The four answers are causes, and the full size, the date of last night and the March data each remove a wrong one. This is a diagnosis by elimination on substance, not a giveaway.",
+      "flags": []
+    },
+    {
+      "position": 74,
+      "questionKey": "394BvG6fklxq",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to spend the limited time of an expert on independent results that test the page. The reviewer adds the coverage of each rule, and the written knowledge \"an order tests only the rules that it uses\" has it too. The answers are four things to give the expert under a time limit, so practical-application fits.",
+      "flags": []
+    },
+    {
+      "position": 75,
+      "questionKey": "xta7JE5ZeGuZ",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to locate the faulty step although its count agrees with the paper. The text tests this, because the 300 orders after step 1 look right and only the total differs. The answers are causes that the numbers separate, so diagnosis fits. The player eliminates the other steps on substance.",
+      "flags": []
+    },
+    {
+      "position": 76,
+      "questionKey": "GxFr0smFIhQ8",
+      "sameConcept": true,
+      "reason": "The written objective is the narrow case of the inferred one. The player must find the record that rules out large repairs, and the reviewer states this as evidence against a proposed cause. The reviewer also used the size of the repair as the reason. The player judges what each record supports, so evidence-interpretation fits, and no unseen study result is necessary.",
+      "flags": []
+    },
+    {
+      "position": 77,
+      "questionKey": "T+c5Ir5Ccx2A",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the amount of repair time that clearer explanations can save. The reviewer states it more exactly, as an upper limit from the one program that became faster. The setup gives the study result, and the answers are four amounts on one scale, so research-calibration fits and the player needs no memory of the study.",
+      "flags": []
+    },
+    {
+      "position": 78,
+      "questionKey": "2SPX/yYaqUQn",
+      "sameConcept": true,
+      "reason": "Both objectives name a decision that stayed in one session and did not reach the next one, and both ask the player to find this from the pattern. The four answers are causes, and the setup has a symptom against each wrong one, so diagnosis fits. The necessary knowledge, that a new session does not see an old chat, is in the written list.",
+      "flags": []
+    },
+    {
+      "position": 79,
+      "questionKey": "BXASCxtJcK5x",
+      "sameConcept": true,
+      "reason": "Both objectives separate the faults that a writer finds in the own notes from the gap that the writer fills from memory. The text tests this, because three lines stop the writer too and one line stops only a colleague. The player shows where a test by the author stops, so conceptual-understanding fits.",
+      "flags": []
+    },
+    {
+      "position": 80,
+      "questionKey": "7L170ijCM9Za",
+      "sameConcept": true,
+      "reason": "Both objectives separate a measurement of the app from a measurement of its builder. The player must say what the equal results of Monday do and do not cover, so evidence-interpretation fits, although the question starts with \"Why\". The setup gives the results of both days, so the player reasons from shown data and not from a remembered study.",
+      "flags": []
+    },
+    {
+      "position": 81,
+      "questionKey": "9LUVGvfArxen",
+      "sameConcept": true,
+      "reason": "Both objectives weigh the fee of the platform against the cost of days without the app, and use the result to time the exit. The text tests this with $40 a month, about $300 a day and a week of work. The answers are moments to act, so practical-application fits. The player must compare the costs and see that an export does not run, which the objective asks for.",
+      "flags": []
+    },
+    {
+      "position": 82,
+      "questionKey": "PMV1WoSslc3W",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the cause that keeps a keyboard user from a control that works with a mouse. The reviewer names the cause more narrowly, as a control outside the focus order. The answers are causes and the letters in the email field are the symptom, so diagnosis fits. The setup explains the Tab key, so no term decides the answer, and each wrong cause needs its own argument.",
+      "flags": []
+    },
+    {
+      "position": 83,
+      "questionKey": "mJ83SUrC3Cpl",
+      "sameConcept": true,
+      "reason": "The author and the reviewer both want the player to choose a first project whose result the builder can check. The question asks which page to advise, so it is a choice of action under the limits of Tomas, and practical-application fits. The player must connect each page to what he knows: the language, the tax rules, the hidden access to a list and the calculation on paper. That is reasoning from stated facts and not a giveaway.",
+      "flags": []
+    },
+    {
+      "position": 84,
+      "questionKey": "Lkz7UX9SSkHx",
+      "sameConcept": true,
+      "reason": "The written objective is the wider statement: a fault that comes from the use of the software and that knowledge of the subject does not show. The reviewer names the instance in the text, a fault that needs two users at one time and that a test by one person misses. The player goes from the wrong size at noon back to a cause, so diagnosis fits. The correct sizes at three separate the causes with no special term.",
+      "flags": []
+    },
+    {
+      "position": 85,
+      "questionKey": "VbmRP3V9MMKQ",
+      "sameConcept": true,
+      "reason": "Both objectives find the mistake that a review misses because the reviewer lacks the fact that shows it. The question asks which mistake will pass under stated conditions, so the answer is a result and prediction fits. The player must compare each mistake with what she knows: the sales by heart, the lines of the rule and the contract that she did not see. The unread chart code gives the wrong answers a real attraction.",
+      "flags": []
+    },
+    {
+      "position": 86,
+      "questionKey": "hu3aX47EzmZM",
+      "sameConcept": true,
+      "reason": "Both objectives explain why a trial with the values of the picture cannot show that the filters work. The reviewer adds the name of the fault, example data that is fixed in the page. The answers are causes for a passed trial and wrong rooms, so diagnosis fits. The player must combine the guests who changed the beds with those who changed the date to remove the other causes, and the text does not state the key.",
+      "flags": []
+    },
+    {
+      "position": 87,
+      "questionKey": "qJmvtdAKHxEy",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to see that unequal help, here the rounds of corrections, can explain the gap between two tools. The reviewer adds the result that removes the difference, which is the same concept in a more active form.",
+      "flags": [
+        {
+          "kind": "different-type",
+          "explanation": "The setup shows two results, \"nine of ten checks\" after three rounds and \"six of the same checks\" for a first answer. The question asks \"Which extra result makes the comparison of the two versions fair?\" The player reads shown data and picks the comparison that separates two mixed differences. That is `evidence-interpretation`, and not a limit of an idea.",
+          "suggestedFix": "Change the written type to `evidence-interpretation`. The text of the question can stay."
+        }
+      ]
+    },
+    {
+      "position": 88,
+      "questionKey": "qCzTsvCEgd+q",
+      "sameConcept": true,
+      "reason": "Both statements ask for the chance that several independent first tries all succeed, from the rate of one try. The setup gives the 46 percent and the independence, so the player calculates a result and needs no knowledge of the benchmark. That is a prediction.",
+      "flags": []
+    },
+    {
+      "position": 89,
+      "questionKey": "riNVmiTZ/VXT",
+      "sameConcept": true,
+      "reason": "The author and the reviewer both ask how the extra rows of a join move an average. The reviewer also names the cause of the extra rows, a key that is not unique. The player works out the direction from the stated rows and hours, so the prediction type fits.",
+      "flags": []
+    },
+    {
+      "position": 90,
+      "questionKey": "kpQzvARnSZjq",
+      "sameConcept": true,
+      "reason": "Both objectives separate what a check of rows against the step sentences finds from what it cannot find, a sentence that does not match the request. The player must find the limit of a check in a case, which is conceptual understanding. The setup gives the fee rule and the step but does not say that they conflict.",
+      "flags": []
+    },
+    {
+      "position": 91,
+      "questionKey": "XyMI5aH1yQUD",
+      "sameConcept": true,
+      "reason": "The intermediate count of the author is the view of data coverage of the reviewer: both show which months of the chart have missing input. The player chooses what to ask for with a clear goal, so practical application fits.",
+      "flags": []
+    },
+    {
+      "position": 92,
+      "questionKey": "pVOWvEk3y5Ap",
+      "sameConcept": true,
+      "reason": "Both objectives have the same two conditions: the value comes from the faulty step, and the reader can judge it. The player chooses one line for the page under a limit of space, which is practical application. Each wrong answer meets at most one condition, so the player must reason from the steps.",
+      "flags": []
+    },
+    {
+      "position": 93,
+      "questionKey": "cUXHEk/Dt1AH",
+      "sameConcept": true,
+      "reason": "Both ask the player to select what goes from a long chat into a new one. The reviewer also includes the decision to leave the old chat, which is a wider statement of the same choice. The answers are actions in a stated case, so practical application fits.",
+      "flags": []
+    },
+    {
+      "position": 94,
+      "questionKey": "s1RKfTGnyxdy",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to correct a changed fact in a project note together with each sentence that depended on it. The text tests this, because the clinic count and the rule of \"exactly three fields\" must change and the card sentence must not. The answers are edits to the file, so practical application fits. The player reasons from the stated rule and from the common knowledge that a booking must name its clinic.",
+      "flags": []
+    },
+    {
+      "position": 95,
+      "questionKey": "8jEGQ2UZAjzr",
+      "sameConcept": true,
+      "reason": "The author asks which chats receive a rule from shared notes, and the reviewer asks which sessions hold a changed rule when they read the notes only at the start. This is one concept and one task. The setup gives a start state, a change at 10:00 and the time of each read, and the player works out the state at noon, so prediction fits. The player must follow several times, but each sentence is short and the order of the events is the concept itself.",
+      "flags": []
+    },
+    {
+      "position": 96,
+      "questionKey": "7Rbb0sat6ole",
+      "sameConcept": true,
+      "reason": "Both statements separate a report of the AI about its own work from a check by a person. The text tests this difference: the line says \"done and working\", but the AI writes it \"as soon as it saves its code\". The player says what the line does and does not cover, so conceptual understanding fits. The setup does not state the conclusion, because the player must connect the moment of the line with the later check.",
+      "flags": []
+    },
+    {
+      "position": 97,
+      "questionKey": "wmUNa8vZEhRz",
+      "sameConcept": true,
+      "reason": "The author separates what a label check shows from what a listener needs, and the reviewer limits the conclusion to the property that the check tests. The reviewer states the same idea more widely. The question asks what the clean report tells about a blind patient, so the player finds where the check stops, and conceptual understanding fits. Evidence interpretation also fits, so the type needs no flag. The setup defines the screen reader and the rule of the checker, and the player must still infer that a label with any text can be useless.",
+      "flags": []
+    },
+    {
+      "position": 98,
+      "questionKey": "GGBtQhS4895R",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the result that a user meets when nobody does the manual step after generated content. The reviewer says \"a user\" where the author says \"a blind visitor\", which is only a wider statement. The answers are results of a stated condition, so prediction fits. The setup gives the study behavior that the player must apply, and the path from a skipped step to the spoken sentence is a mechanism, so no memory of the study is necessary.",
+      "flags": []
+    },
+    {
+      "position": 99,
+      "questionKey": "SJYFl8Edvdzt",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to find the condition that differs between testers and users and to choose the test that copies it. The text supports this, because phones and eyes are equal and only the \"full sun\" differs. The player chooses one action under the limit of one lunch break, so practical application fits. A ranger at a desk is a plausible wrong choice, so the player must reason about the condition and not only look for a real user.",
+      "flags": []
+    },
+    {
+      "position": 100,
+      "questionKey": "V5hnlJrMdYfm",
+      "sameConcept": true,
+      "reason": "Both objectives join a study result that selects a version with a test by people who have the settings of the real users. The answers are plans for one release, so practical application fits. The setup gives the direction of the study result, so the player needs no memory of the paper. The question names the two inputs, but the player must still see that students and enlarged pictures do not reproduce the largest text size, which is sound elimination.",
+      "flags": []
+    }
+  ]
+}

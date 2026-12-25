@@ -1,0 +1,7 @@
+{
+  "questionKey": "qCzTsvCEgd+q",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements ask for the chance that several independent first tries all succeed, from the rate of one try. The setup gives the 46 percent and the independence, so the player calculates a result and needs no knowledge of the benchmark. That is a prediction.",
+  "flags": []
+}

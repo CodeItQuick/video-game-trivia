@@ -1,0 +1,38 @@
+{
+  "questionKey": "wEAdeWElEr54",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A partial play session found nothing, but every complete game announces the wrong winner. Why did the partial session not show it?",
+  "inferredObjective": "The player can explain a missed fault by the part of the flow that a test never reached.",
+  "givenInformation": [
+    "On Monday, two testers played the first ten turns, and the moves were correct.",
+    "On Friday, four pairs played the same version to the end.",
+    "All moves on Friday were correct.",
+    "Each of the four games named the loser as the winner."
+  ],
+  "explanationOnly": ["An AI tool built the game"],
+  "selectedAnswer": "B",
+  "selectedReason": "The game names a winner only at the end. The Monday session covered the first ten turns and never got there.",
+  "confidence": 0.98,
+  "inferredConcept": "A test cannot reveal a fault in a stage that it does not run.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["the first ten turns of a game", "play the same version to the end", "each of the four games names the loser as the winner"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The game on Monday did not end within the ten turns.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A board game names its winner when it ends.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Ten turns are a small sample, and longer play on Friday did find the fault.", "assumptions": ["The fault occurs by chance during turns"], "contradictsScenario": true, "standing": "wrong", "reason": "It appeared in four of four complete games, so it is not rare.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The wrong result belongs to the final step, and Monday stopped after the opening turns.", "assumptions": ["No winner was named on Monday"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the clean Monday session and the four Friday failures.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Testers who watch the moves can fail to notice a wrong message elsewhere on the screen.", "assumptions": ["The wrong name was visible on Monday"], "contradictsScenario": true, "standing": "wrong", "reason": "A session of only the first turns has no winner message to overlook.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Eight people played on Friday and only two on Monday, so the larger group seems to matter.", "assumptions": ["The pairs shared one game"], "contradictsScenario": true, "standing": "wrong", "reason": "Each Friday game also had two players.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

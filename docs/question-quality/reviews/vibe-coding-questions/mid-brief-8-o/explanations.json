@@ -1,0 +1,21 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 81,
+      "questionKey": "v0b59+ZgWTgM",
+      "explanationKey": "PgpIhKJYzwgn",
+      "setup": "A dance school takes bookings only through an app that an AI platform built and runs. On Friday the platform raises its price by $40, to $90 a month, so the owner wants to leave. She has no copy yet, but she can export the code and the bookings. Nobody ever started the app anywhere else, and a developer needs about a week to move it. Each day without bookings costs the school about $300.",
+      "question": "Which moment to close the old account costs the school the least?",
+      "correctAnswer": "As soon as the app takes real bookings at the new company",
+      "wrongAnswers": {
+        "a": "Before Friday, after she exports the code and the bookings",
+        "b": "As soon as the developer can open the exported code and bookings",
+        "e": "On the day that the move starts, so that no booking changes during the work"
+      },
+      "explanation": "If a gap in service costs more than an overlap, keep the old service until the new one does its work. The move takes about a week, and each day without bookings costs about $300. One more month on the platform costs $90. So a whole month of overlap costs less than one day without bookings. An export before Friday avoids the higher price and leaves the school without an app for a week. Files that open are a copy of the text of the app. They do not show that the app runs, because nobody ever started it outside the platform. A stop on the day that the move starts does keep the bookings still, but the school then takes no bookings during the work. The developer can copy the last new bookings at the end. Next time, start a copy of the app in a second place before a higher price or a closed account makes it urgent.",
+      "evidence": []
+    }
+  ]
+}

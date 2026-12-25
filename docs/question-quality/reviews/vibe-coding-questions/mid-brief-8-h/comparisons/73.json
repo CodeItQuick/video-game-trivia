@@ -1,0 +1,7 @@
+{
+  "questionKey": "O9bKZSKiLJ8o",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements ask the player to find a backup fault from the content of the copy while the log reports success. The four answers are causes, and the player goes from symptoms to a cause, so diagnosis fits. The complete size, the date of last night and the newest visit from March each remove a wrong cause. That is elimination on substance, and the setup does not state the cause.",
+  "flags": []
+}

@@ -1,0 +1,33 @@
+{
+  "questionKey": "CALfXGzb7oSu",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The app starts when both package groups are installed, but lacks chart-kit when only the run group is installed. What is wrong in the project?",
+  "inferredObjective": "The player can use the difference between two installs to find a package that is in the wrong dependency group.",
+  "givenInformation": ["Ana and Ben have the same files and new laptops", "The list has a group to run the app and a group only for developers", "Ana installed both groups, and the app starts", "Ben installed only the first group without an error", "Ben's app stops with \"chart-kit is missing\""],
+  "explanationOnly": ["An AI tool built the app"],
+  "selectedAnswer": "C",
+  "selectedReason": "The only difference between the colleagues is the developer group. Ana gets chart-kit and Ben does not, so chart-kit is in that group although the app needs it to run.",
+  "confidence": 0.97,
+  "inferredConcept": "When two setups differ in one factor and in the result, that factor holds the cause.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Ana installs both groups, and the app starts", "he installs the first group", "chart-kit is missing", "both have new laptops"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The new laptops had no chart-kit before the install", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The installed groups are the only relevant difference between Ana and Ben", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup gives both the same files and new laptops." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A package installed by hand is a common reason why an app works only on the author's laptop.", "assumptions": ["Ana got chart-kit from another source"], "contradictsScenario": true, "standing": "wrong", "reason": "Ana installed only from the list on a new laptop, and her app starts.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A \"missing\" message can come from a wrong path when the package is present.", "assumptions": ["Ana's laptop has the setting from another source"], "contradictsScenario": true, "standing": "wrong", "reason": "Ana has the same files without the setting, and her app finds chart-kit.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It predicts success with both groups and a missing package with the first group only.", "assumptions": ["The app needs chart-kit when it starts"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains both results and the install without an error.", "resolvedBy": "" },
+    { "answer": "D", "argument": "New laptops often have trouble with old package versions.", "assumptions": ["Ana's new laptop differs from Ben's in this respect"], "contradictsScenario": true, "standing": "wrong", "reason": "Ana's laptop is also new, and the app starts there.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

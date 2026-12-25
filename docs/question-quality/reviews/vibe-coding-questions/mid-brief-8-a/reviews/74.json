@@ -1,0 +1,42 @@
+{
+  "questionKey": "394BvG6fklxq",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "I have one hour of an expert. Which material lets her work show if the duty page applies all five rules correctly?",
+  "inferredObjective": "The player can spend scarce expert time on independent expected results that cover every rule.",
+  "givenInformation": [
+    "The page calculates import duty with five rules.",
+    "The expert has one hour and needs six minutes for one order by hand.",
+    "You compare her result with the page.",
+    "Almost all orders of last week use only the first rule.",
+    "The last AI summary described a rule that the page did not follow."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Ten orders fill the hour. Orders spread across the rules exercise all five, and results by hand are independent of the AI.",
+  "confidence": 0.98,
+  "inferredConcept": "Good verification needs an independent expected result and cases that cover each rule.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Almost all orders of last week use only the first rule", "described a rule that the page did not follow", "to learn if the page follows the five rules"],
+  "assumedKnowledge": ["A person who approves finished steps tends to miss errors more than a person who calculates alone."],
+  "assumptions": [
+    { "text": "You can find or make orders that use each of the five rules.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "An AI text about the page can differ from what the page does.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The hour is enough for ten orders by hand.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The goal is to check the page on typical daily traffic.", "answer": "B", "removedByText": true, "resolvedBy": "The question says \"if the page follows the five rules\"." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It uses the whole hour, reaches each rule and gives results that owe nothing to the AI.", "assumptions": ["The ten orders include every rule."], "contradictsScenario": false, "standing": "defensible", "reason": "It alone joins coverage of the rules with an independent calculation.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Real orders show what customers meet, and results by hand are independent.", "assumptions": ["Last week represents all five rules."], "contradictsScenario": true, "standing": "wrong", "reason": "Those orders nearly all use the first rule, so four rules stay almost untested.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The expert knows the rules, and a corrected summary covers all five quickly.", "assumptions": ["The summary matches the behavior of the page."], "contradictsScenario": true, "standing": "wrong", "reason": "The previous summary did not match the page, so a correct summary proves nothing about the page.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Thirty worked orders give three times the coverage, and to read steps is faster than to calculate.", "assumptions": ["The AI steps show what the page really does.", "Two minutes for an order are enough for a careful check."], "contradictsScenario": true, "standing": "wrong", "reason": "The steps come from the AI whose account already differed from the page, and approval is not an independent result.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

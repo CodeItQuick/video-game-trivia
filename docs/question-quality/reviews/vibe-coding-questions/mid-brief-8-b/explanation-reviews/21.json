@@ -1,0 +1,26 @@
+{
+  "explanationKey": "nubxOJ8R8icx",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Agreement is evidence only when the results come from different sources. A copy of one source repeats the mistake of that source.",
+    "situation": "Three wiki pages say that a customer has a data retention period of 90 days. The history shows that two of the pages were copied from the first one, which a colleague wrote after a phone call. The signed agreement with the customer is in the legal folder. You must set the deletion job today.",
+    "action": "Count the three pages as one source, and read the period in the signed agreement before you set the job.",
+    "difference": "The task is to decide if documents are reliable enough for a setting, not to find an amount that exposes a wrong calculation. The deciding fact is the copy history of the pages, not a request that two tools received.",
+    "stopsWhere": "It gives no advice when two sources are truly independent and they disagree, because it does not say which of them has authority.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The contract holds the real rule, and it does not depend on your memory\" supports the amount from the payroll office, and the other three amounts are rejected.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The two pages, the request from memory, the contract, the third tool, the hand calculation and the tests of the first tool are all displayed. No answer is named by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: an amount that starts from the request \"repeats the mistake\", and the contract is outside that path.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who trusts a hand calculation reads that it \"finds a mistake in the arithmetic, but it uses the same rule too\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research, so no advice can read as a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` is empty, so there is no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Follow each amount back to its source, and pick a comparison that does not pass through your request\" is an action for work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the rule came \"from memory\" and that both pages match the request. That a contract holds the pay rule is general knowledge, and the answer names the contract.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so there is no cause of one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea about different sources. Sentence two gives the deciding fact: both pages follow a request that was written from memory.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea about shared sources decides the case of the copied wiki pages, which has another task and another deciding fact.", "suggestedFix": "" }
+  ]
+}

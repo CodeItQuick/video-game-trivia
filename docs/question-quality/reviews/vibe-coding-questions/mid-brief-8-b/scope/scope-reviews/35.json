@@ -1,0 +1,100 @@
+{
+  "questionKey": "R2VYAVz+S3Mu",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A museum page that an AI tool built, and the people who hear it through a screen reader.",
+      "inEvidence": "300 UIs from three commercial models, and screen reader users.",
+      "standing": "match",
+      "explanation": "The page is one generated interface, and the labels serve the same users as in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An automatic check passes while each label is \"image\". A rule against that one word is then added, and the check passes again.",
+      "inEvidence": "Interfaces that pass automated checks and still hold meaningless alt text that syntactic checkers cannot see.",
+      "standing": "match",
+      "explanation": "The check still looks only at the form of the label after the new rule, so it stays the kind of checker that the claim describes. The added rule is a detail of the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "What a pass says about the meaning of the labels.",
+      "inEvidence": "Semantic violations, such as meaningless alt text, that a pass does not show.",
+      "standing": "match",
+      "explanation": "Both separate a label that exists from a label that has a useful meaning.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A pass does not prove that a label is useful.",
+      "inEvidence": "An interface \"can pass automated accessibility checks and still fail screen reader users\".",
+      "standing": "match",
+      "explanation": "The answer limits the pass to presence and to one banned word, in line with the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One check with two known rules.",
+      "inEvidence": "Syntactic checkers, and models of 2025 to 2026.",
+      "standing": "match",
+      "explanation": "The question tells exactly what the check examines, so a player does not learn that every possible check is blind to meaning.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The pass proves only that each label exists and is not the old word.",
+      "inEvidence": "Moderate grade for a gap that can occur.",
+      "standing": "match",
+      "explanation": "The answer follows from the two rules in the setup. It does not say that the new labels are bad.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2026 analysis of 300 LLM-generated UIs, and a 2025 evaluation of ChatGPT and Claude output in which expert review found semantic structure barriers\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "What the pass proves.",
+      "inEvidence": "Violations that syntactic checkers cannot see.",
+      "severity": "none",
+      "explanation": "The question is about what a result proves and names no cause and no effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The labels of one page.",
+      "inEvidence": "541 violations over 300 interfaces.",
+      "severity": "none",
+      "explanation": "The answer does not predict from the counts that this page has a violation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The labels exist and are not the word \"image\".",
+      "inEvidence": "An interface can pass and still fail its users.",
+      "severity": "none",
+      "explanation": "The question leaves open if the new labels are good, which keeps the \"can\" of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of the new labels is reported.",
+      "inEvidence": "Totals across 300 interfaces.",
+      "severity": "none",
+      "explanation": "There is no failure to explain, and no total is used.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One AI tool and one check.",
+      "inEvidence": "Three commercial models, and ChatGPT and Claude output.",
+      "severity": "none",
+      "explanation": "The statement stays with this check and does not extend to other tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

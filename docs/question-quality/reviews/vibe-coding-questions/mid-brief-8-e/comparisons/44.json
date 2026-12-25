@@ -1,0 +1,7 @@
+{
+  "questionKey": "cmzdAJJpFqKe",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives limit the use of a new tool to the kinds of cases in its check. The reviewer also names the trusted method for the unchecked kind, which is the other side of the same choice. The text tests it: the ten checked orders were \"all for whole loaves\", and 20 of tonight's orders are for cake by weight. The answers are four plans under a limit of 40 paper orders and a deadline, so practical-application fits. Each wrong plan is a sensible use of paper that fails on substance, by size, by chance or by time.",
+  "flags": []
+}

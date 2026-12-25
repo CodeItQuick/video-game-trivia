@@ -1,0 +1,50 @@
+{
+  "questionKey": "v1w4/HqaMdmZ",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two AI-built tools passed the same test, and you want to delay only the ride weight tool. Which justification follows from the facts, and does not claim more than they show?",
+  "inferredObjective": "The player can tell a lack of evidence from evidence of faults, and can combine it with the size of the harm.",
+  "givenInformation": ["One tool is a map prototype, and one calculates ride weight", "Both passed the same short test", "The review sorted evidence by type of use", "Most evidence is about prototypes and screens", "Least evidence is about tools where a fault can injure people"],
+  "explanationOnly": ["The name of the review", "How many studies fall in each type of use"],
+  "selectedAnswer": "D",
+  "selectedReason": "The setup gives the possible harm and the thin evidence. It gives no fault rate, no faults found and nothing about what the short test misses.",
+  "confidence": 0.95,
+  "inferredConcept": "Absence of evidence is not evidence of failure, but with high harm it is a reason for more caution.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["The least is about tools where a fault can injure people", "do these facts support"],
+  "assumedKnowledge": ["A small amount of evidence says nothing about the fault rate"],
+  "assumptions": [
+    { "text": "A wrong weight limit on a ride can injure people.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The review reports the amount of evidence and not its results.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup speaks only of the most and the least evidence." }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for any good engineering reason to delay the calculator.", "answer": "A", "removedByText": true, "resolvedBy": "The words \"do these facts support\" limit the reason to the given facts." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A wrong number looks like a right one, while a fault on a map screen is easy to see, so a short test tells less about the calculator.", "assumptions": ["The short test did not compare weights with known values"], "contradictsScenario": false, "standing": "wrong", "reason": "It is plausible in general, but no given fact speaks of hidden faults or of what the test covers.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Few reports about such tools can suggest that they often fail and are not used.", "assumptions": ["Little evidence means a high fault rate"], "contradictsScenario": false, "standing": "wrong", "reason": "The review counts evidence by use and compares no fault rates.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The review names tools that can injure people as a special type, which sounds like a warning.", "assumptions": ["The review examined such tools and found faults"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup reports little evidence there, not serious faults.", "resolvedBy": "" },
+    { "answer": "D", "argument": "High harm and thin evidence together justify more checks for this tool, and neither applies to the map prototype.", "assumptions": ["Weight errors are a safety matter"], "contradictsScenario": false, "standing": "defensible", "reason": "Both halves follow from the setup, and it claims no fault that nobody measured.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["sorted the published evidence on this way of building by type of use", "Which reason to hold back only the weight calculator do these facts support?"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "In \"sorted the published evidence on this way of building by type of use\", the words \"by type of use\" first attach to \"building\" and not to \"sorted\". The next two sentences depend on this sort, so the reader goes back.",
+      "recommendation": "Split the sentence, so that one sentence says that the review is about apps that an AI builds, and the next says that it groups the evidence by type of use."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Which reason to hold back only the weight calculator do these facts support?\" puts a long phrase between \"Which reason\" and its verb. The reader reaches \"do these facts support\" and must start again.",
+      "recommendation": "Put the facts first, for example: \"Which reason do these facts give to hold back only the weight calculator?\""
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "0c/Uwz7KyZyf",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A pattern over many results can guide a choice between the sources of those results, but it does not judge one single result.",
+    "situation": "Records of past years show that suppliers with a quality certificate deliver fewer broken laptops. A certified supplier delivered a box today. You must choose a supplier for next year and decide if today's box can go to staff without a check.",
+    "action": "Use the records as a reason to prefer certified suppliers for the next contract. Open and check today's box, because the pattern does not describe it.",
+    "difference": "The work is purchasing and goods inspection, with two decisions to separate. The deciding fact is a record of deliveries by supplier, not a link between self-testing and app quality.",
+    "stopsWhere": "When a check of the single item is impossible or costs more than a failure, the principle does not say how much to rely on the average, which is then the best estimate available.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"it can guide a choice between models\" and \"a reason to try the model that tests its own work more\" match the marked decision.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It covers the benchmark, the unopened file, the number of tests and the rows, which are all displayed. The correlation of 0.72 is a finding that supports the answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the unit of comparison: \"The benchmark compares models across many whole apps\", so it speaks to a choice between models.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the wish to send the file unopened, it says that the result tells nothing about the one file, \"because a model with a good score can still build an app that fails\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is marked with \"In this 2026 benchmark of 16 models\", and the advice follows as \"That gives a reason to try\" with \"it is not a guarantee\". The numbers match the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 16 models and the correlational nature: \"a link between two things is not proof that one causes the other\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"use such a result to pick a tool, and open the file to judge the file\" is an action, not only a score.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already states the comparison of 16 models, the tendency and the unopened file. The added correlation is a research detail that the answer does not need.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives no reason why self-testing and working apps go together, and it warns against a causal reading.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general rule about averages and single results. The second gives the deciding scenario fact, that the benchmark compares models over many apps.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The split between a choice of source and a verdict on one item decides both actions in a supplier and delivery problem.", "suggestedFix": "" }
+  ]
+}

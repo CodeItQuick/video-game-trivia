@@ -1,0 +1,7 @@
+{
+  "questionKey": "cTFLkMBwMLj7",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective chooses the untested path with the most costly fault, and the reviewer ranks untested cases by the damage of a failure. These are the same decision. The player chooses one test under a time limit, so practical application fits. The frequent existing customers are a real competitor, and the player must weigh cost against frequency.",
+  "flags": []
+}

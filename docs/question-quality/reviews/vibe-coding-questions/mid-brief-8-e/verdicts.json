@@ -1,0 +1,67 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "rubricVersion": "rubric-2",
+  "promptVersion": "reviewer-brief-8",
+  "verdicts": [
+    {
+      "position": 36,
+      "questionKey": "AlWYDHx6kydj",
+      "score": 99,
+      "verdict": "keep",
+      "why": "The score is 99 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Natural language: minor: answer B: The words \"and no other\" are in one answer only. The other three answers are plain lists of copies, although each of them is also a complete list."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 44,
+      "questionKey": "cmzdAJJpFqKe",
+      "score": 85,
+      "verdict": "reword",
+      "why": "The score is 85 of 100, and that gives keep with small improvements. A critical defect overrides the score: premise-not-disclosed. The blind reviewer said keep.",
+      "critical": [
+        {
+          "kind": "premise-not-disclosed",
+          "reason": "\"The app does the 180 loaf orders, the kind that you saw it add up correctly\" is the first place that says what the other 180 orders are. The setup says only that the ten checked orders were for whole loaves and that 20 of tonight's orders are for cake. The explanation uses the new fact as the reason that the app can do the rest. Fix: The setup is the defective part. Say there that the other 180 orders tonight are for whole loaves."
+        }
+      ],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 46,
+      "questionKey": "9guqanjOtTNO",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 54,
+      "questionKey": "zqskfsV4AqgJ",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    }
+  ]
+}

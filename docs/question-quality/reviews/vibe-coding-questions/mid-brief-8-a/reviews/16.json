@@ -1,0 +1,33 @@
+{
+  "questionKey": "HrMAn2G0ItLT",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The form used to say thanks when the mail service refused the message. Which test proves whether it now reports such a refusal?",
+  "inferredObjective": "The player can test a claimed error message by a deliberate repeat of the failure that must trigger it.",
+  "givenInformation": ["The form said \"Thank you\" while the mail service refused each message", "The tool put in the correct mail password", "The tool says that the form now shows an error after a refusal", "A test copy with the new password is available"],
+  "explanationOnly": ["The failure lasted a week"],
+  "selectedAnswer": "C",
+  "selectedReason": "A wrong password makes the mail service refuse the message. The page then shows either an error or the false \"Thank you\".",
+  "confidence": 0.97,
+  "inferredConcept": "To verify how a system handles a failure, cause that failure and observe the result.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["said \"Thank you\" while the mail service refused each message", "put in the correct mail password", "still hides a refused message"],
+  "assumedKnowledge": ["A mail service refuses a message when the password is wrong"],
+  "assumptions": [
+    { "text": "A wrong password makes the mail service refuse the message", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The copy runs the same form code as the site", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It checks the true destination and does not trust the text on the page.", "assumptions": ["A refusal occurs during the check"], "contradictsScenario": true, "standing": "wrong", "reason": "With the correct password the message arrives, so the page has no refusal to report or hide.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Ten messages give more chances to catch a refusal than one, and the count shows a loss.", "assumptions": ["The service refuses some messages by chance"], "contradictsScenario": false, "standing": "wrong", "reason": "The setup suggests no random refusals with the new password, and the count does not look at the page.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It brings back the original cause in a safe copy and reads what a visitor sees.", "assumptions": ["The wrong password causes a refusal"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only check that has a refused message and also observes the page.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It causes an error on purpose and looks for an error on the form.", "assumptions": ["An empty name uses the same error path as a refusal"], "contradictsScenario": false, "standing": "wrong", "reason": "A check of the empty field is separate from the reply of the mail service.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "nbAyEnPMpydj",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Work out what each possible hidden rule gives on a few tiny, opposite cases, and compare that with the output. Only the actual rule matches all of them.",
+    "situation": "A booking tool charges for part hours, and nobody knows how it rounds. A stay of 1 hour 10 minutes was charged as 1 hour, and a stay of 1 hour 50 minutes was charged as 2 hours. The team must tell customers the rule, and the candidates are always up, always down, or to the nearest hour.",
+    "action": "Apply each candidate to both stays. Always up fails on the short stay, always down fails on the long one, and only the nearest hour matches both, so tell customers that rule.",
+    "difference": "The task is to find how a charge is rounded, not how an average treats an empty value. The deciding fact is a pair of times on two sides of the half hour, and no value is missing.",
+    "stopsWhere": "It gives no single answer when two rules match every small case, or when the actual rule is not in the list. For example, nothing here shows what occurs at exactly 30 minutes.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It shows that a 3 gives '13 divided by 3, which is 4.3' and '5 divided by 3, which is 1.7'. Both are correct and match the report.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The bread and soup classes, the values 4.3 and 1.7, and the average of 3.9 are all displayed. The rejected rules are the displayed answers, named by their content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The calculation is the reason: a 3 reproduces both displayed averages, and each other rule gives different numbers.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose the average of all classes sees that it 'gives 4.6 and 2.0', and the report shows 4.3 and 1.7.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It mentions no research. All its statements come from arithmetic on the two classes.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no claim in the evidence, so no limit applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a method to use on any report: 'pick two tiny cases with opposite values, work them out on paper, and compare them with the report'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The ratings and the displayed averages are in the setup. The numbers 3.3, 0.7, 5.0, 1.0, 4.6 and 2.0 are results of calculations with them.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding appears, so there is no cause of one to support.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with 'try each possible rule on a small case and compare the results'. The next sentence gives the deciding fact, that the report pulls one class down from 5 and the other up from 1.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The comparison of each candidate rule with small opposite cases also finds an unknown rounding rule in a booking tool, where no value is missing.", "suggestedFix": "" }
+  ]
+}

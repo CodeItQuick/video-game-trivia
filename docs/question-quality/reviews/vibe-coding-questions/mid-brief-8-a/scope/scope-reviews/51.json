@@ -1,0 +1,100 @@
+{
+  "questionKey": "31/v18DLm7RP",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Versions of a hiking app from an AI model, and a test of eight models on the same phone system.",
+      "inEvidence": "Generated mobile apps, with OpenHarmony Bench in 2026 on eight LLMs.",
+      "standing": "match",
+      "explanation": "The setup puts the hiking app on the phone system of the test, so the app is in the studied group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The versions build without an error, and nobody ran them on a phone.",
+      "inEvidence": "Apps that built in 95 to 100 percent of tasks, with the task checked apart from the build.",
+      "standing": "match",
+      "explanation": "The scenario is at the point that the claim describes: a good build with unknown function.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A build is one result, and a saved route is another.",
+      "inEvidence": "The build rate against the rate of completed tasks.",
+      "standing": "match",
+      "explanation": "\"Nearly all of the apps built, and about half completed their task\" is a fair short form of 95 to 100 percent and 48 to 58 percent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Good builds do not show that the app works.",
+      "inEvidence": "\"A successful build hides whether a generated mobile app works\".",
+      "standing": "match",
+      "explanation": "The answer repeats this direction for the function that saves a route.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One test in 2026 on one phone system.",
+      "inEvidence": "OpenHarmony figures, and lower results on Android and in SWE-Bench Mobile.",
+      "standing": "match",
+      "explanation": "The setup names the year, the number of models and the shared phone system, so the player does not apply the \"about half\" to every platform.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The builds are \"weak proof\", and a route \"can still get lost\".",
+      "inEvidence": "Moderate grade, and about half of the tasks completed.",
+      "standing": "match",
+      "explanation": "The words leave open that the app works, which agrees with a rate near one half.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"AppForge in 2025\", \"SWE-Bench Mobile in 2026\" and \"OpenHarmony Bench in 2026 with eight LLMs\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The builds are weak proof because they ended before the app ran.",
+      "inEvidence": "Build success and task completion are separate results.",
+      "severity": "none",
+      "explanation": "The reason explains what a build examines. It does not say that a build causes a lost route.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A route can get lost in this app.",
+      "inEvidence": "48 to 58 percent of tasks completed.",
+      "severity": "none",
+      "explanation": "The question does not tell the player that this app fails or that it has a fixed chance to fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Can still get lost\".",
+      "inEvidence": "Many built apps did not complete their task.",
+      "severity": "none",
+      "explanation": "The word \"can\" gives a possibility, so a frequent result does not become a certain one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The strength of five builds as proof.",
+      "inEvidence": "Rates across tasks and models.",
+      "severity": "none",
+      "explanation": "No lost route is reported, so the rates do not serve to explain a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The test result supports a judgment about a hiking app on the same phone system.",
+      "inEvidence": "Eight LLMs on OpenHarmony, with Android results that go the same way.",
+      "severity": "none",
+      "explanation": "The words \"on the same phone system\" keep the figures on the platform where they were measured.",
+      "suggestedFix": ""
+    }
+  ]
+}

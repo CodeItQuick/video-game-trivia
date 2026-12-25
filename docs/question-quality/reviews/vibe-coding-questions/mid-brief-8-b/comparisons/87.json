@@ -1,0 +1,13 @@
+{
+  "questionKey": "qJmvtdAKHxEy",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to see that unequal help, here the rounds of corrections, can explain the gap between two tools. The reviewer adds the result that removes the difference, which is the same concept in a more active form.",
+  "flags": [
+    {
+      "kind": "different-type",
+      "explanation": "The setup shows two results, \"nine of ten checks\" after three rounds and \"six of the same checks\" for a first answer. The question asks \"Which extra result makes the comparison of the two versions fair?\" The player reads shown data and picks the comparison that separates two mixed differences. That is `evidence-interpretation`, and not a limit of an idea.",
+      "suggestedFix": "Change the written type to `evidence-interpretation`. The text of the question can stay."
+    }
+  ]
+}

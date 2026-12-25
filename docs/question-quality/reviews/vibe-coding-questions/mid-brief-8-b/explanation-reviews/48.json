@@ -1,0 +1,26 @@
+{
+  "explanationKey": "FDEBIKKhqFyf",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A count of use does not measure importance. The person who acts on the thing knows its importance, so ask that person.",
+    "situation": "A support lead must choose which of two faults a developer repairs first. The ticket system shows 300 reports of a wrong button color and one report from the bookkeeper about an export. The bookkeeper is at her desk.",
+    "action": "Do not rank by the number of reports. Ask the bookkeeper what the broken export stops, and then set the order.",
+    "difference": "The task is to order repairs, and nothing is removed. The deciding fact is what a fault blocks for one person, not whether an empty field has a purpose.",
+    "stopsWhere": "It gives no advice when nobody can say who acts on the thing, or when that person cannot answer in time. Then you need a safe default.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It supports both halves: the fax \"does not exist\", and the guide \"can know what a ferry guest changes in her day\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The guide, the meeting time, the forms, the fax and the ferry are all displayed. It names the other choices by their content and not by a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why the guide is the right person: she reads each form \"before she sets the meeting time\", and the tool \"cannot see what the guide does with a filled one\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A cautious player who kept both fields reads that \"the form stays long for a fax that does not exist\", so the caution buys nothing for that field.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research and says so: \"No study decides this question\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence is attached to the question, so no limit is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The lesson is direct: when a tool proposes to remove something, \"ask who acts on it, and ask that person\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the role of the guide, the limit of the tool and the missing fax. The \"late ferry\" is a possible result of the cut, not a new fact that decides the answer.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No finding is reported, so there is no cause of a finding to support.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with the idea that frequency of use \"does not show how much it matters\", and the next sentence gives the deciding fact about the guide.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The difference between a count and an importance decides the order of the two repairs, where no removal is proposed.", "suggestedFix": "" }
+  ]
+}

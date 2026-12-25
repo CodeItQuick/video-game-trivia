@@ -1,0 +1,100 @@
+{
+  "questionKey": "MpstV73FPAc+",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A person and an AI tool that \"redraws an old trail map from a photo\".",
+      "inEvidence": "People who give or receive instructions \"in vibe coding\", 737 participants.",
+      "standing": "wider",
+      "explanation": "The setup does not say that the tool writes code, so the player can read it as an image tool. The claim covers vibe coding and does not say that the tasks included other image work.",
+      "suggestedFix": "Start the setup with \"An AI coding tool writes the code that redraws an old trail map from a photo.\""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Repeated rounds, with the jobs of evaluation and instruction given to the tool or to the person.",
+      "inEvidence": "Human-led instruction, AI-led instruction, and hybrids that split instruction and evaluation.",
+      "standing": "match",
+      "explanation": "Trial 1 is the AI-led case, trial 2 is the human-led case, and the plan for trial 3 is the hybrid in which \"humans gave the instructions and the AI evaluated\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The map comes closer to the photo, and the person uses less time.",
+      "inEvidence": "Performance under each split of the jobs. The claim gives no measure of time.",
+      "standing": "match",
+      "explanation": "Closeness to the photo is the performance in this task. The time part does not need research, because the setup says that the lists took 40 of 50 minutes and the plan gives the lists to the tool.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Instructions from the tool move the map away, and instructions from the person bring it closer.",
+      "inEvidence": "\"Human-led instruction beats AI-led instruction\", and AI instructions \"often collapsed performance\".",
+      "standing": "match",
+      "explanation": "The two trials and the correct plan follow the same order as the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One unnamed AI tool, whose lists of differences were correct.",
+      "inEvidence": "\"Models not named in the abstract\".",
+      "standing": "match",
+      "explanation": "The question names no model either. It also says that the person checked the lists of the tool, so it does not teach that AI evaluation is always correct.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question asks which plan is \"most likely\" to help.",
+      "inEvidence": "Moderate grade, from 20 experiments.",
+      "standing": "match",
+      "explanation": "\"Most likely\" fits a moderate grade and the word \"often\" in the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"20 experiments with 737 participants\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A change of who writes the instructions improves the result.",
+      "inEvidence": "Experiments that compared human-led, AI-led and hybrid instruction.",
+      "severity": "none",
+      "explanation": "The prediction rests on an experimental design, which can support a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The best plan for one person in trial 3.",
+      "inEvidence": "Results across 737 participants.",
+      "severity": "none",
+      "explanation": "The question asks for the plan that is \"most likely\" to work, so it does not promise the group result to this person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Each round of trial 1 moved the map away from the photo.",
+      "inEvidence": "AI-provided instructions \"often collapsed performance\".",
+      "severity": "none",
+      "explanation": "The decline is an event in one trial, and the prediction for trial 3 stays a likelihood.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The two trials show that the lists were good and the instructions of the tool were the weak part.",
+      "inEvidence": "Experiments on the split of the jobs, not a benchmark of systems.",
+      "severity": "none",
+      "explanation": "The player finds the weak part from the facts of the two trials, not from a score across many tasks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The finding is applied to an AI tool that redraws a map, with no mention of code.",
+      "inEvidence": "The finding is about vibe coding.",
+      "severity": "minor",
+      "explanation": "The setup leaves the coding context out. A player still learns the same action, which is to keep the instructions and let the AI evaluate.",
+      "suggestedFix": "Say in the setup that the AI tool writes code that draws the map."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "questionKey": "xEydD9nziyD5",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Three AI tools with places in a general coding ranking.",
+      "inEvidence": "Ten LLMs in DomainCodeBench, and coding agents such as Claude Code in KOCO-BENCH.",
+      "standing": "match",
+      "explanation": "The ledger covers models and one coding agent, so AI tools for code are a fair case. The setup says that the study tested 'AI models'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Hospital stock code in an old framework that few people know.",
+      "inEvidence": "'specialized frameworks' across '12 application domains'.",
+      "standing": "match",
+      "explanation": "A rare framework in one field of work is an example of a specialized framework. The claim does not name old age or hospitals, but these are details of the case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The leaders in general coding 'did not consistently lead' on special frameworks.",
+      "inEvidence": "'top general-domain models did not consistently lead across 12 application domains'.",
+      "standing": "match",
+      "explanation": "The setup uses the rank as the measure, as the claim does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The general place does not decide the best tool, so each tool gets the same trial.",
+      "inEvidence": "'general coding rank does not carry over to specialized frameworks'.",
+      "standing": "match",
+      "explanation": "The answer does not reverse the ranking. It only refuses to use it as the decision.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup reports 12 fields and no result for this framework.",
+      "inEvidence": "Two benchmarks with a limited set of models, 2024 to 2026.",
+      "standing": "match",
+      "explanation": "The player learns to compare the tools on the own code, which does not depend on the tested models or years.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'did not consistently lead', and a direct comparison within six hours.",
+      "inEvidence": "Moderate grade, 'did not consistently lead'.",
+      "standing": "match",
+      "explanation": "The strength of the words is the same. The answer is the best use of a fixed time and not a proof of the best tool.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "'DomainCodeBench with ten LLMs' and 'KOCO-BENCH in 2026 with Gemini 2.5 Pro among the models'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The setup reports a ranking and a study result.",
+      "inEvidence": "Scores of models by domain.",
+      "severity": "none",
+      "explanation": "No sentence says why the leaders lost their places.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The three tools get a trial before a choice.",
+      "inEvidence": "A pattern across models and domains.",
+      "severity": "none",
+      "explanation": "The question does not predict that the tool in place 1 loses on this code.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The leaders 'did not consistently lead'.",
+      "inEvidence": "The same words in the claim.",
+      "severity": "none",
+      "explanation": "The word 'consistently' keeps the domains in which a leader still led.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No tool failed on the stock code yet.",
+      "inEvidence": "Scores across 12 domains.",
+      "severity": "none",
+      "explanation": "The question plans a comparison and explains no failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A result about AI models guides the choice of an AI tool for one special framework.",
+      "inEvidence": "Ten LLMs, and coding agents on domain-specific project tasks.",
+      "severity": "none",
+      "explanation": "The transfer only leads to a local test, and that test checks if the result holds for these tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

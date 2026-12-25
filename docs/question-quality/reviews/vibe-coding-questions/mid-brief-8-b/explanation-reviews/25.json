@@ -1,0 +1,26 @@
+{
+  "explanationKey": "hv4+CvU9pkdq",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A test that ends while a limited resource is still being used up does not prove that the system survives a longer period.",
+    "situation": "A new logging setup ran for three days on a shop server, and the shop had no errors. The log folder grew by 4 GB each day, nothing deletes old logs, and the disk has 60 GB free. The server gets no maintenance for the next month.",
+    "action": "Do not approve the setup for the month. Add a deletion of old logs, and then check that the folder stops growing.",
+    "difference": "The task is to approve a configuration for an unattended month, not to compare two implementations of a service. The deciding facts are the daily growth and the free disk space, which allow a calculation of the day of failure.",
+    "stopsWhere": "It is too strict when the growth has a known upper limit, such as a cache with a fixed maximum size. The use still grows at the end of the test, but it cannot use up the resource.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Neither version is cleared yet\" is the marked answer, and the growth of the memory is the reason in both.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 50 hours, the week, the ten minutes and the two authors come from the setup. Bolt and the studies appear only as research in support.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It compares 50 hours with the 168 hours of a week and adds that \"nothing in the run shows where the growth stops\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who trusted the open gates learns that they \"describe less than a third of the week\", while the memory still grew.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The studies are introduced as studies, and their sentences match the claim on 48 to 50 hours and most combinations. The verdict on the two versions comes from the run in the setup, and the advice starts at \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the years, the kind of app and the tools. It also gives the limit that matters most here: the same patterns occurred \"in human-written versions\", so the result does not rank the two authors.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Compare the length of your test with the time that the app must run, and watch the memory\" is a practice that a player can use before a release.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The required week, the steady growth and the missing plateau are in the setup. The number 168 is arithmetic.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that memory grew in the studied apps, and it does not say what made it grow.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one is the rule about a growing use of a limited resource, and sentence two applies it to 50 hours of growth against a week.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule decides the approval of the logging setup, where disk space and not a comparison of two versions is at stake.", "suggestedFix": "" }
+  ]
+}

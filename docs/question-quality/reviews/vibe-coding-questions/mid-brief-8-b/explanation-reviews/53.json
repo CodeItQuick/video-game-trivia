@@ -1,0 +1,26 @@
+{
+  "explanationKey": "aCGuZ4n3jECi",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A new version can handle new data and still misread data that the old version saved. The place where the failures start shows which rule the old data breaks.",
+    "situation": "A payroll tool saved staff numbers as plain digits, with leading zeros dropped. A new release looks up each number as text of exactly five characters. New staff appear correctly. Of the old staff, only the people with numbers below 10000 are missing from the pay run.",
+    "action": "Suspect the new lookup rule against the old saved numbers, because the gap starts exactly at five digits. Open some old records in the new release before the next change goes in.",
+    "difference": "The task is to explain missing staff in a lookup, and the deciding fact is the length of a stored identifier. No date, month or order of day and month is involved.",
+    "stopsWhere": "It gives no advice when old and new records fail alike, for example when a server is down, because then the format of the old data does not separate the cases.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Version 4 saved 25 May as 05/25. Version 5 expects the day first, so it looks for month 25 and finds none\" supports the format mismatch as the fault.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The dates 05/25, the day 12 limit, the login, the theme and the three employees are all in the displayed text, and no answer is named by a letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It links the limit to a mechanism: the gap starts after day 12, a year has 12 months, and a larger day read as a month does not exist.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The fixed load limit is refuted with \"A fixed number of orders gives one cut in the list, and not a new cut in each month\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"add one of them, and open the old records before you add the next one\" is a concrete habit for a release.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives both date formats, the days that are visible and the work pattern of the employees. The order from 3 May is an example of the stated rule, not a new fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding. The cause that it gives is about how the app reads dates.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one says that a new version can misread old saved data. Sentence two gives the deciding fact, the gap after day 12 beside the 12 months of a year.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a new version can misread old saved data decides a payroll lookup problem that has no dates in it.", "suggestedFix": "" }
+  ]
+}

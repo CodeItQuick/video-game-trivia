@@ -1,0 +1,39 @@
+{
+  "questionKey": "31/v18DLm7RP",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Five versions of an app compiled without an error. Why does that say little about whether saving a route works for a user?",
+  "inferredObjective": "The player can tell apart what a successful build shows and what a run of the app on a phone shows.",
+  "givenInformation": [
+    "One AI model wrote five versions of the hiking app, and all five build without an error",
+    "A teammate wants to use the builds in place of a phone test",
+    "In a test of eight models nearly all apps built and about half completed their task"
+  ],
+  "explanationOnly": ["The year of the test", "The number of models in the test"],
+  "selectedAnswer": "C",
+  "selectedReason": "A build compiles the code and stops there. It never runs the save action, so a fault in that action stays hidden.",
+  "confidence": 0.97,
+  "inferredConcept": "A check gives evidence only about the behavior that it exercises",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["nearly all of the apps built, and about half completed their task", "a hiker can save a route"],
+  "assumedKnowledge": ["A build translates and packages the code and does not use the features of the app"],
+  "assumptions": [
+    { "text": "A build does not run the save feature", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An app can build and still fail its task", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Five versions from one model can share one blind spot, so another model adds independent evidence.", "assumptions": ["The variety of the authors is the weakness of the proof"], "contradictsScenario": false, "standing": "wrong", "reason": "A build of code from a second model still does not exercise the save action, so the gap stays open.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Five is a small sample, and a rare build failure can appear later.", "assumptions": ["The build rate is the question"], "contradictsScenario": false, "standing": "wrong", "reason": "More builds only measure the build rate better. The setup shows that apps that build often fail the task.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The build finishes before any screen opens, so a lost route cannot show in its result.", "assumptions": ["A build does not start the app"], "contradictsScenario": false, "standing": "defensible", "reason": "It names the exact gap between the evidence and the claim about the hiker.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A build can depend on files that exist on one machine only, so a clean machine is a better check.", "assumptions": ["The place of the build matters to the hiker"], "contradictsScenario": false, "standing": "wrong", "reason": "It questions if the build repeats, not if a built app saves a route.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "weak", "decidedBy": "How much a good build tells about the save action", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

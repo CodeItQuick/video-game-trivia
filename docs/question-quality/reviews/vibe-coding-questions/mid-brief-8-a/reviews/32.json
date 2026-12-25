@@ -1,0 +1,50 @@
+{
+  "questionKey": "fKcmN7jV5tjn",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "With time for one check, which combination of file, machine and depth of trial best shows that the upload lacks something the judges' empty machine needs?",
+  "inferredObjective": "The player can choose a check that uses the real deliverable in an environment like the one of the recipient.",
+  "givenInformation": [
+    "The judges start the upload file on an empty machine.",
+    "The file was made from the project folder, and nobody started it.",
+    "There is time for one check.",
+    "An empty online machine or the laptop of Mia is available.",
+    "Mia built her entry with the same course kit."
+  ],
+  "explanationOnly": ["The one-hour limit", "An AI tool made the file"],
+  "selectedAnswer": "C",
+  "selectedReason": "Only this check uses both the real upload file and an empty machine. The laptop of Mia has the course kit, which can stand in for a missing part.",
+  "confidence": 0.9,
+  "inferredConcept": "Test the delivered artifact in a clean environment, because a prepared environment hides missing dependencies.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["The judges will start the upload file on an empty machine", "She built her own entry with the same course kit as you", "to find a missing part"],
+  "assumedKnowledge": ["Software already installed on a machine can hide a part that is missing from a package"],
+  "assumptions": [
+    { "text": "The course kit is still installed on the laptop of Mia.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A missing part usually shows at the start or in the one feature that you try.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The online machine is as empty as the machine of the judges.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The check must cover as many features as possible on a machine that is not yours.", "answer": "A", "removedByText": true, "resolvedBy": "The words \"same course kit as you\" and \"empty machine\" show that her laptop differs from the machine of the judges in the way that matters." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It tests the real file on a different computer and covers every feature, so it finds a personal file that only a rare feature loads.", "assumptions": ["The missing part is not in the course kit", "Only a feature that C skips needs it"], "contradictsScenario": false, "standing": "edge-case", "reason": "It wins only if both assumptions hold. A missing runtime or library of the kit, the common gap, stays hidden.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The empty machine shows which tools the project expects.", "assumptions": ["The folder and the upload file have the same content"], "contradictsScenario": true, "standing": "wrong", "reason": "The judges get the upload file. A part that the tool left out of it is still in the folder.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It repeats what the judges do: the same file on an empty machine. A start plus one feature shows most missing parts.", "assumptions": ["The missing part shows at the start or in the tried feature"], "contradictsScenario": false, "standing": "defensible", "reason": "No other answer has the right file and the right machine together.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It tests the real file fully with no setup cost.", "assumptions": ["Your laptop has nothing that the file needs from outside"], "contradictsScenario": true, "standing": "wrong", "reason": "You built the app there, so your laptop already has the parts.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"Try one feature\" leaves room for a part that only another feature needs, while answer A tries \"each feature\". Experience still favors C, but the text does not say that the app loads its parts at the start.",
+      "recommendation": "Add to the setup that the app loads all its parts when it starts."
+    }
+  ],
+  "verdict": "keep"
+}

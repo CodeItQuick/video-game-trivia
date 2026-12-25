@@ -1,0 +1,100 @@
+{
+  "questionKey": "7L170ijCM9Za",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Learners in a course who build an app with an AI tool",
+      "inEvidence": "78 AI-native learners with Cursor",
+      "standing": "match",
+      "explanation": "Both groups are learners who build with an AI.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Free use of the AI against a duty to explain the code, then a change with the tool closed",
+      "inEvidence": "AI writes freely against an explanation gate, then a maintenance task during an AI blackout",
+      "standing": "match",
+      "explanation": "Each event in the setup has its counterpart: the free group, the explanation gate and the blackout.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Tests of what the app does, and a separate task of changing the app",
+      "inEvidence": "Code that works as well, and failure in a maintenance task",
+      "standing": "match",
+      "explanation": "The claim separates working code from the ability to maintain it, and the correct answer names this same separation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Equal test results, but more failures in the free group: about three quarters against about four in ten",
+      "inEvidence": "Equal function, with 77 percent failures against 39 percent",
+      "standing": "match",
+      "explanation": "The rounded numbers and their order agree with the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One small change on the next day",
+      "inEvidence": "Short tasks, not months of upkeep",
+      "standing": "match",
+      "explanation": "The price change is a short task, and the question says nothing about long upkeep.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The tests did not measure what the learners can change",
+      "inEvidence": "Moderate grade, with two different measures",
+      "standing": "match",
+      "explanation": "The answer is about what a test covers, and the setup gives the results as events of one course.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2026 between-subjects experiment with 78 AI-native learners\" with \"a 2026 mixed-methods study\". The numbers come from the experiment"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The tests missed the gap because they measured another thing",
+      "inEvidence": "Function was equal and maintenance was not, in an experiment",
+      "severity": "none",
+      "explanation": "The \"why\" is about the coverage of the tests, which the two measures of the claim show. The difference between the groups also comes from a between-subjects experiment.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Shares of two groups",
+      "inEvidence": "77 percent and 39 percent of two groups",
+      "severity": "none",
+      "explanation": "The setup gives rates for groups and predicts nothing about one learner.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "About three quarters failed, and about four in ten",
+      "inEvidence": "77 percent and 39 percent",
+      "severity": "none",
+      "explanation": "The question keeps the rates, so it does not present failure as certain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Why a set of tests did not show a gap in skill",
+      "inEvidence": "An experiment with learners, not a comparison of systems on many tasks",
+      "severity": "none",
+      "explanation": "No benchmark result is used to explain the failure of one system.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Learners in a course with one AI tool",
+      "inEvidence": "Learners with Cursor on Claude 3.5 Sonnet",
+      "severity": "none",
+      "explanation": "The story stays with learners and one tool, and it does not extend to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

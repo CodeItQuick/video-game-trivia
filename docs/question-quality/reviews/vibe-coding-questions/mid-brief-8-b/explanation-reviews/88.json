@@ -1,0 +1,26 @@
+{
+  "explanationKey": "dtBogLo0shog",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "If a result needs several independent successes together, multiply their chances. The total is much lower than the chance of one success.",
+    "situation": "A checkout request calls five services in a row, and it fails if one of them fails. Each service answers correctly 99 percent of the time, independently of the others. A manager wants to promise customers 99 percent for the checkout.",
+    "action": "Multiply 0.99 five times, which gives about 95 percent. Do not promise 99 percent, and add a retry or remove a call first.",
+    "difference": "The task is an availability promise for one request path, not a delivery of generated apps. The deciding fact is a chain of dependent calls with a high rate for each part, where the loss is easy to overlook.",
+    "stopsWhere": "The multiplication is wrong when the failures have a shared cause. If all five services run on one machine, they fail together, and the chance of a full success is higher than the product.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It ends its series at \"about one in twenty\". The product of four times 46 percent is about 4.5 percent, which agrees. The middle steps are rounded, but they lead to the same answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The four apps, the 46 percent, the correct first app and the broken app of the colleague are in the setup. The wrong answers are named by their content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "\"The promise needs four successes together\" and \"you multiply their chances\" give the reason, and the halving shows the size.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It names the error behind one in nine: it \"divides 46 percent by four, as if the four apps share one chance\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The 46 percent is attributed to ViBench and agrees with the claim. The one in twenty is shown as a calculation, and the advice about a second try is not attributed to the benchmark.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the benchmark, the year and the model, and it adds that \"your tool and your apps can have another rate\". That is the limit that changes the use of the number.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Count how many first tries a promise needs, and plan a check and a second try for each app\" is a practical step before a promise.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The chance for each app and its independence are both in the setup: \"each of your four apps has this chance, whatever happens to the others\".", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It repeats the 46 percent and does not say why the model reached only that rate.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the multiplication rule, and sentence two gives the chance of each app and the need for four successes. The benchmark comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule for successes that must all occur decides an availability promise for a chain of service calls.", "suggestedFix": "" }
+  ]
+}

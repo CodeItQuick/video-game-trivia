@@ -1,0 +1,26 @@
+{
+  "explanationKey": "mlXuPZGETH8q",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A check at the end of a chain tests each link together, so look at the point between the links before you blame one of them.",
+    "situation": "A clinic app must send a reminder by text message. A patient says that no reminder came. The developer wants the AI tool to rewrite the code that sends it. The account page of the message provider lists each message that it received from the app.",
+    "action": "Look at the list of the provider first. If the reminder is there, the app sent it, and the fault is in the delivery after that point.",
+    "difference": "The task is a message that goes out to a phone, not stored data that comes back to a page. The deciding fact is the record of a provider in the middle of a delivery, not a database value against a reload.",
+    "stopsWhere": "It gives no advice when nobody can see the point between the links, for example when the provider keeps no list. Then the end result is the only evidence.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that \"the new address is stored there\" and that the page \"does not show what the database holds\", which is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the label, the database, both reloads and the old address, all of which are in the setup. The older copy is marked as \"for example\".", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The label proves the save, and the old text after that proves that the page gets its value elsewhere. This is a reason and not a repetition.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who trusts the reload reads that it \"tests two things at once\" and that \"a missing save does not fit the label\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to \"look at the stored data before you ask the AI tool to repair the save\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The order of the label and the reloads, and the source of the label, come from the setup. No new fact of the club app carries the argument.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so there is no cause for one. The older copy is knowledge of how pages work.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea that a reload tests the save and the way back. Sentence two gives the deciding fact, the label from the database.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that one end check covers two links also decides where to look for a lost text message.", "suggestedFix": "" }
+  ]
+}

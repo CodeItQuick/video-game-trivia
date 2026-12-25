@@ -1,0 +1,26 @@
+{
+  "explanationKey": "BTLerEaKh95S",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A tester meets only the faults on the path that the tester takes, so a passed test says nothing about users who take another path.",
+    "situation": "A team tests a new expense app in the office, on fast wireless internet, and each upload of a receipt works. The sales staff will use the app on trains, where the connection stops for some minutes.",
+    "action": "Do one upload with the connection switched off in the middle, before the sales staff get the app.",
+    "difference": "The task is to plan a test before a release, not to diagnose a report from a user. The deciding fact is a connection that stops, not the control that receives typed letters.",
+    "stopsWhere": "It does not say which of many other paths to try first. With ten different groups of users and time for one test, a person needs a ranking by cost or by number.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Tab passes the calendar, and she never gets to it\" is the marked answer in other words, with no support for another one.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The order of the fields, the one press of Tab, the letters in the email field and the mouse of the testers are all displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It uses the rule that letters go to the control with the focus to find where Tab stopped, and compares that with the place of the calendar.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For an invisible focus on the calendar, it says that \"her letters do not appear in the email field\", which contradicts the setup.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It refers to no study, only to the behavior of a page.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No claim is attached to the question, so no limit is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a short check for work: \"put the mouse away and do the main task of the page one time with the keyboard alone\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That the testers used a mouse and picked a day before the email address is in the setup, and so is the single press of Tab.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The focus rule is knowledge of the subject. There is no research finding to explain.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The focus rule comes first, and the letters in the email field after one press come second. Together they decide the answer.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The sentence about the path of a tester also calls for a test with a lost connection, which has no keyboard in it.", "suggestedFix": "" }
+  ]
+}

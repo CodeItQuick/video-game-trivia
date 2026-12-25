@@ -1,0 +1,26 @@
+{
+  "explanationKey": "TIHEgB00BUVr",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A passed automatic check is evidence only for the conditions that its rules compare, and not for the purpose behind them.",
+    "situation": "A nightly job reports that the database backup is good. Its script tests that a backup file exists and that the file is larger than zero bytes. A manager wants to delete the old server and rely on the backup.",
+    "action": "Do not take the report as proof that the data can come back. Restore the backup on a spare machine and look at the data before the old server goes.",
+    "difference": "The task is a decision to delete a server, not a reading of labels. The deciding fact is that the script never restores a file, so the open risk is lost data and not a poor description.",
+    "stopsWhere": "It gives no more advice when the rules compare the full requirement, such as a check that a sum equals a known correct total. There the pass is enough, and a manual look adds little.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"a label exists, and it is not the word \\\"image\\\". A pass proves these two things and nothing else\" is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the two rules, the twenty labels, the painting and the blind visitor, which are all on the screen. The word \"photo\" is clearly an example, and the 2026 analysis is a supporting finding.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason: a check \"proves only what its rules compare\", and this check compares two things.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose the help for a blind visitor reads that the pass does not show \"that they help a blind visitor\", and the \"photo\" example shows how a useless label passes.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is marked by \"A 2026 analysis ... found 541 faults of meaning\", and the advice starts separately with \"Next time\". The statement that such checkers cannot see the faults is in the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 300 interfaces and the three commercial models. The second evaluation in the boundary changes nothing for the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to write beside each check what it compares, and to read some labels next to their pictures.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Both rules are in the setup: \"each picture had a label\" and \"now also rejects that word\". No new scenario fact carries the reasoning.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause near the finding is that checkers of this kind cannot see faults of meaning, and the claim says that syntactic checkers cannot see them.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one is the general idea about rules, and sentence two gives the two rules of this check. The study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a pass covers only the compared conditions decides the backup case, where the script tests only existence and size.", "suggestedFix": "" }
+  ]
+}

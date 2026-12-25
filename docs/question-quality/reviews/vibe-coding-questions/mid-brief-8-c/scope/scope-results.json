@@ -1,0 +1,83 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [
+    44,
+    54
+  ],
+  "results": [
+    {
+      "position": 36,
+      "questionKey": "AlWYDHx6kydj",
+      "claimIds": [
+        "vibe_coding-100"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"14 coding systems in 2026 with a best joint score of 0.553 on web\" is a benchmark, and \"23 failures across 4 apps\" and \"audited deliveries\" are observations of delivered apps."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 46,
+      "questionKey": "9guqanjOtTNO",
+      "claimIds": [
+        "vibe_coding-31"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"2026 case reports written by the builders\", \"Self-evaluated, narrow scope\"."
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "The source of the requirements decides how much the check says about other clinics.",
+          "inEvidence": "The reports measured the build time and whether the app met eight requirements.",
+          "standing": "wider",
+          "explanation": "The claim does not say where the eight requirements came from, and it reports no result at a second site. The missing fact is that requirements from the work of one site cover the needs of other sites less well. \"Narrow scope\" supports caution, but not this specific reason.",
+          "suggestedFix": "Ask what her check shows, with the answer that the app met the needs that she chose, in her own clinic, and that no one tested it in the other five."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 49,
+      "questionKey": "MpstV73FPAc+",
+      "claimIds": [
+        "vibe_coding-29"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"20 experiments with 737 participants\"."
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "population",
+          "inQuestion": "A person and an AI tool that \"redraws an old trail map from a photo\".",
+          "inEvidence": "People who give or receive instructions \"in vibe coding\", 737 participants.",
+          "standing": "wider",
+          "explanation": "The setup does not say that the tool writes code, so the player can read it as an image tool. The claim covers vibe coding and does not say that the tasks included other image work.",
+          "suggestedFix": "Start the setup with \"An AI coding tool writes the code that redraws an old trail map from a photo.\""
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "The finding is applied to an AI tool that redraws a map, with no mention of code.",
+          "inEvidence": "The finding is about vibe coding.",
+          "severity": "minor",
+          "explanation": "The setup leaves the coding context out. A player still learns the same action, which is to keep the instructions and let the AI evaluate.",
+          "suggestedFix": "Say in the setup that the AI tool writes code that draws the map."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "qBaDnPt3as1s",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "With little time, spend it on the possible fault that cannot be undone, before the faults that are frequent but cheap to repair.",
+    "situation": "Ten minutes remain before a release, and a reviewer can read one of two changes. One change edits the text of many buttons and often has typing errors, which a later release corrects. The other is a short script that deletes inactive customer records, and no backup of them exists.",
+    "action": "Read the deletion script first, and leave the button texts for a later release.",
+    "difference": "The task is the choice of a code change to review, not the choice of a test user. The deciding fact is that deleted records have no backup, and not a rule about age or insurance.",
+    "stopsWhere": "It gives poor advice when the cheap fault is so frequent that its total cost is larger than the rare permanent one, or when the permanent fault is almost impossible. The principle does not weigh likelihood.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It puts the \"pass for a fifteen-year-old\" first because the loss of the insurance cannot be repaired, which is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The desk, the minute, the insurance, the ten adult tests and the four sign-ups all appear in the question. No answer is named by a letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It contrasts a repair of \"a minute\" with an insurance that the desk \"cannot bring back\", and adds that adult tests say nothing about the age rule.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It accepts that a second account \"probably happens more often on Monday\" and then says that each one costs only a minute, so it meets the frequency argument directly.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to write beside the passed tests what they did not try and what a fault there costs.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The end of the insurance, the quick repair at the desk and the adult-only tests are all in the setup. The statement about frequency follows from \"Many of the customers on Monday already have an account\".", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so there is no cause for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "Sentence one gives the general idea, but sentence two says only that \"No test tried any of these four sign-ups\". That fact makes the four answers equal and does not choose one. The deciding fact, a repair in a minute against a lost insurance, comes in sentence three.", "suggestedFix": "Exchange the second and the third sentence, so that the desk and the insurance follow the general idea directly." },
+    { "check": "transfers", "passes": true, "reason": "The rule that a permanent fault comes before a frequent cheap one decides which change to review before a release.", "suggestedFix": "" }
+  ]
+}

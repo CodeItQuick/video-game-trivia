@@ -1,0 +1,319 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798202371940",
+  "questions": [
+    {
+      "position": 17,
+      "questionKey": "y8OQoUw4BuBD",
+      "setup": "An AI tool built your app, and it starts on your laptop. You send the same files to Ana and Ben, who both have new laptops. The project list has two groups of packages: one to run the app, and one only for developers. Ana installs both groups, and the app starts. Ben wants only to run the app, so he installs the first group. The install shows no error, but the app stops with \"chart-kit is missing\".",
+      "question": "Which fault in the project files explains the results of both colleagues?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The files do not name the setting that tells the app where chart-kit is"
+        },
+        {
+          "label": "B",
+          "text": "The list names a version of chart-kit that new laptops cannot use"
+        },
+        {
+          "label": "C",
+          "text": "The list does not name chart-kit, and you installed it by hand"
+        },
+        {
+          "label": "D",
+          "text": "The list has chart-kit in the group that is only for developers"
+        }
+      ]
+    },
+    {
+      "position": 18,
+      "questionKey": "+PTQwKpYgSQH",
+      "setup": "An AI tool built a report on cooking classes. Guests rate a class from 1 to 5. The report shows no error, and its average of 3.9 for all classes looks normal. The bread class has the ratings 5, 5 and none, and the report shows 4.3. The soup class has 1, 1 and none, and the report shows 1.7.",
+      "question": "How does the report treat a missing rating?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It counts it as 3, the middle of the scale"
+        },
+        {
+          "label": "B",
+          "text": "It counts it as 3.9, the average of all classes"
+        },
+        {
+          "label": "C",
+          "text": "It counts it as 0, the value of all empty cells"
+        },
+        {
+          "label": "D",
+          "text": "It leaves it out, and divides by two"
+        }
+      ]
+    },
+    {
+      "position": 24,
+      "questionKey": "VWczWtIFyq4Q",
+      "setup": "Your app prints tags for wine bottles on a roll that is 60 mm wide. The right side of each tag is missing. Four repairs by the AI changed the left, right, top and bottom margin. Each repair moved the tag, but the print still stops 50 mm from the left edge.",
+      "question": "Which cause fits a print that stops at the same place after each repair?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The right margin in the app is still too large"
+        },
+        {
+          "label": "B",
+          "text": "The tag in the app is wider than the roll in the printer"
+        },
+        {
+          "label": "C",
+          "text": "A paper setting is narrower than the roll in the printer"
+        },
+        {
+          "label": "D",
+          "text": "The AI removes the last repair each time that it makes a new one"
+        }
+      ]
+    },
+    {
+      "position": 34,
+      "questionKey": "+1DcNQcUDur/",
+      "setup": "Your ticket app reads a payment key from a settings file that you made by hand. With no key, the app uses the test mode of the payment service. That mode accepts each card and moves no money. A theater gets all files except your settings file. It starts the app, and a visitor buys a ticket for 20 euros.",
+      "question": "What do you predict for the first ticket that the theater sells?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The app refuses the card, and the visitor gets no ticket"
+        },
+        {
+          "label": "B",
+          "text": "The app accepts the card, and the 20 euros stay with the visitor"
+        },
+        {
+          "label": "C",
+          "text": "The app accepts the card, and you get the 20 euros"
+        },
+        {
+          "label": "D",
+          "text": "The app stops before the sale, and the theater sees an error"
+        }
+      ]
+    },
+    {
+      "position": 39,
+      "questionKey": "3lI3P8EGGWrD",
+      "setup": "An AI tool plans the kennels of a dog shelter. Your request grew to 20 lines of corrections, and two of them disagree about the kennel at the door. Its plan always puts a dog there. Since your correction in line 9, each dog has its own kennel. A colleague starts again with six lines. They list the 12 dogs and the 15 kennels, and they keep the kennel at the door empty. Her plan leaves the door free, but two dogs share a kennel.",
+      "question": "What is the most likely reason that two dogs share a kennel in the new plan?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The new lines lack a rule that one of the old corrections had added"
+        },
+        {
+          "label": "B",
+          "text": "The empty kennel at the door leaves too few kennels for all the dogs"
+        },
+        {
+          "label": "C",
+          "text": "The new lines disagree with each other, as two of the old lines did"
+        },
+        {
+          "label": "D",
+          "text": "The tool forgets a rule about the dogs when it plans the kennel at the door"
+        }
+      ]
+    },
+    {
+      "position": 47,
+      "questionKey": "QnvHlNFeY8Oy",
+      "setup": "An AI tool built two parts for your physiotherapy practice. You checked the import: its list shows the same dates as your paper book. You checked the chart: you picked ten dates from a calendar, and it placed each one correctly. Now the chart gets its dates from the import. Visits on 4 March appear at 3 April, visits on 5 March appear at 3 May, and visits on 20 March are missing.",
+      "question": "What went wrong when you connected the import and the chart?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The two parts read the clock of a different country"
+        },
+        {
+          "label": "B",
+          "text": "The import reads wrong dates from the file of visits"
+        },
+        {
+          "label": "C",
+          "text": "The two parts write a date in a different order"
+        },
+        {
+          "label": "D",
+          "text": "The chart sorts the dates as text and not by time"
+        }
+      ]
+    },
+    {
+      "position": 48,
+      "questionKey": "DiVPAehbhNq7",
+      "setup": "A kayak company wants a shorter booking form tonight, and no guest may miss a tour. An AI tool read 500 old forms and nothing else. It proposes to cut two fields that are usually empty: \"Fax number\" and \"Arrives by ferry\". The company has no fax. The guide reads each form, sets the meeting time, and answers messages tonight.",
+      "question": "What do you do with the two rarely used fields tonight?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Cut both fields, because almost no guest ever needed them"
+        },
+        {
+          "label": "B",
+          "text": "Cut the fax field, and ask the guide about the ferry"
+        },
+        {
+          "label": "C",
+          "text": "Keep both fields, because an empty field can still matter"
+        },
+        {
+          "label": "D",
+          "text": "Cut the fax field, and ask the tool about the ferry guests"
+        }
+      ]
+    },
+    {
+      "position": 56,
+      "questionKey": "5PY1ZDHYSOuG",
+      "setup": "An AI built the invoice export of your shop. It tested the export many times, and it writes that all tests pass. You have not opened the file. A benchmark let 16 AI models build whole web apps, and scored each app from the outside. Models that tested their own work more also tended to build more apps that worked.",
+      "question": "Which decision about your work with AI can this benchmark result guide?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Which rows to check first, if you have only ten minutes"
+        },
+        {
+          "label": "B",
+          "text": "Whether to send this export unopened, if all its tests pass"
+        },
+        {
+          "label": "C",
+          "text": "Which model to try first, if one tests its own work more"
+        },
+        {
+          "label": "D",
+          "text": "How many tests to request, if this export has a fault"
+        }
+      ]
+    },
+    {
+      "position": 61,
+      "questionKey": "pBf7Tdghz/WQ",
+      "setup": "In March you gave the AI this request for a ferry ticket page: \"Children under 6 travel free.\" In May the limit became 8. You changed the number in the code, and the page passes each test. Tomorrow the AI builds a separate page for groups. You give it the March request again, and no code.",
+      "question": "Why does the group page need more than your correction from May?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A correction of the code does not change the request"
+        },
+        {
+          "label": "B",
+          "text": "A page that passes its tests can still have a wrong limit"
+        },
+        {
+          "label": "C",
+          "text": "A correction by hand holds only until the AI works again"
+        },
+        {
+          "label": "D",
+          "text": "A request stops working when the limit behind it changes"
+        }
+      ]
+    },
+    {
+      "position": 68,
+      "questionKey": "v432rbLE/b+E",
+      "setup": "In a student course, Mara and Leo each built a shop app from requests to an AI. Both rate their own app eight out of ten. They write equally well, but Mara has the higher grade in computer science. In a 2026 study of 100 students, a higher grade of this kind went with better results in such work. Nobody tested the two apps yet.",
+      "question": "Which decision about the two apps can the teacher base on the grades alone?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Which of the two apps works better for a customer"
+        },
+        {
+          "label": "B",
+          "text": "Which of the two students gave the correct rating"
+        },
+        {
+          "label": "C",
+          "text": "Which of the two apps gets the first test today"
+        },
+        {
+          "label": "D",
+          "text": "Which of the two apps can go online without a test"
+        }
+      ]
+    },
+    {
+      "position": 73,
+      "questionKey": "O9bKZSKiLJ8o",
+      "setup": "An AI built the nightly backup for a vet clinic. You ask it three times if the backup works. Each time, it reads the log and gives you a longer yes. The log of last night says: \"Visits file: 40 of 40 MB copied.\" In the backup folder, you open the copy with the date of last night. The clinic adds visits each day, and it is June. The newest visit in the copy is from March.",
+      "question": "Which fault fits both the log and the copy that you opened?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The job stopped in March and made no new copy after that"
+        },
+        {
+          "label": "B",
+          "text": "The job copies a file that the clinic left in March"
+        },
+        {
+          "label": "C",
+          "text": "The job saves its new copies in some other folder"
+        },
+        {
+          "label": "D",
+          "text": "The job breaks off before it reaches the newest visits"
+        }
+      ]
+    },
+    {
+      "position": 81,
+      "questionKey": "v0b59+ZgWTgM",
+      "setup": "A dance school takes bookings only through an app that an AI platform built and runs. On Friday the platform raises its price by $40 a month, so the owner wants to leave. She has no copy yet, but she can export the code and the bookings. Nobody ever started the app anywhere else, and a developer needs about a week to move it. Each day without bookings costs the school about $300.",
+      "question": "Which moment to close the old account costs the school the least?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "As soon as the app takes real bookings at the new company"
+        },
+        {
+          "label": "B",
+          "text": "Before Friday, after she exports the code and the bookings"
+        },
+        {
+          "label": "C",
+          "text": "On the day that the move starts, so that no booking changes during the work"
+        },
+        {
+          "label": "D",
+          "text": "As soon as the developer can open the exported code and bookings"
+        }
+      ]
+    },
+    {
+      "position": 99,
+      "questionKey": "JKxL2JTqlPIS",
+      "setup": "An AI tool designed a job list for park rangers, with light gray text on white. Your testers read each line without a problem in the office. The rangers have the same phones and equally good eyes, but they read the list at noon, on open grass in full sun. You have one sunny lunch break for one more test.",
+      "question": "Which test tells you the most about whether the rangers can read the list at work?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A tester reads the list in the office on the darkest screen setting"
+        },
+        {
+          "label": "B",
+          "text": "An office colleague reads the list on a phone on the lawn outside"
+        },
+        {
+          "label": "C",
+          "text": "A ranger reads the list on her phone at a desk in the office"
+        },
+        {
+          "label": "D",
+          "text": "Ten more colleagues read the list on their phones in the office"
+        }
+      ]
+    }
+  ]
+}

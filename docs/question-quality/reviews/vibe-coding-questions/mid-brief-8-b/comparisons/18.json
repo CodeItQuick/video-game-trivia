@@ -1,0 +1,7 @@
+{
+  "questionKey": "re17mZrTu96y",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author and the reviewer both describe a hand calculation on small cases that shows how a report handles a missing value. The question asks exactly for that treatment. It goes from the shown results 4.3 and 1.7 back to the hidden rule, so diagnosis fits. Each answer is a real way to treat an empty value, and only the calculation separates them.",
+  "flags": []
+}

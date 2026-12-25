@@ -1,0 +1,111 @@
+{
+  "questionKey": "SJYFl8Edvdzt",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Low-contrast text passed a test indoors, but its users read it in bright sun. With time for one more test, which one best predicts whether they can read it on the job?",
+  "inferredObjective": "The player can find the condition that separates a test from real use and choose the test that reproduces it.",
+  "givenInformation": [
+    "The list has light gray text on white.",
+    "Testers read it without a problem in the office.",
+    "The rangers have the same phones and equally good eyes.",
+    "The rangers read at noon, on open grass in full sun.",
+    "There is one sunny lunch break for one test."
+  ],
+  "explanationOnly": [
+    "An AI tool made the design."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Phones and eyes are equal, so light is the only stated difference between the office test and the work. Only this test puts the list in sunlight.",
+  "confidence": 0.96,
+  "inferredConcept": "A test predicts real use when it reproduces the condition that differs, and not when it adds more of what is already the same.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "The rangers have the same phones and equally good eyes",
+    "at noon, on open grass in full sun",
+    "one sunny lunch break"
+  ],
+  "assumedKnowledge": [
+    "Bright light makes text with low contrast on a phone harder to read."
+  ],
+  "assumptions": [
+    {
+      "text": "Sunlight affects the reading of light gray text on a phone.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The colleague can stand in for a ranger as a reader.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The words \"the same phones and equally good eyes\"."
+    },
+    {
+      "text": "The lawn is in the sun during the test.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It moves the same type of phone and eye into the light that the rangers have at work.",
+      "assumptions": [
+        "The lawn is in the sun at lunch."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only test that reproduces the one stated difference.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A dark screen is hard to read, as a phone in the sun is, so it can stand in for bad conditions.",
+      "assumptions": [
+        "A dim screen indoors has the same effect as glare."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It is only an approximation of the sun, and the real sun is available during the break.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A real user on her own device is normally a better tester than a colleague.",
+      "assumptions": [
+        "The rangers differ from the testers in phone or sight."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup makes phones and eyes equal, so a ranger at a desk repeats the test that already passed.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Ten more readers make the result less dependent on a few persons.",
+      "assumptions": [
+        "The doubt is about variation between readers."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "More readers in the office say nothing about the sun.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "the most",
+      "decidedBy": "The evidence that a test gives about whether the rangers can read the list at work.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

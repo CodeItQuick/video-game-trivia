@@ -1,0 +1,111 @@
+{
+  "questionKey": "27a1exCoVwra",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two versions of a gate service ran for 50 hours, and the memory use of both kept rising. Do these results justify a week of operation for one, both or neither?",
+  "inferredObjective": "The player can see that a steady resource increase in a shorter run leaves a longer run unproven, whoever wrote the code.",
+  "givenInformation": [
+    "The service must run for a week without a restart.",
+    "One version is generated and one is written by a developer.",
+    "Both pass functional tests that take ten minutes.",
+    "Both still work after 50 hours of normal traffic.",
+    "The memory of both grew steadily and did not level off."
+  ],
+  "explanationOnly": [
+    "Which version the AI tool built"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A week is 168 hours. The run covered 50 hours, and the memory still grew at its end, so neither version is shown to survive the remaining time.",
+  "confidence": 0.98,
+  "inferredConcept": "A test clears only the conditions that it covers, and a rising trend forbids an extension of its result to a longer time.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "It must run for a full week without a restart",
+    "The memory in use grew steadily in both, and it did not level off"
+  ],
+  "assumedKnowledge": [
+    "A process that uses all available memory fails."
+  ],
+  "assumptions": [
+    {
+      "text": "The required time is longer than the tested time.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The memory limit and the rate of growth are not known, so the growth can reach the limit in a week.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "The memory limit and the use after 50 hours. The answer says only \"can\", and the results as given do not clear a version without these numbers."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks which version is the better choice if one must be used.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The question asks what \"these results clear for a week\", and the results are the same for both versions."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The trend continues past the measured time, and nothing in the results shows that it stops before the memory is full.",
+      "assumptions": [
+        "Memory is finite."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It claims only a risk that the measured growth supports, and that risk is enough to refuse clearance.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A developer understands the written code and can control its memory use better.",
+      "assumptions": [
+        "The hand-written version does not have the growth."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The hand-written version showed the same steady growth, so its author gives no protection.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Fifty hours of normal traffic is a serious run, and no gate failed in that time.",
+      "assumptions": [
+        "The remaining 118 hours behave as the first 50."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The memory use is not constant, so the later hours have less free memory than the tested hours.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The functional tests exercise the full behavior, and both versions pass.",
+      "assumptions": [
+        "Correct function in ten minutes implies correct function in a week."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The tests end after ten minutes and cannot show a fault that needs days.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Which version do these results clear for a week at the gates\" uses \"clear\" in the sense of \"approve\". The sentence is understandable, but the word is an idiom that a non-native reader can find slow.",
+      "recommendation": "Replace \"clear\" with a plain phrase, such as \"show to be ready\"."
+    }
+  ],
+  "verdict": "keep"
+}

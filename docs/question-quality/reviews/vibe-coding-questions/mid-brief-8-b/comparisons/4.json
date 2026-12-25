@@ -1,0 +1,7 @@
+{
+  "questionKey": "vnrSY2boptkh",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to choose test results that show the conditions of a fault. The reviewer adds that each result changes one condition, which is the written required knowledge. The player selects two results for a message with limited space, so practical application fits. The choice needs a comparison of each result with the failed test, and not a term or a study.",
+  "flags": []
+}

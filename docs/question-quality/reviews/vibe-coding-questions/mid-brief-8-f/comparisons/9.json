@@ -1,0 +1,7 @@
+{
+  "questionKey": "PSZFifG2CceN",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective traces two results to a fact that the request leaves out, and the reviewer names the same gap as an open case in the request. The question asks what explains the difference, so diagnosis fits. The player must calculate 24 by three and by four to see that neither page has a calculation fault.",
+  "flags": []
+}

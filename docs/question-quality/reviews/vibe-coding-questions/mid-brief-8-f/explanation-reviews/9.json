@@ -1,0 +1,26 @@
+{
+  "explanationKey": "SgtwJNf1liwf",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Two results can differ and both be correct when the request leaves a case open, so find the open case and decide it before you look for an error.",
+    "situation": "Two developers each ask an AI tool for a button that deletes a customer. One version also removes the old invoices of the customer. The other version keeps them. The request says only \"delete the customer\", and both buttons do what their code intends.",
+    "action": "Do not report either button as broken. Decide what must happen to the invoices, and write that in the request.",
+    "difference": "The task is a delete action with related records, not a calculation. The deciding fact is an unstated effect on other data, not an empty value in an average.",
+    "stopsWhere": "It does not help when the request does state the case and one result ignores it. Then one result is wrong, and a clearer request is not the repair.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It states that \"the request does not say how a missed dive counts\" and derives both averages from that gap.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 24 points follow from three dives of 8, and the numbers 8.0, 6.0 and four dives are displayed. Mia is in the setup too.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the two divisions, by three dives and by four, and says that each page \"picked another meaning for the missed dive\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who blames a wrong divisor reads that both pages calculate correctly and that \"neither number of dives is wrong yet\", because no rule was given.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is reported, so nothing can be confused with a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry and therefore no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"look for an empty value in the data, and say in the request how it counts\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The missed dive, the scores and the number of dives in the contest are all given before the question.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives a cause only for the two averages of the scenario, by arithmetic. It explains no research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the open case that lets \"two correct calculations\" differ, and then names the missed dive of Leo.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a case that the request leaves open also decides what to do with two different delete buttons.", "suggestedFix": "" }
+  ]
+}

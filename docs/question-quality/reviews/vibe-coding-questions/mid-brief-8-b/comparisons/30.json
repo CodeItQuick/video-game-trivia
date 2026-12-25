@@ -1,0 +1,7 @@
+{
+  "questionKey": "EtDypnoITCSA",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author and the reviewer both describe a test whose expected value comes from a faulty earlier part, and both ask for its result. The player must see that the hand total starts from the price of the tool, and then calculate $33 on both sides. The answers are results of a described procedure, so prediction fits. The setup states the extra hour but not the outcome of the test.",
+  "flags": []
+}

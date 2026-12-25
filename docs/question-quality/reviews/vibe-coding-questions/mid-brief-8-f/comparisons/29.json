@@ -1,0 +1,7 @@
+{
+  "questionKey": "n6+EzQmFkCw7",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives use the results between the steps to find the faulty step of a calculation. The answers are four possible faults, so diagnosis fits. The player needs the correct total, the nine rows and a short division, and the setup does not say that the extra row is the fault.",
+  "flags": []
+}

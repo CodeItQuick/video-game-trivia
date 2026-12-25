@@ -1,0 +1,97 @@
+{
+  "questionKey": "1MEDJif8vpO/",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "\"Beginners in your programming course\" who use an AI assistant.",
+      "inEvidence": "52 students with an LLM teaching assistant, and 20 introductory students with ChatGPT.",
+      "standing": "match",
+      "explanation": "Course beginners are the people who were studied, and the question does not move to professionals.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Students ask for help with an exercise, and send a picture with \"Fix this\".",
+      "inEvidence": "Debugging queries on course tasks, with \"short requests with little context\".",
+      "standing": "match",
+      "explanation": "The message is an example of a short debugging request without a description. The picture is an added detail that leaves the same facts out.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The message lacks the entered numbers and the wanted total, and the new question asks for them.",
+      "inEvidence": "Many queries \"gave no description of the problem or the intended behavior\".",
+      "standing": "match",
+      "explanation": "The wanted total is the intended behavior, and the entered numbers describe the problem. The question asks which facts arrive, and does not claim a measured gain in repairs, which the studies do not report.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Beginners give too little context, so the message box must ask for it.",
+      "inEvidence": "Novices mostly send little context and \"rarely refined\" their prompts.",
+      "standing": "match",
+      "explanation": "The shortage is on the side of the novice in both texts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The case stays with exercises in a course.",
+      "inEvidence": "\"Students on course tasks, not builders of whole apps\", partly in the GPT-3.5 era.",
+      "standing": "match",
+      "explanation": "The setup respects the main limit. The age of the model does not change which facts are absent from the message.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The message is \"typical\", and the best question is the one that gets the facts for a check.",
+      "inEvidence": "Novices \"mostly\" send short requests, at moderate grade.",
+      "standing": "match",
+      "explanation": "\"Typical\" is no stronger than \"mostly\", and the answer promises no solved exercise.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"More than 2,500 queries from 52 students to an LLM teaching assistant over a 2023 semester\" and \"a 2025 lab study of 20 introductory students with ChatGPT\", with no assigned conditions named" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The added question gets the assistant the facts to check a total.",
+      "inEvidence": "The studies describe what the queries left out.",
+      "severity": "none",
+      "explanation": "The link is between the words of the prompt and the facts that it asks for. No effect on learning or on repairs is stated.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The setup speaks of a typical message in a course.",
+      "inEvidence": "Patterns across the queries of a group.",
+      "severity": "none",
+      "explanation": "The subject stays a group of beginners, and no single student is predicted.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"A typical message\" lacks the facts.",
+      "inEvidence": "\"Many debugging queries\" gave no description.",
+      "severity": "none",
+      "explanation": "\"Typical\" leaves room for students who do give context.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The cause of the wrong invoice total stays open.",
+      "inEvidence": "No comparison of systems is in the claim.",
+      "severity": "none",
+      "explanation": "The player selects what to ask, and does not explain a fault from a measured difference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A course assistant for beginners.",
+      "inEvidence": "One teaching assistant and ChatGPT, with students.",
+      "severity": "none",
+      "explanation": "The question applies a result about students to students, on the same kind of task.",
+      "suggestedFix": ""
+    }
+  ]
+}

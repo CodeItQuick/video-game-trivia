@@ -1,0 +1,563 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 17,
+      "questionKey": "y8OQoUw4BuBD",
+      "setup": "An AI tool built your app, and it starts on your laptop. You send the same files to Ana and Ben, who both have new laptops. The project list has two groups of packages: one to run the app, and one only for developers. Ana installs both groups, and the app starts. Ben wants only to run the app, so he installs the first group. The install shows no error, but the app stops with \"chart-kit is missing\".",
+      "question": "Which fault in the project files explains the results of both colleagues?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The files do not name the setting that tells the app where chart-kit is"
+        },
+        {
+          "label": "B",
+          "text": "The list names a version of chart-kit that new laptops cannot use"
+        },
+        {
+          "label": "C",
+          "text": "The list does not name chart-kit, and you installed it by hand"
+        },
+        {
+          "label": "D",
+          "text": "The list has chart-kit in the group that is only for developers"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a missing package from what two installs of the same files have in common and where they differ.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "an install command downloads the packages that the project list names",
+          "an app stops if a package that it loads is not installed"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can use the difference between two installs to find a package that is declared in the wrong dependency group.",
+        "inferredConcept": "Something that is needed at run time must be declared as a run-time dependency, and a comparison of two setups that differ in one thing isolates the cause.",
+        "selectedReason": "The only difference between Ana and Ben is the developer group. Ana has chart-kit and Ben does not, so chart-kit comes from the developer group, although the app needs it to run.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "Ana installs both groups, and the app starts",
+          "he installs the first group",
+          "the app stops with \"chart-kit is missing\""
+        ],
+        "assumedKnowledge": [
+          "An install fetches only the packages that the chosen groups name"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 18,
+      "questionKey": "+PTQwKpYgSQH",
+      "setup": "An AI tool built a report on cooking classes. Guests rate a class from 1 to 5. The report shows no error, and its average of 3.9 for all classes looks normal. The bread class has the ratings 5, 5 and none, and the report shows 4.3. The soup class has 1, 1 and none, and the report shows 1.7.",
+      "question": "How does the report treat a missing rating?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It counts it as 3, the middle of the scale"
+        },
+        {
+          "label": "B",
+          "text": "It counts it as 3.9, the average of all classes"
+        },
+        {
+          "label": "C",
+          "text": "It counts it as 0, the value of all empty cells"
+        },
+        {
+          "label": "D",
+          "text": "It leaves it out, and divides by two"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose how a report treats a missing value from two cases that you can work out by hand.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "how to calculate an average",
+          "the middle of a scale from 1 to 5 is 3"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can recompute a small result by hand to discover a silent rule for missing data.",
+        "inferredConcept": "A plausible total can hide a silent substitution for missing data, and a few small cases with a known answer expose it.",
+        "selectedReason": "With a blank of 3, bread is 13 / 3 = 4.3 and soup is 5 / 3 = 1.7. Both match the report. No other option gives these two values.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "The bread class has the ratings 5, 5 and none, and the report shows 4.3",
+          "The soup class has 1, 1 and none, and the report shows 1.7"
+        ],
+        "assumedKnowledge": [
+          "How to compute an average"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 24,
+      "questionKey": "VWczWtIFyq4Q",
+      "setup": "Your app prints tags for wine bottles on a roll that is 60 mm wide. The right side of each tag is missing. Four repairs by the AI changed the left, right, top and bottom margin. Each repair moved the tag, but the print still stops 50 mm from the left edge.",
+      "question": "Which cause fits a print that stops at the same place after each repair?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The right margin in the app is still too large"
+        },
+        {
+          "label": "B",
+          "text": "The tag in the app is wider than the roll in the printer"
+        },
+        {
+          "label": "C",
+          "text": "A paper setting is narrower than the roll in the printer"
+        },
+        {
+          "label": "D",
+          "text": "The AI removes the last repair each time that it makes a new one"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a fault from the one thing that did not change through four repairs.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a margin is the empty space beside a print",
+          "print software uses a paper size from a setting"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see that a symptom which does not react to a series of repairs has its cause outside the thing that the repairs change.",
+        "inferredConcept": "When the symptom stays constant while one variable changes, the cause is a fixed limit elsewhere and not that variable.",
+        "selectedReason": "The limit stays at 50 mm while the tag moves, so it does not come from the margins. It is 10 mm less than the roll, which fits a page width that is set too narrow.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "a roll that is 60 mm wide",
+          "Each repair moved the tag",
+          "the print still stops 50 mm from the left edge"
+        ],
+        "assumedKnowledge": [
+          "A print system has a paper size setting, and it cuts content outside that size"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 34,
+      "questionKey": "+1DcNQcUDur/",
+      "setup": "Your ticket app reads a payment key from a settings file that you made by hand. With no key, the app uses the test mode of the payment service. That mode accepts each card and moves no money. A theater gets all files except your settings file. It starts the app, and a visitor buys a ticket for 20 euros.",
+      "question": "What do you predict for the first ticket that the theater sells?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The app refuses the card, and the visitor gets no ticket"
+        },
+        {
+          "label": "B",
+          "text": "The app accepts the card, and the 20 euros stay with the visitor"
+        },
+        {
+          "label": "C",
+          "text": "The app accepts the card, and you get the 20 euros"
+        },
+        {
+          "label": "D",
+          "text": "The app stops before the sale, and the theater sees an error"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict what an app does for a client when a setting is missing and the app continues without it.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "a payment key connects an app to the account that receives the money",
+          "a settings file is separate from the code of an app"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can trace a missing configuration file through a silent fallback to its business effect.",
+        "inferredConcept": "A silent default for missing configuration hides a failure, because the system appears to work while it does not do the real job.",
+        "selectedReason": "No settings file means no key, and no key means test mode. The card is accepted and no money moves, so the visitor keeps the 20 euros.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "With no key, the app uses the test mode",
+          "accepts each card and moves no money",
+          "gets all files except your settings file"
+        ],
+        "assumedKnowledge": [],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 39,
+      "questionKey": "3lI3P8EGGWrD",
+      "setup": "An AI tool plans the kennels of a dog shelter. Your request grew to 20 lines of corrections, and two of them disagree about the kennel at the door. Its plan always puts a dog there. Since your correction in line 9, each dog has its own kennel. A colleague starts again with six lines. They list the 12 dogs and the 15 kennels, and they keep the kennel at the door empty. Her plan leaves the door free, but two dogs share a kennel.",
+      "question": "What is the most likely reason that two dogs share a kennel in the new plan?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The new lines lack a rule that one of the old corrections had added"
+        },
+        {
+          "label": "B",
+          "text": "The empty kennel at the door leaves too few kennels for all the dogs"
+        },
+        {
+          "label": "C",
+          "text": "The new lines disagree with each other, as two of the old lines did"
+        },
+        {
+          "label": "D",
+          "text": "The tool forgets a rule about the dogs when it plans the kennel at the door"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a new fault after a fresh request as a rule that the old request held.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a new request does not hold the corrections of an old one"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a fresh, shorter prompt loses the rules that earlier corrections added, unless someone carries them over.",
+        "inferredConcept": "A clean restart removes contradictions, but it also removes each requirement that lived only in the old history.",
+        "selectedReason": "One dog per kennel came from the correction in line 9. The new lines hold the dogs, the kennels and the door rule, and not that rule, so the tool does not know it.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "Since your correction in line 9, each dog has its own kennel",
+          "They list the 12 dogs and the 15 kennels, and they keep the kennel at the door empty"
+        ],
+        "assumedKnowledge": [
+          "A new request to an AI tool does not carry the rules of the old one"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 47,
+      "questionKey": "QnvHlNFeY8Oy",
+      "setup": "An AI tool built two parts for your physiotherapy practice. You checked the import: its list shows the same dates as your paper book. You checked the chart: you picked ten dates from a calendar, and it placed each one correctly. Now the chart gets its dates from the import. Visits on 4 March appear at 3 April, visits on 5 March appear at 3 May, and visits on 20 March are missing.",
+      "question": "What went wrong when you connected the import and the chart?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The two parts read the clock of a different country"
+        },
+        {
+          "label": "B",
+          "text": "The import reads wrong dates from the file of visits"
+        },
+        {
+          "label": "C",
+          "text": "The two parts write a date in a different order"
+        },
+        {
+          "label": "D",
+          "text": "The chart sorts the dates as text and not by time"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a fault that appears only when two parts exchange their data.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a date in numbers can start with the day or with the month",
+          "April is month 4 and May is month 5"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can recognize a swap of day and month from its symptoms, and can see that two correct parts can disagree on a format.",
+        "inferredConcept": "Parts that pass their own checks can still fail together when they do not agree on the format of the data that they exchange.",
+        "selectedReason": "4/3 read as month 4, day 3 is 3 April, and 5/3 becomes 3 May. 20/3 has no month 20, so the visit disappears. The day and the month change places between the parts.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "Visits on 4 March appear at 3 April",
+          "visits on 5 March appear at 3 May",
+          "visits on 20 March are missing"
+        ],
+        "assumedKnowledge": [
+          "Some date formats put the day first and others put the month first"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 48,
+      "questionKey": "DiVPAehbhNq7",
+      "setup": "A kayak company wants a shorter booking form tonight, and no guest may miss a tour. An AI tool read 500 old forms and nothing else. It proposes to cut two fields that are usually empty: \"Fax number\" and \"Arrives by ferry\". The company has no fax. The guide reads each form, sets the meeting time, and answers messages tonight.",
+      "question": "What do you do with the two rarely used fields tonight?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Cut both fields, because almost no guest ever needed them"
+        },
+        {
+          "label": "B",
+          "text": "Cut the fax field, and ask the guide about the ferry"
+        },
+        {
+          "label": "C",
+          "text": "Keep both fields, because an empty field can still matter"
+        },
+        {
+          "label": "D",
+          "text": "Cut the fax field, and ask the tool about the ferry guests"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose who decides on a proposed cut from the facts that each side has about the use of a field.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "an AI tool knows about a company only what it receives",
+          "a ferry has fixed arrival times"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can separate low use from low importance, and can ask the person who uses the data before a removal.",
+        "inferredConcept": "How often a thing is used does not show what depends on it, so ask the person who relies on it before you remove it.",
+        "selectedReason": "Without a fax, the fax number has no use. A ferry arrival can change the meeting time, and the guide knows this and can answer before the deadline.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "no guest may miss a tour",
+          "and nothing else",
+          "The company has no fax",
+          "The guide reads each form, sets the meeting time, and answers messages tonight"
+        ],
+        "assumedKnowledge": [
+          "A ferry timetable can limit when a guest can meet the guide"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 56,
+      "questionKey": "5PY1ZDHYSOuG",
+      "setup": "An AI built the invoice export of your shop. It tested the export many times, and it writes that all tests pass. You have not opened the file. A benchmark let 16 AI models build whole web apps, and scored each app from the outside. Models that tested their own work more also tended to build more apps that worked.",
+      "question": "Which decision about your work with AI can this benchmark result guide?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Which rows to check first, if you have only ten minutes"
+        },
+        {
+          "label": "B",
+          "text": "Whether to send this export unopened, if all its tests pass"
+        },
+        {
+          "label": "C",
+          "text": "Which model to try first, if one tests its own work more"
+        },
+        {
+          "label": "D",
+          "text": "How many tests to request, if this export has a fault"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret which decision a link between self-testing and working apps supports.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "two things that go together do not prove that one causes the other",
+          "a tendency across a group does not settle one single case"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can match a tendency across AI models to a decision of the same kind, and does not use it as proof about one unchecked file.",
+        "inferredConcept": "A correlation across a group guides a choice between members of the group, but it does not verify a single result.",
+        "selectedReason": "The result compares models, so it can guide a choice between models. It is a tendency, so it supports a first try and says nothing certain about one export, its rows or a number of tests.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "Models that tested their own work more also tended to build more apps that worked.",
+          "let 16 AI models build whole web apps",
+          "You have not opened the file."
+        ],
+        "assumedKnowledge": [
+          "A tendency across many cases does not prove a single case"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 61,
+      "questionKey": "pBf7Tdghz/WQ",
+      "setup": "In March you gave the AI this request for a ferry ticket page: \"Children under 6 travel free.\" In May the limit became 8. You changed the number in the code, and the page passes each test. Tomorrow the AI builds a separate page for groups. You give it the March request again, and no code.",
+      "question": "Why does the group page need more than your correction from May?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A correction of the code does not change the request"
+        },
+        {
+          "label": "B",
+          "text": "A page that passes its tests can still have a wrong limit"
+        },
+        {
+          "label": "C",
+          "text": "A correction by hand holds only until the AI works again"
+        },
+        {
+          "label": "D",
+          "text": "A request stops working when the limit behind it changes"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish what a correction of the code changes from what it leaves in the request.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "the AI works from the request and the files that it receives"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player sees that a fix in generated code leaves the source request old, so the next page built from that request gets the old rule.",
+        "inferredConcept": "A fix in a derived output does not reach other outputs that come from the same uncorrected source.",
+        "selectedReason": "The AI sees only the March request, which still says 6. The May correction went into the code, and the AI does not get that code.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "You changed the number in the code",
+          "You give it the March request again, and no code."
+        ],
+        "assumedKnowledge": [],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 73,
+      "questionKey": "O9bKZSKiLJ8o",
+      "setup": "An AI built the nightly backup for a vet clinic. You ask it three times if the backup works. Each time, it reads the log and gives you a longer yes. The log of last night says: \"Visits file: 40 of 40 MB copied.\" In the backup folder, you open the copy with the date of last night. The clinic adds visits each day, and it is June. The newest visit in the copy is from March.",
+      "question": "Which fault fits both the log and the copy that you opened?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The job stopped in March and made no new copy after that"
+        },
+        {
+          "label": "B",
+          "text": "The job copies a file that the clinic left in March"
+        },
+        {
+          "label": "C",
+          "text": "The job saves its new copies in some other folder"
+        },
+        {
+          "label": "D",
+          "text": "The job breaks off before it reaches the newest visits"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a backup fault from the opened copy when the AI and its log report success.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a backup job copies a file from one place to another",
+          "a job that breaks off copies only a part of a file"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player combines a success log with the content of the backup, and finds that the job completes correctly on the wrong source file.",
+        "inferredConcept": "A process can report success on the wrong input, so a check must look at the content of the output.",
+        "selectedReason": "A full copy of an old source file gives a complete log, a new date and old content. Each other fault conflicts with the log or with the dated copy.",
+        "solutionMethod": "elimination",
+        "decisiveClues": [
+          "Visits file: 40 of 40 MB copied.",
+          "the copy with the date of last night",
+          "The newest visit in the copy is from March."
+        ],
+        "assumedKnowledge": [
+          "A copy job can point to a file that is no longer in use"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 81,
+      "questionKey": "v0b59+ZgWTgM",
+      "setup": "A dance school takes bookings only through an app that an AI platform built and runs. On Friday the platform raises its price by $40 a month, so the owner wants to leave. She has no copy yet, but she can export the code and the bookings. Nobody ever started the app anywhere else, and a developer needs about a week to move it. Each day without bookings costs the school about $300.",
+      "question": "Which moment to close the old account costs the school the least?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "As soon as the app takes real bookings at the new company"
+        },
+        {
+          "label": "B",
+          "text": "Before Friday, after she exports the code and the bookings"
+        },
+        {
+          "label": "C",
+          "text": "On the day that the move starts, so that no booking changes during the work"
+        },
+        {
+          "label": "D",
+          "text": "As soon as the developer can open the exported code and bookings"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose when to leave a platform by comparing its fee with the cost of a time without the app.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "an app can need more than its files to run",
+          "an account that is closed no longer runs the app"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player compares the small cost of an overlap with the large cost of downtime, and keeps the old service until the new one is proven in use.",
+        "inferredConcept": "Keep the old system until its replacement works in real use, when downtime costs more than the overlap.",
+        "selectedReason": "Closure before the new app works stops all bookings, and one such day costs more than several months of the price rise. The first moment with no lost day is when the new app takes real bookings.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "raises its price by $40 a month",
+          "a developer needs about a week to move it",
+          "Each day without bookings costs the school about $300.",
+          "takes bookings only through an app that an AI platform built and runs"
+        ],
+        "assumedKnowledge": [
+          "Exported code does not take bookings until somebody runs it"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 99,
+      "questionKey": "JKxL2JTqlPIS",
+      "setup": "An AI tool designed a job list for park rangers, with light gray text on white. Your testers read each line without a problem in the office. The rangers have the same phones and equally good eyes, but they read the list at noon, on open grass in full sun. You have one sunny lunch break for one more test.",
+      "question": "Which test tells you the most about whether the rangers can read the list at work?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A tester reads the list in the office on the darkest screen setting"
+        },
+        {
+          "label": "B",
+          "text": "An office colleague reads the list on a phone on the lawn outside"
+        },
+        {
+          "label": "C",
+          "text": "A ranger reads the list on her phone at a desk in the office"
+        },
+        {
+          "label": "D",
+          "text": "Ten more colleagues read the list on their phones in the office"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the test that copies the condition in which the users differ from the testers.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "sunlight on a screen makes pale text harder to read"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player finds the condition that differs between the test and the real use, and chooses the test that reproduces it.",
+        "inferredConcept": "A test predicts real use only if it reproduces the condition that differs from the earlier test.",
+        "selectedReason": "Phones and eyes are the same, so the sunlight is the only difference that matters. Only the test on the lawn puts the screen in that light.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "the same phones and equally good eyes",
+          "at noon, on open grass in full sun",
+          "one sunny lunch break"
+        ],
+        "assumedKnowledge": [
+          "Bright sunlight reduces the contrast that a person sees on a screen"
+        ],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

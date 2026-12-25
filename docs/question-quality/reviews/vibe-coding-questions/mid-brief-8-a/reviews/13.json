@@ -1,0 +1,33 @@
+{
+  "questionKey": "ayQaoNskA4rf",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Models did worse with Chinese instructions in a test. Your Chinese request and its exact translation both give the same wrong helper price. What conclusion agrees with both facts?",
+  "inferredObjective": "The player can separate an effect of the request language from an error that a missing requirement causes.",
+  "givenInformation": ["Nine models solved fewer tasks with Chinese instructions than with English ones", "The request lists prices for adults, children and dogs", "Helpers travel free, but you did not know the Chinese word for them", "An exact English translation gave a second page", "Both pages charge helpers the full price, and the other prices are correct"],
+  "explanationOnly": ["The year of the test", "The number of models in the test"],
+  "selectedAnswer": "C",
+  "selectedReason": "The test shows that language can matter. The same error in both languages shows that the cause here is the absent rule about helpers, which a translation cannot add.",
+  "confidence": 0.97,
+  "inferredConcept": "A change of form does not supply a requirement that the request omits.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["solved fewer tasks with Chinese instructions than with English ones", "Your request lists the prices for adults, children and dogs", "An exact English translation", "Both pages charge helpers the full price"],
+  "assumedKnowledge": ["A tool cannot reliably apply a price rule that the request does not state"],
+  "assumptions": [
+    { "text": "The request does not mention the helpers", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup lists three groups in the request and says that the word for helpers was unknown." },
+    { "text": "The free travel of helpers is a rule of this ferry that a model cannot assume", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The test found better results in English, so English is the safer language for a request.", "assumptions": ["The wrong price comes from the Chinese language"], "contradictsScenario": true, "standing": "wrong", "reason": "The English request already gave the same wrong price.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The two ferry pages have the same prices, so the language made no difference here.", "assumptions": ["Two pages outweigh the test of nine models"], "contradictsScenario": true, "standing": "wrong", "reason": "The test found a difference between the languages.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It accepts the test result and explains why both pages share one error.", "assumptions": ["The request omits the rule for helpers"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with each given fact and names the information that both requests lack.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A model with knowledge of ferries possibly knows that helpers often travel free.", "assumptions": ["This price rule is common knowledge about ferries"], "contradictsScenario": false, "standing": "wrong", "reason": "The price is a decision of this ferry, and one sentence states it. The model made each stated price correct.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

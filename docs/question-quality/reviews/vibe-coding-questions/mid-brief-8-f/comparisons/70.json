@@ -1,0 +1,7 @@
+{
+  "questionKey": "PBUjjaWznFaB",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective separates a fault in old code from a fault that the new version wrote into shared data. The reviewer isolates the same two causes with old code on old data. The player chooses a test, so practical application fits. The answer needs the knowledge that imported data stays, which the author expects.",
+  "flags": []
+}

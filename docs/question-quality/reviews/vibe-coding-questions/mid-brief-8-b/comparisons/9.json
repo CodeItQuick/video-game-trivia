@@ -1,0 +1,7 @@
+{
+  "questionKey": "PSZFifG2CceN",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author writes about a fact that the request leaves out, and the reviewer writes about a case that the request leaves open. Both ask the player to trace two different results to that gap and not to a calculation fault. The question asks what explains the averages, so diagnosis fits. The player divides 24 points by three and by four, which needs only the listed knowledge of an average.",
+  "flags": []
+}

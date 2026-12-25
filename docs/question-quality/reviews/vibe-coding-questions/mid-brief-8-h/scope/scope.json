@@ -1,0 +1,39 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutClaim": [
+    17,
+    18,
+    24,
+    34,
+    39,
+    47,
+    48,
+    61,
+    73,
+    81,
+    99
+  ],
+  "questions": [
+    {
+      "position": 56,
+      "questionKey": "5PY1ZDHYSOuG",
+      "setup": "An AI built the invoice export of your shop. It tested the export many times, and it writes that all tests pass. You have not opened the file. A benchmark let 16 AI models build whole web apps, and scored each app from the outside. Models that tested their own work more also tended to build more apps that worked.",
+      "question": "Which decision about your work with AI can this benchmark result guide?",
+      "correctAnswer": "Which model to try first, if one tests its own work more",
+      "wrongAnswers": [
+        "Whether to send this export unopened, if all its tests pass",
+        "How many tests to request, if this export has a fault",
+        "Which rows to check first, if you have only ten minutes"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-14",
+          "claim": "Self-testing during generation predicts whether a generated application works, with a Pearson correlation of 0.72 against end-to-end accuracy",
+          "grade": "moderate",
+          "boundary": "Vibe Code Bench, 16 frontier models of 2026. Correlational. RepoZero independently names self-verification through generated tests as the critical direction"
+        }
+      ]
+    }
+  ]
+}

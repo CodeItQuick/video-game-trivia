@@ -1,0 +1,7 @@
+{
+  "questionKey": "pBf7Tdghz/WQ",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective separates the changed code from the unchanged request. The reviewer describes the same separation and its result for the next page. The answers say what a correction does and does not reach, so conceptual-understanding fits. The setup says that the number changed in the code and that the AI gets the March request, but the player must connect the two facts.",
+  "flags": []
+}

@@ -1,0 +1,92 @@
+{
+  "questionKey": "vrr28F8DP81a",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The price rules have gaps, and the owner answers only one question. Which gap changes one of the two bills of tomorrow?",
+  "inferredObjective": "The player can find the ambiguity in a request that affects the next real cases, and leave the gaps that do not.",
+  "givenInformation": [
+    "The price is $30 a night for each dog",
+    "Pickup is until 6 pm",
+    "A third dog gives 10% off",
+    "The owner answers one question tonight",
+    "Bell has one dog, two nights and a pickup at noon",
+    "Ruiz has three dogs, four nights and a pickup at noon"
+  ],
+  "explanationOnly": [
+    "The app is for a dog hotel"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The Ruiz family has three dogs, so the discount applies. The request does not say if the 10% is off the whole bill or off the third dog, which gives $324 or $348.",
+  "confidence": 0.97,
+  "inferredConcept": "Ask first about the ambiguity that changes the result of the cases that you must handle now.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "With a third dog, take 10% off",
+    "The Ruiz family picks up three dogs after four nights",
+    "Tomorrow at noon"
+  ],
+  "assumedKnowledge": [
+    "A percentage needs a stated base"
+  ],
+  "assumptions": [
+    {
+      "text": "The two families and the pickup time are as the setup gives them",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The phrase about the discount has no base, and one bill of tomorrow uses it.",
+      "assumptions": [
+        "The base can be the whole bill or one dog"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only open point that changes a bill of tomorrow.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The request gives a pickup limit and no result for a late pickup, which is a real gap.",
+      "assumptions": [
+        "A family arrives after 6 pm"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Both pickups are at noon, so no late fee applies.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Many hotels have a lower price for long stays, so the owner possibly forgot to say it.",
+      "assumptions": [
+        "A stay is longer than a week"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The stays are two and four nights.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The request stops at the third dog, so a larger family has no rule.",
+      "assumptions": [
+        "A family has four dogs"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The largest family of tomorrow has three dogs.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

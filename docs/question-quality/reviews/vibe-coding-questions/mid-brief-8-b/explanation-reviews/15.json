@@ -1,0 +1,26 @@
+{
+  "explanationKey": "qlTqjdUz63VD",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A tendency that is frequent in a group gives a reason to check one member of the group, but it does not say what is true of that member.",
+    "situation": "A security report says that phishing messages often come from newly registered domains. A new supplier sends an invoice from a domain that is two weeks old. Nobody called the supplier yet, and a colleague wants to record the invoice as fraud.",
+    "action": "Do not record fraud. Treat the new domain as a reason to call the supplier on a known number, and record the result of that call.",
+    "difference": "The task is to classify an invoice and not to judge an app that an agent built. The deciding fact is the age of a domain with no call to the supplier, and not a missing storage test.",
+    "stopsWhere": "It gives no advice when no check is possible before a decision. Then the person must act on the frequency in the group, and the principle does not say how much weight to give it.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So nobody knows if its storage is missing\" makes the claim that the agent built no place for clients the one that goes too far.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The twelve clients, the good effects, the missing storage and the untested dashboard are all in the setup, and no answer is named by a letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason: the agents in the test \"often left out the storage, but nobody tested this dashboard yet\", so a tendency is not a fact about this case.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The claim about the origin of the clients sounds bold, and the text shows that it is supported: they \"were there before anybody entered one, so they did not come from the clinic\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It calls the finding \"a tendency of those models\" and \"a reason to test, and not a result of the test\". The advice starts apart from it with \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"Benchmarks of 2026 with websites that agents built\" and \"those models\" give the year, the kind of app and the model limit.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to enter one record, look for it in a new browser, and only then speak about the storage.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That nobody tested the dashboard and that the clinic entered no client are both in the setup before the explanation uses them.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that agents often left out the storage and gives no story for why they did so.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one is the general idea about a group and one case. Sentence two gives the deciding fact, \"nobody tested this dashboard yet\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea about a group and one case decides what to do with a suspicious invoice, which is a different task with a different deciding fact.", "suggestedFix": "" }
+  ]
+}

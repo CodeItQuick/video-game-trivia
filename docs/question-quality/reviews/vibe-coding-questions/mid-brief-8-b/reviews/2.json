@@ -1,0 +1,100 @@
+{
+  "questionKey": "OJFxg/zuIHqj",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A test points to data reads and writes as the weak spot of code like this. Two people will sell the same stock from pages that stay open. Which single check exercises that weak spot in the way that they will use the app?",
+  "inferredObjective": "The player can design a short manual check that targets a known weak area and copies the real conditions of use, here two open pages with old data.",
+  "givenInformation": [
+    "An agent built the app from many structure rules",
+    "In a test, agents failed more checks with such rules",
+    "Faults in reading and writing data were the leading cause",
+    "Two employees sell the same items from tomorrow",
+    "Each keeps the item page open all day",
+    "There is time for one check"
+  ],
+  "explanationOnly": [
+    "The year of the test",
+    "The exact limit of ten minutes"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Both pages are open before either sale, as they will be at work. The second sale therefore starts from an old count, and the reload shows if one sale was lost in the stored data.",
+  "confidence": 0.95,
+  "inferredConcept": "A check must reproduce the overlap of real use, because a lost update appears only when two users act on the same old data.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "Each one keeps the item page open on a phone all day",
+    "two employees sell the same items",
+    "Faults in the code that reads and writes data were the leading cause"
+  ],
+  "assumedKnowledge": [
+    "A page that was opened before another person's sale can write back an old count",
+    "A reload shows the stored value"
+  ],
+  "assumptions": [
+    {
+      "text": "Both pages are open before the first sale in the check of answer A",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "An open page can hold an old count while the other phone sells",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It sells the same item from two pages that were already open, then reads the stored count. That is tomorrow's pattern and it tests reads and writes.",
+      "assumptions": [
+        "The tester knows the count before the sales"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only check with writes from two pages that are open at the same time.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "It uses two phones, two sales and a reload, so it also tests the stored count.",
+      "assumptions": [
+        "Employees open the item again before each sale"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The second phone opens the item after the first sale and gets the new count. The pages at work stay open all day, so this check misses the old count.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "It covers every page and shows if both phones read the same data.",
+      "assumptions": [
+        "The faults are in reads only"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It makes no sale, so it never tests a write, and sales are the work of tomorrow.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The rules made agents fail more, so a review against the rules looks relevant.",
+      "assumptions": [
+        "A broken structure rule shows a broken stock count"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The test names data faults as the leading cause, and a rule review does not show if two sales are counted.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

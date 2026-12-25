@@ -1,0 +1,43 @@
+{
+  "questionKey": "qCzTsvCEgd+q",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Each of four independent apps has a 46 percent chance to be correct at the first try. What is the chance that all four are correct?",
+  "inferredObjective": "The player can combine the success rate of single attempts into the chance that a promise of several successes holds.",
+  "givenInformation": ["Four apps are promised with no second try", "Each app has a 46 percent chance to be fully correct", "The chance of each app does not depend on the others"],
+  "explanationOnly": ["The names ViBench and Claude Opus 4.6", "The first timetable app was correct", "The app of the colleague did not save"],
+  "selectedAnswer": "B",
+  "selectedReason": "0.46 multiplied by itself four times is about 0.045, which is about one in 22.",
+  "confidence": 0.98,
+  "inferredConcept": "The chance that several independent events all succeed is the product of their chances, so it falls fast.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["46 percent of the tasks", "each of your four apps has this chance, whatever happens to the others", "all four schools"],
+  "assumedKnowledge": ["The chances of independent events multiply"],
+  "assumptions": [
+    { "text": "The four results are independent and each has a 46 percent chance", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Independent chances multiply", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The chance that at least one school gets a correct app", "answer": "A", "removedByText": true, "resolvedBy": "The words \"all four schools\" remove it" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "With four tries at 46 percent, a success is almost certain: 1 minus 0.54 to the fourth power is about 0.91.", "assumptions": ["One correct app is enough"], "contradictsScenario": true, "standing": "wrong", "reason": "That is the chance of at least one correct app, and the question asks for all four.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The product of four chances of 0.46 is about 0.045.", "assumptions": ["The apps are independent"], "contradictsScenario": false, "standing": "defensible", "reason": "The stated chance and independence give this number.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The benchmark says 46 percent, which is about one in two.", "assumptions": ["The rate of one app holds for the set"], "contradictsScenario": true, "standing": "wrong", "reason": "That is the chance of one app and not of four together.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Four apps make the promise four times as hard, and 46 percent divided by four is about 11 percent.", "assumptions": ["The chance falls by division"], "contradictsScenario": true, "standing": "wrong", "reason": "Independent chances multiply, and a division by the number of apps has no basis.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The first two sentences, about the correct timetable app and the colleague whose app \"did not save\", do not affect the calculation. The text gives the chance later.",
+      "recommendation": "Delete the sentence about the colleague, and start with the promise of four apps."
+    }
+  ],
+  "verdict": "keep"
+}

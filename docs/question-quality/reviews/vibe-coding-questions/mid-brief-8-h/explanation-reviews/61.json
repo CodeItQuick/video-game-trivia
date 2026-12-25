@@ -1,0 +1,26 @@
+{
+  "explanationKey": "XoXFJ89/N6Pp",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A repair of an output leaves its source instruction unchanged, so a later output from that source has the old error again. Correct the source too.",
+    "situation": "A technician fixes a wrong time zone by hand on one running server. The setup script that created the server still has the old time zone. Next week the team creates three more servers with that script.",
+    "action": "Correct the time zone in the setup script before the three servers are created, and keep the fix on the running server.",
+    "difference": "The task is the creation of servers, and no AI and no business rule take part. The deciding fact is that a script, not a written request, creates the next machines.",
+    "stopsWhere": "It gives no useful advice when the source is never used again, for example a script for one migration that is complete. A correction of that source then has little value.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"In May you corrected the code of one page, and the request stayed as it was\" is the marked answer with its facts.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the March request, the limit of 6, the May correction and the separate group page, all as displayed. No letter or position names an answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the mechanism: the AI gets the March request again, \"and that request still says 6\", so the new page starts with the old limit.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who thinks that the AI removes a manual correction reads that it \"is not lost, because the AI builds a separate page\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No research is reported, so nothing can be confused with a finding.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to correct \"the code that runs today\" and also \"the request that you plan to use again\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives each fact that it uses: the change was in the code, the page is separate, and the AI gets the March request without code.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause is how the AI uses the request that it gets. That is subject knowledge, not a cause for a study result.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that a repair of a result does not reach its instruction. The second gives the deciding fact, that the March request still says 6.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The same idea tells a team to correct a setup script after a manual server fix, which is a different task.", "suggestedFix": "" }
+  ]
+}

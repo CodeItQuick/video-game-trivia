@@ -1,0 +1,40 @@
+{
+  "questionKey": "rXZTKmoCuppT",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "If 85 percent of the reports are false and each check takes 15 minutes, how long does it take on average to find one real bug?",
+  "inferredObjective": "The player can turn a false report rate into the checking cost of one true finding.",
+  "givenInformation": [
+    "Twelve reports about one page",
+    "15 minutes for each report",
+    "Four reports tried, one real",
+    "85 percent of the reports in the 2025 test were false"
+  ],
+  "explanationOnly": ["The test used 120 academic websites", "A colleague wrote the page by hand"],
+  "selectedAnswer": "B",
+  "selectedReason": "15 percent are real, so one real bug needs about 6.7 reports, and 6.7 x 15 is 100 minutes.",
+  "confidence": 0.97,
+  "inferredConcept": "The cost of a true finding is the cost of one check divided by the share of true findings",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["With the share from the 2025 test", "85 percent of the bug reports of an AI tester were false", "15 minutes to try one report"],
+  "assumedKnowledge": ["The calculation of an average from a share"],
+  "assumptions": [
+    { "text": "The share comes from the 2025 test and not from your four tries", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The checks of false reports count as time for the real bug", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Use your own share of one real bug in four reports", "answer": "C", "removedByText": true, "resolvedBy": "The words \"With the share from the 2025 test\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "15 minutes divided by 0.85 is about 18 minutes, so 20 is near.", "assumptions": ["85 percent of the reports are real"], "contradictsScenario": true, "standing": "wrong", "reason": "It uses the false share as the true share.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Out of 100 reports, 1500 minutes give 15 real bugs, which is 100 minutes for each one.", "assumptions": ["The share of the test holds for this page"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the two numbers that the question tells the player to use.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Your own four checks took 60 minutes and gave one real bug, and local data is closer to this page.", "assumptions": ["The question allows your own share"], "contradictsScenario": true, "standing": "wrong", "reason": "The question names the other share.", "resolvedBy": "" },
+    { "answer": "D", "argument": "All twelve checks take 180 minutes, and you must plan for the whole list.", "assumptions": ["The list holds one real bug"], "contradictsScenario": true, "standing": "wrong", "reason": "It is the time for all reports. With 15 percent real, the twelve hold nearly two bugs.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

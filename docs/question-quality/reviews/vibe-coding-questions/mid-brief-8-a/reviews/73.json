@@ -1,0 +1,49 @@
+{
+  "questionKey": "Yut/cQpJS1qj",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The log reports a complete copy last night, and the copy from last night holds no visit after March. Which single fault produces both observations?",
+  "inferredObjective": "The player can combine a success log with the real content of a backup and find a wrong source file.",
+  "givenInformation": [
+    "The log of last night reports 40 of 40 MB copied for the visits file.",
+    "The backup folder holds a copy with the date of last night.",
+    "The clinic adds visits each day, and it is June.",
+    "The newest visit in the copy is from March."
+  ],
+  "explanationOnly": ["The AI gave three answers, each a longer yes", "The AI read only the log"],
+  "selectedAnswer": "B",
+  "selectedReason": "The copy is new and complete, but its content is old. So the source itself stopped at March, which happens when the job copies a file that is no longer in use.",
+  "confidence": 0.97,
+  "inferredConcept": "A success message proves that a step ran, and not that it worked on the right input.",
+  "solutionMethod": "elimination",
+  "decisiveClues": ["40 of 40 MB copied", "the copy with the date of last night", "The newest visit in the copy is from March"],
+  "assumedKnowledge": ["A program can move its data to a new file while the old file stays on the disk."],
+  "assumptions": [
+    { "text": "The copy that you opened is the output of the run in the log.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "\"40 of 40 MB\" means that the whole source file was copied.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The clinic recorded visits after March.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The copy in the folder is an old one, and the good copies are elsewhere.", "answer": "A", "removedByText": true, "resolvedBy": "The words \"the copy with the date of last night\" show that the new copy is in this folder." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The log is right about a full copy, and the folder that you opened simply holds stale data.", "assumptions": ["The folder gets no new copies."], "contradictsScenario": true, "standing": "wrong", "reason": "The opened folder contains a copy from last night.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A complete nightly copy of an abandoned file gives a clean log, a new date and old visits.", "assumptions": ["The clinic now saves its visits in another file."], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the full size, the new date and the last visit in March together.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The visits end in March, which is what a job that died in March leaves behind.", "assumptions": ["No run happened after March."], "contradictsScenario": true, "standing": "wrong", "reason": "The log and the date of the copy both show a run last night.", "resolvedBy": "" },
+    { "answer": "D", "argument": "New visits sit at the end of a file, so a job that breaks off loses exactly those.", "assumptions": ["The copy is partial."], "contradictsScenario": true, "standing": "wrong", "reason": "The log reports 40 of 40 MB, so the job reached the end of its source.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["a file that the clinic left in March"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In \"a file that the clinic left in March\", the word \"left\" can mean \"stopped using\" or \"put somewhere\". The intended meaning is clear only after a short pause.",
+      "recommendation": "Replace \"left in March\" with \"stopped using in March\"."
+    }
+  ],
+  "verdict": "keep"
+}

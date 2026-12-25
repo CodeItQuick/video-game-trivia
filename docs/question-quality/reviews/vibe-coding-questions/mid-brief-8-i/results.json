@@ -1,0 +1,82 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798202152529",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T12:42:29.796Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 49,
+      "questionKey": "MpstV73FPAc+",
+      "tags": [
+        "Builders & Skills",
+        "Splitting the Loop"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can use the results of two trials to find which job the tool does well and which job the person must keep, then divide the work on that basis.",
+      "inferredConcept": "Divide work between a person and a tool by the measured strength of each one at each step, and delegate the costly step that the tool does reliably.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "You checked its lists, and they were correct",
+        "each round moved the map further from the photo",
+        "Each round came closer, but the lists took 40 of your 50 minutes"
+      ],
+      "assumedKnowledge": [],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 91,
+      "questionKey": "XyMI5aH1yQUD",
+      "tags": [
+        "Checking Unread Code",
+        "Missing Data"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The page put some value in place of the missing days, which is why the totals look normal.",
+          "resolvedBy": "A sentence in the setup that says what the page did with the days that have no count."
+        }
+      ],
+      "otherReadings": [],
+      "inferredObjective": "The player can ask for the coverage of the source data behind a summary, because the summary itself does not show that data is missing.",
+      "inferredConcept": "An aggregate can hide missing input, so show how many source records stand behind each value.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "sent nothing for a few full weeks",
+        "The chart still has a normal number for each of the twelve months, and its line is smooth",
+        "adds up the daily counts from the door"
+      ],
+      "assumedKnowledge": [
+        "A summary number does not show how much data is behind it."
+      ],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

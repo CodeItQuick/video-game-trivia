@@ -1,0 +1,280 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798201643181",
+  "questions": [
+    {
+      "position": 36,
+      "questionKey": "AlWYDHx6kydj",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Checking Unread Code",
+        "Screenshot Tests"
+      ],
+      "intent": {
+        "learningObjective": "Predict which faults a test with one picture finds.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a picture test rejects a page that looks different from the design"
+        ],
+        "essentialContext": [
+          "Decisive clue: the only test opens the page and compares one picture with the design",
+          "in copy A, the button looks the same, and a press on it does nothing",
+          "in copy B, the button moves",
+          "in copy C, the wrong day comes after a press on Book"
+        ],
+        "misconceptionTested": "a page that matches its design also works",
+        "evidenceClaimIds": [
+          "vibe_coding-100"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A test of the page notices each change to a button that it can see.",
+            "whyPlausible": "The Cancel button is in the picture, and both changes are about it.",
+            "whyIncorrect": "In copy A, the button looks the same, and the test does not press it.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A test looks for broken functions and ignores the layout.",
+            "whyPlausible": "Copies A and C hold the faults that harm a user most.",
+            "whyIncorrect": "The test compares only a picture, and copies A and C open with the same picture.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Each change that breaks the page breaks its test.",
+            "whyPlausible": "All three copies differ from the version that you want.",
+            "whyIncorrect": "Only copy B differs in the one picture that the test takes.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 44,
+      "questionKey": "cmzdAJJpFqKe",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Prototype to Production",
+        "Partial Release"
+      ],
+      "intent": {
+        "learningObjective": "Choose how much work a new tool does alone, by the kinds of cases that its check covered.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a sum of weights is a different calculation from a count of whole things",
+          "a pick by chance takes about the same share of each kind"
+        ],
+        "essentialContext": [
+          "Decisive clue: all ten checked orders were for whole loaves, and 20 orders tonight are for cake by weight",
+          "the staff has time for 40 orders on paper before the baking",
+          "the baking starts at two, and a wrong sum gives a cafe the wrong goods"
+        ],
+        "misconceptionTested": "a tool that passed its check is ready for each type of case",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The largest cases always carry the largest risk.",
+            "whyPlausible": "A mistake in a large order does cost more goods.",
+            "whyIncorrect": "The size of an order does not show if it is for cake by weight, the kind that nobody checked.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A pick by chance covers each kind of case.",
+            "whyPlausible": "A pick by chance is a fair way to judge the whole group.",
+            "whyIncorrect": "About four of the 20 cake orders land in the pick, and the app does the others without a check.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A later comparison protects as well as an earlier one.",
+            "whyPlausible": "The comparison looks at the right orders, and it does show the faults of the app.",
+            "whyIncorrect": "The baking starts at two, so a fault that shows tomorrow already reached a cafe.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 46,
+      "questionKey": "9guqanjOtTNO",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Prototype to Production",
+        "Wider Use"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose the wrong step from a tool that fits one group to a release for more groups.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "clinics can have different daily work"
+        ],
+        "essentialContext": [
+          "Decisive clue: the nurse wrote the eight requirements from the daily work of her own clinic",
+          "she tried each requirement on the real stock, and the app met all eight",
+          "the manager wants the app in six clinics on Monday"
+        ],
+        "misconceptionTested": "an app that met its requirements is ready for each group of users",
+        "evidenceClaimIds": [
+          "vibe_coding-31"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A short build is the reason that a result does not carry over to other groups.",
+            "whyPlausible": "A quick build does often leave something out.",
+            "whyIncorrect": "All six clinics get the app from the same 13 hours, so this fact does not separate them.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The code skill of the tester decides where a check is valid.",
+            "whyPlausible": "Some faults are visible only in the code.",
+            "whyIncorrect": "A fault that she cannot see in the code is in the app of all six clinics, hers too.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The number of requirements decides for whom a check is valid.",
+            "whyPlausible": "A longer list does find more faults.",
+            "whyIncorrect": "The number is eight for each clinic. The origin of the eight is what differs, because they describe the work of her clinic.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 49,
+      "questionKey": "MpstV73FPAc+",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "Splitting the Loop"
+      ],
+      "intent": {
+        "learningObjective": "Interpret two trials to decide which job in the loop goes to the tool and which stays with the person.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a round has two jobs: a comparison and a new instruction"
+        ],
+        "essentialContext": [
+          "Decisive clue: the lists of the tool were correct, and the map still moved away under its instructions",
+          "the instructions of the person brought the map closer",
+          "the lists took 40 of the 50 minutes of the person"
+        ],
+        "misconceptionTested": "a side that does one job in the loop well or badly must do the whole loop",
+        "evidenceClaimIds": [
+          "vibe_coding-29"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A correct list of differences is enough for the tool to write a good instruction.",
+            "whyPlausible": "The tool writes fast, and a careful human list sounds like a safe start.",
+            "whyIncorrect": "In trial 1 the tool had correct lists, and its instructions still led away from the photo.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The person must keep the whole loop, because the trial of the person went well.",
+            "whyPlausible": "Trial 2 is the only one that came closer, so a repeat looks safe.",
+            "whyIncorrect": "The lists took 40 of the 50 minutes, so shorter instructions leave almost all of the work.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The tool failed because of a poor starting map.",
+            "whyPlausible": "A better start does leave fewer differences to repair.",
+            "whyIncorrect": "Each round of the tool moved the map further away, so a better start is likely to get worse too.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 54,
+      "questionKey": "zqskfsV4AqgJ",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Whole-App Generation",
+        "Missing Comparison"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish the comparison that a trial made from the comparison that a plan needs.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a plan is better only in comparison with the other plan that is possible"
+        ],
+        "essentialContext": [
+          "Decisive clue: the trial compared additions to two lists, and it had no new app in it",
+          "the club has the list that the model wrote",
+          "the plan of the colleague is one new app for both parts"
+        ],
+        "misconceptionTested": "if a model does worse on its own code, a new app from zero is better",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "More proof that generated code is a weaker base also proves that a new app is better.",
+            "whyPlausible": "Ten additions are a small trial, and a larger one does make the difference more certain.",
+            "whyIncorrect": "The larger trial still compares the two lists, and it has no new app in it.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The size of the requests decides if a new app is better than an addition.",
+            "whyPlausible": "Small requests do make a fault easier to find.",
+            "whyIncorrect": "Both sides of this comparison are new apps, and the other plan is an addition to the list.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A result for code of a developer also holds for code that the model wrote.",
+            "whyPlausible": "Both are lists that work, and this comparison does include the new app.",
+            "whyIncorrect": "The club has the list of the model, and the trial shows that additions to the two lists do not go equally well.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

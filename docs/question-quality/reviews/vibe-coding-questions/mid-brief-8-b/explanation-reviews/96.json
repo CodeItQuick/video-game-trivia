@@ -1,0 +1,26 @@
+{
+  "explanationKey": "q5CPp+8yMdNl",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A record shows only what was known when it was written, so it cannot prove the result of a later step.",
+    "situation": "A backup tool writes \"backup successful\" to its log when it finishes the copy. A restore test is planned for each Friday. On Thursday an auditor asks if the company can restore this week's data, and the log line is the only evidence.",
+    "action": "Tell the auditor that the copy finished and that a restore is not yet proved. Run the restore test before you claim more.",
+    "difference": "The task is to answer an auditor about recovery, not to resume a round of code changes. The deciding fact is that the restore test comes on a later day than the log line.",
+    "stopsWhere": "It gives no advice when the record comes after the check but the check was poor, because the order of time is then correct and the result is still weak.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the line shows \"that the first step of the round ended\" and that \"nothing records a check\", which is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed line, the word \"working\" and the steps of the round. The quoted words \"no fault\" and \"revised\" are in the answers, and the review of sources is support.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the order of events: the line comes \"as soon as it saves its code, and your check comes after that\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the player who took the round as finished, it says \"The round is not complete on this evidence, because nothing records a check.\"", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It limits the research to the loop of work, then says \"The review does not measure how to write notes. That advice follows from the loop.\"", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the 47 sources, the end date of October 2025 and the two 2025 studies of recorded sessions. The missing word \"qualitative\" does not change the use of the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to leave a line with \"what you checked, and which check is still open\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says when the AI writes the line, that the check follows the change, and that no other line is about the discount.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It describes the loop that the sources report and does not say why people work in this way.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general idea about a record and a later check. The second gives the moment when the AI writes the line. The research comes near the end.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The limit of an early record also decides what a backup log proves to an auditor before a restore test.", "suggestedFix": "" }
+  ]
+}

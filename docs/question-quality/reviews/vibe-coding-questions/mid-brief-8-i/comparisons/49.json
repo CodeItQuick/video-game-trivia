@@ -1,0 +1,13 @@
+{
+  "questionKey": "MpstV73FPAc+",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to use the results of two trials to divide the two jobs of the loop between the tool and the person. The text tests this: the correct lists and the worse map isolate the instructions of the tool as the weak job, and the 40 of 50 minutes shows which job to give away. The player needs only the stated facts and one step of reasoning.",
+  "flags": [
+    {
+      "kind": "different-type",
+      "explanation": "The question asks \"Which plan for trial 3 is most likely to bring the map closer to the photo and to take less of your time?\", and the four answers are plans, such as \"The tool lists the differences, and you write the instructions\". The player chooses an action under a goal and a time limit. No answer states what the two trials do or do not support, so evidence-interpretation does not fit best.",
+      "suggestedFix": "Change the written type to practical-application, and start the objective with \"Choose\" in place of \"Interpret\". The question text can stay."
+    }
+  ]
+}

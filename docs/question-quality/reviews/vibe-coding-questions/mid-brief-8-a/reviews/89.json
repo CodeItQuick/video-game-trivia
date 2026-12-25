@@ -1,0 +1,33 @@
+{
+  "questionKey": "riNVmiTZ/VXT",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two lists are joined on a name that three people share. Does the average of hours over the joined rows go up, go down or stay right?",
+  "inferredObjective": "The player can predict how a join on a key that is not unique duplicates rows and shifts an average.",
+  "givenInformation": ["50 volunteers with one row each in both lists", "Three are named Ana Silva and worked 60 hours each", "47 have different names and worked 40 hours each", "Each hours row joins with every address row of the same name", "The page shows only the average of the joined rows"],
+  "explanationOnly": ["The lists belong to a museum"],
+  "selectedAnswer": "D",
+  "selectedReason": "The three Ana rows become nine rows of 60 hours, and the other 47 rows stay single. The average is 2420 / 56, about 43.2, and the true one is 2060 / 50, or 41.2.",
+  "confidence": 0.97,
+  "inferredConcept": "A join on a key that is not unique multiplies rows and gives the duplicated records too much weight.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Three volunteers are named Ana Silva, and each of them worked 60 hours", "joins each hours row with every address row that has the same name", "the average hours of the joined rows"],
+  "assumedKnowledge": ["An average divides the sum of the joined rows by the number of the joined rows"],
+  "assumptions": [
+    { "text": "Three hours rows and three address rows with one name give nine joined rows", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The page divides by the number of joined rows", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "No joined row has an invented number, so the average uses true data only.", "assumptions": ["Repeated rows do not affect an average"], "contradictsScenario": true, "standing": "wrong", "reason": "The rows with 60 hours occur three times each and the rows with 40 hours only once, so the weights change.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Each person finds a match, so nobody is lost in the join.", "assumptions": ["A join can fail only by the loss of rows"], "contradictsScenario": true, "standing": "wrong", "reason": "Nobody is lost, but the shared name creates six additional rows.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The divisor grows from 50 to 56, and a larger divisor makes a smaller average.", "assumptions": ["The sum of the hours stays the same"], "contradictsScenario": true, "standing": "wrong", "reason": "The sum grows also, by six times 60 hours, and that is more than the average for each additional row.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The additional rows all have 60 hours, which is above the average.", "assumptions": ["Each hours row matches all three address rows"], "contradictsScenario": false, "standing": "defensible", "reason": "The stated numbers give about 43.2 in place of 41.2.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

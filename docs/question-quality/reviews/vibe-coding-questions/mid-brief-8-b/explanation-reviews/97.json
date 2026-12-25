@@ -1,0 +1,26 @@
+{
+  "explanationKey": "mVVgiQNlN+0a",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A check for presence proves that something exists, and it does not prove that the thing does its job.",
+    "situation": "A build rule rejects each code change that has no test file. A manager sees that all changes of the month passed the rule, and wants to skip the manual test of a payment change. Nobody read the new tests.",
+    "action": "Do not skip the manual test on this evidence. Open the tests of the payment change and see if they fail when the payment is wrong.",
+    "difference": "The task is to decide if a release step can go, not to interpret a report about page labels. The deciding fact is that the rule counts test files and does not look at what they assert.",
+    "stopsWhere": "It gives no advice when presence is the full requirement, for example when a law asks only that a contact address is on the page.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The report shows that words are there, and it does not show that they help\" is the same claim as the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the checker, the labels, the buttons and the request for an accessible page, which the player sees. \"field 1\" and \"date of birth\" are clear examples, not facts of the page.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains that the checker \"passes any text\", so an empty phrase and a helpful label get the same result.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It answers the belief that she can separate the fields: this is true \"only if their labels say what to enter, and the checker does not look at that\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The 2026 analysis has its own sentence with 300 interfaces and 541 faults, as the claim says. The advice after it starts with \"Next time\" and does not read as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the number of interfaces and the three commercial models. The answer depends on the rule of the checker in the setup, so no other limit changes it.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It says to keep the checker for missing labels and to \"try the main task by ear\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that any text passes, that the checker looks only at fields and buttons, and that nobody tried a booking by ear.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "For the 541 faults it says only that automatic checkers cannot see them, and the claim says this too.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the difference between present and useful, and the next sentence gives the deciding fact that the checker passes any text.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The difference between presence and use decides a release question about test files, where no label or screen reader is involved.", "suggestedFix": "" }
+  ]
+}

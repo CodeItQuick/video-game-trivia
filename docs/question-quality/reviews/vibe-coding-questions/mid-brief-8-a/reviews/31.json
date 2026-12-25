@@ -1,0 +1,48 @@
+{
+  "questionKey": "iSmvIwfOEn7W",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A test showed that AI does worse on spreadsheets with long chains of dependent calculations. Which of four festival spreadsheets has such a chain, and so earns the one careful build?",
+  "inferredObjective": "The player can tell a long dependency chain from mere volume or repetition, and spend the limited checking time on it.",
+  "givenInformation": [
+    "Only one of four spreadsheets can be built in small steps with checks.",
+    "AI results got worse when a spreadsheet chained more than a few calculations.",
+    "In a chain, each calculation uses the result of the one before.",
+    "Each answer describes the calculations of one spreadsheet."
+  ],
+  "explanationOnly": ["The year of the test", "The test used finance spreadsheets"],
+  "selectedAnswer": "D",
+  "selectedReason": "The ticket price passes through tax, costs, loan and price in sequence, so each result feeds the next. The other three repeat short, independent calculations.",
+  "confidence": 0.96,
+  "inferredConcept": "Dependent steps let an error spread, so sequential depth and not size shows where checks are needed.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["chained more than a few calculations", "each calculation uses the result of the one before", "if you go by this test"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The word \"then\" in answer D means that each amount is worked out from the previous one.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Four linked calculations count as more than a few.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The largest spreadsheet carries the most risk.", "answer": "A", "removedByText": true, "resolvedBy": "The words \"if you go by this test\" and \"chained more than a few calculations\" make the chain the criterion." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "With 900 items there are many places for a wrong cell, and the total depends on all of them.", "assumptions": ["Volume drives the errors"], "contradictsScenario": true, "standing": "wrong", "reason": "The chain is only two steps deep: a product and a sum. The test speaks of chains, not of the number of rows.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Twelve pages are hard to keep consistent, and pay errors annoy helpers.", "assumptions": ["Page count drives the errors"], "contradictsScenario": true, "standing": "wrong", "reason": "Each helper needs one multiplication, and no page is said to use another page.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Six discounts are more than a few calculations, and they concern the same price.", "assumptions": ["The discounts build on each other"], "contradictsScenario": true, "standing": "wrong", "reason": "Each discount starts from the list price, so none uses the result of another.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Four amounts follow one after the other, so an early mistake reaches the ticket price.", "assumptions": ["Each amount uses the one before"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only spreadsheet that fits the given definition of a chain with more than a few links.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In \"pay gives the tax, then the costs, then the loan, then the price\", the order is clear, but the verb \"gives\" serves only the first link well. The reader infers that the costs give the loan.",
+      "recommendation": "Say that each amount comes from the one before, for example with a verb that fits each link."
+    }
+  ],
+  "verdict": "keep"
+}

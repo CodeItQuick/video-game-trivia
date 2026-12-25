@@ -1,0 +1,97 @@
+{
+  "questionKey": "ciRh9HXxz7C3",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The best AI agent of SWE-AGI, offered for a boat rental app.",
+      "inEvidence": "'SWE-AGI with gpt-5.3-codex and claude-opus-4.6', 2026 frontier agents.",
+      "standing": "match",
+      "explanation": "The question is about the same agent that the benchmark scored.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The office gives one page of wishes with no exact rules, and the benchmark tasks came with a precise official standard.",
+      "inEvidence": "'Given a precise authoritative specification'.",
+      "standing": "match",
+      "explanation": "The office case is not the studied case, and the question says so. The correct answer is a trial in the untested condition, so it follows from the condition in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The agent solved 19 of 22 tasks of 1,000 to 10,000 lines.",
+      "inEvidence": "'the best solved 19 of 22 standards-driven tasks of 1,000 to 10,000 lines'.",
+      "standing": "match",
+      "explanation": "The numbers and the task size are the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The good score belongs to work with a precise standard.",
+      "inEvidence": "Agents built large systems when they had a precise specification.",
+      "standing": "match",
+      "explanation": "The question does not say that a vague page lowers the score. It only asks for a trial of that case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The player has one afternoon for a trial of the bookings.",
+      "inEvidence": "'Large budgets, up to 19 days for one attempt'.",
+      "standing": "match",
+      "explanation": "The setup does not mention the large budgets. This does not change the answer, because the player learns to run an own trial and not to expect the benchmark score in an afternoon.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Which trial 'tells you the most about this agent for the boat rental app'.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The answer ranks trials by their fit with the real work and predicts no result.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "'the best solved 19 of 22 standards-driven tasks' and 'SWE-AGI with gpt-5.3-codex and claude-opus-4.6, and MirrorCode'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "'each task came with a precise official standard'.",
+      "inEvidence": "The tasks were 'standards-driven'.",
+      "severity": "none",
+      "explanation": "The setup lists the standard as a fact of the tasks and does not credit the score to it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The boat rental app gets a trial and no expected score.",
+      "inEvidence": "A score across 22 tasks.",
+      "severity": "none",
+      "explanation": "The question does not move the 19 of 22 to this one app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The result of the trial stays open.",
+      "inEvidence": "19 of 22 tasks solved.",
+      "severity": "none",
+      "explanation": "The exact count is given, and no success or failure is promised.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The agent did not start yet.",
+      "inEvidence": "Scores on fixed tasks.",
+      "severity": "none",
+      "explanation": "There is no failed task that the benchmark is used to explain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The benchmark score is not enough for a job with a vague page.",
+      "inEvidence": "The score holds with a precise authoritative specification.",
+      "severity": "none",
+      "explanation": "The correct answer guards against this overstatement, because it tests the agent on the real input.",
+      "suggestedFix": ""
+    }
+  ]
+}

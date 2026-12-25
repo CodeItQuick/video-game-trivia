@@ -1,0 +1,26 @@
+{
+  "explanationKey": "uZ68jyzRqoiZ",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A test result stays valid only for the parts that did not change after the test, so prefer a change that leaves the tested parts alone and test again what it touched.",
+    "situation": "An auditor approved a workbook with 30 linked sheets. One tax rate on an input sheet then changes, and formulas on 12 sheets read that rate. A colleague says that only the input sheet needs a new check, because only one cell was edited.",
+    "action": "Check the 12 sheets that read the rate again, and keep the approval for the other 18. The old result does not hold for sheets whose values changed.",
+    "difference": "The task is to set the scope of a new check after a necessary change, not to choose who makes a text correction. The deciding fact is the dependence of other sheets on one cell, so a small edit needs a wide check here.",
+    "stopsWhere": "It gives poor advice when the tested part itself has a serious fault that needs a wide change, because a wish to leave tested parts alone then keeps the fault.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"If you correct that word yourself, the rest of the file stays as you tested it, and one look at the button is enough\" supports the correction by hand with a test of that button.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The whole-file rewrite, the line with only text, the hour of tests and the ten minutes are displayed, and the answers are described by their content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why the repair is safe, since the rest of the file does not change, and why a short test is sufficient for one displayed word.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose an AI correction with one test reads that then \"the other buttons are new code that nobody tested\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text cites no research, only reasoning from the scenario.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "With an empty evidence list, no boundary is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"pick the repair that leaves the tested parts alone\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The facts that it uses, such as the correct request and the rewrite of the whole file, all stand in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No finding is reported, so there is no unsupported cause for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"A test result holds only for the parts that stay the same after the test\" and then names the deciding fact, the full rewrite for each change.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about which test results stay valid sets the scope of a new check in a linked workbook, where the edit is small but its effect is wide.", "suggestedFix": "" }
+  ]
+}

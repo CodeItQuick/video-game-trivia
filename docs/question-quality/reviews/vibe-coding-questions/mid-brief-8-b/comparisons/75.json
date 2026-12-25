@@ -1,0 +1,7 @@
+{
+  "questionKey": "xta7JE5ZeGuZ",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to locate the faulty step although its count agrees with the paper. The text tests this, because the 300 orders after step 1 look right and only the total differs. The answers are causes that the numbers separate, so diagnosis fits. The player eliminates the other steps on substance.",
+  "flags": []
+}

@@ -1,0 +1,81 @@
+{
+  "explanationKey": "/kw5G0qpG+8E",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A processed result can hide missing input, because the filled values look normal. Measure how many real records stand behind each result, at a point before the step that fills the gaps.",
+    "situation": "A company compares the satisfaction scores of eight offices to choose which manager gets a bonus. The survey tool gives each person who did not answer the company average. All eight scores look plausible, and one office has a score very near the average.",
+    "action": "Ask for the number of real answers from each office before anyone compares the scores, and do not rank an office that has few answers.",
+    "difference": "The task is a fair ranking of offices for a bonus, not a search for a broken period in a series over time. The deciding fact is that people who did not answer get an average score, and there is no sensor, calendar or smooth line.",
+    "stopsWhere": "It gives the wrong assurance when all the records are present but their values are wrong, such as a sensor that counts each visitor twice. The count of records is then complete, and the result is still bad.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "It says that \"only a count of the real records shows it\" and that a month with few counted days \"shows itself\". Both support the number of days with a door count.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "It discusses the lost weeks, the smooth line, the twelve normal numbers and the displayed answers by their content. The \"month with only nine counted days\" is an example of what the count can show, not a stated fact of the page.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the mechanism: the count of days \"comes from before that step\" that filled the gap, so the guesses cannot hide the lost days.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A player who looked for unusual months learns that they \"do not help, because a filled month fits between them\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The explanation reports no research, and it does not present its advice as a result of a study.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "The evidence list is empty, so there is no boundary to give.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "It ends with a usable habit: when a chart looks better than its source, \"ask how many real records are behind each point\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup does not say that a step filled the gap, but the explanation derives it from two stated facts: the counter sent nothing for full weeks, and each month still has a normal number. The nine days are only an illustration, and the answer does not depend on them.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-cause",
+      "passes": true,
+      "reason": "There is no research finding here to give a cause for. The filled gap is a conclusion about how the page works.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "starts-with-principle",
+      "passes": true,
+      "reason": "The first sentence gives the idea that a gap filled with guesses looks like real data. The second gives the deciding fact: \"The counter lost full weeks\", but \"the line is smooth\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "transfers",
+      "passes": true,
+      "reason": "The idea to count the real records behind a result also decides a comparison of survey scores where missing answers get the average.",
+      "suggestedFix": ""
+    }
+  ]
+}

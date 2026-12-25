@@ -1,0 +1,39 @@
+{
+  "questionKey": "cZ9edxDj4STG",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "With ten minutes left, how do you fix one misspelled label, and how much do you test after it?",
+  "inferredObjective": "The player can choose the edit with the smallest effect and match the retest to that effect and to the time.",
+  "givenInformation": [
+    "The guide opens in ten minutes",
+    "A test of all the buttons took an hour this morning",
+    "One button has a spelling error",
+    "One line of the file holds only this text",
+    "The AI writes the whole file again for each change"
+  ],
+  "explanationOnly": ["The request had the right spelling"],
+  "selectedAnswer": "D",
+  "selectedReason": "A manual edit changes one line of text, so one button is enough to test, and it fits in ten minutes. An AI edit can change any button and then needs the test of an hour.",
+  "confidence": 0.97,
+  "inferredConcept": "The amount of retesting depends on how much a change can touch, so a small direct edit is best when time is short",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["in ten minutes", "which took an hour", "One line of the file holds only this text", "it writes the whole file again"],
+  "assumedKnowledge": ["A new version of a whole file can change parts that you did not ask about"],
+  "assumptions": [
+    { "text": "You can open and edit the file yourself", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A full test does not fit before the opening", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A full test after each change is the safest habit.", "assumptions": ["The full test fits in the time"], "contradictsScenario": true, "standing": "wrong", "reason": "The test takes an hour, and the line holds only the label, so the other buttons do not change.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The AI can touch all the file, so all the buttons need a test.", "assumptions": ["The full test fits in the time"], "contradictsScenario": true, "standing": "wrong", "reason": "The match of edit and test is sound, but an hour does not fit in ten minutes.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The request is tiny, the AI is fast, and one button is quick to test.", "assumptions": ["The new file is the same in all other parts"], "contradictsScenario": false, "standing": "wrong", "reason": "The whole file is new, so the test of this morning no longer covers the other buttons.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One line changes, the rest stays as tested, and the check takes a minute.", "assumptions": ["You can edit the file"], "contradictsScenario": false, "standing": "defensible", "reason": "It alone fits the time and leaves no untested change.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

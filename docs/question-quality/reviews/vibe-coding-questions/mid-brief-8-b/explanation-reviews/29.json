@@ -1,0 +1,26 @@
+{
+  "explanationKey": "d1LQAjwtCJEL",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Make the result of each step visible. The first result that is wrong shows which step has the fault, because the steps before it are cleared.",
+    "situation": "A customer does not receive a password email. The log shows that the app made the message, that the queue took it, and that the mail service rejected the sender address.",
+    "action": "Clear the app and the queue, and repair the sender address at the mail service, where the first wrong result appears.",
+    "difference": "The task is to find a lost message and not a wrong number. The deciding fact is a rejection in a log, not a count of rows that disagrees with a count on paper.",
+    "stopsWhere": "If a step gives a wrong result that looks correct, or if nobody knows the correct result of a step, the first visible error can be later than the real fault.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So the extra row makes the average low, and one village in two rows gives such an extra row\" supports the marked answer, and 7,200 divided by nine is 800.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The total, the nine rows, the eight villages and the 240 deliveries are displayed. The two spellings are marked with \"for example\", so they do not read as a fact of this report.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It works out both divisions, 800 kg with nine rows and 900 kg with eight villages, and connects the extra row to a village that is split.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Missing deliveries are the usual guess for a low number. The text answers it: \"If deliveries were missing, the total would be too low\", and the total is correct.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No research is reported. All statements come from the arithmetic of the scenario.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` is empty, so there is no limit to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Next time, ask for a visible result after each step from the start\" is a direct instruction for work with an AI tool.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The correct total, the nine rows and the eight villages are in the setup. The two spellings are only a possible example, and the answer does not depend on them.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding is present, so no cause is claimed for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "Sentence one gives the principle about the first wrong result. Sentence two gives only a correct result, \"The total of 7,200 kg is correct\". The first wrong result, a table of nine rows for eight villages, decides the answer and is not in the first two sentences.", "suggestedFix": "Put the nine rows for eight villages in the second sentence, next to the correct total." },
+    { "check": "transfers", "passes": true, "reason": "The first wrong result between steps also locates a lost email, where the task and the deciding fact are different.", "suggestedFix": "" }
+  ]
+}

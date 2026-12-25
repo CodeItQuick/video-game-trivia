@@ -1,0 +1,26 @@
+{
+  "explanationKey": "q/gD4885GMJQ",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A change has an effect only in the copy that people really use. Success in another copy proves nothing for them.",
+    "situation": "A team repairs a crash in a shared date library and publishes version 2.1. The tests of the library pass. The mobile app still crashes, and its dependency file fixes the library at version 2.0.",
+    "action": "Move the mobile app to version 2.1 and release the app. Do not search for a second fault in the library.",
+    "difference": "The task is to deliver a library repair into another product, with no change of maintainer and no hosting account. The deciding fact is a fixed version number in a dependency file.",
+    "stopsWhere": "It does not help when the users already open the changed copy and still see the fault, because then the change itself is wrong.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It names \"the copy in Rania's account that the walkers open\" as the reason for the old time, which is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The own account of Luis, his link, the new time and the phones that never opened the app are all in the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It derives two copies from the second account and the separate link, and says which copy each group sees.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expected a delay at the hosting company reads that \"the new version already works at his link\", so nothing still waits for a replacement.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The paragraph mentions no research, only the rehearsal in the scenario.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No claim and no boundary stand behind this question.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It advises to hand over the account of the live app and to try a live change \"while the builder is still there\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The two copies are a conclusion from \"with his own account\" and \"gives him a link\", which the player reads first in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The statement that a phone with no earlier visit has nothing stored is knowledge of how browsers work, not a cause of a finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"A change helps the users only when it reaches the copy that they open\" and then gives the separate account and link.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The question of which copy people use also decides the next step for a repaired library that an app does not load yet.", "suggestedFix": "" }
+  ]
+}

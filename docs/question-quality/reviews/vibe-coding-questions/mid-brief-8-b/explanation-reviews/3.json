@@ -1,0 +1,26 @@
+{
+  "explanationKey": "mlXuPZGETH8q",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "What a screen shows depends on both the save and the read, so look at the stored data to learn which of the two is faulty.",
+    "situation": "A monthly sales report shows zero sales for one branch. The branch manager wants the staff to enter all sales again. The sales table of the database can be opened, and nobody looked at it.",
+    "action": "Look for the sales of the branch in the table first. If they are there, repair the report and do not enter the sales again.",
+    "difference": "The task is to decide if people must enter data again, and the deciding fact is still unknown and must be collected. In the question, the evidence from the database is given and the player interprets it.",
+    "stopsWhere": "It gives no answer when the stored data is wrong too, because the fault can then be in the form, in the save or in a later change of the record.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that 'the new address is stored there' and that the page 'does not show what the database holds', which are the two halves of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the label, the two reloads and the old address in the order that the player sees. The 'older copy' is offered only as an example.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It reasons from the source of the label: the label comes from the database, yet the page is still old afterwards, so the fault is 'on the way back'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the idea that the reload undid the change, it says that the label with the new address 'was printed after it'. The failed save and the late save are also answered.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is mentioned, so no advice can read as a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no evidence entry and therefore no limit to repeat.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to 'look at the stored data before you ask the AI tool to repair the save'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The source of the label and the time of the second reload are in the setup. The older copy is a possible case and is not used as a fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The text explains the behavior of an app and reports no research finding that needs a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with 'A reload tests two things at once', and then gives the label from the database as the deciding fact.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The split between the save and the way back tells a manager to look in the sales table before the staff enter sales again.", "suggestedFix": "" }
+  ]
+}

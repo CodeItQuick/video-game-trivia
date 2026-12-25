@@ -1,0 +1,116 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798202152529",
+  "questions": [
+    {
+      "position": 49,
+      "questionKey": "MpstV73FPAc+",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Builders & Skills",
+        "Splitting the Loop"
+      ],
+      "intent": {
+        "learningObjective": "Interpret two trials to decide which job in the loop goes to the tool and which stays with the person.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "a round has two jobs: a comparison and a new instruction"
+        ],
+        "essentialContext": [
+          "Decisive clue: the lists of the tool were correct, and the map still moved away under its instructions",
+          "the instructions of the person brought the map closer",
+          "the lists took 40 of the 50 minutes of the person"
+        ],
+        "misconceptionTested": "a side that does one job in the loop well or badly must do the whole loop",
+        "evidenceClaimIds": [
+          "vibe_coding-29"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A correct list of differences is enough for the tool to write a good instruction.",
+            "whyPlausible": "The tool writes fast, and a careful human list sounds like a safe start.",
+            "whyIncorrect": "In trial 1 the tool had correct lists, and its instructions still led away from the photo.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The person must keep the whole loop, because the trial of the person went well.",
+            "whyPlausible": "Trial 2 is the only one that came closer, so a repeat looks safe.",
+            "whyIncorrect": "The lists took 40 of the 50 minutes, so shorter instructions leave almost all of the work.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The tool failed because of a poor starting map.",
+            "whyPlausible": "A better start does leave fewer differences to repair.",
+            "whyIncorrect": "Each round of the tool moved the map further away, so a better start is likely to get worse too.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 91,
+      "questionKey": "XyMI5aH1yQUD",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Checking Unread Code",
+        "Missing Data"
+      ],
+      "intent": {
+        "learningObjective": "Choose the intermediate count that shows which points of a chart rest on missing data.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a mid-level developer",
+        "requiredKnowledge": [
+          "code can fill a gap in data with a guess",
+          "a sum over fewer counted days is lower"
+        ],
+        "essentialContext": [
+          "Decisive clue: the line is smooth through all twelve months, although the counter sent nothing for full weeks",
+          "the page adds up daily counts into one number for each month",
+          "nobody wrote down when the counter was broken"
+        ],
+        "misconceptionTested": "the final numbers and the code are enough to check a chart",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "An exact number is closer to the source than a line.",
+            "whyPlausible": "A chart does hide small differences that a number shows.",
+            "whyIncorrect": "The line draws these same numbers, and it is smooth, so the gap is already filled in them.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Bad data always looks strange beside good data.",
+            "whyPlausible": "With no filled gap, a month with a broken counter does drop below its neighbors.",
+            "whyIncorrect": "The line is smooth through all twelve months, so no month with a gap stands out.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The code shows each fact about the result.",
+            "whyPlausible": "The code can show that a gap gets a guess.",
+            "whyIncorrect": "The weeks with no count are a fact of the daily counts, and the task is to name the months.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

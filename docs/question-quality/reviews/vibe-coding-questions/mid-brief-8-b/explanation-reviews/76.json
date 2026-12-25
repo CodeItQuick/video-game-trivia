@@ -1,0 +1,26 @@
+{
+  "explanationKey": "yAjrQqrosas0",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "To test a proposed reason, work out what it predicts, and look for a record that shows the opposite. A record that also fits the reason does not count against it.",
+    "situation": "A web shop is slow each day at noon. A teammate says that the cause is the number of visitors at that time. The team has records of visitors, of response times and of the daily export job. On a public holiday there were almost no visitors, and the shop was still slow at noon.",
+    "action": "Use the holiday record to reject the reason, because the reason predicts a fast shop on that day. Then examine the other things that run at noon.",
+    "difference": "The task is the search for the cause of a slow system, not the reason for a habit of learners. The deciding fact is a day without the proposed cause, not the size of a repair.",
+    "stopsWhere": "It does not say what the true reason is. It also gives weak advice when several causes act together, because one opposite record then does not remove the reason fully.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A record of very short edits contradicts this\" supports the answer about edits of one or two lines.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the words of the colleague and the four displayed records. The 13,305 interactions are presented as a study and not as a part of the course.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It derives the contradiction: the reason predicts large edits, \"because one or two lines do not repair a page that is mostly wrong\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The record of more faults looks relevant, and the text says that it \"also\" fits the explanation of the colleague, so it cannot contradict it.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The result starts with \"A 2025 study recorded\". The text then says that the study shows what students did, \"and not that their choice was the best one\". The advice follows apart, after \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 355 introductory students and the fact that the study does not judge their choice.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player can act on \"ask how many lines are wrong before you generate a page again\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the reason of the colleague and the one wrong price. No new fact of the course supports the answer.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that students moved to edits by hand and that the edits were short. It does not say why.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one defines a contradiction by its prediction, and sentence two gives the deciding claim of the colleague. The study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The test of a reason by its prediction decides a different problem, the cause of a slow shop.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutClaim": [
+    44,
+    54
+  ],
+  "questions": [
+    {
+      "position": 36,
+      "questionKey": "AlWYDHx6kydj",
+      "setup": "An AI tool built a booking page. Its only test opens the page and compares one picture with the design. You change three copies. In copy A, the Cancel button looks the same, but a press on it does nothing. In copy B, this button moves below the calendar. In copy C, a press on Book saves the wrong day.",
+      "question": "Which copies does the test reject?",
+      "correctAnswer": "Copy B, and no other",
+      "wrongAnswers": [
+        "Copy A and copy B",
+        "Copy A and copy C",
+        "Copy A, copy B and copy C"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-100",
+          "claim": "A generated web app can look right and still fail in behavior: 13 of 14 systems scored lower on behavior than on visual match, audited deliveries had unresponsive controls 90.1 percent of the time, and every app in a four-app study held a silent failure",
+          "grade": "moderate",
+          "boundary": "VISTA, 14 coding systems in 2026 with a best joint score of 0.553 on web and 0.378 on mobile. FlowCheck, 23 failures across 4 apps from 3 vibe coding systems in 2026. A 2026 study of 450 scripts from Claude 3.5 Haiku, GPT-4o-mini and Gemini 2.5 Flash, where about 85 percent ran and about 45 percent of those failed silently. Extends `-19` with rates"
+        }
+      ]
+    }
+  ]
+}

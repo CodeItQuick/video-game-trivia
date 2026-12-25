@@ -1,0 +1,7 @@
+{
+  "questionKey": "Bs413ExpEmwz",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives use the thing that stayed constant through failed repairs to find a cause outside the changed part. The answers are four causes, and the player goes from the fixed stop at 50 mm back to one of them, so diagnosis fits. The setup gives the symptom and does not state the cause.",
+  "flags": []
+}

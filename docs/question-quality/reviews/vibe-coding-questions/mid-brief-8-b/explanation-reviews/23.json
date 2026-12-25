@@ -1,0 +1,26 @@
+{
+  "explanationKey": "jBh2yFIZ+h8S",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Observations of where a fault occurs and where it does not occur rule out causes that do not fit both sides. They do not identify the cause.",
+    "situation": "Some users cannot sign in after a release. Support finds that users with a company account fail and users with a private email address succeed, in the same browsers. A colleague proposes to roll back a change of the button on the sign-in page, which all users press.",
+    "action": "Reject the button as the cause, because it would also stop the private accounts. Look among the causes that touch only company accounts, and do not claim a cause yet.",
+    "difference": "The task is to accept or reject a proposed cause of a sign-in failure, not to say what a report adds to the code. The deciding fact is a contrast between account types, not between page loads.",
+    "stopsWhere": "It misleads when two separate faults are present, because then no single cause has to explain both sides of the contrast.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A cause must fit both sides\" says the same as the marked answer about a difference that a cause must explain.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the route page, the many parcels, the fast rest of the app and the number 100, all from the setup. The slow server is marked as an example of a cause that drops out.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the use of the contrast: the AI \"can drop a cause that slows each page\", because such a cause does not fit the fast pages.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who took the contrast for a reason reads that the sentences \"do not say why more parcels cost more time\", since reading, sorting or drawing can each be the cause.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study appears in the text, so the check has nothing to separate.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no research claim, so no boundary is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It ends with a habit for reports: \"write one case with the fault and one case without it before you paste more files\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The times and the parcel numbers are in the setup. The steps of reading, sorting and drawing are general knowledge of how a page works, and they are given as possibilities.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No finding is reported. For the slow page itself, the text refuses to name a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The opening sentence says that such facts \"limit the causes, but they do not name the cause\", and the next one ties this to the new sentences of the player.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule that a cause must fit both the bad and the good cases decides the proposed rollback in the sign-in problem.", "suggestedFix": "" }
+  ]
+}

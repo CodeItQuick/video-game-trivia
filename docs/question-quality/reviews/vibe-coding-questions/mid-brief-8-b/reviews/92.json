@@ -1,0 +1,96 @@
+{
+  "questionKey": "pVOWvEk3y5Ap",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Some grants used the wrong rate although the rate table and the row lookup were right. Which single extra line lets an applicant see that their own grant has this fault?",
+  "inferredObjective": "The player can locate the failed step of a calculation and show the intermediate value that the user is able to judge.",
+  "givenInformation": [
+    "The page derives the region from the postcode and then looks up the rate of the region.",
+    "Some grants had the wrong rate.",
+    "The table was correct, and the row matched the region that the page found.",
+    "Applicants do not know the rates or the formula.",
+    "Only one more line fits."
+  ],
+  "explanationOnly": [
+    "The fact that an AI built the page."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "With a correct table and a correct lookup, a wrong rate comes from a wrong region. An applicant knows the region where they live, so a wrong region on the page is visible to them.",
+  "confidence": 0.96,
+  "inferredConcept": "Show the intermediate value where the fault occurs and which the reader can compare with their own knowledge.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "The table was correct, and the page took the right row for each region that it found",
+    "Applicants do not know the rates or the formula"
+  ],
+  "assumedKnowledge": [
+    "People usually know the region of their own home."
+  ],
+  "assumptions": [
+    {
+      "text": "The step from postcode to region is the only step left that can cause a wrong rate.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The sentence about the correct table and the right row."
+    },
+    {
+      "text": "An applicant recognizes a region that is not their own.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The rate is the value that was wrong, so this line shows the wrong value directly.",
+      "assumptions": [
+        "The applicant can tell a right rate from a wrong one."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Applicants do not know the rates, so a wrong rate looks normal to them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The amount before the rate lets a person see how much the rate changed the grant.",
+      "assumptions": [
+        "The applicant knows how large that change must be."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "This amount does not depend on the faulty step, and the applicant does not know the formula.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Applicants know their income and family size exactly, so they can find a wrong input at once.",
+      "assumptions": [
+        "The fault is in those inputs."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The applicant can judge the line, but the fault is in the rate, and these inputs stay right in a faulty grant.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The region is the first value that goes wrong, and it is a fact that each applicant can compare with their address.",
+      "assumptions": [
+        "The applicant knows their region."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only line that is wrong in a faulty grant and that the applicant can also judge.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

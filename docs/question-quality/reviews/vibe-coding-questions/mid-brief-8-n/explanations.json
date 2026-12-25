@@ -1,0 +1,21 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 18,
+      "questionKey": "+PTQwKpYgSQH",
+      "explanationKey": "nbAyEnPMpydj",
+      "setup": "An AI tool built a report on cooking classes. Guests rate a class from 1 to 5. The report shows no error, and its average of 3.9 for all classes looks normal. The bread class has the ratings 5, 5 and none, and the report shows 4.3. The soup class has 1, 1 and none, and the report shows 1.7.",
+      "question": "How does the report treat a missing rating?",
+      "correctAnswer": "It counts it as 3, the middle of the scale",
+      "wrongAnswers": {
+        "a": "It counts it as 0, the value of all empty cells",
+        "b": "It leaves it out, and divides by two",
+        "e": "It counts it as 3.9, the average of all classes"
+      },
+      "explanation": "To find a hidden rule, try each possible rule on a small case and compare the results. The report pulls the bread class down from 5 and the soup class up from 1, so the added value lies between them. With a 3, the bread class gives 13 divided by 3, which is 4.3, and the soup class gives 5 divided by 3, which is 1.7. A 0 gives 3.3 and 0.7. A report that leaves the rating out shows 5.0 and 1.0. The average of 3.9 gives 4.6 and 2.0. The report invents an opinion that no guest gave, and the average of 3.9 for all classes does not show it. Next time, pick two tiny cases with opposite values, work them out on paper, and compare them with the report.",
+      "evidence": []
+    }
+  ]
+}

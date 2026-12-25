@@ -1,0 +1,23 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "results": [
+    {
+      "position": 18,
+      "questionKey": "+PTQwKpYgSQH",
+      "explanationKey": "nbAyEnPMpydj",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "Work out what each possible hidden rule gives on a few tiny, opposite cases, and compare that with the output. Only the actual rule matches all of them.",
+        "situation": "A booking tool charges for part hours, and nobody knows how it rounds. A stay of 1 hour 10 minutes was charged as 1 hour, and a stay of 1 hour 50 minutes was charged as 2 hours. The team must tell customers the rule, and the candidates are always up, always down, or to the nearest hour.",
+        "action": "Apply each candidate to both stays. Always up fails on the short stay, always down fails on the long one, and only the nearest hour matches both, so tell customers that rule.",
+        "difference": "The task is to find how a charge is rounded, not how an average treats an empty value. The deciding fact is a pair of times on two sides of the half hour, and no value is missing.",
+        "stopsWhere": "It gives no single answer when two rules match every small case, or when the actual rule is not in the list. For example, nothing here shows what occurs at exactly 30 minutes.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

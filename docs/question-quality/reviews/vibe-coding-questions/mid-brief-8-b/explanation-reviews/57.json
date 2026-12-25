@@ -1,0 +1,26 @@
+{
+  "explanationKey": "+0usLRZmfwca",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "The expected cost of one useful find is the cost of one check divided by the share of checks that find something.",
+    "situation": "A team must choose between two alert systems for its servers. Each alert of system one takes 5 minutes to examine, and 1 in 20 is real. Each alert of system two takes 20 minutes, and 1 in 2 is real. Both report the same real incidents.",
+    "action": "Divide for each system: 100 minutes for a real incident with system one, and 40 with system two. Choose system two, although each of its alerts takes longer.",
+    "difference": "The task is a choice between two tools, not a time plan for one list. The deciding fact is the relation of two costs and two shares, so the cheaper single check loses.",
+    "stopsWhere": "It misleads when the finds differ in value or when one tool misses real cases, because the cost of a find does not count what a missed or serious case costs.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "15 real reports in 100 give between six and seven tries of 15 minutes, and \"That gives about 100 minutes\" is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 85 percent, the 15 minutes, the four tried reports and the full list of twelve are in the setup, and the other plans are named by their minutes.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the rule, the share of real reports and each step of the calculation.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"A plan of 60 minutes uses your own four reports, and the question asks for the share of the larger test\" shows the wrong input behind that choice.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study sentence holds only the 120 websites and the 85 percent, as in the claim. The time plan is visibly a calculation, and the advice starts with \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names a 2025 study, one AI tester and academic websites that people built, and adds \"Another tester can have another share\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"treat each report as a place to look, and plan the time to see the bug yourself\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Each number of the calculation comes from the setup. That people built the studied websites is a research detail.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It never says why so many reports of the tester were false.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with the general formula for the time of one real find. The second sentence applies the 85 percent that the setup gives, so the number is the deciding fact and not a study report.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The division of check cost by the useful share decides a choice between two alert systems, where intuition can pick the cheaper check.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "3vhJBpxNxDwq",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A person who must find out why a result is wrong needs what went in and what was intended, not only what came out.",
+    "situation": "You hand a failed nightly address import to a colleague in another office. The colleague has the import script and a log that says \"312 rows rejected\". The source file is on your laptop, and only you know that the customer expects rows without a postcode to be accepted.",
+    "action": "Send the source file and the rule about missing postcodes with the handover, before you add theories about the script.",
+    "difference": "The task is to prepare a handover of a data job, not to choose a prompt question for beginners. The deciding facts are a file that only you hold and an acceptance rule that nobody wrote down.",
+    "stopsWhere": "It gives too little for a fault that comes and goes with the same input, because then the time, the load or the environment decides, and not the input and the goal.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A helper needs the input and the intended result\" is exactly what the question about entered numbers and wanted total collects.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks about the visible code, the picture with only the total, the earlier repair, the suspected line and the error text, which the player sees. The course of 2023 is presented as research and not as the course of the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says what each half gives: with the numbers the assistant \"can follow the calculation\", and with the wanted total it sees \"where the result leaves the goal\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"A suspected line is a guess, and the assistant can already read each line\" answers the question about a line. The need for the entered numbers, stated before it, shows what that question still leaves out.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding on 52 students matches the claim, and the text adds that the study \"does not show that one question closes it\". The advice follows separately after \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 52 students and the course setting. These are the limits that matter, because the scenario is also a course for beginners.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to add \"the input and the result that you want\" to a picture of a result.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the assistant reads the code, lacks the exercise text and gets a picture that \"shows only the total\". That the program finished follows from the displayed total.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that many requests lacked the problem and the intended behavior, and it does not say why students wrote them that way.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence states the need for input and intended result, and the second states what the assistant has. The study comes much later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The need for input and intention decides what to send in the import handover, which is a different task with different missing facts.", "suggestedFix": "" }
+  ]
+}

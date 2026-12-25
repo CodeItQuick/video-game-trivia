@@ -1,0 +1,26 @@
+{
+  "explanationKey": "occs6GCgsoKa",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Find the condition that makes real use different from the earlier test, and copy that condition in the next test. More tests in the old condition add little.",
+    "situation": "An upload page works each time on the fast office network. Field engineers have the same laptops and send the same files, but they work on a weak mobile connection in a tunnel. There is time for one more test.",
+    "action": "Send one of the same files through a weak or limited connection. Do not repeat the upload in the office with more people.",
+    "difference": "The task is to test if an upload completes, not if a person can read a screen. The deciding condition is the quality of the network, not the light.",
+    "stopsWhere": "It gives no clear advice when many conditions differ at the same time, or when nobody knows how real use differs. An observation of real users at their work must then come first.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The colleague on the lawn has the light of the rangers\" supports the marked test directly.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the lawn, the ranger at a desk, the ten colleagues and the dark screen, which are the four displayed tests, by content only.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that phones and eyes are the same, \"so the light is the difference\", and that the lawn is the test that has this light.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose the real user learns that a ranger at a desk \"reads in the light that the testers already had\", and why the usual advice is not enough here.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It cites no study. The \"usual advice to test with real users\" is presented as advice, not as a finding.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There are no research claims behind this question, so no limit is absent.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player gets a step for the next test plan: \"list how the real use differs from your test, and change that one thing first\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The equal phones, the equal eyes, the office tests and the full sun are all in the setup. The effect of a dark screen setting is subject knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains light on a screen, which is general knowledge, and it reports no finding that needs a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the rule to copy \"the condition that makes real use different\". The next sentence names the light as that condition.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule selects a weak network for an upload test, where both the task and the deciding condition are different.", "suggestedFix": "" }
+  ]
+}

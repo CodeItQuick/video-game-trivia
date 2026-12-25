@@ -1,0 +1,41 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 36,
+      "questionKey": "AlWYDHx6kydj",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to predict which faults a picture comparison catches. The reviewer adds that faults of behavior pass through, which is the other half of the same concept. The text tests it: the player applies \"opens the page and compares one picture with the design\" to three changed copies. The type is prediction, because the player works out the result of a test run from stated changes. The setup says how each copy looks or acts, but it does not say what the test does with it, so the player must still reason.",
+      "flags": []
+    },
+    {
+      "position": 44,
+      "questionKey": "cmzdAJJpFqKe",
+      "sameConcept": true,
+      "reason": "Both objectives limit the use of a new tool to the kinds of cases in its check. The reviewer also names the trusted method for the unchecked kind, which is the other side of the same choice. The text tests it: the ten checked orders were \"all for whole loaves\", and 20 of tonight's orders are for cake by weight. The answers are four plans under a limit of 40 paper orders and a deadline, so practical-application fits. Each wrong plan is a sensible use of paper that fails on substance, by size, by chance or by time.",
+      "flags": []
+    },
+    {
+      "position": 46,
+      "questionKey": "9guqanjOtTNO",
+      "sameConcept": true,
+      "reason": "The written objective is to find the fault in the step from one group to more groups. The reviewer says that a requirements check reaches only as far as the source of its requirements. This is the same fault, stated for the case in the text. The player must find the fact that separates her clinic from the other five. Diagnosis fits, because the answers are four possible causes of a weak conclusion and three of them do not explain the difference between the clinics. Evidence interpretation is also near, because the text shows a check and its limit, but the written type is one of the two that fit. The wrong answers are true facts from the setup, and the player rejects them on substance.",
+      "flags": []
+    },
+    {
+      "position": 54,
+      "questionKey": "zqskfsV4AqgJ",
+      "sameConcept": true,
+      "reason": "Both objectives separate the pair of options that a trial compared from the pair that a decision needs. The reviewer also says that the player names the correct comparison, and the question asks for exactly that. The setup gives the trial result and the plan, so the player needs no knowledge of a study. The concept agrees, and only the written type does not fit.",
+      "flags": [
+        {
+          "kind": "different-type",
+          "explanation": "The setup shows a measured result, \"nine additions worked\" against \"six worked\", and a colleague who reads more into it than it supports. The question then asks \"Which comparison does the colleague still need to support this plan?\" The player says what the data leaves open and which comparison decides. That is evidence-interpretation. The text has no practice or idea with a defined meaning whose limit the player must find, which conceptual-understanding asks for.",
+          "suggestedFix": "Change the written assessment type to evidence-interpretation, and start the objective with the verb \"interpret\". The question text can stay."
+        }
+      ]
+    }
+  ]
+}

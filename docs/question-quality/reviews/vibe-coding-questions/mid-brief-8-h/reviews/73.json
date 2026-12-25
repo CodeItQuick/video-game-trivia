@@ -1,0 +1,110 @@
+{
+  "questionKey": "O9bKZSKiLJ8o",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The backup log reports a full copy last night, but that copy ends with visits from March. Which single fault explains both observations?",
+  "inferredObjective": "The player combines a success log with the content of the backup, and finds that the job completes correctly on the wrong source file.",
+  "givenInformation": [
+    "The log of last night says that 40 of 40 MB of the visits file were copied.",
+    "The backup folder holds a copy with the date of last night.",
+    "The clinic adds visits each day, and the month is June.",
+    "The newest visit in the copy is from March."
+  ],
+  "explanationOnly": [
+    "The user asks the AI three times, and the AI gives a longer yes each time"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A full copy of an old source file gives a complete log, a new date and old content. Each other fault conflicts with the log or with the dated copy.",
+  "confidence": 0.96,
+  "inferredConcept": "A process can report success on the wrong input, so a check must look at the content of the output.",
+  "solutionMethod": "elimination",
+  "decisiveClues": [
+    "Visits file: 40 of 40 MB copied.",
+    "the copy with the date of last night",
+    "The newest visit in the copy is from March."
+  ],
+  "assumedKnowledge": [
+    "A copy job can point to a file that is no longer in use"
+  ],
+  "assumptions": [
+    {
+      "text": "The job ran last night and wrote the copy that the user opened.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The log of last night and the date of the copy show it."
+    },
+    {
+      "text": "The total of 40 MB in the log is the full size of the source file.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The March date alone shows that the job stopped in March.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The words \"The log of last night\" and \"the copy with the date of last night\" show that the job still runs."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "No visit after March is in the copy, which looks like a job that ended then.",
+      "assumptions": ["The copy is from March"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A log entry and a copy from last night exist.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "If the clinic changed to a new visits file in March, the old file stays the same and the job copies all of it each night.",
+      "assumptions": ["The clinic now stores visits in another file"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains the complete size, the new date and the missing visits together.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The user perhaps looks at an old folder while the good copies go to a different one.",
+      "assumptions": ["The opened copy is not a new one"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The opened folder holds the copy of last night, so new copies do arrive there.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The newest visits are at the end of the file, so an early stop removes exactly those.",
+      "assumptions": ["The copy is incomplete"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The log says 40 of 40 MB, so the job reached the end of its source file.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The word \"left\" in \"a file that the clinic left in March\" can mean \"stopped using\" or \"put somewhere\". Both meanings lead to the same answer, but the first one is the precise fault.",
+      "recommendation": "Replace \"left in March\" with \"stopped using in March\"."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentences \"You ask it three times if the backup works. Each time, it reads the log and gives you a longer yes.\" add no fact that the choice between the faults needs.",
+      "recommendation": "Remove the two sentences, or shorten them to one short sentence."
+    }
+  ],
+  "verdict": "keep"
+}

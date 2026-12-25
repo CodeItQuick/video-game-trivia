@@ -1,0 +1,7 @@
+{
+  "questionKey": "pQhkepNgGyVD",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the diagnosis of a fault between two parts that passed their own checks. The reviewer names the data format, which is a narrower statement of the same concept. The answers are causes, and the swapped dates with the missing 20 March separate them, so diagnosis fits. The player needs only the two common orders of day and month, which the author lists as required knowledge.",
+  "flags": []
+}

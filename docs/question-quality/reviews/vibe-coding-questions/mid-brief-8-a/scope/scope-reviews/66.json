@@ -1,0 +1,97 @@
+{
+  "questionKey": "l5mQv6oX5j9R",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Shop owners who never programmed, professional developers, and students who learn to program.",
+      "inEvidence": "'non-developers', 'professionals' and 'novices'.",
+      "standing": "match",
+      "explanation": "Each group of the scenario is a case of one group in the survey.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A tool that builds apps from plain requests.",
+      "inEvidence": "Vibe coding.",
+      "standing": "match",
+      "explanation": "Apps from plain requests are the activity that the survey asked about.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The groups can have other 'reasons' than the owners.",
+      "inEvidence": "'What draws people to vibe coding differs by experience'.",
+      "standing": "match",
+      "explanation": "The correct answer rests on the reasons for use, which the survey measured. It does not claim that the survey measured feature needs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A different level of experience goes with different reasons.",
+      "inEvidence": "Accessibility for non-developers, learning for novices, work contexts for professionals.",
+      "standing": "match",
+      "explanation": "The ledger separates all three groups, so neither the students nor the professionals stand for the owners.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup credits the result to 'a 2026 survey'.",
+      "inEvidence": "One 2026 survey, and a grey literature review of 518 accounts that names speed and accessibility as main motives.",
+      "standing": "match",
+      "explanation": "The review reports motives across all accounts and does not say that the groups agree, so its absence does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'None, because both groups can have other reasons than the owners'.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "'None' is about which chats come from the group of the owners, and 'can have' keeps the difference possible and not certain.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'The same 2026 survey' and 'a 2025 grey literature review of 518 first-hand accounts'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The groups 'came to such tools for different reasons'.",
+      "inEvidence": "Motives differ by experience in a survey.",
+      "severity": "none",
+      "explanation": "The setup reports a difference between groups. The 'because' gives the logic of the count and not an effect of experience.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Ten specific chats do not count as the voice of the owners.",
+      "inEvidence": "Differences between groups.",
+      "severity": "none",
+      "explanation": "The answer does not state the reason of any one writer, and it says only that the groups 'can' differ.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'can have other reasons'.",
+      "inEvidence": "A tendency of each group.",
+      "severity": "none",
+      "explanation": "The word 'can' does not turn the group pattern into a rule.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No system fails in the scenario.",
+      "inEvidence": "A survey of motives.",
+      "severity": "none",
+      "explanation": "The question is about whose view the chats show.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The chats of professionals and students do not speak for non-developers.",
+      "inEvidence": "The survey reports the three groups apart.",
+      "severity": "none",
+      "explanation": "The correct answer refuses a transfer between groups and makes none.",
+      "suggestedFix": ""
+    }
+  ]
+}

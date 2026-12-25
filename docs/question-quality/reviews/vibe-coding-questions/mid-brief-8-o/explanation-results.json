@@ -1,0 +1,23 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "results": [
+    {
+      "position": 81,
+      "questionKey": "v0b59+ZgWTgM",
+      "explanationKey": "PgpIhKJYzwgn",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "Compare the cost of a gap in service with the cost of an overlap. If the gap costs more, keep the old service until the new one does the real work.",
+        "situation": "A clinic replaces its only on-call nurse line contractor. The new contractor needs two weeks to train its staff. The old contract costs $200 a week, and each missed night of cover costs the clinic about $1,000 for an emergency agency.",
+        "action": "Keep the old contractor under contract until the new staff answer real calls at night, and then end the old contract.",
+        "difference": "The task is the handover of work between people, with no app, export or hosting. The deciding fact is that trained staff do not yet answer calls, and not that a copy of an app never ran elsewhere.",
+        "stopsWhere": "It gives no overlap when the overlap costs more than the gap, for example when an old system leaks customer data each day. It also does not say how to keep two live systems from holding different records.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

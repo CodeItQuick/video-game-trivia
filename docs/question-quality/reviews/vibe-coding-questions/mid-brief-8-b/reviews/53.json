@@ -1,0 +1,40 @@
+{
+  "questionKey": "8b+7Vn8LYm00",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "After an update, old orders from day 13 and later of each month are gone. Which change of the update causes that pattern?",
+  "inferredObjective": "The player can use the pattern of missing data to find the change that broke it.",
+  "givenInformation": [
+    "Version 4 wrote dates like 05/25 and showed each order",
+    "Version 5 added a login, a dark theme and dates like 25/05",
+    "The same three employees enter orders all month",
+    "Old orders from days 1 to 12 of three months show, and later ones do not"
+  ],
+  "explanationOnly": ["The orders that still show can have the day and the month swapped"],
+  "selectedAnswer": "D",
+  "selectedReason": "Version 5 reads the second number of an old date as the month. A number above 12 is not a month, so only the orders from day 13 and later disappear.",
+  "confidence": 0.97,
+  "inferredConcept": "A change of a data format must also handle the data that already exists, and the limit in a failure pattern points to the cause",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["dates like 05/25", "dates like 25/05", "the first 12 days of May, June and July"],
+  "assumedKnowledge": ["A year has 12 months, so a date reader refuses month 25"],
+  "assumptions": [
+    { "text": "Version 5 reads the saved dates in the new order", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The cut comes after day 12 in each of the three months", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A new theme can hide text, and old orders are often finished.", "assumptions": ["The orders from day 13 on are finished and the earlier ones are not"], "contradictsScenario": true, "standing": "wrong", "reason": "Orders from early May are older than those from late May, so a finished state does not give a cut after day 12 in each month.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A new login often adds a filter on the owner of each record.", "assumptions": ["Each employee works in one part of the month"], "contradictsScenario": true, "standing": "wrong", "reason": "The same three people enter orders all month, so a filter by person removes orders from all days.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A list often loads one page of records and drops the rest.", "assumptions": ["The limit applies to each month and falls after day 12 each time"], "contradictsScenario": true, "standing": "wrong", "reason": "One limit for the list gives one cut in time, not the same cut in three months.", "resolvedBy": "" },
+    { "answer": "D", "argument": "05/12 is valid in both orders, and 05/13 is not valid with the day first.", "assumptions": ["The old dates stay as version 4 saved them"], "contradictsScenario": false, "standing": "defensible", "reason": "It alone gives the cut between day 12 and day 13 in each month.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "The fit with the days that show and the days that do not", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

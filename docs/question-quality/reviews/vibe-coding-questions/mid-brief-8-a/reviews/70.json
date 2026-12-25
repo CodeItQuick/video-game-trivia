@@ -1,0 +1,40 @@
+{
+  "questionKey": "PBUjjaWznFaB",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Singers appear twice in the new and in the old version, but both read data that the import already touched. Which test separates doubled data from a fault in the page?",
+  "inferredObjective": "The player sees that shared data spoils a comparison of versions, and isolates the cause with old code on old data.",
+  "givenInformation": [
+    "Version 7 added an import, which ran once yesterday",
+    "The list pages of versions 6 and 7 both show some singers twice today",
+    "Both versions read the same singer data on one server"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Version 6 on the data from before the import removes the effect of the import. If singers still appear twice, the page has an older fault. If not, the import is the cause.",
+  "confidence": 0.95,
+  "inferredConcept": "A return to old code does not return old data, so a fair comparison must control the data too.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["You ran the import one time, yesterday", "Both versions read the same singer data on one server"],
+  "assumedKnowledge": ["An import writes lasting data that stays when the code goes back", "A test must change the suspected cause and hold the rest"],
+  "assumptions": [
+    { "text": "The import wrote into the data that both versions read", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A copy of the data from before the import exists", "kind": "missing", "changesAnswer": false, "resolvedBy": "Answer A itself supplies this data as a part of the test, and no other answer separates the causes without it" },
+    { "text": "An older fault in the page also shows with the earlier data", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Version 6 also shows the doubles, so the import is already cleared", "answer": "D", "removedByText": true, "resolvedBy": "The sentence \"Both versions read the same singer data on one server\" shows that version 6 reads imported data too" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It takes away the imported data and keeps the old list page, so the result points to one of the two causes.", "assumptions": ["The earlier data is available"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only test that changes the data, which is the thing that the import affected.", "resolvedBy": "" },
+    { "answer": "B", "argument": "To switch off the suspected feature is a common way to isolate a fault.", "assumptions": ["The import acts each time that the page loads"], "contradictsScenario": true, "standing": "wrong", "reason": "The import ran once yesterday and its data stays. The list looks the same with the import switched off.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A clean laptop removes traces that version 7 left on the first machine.", "assumptions": ["The singer data is on the laptop"], "contradictsScenario": true, "standing": "wrong", "reason": "The data is on one server, so the clean laptop reads the same singers.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A still older version can show when the fault entered the list page.", "assumptions": ["The older version reads data without the import"], "contradictsScenario": true, "standing": "wrong", "reason": "The same steps read the same data. Doubles in version 5 can still come from the import or from an old fault.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

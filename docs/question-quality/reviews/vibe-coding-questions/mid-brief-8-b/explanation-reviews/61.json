@@ -1,0 +1,26 @@
+{
+  "explanationKey": "pNTecteLPWZJ",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A repair of a finished product leaves its source instruction as it was, so everything made later from that source has the old fault again.",
+    "situation": "During an outage, an engineer raises the memory limit on three live servers by hand. A definition file in the repository still holds the low limit. On Friday, automatic scaling will start five more servers from that file.",
+    "action": "Raise the limit in the definition file before Friday, and do not rely on the three repaired servers.",
+    "difference": "The task is to prepare the capacity of running servers, with no AI, no request text and no changed business rule. The deciding fact is that scaling creates machines from a stored definition.",
+    "stopsWhere": "It gives no useful advice when the source will never be used again, because then a change of the source has no effect on any result.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"In May you corrected the code of one page, and the request stayed as it was\" says the same as the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the March request, the limit of 6, the May correction and the separate page, and all of them are displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: the AI receives the March request, \"that request still says 6\", and so the new page starts with the old limit.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who thought that the AI removes a manual correction reads \"Your correction by hand is not lost, because the AI builds a separate page\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is reported, so no advice can read as a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry and so no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence tells the player to correct both the running code and \"the request that you plan to use again\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the group page is separate and that the AI gets the March request \"and no code\". The explanation needs no other fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause is how generation from a request works. No research finding is explained.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that a repair \"does not reach the instruction behind it\", and the second gives the deciding fact that the March request still says 6.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a source that stays stale after a repair decides what to change before new servers start, which is outside the ticket page task.", "suggestedFix": "" }
+  ]
+}

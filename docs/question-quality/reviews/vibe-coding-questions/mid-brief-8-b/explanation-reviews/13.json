@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Kaxs7aLoIAPv",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A new form of a request does not supply a fact that the request omits. If a fault stays after the form changes, look for the absent fact.",
+    "situation": "A tool writes a deletion job from your bullet list, and the job deletes records that the law requires you to keep. You rewrite the same points as a formal specification with headings. The new job deletes the same records. Neither text mentions the retention period.",
+    "action": "Stop the work on the format. Add a sentence that gives the retention period and the records that it protects.",
+    "difference": "The task is a data deletion job, and the changed form is the structure of the document. The deciding fact is an absent legal period, with no translation and no price.",
+    "stopsWhere": "It gives no advice when the request contains the fact and the tool ignores it. Then a different form, such as a clearer position for the rule, can help.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It keeps both halves of the marked answer: the test \"is still true\", and the helpers need a full sentence in the request.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The exact translation, the helpers, the two pages and the 2024 test are displayed. The 13 percent and the later models are research support, which this check permits.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It reasons that the translation \"says the same\" and neither version mentions helpers, so a change of language cannot repair the price.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The player who trusts an English request reads \"The fault stays when the language changes, so the language does not explain it\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The result is tied to \"The 2024 test\" and agrees with the claim of at least 13 percent across nine code models. The advice about a full sentence starts with \"Next time\" and does not read as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the nine code models, the \"small tasks\" and the \"slight advantage for English\" of later commercial models. The Verilog result does not change how a player uses this answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"describe the case in a full sentence\" when a word is not known, with an example to copy.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup lists the prices in the request and says that the word for helpers was not known, so the omission is already there. The free ticket is also stated.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports the lower share of correct programs and the smaller later gap, but it gives no reason why either occurred.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with \"A change of language does not add a fact that the request leaves out\", then says that neither version mentions the helpers. The study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea also applies to a deletion job where a new document format does not supply an absent retention period.", "suggestedFix": "" }
+  ]
+}

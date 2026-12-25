@@ -1,0 +1,100 @@
+{
+  "questionKey": "9guqanjOtTNO",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A nurse who cannot write code and her clinic stock app.",
+      "inEvidence": "\"Domain experts with little or no coding experience\" and \"a clinical inventory app\".",
+      "standing": "match",
+      "explanation": "The nurse is a domain expert without coding experience, and the stock app is the studied inventory app in plain words.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The builder tests her own app against eight requirements, and a manager then wants it in six clinics.",
+      "inEvidence": "The case reports were \"written by the builders\", \"self-evaluated\" and of \"narrow scope\".",
+      "standing": "match",
+      "explanation": "The build and the check repeat the studied case. The plan for more clinics goes past it, but the question treats that plan as unproven, which agrees with \"narrow scope\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The source of the requirements decides how much the check says about other clinics.",
+      "inEvidence": "The reports measured the build time and whether the app met eight requirements.",
+      "standing": "wider",
+      "explanation": "The claim does not say where the eight requirements came from, and it reports no result at a second site. The missing fact is that requirements from the work of one site cover the needs of other sites less well. \"Narrow scope\" supports caution, but not this specific reason.",
+      "suggestedFix": "Ask what her check shows, with the answer that the app met the needs that she chose, in her own clinic, and that no one tested it in the other five."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A passed check in one clinic says less about the other five.",
+      "inEvidence": "The success is for a \"single-purpose\" tool with \"narrow scope\".",
+      "standing": "match",
+      "explanation": "Both point from a good local result to a limited reach. The question does not say that the app will fail elsewhere.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The manager reads the check as proof for all clinics, and the answer rejects that.",
+      "inEvidence": "\"Self-evaluated, narrow scope, and silent on long-term upkeep\".",
+      "standing": "match",
+      "explanation": "The question makes the narrow scope its subject. The missing point about upkeep does not change which fact is correct.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The fact makes the check \"say less\" about the other clinics.",
+      "inEvidence": "Moderate grade, from case reports by the builders.",
+      "standing": "match",
+      "explanation": "\"Say less\" is a careful comparison. It promises neither a failure nor a success in the other clinics.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"2026 case reports written by the builders\", \"Self-evaluated, narrow scope\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A fact \"makes her check say less\" about other clinics.",
+      "inEvidence": "Case reports that show no causal effect.",
+      "severity": "none",
+      "explanation": "\"Makes\" is about what a check can prove, not about an effect that was measured in the world.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One nurse and one app met eight requirements in 13 hours.",
+      "inEvidence": "One reported clinical inventory app with the same numbers.",
+      "severity": "none",
+      "explanation": "The evidence is itself a single case, and no average is applied to the nurse.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The app met all eight requirements in this story.",
+      "inEvidence": "Domain experts \"can build\" such tools.",
+      "severity": "none",
+      "explanation": "The success is told as an event in the setup, not as what each domain expert gets.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of a system is explained.",
+      "inEvidence": "No benchmark or corpus is in the claim.",
+      "severity": "none",
+      "explanation": "The question is about the reach of a check, so there is no diagnosis to overstate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A result from one clinic is not enough for six clinics.",
+      "inEvidence": "Self-evaluated reports with a narrow scope.",
+      "severity": "none",
+      "explanation": "The correct answer warns against a generalization from one site and does not make one.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "questionKey": "BXASCxtJcK5x",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "I followed my own notes exactly on a clean laptop, and they worked. Which kind of defect can survive that test and still block another person?",
+  "inferredObjective": "The player can see what a test by the author finds and that it does not find gaps that the author fills from memory.",
+  "givenInformation": [
+    "You wrote the notes, and nobody else used them yet.",
+    "You followed them on an empty laptop, in the written order.",
+    "You copied each command exactly.",
+    "At the end, your change was online."
+  ],
+  "explanationOnly": ["The notes are four pages long", "The app is for a warehouse"],
+  "selectedAnswer": "A",
+  "selectedReason": "The author knows which service is the usual one and does not notice the gap. The other defects stop anybody who follows the lines exactly, the author included.",
+  "confidence": 0.97,
+  "inferredConcept": "An author cannot see missing knowledge in a text, because the author supplies it without notice.",
+  "solutionMethod": "elimination",
+  "decisiveClues": ["You wrote", "You did each line in the written order and copied each command exactly", "nobody else used them yet"],
+  "assumedKnowledge": ["A misspelled command fails when it is copied exactly.", "An author knows terms that a new colleague does not know."],
+  "assumptions": [
+    { "text": "The author knows which service \"the usual service\" is.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The author did not use an older key that already existed.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The run was successful with every line followed as written.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The author pasted an older key from another place, so the wrong order did not show.", "answer": "C", "removedByText": true, "resolvedBy": "The words \"on an empty laptop\" and \"each line in the written order\" describe a run with nothing prepared." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The line works for the one person who knows the service and blocks each person who does not.", "assumptions": ["The colleague does not know the usual service."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only defect that depends on who reads the line.", "resolvedBy": "" },
+    { "answer": "B", "argument": "People correct a small typing error without notice, so the author can miss it.", "assumptions": ["The author typed the command from memory."], "contradictsScenario": true, "standing": "wrong", "reason": "The author copied each command exactly, so the wrong command fails in the test.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The author can hold a key from earlier work and paste it before the line that creates one.", "assumptions": ["An older key was available and still valid."], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs an older key that the setup does not suggest. On an empty laptop and in the written order, there is no key to paste yet.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The author can remember the address and not notice that the page is gone.", "assumptions": ["The author did not follow the link."], "contradictsScenario": true, "standing": "wrong", "reason": "The author did each line, so the deleted page shows itself in the test.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

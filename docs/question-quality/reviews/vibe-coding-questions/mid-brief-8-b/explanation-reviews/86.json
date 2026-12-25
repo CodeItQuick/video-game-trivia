@@ -1,0 +1,26 @@
+{
+  "explanationKey": "beLocNJ/Qlko",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A trial that repeats the example given to the builder passes for a fixed answer too. Only a new value shows that the logic works.",
+    "situation": "A contractor delivers a script that sorts incoming emails into folders. The company sent him 20 sample emails with the correct folders, and his demonstration sorts those same 20 without a mistake.",
+    "action": "Do not accept the demonstration as proof. Choose emails that he never received, write down their correct folders, and run the script on them.",
+    "difference": "The task is to accept or refuse a delivery before anyone uses it, not to explain a failure. The deciding fact is that the contractor had the samples and their answers, with no picture and no filter.",
+    "stopsWhere": "It gives no advice when the example is the complete set of inputs, such as a converter for the seven days of the week. A trial of each given value is then enough.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Fixed rooms pass that test\" explains the trial, and the unchanged rooms for other choices explain the guests, as the marked answer says.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the picture, the three rooms, the beds and the dates that the player reads, and it describes the other causes without letters.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects both halves: no choice changed the rooms, and \"the trial entered the one example that the picture shows\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who blamed only the date reads that in that case \"the guests with other beds see other rooms\", and the setup says that they did not.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text is an argument from the scenario and cites no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no evidence entry, so the check has nothing to require.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a habit for a trial: use a value that the picture does not show, and write down the correct result first.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The values of the picture, the values of the trial and the changes by the guests are in the setup. The other sentences are conditions on the wrong answers.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No study result appears, so no invented cause can be attached to one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that the builder's own example cannot separate a program from a fixed answer. The second gives the three rooms that never changed.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The need for a value that the builder did not receive also decides how to accept an email sorter from a contractor.", "suggestedFix": "" }
+  ]
+}

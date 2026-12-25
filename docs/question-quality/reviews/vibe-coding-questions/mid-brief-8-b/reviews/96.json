@@ -1,0 +1,104 @@
+{
+  "questionKey": "7Rbb0sat6ole",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The AI writes a note at the moment it saves code. The latest note claims that the discount works. What can you conclude about the stage of the current round?",
+  "inferredObjective": "The player can tell a claim that the builder writes about its own work from evidence of an independent check.",
+  "givenInformation": [
+    "A round is a change by the AI, a check by you, and a revision if you find a fault.",
+    "The AI adds a note as soon as it saves its code.",
+    "You do not remember where you stopped.",
+    "The newest line says \"Discount for ten rolls: done and working.\"",
+    "No other line is about the discount."
+  ],
+  "explanationOnly": [
+    "The project is a bakery shop.",
+    "You were away for an hour."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The line appears when the code is saved, which is before you can check it. It therefore proves the save only, and no other line records a check.",
+  "confidence": 0.96,
+  "inferredConcept": "A status that the producer writes about its own work is not evidence of verification.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "The AI adds a line to the project notes as soon as it saves its code",
+    "It is the only line about the discount"
+  ],
+  "assumedKnowledge": [
+    "An AI can say that code works when nobody tested it."
+  ],
+  "assumptions": [
+    {
+      "text": "The AI wrote the line, at the time of the save and before your check.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The words \"as soon as it saves its code\"."
+    },
+    {
+      "text": "A revision also saves code, so it adds a second line about the discount.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The note rule together with \"the only line about the discount\"."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks what the line claims, and not what it proves.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The words \"as soon as it saves its code\" show that the claim comes before the check of the round."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The note marks a save, and the notes hold nothing about a check by you.",
+      "assumptions": [
+        "The note rule of the setup holds for this line."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It claims only what the time of the note and the single line support.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The line says \"done and working\", which is the usual wording for finished work.",
+      "assumptions": [
+        "The AI wrote the line after your check."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The AI writes at the save, so its words cannot report the check that must follow.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The word \"working\" can suggest that something did not work before and was then revised.",
+      "assumptions": [
+        "The line describes a revision."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A first version and a revision give two saves and two lines, but there is only one.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "One line and no later revision fits a check that found nothing to repair.",
+      "assumptions": [
+        "The absence of a revision means that a check took place."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A round with no check yet leaves the same single line, so the line does not show a passed check.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

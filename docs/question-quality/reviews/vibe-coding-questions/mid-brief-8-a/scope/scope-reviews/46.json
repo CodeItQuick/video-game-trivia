@@ -1,0 +1,100 @@
+{
+  "questionKey": "wMzkZ8oi3Gzv",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A nurse who cannot write code, with a stock app for her clinic.",
+      "inEvidence": "Domain experts with little or no coding experience, and a clinical inventory app.",
+      "standing": "match",
+      "explanation": "The builder and the app are those of the claim, with a nurse as the domain expert.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Eight requirements from one clinic, all met after 13 hours, and then a plan for six clinics.",
+      "inEvidence": "An app that met all eight requirements in about 13 hours, with a narrow scope.",
+      "standing": "match",
+      "explanation": "The build is the reported case. Use in six clinics was not studied, and the question makes that step the error of the manager and not a finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Meeting the eight requirements shows a fit with the work of one clinic only.",
+      "inEvidence": "Eight requirements met, by self-evaluation.",
+      "standing": "match",
+      "explanation": "The question keeps the measure at the requirements that were met and refuses to read it as readiness for other places.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The app works for its purpose, and this does not reach the other clinics.",
+      "inEvidence": "\"Working single-purpose tools\" with \"narrow scope\".",
+      "standing": "match",
+      "explanation": "The question accepts the positive result and applies its limit, as the evidence does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The requirements come from one clinic, and the nurse tried them herself.",
+      "inEvidence": "\"Self-evaluated, narrow scope, and silent on long-term upkeep\".",
+      "standing": "match",
+      "explanation": "The correct answer is the narrow scope in plain words, and the setup shows that the builder did the evaluation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The requirements describe only one clinic. The app can still suit the others.",
+      "inEvidence": "Moderate grade from case reports.",
+      "standing": "match",
+      "explanation": "The option that the app \"cannot serve six\" is a wrong answer, so the question does not claim a failure that nobody measured.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"2026 case reports written by the builders\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Where the reasoning of the manager goes wrong.",
+      "inEvidence": "Case reports with a narrow scope.",
+      "severity": "none",
+      "explanation": "The question judges an argument and states no effect of the tool or of the builder.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One nurse built one app in 13 hours.",
+      "inEvidence": "One reported inventory app in about 13 hours.",
+      "severity": "none",
+      "explanation": "The source is a case and not an average, and the scenario tells it as a case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "This app met all eight requirements.",
+      "inEvidence": "Domain experts \"can build\" such tools.",
+      "severity": "none",
+      "explanation": "The text does not say that each person without code experience gets this result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The app did not fail.",
+      "inEvidence": "Case reports, with no benchmark.",
+      "severity": "none",
+      "explanation": "The fault is in the conclusion of the manager and not in a system.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The manager extends the result from one clinic to six.",
+      "inEvidence": "Narrow scope.",
+      "severity": "none",
+      "explanation": "The question corrects this extension, so the player learns not to generalize the case.",
+      "suggestedFix": ""
+    }
+  ]
+}

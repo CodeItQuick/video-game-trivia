@@ -1,0 +1,26 @@
+{
+  "explanationKey": "tOsu2D+ZxVQe",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A green result is proof only for the steps that ran before the check ended, and a repeat of the check does not extend it to later steps.",
+    "situation": "A school wants to erase its old server. The nightly backup job reported success 30 times. The job copies the files and then ends. Nobody ever restored a file from a copy.",
+    "action": "Do not erase the server yet. Restore some files from a copy and open them, because no report covers that step.",
+    "difference": "The task is a decision to destroy the only proven copy, and no app or build is involved. The deciding fact is that nobody ever restored a file.",
+    "stopsWhere": "It gives no advice when the check does cover the needed step but passes only sometimes. Then more repeats are useful, and the principle does not say how many.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "A build \"ends before anybody opens the app, so it never saves a route\" matches the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It is about the five builds, the hiker, the route and the 2026 test in the setup. The exact percentages are the finding behind \"nearly all\" and \"about half\".", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says what a build does, \"turns the code into an app that a phone can install\", and why the save action stays untested.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It grants that a clean computer \"can tell you more about the build\" and then says that \"A perfect build still leaves the route untested\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The numbers belong to \"The 2026 test\" and agree with the claim, 95 to 100 percent and 48 to 58 percent. The advice to install the app is not presented as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the eight models and \"That test used one phone system\". The other benchmarks of the claim are not reported, so their limits are not needed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to \"ask which step a green result covers\" and to do the task of the user once on a phone.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The five builds and the missing phone test are in the setup. What a build does is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says that the test \"shows the same gap\" and gives no reason why the apps failed their tasks.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence limits a good result to \"the steps that ran before the check ended\", and the second says what the build step is. The study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The question of which step a green result covers decides that the school must restore a file before it erases the server.", "suggestedFix": "" }
+  ]
+}

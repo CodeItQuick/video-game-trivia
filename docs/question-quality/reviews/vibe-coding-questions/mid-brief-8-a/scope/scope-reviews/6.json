@@ -1,0 +1,97 @@
+{
+  "questionKey": "CmOrRJxWuk2n",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A repair app that an AI tool built for a property company.",
+      "inEvidence": "Vibe-coded software in two systems of one full-stack team, and product team interviews.",
+      "standing": "match",
+      "explanation": "The app is one piece of vibe-coded software with real users, which is the subject of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The app moves from one company to two companies in one database, with a nightly job.",
+      "inEvidence": "Software on the way toward production, with \"tenant isolation, background processing and integration\" as omitted constraints.",
+      "standing": "match",
+      "explanation": "The second company makes tenant isolation necessary, and the nightly job is background processing. Both are named in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The pages now separate the companies, and the nightly job still does not.",
+      "inEvidence": "The work becomes \"stating and auditing constraints the generator leaves out\".",
+      "standing": "match",
+      "explanation": "The player audits where a stated constraint was not applied. That is the activity that the claim describes, and the leak itself follows from \"Nothing else in the app changed\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The generator applied the rule to the pages and left out the job, so a person must find the gap.",
+      "inEvidence": "The generator leaves constraints out, and the effort moves to the people who state and audit them.",
+      "standing": "match",
+      "explanation": "The omission is on the side of the generator and the audit is on the side of the person in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The case is about one app, with no statement about how often such gaps occur.",
+      "inEvidence": "One team, two systems, small samples, and access control as a vulnerability is outside this claim.",
+      "standing": "match",
+      "explanation": "The question treats the separation of companies as a missed requirement and not as an attack. The small sample does not change an answer that the setup decides.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question asks which event \"can still show\" the data.",
+      "inEvidence": "Moderate grade from an experience report.",
+      "standing": "match",
+      "explanation": "\"Can\" is about what the described app permits. The question gives no rate and no general rule.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"A 2026 experience report from one full-stack team on two systems, and the 2025 product team interviews\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The unchanged job mails one list to the managers of both companies.",
+      "inEvidence": "The report describes constraints that generators leave out.",
+      "severity": "none",
+      "explanation": "The causal step is the logic of the described app and not an effect taken from the report.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "This app has one place without the separation.",
+      "inEvidence": "The experience of a few teams.",
+      "severity": "none",
+      "explanation": "The gap is given by the setup, so no group result is moved onto this app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The event \"can still\" show the other company.",
+      "inEvidence": "Generators leave out constraints, with no rate.",
+      "severity": "none",
+      "explanation": "The question asks about a possibility, and says nothing of what always occurs.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player finds the remaining path from the list of changes.",
+      "inEvidence": "No benchmark or corpus difference is in the claim.",
+      "severity": "none",
+      "explanation": "The answer rests on \"Nothing else in the app changed\", and not on a measured difference between systems.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One AI tool left one job without the new rule.",
+      "inEvidence": "Two systems of one team, and interviews.",
+      "severity": "none",
+      "explanation": "The question makes no statement about all generators or all apps with more than one customer.",
+      "suggestedFix": ""
+    }
+  ]
+}

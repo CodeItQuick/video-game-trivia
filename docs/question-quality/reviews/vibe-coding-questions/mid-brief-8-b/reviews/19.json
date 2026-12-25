@@ -1,0 +1,33 @@
+{
+  "questionKey": "dCJOTo7PoeMb",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The discount must begin at ten mugs. Which pair of test orders proves that the page switches price at ten and at no other number?",
+  "inferredObjective": "The player can choose test values on the two sides of a limit.",
+  "givenInformation": ["Ten or more mugs cost 6 euros each, and fewer cost 8 euros each", "The page changes the price at one number that you cannot see", "Three mugs and forty mugs gave correct prices", "You can make two more orders"],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "If nine costs 8 euros each and ten costs 6 euros each, the single change is exactly at ten. Any other limit makes one of the two prices wrong.",
+  "confidence": 0.98,
+  "inferredConcept": "Test the last value before a limit and the first value at it, because an error of one shows only there.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Ten or more mugs cost 6 euros each, and fewer cost 8 euros each", "changes the price at one number of mugs", "exactly the right number"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The price changes only one time", "kind": "stated", "changesAnswer": false, "resolvedBy": "The setup says that the page changes the price at one number of mugs." },
+    { "text": "Customers order whole mugs", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It catches the common fault where the page needs more than ten mugs for the lower price.", "assumptions": ["The lower price cannot start too early"], "contradictsScenario": false, "standing": "wrong", "reason": "Both prices are also correct when the lower price starts at any number from four to nine.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The two orders are the last at the high price and the first at the low price.", "assumptions": ["There is one change of price"], "contradictsScenario": false, "standing": "defensible", "reason": "Both prices are correct only when the change is at ten.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It tests one order on each side of ten.", "assumptions": ["The page handles ten in the same way as eleven"], "contradictsScenario": false, "standing": "wrong", "reason": "Both prices are also correct when the lower price starts at eleven, which is a fault.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It tests the limit itself and a typical large order.", "assumptions": ["The lower price cannot start too early"], "contradictsScenario": false, "standing": "wrong", "reason": "A start below ten stays hidden, and twenty adds almost nothing after the order of forty.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

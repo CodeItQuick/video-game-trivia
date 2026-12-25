@@ -1,0 +1,95 @@
+{
+  "questionKey": "PfruopkX1vOn",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The page returns to an old address after each reload, while a label from the database has the new one. What does that say about where the change went and what the page reads?",
+  "inferredObjective": "The player can combine a view of the database with the behavior of a page to locate a fault in the read path and not in the save.",
+  "givenInformation": [
+    "The page shows the new address directly after the change",
+    "The first reload shows the old address",
+    "A label printed from the app database an hour later has the new address",
+    "A later reload still shows the old address"
+  ],
+  "explanationOnly": [
+    "The club is a seed club"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The label proves that the database holds the new address. A reload after the label still gives the old one, so the page does not get its value from that stored address.",
+  "confidence": 0.95,
+  "inferredConcept": "When the store is right and the display is wrong, the display reads from a different source, such as a copy or another field.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "the office prints a label from the app database. It has the new address",
+    "She reloads again, and the page still shows the old one"
+  ],
+  "assumedKnowledge": [
+    "A page can read a cached copy or a different field from the one that a save writes"
+  ],
+  "assumptions": [
+    {
+      "text": "The label shows what the app database holds",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Nobody else changed the address in the hour between",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The first reload came before the label, so a slow save explains the old address at that moment.",
+      "assumptions": [
+        "The save finished between the first reload and the label"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "With a late save, the second reload shows the new address. It does not.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The old address returned at the moment of the reload, so the reload looks like the thing that wrote it.",
+      "assumptions": [
+        "A reload writes the old value to the database"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The label came after the first reload and still had the new address, so that reload did not overwrite it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A reload normally shows stored data, so an old address after a reload usually means a failed save.",
+      "assumptions": [
+        "The page reads the same place that the save writes"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The database label has the new address, so the app stored it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The database has the new value and the page repeatedly shows the old one, so the page reads a different source.",
+      "assumptions": [
+        "The label reflects the database"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains the label and both reloads together, and no other answer does.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

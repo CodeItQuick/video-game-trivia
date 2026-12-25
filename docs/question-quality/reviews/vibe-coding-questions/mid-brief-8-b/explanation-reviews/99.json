@@ -1,0 +1,26 @@
+{
+  "explanationKey": "g9C43E9Hlj6f",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Find the condition that separates your test from real use, and use the next test to copy that condition.",
+    "situation": "An import of customer files works in the test system with files of 200 rows. The server and the software version are the same as in production. A new customer will send files of two million rows, and the team has time for one more trial.",
+    "action": "Run one import with a generated file of two million rows on the test server. Do not run many more small files, and do not wait for a real file of 200 rows from the customer.",
+    "difference": "The task is to find out if a server job survives a large input, not if people can read a screen. The deciding fact is the number of rows, and no user or place is part of the trial.",
+    "stopsWhere": "It gives no clear advice when many conditions differ and nobody knows which one matters, because one test cannot then copy the decisive one with certainty.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the colleague on the lawn \"has the light of the rangers\" and can stand in for them, so it supports the marked test.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the lawn, the desk, the ten more people and the dark screen, which are all in the answers, and it names them by content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It reasons by elimination of the equal conditions: \"The phones and the eyes are the same, so the light is the difference\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It accepts that a ranger at a desk is a real user, and then shows the defect: she \"reads in the light that the testers already had\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text mentions no study and presents its rule as reasoning about the test.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No claim is attached to the question, so the check has no limit to find.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"list how the real use differs from your test, and change that one thing first\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Equal phones, equal eyes, office light for the testers and full sun for the rangers are all given in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No finding is reported, so no cause for a finding can be invented.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that the best test copies the condition that makes real use different. The second names the light as that condition.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The same idea selects a trial with a very large file for an import job, where the deciding condition is volume and not light.", "suggestedFix": "" }
+  ]
+}

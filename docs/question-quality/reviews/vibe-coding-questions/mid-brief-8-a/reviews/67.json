@@ -1,0 +1,55 @@
+{
+  "questionKey": "mvHeWTKlmBT3",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The snow expert has 20 minutes and cannot read code. Which check uses the knowledge that only she has to find faults in the app?",
+  "inferredObjective": "The player gives the scarce time of a domain expert to a check of the output that only the expert can judge.",
+  "givenInformation": [
+    "The app orders hikes by avalanche danger and stores guest addresses",
+    "The guide wrote the danger rules, has 20 minutes and cannot read code",
+    "The developer has a full day and knows nothing about snow"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "A wrong danger order looks normal to a person who knows nothing about snow. The guide can see it when she compares the app with her own order.",
+  "confidence": 0.95,
+  "inferredConcept": "Assign each check to the person whose knowledge is necessary to see the fault.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["he knows nothing about snow", "she cannot read code", "mistakes that the developer cannot notice"],
+  "assumedKnowledge": ["An expert can check output against known cases without the code"],
+  "assumptions": [
+    { "text": "The developer can test privacy and buttons by himself", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The guide can order ten known hikes in 20 minutes", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The developer cannot judge the danger order", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The mistakes are errors in the written rules and not in the app", "answer": "B", "removedByText": true, "resolvedBy": "The setup speaks of a check of a built app, and new words in the rules do not show what the app does" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "She has the correct order in her head, so each difference shows a fault in the rules or in the app.", "assumptions": ["She knows the danger of the hikes"], "contradictsScenario": false, "standing": "defensible", "reason": "It needs snow knowledge, needs no code and checks what the app really does.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Unclear rules cause a wrong order, and only she can judge the rules.", "assumptions": ["The faults come from the words of the rules"], "contradictsScenario": false, "standing": "wrong", "reason": "It uses her knowledge, but it does not look at the app. A rule that the tool applied wrongly stays hidden.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A leak of guest addresses is serious, and the test needs no code.", "assumptions": ["The developer does not test this"], "contradictsScenario": true, "standing": "wrong", "reason": "The developer can notice this fault without snow knowledge, and he has a full day.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A quick look at each page fits into 20 minutes and needs no code.", "assumptions": ["The developer misses broken buttons"], "contradictsScenario": true, "standing": "wrong", "reason": "Anyone can see a broken button, so her special knowledge is not used.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["compares the app with it", "the address of another"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In \"compares the app with it\", the word \"it\" has no noun to refer to. The reader must infer that it means the order that she made.",
+      "recommendation": "Replace \"it\" with \"her order\"."
+    },
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"The address of another\" has no noun after \"another\", so the reader must supply the word \"guest\" and can think of a web address for a moment.",
+      "recommendation": "Write \"the address of another guest\"."
+    }
+  ],
+  "verdict": "keep"
+}

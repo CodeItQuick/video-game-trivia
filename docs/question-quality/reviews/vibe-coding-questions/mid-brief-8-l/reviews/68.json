@@ -1,0 +1,98 @@
+{
+  "questionKey": "v432rbLE/b+E",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two students built apps with an AI, and only their course grades differ. A study links higher grades to better results on average. What can a teacher settle from the grades before anybody tests the apps?",
+  "inferredObjective": "The player can tell a decision that a group trend supports, such as the order of tests, from a conclusion about one product that needs a test.",
+  "givenInformation": [
+    "Mara and Leo each built a shop app from requests to an AI.",
+    "Both rate their own app eight out of ten.",
+    "They write equally well, and Mara has the higher grade in computer science.",
+    "In a study of 100 students, higher achievement in computer science went with better results in such work.",
+    "Nobody tested the two apps yet."
+  ],
+  "explanationOnly": [
+    "The year of the study and its 100 students",
+    "The students write equally well."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A trend over many students gives a hint about where problems are more likely, and that is enough to order the tests. It does not show how either app works, and the other three answers need that.",
+  "confidence": 0.93,
+  "inferredConcept": "A correlation in a group can set priorities for inspection, but it cannot replace evidence about an individual case.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "Nobody tested the two apps yet",
+    "higher achievement in computer science went with better results",
+    "on the grades alone"
+  ],
+  "assumedKnowledge": [
+    "A trend in a group does not decide one case.",
+    "A weak signal is enough for a decision with a low cost, such as the order of tests."
+  ],
+  "assumptions": [
+    { "text": "There is no test result for either app.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Higher grades went with better results in the study.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "A group trend does not show the quality of one app.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Both apps get a test at some time, so a wrong order costs little.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the best guess that the grades permit, so the app of Mara is probably the better one.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The words \"decision\" and \"on the grades alone\", with \"Nobody tested the two apps yet\", ask for more than a guess about the quality."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The study favors the student with the higher grade, so her app carries less risk if one must go online now.",
+      "assumptions": ["A lower average risk is enough to release a shop app."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A shop app that nobody tested can fail for customers, and a grade shows no defect of the app.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "All else is equal, and the study says that higher achievement goes with better results, so Mara's app is the better one.",
+      "assumptions": ["The trend of the group holds for this pair."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The trend makes this only more likely. In a single pair the student with the lower grade can have the better app, and only a test shows it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The order of the tests needs only a hint about risk, and a later test corrects a wrong hint.",
+      "assumptions": ["The order of the tests has a low cost."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only choice that makes no claim about the actual quality of an app, so a trend is sufficient support.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Both gave an eight, and the student who knows more computer science is probably the better judge of her own work.",
+      "assumptions": ["A higher grade makes a self-rating accurate."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "To know if an eight is correct, the teacher needs the real quality of the app. The study links grades to results and not to the accuracy of a rating.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "The question asks for a \"decision\", but answers B (\"works better for a customer\") and D (\"gave the correct rating\") are judgments of fact. Only A and C are decisions about an action.",
+      "recommendation": "Replace \"Which decision about the two apps can the teacher base on\" with words that fit all four answers, such as \"What can the teacher settle from\"."
+    }
+  ],
+  "verdict": "keep"
+}

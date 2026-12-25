@@ -1,0 +1,7 @@
+{
+  "questionKey": "riNVmiTZ/VXT",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author and the reviewer both ask how the extra rows of a join move an average. The reviewer also names the cause of the extra rows, a key that is not unique. The player works out the direction from the stated rows and hours, so the prediction type fits.",
+  "flags": []
+}

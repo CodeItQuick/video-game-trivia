@@ -1,0 +1,36 @@
+{
+  "questionKey": "TPHmWb6I5RVP",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two jobs repeat in each round: list the differences and write the next instruction. From two trials, who must do each job so that the map improves and you spend less time?",
+  "inferredObjective": "The player can use the results of two trials to give each step to the human or to the AI.",
+  "givenInformation": ["In trial 1 the tool did both jobs, its lists were correct, and the map got worse", "In trial 2 the person did both jobs, and the map got better", "The lists took 40 of the 50 minutes in trial 2"],
+  "explanationOnly": ["The subject of the drawing"],
+  "selectedAnswer": "D",
+  "selectedReason": "The tool's lists were correct, so its instructions are the weak part of trial 1. The person's instructions worked, and the lists cost most of the time. So the tool takes the lists, and the person keeps the instructions.",
+  "confidence": 0.98,
+  "inferredConcept": "Split a process into steps, and delegate the step that the tool does well while you keep the one that needs your judgment.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["You checked its lists, and they were correct", "each round moved the map further from the photo", "the lists took 40 of your 50 minutes"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The tool's lists stay correct in trial 3.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The instructions, and not the lists, caused the decline in trial 1.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that the lists were correct." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It keeps the setup that worked and saves some writing time.", "assumptions": ["Shorter instructions work as well"], "contradictsScenario": false, "standing": "wrong", "reason": "It saves part of ten minutes and leaves the 40 minutes for the lists.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A careful human list gives the tool a sound base for its instructions.", "assumptions": ["Better lists fix the instructions of the tool"], "contradictsScenario": true, "standing": "wrong", "reason": "The tool had correct lists in trial 1, and its instructions still made the map worse. The slow job also stays with the person.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It takes the least time, and the map from trial 2 is a better start.", "assumptions": ["The start caused the decline in trial 1"], "contradictsScenario": true, "standing": "wrong", "reason": "Each round of this method moved away from the photo, so a better start gets worse too.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Each job goes to the side that did it well, and the largest cost disappears.", "assumptions": ["The tool lists as well as before"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only plan that meets both goals on the evidence of the trials.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "closer", "decidedBy": "The match with the photo over the rounds", "isStated": true, "changesAnswer": false, "resolvedBy": "" },
+    { "word": "less", "decidedBy": "The person's minutes compared with trial 2", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,111 @@
+{
+  "questionKey": "mQUk6cYtO3I7",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The stock count was correct with one till and three too high with two tills, although each sale is recorded. Which fault explains the surplus?",
+  "inferredObjective": "The player can recognize a lost update when two clients read, change and save the same value.",
+  "givenInformation": [
+    "For each sale the app reads the count, subtracts the bottles and saves the new count.",
+    "One till with 60 sales gave a correct count.",
+    "Two tills with 60 similar sales at the same calm pace gave 44 where the shelf has 41.",
+    "The sales list holds all 60 sales with the correct bottles."
+  ],
+  "explanationOnly": [
+    "The names of the two days"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The only change is the second till. When both tills read the same count and then save, the later save overwrites the earlier one. The sales stay in the list, but some bottles are never subtracted.",
+  "confidence": 0.98,
+  "inferredConcept": "A read, change and save sequence without protection loses updates when two actors overlap.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "reads the stock count, takes off the bottles and saves the new count",
+    "two tills shared 60 similar sales at the same calm pace",
+    "The sales list holds each of the 60 sales with the correct bottles"
+  ],
+  "assumedKnowledge": [
+    "Two devices can do the steps of one operation at overlapping times."
+  ],
+  "assumptions": [
+    {
+      "text": "The number of sales and the pace were equal on both days, so only the number of tills changed.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Both tills use one shared stock count.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The sales list is local to each till, so a complete list does not prove that the central app received all sales.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup speaks of one sales list that holds each of the 60 sales, which were shared by the two tills."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Skipped subtractions give a count that is too high, and an overloaded app can skip work.",
+      "assumptions": [
+        "Saturday had more load than Friday."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The number of sales and the calm pace were the same as on Friday, when the count was correct.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Unsent sales leave the count too high, and the second till is the new element.",
+      "assumptions": [
+        "Some sales are absent from the list."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The list holds all 60 sales, so none of them stayed on a device.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A wrong quantity for sales of two bottles also leaves extra bottles in the count.",
+      "assumptions": [
+        "Friday had no sale of two bottles."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The sales of both days were similar, and this fault would also occur with one till on Friday.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Two tills can read the same count before either saves. One saved result then replaces the other, and the surplus equals the lost bottles.",
+      "assumptions": [
+        "A few sales of the two tills overlapped."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains the correct Friday, the surplus on Saturday and the complete list at the same time.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "The fault that agrees with all the facts of Friday, Saturday and the sales list",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "JZRyTmSr6mxM",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives separate a request that adds a fact from a request that only gives old facts in new words. The player must find the property that holds for the fourth request and not for the third. The other three properties hold for both, so elimination is on substance. The question asks for a difference between two cases, which fits conceptual-understanding.",
+  "flags": []
+}

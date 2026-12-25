@@ -1,0 +1,100 @@
+{
+  "questionKey": "T+c5Ir5Ccx2A",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a study, and a class that matches the study",
+      "inEvidence": "106 students in a 2024 within-subjects study",
+      "standing": "match",
+      "explanation": "The class is a group of students, and the question sets \"If your class matches the study\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The same six broken programs, with a switch from compiler messages to GPT-4 explanations",
+      "inEvidence": "GPT-4 explanations against compiler messages in 6 tasks",
+      "standing": "match",
+      "explanation": "The comparison, the model and the number of tasks are those of the study. The ten minutes for each program are an added detail for the calculation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Time that the class saves on repairs",
+      "inEvidence": "Novices do not fix the error faster, and the explanations win in 1 of 6 tasks",
+      "standing": "match",
+      "explanation": "The claim is about how fast novices fix an error, and the question is about repair time. The setup keeps clearness apart from speed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Explanations feel clearer, but they can save time in only one program",
+      "inEvidence": "Errors feel clearer without a faster fix, with a win in 1 of 6",
+      "standing": "match",
+      "explanation": "Both parts go the same way as the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One named study of 2024 with GPT-4 and six programs",
+      "inEvidence": "106 students with GPT-4, and a second study in which perceived gains did not reach performance",
+      "standing": "match",
+      "explanation": "The setup names the year, the model, the students and the tasks, so the limits are visible.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "At most 10 minutes, if the class matches the study",
+      "inEvidence": "Moderate grade. The claim gives no size for the gain in the one task",
+      "standing": "match",
+      "explanation": "The words \"at most\" make the answer an upper limit, so the unknown size of the gain is not a gap.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"A 2024 within-subjects study of 106 students with GPT-4\", in which explanations are compared with compiler messages. The design of the 2026 crowdsourced study is not stated"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Explanations made the repair faster in one program",
+      "inEvidence": "Students worked under both conditions, and explanations won in 1 of 6 tasks",
+      "severity": "none",
+      "explanation": "A within-subjects comparison supports an effect of the type of message.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The limit for one class",
+      "inEvidence": "A result for a group of 106 students",
+      "severity": "none",
+      "explanation": "The condition \"If your class matches the study\" carries the group result to the class as an assumption.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "How much the explanations can save at most",
+      "inEvidence": "A faster fix in 1 of 6 tasks",
+      "severity": "none",
+      "explanation": "The question asks for a maximum and does not promise that the class saves this time.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained",
+      "inEvidence": "No system failure is studied",
+      "severity": "none",
+      "explanation": "The question is a calculation of time.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "GPT-4 explanations for a class on the same programs",
+      "inEvidence": "GPT-4 with students",
+      "severity": "none",
+      "explanation": "The model, the group and the programs stay those of the study.",
+      "suggestedFix": ""
+    }
+  ]
+}

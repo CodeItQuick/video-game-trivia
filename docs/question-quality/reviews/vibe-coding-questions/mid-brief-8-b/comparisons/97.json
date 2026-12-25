@@ -1,0 +1,7 @@
+{
+  "questionKey": "wmUNa8vZEhRz",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author separates what a label check shows from what a listener needs, and the reviewer limits the conclusion to the property that the check tests. The reviewer states the same idea more widely. The question asks what the clean report tells about a blind patient, so the player finds where the check stops, and conceptual understanding fits. Evidence interpretation also fits, so the type needs no flag. The setup defines the screen reader and the rule of the checker, and the player must still infer that a label with any text can be useless.",
+  "flags": []
+}

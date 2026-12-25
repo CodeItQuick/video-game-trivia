@@ -1,0 +1,46 @@
+{
+  "questionKey": "DiVPAehbhNq7",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "An AI tool wants to remove two fields because guests seldom fill them. One is useless, and the other can affect when guests are met. What is the right step for each field tonight?",
+  "inferredObjective": "The player can separate low use from low importance, and can ask the person who uses the data before a removal.",
+  "givenInformation": [
+    "The company wants a shorter form tonight, and no guest may miss a tour",
+    "The tool read 500 old forms and nothing else",
+    "Both fields are usually empty",
+    "The company has no fax",
+    "The guide reads each form and sets the meeting time",
+    "The guide answers messages tonight"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "Without a fax, the fax number has no use. A ferry arrival can change the meeting time, and the guide knows this and can answer before the deadline.",
+  "confidence": 0.97,
+  "inferredConcept": "How often a thing is used does not show what depends on it, so ask the person who relies on it before you remove it.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "no guest may miss a tour",
+    "and nothing else",
+    "The company has no fax",
+    "The guide reads each form, sets the meeting time, and answers messages tonight"
+  ],
+  "assumedKnowledge": ["A ferry timetable can limit when a guest can meet the guide"],
+  "assumptions": [
+    { "text": "The guide can answer before the form must be ready", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Nobody uses the fax number", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A ferry arrival can affect the meeting time", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The company wants a shorter form tonight, and 500 forms show that both fields are usually empty.", "assumptions": ["A rare field has no important use"], "contradictsScenario": true, "standing": "wrong", "reason": "The few guests who come by ferry can miss a tour, and the company does not accept that.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It removes the field that has a known lack of use, and it asks the one person who knows what the other field does.", "assumptions": ["The guide replies tonight"], "contradictsScenario": false, "standing": "defensible", "reason": "It serves both goals of the company, and the setup says that the guide is available.", "resolvedBy": "" },
+    { "answer": "C", "argument": "To keep both fields is the safe choice, because no guest can miss a tour through a removed field.", "assumptions": ["The value of both fields is unknown"], "contradictsScenario": true, "standing": "wrong", "reason": "The fax field has no use in a company with no fax, and the form does not become shorter.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The tool has read all 500 forms, so it can count the ferry guests in seconds.", "assumptions": ["The old forms show how the field is used"], "contradictsScenario": true, "standing": "wrong", "reason": "The tool read only the forms, so it knows how often guests fill the field and not what the guide does with it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

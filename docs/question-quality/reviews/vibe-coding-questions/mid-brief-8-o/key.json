@@ -1,0 +1,61 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798202792400",
+  "questions": [
+    {
+      "position": 81,
+      "questionKey": "v0b59+ZgWTgM",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Prototype to Production",
+        "Leaving a Platform"
+      ],
+      "intent": {
+        "learningObjective": "Choose when to leave a platform by comparing its fee with the cost of a time without the app.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a mid-level developer who advises an owner",
+        "requiredKnowledge": [
+          "an app can need more than its files to run",
+          "an account that is closed no longer runs the app"
+        ],
+        "essentialContext": [
+          "Decisive clue: the move takes about a week, and nobody ever started the app anywhere else",
+          "a day without bookings costs about $300",
+          "the old platform costs $40 more a month"
+        ],
+        "misconceptionTested": "a complete export is the same as an app that runs somewhere else",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "With the code and the data in hand, the platform is no longer necessary.",
+            "whyPlausible": "The export does hold both things that the owner needs to keep.",
+            "whyIncorrect": "The move takes about a week, so the school loses far more than the $40 that it saves.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Files that open correctly show that the app can run.",
+            "whyPlausible": "A check of the export does find a damaged or missing file.",
+            "whyIncorrect": "Nobody ever started the app anywhere else, so readable files do not yet take a booking.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The largest risk of a move is a booking that changes during the work.",
+            "whyPlausible": "A copy does become old when new bookings arrive.",
+            "whyIncorrect": "The school then takes no bookings for about a week, at about $300 a day.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

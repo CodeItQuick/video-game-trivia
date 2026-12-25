@@ -1,0 +1,26 @@
+{
+  "explanationKey": "JrvPDvVhg8zp",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Facts that are true alone can conflict together, and you find the conflict only when you follow one real case through all of them.",
+    "situation": "A manager plans a launch. Marketing says that an email at 9:00 tells all customers to open the new page. Operations says that the page reaches customers in groups from 9:00 until the evening. Both statements are correct, and the email is not sent yet.",
+    "action": "Follow one customer from the last group through both statements. That customer opens the email and finds no page, so move the email to the end of the rollout.",
+    "difference": "The task is to approve a schedule before harm occurs, not to say what a team missed. The deciding fact is a conflict of times, not a number of tickets for a number of people.",
+    "stopsWhere": "It does not help when one of the facts is false. The facts can then fit together well, and the walk through them shows no conflict.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Ana and Ben each gave a fact, and nobody put the two side by side\" says the same as the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It refers to the two displayed sentences of the request, the family of four and the one ticket. The words \"first sentence\" and \"second sentence\" point to the request, not to an answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the conflict in numbers, \"Four people need four tickets, and the old system has one\", and that both facts were already available to compare.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the idea of a skipped sentence, it says that the app \"follows both sentences: it asks each person, and it finds one ticket for the order\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "There is no research claim, and the text says \"No study decides this question\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The list of evidence is empty, so this check has nothing to ask for.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a habit for a team: \"walk one real visitor through all of their facts together before you send it\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The request, the behavior of the app and the size of the family come from the setup. The explanation adds only the comparison.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains a fault in the scenario and not a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The opening says that two facts can \"each be true and still not work together\". The second sentence applies this to the family fact and the order fact.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The walk of one real person through all facts finds the conflict between the email and the rollout.", "suggestedFix": "" }
+  ]
+}

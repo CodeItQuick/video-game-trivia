@@ -1,0 +1,175 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798201643181",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T12:35:52.963Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 36,
+      "questionKey": "AlWYDHx6kydj",
+      "tags": [
+        "Checking Unread Code",
+        "Screenshot Tests"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks which copies a good test must reject, because all three are broken or differ from the design.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The question says \"the test\", and the setup describes exactly what that test does."
+        }
+      ],
+      "inferredObjective": "The player can predict which faults a picture comparison catches and which faults of behavior pass through it.",
+      "inferredConcept": "A check detects only the faults that change what the check observes.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "Its only test opens the page and compares one picture with the design",
+        "looks the same",
+        "this button moves below the calendar",
+        "a press on Book saves the wrong day"
+      ],
+      "assumedKnowledge": [],
+      "categories": [
+        "consistent-style"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 44,
+      "questionKey": "cmzdAJJpFqKe",
+      "tags": [
+        "Prototype to Production",
+        "Partial Release"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The plan must use all the paper time of the staff, so that the most orders get a safe sum.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The question asks for the widest use of the app that the check supports, and not for the most paper."
+        }
+      ],
+      "inferredObjective": "The player can limit the use of a new tool to the kind of input that was checked, and can send the unchecked kind through the trusted method.",
+      "inferredConcept": "Evidence from a sample supports a tool only for the kind of case that the sample contained.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "ten orders, all for whole loaves",
+        "20 of the 200 orders are for cake by weight",
+        "time for 40 orders on paper before the baking starts",
+        "as widely as your check supports"
+      ],
+      "assumedKnowledge": [
+        "A correct result on one kind of input does not show a correct result on a different kind."
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 46,
+      "questionKey": "9guqanjOtTNO",
+      "tags": [
+        "Prototype to Production",
+        "Wider Use"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.94,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks for the largest general weakness of the check.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The words \"less about the other five clinics than about hers\" ask for a difference between the clinics."
+        }
+      ],
+      "inferredObjective": "The player can see that a requirements check is only as general as the source of its requirements, and can tell this apart from general doubts about the app.",
+      "inferredConcept": "A validation holds for the context that its criteria came from, and it does not carry over to other contexts by itself.",
+      "solutionMethod": "elimination",
+      "decisiveClues": [
+        "from the daily work of her clinic",
+        "say less about the other five clinics than about hers"
+      ],
+      "assumedKnowledge": [
+        "Clinics can differ in how they work with their stock."
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 54,
+      "questionKey": "zqskfsV4AqgJ",
+      "tags": [
+        "Whole-App Generation",
+        "Missing Comparison"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks how to make the claim \"the model does worse on its own code\" more certain.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The question asks for support of \"this plan\", and the plan is the new app."
+        }
+      ],
+      "inferredObjective": "The player can see that evidence about one pair of options does not support a choice between a different pair, and can name the comparison that fits the decision.",
+      "inferredConcept": "A decision between two options needs evidence that compares those same two options.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "An AI model built the member list of a garden club",
+        "tried",
+        "one new app for both parts is the better plan",
+        "to support this plan"
+      ],
+      "assumedKnowledge": [
+        "A weak result for one option does not show that an untested option is better."
+      ],
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

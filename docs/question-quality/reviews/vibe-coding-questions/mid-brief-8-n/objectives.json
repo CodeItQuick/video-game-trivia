@@ -1,0 +1,53 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 18,
+      "questionKey": "+PTQwKpYgSQH",
+      "setup": "An AI tool built a report on cooking classes. Guests rate a class from 1 to 5. The report shows no error, and its average of 3.9 for all classes looks normal. The bread class has the ratings 5, 5 and none, and the report shows 4.3. The soup class has 1, 1 and none, and the report shows 1.7.",
+      "question": "How does the report treat a missing rating?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It counts it as 3, the middle of the scale"
+        },
+        {
+          "label": "B",
+          "text": "It counts it as 3.9, the average of all classes"
+        },
+        {
+          "label": "C",
+          "text": "It counts it as 0, the value of all empty cells"
+        },
+        {
+          "label": "D",
+          "text": "It leaves it out, and divides by two"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose how a report treats a missing value from two cases that you can work out by hand.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "how to calculate an average",
+          "the middle of a scale from 1 to 5 is 3"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can recompute a small result by hand to discover a silent rule for missing data.",
+        "inferredConcept": "A plausible total can hide a silent substitution for missing data, and a few small cases with a known answer expose it.",
+        "selectedReason": "With a blank of 3, bread is 13 / 3 = 4.3 and soup is 5 / 3 = 1.7. Both match the report. No other option gives these two values.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "The bread class has the ratings 5, 5 and none, and the report shows 4.3",
+          "The soup class has 1, 1 and none, and the report shows 1.7"
+        ],
+        "assumedKnowledge": [
+          "How to compute an average"
+        ],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

@@ -1,0 +1,41 @@
+{
+  "questionKey": "DAUGrqBr1M9I",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Of 30 generated sites, find those that need customization, apply the final completion rate of the study, and say how many owners will probably need help.",
+  "inferredObjective": "The player applies a completion rate to the correct group of projects and plans support for the part that fails.",
+  "givenInformation": [
+    "15 sites need no change and close on Sunday",
+    "15 sites stay online and each owner must customize the site next month",
+    "Task completion in the study fell to 67 percent and then to 33 percent at customization",
+    "Next month's changes are assumed to go like the last tasks of the study"
+  ],
+  "explanationOnly": ["The study is from 2025 and had twelve beginners", "The short-lived sites are for a fair"],
+  "selectedAnswer": "C",
+  "selectedReason": "Only 15 sites need changes. At 33 percent completion, about 5 owners finish and about 10 do not.",
+  "confidence": 0.95,
+  "inferredConcept": "Plan support from the failure rate, and apply it only to the group that is exposed to the risk.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["need no change and close on Sunday", "each owner must customize the site next month", "then to 33 percent as the work moved to customization", "like the last tasks of the study"],
+  "assumedKnowledge": ["The part that does not finish is 100 percent minus the completion rate"],
+  "assumptions": [
+    { "text": "The last tasks have the 33 percent completion rate", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An owner who does not finish the change needs a helper", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Each owner has about one change, so the task rate can stand for a rate of owners", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "All 30 sites count, because no site has a maintainer", "answer": "D", "removedByText": true, "resolvedBy": "The words \"need no change and close on Sunday\" remove 15 sites" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "33 percent of the 15 sites is 5.", "assumptions": ["33 percent is the part that needs help"], "contradictsScenario": true, "standing": "wrong", "reason": "33 percent is the part that completes the task, so 5 is the number of owners who need no helper.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The beginners finished the start with ease, so one helper case for the odd problem is enough.", "assumptions": ["Customization goes like the start"], "contradictsScenario": true, "standing": "wrong", "reason": "The question ties next month to the last tasks, where most of the work was not completed.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Two thirds of the 15 sites that need customization do not get finished, which is 10.", "assumptions": ["An unfinished change needs a helper"], "contradictsScenario": false, "standing": "defensible", "reason": "It uses the right group and the failure part of the stated rate.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Two thirds of 30 sites is 20.", "assumptions": ["Each of the 30 sites gets a change"], "contradictsScenario": true, "standing": "wrong", "reason": "The 15 fair sites need no change and close before next month.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

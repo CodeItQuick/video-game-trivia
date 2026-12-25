@@ -1,0 +1,26 @@
+{
+  "explanationKey": "IoRpBM31uCKa",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Low use does not show low importance. Before a removal, ask the person who acts on the thing, because a count of use cannot show what that person does with it.",
+    "situation": "A finance team has a monthly alert that fired twice in two years. A log tool lists it as noise and proposes to delete it. The on-call accountant is the only person who receives it, and she is at her desk today.",
+    "action": "Do not delete the alert because of its low count. Ask the accountant what she does when it fires, and decide from her answer.",
+    "difference": "The task is the removal of an alert, not the edit of a form. The deciding fact is the response of a person to a rare event, not a detail that a customer types for a schedule.",
+    "stopsWhere": "It gives no advice when nobody knows who acts on the thing, or when that person cannot answer before the deadline. A reversible trial removal or a safe default must then decide.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It rejects the fax field as one for \"a fax that does not exist\" and sends the ferry field to the person who acts on it. Both halves of the marked answer have support.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The guide, the meeting time, the forms, the fax and the ferry are all in the setup. The wrong answers are described by content, not by letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason to ask the guide: she \"reads each form before she sets the meeting time\", so she knows what a ferry guest changes.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who asked the tool learns that it \"can count empty fields, but it cannot see what the guide does with a filled one\", so its reply is a guess.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research, and it says so: \"No study decides this question.\"", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, so there is no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives a habit for work: when a tool proposes a removal, \"ask who acts on it, and ask that person\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the guide reads each form and sets the meeting time, that the tool read nothing else, and that there is no fax. The late ferry is only an example of the risk.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so no cause is given for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one separates how often a thing is used from how much it matters. Sentence two gives the deciding fact, that the guide reads the form before she sets the time.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea decides the case of a rare finance alert, where the task and the deciding fact are different.", "suggestedFix": "" }
+  ]
+}

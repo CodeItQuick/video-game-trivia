@@ -1,0 +1,7 @@
+{
+  "questionKey": "BTKMBSw9jmWn",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives are about two correct facts that conflict and that nobody compared. The answers are causes of a visible failure, so diagnosis fits. The player finds both facts in the request, which rules out a missing fact, and sees that the app follows them, which rules out a skipped sentence. This is sound reasoning from the setup, and the setup does not say that a comparison was missing.",
+  "flags": []
+}

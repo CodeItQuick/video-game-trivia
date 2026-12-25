@@ -1,0 +1,102 @@
+{
+  "questionKey": "Y8fkEZyR0zrY",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The AI already has the source code. I replace a vague complaint with load times for different pages and parcel counts. What new thing do these measurements contribute?",
+  "inferredObjective": "The player can tell an observed contrast, which limits the possible causes, from a location or a cause, which still has to be found.",
+  "givenInformation": [
+    "The AI has all the code.",
+    "The first message said only that something is slow.",
+    "The route page needs eight seconds above 100 parcels and one second with 20.",
+    "Each other page needs one second with any number of parcels."
+  ],
+  "explanationOnly": [
+    "The subject of the app"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The sentences report when and where the delay occurs and when it does not. That contrast is a condition that each proposed cause has to meet. They name neither a code location nor a reason.",
+  "confidence": 0.95,
+  "inferredConcept": "A good symptom report contrasts the failing case with the working cases, and so limits the causes without naming one.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "eight seconds with more than 100 parcels, and one second with 20",
+    "Each other page needs one second with any number"
+  ],
+  "assumedKnowledge": [
+    "A symptom is not the same as its cause or its place in the code."
+  ],
+  "assumptions": [
+    {
+      "text": "The added sentences contain measurements only, and no analysis of the code.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Real load times under real parcel counts are not visible in source code.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The place means the slow page as a whole, which the sentences do name.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "Answer A says \"where the route page loses its time\", so it means a place inside that page, and the sentences name no such place."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The message moves the search from the whole app to the route page, which is a location.",
+      "assumptions": [
+        "To name a page is the same as to name the slow code in it."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The sentences say that the route page is slow, but not which part of its code uses the time.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The numbers 20 and 100 look like a statement of the capacity of the page.",
+      "assumptions": [
+        "The 100 parcels are a design limit."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The numbers are conditions of a measurement. No sentence states a number that the page was designed for.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The time increases with the parcels, so the quantity of parcels seems to be the reason.",
+      "assumptions": [
+        "A correlation with the parcel count is an explanation."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The sentences show that the count matters. They do not say why, for example repeated queries or a slow calculation.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "One page is slow with many parcels and fast with few, and the other pages stay fast. A correct cause has to account for that pattern.",
+      "assumptions": [
+        "The timings are correct."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It describes exactly what the two sentences contain and claims no more.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

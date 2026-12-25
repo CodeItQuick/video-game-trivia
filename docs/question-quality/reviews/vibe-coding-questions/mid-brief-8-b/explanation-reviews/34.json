@@ -1,0 +1,26 @@
+{
+  "explanationKey": "TNWIe97j85n6",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Software that has a fallback can hide a missing part, because it continues and looks healthy. So check the final effect, and make the missing part cause a clear stop.",
+    "situation": "A backup job writes to an external disk. If the disk is absent, the job writes to a folder on the same computer and reports \"done\". The office moved last week, and nobody connected the disk again.",
+    "action": "Do not trust the word \"done\". Look for the new backup on the external disk, and let the job stop with a message when the disk is absent.",
+    "difference": "The task is to decide if a backup is safe, with no client, no delivery and no payment. The deciding fact is an unplugged disk with a local substitute, not a missing key with a test mode.",
+    "stopsWhere": "For a part of low value, such as a missing profile picture, a silent substitute is better than a stop, so the advice to stop with a message is wrong there.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"That mode accepts the card and moves no money\" gives both parts of the marked prediction.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the theater, the settings file, the key, the test mode and the visitor of the setup. It treats no hidden fact or number as displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It follows the chain from the absent file to the absent key, to the test mode, and to a sale without money.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Many developers expect a missing setting to cause an error. The first sentence says why this can be false, and later the text says \"No error appears, so the theater gets no sign of the fault\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is reported, and the text says that the answer \"follows from how the app works\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The list `evidence` is empty, so nothing limits a finding here.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives two practical steps: follow one real payment to the account, and let the app stop with a clear message when a key is missing.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup states the test mode without a key, its behavior and the file that the theater did not get. That the file stayed with its author follows from these facts.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no finding to explain. The path through the test mode is the stated behavior of the app.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It begins with \"If an app has a second way to continue, a missing setting can cause no error\", and then gives the absent settings file and the test mode.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a fallback that hides a missing part also decides how to treat a backup job that reports \"done\" without its disk.", "suggestedFix": "" }
+  ]
+}

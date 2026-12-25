@@ -1,0 +1,31 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798202152529",
+  "questions": [
+    {
+      "position": 49,
+      "questionKey": "MpstV73FPAc+",
+      "setup": "An AI coding tool writes code that draws an old trail map from a photo. In trial 1, the tool listed the differences after each round and wrote the next instruction. You checked its lists, and they were correct. Still, each round moved the map further from the photo. In trial 2, you listed the differences and wrote the instructions. Each round came closer, but the lists took 40 of your 50 minutes.",
+      "question": "Which plan for trial 3 is most likely to bring the map closer to the photo and to take less of your time?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The tool does both jobs, and it starts from your last map"
+        },
+        {
+          "label": "B",
+          "text": "The tool lists the differences, and you write the instructions"
+        },
+        {
+          "label": "C",
+          "text": "You list the differences, and the tool writes the instructions"
+        },
+        {
+          "label": "D",
+          "text": "You list the differences, and you write shorter instructions"
+        }
+      ]
+    }
+  ]
+}

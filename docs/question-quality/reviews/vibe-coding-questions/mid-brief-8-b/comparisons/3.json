@@ -1,0 +1,13 @@
+{
+  "questionKey": "PfruopkX1vOn",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective separates a failed save from a page that does not read the stored data. The reviewer puts the fault in the read path and not in the save, which is the same distinction. The text tests it with a label from the database and a reload after the label. Only the assessment type does not fit.",
+  "flags": [
+    {
+      "kind": "different-type",
+      "explanation": "The player goes from symptoms, the new address on the label and the old address after 'both reloads', back to the fault that explains them. The four answers are rival accounts of what went wrong, such as 'The app stored it late' and 'the page reads it from another place'. No answer states what an idea covers or where it stops, so this is a diagnosis and not conceptual understanding.",
+      "suggestedFix": "Change the assessment type to `diagnosis`, and start the objective with 'Diagnose'. The question text can stay."
+    }
+  ]
+}

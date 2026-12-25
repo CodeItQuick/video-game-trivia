@@ -1,0 +1,49 @@
+{
+  "questionKey": "3skuT1lLEFy6",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A colleague wants to start again because the model wrote the present code. Which pair of results, absent from the benchmark facts, does that claim need?",
+  "inferredObjective": "The player can see that two known comparisons do not give the third one that a decision needs.",
+  "givenInformation": [
+    "The model wrote the member list, and it works",
+    "The club wants event sign-up too",
+    "Models extended a stable reference app more easily than they built the app from zero",
+    "Seven of nine models did worse when they extended their own code",
+    "The colleague prefers a new app from zero"
+  ],
+  "explanationOnly": ["The name and the year of the benchmark"],
+  "selectedAnswer": "C",
+  "selectedReason": "The choice is between an extension of generated code and a new build. The facts compare each of these with the reference app, and not with each other.",
+  "confidence": 0.9,
+  "inferredConcept": "A decision between two options needs a direct comparison of those two, and two comparisons with a third option do not order them",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["easier to extend a stable reference app than to build the same app from zero", "did worse when they extended code that they had generated", "a new app from zero is the better plan"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "\"Did worse\" means worse than with the reference app", "kind": "missing", "changesAnswer": true, "resolvedBy": "The words \"than when they extended the reference app\" after \"did worse\"" },
+    { "text": "The colleague's other option is to extend the present list", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "\"Did worse\" means worse than a build from zero, which is the last thing that the sentence before names. Then the setup already gives comparison C, and the reference against generated code is the one that is absent.", "answer": "B", "removedByText": false, "resolvedBy": "The baseline of \"did worse\" in the setup" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The size of the requests changes the result of a new build, so the plan needs it.", "assumptions": ["The new build is already the right choice"], "contradictsScenario": false, "standing": "wrong", "reason": "It compares two ways to do the new build, and it does not test the new build against an extension.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The colleague blames generated code, so the cost of generated code against a stable base matters.", "assumptions": ["The benchmark does not give this result yet"], "contradictsScenario": false, "standing": "wrong", "reason": "The natural reading of the setup already gives this result, and the club has no reference app to choose.", "resolvedBy": "" },
+    { "answer": "C", "argument": "These are the two options of the club, and no sentence compares them directly.", "assumptions": ["\"Did worse\" refers to the reference app"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only pair that matches the decision about this member list.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It includes the build from zero that the colleague wants.", "assumptions": ["The result is not known yet"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup gives this comparison in full.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["did worse"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Seven of nine models did worse when they extended code that they had generated\" does not say worse than what. If the baseline is a build from zero, the colleague already has comparison C, and B is the one that is absent. The player must guess the baseline, and the whole question depends on which comparison is known.",
+      "recommendation": "Add the baseline: \"did worse when they extended code that they had generated than when they extended the reference app\"."
+    }
+  ],
+  "verdict": "reword"
+}

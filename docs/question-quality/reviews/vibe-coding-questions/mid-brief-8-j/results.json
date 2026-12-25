@@ -1,0 +1,95 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798202547280",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T12:46:01.629Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 44,
+      "questionKey": "cmzdAJJpFqKe",
+      "tags": [
+        "Prototype to Production",
+        "Partial Release"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks for the widest possible use of the app, with a later check.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The words \"as your check supports\" limit the use, and \"all for whole loaves\" excludes cake."
+        }
+      ],
+      "inferredObjective": "The player can limit the use of a new tool to the kind of input that was checked, and send the unchecked kind to the proven method.",
+      "inferredConcept": "A test result supports use only on inputs of the kind that was tested, so untested kinds go to a trusted fallback.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "You checked ten orders, all for whole loaves",
+        "20 of the 200 orders are for cake by weight",
+        "The staff has time for 40 orders on paper",
+        "as widely as your check supports"
+      ],
+      "assumedKnowledge": [
+        "A sum by weight can fail in a way that a sum of whole units does not show."
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 68,
+      "questionKey": "v432rbLE/b+E",
+      "tags": [
+        "Builders & Skills",
+        "Skill or Proof"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.93,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks for the best guess that the grades permit, so the app of Mara is probably the better one.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The words \"decision\" and \"on the grades alone\", with \"Nobody tested the two apps yet\", ask for more than a guess about the quality."
+        }
+      ],
+      "inferredObjective": "The player can tell a decision that a group trend supports, such as the order of tests, from a conclusion about one product that needs a test.",
+      "inferredConcept": "A correlation in a group can set priorities for inspection, but it cannot replace evidence about an individual case.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "Nobody tested the two apps yet",
+        "higher achievement in computer science went with better results",
+        "on the grades alone"
+      ],
+      "assumedKnowledge": [
+        "A trend in a group does not decide one case.",
+        "A weak signal is enough for a decision with a low cost, such as the order of tests."
+      ],
+      "categories": [
+        "consistent-style"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

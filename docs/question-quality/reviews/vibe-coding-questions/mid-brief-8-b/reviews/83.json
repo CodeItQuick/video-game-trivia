@@ -1,0 +1,37 @@
+{
+  "questionKey": "mJ83SUrC3Cpl",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Tomas cannot read code and has no helper. Which of four pages gives output that he can check from his own knowledge?",
+  "inferredObjective": "The player can choose a first AI-built project whose output the builder is able to verify.",
+  "givenInformation": ["He cannot read code", "He speaks only Dutch", "Nobody can help him this month", "Polish guests arrive soon", "Many guests want to send phone numbers", "The tourist tax changed yesterday and he did not study the rules", "He works out the firewood order on paper each Friday"],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "He already calculates the firewood order himself, so he can compare the page with his paper result. He lacks the knowledge to judge the other three.",
+  "confidence": 0.97,
+  "inferredConcept": "Delegate first the work whose result you can verify on your own.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["he counts the tents and works out the firewood order on paper", "he speaks only Dutch", "he did not study the new rules", "notice a wrong result himself"],
+  "assumedKnowledge": ["A page that stores personal data can fail in ways that its screen does not show"],
+  "assumptions": [
+    { "text": "His paper method gives the right order", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A leak or a loss of phone numbers is not visible to a person who cannot read code", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The most urgent or most wanted page is the best first page", "answer": "B", "removedByText": true, "resolvedBy": "The words \"so that Tomas can notice a wrong result himself\" set the criterion" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Polish guests come soon, and a page of text has no logic that can break.", "assumptions": ["He can judge the Polish text"], "contradictsScenario": true, "standing": "wrong", "reason": "He speaks only Dutch, so a wrong rule in Polish looks right to him.", "resolvedBy": "" },
+    { "answer": "B", "argument": "He can send his own number as a trial and see if it arrives, and guests ask for it.", "assumptions": ["Arrival of a number is the only result that matters"], "contradictsScenario": false, "standing": "wrong", "reason": "His trial does not reveal a number from a guest that is lost or open to strangers. The firewood page gives a result that he can check in full.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A tax is simple arithmetic that he can repeat with a calculator.", "assumptions": ["He knows the present rules"], "contradictsScenario": true, "standing": "wrong", "reason": "The rules changed yesterday and he did not study them, so he has no right value to compare.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Each Friday he has an independent paper result beside the result of the page.", "assumptions": ["His paper method is sound"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only output for which the setup gives him the right value.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "first", "decidedBy": "His ability to notice a wrong result himself", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "2SPX/yYaqUQn",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One person who builds a large app alone with many AI sessions",
+      "inEvidence": "One developer with 283 sessions on a 108,000-line build, and 899 developers in IDE chats",
+      "standing": "match",
+      "explanation": "The lone builder of a large app is the case of the experience report.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A decision was settled in one chat, and later sessions do not follow it",
+      "inEvidence": "Agents lost coherence across sessions until project knowledge was written down",
+      "standing": "match",
+      "explanation": "The setup is about separate sessions. It says that each session is consistent inside itself, which keeps out the drift within one conversation that the boundary excludes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Sessions round prices in different ways",
+      "inEvidence": "Loss of coherence across sessions",
+      "standing": "match",
+      "explanation": "Different rounding between sessions is a concrete case of lost coherence.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A rule that exists only in one chat leads to sessions that differ",
+      "inEvidence": "Coherence was lost until the knowledge was written down",
+      "standing": "match",
+      "explanation": "Both put the missing written knowledge before the loss of coherence.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Only the difference between sessions in a large project",
+      "inEvidence": "One developer's report. Plan file contents and drift within one conversation belong elsewhere",
+      "standing": "match",
+      "explanation": "The question does not say how to write the file, and its answer is not about a long conversation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One of four causes explains all the sessions",
+      "inEvidence": "Moderate grade, with the loss of coherence from one build",
+      "standing": "match",
+      "explanation": "The setup gives the details that exclude the other three causes: the change came on Friday, before the weekend, and each session is consistent. The certainty comes from the case and not from the research.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"11,579 Cursor and GitHub Copilot sessions from 899 developers\" and \"a 2026 experience report of 283 sessions\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The rule that is only in the chat is the cause of the different rounding",
+      "inEvidence": "An experience report says that coherence was lost \"until project knowledge was written down\"",
+      "severity": "minor",
+      "explanation": "The report shows a sequence in one build and no controlled comparison, but the question asks which cause explains the sessions. A player does the same with the exact finding: write the rule down outside the chat.",
+      "suggestedFix": "Ask \"Which cause most likely explains the rounding in all of these sessions?\""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The explanation of one project",
+      "inEvidence": "The coherence finding comes from one build",
+      "severity": "none",
+      "explanation": "No average or rate is turned into a statement about one case. The details of the setup decide the case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The sessions in this story rounded in another way",
+      "inEvidence": "Agents lost coherence across sessions in one build",
+      "severity": "none",
+      "explanation": "The different rounding is an event in the setup. The question does not say that new sessions always differ.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "A cause for the behavior of the sessions in one project",
+      "inEvidence": "Chat sessions and one experience report, with no difference between systems",
+      "severity": "none",
+      "explanation": "The question uses no benchmark or corpus difference. It uses the pattern of the events in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A solo builder of a large app",
+      "inEvidence": "One developer on a large build, and users of Cursor and GitHub Copilot",
+      "severity": "none",
+      "explanation": "The case is of the same type as the reported build, and the question makes no statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "VQq3FIRm+jW6",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A decision has an effect only where somebody delivers it. If behavior changes at a border and is stable inside it, look for what does not cross that border.",
+    "situation": "A support team works in two shifts. The morning shift agreed by voice to stop refunds for one faulty product. Each evening the refunds start again, and all people of the evening shift act in the same way.",
+    "action": "Look at the handover between the shifts, not at single people. Write the decision in the handover note that each shift reads.",
+    "difference": "The task is the repair of a handover between people, with no AI and no code. The deciding fact is that the change occurs at the change of shift and is the same for the whole shift.",
+    "stopsWhere": "It gives the wrong advice when the decision was delivered and people ignore it. A second written copy does not help there.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A new session does not see the old chat, and the rule from Friday morning is only there\" is the marked cause.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the Friday sessions, the weekend and the first price of a session, which are all displayed. The 283 sessions belong to a report that it names as such.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It reasons from the pattern: the rounding changes between sessions and never inside one, \"so the break is at the start of a session\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the rule that slips out of a long session, it says that this \"gives a change in the middle, and here the first price already differs\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is marked with \"In a 2026 report, one developer described\". The diagnosis comes from the scenario, and the advice comes after \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the one developer and the size, and says \"That is one project, and not a proof for each project\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to write a decision in a project file on the same day and to \"give that file to each new session\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the pattern between and inside sessions. That a new session does not see an old chat is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The report says that agents lost the thread \"until the project knowledge was written down\", and the claim in `evidence` says the same. No further cause is added.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with \"A decision reaches a new session only if somebody gives it to that session\", then gives the change between sessions.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The search for what does not cross a border decides a problem between two shifts of people.", "suggestedFix": "" }
+  ]
+}

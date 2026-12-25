@@ -1,0 +1,26 @@
+{
+  "explanationKey": "CDaVshekrGUs",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "To let a person catch a fault, show the value from the step that goes wrong, and choose one that the person can compare with their own knowledge.",
+    "situation": "A voice assistant books meeting rooms. It turns speech into a date and a time, and then it reserves a room and returns a booking code. Some bookings are on the wrong day, because the assistant hears the date wrong. The confirmation has space for one item.",
+    "action": "Show the date that the assistant understood, and not the booking code. The date comes from the faulty step, and the speaker knows which day they said.",
+    "difference": "The task is a spoken booking and not a calculation with a table. The faulty step is speech recognition, and the reader judges their own intention, not a fact about their home.",
+    "stopsWhere": "It gives no advice when the reader can judge no value of the faulty step, for example an internal risk score. Then an automatic check or an expert must find the fault.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A wrong rate can only come from a wrong region\" and \"a wrong region in that line is easy to see\" both support the line with the region.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The table, the row, the rate, the income, the family size and the amount before the rate are all on the screen. The answers are described by their content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives two reasons: elimination leaves the region as the faulty value, and \"applicants know where they live\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It grants that the rate \"is the number that is wrong\", and then says that an applicant \"does not know the rates and cannot judge it\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It refers to no study, so no advice can read as a result of one.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` has no entry for this question.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player can apply \"look for the first wrong step, and show the value there that your reader already knows\" to another page.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The correct table, the correct row and the applicants without knowledge of the rates are in the setup. That people know where they live is general knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause is that of the wrong rate in the scenario, and it follows from the stated steps. No research finding is present.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The opening sentence names the two conditions for a useful value. The second uses the correct table and the right row to find the wrong step.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The two conditions choose the understood date for the confirmation of a spoken booking.", "suggestedFix": "" }
+  ]
+}

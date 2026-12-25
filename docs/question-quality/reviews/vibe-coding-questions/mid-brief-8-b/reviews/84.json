@@ -1,0 +1,44 @@
+{
+  "questionKey": "Lkz7UX9SSkHx",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A conversion page passed 60 checks by one person. Two colleagues then got one identical size for two different plots, and later got correct sizes. Which untested condition accounts for that?",
+  "inferredObjective": "The player can recognize the symptom of state that is shared between simultaneous users, which a test by one person does not reveal.",
+  "givenInformation": ["She checked 60 plots by hand and all were right", "Two colleagues converted different plots at noon", "Both saw the same size", "At three, each entered the same plot again and got a correct size"],
+  "explanationOnly": ["The page turns old plot measures into square meters"],
+  "selectedAnswer": "A",
+  "selectedReason": "Two different inputs at one time gave one output, and the same inputs were right later. The inputs are therefore fine, and the overlap of two users is the new condition.",
+  "confidence": 0.94,
+  "inferredConcept": "A test by one user does not show faults that need simultaneous use, such as shared state.",
+  "solutionMethod": "elimination",
+  "decisiveClues": ["two colleagues convert two different plots, and both see the same size", "each of them enters the same plot again, and both sizes are correct"],
+  "assumedKnowledge": ["A web page can keep one value on the server for all of its users"],
+  "assumptions": [
+    { "text": "A program can store one result that all users share", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The surveyor was the only user during her test", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The entries at three did not overlap in the way that the entries at noon did", "kind": "missing", "changesAnswer": false, "resolvedBy": "A statement that the colleagues used the page one after the other at three" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Her test had one user. Two users at noon got one shared result, and that is how an overwritten shared value looks.", "assumptions": ["The page shares a value between users"], "contradictsScenario": false, "standing": "defensible", "reason": "Only this case explains one size for two plots and correct sizes for the same plots later.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Old measures have many units, and an unknown unit can fall back to one default size.", "assumptions": ["The colleagues used another unit at noon than at three"], "contradictsScenario": true, "standing": "wrong", "reason": "The same plots gave correct sizes later, so the page does expect those entries.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An edit after the test can break a page that was right, and a second edit can repair it.", "assumptions": ["Two edits occurred, one before noon and one before three"], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup shows no edit, and a wrong formula usually still gives two sizes for two plots.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Sixty plots do not cover each shape, and an extreme value can hit a limit.", "assumptions": ["Both plots are unusual"], "contradictsScenario": true, "standing": "wrong", "reason": "The plots did not change between noon and three, but the sizes did.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "Agreement with the identical size at noon and the correct sizes at three", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"At three, each of them enters the same plot again\" does not say if the two colleagues overlap again. If they do, a second user is present at three also, and the correct sizes agree less clearly with the cause. The answer stays the same.",
+      "recommendation": "Say that at three they enter the plots one after the other."
+    }
+  ],
+  "verdict": "keep"
+}

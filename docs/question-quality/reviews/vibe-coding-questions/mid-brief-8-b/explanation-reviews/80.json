@@ -1,0 +1,26 @@
+{
+  "explanationKey": "0qbeh2WFr5r6",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A measurement of a product says nothing about the ability of the person who made it. To know the ability, measure the person at the task.",
+    "situation": "An external agency built a stable booking system, and it had no outage in a year. The contract ends next month, and the internal team must then handle outages. The manager uses the year without outages as proof that the team is ready.",
+    "action": "Do not accept the stable year as proof of readiness. Let the internal team recover a test copy of the system without the agency, and see where they stop.",
+    "difference": "The task is a decision about a handover to other people, not the reading of two test results. The deciding fact is that the record of the system contains no action by the team that takes over.",
+    "stopsWhere": "It gives no useful advice when only the product matters, such as a script that runs one time and is then deleted. The ability of the builder changes nothing there.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A test of a product does not measure what its builder can do\" states the same division as the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Monday, Tuesday, the working apps and the comparison of groups are displayed. The 77 and 39 percent are given as an experiment and not as the numbers of the course.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It uses the facts of Tuesday: the apps still worked and the learners failed at a change, so the tests of the apps had no gap to show.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For tests that are too easy, it says that harder tests look for faults in the apps, \"but no fault stopped the learners on Tuesday\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The result is marked with \"A 2026 experiment with 78 learners\", and its numbers match the claim. The advice stands apart after \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 78 learners and the important limit: the tasks were short, so it \"says nothing about months of upkeep\". The missing model name does not change the use of the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player can do the test at work: close the AI tool for an hour and ask somebody \"to make one small change\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that each app \"still worked\" on Tuesday and that the learners had to make the change without the tool.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports the two failure rates of the experiment and gives no story about why the groups differ.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The general idea about product and builder comes first, and the deciding fact of Tuesday comes second. The experiment comes near the end.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The division between product and person decides if a team is ready to take over a system from an agency.", "suggestedFix": "" }
+  ]
+}

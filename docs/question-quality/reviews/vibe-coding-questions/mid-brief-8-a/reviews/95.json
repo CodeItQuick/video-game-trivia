@@ -1,0 +1,111 @@
+{
+  "questionKey": "8jEGQ2UZAjzr",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A shared notes file changed from month first to day first at 10:00. Given when each of three chats started and what each was told, which ones use day first at noon?",
+  "inferredObjective": "The player can trace which AI sessions hold a changed rule when a session reads shared notes only at its start.",
+  "givenInformation": [
+    "A chat learns the date format only from its own messages and the shared notes.",
+    "A chat reads the notes one time, at its start.",
+    "Leo and Ana each start a chat at 9:00, when the notes say month first.",
+    "At 10:00 Leo tells his chat to use day first and corrects the notes.",
+    "Leo does not tell Ana.",
+    "Ana starts a second chat at 11:00 and keeps the first one open."
+  ],
+  "explanationOnly": [
+    "The app is for hospital shifts."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Leo's chat got the rule in a message. Ana's 11:00 chat read the corrected notes. Ana's 9:00 chat read the old notes, does not read them again, and got no message, because Ana does not know of the change.",
+  "confidence": 0.97,
+  "inferredConcept": "A change to a shared source reaches only the readers that load it after the change.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "It reads the file one time, when the chat starts",
+    "At 10:00 Leo tells his chat to write the day first, and he corrects the notes",
+    "He does not tell Ana",
+    "At 11:00 Ana starts a second chat"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "Ana's second chat reads the corrected notes.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The notes are shared, the correction is at 10:00 and the chat starts at 11:00."
+    },
+    {
+      "text": "Ana did not tell her first chat about the new format.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The words \"He does not tell Ana\"."
+    },
+    {
+      "text": "Each chat follows the format that it learned.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Leo told only his own chat, and Ana does not know of the change, so she cannot pass it on.",
+      "assumptions": [
+        "A chat gets the format only from its user."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The chat of 11:00 reads the notes at its start, and they were already corrected.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The notes are shared, so one correction serves each chat of the project.",
+      "assumptions": [
+        "An open chat reads the notes again."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A chat reads the file only at its start, so the chat of 9:00 keeps the old format.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The earlier chat was open at the moment of the correction, so it seems to be the one that receives it.",
+      "assumptions": [
+        "A correction goes to the chats that are open."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "This reverses the rule in the setup. The earlier chat holds the old notes and the later one holds the new notes.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "One chat got the rule from a message, one from the corrected file, and the third got it from neither.",
+      "assumptions": [
+        "The chats follow what they learned."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It follows directly from the start times and the single read of the notes.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "All four answers start with \"Leo's chat, and\". The words separate no answer from another, and they tell the player that Leo's chat is settled.",
+      "recommendation": "Ask only about Ana's two chats, and remove \"Leo's chat, and\" from each answer."
+    }
+  ],
+  "verdict": "keep"
+}

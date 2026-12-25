@@ -1,0 +1,7 @@
+{
+  "questionKey": "2SPX/yYaqUQn",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives name a decision that stayed in one session and did not reach the next one, and both ask the player to find this from the pattern. The four answers are causes, and the setup has a symptom against each wrong one, so diagnosis fits. The necessary knowledge, that a new session does not see an old chat, is in the written list.",
+  "flags": []
+}

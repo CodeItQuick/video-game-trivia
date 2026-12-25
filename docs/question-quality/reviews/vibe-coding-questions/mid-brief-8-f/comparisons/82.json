@@ -1,0 +1,7 @@
+{
+  "questionKey": "PMV1WoSslc3W",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives diagnose why a control that works with a mouse fails for a keyboard user. The reviewer names the focus order, which is a narrower statement of the same concept. The question asks for the most likely cause, so diagnosis fits. The setup explains the Tab key, and the player infers from the place of the letters that the calendar was passed.",
+  "flags": []
+}

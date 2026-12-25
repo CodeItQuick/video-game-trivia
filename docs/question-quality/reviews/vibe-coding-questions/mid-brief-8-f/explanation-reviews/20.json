@@ -1,0 +1,26 @@
+{
+  "explanationKey": "uLgetZ4eEKCc",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When people judge one identical result differently, more opinions do not settle it. A reference that is independent of the result and of the people does.",
+    "situation": "Two reviewers disagree if an AI translation of a safety notice is correct. Both read the same text, and neither speaks the target language well. The manufacturer publishes an official version of the same notice in that language.",
+    "action": "Do not ask a third reviewer for a vote. Compare the translation with the official version, sentence by sentence.",
+    "difference": "The task is the review of a translated text, not the check of a total. The deciding fact is an official text and the weak language skill of the reviewers, not a paper log and a memory of last year.",
+    "stopsWhere": "It gives no advice when the matter is a preference, such as which color looks better. No independent correct result exists there, and the opinions are the data.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that \"the difference comes from the testers and not from the page\" and that the hand-made total can settle the question, as the marked answer does.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 182 hours, the votes of two against one, the memories and the total of the mechanic are displayed. The benchmarks appear as supporting research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The same number for all three isolates the testers as the source of the difference, and the log \"came from neither the page nor their memory\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The player who follows the majority reads that \"two votes against one do not show who remembers June correctly\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The agreement range is tied to \"two 2026 benchmarks\", and the next sentence labels the fixed expected result as \"our practical advice\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year, the two benchmarks and the subject, generated web apps. The missing words \"frontier models\" change nothing for a player with a paper log.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player gets a habit: \"write down the correct result before you ask anybody if the page works\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the mechanic added up each month by hand and that the colleagues judged from memory.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says that agreement \"depended on the pair of evaluators\", which restates the pairwise range of the claim. It does not say why the pairs differed.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with the limit of opinions on the same result, and then gives the fact that all three saw 182 hours. The study comes much later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The need for an independent reference also settles a dispute about a translation, where no total and no memory is involved.", "suggestedFix": "" }
+  ]
+}

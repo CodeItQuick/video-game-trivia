@@ -1,0 +1,26 @@
+{
+  "explanationKey": "7ckejW4ROj25",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A rule for data works only on the paths where somebody built it in, so list every path and test the rule on each.",
+    "situation": "A clinic app must reject a birth date in the future. The developer added the check to the web form. Patient records also arrive through a file import from a partner clinic.",
+    "action": "Test the import with a future birth date, and add the check there or at the database.",
+    "difference": "The rule concerns the quality of data that enters the app, not which customer sees data that leaves it. The deciding fact is a second way in, not a job that runs without a signed-in person.",
+    "stopsWhere": "It gives no extra advice when the database itself enforces the rule for each path, because a list of paths then finds no gap.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It concludes that the list of the nightly job 'can now hold the repairs of both', which is the marked event.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The job, the forwarded link, the two managers at one moment and the old repair are all displayed. The team with two systems is marked as a report from outside the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that the rule 'lives in the pages' and uses the signed-in manager, while the job 'runs without a page'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The forwarded link looks like a leak, and the text answers that it 'opens a page, and the page compares the company again'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The report is attributed to one team and says only that its effort moved to limits that the tool left out, as the claim does. The advice to list each way out starts with 'Next time' and is separate.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "'A team that took two AI-built systems toward production reported in 2026' shows the single team, the two systems and the year.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player can act on 'list each way that data leaves the app, and test the rule on each one'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that each page compares the number, that old repairs have one and that nothing else changed. That a job needs no page is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The report is given with no cause beyond the limits that the tool left out, and that is in the claim.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with where a rule protects data, and then says that this rule is in the pages. The 2026 report is near the end.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The search for paths without the rule also finds a file import that skips the check of a web form.", "suggestedFix": "" }
+  ]
+}

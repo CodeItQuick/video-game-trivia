@@ -1,0 +1,35 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [
+    17,
+    18,
+    24,
+    34,
+    39,
+    47,
+    48,
+    61,
+    73,
+    81,
+    99
+  ],
+  "results": [
+    {
+      "position": 56,
+      "questionKey": "5PY1ZDHYSOuG",
+      "claimIds": [
+        "vibe_coding-14"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Vibe Code Bench, 16 frontier models of 2026. Correlational\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

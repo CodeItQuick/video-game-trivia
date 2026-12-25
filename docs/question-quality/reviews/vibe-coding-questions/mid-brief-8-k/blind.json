@@ -1,0 +1,31 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798202792400",
+  "questions": [
+    {
+      "position": 81,
+      "questionKey": "v0b59+ZgWTgM",
+      "setup": "A dance school takes bookings only through an app that an AI platform built and runs. On Friday the platform raises its price by $40, to $90 a month, so the owner wants to leave. She has no copy yet, but she can export the code and the bookings. Nobody ever started the app anywhere else, and a developer needs about a week to move it. Each day without bookings costs the school about $300.",
+      "question": "Which moment to close the old account costs the school the least?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "As soon as the app takes real bookings at the new company"
+        },
+        {
+          "label": "B",
+          "text": "On the day that the move starts, so that no booking changes during the work"
+        },
+        {
+          "label": "C",
+          "text": "As soon as the developer can open the exported code and bookings"
+        },
+        {
+          "label": "D",
+          "text": "Before Friday, after she exports the code and the bookings"
+        }
+      ]
+    }
+  ]
+}

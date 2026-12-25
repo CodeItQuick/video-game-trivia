@@ -1,0 +1,115 @@
+{
+  "questionKey": "OIvkKIgdpgWu",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Three people book a room and all see a success message, but the school's list later lacks the second person, who chose an hour that was already taken. What happened to his booking?",
+  "inferredObjective": "The player can use the records that are present and absent on a second computer to tell a rejected save from a stale list, an overwrite or a page that saves nothing.",
+  "givenInformation": [
+    "Lena books Monday at nine at noon",
+    "Omar books the same hour at one",
+    "Ida books Tuesday at two",
+    "All three see a green confirmation",
+    "At three, another computer shows Lena and Ida but not Omar"
+  ],
+  "explanationOnly": [
+    "An AI tool built the page"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Ida booked after Omar and is on the list, so the list is not old. Lena is still there, so nothing replaced her. Two bookings arrived, so the page does send them. Only the clashing booking is absent, which fits a refusal that the page did not report.",
+  "confidence": 0.96,
+  "inferredConcept": "A success message on the screen is not evidence that the system accepted the action. The stored record is.",
+  "solutionMethod": "elimination",
+  "decisiveClues": [
+    "Omar books the same hour",
+    "At two, Ida books Tuesday",
+    "It shows Lena and Ida, but not Omar"
+  ],
+  "assumedKnowledge": [
+    "A page can show a success message without a look at the reply of the server"
+  ],
+  "assumptions": [
+    {
+      "text": "The list on the other computer comes from the shared stored bookings",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Omar's booking clashes with Lena's booking for the one room",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Lists on a second computer are often cached, so a recent booking can be absent.",
+      "assumptions": [
+        "The list was loaded before one o'clock"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The list holds Ida's booking of two o'clock, which is later than Omar's.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Two bookings of one slot often end with the last write in place of the first.",
+      "assumptions": [
+        "The app keeps one booking for each hour and the last one wins"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "After an overwrite the list has Omar and not Lena. It shows the opposite.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A generated page can show a green message with no connection to a server.",
+      "assumptions": [
+        "No booking leaves the browser"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Lena and Ida appear on another computer, so their bookings were sent.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The hour was taken, so the app rejected the second booking, and the page showed success whatever the result was.",
+      "assumptions": [
+        "The app allows one booking for each hour"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that agrees with the presence of Lena and Ida, the absence of Omar and the green message.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The fit with the list at three and the order of the bookings",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "without a check"
+  ],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"without a check\" does not say what was not checked. It can mean the free hour or the reply of the app.",
+      "recommendation": "Name the object, for example that the page showed green without a look at the reply."
+    }
+  ],
+  "verdict": "keep"
+}

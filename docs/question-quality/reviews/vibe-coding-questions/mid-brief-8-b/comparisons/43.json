@@ -1,0 +1,7 @@
+{
+  "questionKey": "v1w4/HqaMdmZ",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to separate thin evidence from proof of faults, and to weigh it with the harm. The text tests this, because two wrong answers read the small amount of evidence as a higher fault rate or as faults found. The stem \"do these facts support\" also fits evidence-interpretation, but the player shows where the idea of missing evidence stops, so the written type fits too. The key stays close to the last sentences of the setup, but a player who holds the misconception still picks a wrong answer.",
+  "flags": []
+}

@@ -1,0 +1,97 @@
+{
+  "questionKey": "/jJ2nSKOS6wG",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two students in a student course.",
+      "inEvidence": "'100 tertiary students'.",
+      "standing": "match",
+      "explanation": "Mara and Leo are students, as the participants were.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each student built an app from requests to an AI, and they write equally well.",
+      "inEvidence": "A vibe coding environment that mirrors commercial tools, with writing skill as a second predictor.",
+      "standing": "match",
+      "explanation": "The equal writing skill holds the other predictor constant, so only the computer science grade separates the two students.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A higher grade 'went with better results in such work'.",
+      "inEvidence": "'computer-science achievement predicted performance'.",
+      "standing": "match",
+      "explanation": "A grade in computer science is a plain form of achievement, and results in the work are the performance.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The higher grade goes with the better result.",
+      "inEvidence": "Achievement predicted success, also after a control for general cognitive skills.",
+      "standing": "match",
+      "explanation": "Both state a positive relation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The grades cannot show which app works better, which can go online or whose rating is correct.",
+      "inEvidence": "A prediction across 100 students, with no result for one app.",
+      "standing": "match",
+      "explanation": "The wrong answers go past a prediction across a group, so the question makes this limit its lesson.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The grades can only set 'Which of the two apps gets the first test today'.",
+      "inEvidence": "Moderate grade, a predictor.",
+      "standing": "match",
+      "explanation": "The order of two tests is a decision that needs only a difference in likelihood.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'A preregistered 2026 study of 100 tertiary students' in which skills 'predicted performance', and 'A 2025 case study'. No assigned conditions are named" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A higher grade 'went with better results'.",
+      "inEvidence": "Achievement 'predicted' performance.",
+      "severity": "none",
+      "explanation": "'went with' states an association and does not say that the grade produced the result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The grades do not decide which of two specific apps is better.",
+      "inEvidence": "A relation across 100 students.",
+      "severity": "none",
+      "explanation": "The option that Mara's or Leo's app works better is a wrong answer, so the group result stays with the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Both apps still need a test.",
+      "inEvidence": "A statistical prediction.",
+      "severity": "none",
+      "explanation": "'gets the first test' implies that the other app gets a test later, so no result is taken as certain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Neither app has a known failure.",
+      "inEvidence": "No corpus of failures.",
+      "severity": "none",
+      "explanation": "'Nobody tested the two apps yet', so the question explains no fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A result from students guides a teacher of students.",
+      "inEvidence": "Tertiary students.",
+      "severity": "none",
+      "explanation": "The scenario does not leave the student group.",
+      "suggestedFix": ""
+    }
+  ]
+}

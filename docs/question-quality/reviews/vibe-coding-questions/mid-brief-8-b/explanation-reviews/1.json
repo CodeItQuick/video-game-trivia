@@ -1,0 +1,26 @@
+{
+  "explanationKey": "GqM0NomL/Eb6",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A success message is evidence of a save only when the page waits for the reply of the app, so test an action that the app must refuse and look at the stored record.",
+    "situation": "An AI tool built an upload form for expense receipts. The app accepts files up to 5 MB. A colleague uploads small receipts, sees 'Uploaded' each time, and wants to release the form. Nobody tried a larger file.",
+    "action": "Upload a file above 5 MB, see if the form still says 'Uploaded', and look in the finance folder for the file.",
+    "difference": "The task is to choose a test before a release, not to explain a missing record. The deciding fact is a size limit that nobody tried, not a conflict between two people for one hour.",
+    "stopsWhere": "It gives no advice when the app accepts and stores the record but stores a wrong value, because the reply is a true success and the record is present.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'The app most likely refused the second booking of that hour, and the page showed green anyway' is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed people and events: Omar asked for a taken hour, Ida booked after him, and Lena is still on the list. It names no answer by letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It ties the refusal to the one difference: Omar 'is the only one who asked for an hour that was already taken, and he is the only one who is missing'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expects an overwrite reads that his booking 'did not replace the first one, because Lena is still on the list'. The old list and the page that sends nothing also get a reason.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research, and it marks its own conclusion with 'most likely'.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so there is no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a practical step: 'try a booking that the app must refuse, and compare the page with the list on another computer'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The taken hour, the order of the bookings and the content of the list are all in the setup. That a page can ignore the reply of the app is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so no cause is given for one. The refusal is a diagnosis of the scenario.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says when a success message proves a save, and the second gives the deciding fact about the taken hour.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a success message needs a test with a refused action decides what to try on an upload form with a size limit.", "suggestedFix": "" }
+  ]
+}

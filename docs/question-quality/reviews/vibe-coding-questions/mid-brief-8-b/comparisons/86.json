@@ -1,0 +1,7 @@
+{
+  "questionKey": "hu3aX47EzmZM",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives explain why a trial with the values of the picture cannot show that the filters work. The reviewer adds the name of the fault, example data that is fixed in the page. The answers are causes for a passed trial and wrong rooms, so diagnosis fits. The player must combine the guests who changed the beds with those who changed the date to remove the other causes, and the text does not state the key.",
+  "flags": []
+}

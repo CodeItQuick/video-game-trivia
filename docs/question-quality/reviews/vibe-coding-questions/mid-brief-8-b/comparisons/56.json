@@ -1,0 +1,7 @@
+{
+  "questionKey": "AP9aWBVbNakn",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements ask which decision a link between self-testing and working apps can support, and both limit it to a choice of model instead of a verdict on one file. The setup shows the result and its unit, 16 models, so the player needs no knowledge of the study. The player says what the data supports and no more, which is evidence interpretation. The key shares words with the setup, but so does the answer about a file whose tests all pass, so a match of words does not decide it.",
+  "flags": []
+}

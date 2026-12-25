@@ -1,0 +1,77 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 3,
+      "questionKey": "PfruopkX1vOn",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to locate a fault in how the page reads data, after the database shows that the save worked. The answers are explanations of the symptoms, so diagnosis fits. The player combines the order of the label and the second reload, and no answer is given away by the text.",
+      "flags": []
+    },
+    {
+      "position": 9,
+      "questionKey": "PSZFifG2CceN",
+      "sameConcept": true,
+      "reason": "The written objective traces two results to a fact that the request leaves out, and the reviewer names the same gap as an open case in the request. The question asks what explains the difference, so diagnosis fits. The player must calculate 24 by three and by four to see that neither page has a calculation fault.",
+      "flags": []
+    },
+    {
+      "position": 10,
+      "questionKey": "PneuTIdJONWv",
+      "sameConcept": true,
+      "reason": "Both statements ask for the one difference that agrees with each failed and each accepted upload. The reviewer adds the control tests, which is a wider statement of the same idea. The answers name what the error follows, so diagnosis fits. The two new uploads remove the size and the customer by sound elimination.",
+      "flags": []
+    },
+    {
+      "position": 20,
+      "questionKey": "puc9gaCy+5Ew",
+      "sameConcept": true,
+      "reason": "The written objective separates an opinion from a known answer, and the reviewer replaces opinions with an independent known value. This is one concept. The question asks which conclusion fits the three verdicts, so evidence interpretation fits, although each answer also names an action. The player must notice the identical 182 hours and the independent log.",
+      "flags": []
+    },
+    {
+      "position": 29,
+      "questionKey": "n6+EzQmFkCw7",
+      "sameConcept": true,
+      "reason": "Both objectives use the results between the steps to find the faulty step of a calculation. The answers are four possible faults, so diagnosis fits. The player needs the correct total, the nine rows and a short division, and the setup does not say that the extra row is the fault.",
+      "flags": []
+    },
+    {
+      "position": 37,
+      "questionKey": "cTFLkMBwMLj7",
+      "sameConcept": true,
+      "reason": "The written objective chooses the untested path with the most costly fault, and the reviewer ranks untested cases by the damage of a failure. These are the same decision. The player chooses one test under a time limit, so practical application fits. The frequent existing customers are a real competitor, and the player must weigh cost against frequency.",
+      "flags": []
+    },
+    {
+      "position": 66,
+      "questionKey": "l5mQv6oX5j9R",
+      "sameConcept": true,
+      "reason": "Both objectives ask if a record from some users represents the people who will use the tool. The player says what ten chats support, so evidence interpretation fits. The setup gives the survey result, so no memory of a study is necessary. The player must still place the owners as non-developers and the students as novices, and the answer about the two students is a plausible competitor.",
+      "flags": []
+    },
+    {
+      "position": 70,
+      "questionKey": "PBUjjaWznFaB",
+      "sameConcept": true,
+      "reason": "The written objective separates a fault in old code from a fault that the new version wrote into shared data. The reviewer isolates the same two causes with old code on old data. The player chooses a test, so practical application fits. The answer needs the knowledge that imported data stays, which the author expects.",
+      "flags": []
+    },
+    {
+      "position": 71,
+      "questionKey": "ciRh9HXxz7C3",
+      "sameConcept": true,
+      "reason": "The written objective chooses a trial with the same kind of input as the real work. The reviewer describes a trial that covers the difference between the benchmark and the job, and that difference is the input. The player chooses an action for one afternoon, so practical application fits. The benchmark result is in the setup, and the calendar trial is a serious competitor.",
+      "flags": []
+    },
+    {
+      "position": 82,
+      "questionKey": "PMV1WoSslc3W",
+      "sameConcept": true,
+      "reason": "Both objectives diagnose why a control that works with a mouse fails for a keyboard user. The reviewer names the focus order, which is a narrower statement of the same concept. The question asks for the most likely cause, so diagnosis fits. The setup explains the Tab key, and the player infers from the place of the letters that the calendar was passed.",
+      "flags": []
+    }
+  ]
+}

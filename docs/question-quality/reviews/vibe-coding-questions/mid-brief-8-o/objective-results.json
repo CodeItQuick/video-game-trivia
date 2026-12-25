@@ -1,0 +1,14 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 81,
+      "questionKey": "v0b59+ZgWTgM",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to weigh the platform fee against the cost of days without the app, and to time the exit from that. The reviewer adds that the replacement must work in real use, which is the result of the same comparison. The text tests it: the setup gives $90 a month, about $300 a day and a week of work, and the answers are four moments to close the account. The answers are actions under stated limits, so practical-application fits. The player needs only the stated facts and the knowledge that a closed account no longer runs the app.",
+      "flags": []
+    }
+  ]
+}

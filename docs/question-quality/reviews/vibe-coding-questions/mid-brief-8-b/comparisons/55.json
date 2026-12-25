@@ -1,0 +1,7 @@
+{
+  "questionKey": "LiUIF1tPy/He",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author wants a diagnosis of a fault that many tests on one kind of device cannot show. The reviewer names the condition that differs between good and bad cases and a fault that depends on it, which is the same task in wider words. The question asks for a fault that fits \"the phone bookings and also the eight clean tests\", so the text tests it. The answers are causes, and the turned phone separates them by reasoning.",
+  "flags": []
+}

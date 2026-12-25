@@ -1,0 +1,7 @@
+{
+  "questionKey": "SJYFl8Edvdzt",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to find the condition that differs between testers and users and to choose the test that copies it. The text supports this, because phones and eyes are equal and only the \"full sun\" differs. The player chooses one action under the limit of one lunch break, so practical application fits. A ranger at a desk is a plausible wrong choice, so the player must reason about the condition and not only look for a real user.",
+  "flags": []
+}

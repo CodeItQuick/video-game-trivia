@@ -1,0 +1,91 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 17,
+      "questionKey": "y8OQoUw4BuBD",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to compare two installs of the same files and to find why a package is missing. The reviewer names the wrong dependency group, which is a narrower statement of the same concept. The answers are causes, so diagnosis fits. The result of Ana rules out the three wrong causes, and the player needs only the idea that an install fetches the listed packages.",
+      "flags": []
+    },
+    {
+      "position": 18,
+      "questionKey": "+PTQwKpYgSQH",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to calculate small cases by hand and to find the hidden rule for a missing value. The player goes from the shown averages of 4.3 and 1.7 back to the rule that produced them, so diagnosis fits. The setup gives all the numbers, and only the calculation of an average is necessary.",
+      "flags": []
+    },
+    {
+      "position": 24,
+      "questionKey": "VWczWtIFyq4Q",
+      "sameConcept": true,
+      "reason": "The written objective uses the one thing that did not change through four repairs. The reviewer describes a symptom that does not react to the repairs, so its cause is elsewhere. This is one concept with the same task. The answers are causes of a print that stops at 50 mm, so diagnosis fits. The player reasons from the fixed limit, the moved tag and the 60 mm roll.",
+      "flags": []
+    },
+    {
+      "position": 34,
+      "questionKey": "+1DcNQcUDur/",
+      "sameConcept": true,
+      "reason": "Both objectives follow a missing setting through a silent fallback to the result for the client. The question asks what happens at the first sale, and the player works forward from the stated conditions, so prediction fits. The setup gives the mechanism but not the result: the player must connect the file that was not sent, the absent key, the test mode and the money. That is sound reasoning from stated facts.",
+      "flags": []
+    },
+    {
+      "position": 39,
+      "questionKey": "3lI3P8EGGWrD",
+      "sameConcept": true,
+      "reason": "Both objectives concern a rule of the old request that is lost in a fresh one. The reviewer states it as knowledge and the author states it as a diagnosis, but the player does the same thing: trace the shared kennel to the rule from line 9. The question asks for the most likely reason of a symptom, so diagnosis fits. The count of 12 dogs and 15 kennels and the content of the six lines rule out other causes by substance.",
+      "flags": []
+    },
+    {
+      "position": 47,
+      "questionKey": "QnvHlNFeY8Oy",
+      "sameConcept": true,
+      "reason": "Both objectives are about two parts that work alone and fail when they exchange data. The reviewer adds the swap of day and month, which is the specific form of that fault in the text. The player goes from the wrong and missing visits back to a cause, so diagnosis fits. The separate checks and the pattern of the dates decide the answer, with common knowledge of date formats.",
+      "flags": []
+    },
+    {
+      "position": 48,
+      "questionKey": "DiVPAehbhNq7",
+      "sameConcept": true,
+      "reason": "Both statements ask the player to send the decision on a proposed cut to the person who knows how the field is used. The reviewer adds that low use is not low importance, which is the reason for the same decision. The answers are actions under a limit of tonight, so practical-application fits. The player gets the key from the absent fax, the tool that read only forms, and the guide who sets the meeting time.",
+      "flags": []
+    },
+    {
+      "position": 56,
+      "questionKey": "5PY1ZDHYSOuG",
+      "sameConcept": true,
+      "reason": "Both statements ask which decision a group tendency supports, and both separate a choice between models from proof about one file. The setup shows the result and the player says what it can guide, so evidence-interpretation fits. The text gives the direction of the result, so no memory of the study is necessary. The key needs the step from a comparison of models to a choice of a model, and the wrong answers are real decisions about the export.",
+      "flags": []
+    },
+    {
+      "position": 61,
+      "questionKey": "pBf7Tdghz/WQ",
+      "sameConcept": true,
+      "reason": "The written objective separates the changed code from the unchanged request. The reviewer describes the same separation and its result for the next page. The answers say what a correction does and does not reach, so conceptual-understanding fits. The setup says that the number changed in the code and that the AI gets the March request, but the player must connect the two facts.",
+      "flags": []
+    },
+    {
+      "position": 73,
+      "questionKey": "O9bKZSKiLJ8o",
+      "sameConcept": true,
+      "reason": "Both statements ask the player to find a backup fault from the content of the copy while the log reports success. The four answers are causes, and the player goes from symptoms to a cause, so diagnosis fits. The complete size, the date of last night and the newest visit from March each remove a wrong cause. That is elimination on substance, and the setup does not state the cause.",
+      "flags": []
+    },
+    {
+      "position": 81,
+      "questionKey": "v0b59+ZgWTgM",
+      "sameConcept": true,
+      "reason": "Both statements ask the player to compare the cost of a longer stay on the platform with the cost of days without the app, and to choose the moment to leave. The answers are moments for an action, so practical-application fits. The player uses the $40, the $300 and the week of work. The setup gives the raise and not the full monthly price, but the question still tests the same comparison.",
+      "flags": []
+    },
+    {
+      "position": 99,
+      "questionKey": "JKxL2JTqlPIS",
+      "sameConcept": true,
+      "reason": "Both statements ask for the test that reproduces the condition in which the rangers differ from the testers. The player chooses one test in one lunch break, so practical-application fits. The setup makes the phones and the eyes equal and leaves the sun as the difference, and the player must see that this matters more than a real ranger or a larger group. The wrong tests are plausible.",
+      "flags": []
+    }
+  ]
+}

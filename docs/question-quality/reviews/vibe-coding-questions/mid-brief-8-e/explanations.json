@@ -1,0 +1,73 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 36,
+      "questionKey": "AlWYDHx6kydj",
+      "explanationKey": "uqTSylvyFMJP",
+      "setup": "An AI tool built a booking page. Its only test opens the page and compares one picture with the design. You change three copies. In copy A, the Cancel button looks the same, but a press on it does nothing. In copy B, this button moves below the calendar. In copy C, a press on Book saves the wrong day.",
+      "question": "Which copies does the test reject?",
+      "correctAnswer": "Copy B, and no other",
+      "wrongAnswers": {
+        "a": "Copy A and copy B",
+        "b": "Copy A and copy C",
+        "e": "Copy A, copy B and copy C"
+      },
+      "explanation": "A test that compares one picture sees how a page looks, and it does not see what the buttons do. Copy B moves a button, so the picture changes. In copy A, the Cancel button looks the same, so the picture still matches, although a press does nothing. In copy C, the wrong day appears only after somebody presses Book, and the test never does that. A page can thus match its design and still fail its users. In a 2026 benchmark of 14 systems that build apps, 13 scored lower on behavior than on visual match. Next time, remove the code of one important button and run your tests again. If they still pass, add a test that presses it.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-100",
+          "claim": "A generated web app can look right and still fail in behavior: 13 of 14 systems scored lower on behavior than on visual match, audited deliveries had unresponsive controls 90.1 percent of the time, and every app in a four-app study held a silent failure",
+          "grade": "moderate",
+          "boundary": "VISTA, 14 coding systems in 2026 with a best joint score of 0.553 on web and 0.378 on mobile. FlowCheck, 23 failures across 4 apps from 3 vibe coding systems in 2026. A 2026 study of 450 scripts from Claude 3.5 Haiku, GPT-4o-mini and Gemini 2.5 Flash, where about 85 percent ran and about 45 percent of those failed silently. Extends `-19` with rates"
+        }
+      ]
+    },
+    {
+      "position": 44,
+      "questionKey": "cmzdAJJpFqKe",
+      "explanationKey": "idCRrIhnKcEO",
+      "setup": "A bakery gets 200 orders each evening, and a new app adds them up. You checked ten orders, all for whole loaves, and the app was right. Tonight 20 of the 200 orders are for cake by weight. The old way on paper is correct, and it stays for one more week. The staff has time for 40 orders on paper before the baking starts at two. A wrong sum means that a cafe gets the wrong goods.",
+      "question": "Which plan for tonight uses the app as widely as your check supports?",
+      "correctAnswer": "Paper for the 20 cake orders, and the app for the rest",
+      "wrongAnswers": {
+        "a": "Paper for the 40 largest orders, and the app for the rest",
+        "b": "Paper for 40 orders picked by chance, and the app for the rest",
+        "e": "The app for all orders, and paper for the 20 cake orders tomorrow"
+      },
+      "explanation": "A check supports only the kinds of cases that it contained. Your ten checked orders were all for whole loaves, so the check says nothing about cake by weight. The 20 cake orders fit into the paper time. The app does the 180 loaf orders, the kind that you saw it add up correctly. The 40 largest orders can leave out many cake orders. Forty orders picked by chance hold about four of the 20 cake orders, so the app adds up the others with no check behind them. Paper sums tomorrow look at the right orders, but they come after the baking, when the wrong goods are already made. No study is behind this answer, because the limits of the check decide it. Next time, ask which kinds of cases your check left out, and keep the old way for those kinds first.",
+      "evidence": []
+    },
+    {
+      "position": 46,
+      "questionKey": "9guqanjOtTNO",
+      "explanationKey": "urMJdZRftAXV",
+      "setup": "A nurse who cannot write code built a stock app for her clinic with an AI tool. It took her 13 hours. She wrote eight requirements from the daily work of her clinic. She tried each one on the real stock, and the app met all eight. Now a manager wants the app in six clinics on Monday. He says: \"It met every requirement, so it is ready for all of them.\"",
+      "question": "Which fact makes her check say less about the other five clinics than about hers?",
+      "correctAnswer": "The nurse took the requirements from her daily work",
+      "wrongAnswers": {
+        "a": "The build of the app took only 13 hours",
+        "b": "The nurse who tried the app cannot write code",
+        "e": "The check covered only eight requirements"
+      },
+      "explanation": "A check against requirements says most about the people whose work the requirements describe. The nurse took all eight from the daily work of her own clinic. Meeting them supports the use there, and it leaves open what the other five clinics need. The other three facts are true, but they are the same for all six clinics. The short build, the missing code skill and the number of requirements can each be a reason for more checks. None of them separates her clinic from the others. Next time, ask whose needs the requirements describe, and open the app to one more group before you open it to all.",
+      "evidence": []
+    },
+    {
+      "position": 54,
+      "questionKey": "zqskfsV4AqgJ",
+      "explanationKey": "ELYQg22Na2RR",
+      "setup": "An AI model built the member list of a garden club, and the list works. The club now wants event sign-up too. You let the model try the same ten small additions on two lists. On a list that a developer wrote, nine additions worked. On its own list, six worked. A colleague says: \"The model does worse on its own code, so one new app for both parts is the better plan.\"",
+      "question": "Which comparison does the colleague still need to support this plan?",
+      "correctAnswer": "Additions to the list of the model, against a new app for both parts",
+      "wrongAnswers": {
+        "a": "More additions to the list of the developer, against more to the list of the model",
+        "b": "One large request for a new app, against several small requests for it",
+        "e": "Additions to the list of the developer, against a new app for both parts"
+      },
+      "explanation": "A result that compares two starting points does not rank a third plan that nobody tried. The club chooses between an addition to the list that the model wrote and a new app for both parts. Your trial compared two lists, and it had no new app in it. The new app can fail more often than the additions did, or less often. More additions to the two lists make the known difference more certain, and they still say nothing about a new app. The number of requests for a new app says nothing about an addition. The club does not use the list of the developer, so a comparison with that list does not decide its plan. No study is behind this answer, because the trial in the setup decides it. Next time, write down your two real plans, and look for a result that compares exactly those two. Until then, a small addition with a check leaves few places to look for a fault.",
+      "evidence": []
+    }
+  ]
+}

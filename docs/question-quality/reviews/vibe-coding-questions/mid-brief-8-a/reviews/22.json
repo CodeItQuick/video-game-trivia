@@ -1,0 +1,103 @@
+{
+  "questionKey": "1MEDJif8vpO/",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Students send a picture of a wrong total and no more. Which single prompt above the message box makes them supply what the assistant needs to decide if the total is wrong and by how much?",
+  "inferredObjective": "The player can name the minimum facts of a useful report about a wrong result: the input and the expected result.",
+  "givenInformation": [
+    "The assistant can read the code of the student.",
+    "The assistant cannot read the text of the exercise.",
+    "The picture shows only the wrong total.",
+    "The message says only \"Fix this\".",
+    "One question can be added above the message box."
+  ],
+  "explanationOnly": [
+    "The users are beginners in a programming course"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The assistant has the code and the actual total. It lacks the entered numbers and the expected total, and D asks for exactly these two.",
+  "confidence": 0.97,
+  "inferredConcept": "To judge a wrong output, a helper needs the input and the expected output beside the actual output.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "It can read their code, but not the text of the exercise",
+    "The picture shows only the total"
+  ],
+  "assumedKnowledge": [
+    "A calculation is checked with its input and its expected result."
+  ],
+  "assumptions": [
+    {
+      "text": "The assistant does not see the entered numbers.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A student can say which total the exercise expects.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks what helps a beginner to learn to find the fault alone.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The question asks what \"gets the assistant the facts to check such a total\"."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The suspected line gives a place to look, and the purpose of the line reveals some of the intent of the exercise.",
+      "assumptions": [
+        "A beginner suspects the correct line."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It gives a guess about code that the assistant can already read. The entered numbers and the correct total stay unknown.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "An earlier attempt and its result exclude some causes and stop a repeated repair.",
+      "assumptions": [
+        "The student already tried a repair."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It gives a second actual total, but no input and no expected total to compare it with.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Error text and its moment are standard parts of a bug report.",
+      "assumptions": [
+        "The program shows an error."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The program shows a wrong total and not an error, so this prompt gives no fact about the total.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "With the input, the expected total and the code, the assistant can follow the calculation and see where it departs from the intent.",
+      "assumptions": [
+        "The student knows the entered numbers and the expected total."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It supplies the two facts that neither the code nor the picture holds.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

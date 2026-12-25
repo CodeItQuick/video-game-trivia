@@ -1,0 +1,97 @@
+{
+  "questionKey": "cmzdAJJpFqKe",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The app was checked on whole-loaf orders only. Which split of tonight's orders between app and paper gives the app every order that the check covers, and no order that it does not cover?",
+  "inferredObjective": "The player can limit the use of a new tool to the kind of input that was checked, and send the unchecked kind to the proven method.",
+  "givenInformation": [
+    "There are 200 orders tonight: 180 for whole loaves and 20 for cake by weight.",
+    "The app was right on ten checked orders, and all ten were for whole loaves.",
+    "The paper method is correct and is still available.",
+    "The staff can do 40 orders on paper before the baking starts at two.",
+    "A wrong sum sends the wrong goods to a cafe."
+  ],
+  "explanationOnly": [
+    "The paper method stays for one more week."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The check covers whole loaves and says nothing about cake by weight. The 20 cake orders fit in the paper capacity of 40, so paper takes all of them and the app takes the 180 orders of the checked kind.",
+  "confidence": 0.96,
+  "inferredConcept": "A test result supports use only on inputs of the kind that was tested, so untested kinds go to a trusted fallback.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "You checked ten orders, all for whole loaves",
+    "20 of the 200 orders are for cake by weight",
+    "The staff has time for 40 orders on paper",
+    "as widely as your check supports"
+  ],
+  "assumedKnowledge": [
+    "A sum by weight can fail in a way that a sum of whole units does not show."
+  ],
+  "assumptions": [
+    { "text": "The ten checked orders were all for whole loaves.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Paper can take all 20 cake orders before the baking starts.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A check on one kind of input does not support a different kind of input.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Ten correct loaf orders are enough support for the other loaf orders.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the widest possible use of the app, with a later check.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The words \"as your check supports\" limit the use, and \"all for whole loaves\" excludes cake."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A random sample uses the full paper capacity and gives an unbiased view of the error rate over all orders.",
+      "assumptions": ["The goal is to measure the app, not to protect tonight's orders."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A random 40 of 200 holds about four cake orders, so about 16 unchecked cake orders go through the app tonight.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The app was right each time, and a paper check of the risky orders still follows while paper is available.",
+      "assumptions": ["An error found tomorrow can still be corrected before it does harm."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The baking starts at two, so a check tomorrow comes after the cafe gets the wrong goods. The check also gives no support for cake.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Paper covers exactly the kind that nobody checked, and the app keeps the kind that it did correctly.",
+      "assumptions": ["The whole-loaf orders tonight are like the ten checked ones."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only plan that puts all cake orders on the correct method tonight, and it fits the capacity of 40.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "An error in a large order costs the most, so the trusted method protects the largest orders.",
+      "assumptions": ["The size of an order is a better sign of risk than its kind."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Small cake orders still go through the app, and the check says nothing about them. It also takes large loaf orders from the app without a reason in the check.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "as widely as",
+      "decidedBy": "The number of orders that go to the app, limited to the kind of order that the check covered.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

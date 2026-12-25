@@ -1,0 +1,103 @@
+{
+  "questionKey": "Bs413ExpEmwz",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Labels on a 60 mm roll are cut at 50 mm, and changes to all four margins move the label but not the cut. What produces a cut that ignores the margins?",
+  "inferredObjective": "The player can use what stayed constant through several failed repairs to move the search to a cause outside the changed part.",
+  "givenInformation": [
+    "The roll is 60 mm wide.",
+    "The right side of each tag is missing.",
+    "Four repairs changed the four margins.",
+    "Each repair moved the tag.",
+    "The print always stops 50 mm from the left edge."
+  ],
+  "explanationOnly": [
+    "The tags are for wine bottles"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A fixed limit at 50 mm on a 60 mm roll fits a page width that is set too small. The margins move the content inside that width, and the limit stays.",
+  "confidence": 0.96,
+  "inferredConcept": "A symptom that does not change when a variable changes has its cause outside that variable.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "60 mm wide",
+    "Each repair moved the tag, but the print still stops 50 mm from the left edge"
+  ],
+  "assumedKnowledge": [
+    "A print job has a paper size setting that cuts the content outside it."
+  ],
+  "assumptions": [
+    {
+      "text": "The repairs took effect.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Content outside the configured paper width is not printed.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The left edge is the edge of the tag and not the edge of the roll, so the tag itself ends at 50 mm.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup says that each repair moved the tag while the stop stayed, so the distance is on the roll."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A tag that is too wide loses its right side, which is the symptom.",
+      "assumptions": [
+        "The physical roll causes the cut."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A tag that is wider than the roll prints up to the edge at 60 mm. The print stops at 50 mm.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A right margin of about 10 mm on a 60 mm roll also gives a stop at 50 mm.",
+      "assumptions": [
+        "The repair of the right margin had no effect on the stop."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "One repair changed the right margin and the stop did not move, so that margin does not set it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A paper width of 50 mm cuts all content at that line, whatever the margins inside it are.",
+      "assumptions": [
+        "The paper setting was not part of the four repairs."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only cause that explains the moved tag, the constant stop and the 10 mm of unused roll together.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "AI tools do sometimes undo an earlier repair, and then an old symptom returns.",
+      "assumptions": [
+        "A single margin repair would have removed the cut."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Each repair was in effect when it was printed, because the tag moved, and the stop was the same each time.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

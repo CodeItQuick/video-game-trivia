@@ -1,0 +1,104 @@
+{
+  "questionKey": "n6+EzQmFkCw7",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A generated report gives an average of 800 kg where the hand result is 900 kg. The total is correct, but the table has nine rows for eight villages. Which step fault produces the low number?",
+  "inferredObjective": "The player can use intermediate results to find the step where a calculation departs from the correct one.",
+  "givenInformation": [
+    "The report reads 240 deliveries, adds them for each village and divides the total by the number of villages.",
+    "The report shows 800 kg, and the hand result is 900 kg.",
+    "There are eight villages.",
+    "The total of 7,200 kg is correct.",
+    "The village table has nine rows."
+  ],
+  "explanationOnly": [
+    "One request made the full report"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "7,200 divided by 9 is 800, and divided by 8 is 900. The total is correct, so the extra row is the fault, and one village in two rows gives nine rows with an unchanged total.",
+  "confidence": 0.99,
+  "inferredConcept": "Visible intermediate values let a person clear the correct steps and isolate the faulty one.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "your eight villages",
+    "The total is 7,200 kg, as on your paper",
+    "the village table has nine rows"
+  ],
+  "assumedKnowledge": [
+    "One name in two spellings or forms can make two groups in a table."
+  ],
+  "assumptions": [
+    {
+      "text": "The number of villages in the division is the number of rows in the village table.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The result by hand and the count of eight villages are correct.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The ninth row is a header or a total line, and the table has no fault.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The average of 800 kg from a total of 7,200 kg shows that the report divided by nine."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A split village adds a row but no weight. The divisor becomes nine and the average becomes 800 kg.",
+      "assumptions": [
+        "The divisor comes from the table."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the correct total, the nine rows and the exact wrong average.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Missed deliveries make a total smaller, and a smaller total gives a low average.",
+      "assumptions": [
+        "The total is too small."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The total equals the total on paper, so no weight is missing.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A swap is a fault in the village table, and the table is where the problem appears.",
+      "assumptions": [
+        "The average depends on which village has which weight."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A swap changes neither the total nor the number of rows, so the average stays 900 kg.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A wrong divisor gives a low average, and the number of deliveries is another count in the report.",
+      "assumptions": [
+        "The divisor is 240."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "7,200 divided by 240 is 30 kg and not 800 kg.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,41 @@
+{
+  "questionKey": "cTFLkMBwMLj7",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The gym form passed only ordinary adult sign-ups. With one test left, which kind of customer matters most to try?",
+  "inferredObjective": "The player can rank untested cases by the damage of a failure and not only by how often they occur.",
+  "givenInformation": [
+    "Ten tests passed, each with a new adult and a correct email address.",
+    "Many Monday customers already have an account.",
+    "The desk repairs a bad account in a minute.",
+    "The insurance ends if the form gives a pass to anybody under 16.",
+    "There is time for one more test."
+  ],
+  "explanationOnly": ["An AI tool built the form"],
+  "selectedAnswer": "A",
+  "selectedReason": "A pass for a fifteen-year-old ends the insurance, which the desk cannot undo. The other faults leave a bad account that takes a minute to repair.",
+  "confidence": 0.95,
+  "inferredConcept": "Limited test time goes to the untested case with the worst consequence that cannot be undone.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Your insurance ends if the form gives a pass to anybody under 16", "The desk can repair a bad account in a minute", "each with a new adult"],
+  "assumedKnowledge": ["Risk combines the likelihood of a fault with its cost"],
+  "assumptions": [
+    { "text": "The loss of the insurance costs far more than a number of one-minute repairs.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "No earlier test tried a person under 16.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Test the case that the most customers will meet.", "answer": "B", "removedByText": true, "resolvedBy": "The setup gives the cost of each failure: a one-minute repair against the end of the insurance." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "No test touched the age limit, and one failure there ends the insurance of the gym.", "assumptions": ["A minor can try to sign up"], "contradictsScenario": false, "standing": "defensible", "reason": "It covers the one failure with a severe and lasting cost.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Many customers on Monday have an account, so a fault here is nearly sure to show and can crowd the desk.", "assumptions": ["Frequency matters more than cost"], "contradictsScenario": false, "standing": "wrong", "reason": "Each such fault costs one minute, which does not compare with lost insurance.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Sign-ups at the same moment often expose faults that single tests miss.", "assumptions": ["A collision causes damage beyond a bad account"], "contradictsScenario": false, "standing": "wrong", "reason": "The setup gives no sign of such damage, and a mixed-up account is repairable.", "resolvedBy": "" },
+    { "answer": "D", "argument": "All ten tests used correct addresses, and people often mistype them.", "assumptions": ["A wrong address causes lasting harm"], "contradictsScenario": false, "standing": "wrong", "reason": "The desk can correct the address in a minute.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}
