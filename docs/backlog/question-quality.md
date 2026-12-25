@@ -4319,7 +4319,11 @@ No present question states the fields, so no share has a value yet.
 - The key, the tier and the intent stay out of the blind input
 
 ### QUIZ-1343 · Find a key that is only the careful or the generic advice
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-25. `guess-keys.mjs` has two more strategies, and its report names who decided each one. A script finds generic advice: 30 of 125
+choices are the key, 24.0%, and no bank has the 30 choices that a conclusion needs. Fresh agents find the most careful answer from the four
+answers alone, through `careful-answers.mjs`. In 100 Vibe Coding questions, 35 have a most careful answer, and it is the key in 20, 57.1%, with an
+interval of 33.8% to 77.7%. The report names the 20 questions, and QUIZ-1347 can use them. The other banks are not measured.
 **Covers:** 9.9, 9.10, 10.4, 10.5
 **Discovered by:** the user on 2026-12-25. The strategies of `guess-keys.mjs` look at the form of an answer. None picks "add a test"
 or "ask an expert".
@@ -4592,7 +4596,7 @@ one. One file of 100 questions tests the new rules for less, and the other three
 | QUIZ-1340 | Give each question a technical difficulty and the knowledge that it needs | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
 | QUIZ-1341 | Keep examples of long, shallow and unnatural questions as fixed tests | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
 | QUIZ-1342 | Review the reading effort and the technical depth apart | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
-| QUIZ-1343 | Find a key that is only the careful or the generic advice | E106 Reduce Reading Effort and Increase Technical Depth | P2 | No |
+| QUIZ-1343 | Find a key that is only the careful or the generic advice | E106 Reduce Reading Effort and Increase Technical Depth | P2 | Yes |
 | QUIZ-1344 | Show code and logs in a question | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
 | QUIZ-1345 | Show a table or an ordered list in a question | E106 Reduce Reading Effort and Increase Technical Depth | P2 | No |
 | QUIZ-1346 | Rank and gate questions by reading effort and technical depth | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
