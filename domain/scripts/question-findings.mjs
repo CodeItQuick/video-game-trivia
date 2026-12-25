@@ -24,7 +24,7 @@ export const REPAIRS = {
     QQ029: 'Name a strong or moderate claim of the ledger of the area',
     QQ031: 'Write or correct the explanation, and run the explanation review of reviewing-question-clarity',
     QQ034: 'Add the question to docs/learning-objectives/mappings/<area>.json with its present version',
-    QQ035: 'Run `npm run questions:review:blind -- <bank file>`, and finish the review with reviewing-question-clarity',
+    QQ035: 'Run `npm run questions:review:blind -- <bank file> --changed --again`, and finish the review with reviewing-question-clarity',
     QQ036: 'Read the findings of the review, then revise or replace the question and review it again. Ask the user if the review needs a person',
 };
 

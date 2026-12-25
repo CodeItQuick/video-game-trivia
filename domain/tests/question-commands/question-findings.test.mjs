@@ -53,6 +53,10 @@ describe('findingsOf', () => {
         ]);
     });
 
+    it('repairs a missing review with the command that takes the changed questions only', () => {
+        expect(REPAIRS.QQ035).toContain('`npm run questions:review:blind -- <bank file> --changed --again`');
+    });
+
     it('names a problem of the schema that has no number', () => {
         const [finding] = findingsOf([{ check: 'questions', exitCode: 1, output: '', errors: `${file} #1: the intent has no intendedAudience\n` }]);
 
