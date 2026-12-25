@@ -1,14 +1,34 @@
+import { execFileSync } from 'node:child_process';
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import process from 'node:process';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { explanationStatuses } from '../../scripts/checks/explanation-check.ts';
 import { readReviews, statusesOf } from '../../scripts/question-reviews/status.mjs';
 import { placed, readBankFile } from '../../scripts/read-bank.mjs';
 
-// The complete reviews of one question: the original, which got `replace`, and an accepted draft.
+// The complete reviews of one question: the original, which got `replace`, and an accepted draft. Both are
+// historical reviews of `reviewer-brief-7` and `rubric-1`.
 const REVIEWS = path.join(import.meta.dirname, '../../../docs/question-quality/reviews/llm-apis-questions');
 const DRAFT = path.join(REVIEWS, 'senior-90-loop/draft-1');
+const SCRIPTS = path.join(import.meta.dirname, '../../../.claude/skills/reviewing-question-clarity/scripts');
+
+/**
+Writes the review of a copied folder again with the fields of the present brief, and gives its verdict.
+*/
+function reviewWithPresentBrief(folder) {
+    const file = path.join(folder, 'reviews/1.json');
+    const present = { answerableWithoutKnowledge: undefined, promptVersion: 'reviewer-brief-8', inferredConcept: 'Fixed settings fit one workload.', solutionMethod: 'stated-facts', decisiveClues: ['a different mix'], assumedKnowledge: [], giveaways: [] };
+    changeJson(file, review => ({ ...review, ...present }));
+    execFileSync(process.execPath, [path.join(SCRIPTS, 'reveal-reviews.mjs'), folder], { stdio: 'ignore' });
+    execFileSync(process.execPath, [path.join(SCRIPTS, 'verdict-reviews.mjs'), folder], { stdio: 'ignore' });
+}
+
+function changeJson(file, change) {
+    const value = JSON.parse(readFileSync(file, 'utf8'));
+    writeFileSync(file, JSON.stringify(change(value)));
+}
 
 describe('statusesOf', () => {
     let folder;
@@ -33,7 +53,43 @@ describe('statusesOf', () => {
     };
 
     it('approves the question that each review kept', async () => {
-        expect(await statusOf(question)).toMatchObject({ status: 'approved', unfinished: undefined });
+        reviewWithPresentBrief(path.join(folder, 'draft'));
+
+        expect(await statusOf(question)).toEqual({ status: 'approved', why: 'The score is 93 of 100, and that gives keep. The blind reviewer said reword.', unfinished: undefined, critical: undefined });
+    });
+
+    it('keeps the approval of an unchanged question under an older brief, and names the old versions', async () => {
+        expect(await statusOf(question)).toMatchObject({ status: 'approved', why: expect.stringMatching(/reviewer-brief-7 and rubric-1 approved it, and they are not the present versions\.$/) });
+    });
+
+    it('reads a historical folder and leaves its files as they are', async () => {
+        const files = ['results.json', 'verdicts.json', 'reviews/1.json'].map(name => path.join(folder, 'draft', name));
+        const before = files.map(file => readFileSync(file, 'utf8'));
+
+        const [review] = await readReviews(folder);
+
+        expect(review).toMatchObject({ promptVersion: 'reviewer-brief-7', rubricVersion: 'rubric-1', isFinished: true, verdict: { verdict: 'keep' } });
+        expect(files.map(file => readFileSync(file, 'utf8'))).toEqual(before);
+    });
+
+    it('does not approve a present review with the stored verdict of an older rubric', async () => {
+        reviewWithPresentBrief(path.join(folder, 'draft'));
+        changeJson(path.join(folder, 'draft/verdicts.json'), record => ({ ...record, rubricVersion: 'rubric-1' }));
+
+        expect(await statusOf(question)).toMatchObject({ status: 'pending', why: expect.stringMatching(/^its verdict is not stored/) });
+    });
+
+    it('does not approve with an older verdict after the evidence review of new claims failed', async () => {
+        changeJson(path.join(folder, 'draft/scope/scope-results.json'), record => ({ ...record, results: record.results.map(one => ({ ...one, passes: false })) }));
+
+        expect(await statusOf(question)).toMatchObject({ status: 'pending', why: 'the evidence scope review is newer than the stored verdict of reviewer-brief-7. Review it again with --again' });
+    });
+
+    it('does not ask for a revision with an older verdict that did not read the evidence review', async () => {
+        const unread = { verdict: 'reword', score: 79, notReviewed: ['evidence'] };
+        changeJson(path.join(folder, 'draft/verdicts.json'), record => ({ ...record, verdicts: record.verdicts.map(one => ({ ...one, ...unread })) }));
+
+        expect(await statusOf(question)).toMatchObject({ status: 'pending', why: 'the evidence scope review is newer than the stored verdict of reviewer-brief-7. Review it again with --again' });
     });
 
     it.each([
@@ -68,6 +124,7 @@ describe('statusesOf', () => {
     });
 
     it('waits for a new review after the author corrected a defect of the explanation', async () => {
+        reviewWithPresentBrief(path.join(folder, 'draft'));
         const file = path.join(folder, 'draft/explanation-results.json');
         const record = JSON.parse(readFileSync(file, 'utf8'));
         record.results[0] = { ...record.results[0], status: 'failed', failures: [{ check: 'agrees-with-key', reason: 'It supports B.', suggestedFix: 'Correct it.' }] };
@@ -83,6 +140,7 @@ describe('statusesOf', () => {
         ['the explanation review', 'explanation-results.json', 'no review read the present explanation'],
         ['the stored verdict', 'verdicts.json', expect.stringMatching(/^its verdict is not stored/)],
     ])('leaves the question pending without %s', async (_, absent, why) => {
+        reviewWithPresentBrief(path.join(folder, 'draft'));
         rmSync(path.join(folder, 'draft', absent), { recursive: true });
 
         expect(await statusOf(question)).toMatchObject({ status: 'pending', why });

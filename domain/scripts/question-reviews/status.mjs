@@ -8,7 +8,7 @@ import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { SCOPE_PROMPT_VERSION, evidenceOf, scopeQuestion } from '../../../.claude/skills/reviewing-question-clarity/scripts/evidence-scope.mjs';
 import { PROMPT_VERSION } from '../../../.claude/skills/reviewing-question-clarity/scripts/review-schema.mjs';
-import { verdictFolder } from '../../../.claude/skills/reviewing-question-clarity/scripts/verdict-reviews.mjs';
+import { RUBRIC, verdictFolder } from '../../../.claude/skills/reviewing-question-clarity/scripts/verdict-reviews.mjs';
 import { explanationKeyOf } from '../checks/explanation-check.ts';
 import { wordsOf } from '../read-bank.mjs';
 
@@ -60,7 +60,10 @@ async function reviewsOf(folder) {
     const scope = readIf(path.join(folder, 'scope/scope.json'));
     const scopeResults = readIf(path.join(folder, 'scope/scope-results.json'));
     const explained = readIf(path.join(folder, 'explanation-results.json'))?.results ?? [];
-    const stored = readIf(path.join(folder, 'verdicts.json'))?.verdicts ?? [];
+    const record = readIf(path.join(folder, 'verdicts.json'));
+    // A stored verdict of an older rubric does not approve a review of the present brief. QUIZ-1325.
+    const isStale = results?.promptVersion === PROMPT_VERSION && record?.rubricVersion !== RUBRIC.version;
+    const stored = isStale ? [] : record?.verdicts ?? [];
     return blind.questions.map(question => {
         const isSame = one => one.position === question.position;
         const { slots, intent } = key.questions.find(one => isSame(one));
@@ -79,9 +82,11 @@ async function reviewsOf(folder) {
             isFinished: results?.results.some(one => isSame(one)) ?? false,
             isOlder: isOlder(folder),
             promptVersion: results?.promptVersion,
+            rubricVersion: results?.promptVersion === PROMPT_VERSION ? RUBRIC.version : record?.rubricVersion,
             date: results?.date ?? '',
             verdict: verdicts.find(one => isSame(one)),
             scoped: isScoped ? scope?.questions.find(one => isSame(one)) : undefined,
+            hasFailedScope: isScoped && scopeResults.results.find(one => isSame(one)).passes === false,
         };
     });
 }
@@ -125,6 +130,27 @@ function missingReview(review, raw, explanations) {
     if (!review.isStored) {return `its verdict is not stored. Run verdict-reviews.mjs on ${review.folder}`;}
 }
 
+/**
+Says if the evidence scope review can change the verdict. The verdict of an older brief stays as it was stored, so
+it does not know a later evidence review. A present verdict always reads that review.
+*/
+function isBehindScope({ verdict, scoped, hasFailedScope }) {
+    return verdict.verdict === 'keep' ? hasFailedScope : scoped !== undefined && verdict.notReviewed.includes('evidence');
+}
+
+/**
+The status of a question with the verdict keep. An approval of an older version names that version.
+*/
+function keptStatus(review, raw, explanations) {
+    const missing = missingReview(review, raw, explanations);
+    if (missing) {return { status: 'pending', why: missing };}
+    const explanation = raw.explanation?.trim() ? explanations.get(explanationKeyOf(raw)) : 'approved';
+    if (explanation !== 'approved') {return { status: 'revision', why: `the explanation review gave '${explanation}'` };}
+    const { verdict, promptVersion, rubricVersion = 'an unknown rubric' } = review;
+    const older = promptVersion === PROMPT_VERSION ? '' : ` ${promptVersion} and ${rubricVersion} approved it, and they are not the present versions.`;
+    return { status: 'approved', why: `${verdict.why}${older}` };
+}
+
 function finished(review, raw, evidence, explanations) {
     const { verdict } = review;
     if (!verdict) {return { status: 'pending', why: review.promptVersion === PROMPT_VERSION ? 'its reviews give no verdict. Run verdict-reviews.mjs' : `no verdict of ${review.promptVersion} is stored. Review it again with --again` };}
@@ -139,13 +165,9 @@ function finished(review, raw, evidence, explanations) {
         if (scopeProblem) {return { status: 'pending', why: scopeProblem };}
         if (critical.length > 0) {return { status: 'pending', why: 'the explanation changed after the review that found its defect' };}
     }
+    if (critical.length === 0 && isBehindScope(review)) {return { status: 'pending', why: `the evidence scope review is newer than the stored verdict of ${review.promptVersion}. Review it again with --again` };}
     if (verdict.verdict !== 'keep') {return { status: OF_VERDICT[verdict.verdict], why: verdict.why, critical: critical.filter(one => !isGone(one)).map(one => one.kind) };}
-    const missing = missingReview(review, raw, explanations);
-    if (missing) {return { status: 'pending', why: missing };}
-    const explanation = raw.explanation?.trim() ? explanations.get(explanationKeyOf(raw)) : 'approved';
-    return explanation === 'approved'
-        ? { status: 'approved', why: verdict.why }
-        : { status: 'revision', why: `the explanation review gave '${explanation}'` };
+    return keptStatus(review, raw, explanations);
 }
 
 /**
@@ -165,7 +187,7 @@ export function statusesOf(questions, { reviews, claimsOf, explanations }) {
         const started = own.findLast(one => !one.isFinished && !one.isOlder);
         const common = { question, hasEvidence: evidence.claims.length > 0, unfinished: started && { folder: started.folder, position: started.position } };
         if (last) {
-            return { ...common, ...finished(last, raw, evidence, explanations), isReviewed: true, promptVersion: last.promptVersion, folder: last.folder, questionKey: last.questionKey, dimensions: last.verdict?.dimensions };
+            return { ...common, ...finished(last, raw, evidence, explanations), isReviewed: true, promptVersion: last.promptVersion, rubricVersion: last.rubricVersion, folder: last.folder, questionKey: last.questionKey, dimensions: last.verdict?.dimensions };
         }
         const why = places.has(place) ? 'its words changed after the review' : 'no blind review of it is finished';
         return { ...common, status: 'pending', why, isReviewed: false };
