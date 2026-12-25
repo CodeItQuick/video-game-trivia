@@ -1,0 +1,113 @@
+{
+  "questionKey": "Gcs9Cw/5TmHe",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A rate limiter does a separate read, check and write in Redis. Two requests interleave when one slot of the 100 is left. Does the limiter still enforce 100 requests per minute, and why?",
+  "inferredObjective": "The player can trace an interleaving of a non-atomic read-check-write and see that both requests are allowed, so that the limiter lets more than 100 requests through.",
+  "inferredConcept": "A check and an update that are not one atomic operation cause a race condition: two actors decide on the same stale value.",
+  "givenInformation": [
+    "The limit is 100 requests per minute.",
+    "The limiter reads a count from Redis, checks it, and writes the new count for each request.",
+    "The count is 99 when two requests arrive.",
+    "Both requests read 99 before either one writes.",
+    "Both requests write 100."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Each request checks the value 99, which is below 100, so both are allowed. That makes 101 requests in the minute, while the stored count says 100.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "Your API allows 100 requests per minute.",
+    "Request A reads 99.",
+    "Request B reads 99."
+  ],
+  "assumedKnowledge": [
+    "A limiter allows a request when the count that it read is below the limit.",
+    "Redis runs each single command atomically, but a separate read and write from a client are not one atomic operation."
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "Both requests read 99 before either write.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The numbered steps 1 to 4 give the order."
+    },
+    {
+      "text": "The check compares the count that the request read with 100, and a count of 99 passes.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that the limiter reads a count, checks it, and writes the new count, and that the limit is 100."
+    },
+    {
+      "text": "The read and the write are separate commands with no transaction, lock or script around them.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The steps show the read of request B between the read and the write of request A."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks about the stored count, which ends at 100 and so does not go over the limit.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The words \"Your API allows 100 requests per minute\" define the limit by requests, and the steps show two requests that pass at 99."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Both requests saw 99, so both were under the limit and went through. Request number 101 was served in the same minute.",
+      "assumptions": [
+        "A count of 99 passes the check."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The steps show that each check uses 99, and one slot was left for two requests.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Two requests each add one to the count, so the counter runs ahead and later requests are blocked too early.",
+      "assumptions": [
+        "The two writes add up to 101 or more."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Both writes store 100, so the count rises by one for two requests. The counter is too low, not too high.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Request A came first and brought the count to 100, so request B finds no slot and is rejected.",
+      "assumptions": [
+        "Request B checks the count after request A writes."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Request B reads 99 in step 2, before request A writes in step 3, so its check does not see the used slot.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Redis executes commands serially, so two clients cannot corrupt the counter, and the limiter stays correct.",
+      "assumptions": [
+        "The read, the check and the write are one command or one script."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The claim about Redis is true, but it protects one command only. The steps show the commands of the two requests interleaved.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

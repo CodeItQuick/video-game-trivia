@@ -1,0 +1,7 @@
+{
+  "questionKey": "Gcs9Cw/5TmHe",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives name the race between a separate read and write in a rate limiter, and both ask the player to work out that overlapping requests get past the limit. The reviewer says 'trace an interleaving' where the author says 'predict', but the task is the same: go from the four listed steps to the result. The text tests this, because the player must see that both reads of 99 pass the check although the stored count ends at 100. The type prediction fits, because the setup gives a start state and a sequence, and the question asks what happens to the limit.",
+  "flags": []
+}

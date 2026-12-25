@@ -1,0 +1,20 @@
+{
+  "bank": "api-design-questions",
+  "file": "api-developer.ts",
+  "rubricVersion": "rubric-3",
+  "promptVersion": "reviewer-brief-9",
+  "verdicts": [
+    {
+      "position": 10,
+      "questionKey": "Gcs9Cw/5TmHe",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Against the intent, knowledge: The intent has needsSoftwareKnowledge true, and the reviewer says that a reader with no software knowledge finds the answer. Fix: Make the answer depend on the requiredKnowledge of the intent, or correct the intent."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

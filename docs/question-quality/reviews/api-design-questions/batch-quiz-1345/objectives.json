@@ -1,0 +1,56 @@
+{
+  "bank": "api-design-questions",
+  "file": "api-developer.ts",
+  "questions": [
+    {
+      "position": 10,
+      "questionKey": "Gcs9Cw/5TmHe",
+      "setup": "Your API allows 100 requests per minute. For each request, the rate limiter reads a count from Redis, checks it, and writes the new count. The count is 99 when two requests arrive:\n1. Request A reads 99.\n2. Request B reads 99.\n3. Request A writes 100.\n4. Request B writes 100.",
+      "question": "What happens to the limit?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It is exceeded, because both requests pass the check"
+        },
+        {
+          "label": "B",
+          "text": "It gets stricter, because the count goes up twice"
+        },
+        {
+          "label": "C",
+          "text": "It holds, because request A takes the last slot"
+        },
+        {
+          "label": "D",
+          "text": "It holds, because Redis runs one command at a time"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that a rate limiter with a separate read and write admits more requests than its limit when requests overlap.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what a rate limiter does",
+          "that two requests can run at the same time",
+          "that a command in Redis is one step"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can trace an interleaving of a non-atomic read-check-write and see that both requests are allowed, so that the limiter lets more than 100 requests through.",
+        "inferredConcept": "A check and an update that are not one atomic operation cause a race condition: two actors decide on the same stale value.",
+        "selectedReason": "Each request checks the value 99, which is below 100, so both are allowed. That makes 101 requests in the minute, while the stored count says 100.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "Your API allows 100 requests per minute.",
+          "Request A reads 99.",
+          "Request B reads 99."
+        ],
+        "assumedKnowledge": [
+          "A limiter allows a request when the count that it read is below the limit.",
+          "Redis runs each single command atomically, but a separate read and write from a client are not one atomic operation."
+        ],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

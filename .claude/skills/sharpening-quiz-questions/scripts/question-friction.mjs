@@ -23,7 +23,7 @@
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {
-    exceptionFor, formatOf, formatReasons, proseWords, readGateInput, setupReasons, sortReasons, STRUCTURED, structuredWords, totalReasons, totalWords, wordCount,
+    exceptionFor, formatOf, formatReasons, proseWords, readGateInput, setupReasons, sortReasons, STEP, STRUCTURED, structuredWords, totalReasons, totalWords, wordCount,
 } from './word-budgets.mjs';
 
 function sentencesOf(text) {
@@ -36,8 +36,8 @@ export function frictionReasons(question, budgets) {
     const { max: maxStemWords, maxWithNoSetup } = budgets.formats[format].questionWords;
     const maxSetupSentences = budgets.shortFormOnly.maxSetupSentences;
     const stemWords = wordCount(question.question);
-    // A block has no sentence, and it ends the sentence before it. QUIZ-1344.
-    const setupProse = (question.setup ?? '').replace(STRUCTURED, ' . ');
+    // A block or a table has no sentence, and it ends the sentence before it. A step is a sentence. QUIZ-1344.
+    const setupProse = (question.setup ?? '').replace(STRUCTURED, ' . ').replace(STEP, ' . $1 . ');
     const setupSentences = sentencesOf(setupProse).filter(sentence => /[\p{L}\p{N}]/u.test(sentence)).length;
 
     const reasons = [...formatReasons(question, budgets)];
@@ -87,7 +87,7 @@ function main(argv) {
             console.log(
                 `${mark} ${String(i + 1).padStart(2)}   ${formatOf(q, budgets).padEnd(8)}` +
                 `${String(proseWords(q.setup)).padStart(7)}${String(proseWords(q.question)).padStart(6)}` +
-                `${String(totalWords(q)).padStart(7)}${code ? `  and ${code} of code` : ''}`
+                `${String(totalWords(q)).padStart(7)}${code ? `  and ${code} of code or cells` : ''}`
             );
 
             const lines = [

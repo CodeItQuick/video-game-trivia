@@ -1,0 +1,81 @@
+{
+  "explanationKey": "GkMpmcjxZkSC",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A check on a shared value protects a rule only when nothing else can change that value between the check and the write. Put the check and the write in one atomic operation.",
+    "situation": "A sign-up service runs a SELECT to see if a username is free, and then runs an INSERT. The table has no unique constraint. Two people submit the same new username at the same moment, and the team wants no duplicates.",
+    "action": "Do not trust the separate SELECT. Let the database do the check and the insert as one atomic step, for example with a unique constraint and an INSERT that fails on a conflict.",
+    "difference": "The task is to keep a value unique, not to count requests against a limit. The deciding fact is the absence of a row that both requests see, not a stale number that both requests increase, and the remedy is a constraint and not a script.",
+    "stopsWhere": "It gives no advice when the check and the write cannot be in one atomic operation, for example when the check is in one service and the write is in the system of another company. It also does not say when a small excess is acceptable, so that a cheaper approximate limiter is the better choice.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "'Both requests read 99 and pass the check, so the API serves 101 requests' supports the answer that the limit is exceeded, and no sentence supports another answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The reads of 99, the final count of 100 and the use of Redis are all in the setup. The number 101 follows from the limit and the two admitted requests. No answer is named by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the mechanism: another request can change the count 'between the read and the write', so both requests decide on the same old value.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer relies on the fact that Redis runs one command at a time. The explanation accepts that fact and shows the gap: 'the read and the write are two commands, and another request can run between them'.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The advice about one atomic operation comes before the research and is not given as a result. 'In laboratory trials' marks where the finding starts, and that sentence says no more than the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It names the three stores and the laboratory setting, and it adds 'No trial used production traffic'. The range of 1 to 64 workers does not change what a player does.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "'Let one atomic operation read, check and write the count, such as a Lua script in Redis' is a practical action at work.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the limit, the separate read and write, and the order of the four steps. The atomicity of a Redis command is knowledge of the subject.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-cause",
+      "passes": true,
+      "reason": "The research sentence reports only which limiters went over the limit. The reason about two commands explains how software works in the scenario, and the claim also ties the excess to the two steps.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "starts-with-principle",
+      "passes": true,
+      "reason": "The first sentence gives the general idea, that a check protects a limit only when no other request can change the count in between. The second gives the deciding fact, that both requests read 99.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "transfers",
+      "passes": true,
+      "reason": "The principle of the gap between a check and a write also decides the case of two sign-ups for one username, which has another task and another deciding fact.",
+      "suggestedFix": ""
+    }
+  ]
+}

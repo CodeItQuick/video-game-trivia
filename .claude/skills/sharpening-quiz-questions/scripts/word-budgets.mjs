@@ -20,6 +20,9 @@ const REVIEW = 'cut what changes no reasoning and keep each necessary fact, or w
 // A block between two lines of ```, or lines that start with `|`.
 export const STRUCTURED = /```[^]*?```|(?:^[ \t]*\|.*(?:\n|$))+/gm;
 
+// A step of an ordered list. Its words are prose, and its number is not a word. QUIZ-1345.
+export const STEP = /^\d+\. (.+)$/gm;
+
 const isFilled = text => typeof text === 'string' && text.trim() !== '';
 
 /** Reads the budgets. An exception with an empty field is an error, because it excuses a length and does not say why. */
@@ -56,8 +59,8 @@ export function wordCount(text) {
     return text.split(/\s+/).filter(Boolean).length;
 }
 
-/** The words of the sentences. Code, logs and tables are left out, so a block is never a reason to use prose. */
-export const proseWords = (text = '') => wordCount(text.replace(STRUCTURED, ' '));
+/** The words of the sentences and of the steps. Code, logs and tables are left out, so a block is never a reason to use prose. */
+export const proseWords = (text = '') => wordCount(text.replace(STRUCTURED, ' ').replace(STEP, '$1'));
 
 /** The words of the code, the logs and the tables. A bracket, a pipe and the name of the language are no words. */
 export function structuredWords(text = '') {

@@ -1,0 +1,23 @@
+{
+  "bank": "api-design-questions",
+  "file": "api-developer.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 10,
+      "questionKey": "Gcs9Cw/5TmHe",
+      "claimIds": [
+        "api_design-142"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "'Laboratory trials', with set numbers of workers ('1 to 64 workers') and 'bursts of simultaneous requests', that compare a two-step limiter with an atomic one."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "v9ILLQF8dpWX-2",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The employees of one client who took a course against phishing.",
+      "inEvidence": "People after awareness training, across the studies of a systematic review.",
+      "standing": "match",
+      "explanation": "\"A client trained its employees against phishing\" is one specific case of the trained people in the claim. The question does not extend the result to another group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The training is complete, 12% of delivered phishing still succeeds, and the client plans to remove a filter that stops 90%.",
+      "inEvidence": "Residual risk \"persists after awareness training\". The claim does not mention an email filter.",
+      "standing": "match",
+      "explanation": "The state after the course is the studied situation. The filter is an added detail, and the table gives its rate before and under the plan, so the answer does not need a filter result from the research.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of phishing messages that succeed, from the delivered messages and the share that succeeds.",
+      "inEvidence": "\"post-training phishing susceptibility commonly above 10%\".",
+      "standing": "match",
+      "explanation": "The column \"Delivered phishing that succeeds\" is a form of susceptibility, and 12% agrees with \"above 10%\". The number of successes follows by arithmetic from the table and the constant number of messages.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Training lowers the share that succeeds but leaves a remainder, and that remainder applies to more messages without the filter.",
+      "inEvidence": "\"Substantial residual risk persists after awareness training\".",
+      "standing": "match",
+      "explanation": "The question and the claim both say that training does not remove the risk. The increase to five times comes from the stated rates and does not reverse the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The shares of 24% and 12% belong to this client.",
+      "inEvidence": "\"thresholds vary by study and by what counts as susceptibility\".",
+      "standing": "match",
+      "explanation": "The table defines its own measure as delivered phishing that succeeds, and it gives the values as data of one client. A player has no reason to read 12% as the level for every company.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"About five times as many\", as a calculation from the table.",
+      "inEvidence": "Moderate grade, with the word \"commonly\".",
+      "standing": "match",
+      "explanation": "The certainty belongs to the arithmetic on given values, and not to a research result. The question does not say that a trained workforce always keeps this share.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "unknown",
+    "basis": "\"Systematic review of residual risk\" names a review, but the claim and the boundary do not say which designs the reviewed studies used."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "More messages succeed \"because employees see ten times the messages\".",
+      "inEvidence": "The claim reports a level of risk after training, and no effect of a filter.",
+      "severity": "none",
+      "explanation": "The \"because\" explains the arithmetic of the table: the delivered share goes from 10% to 100%. It does not present an association from the review as a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One client has a share of 12% after the course.",
+      "inEvidence": "A common level across studies, above 10%.",
+      "severity": "none",
+      "explanation": "The setup gives 12% as the client's own value. The question does not derive the value of one client from the review.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Under the stated rates, about five times as many messages succeed.",
+      "inEvidence": "Susceptibility is \"commonly\" above 10%.",
+      "severity": "none",
+      "explanation": "The question asks for a result from stated rates and uses \"about\". It does not turn \"commonly\" into \"always\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No system failure is explained. The question compares two totals.",
+      "inEvidence": "No benchmark or corpus difference is in the claim.",
+      "severity": "none",
+      "explanation": "\"How many phishing messages succeed\" asks for a quantity, and not for the reason of one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One client, one course and one filter.",
+      "inEvidence": "A systematic review of awareness training, not a study of one product or of students.",
+      "severity": "none",
+      "explanation": "The question makes no statement about all filters or all courses. It stays with the table of the client.",
+      "suggestedFix": ""
+    }
+  ]
+}

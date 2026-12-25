@@ -1,0 +1,73 @@
+{
+  "bank": "api-design-questions",
+  "file": "api-developer.ts",
+  "seed": "1798223229295",
+  "promptVersion": "reviewer-brief-9",
+  "date": "2026-12-25T18:27:51.033Z",
+  "results": [
+    {
+      "bank": "api-design-questions",
+      "file": "api-developer.ts",
+      "position": 10,
+      "questionKey": "Gcs9Cw/5TmHe",
+      "tags": [
+        "Contracts, Limits & Evolution",
+        "Atomic Counters"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks about the stored count, which ends at 100 and so does not go over the limit.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The words \"Your API allows 100 requests per minute\" define the limit by requests, and the steps show two requests that pass at 99."
+        }
+      ],
+      "inferredObjective": "The player can trace an interleaving of a non-atomic read-check-write and see that both requests are allowed, so that the limiter lets more than 100 requests through.",
+      "inferredConcept": "A check and an update that are not one atomic operation cause a race condition: two actors decide on the same stale value.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "Your API allows 100 requests per minute.",
+        "Request A reads 99.",
+        "Request B reads 99."
+      ],
+      "assumedKnowledge": [
+        "A limiter allows a request when the count that it read is below the limit.",
+        "Redis runs each single command atomically, but a separate read and write from a client are not one atomic operation."
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": true,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 49,
+        "questionWords": 5,
+        "answerWords": 37,
+        "totalWords": 91,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "knowledge",
+          "explanation": "The intent has needsSoftwareKnowledge true, and the reviewer says that a reader with no software knowledge finds the answer.",
+          "recommendation": "Make the answer depend on the requiredKnowledge of the intent, or correct the intent."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

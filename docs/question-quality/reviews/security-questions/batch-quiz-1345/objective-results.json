@@ -1,0 +1,14 @@
+{
+  "bank": "security-questions",
+  "file": "penetration-tester.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 87,
+      "questionKey": "v9ILLQF8dpWX-2",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to combine the messages that pass the filter with the share of employees who still fall for them, and to see that training does not replace the filter. The reviewer adds the wider name \"defense in depth\", which is the same concept. The text tests it: the player must join the change from 10% to 100% delivered with the change from 24% to 12%. The type is a prediction, because the table gives the start state and the change, and a calculation decides the result. The table supplies each number, and the wrong answers each follow from one missed factor, so there is no accident and no giveaway.",
+      "flags": []
+    }
+  ]
+}

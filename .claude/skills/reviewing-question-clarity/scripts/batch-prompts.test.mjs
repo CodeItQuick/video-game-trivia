@@ -41,6 +41,15 @@ test('a blind prompt holds each question and no placeholder', () => {
     assert.doesNotMatch(text, /<THE QUESTION|<OUTPUT FILE/);
 });
 
+test('a prompt shows a table and a list with their line breaks', () => {
+    const folder = reviewFolder();
+    const setup = '| Plan | Cost |\n| --- | --- |\n| A | $5 |\n1. It starts.\n2. It stops.';
+    writeFileSync(join(folder, 'blind.json'), JSON.stringify({ questions: [{ position: 5, setup }] }));
+    assert.equal(run(folder, '--kinds', 'blind').status, 0);
+    const [, shown] = prompt(folder, 'blind-1.md').split('## Questions')[1].split('\n]\n```\n');
+    assert.equal(shown, '\nThe setup of position 5, with its line breaks:\n\n| Plan | Cost |\n| --- | --- |\n| A | $5 |\n1. It starts.\n2. It stops.\n');
+});
+
 test('a prompt shows a block with its line breaks, and names its question', () => {
     const folder = reviewFolder();
     const setup = 'The log says:\n```log\n02:00 start\n02:01 stop\n```';

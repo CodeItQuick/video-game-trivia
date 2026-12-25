@@ -50,6 +50,13 @@ test('a text counts its prose, and its code and tables apart', () => {
     assert.equal(structuredWords(text), 8);
 });
 
+test('a step of a list counts as prose, and its number does not', () => {
+    const text = 'This happened:\n1. A deploy starts.\n2. It fails 3. times.';
+
+    assert.equal(proseWords(text), 9);
+    assert.equal(structuredWords(text), 0);
+});
+
 test('a text with no block has no structured words', () => {
     assert.equal(structuredWords('Your `test` passes alone.'), 0);
     assert.equal(proseWords('Your `test` passes alone.'), 4);

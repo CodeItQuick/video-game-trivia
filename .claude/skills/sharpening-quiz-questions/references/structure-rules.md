@@ -19,6 +19,7 @@ of `docs/question-quality/precedence.md`.
 6. Both sides, the wanted outcome, or the symptoms
 7. Each sentence of a setup adds a fact
 8. Code, a log or a configuration goes in a block
+9. A comparison of values goes in a table, and an order of events goes in a list
 
 ## 1. The setup gives the circumstances before the question
 
@@ -136,3 +137,39 @@ of another language yourself, because no check parses it. If the error is the su
 - Valid: the setup above. The player reads the refused port in the log.
 - Invalid: `setup: 'The log has a line from one second after 02:00 that says that the connection to port 5432 was refused.'`
 - Invalid: a log of 30 lines, with 28 lines that no answer needs.
+
+## 9. A comparison of values goes in a table, and an order of events goes in a list
+
+Use a table when the player compares two things or more on two values or more. Use a list when the
+answer depends on the order of three events or more. Keep prose when one sentence says the same thing.
+Write a list of lines with `.join('\n')`, as in rule 8:
+
+```ts
+setup: [
+    'Your team compares two caches:',
+    '| Cache | Hit rate | After a restart |',
+    '| --- | --- | --- |',
+    '| In each server | 90% | Empty |',
+    '| Shared | 60% | Full |',
+    'Then this happens:',
+    '1. A deploy restarts each server.',
+    '2. The traffic doubles.',
+    '3. The database stops.',
+].join('\n'),
+```
+
+- Start and end each line of a table with `|`. The first line is the header, and the second line is `| --- | --- |`.
+- Give each row the same number of cells as the header. A cell is never empty, and it cannot hold a `|`.
+- The first cell names its row, because a screen reader reads it before each value of the row.
+- Use four columns or fewer, and short cells. A phone shows three columns, and the player scrolls to read the rest.
+- Put the unit in each cell or in the header: `90%`, and not `90`.
+- Number the steps `1.`, `2.`, `3.` with no gap. Write two steps or more, and one full sentence for each.
+- Do not say the result in the last step when the question asks for it.
+- Put a table and a list in the setup only.
+
+The domain build fails on a malformed table or list. The cells have their own word count, as a block has. The
+steps count as prose, without their numbers.
+
+- Valid: `security-questions/penetration-tester.ts#87` compares three times in a table. `api-design-questions/api-developer.ts#10` gives four steps of two requests.
+- Invalid: `setup: 'The first cache hits 90% and is empty after a restart, and the second hits 60% and is full.'` The player keeps four values in memory.
+- Invalid: a table with one row, or a list of facts that have no order.

@@ -62,6 +62,14 @@ test('a block is no sentence of the setup, and it ends the sentence before it', 
     ]);
 });
 
+test('a table is no sentence of the setup, and each step of a list is one', () => {
+    const table = '| Plan | Cost |\n| --- | --- |\n| A. One. Two. | $5 |';
+    assert.deepEqual(frictionReasons(question({ setup: `Your team compares two plans:\n${table}\nThe budget is $5.` }), BUDGETS), []);
+    assert.deepEqual(frictionReasons(question({ setup: '1. The deploy starts\n2. The check fails.\n3. The site stops' }), BUDGETS), [
+        { level: 'warning', text: 'setup is 3 sentences (recommended 2 for short form)' },
+    ]);
+});
+
 test('a setup past the target is a warning', () => {
     assert.deepEqual(frictionReasons(question({ setup: words(41) }), BUDGETS), [
         { level: 'warning', text: 'setup is 41w (target 25 to 40)' },
@@ -191,7 +199,7 @@ test('a recorded exception accepts a length past its limit', () => {
 test('the command counts the code of a setup apart', () => {
     const run = runOn(SCRIPT, `export default [{ setup: 'It fails.\\n\`\`\`\\nnpm run build\\n\`\`\`', question: 'Why?', ${ANSWERS} }];`, PARENT);
 
-    assert.match(run.stdout, /^ {2} 1 +short +2 +1 +11 {2}and 3 of code$/m);
+    assert.match(run.stdout, /^ {2} 1 +short +2 +1 +11 {2}and 3 of code or cells$/m);
 });
 
 test('the command exits 2 on an exception with no reason, and prints one line', () => {

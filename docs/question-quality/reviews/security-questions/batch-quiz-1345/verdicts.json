@@ -1,0 +1,18 @@
+{
+  "bank": "security-questions",
+  "file": "penetration-tester.ts",
+  "rubricVersion": "rubric-3",
+  "promptVersion": "reviewer-brief-9",
+  "verdicts": [
+    {
+      "position": 87,
+      "questionKey": "v9ILLQF8dpWX-2",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    }
+  ]
+}

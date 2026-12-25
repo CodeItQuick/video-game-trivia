@@ -7010,7 +7010,7 @@ exports.citations = {
             ]
         }
     ],
-    "What happens when simultaneous requests arrive at the limit?": [
+    "What happens to the limit?": [
         {
             "area": "api_design",
             "claimId": "api_design-142",
