@@ -186,8 +186,8 @@ onUnmounted(() => {
 
       <section v-else class="practice-question">
         <h2 ref="heading" tabindex="-1" class="mb-8 outline-none">
-          <span v-if="practice.question.setup" class="block mb-2 text-2xl font-semibold font-heading leading-snug">{{ practice.question.setup }}</span>
-          <span class="block" :class="practice.question.setup ? 'text-base leading-relaxed text-text-secondary' : 'text-2xl font-semibold font-heading leading-snug'">{{ practice.question.text }}</span>
+          <span v-if="practice.question.setup" class="question-setup">{{ practice.question.setup }}</span>
+          <span class="block text-2xl font-semibold font-heading leading-snug">{{ practice.question.text }}</span>
         </h2>
         <div role="group" aria-label="Answer options">
           <ButtonGroup
