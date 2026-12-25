@@ -183,7 +183,7 @@ An entry names its main defect only. So a warning on another real defect counts 
 ### Who can read the second file
 
 - The user, and a script. A blind reviewer gets the blind form of its questions, with no verdict.
-- Nobody who writes a question, a rule, a word list, a brief or a skill, and no agent that does so. Part 2 of `defect-examples.md` holds the same examples, so the same limit applies to it.
+- Nobody who writes a question, a rule, a word list, a brief or a skill, and no agent that does so. Part 2 of `defect-examples.md` and the folders `example-run/<version>/part-2` hold the same examples, so the same limit applies to them.
 
 The rules of [the held-out part](#no-rule-is-tuned-on-the-held-out-part) apply here too. **Limits:** the examples stay in the
 banks, so an author can meet one there with no label. The agent that made the group read both files.
@@ -201,4 +201,40 @@ A method decides the half, and not a choice:
 2. The other examples of each kind are sorted by the SHA-256 hash of `QUIZ-1341:<source without domain/src/>`.
 3. They fill the first file to half of the kind. The rest go to the second file.
 
+The same hash gives the order in each file, so that a batch for a reviewer does not show the kinds.
+
 The two files and their expected results are in a commit before the first run of a rule. The git history shows that order.
+
+### How to measure it
+
+`node domain/scripts/measure-rules.mjs --group effort` runs the rules on the group and compares the result with
+`effort-rule-baseline.json`. `--save` saves a new baseline. The domain tests run the same comparison. Add `--group effort` after a change to a rule, because the
+command with no group reads the 106 questions only.
+
+`measure-reviews.mjs` reads the blind reviews in `example-run/<version of the brief>/<part>/<run>`. `part-1` is the tuning half. These
+folders are not in `reviews/`, because `questions:review:blind` uses the newest review there with the same words, and a run on a copy then
+changes the status of the bank question.
+
+### What the present rules miss
+
+The first run of the rules was on 2026-12-25, after the commit with the expected results. No rule changed.
+
+| Kind | Examples | A rule names the known defect | No flag of any rule |
+|---|---|---|---|
+| `verbose` | 4 | 4 (QQ016) | 0 |
+| `disguised` | 4 | 0. QQ016 flags the length of all 4 | 0 |
+| `statistics` | 4 | 2 (QQ016), because the text is long. No rule names the numbers | 1 |
+| `unnatural` | 4 | 0. QQ016 flags the length of all 4 | 0 |
+| `ambiguous` | 2 | 0 | 1 |
+| `implausible` | 2 | 0 | 1 |
+
+So the rules name 6 of the 20 known defects, and all 6 come from the word count. QQ016 also flags the 4 good long examples, and the
+written reason accepts each one. The word count cannot tell a story from necessary evidence.
+
+Three flags on good questions stay open:
+
+- QQ007 flags the semicolon of the key in 2 good examples of the tuning half: `dev-questions/mid-level-developer.ts#23` and `#96`. The flag is on the punctuation, and not on a term.
+- QQ012 asks for a review of 1 long example, because its setup does not name the benchmark.
+
+No rule flags a term of the 4 `term` examples. In the second half, QQ010 flags one correct technical name in a defective example as an
+unknown acronym.
