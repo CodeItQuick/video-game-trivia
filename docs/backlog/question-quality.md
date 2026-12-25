@@ -4066,8 +4066,10 @@ takes about 4.5 s with `--changed` and about 5.3 s whole, as before. `panel-ambi
 
 **Value alone:** Players get a reviewed quiz and the next bank has a measured rollout decision.
 
+**Changed 2026-12-25:** the user chose to replace all 400 questions, in one go, and accepts the cost: about 26 million tokens, the loss of the 40 kept questions and of the player history of the old questions. So the ticket no longer preserves strong items. The catalogue first grows to 20 objectives with five situations each, and each tier has one question for each of the 100 situations. Each tier has its own pull request.
+
 **Acceptance Criteria:**
-- Locate the ten sampled questions by text and key, including the student forecast associated with QUIZ-1323. Record discrepancies. Preserve strong items and repair only confirmed problems. Use existing identity, history, evidence and remediation rules.
+- Replace each of the 400 questions at its own position. Each new question has an objective and a situation of the catalogue, and it passes its reviews. After three failed drafts, a position gets another claim or another angle. Locate the sampled questions by text and key, including the student forecast associated with QUIZ-1323, and record the ones that nobody can identify. Use existing identity, history, evidence and remediation rules.
 - Keep the concept of human direction distinct from an experimental ranking. Supply a decisive observation or move the result to an ungraded reveal. Replace the statistics exercise with a practical task unless statistics is the stated objective.
 - Run the old and new cases blind against the same criteria. Show every changed key, verdict, alternative, transfer example and evidence boundary. Require zero unresolved blockers and no increase in form-only leakage on the fixed set.
 - Exercise a ten-question sitting and review screen. Record cost, elapsed time and unresolved learner evidence. Recommend expand, revise or stop. Leave the other banks untouched. Run final integrated checks after merging the parallel branches.

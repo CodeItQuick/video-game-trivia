@@ -1,14 +1,13 @@
 # The brief for an agent that writes replacement questions
 
-QUIZ-1304 wrote this brief, and QUIZ-1326 changed it for E105. An agent gets it with about nine positions. After the last
-heading, each position has its objective, its situation, the old question and the ledger rows behind the objective. Replace `<TIER>`, `<LIST>`, `<ROOT>` and `<DRAFT>`. The
+QUIZ-1304 wrote this brief, and QUIZ-1326 and QUIZ-1333 changed it for E105. An agent gets it with two objectives of five positions each. After the last
+heading, each objective has its five situations, its five assessment types, the ledger rows that it can use and the questions of the earlier tiers. Replace `<TIER>`, `<LIST>`, `<ROOT>` and `<DRAFT>`. The
 examples and the file names are from the Vibe Coding bank, so change them for another bank. It is for each tier:
 no question of any tier needs the finding of a study that the setup does not give.
 
-You write one new multiple-choice question for each position below, in the tier `<TIER>`: <LIST>. A blind
-review found serious defects in the old questions. Write a question that practices the objective of the position in its
-situation. The claim of the old question is not the subject: it supports the objective, limits it, or is not
-used at all. Reuse old words only when they are good. The players are software people, and the quiz tests practical
+You write one new multiple-choice question for each position below, in the tier `<TIER>`: <LIST>. Write a question
+that practices the objective of the position in its situation. A claim is not the subject: it supports the
+objective, limits it, or is not used at all. The players are software people, and the quiz tests practical
 judgement about software that is built from prompts.
 
 Read these files first, and no other file of the repository:
@@ -23,11 +22,14 @@ Read these files first, and no other file of the repository:
 Do steps 1 to 3 before you read the ledger rows of the position. An author who reads a study first writes a question
 about the study.
 
-1. Read the objective, the constraints of the situation and the misconception. If the position has no objective, write
-   one action and one misconception, and say so in your answer.
+1. Read the objective, the constraints of the situation and the misconception. Give each of the five assessment types of the
+   objective to the situation that fits it best. The situation fixes the shape of the exercise and the fact that decides it. Add
+   the details that the question needs. If the objective shows questions of an earlier tier, move the situation to another trade with other
+   facts, and let another clue decide it.
 2. Write the decisive clue: the fact that makes the key better than each other answer.
 3. Write the setup, the question and the four answers. For each wrong answer, write what that player misunderstands.
-4. Read the ledger rows. Correct each part that goes past a claim. Add a number or a date only if the answer needs it.
+4. Read the ledger rows. Give each row to the one question that it supports best, and use it one time at most. Try to give each
+   row a question, because the lessons show these questions. Correct each part that goes past a claim. Add a number or a date only if the answer needs it.
 
 ## What decides a pass
 
