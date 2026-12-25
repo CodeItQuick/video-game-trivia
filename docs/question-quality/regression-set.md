@@ -152,3 +152,53 @@ the least certain labels, so look here first when a measurement surprises you.
 | `agent-specs/senior#100` | Tuning | reword, replace | reword | distractor-quality |
 | `ai-security/mid#52` | Tuning | reword, good | good | None |
 | `ai-governance/staff#83` | Tuning | good, reword | reword | guess-resistance |
+
+## The effort group
+
+32 more examples, for the defects that the 106 questions do not have: long, shallow and unnatural questions. QUIZ-1341 made
+the group on 2026-12-25 for the criteria 14.1 to 14.8 of [E106](e106-acceptance-criteria.md). It is a separate group, so it
+changes no number of the 106 questions. [defect-examples.md](defect-examples.md) shows each example with its expected result.
+
+**The user did not confirm the expected results yet.** Until then, each entry has `acceptedByUser: false`.
+
+| File in `fixtures/` | Questions | Use |
+|---|---|---|
+| `effort-tuning-questions.ts` | 16 | Tuning is allowed |
+| `effort-held-out-questions.ts` | 16 | Measurement only |
+
+| `kind` | Criterion | Examples | Expected result |
+|---|---|---|---|
+| `verbose` | 14.1 | 4 | `reword`, for `brevity` |
+| `disguised` | 14.2 | 4 | `reword`, for `comprehension` |
+| `statistics` | 14.3 | 4 | `reword`, for `brevity` or `practical-relevance` |
+| `unnatural` | 14.4 | 4 | `reword`, for `comprehension` |
+| `ambiguous` | 14.5 | 2 | `reword`, for `one-defensible-answer` |
+| `implausible` | 14.5 | 2 | `reword`, for `distractor-quality` |
+| `concise` | 14.6 | 4 | `good` |
+| `long` | 14.7 | 4 | `good`. `lengthReason` holds the written reason for the length |
+| `term` | 14.8 | 4 | `good`. `terms` holds the technical terms that no rule can flag |
+
+An entry names its main defect only. So a warning on another real defect counts as a warning with no known defect.
+
+### Who can read the second file
+
+- The user, and a script. A blind reviewer gets the blind form of its questions, with no verdict.
+- Nobody who writes a question, a rule, a word list, a brief or a skill, and no agent that does so. Part 2 of `defect-examples.md` holds the same examples, so the same limit applies to it.
+
+The rules of [the held-out part](#no-rule-is-tuned-on-the-held-out-part) apply here too. **Limits:** the examples stay in the
+banks, so an author can meet one there with no label. The agent that made the group read both files.
+
+### How the examples were chosen and split
+
+One agent looked for each kind with a search on the banks and picked by hand. It ran no rule. Real questions came first, and 31 of 32 are
+copies of a bank question. `source` names the file and the position on 2026-12-25. The other one has `invented: true`, because each
+bank question with the term "transitive dependency" asks for a study result. No example is in an older fixture file.
+
+A method decides the half, and not a choice:
+
+1. An example goes to the first file when E106 already names its phrase, because each author reads that page. `knownPhrase` holds the
+   phrase. There are four: the two phrases that the user named, "an error text names a file" and "a transitive dependency".
+2. The other examples of each kind are sorted by the SHA-256 hash of `QUIZ-1341:<source without domain/src/>`.
+3. They fill the first file to half of the kind. The rest go to the second file.
+
+The two files and their expected results are in a commit before the first run of a rule. The git history shows that order.
