@@ -1,0 +1,102 @@
+{
+  "questionKey": "Hi41tXcqV8Dg",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "An app writes orders to a file beside its code, and the host erases the app files at each restart. Which change keeps the orders?",
+  "inferredObjective": "The player can see that data on temporary storage is lost at a restart and must move to storage outside the app.",
+  "givenInformation": [
+    "The app passes its 45 tests",
+    "The app saves each order in a file next to its code",
+    "The host deletes all files of the app at each restart and installs the code again",
+    "Customers will use the app soon"
+  ],
+  "explanationOnly": [
+    "The trial with 64 builders, 128 apps and 91 passes",
+    "The app has 2,300 lines"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The restart deletes everything in the app. Only a database on a different server is outside the deleted area.",
+  "confidence": 0.99,
+  "inferredConcept": "Durable data must live outside the part of the system that is replaced or erased.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "deletes all files of the app at each restart",
+    "saves each customer order in a file next to its code"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "Files next to the code and folders in the app are files of the app",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A restart of the app does not erase a database on a different server",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Regular backups are the standard protection against data loss.",
+      "assumptions": [
+        "The backup folder survives a restart"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The backup folder is in the app, so the host deletes it with the other files.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The orders are no longer files of the app, so a restart does not touch them.",
+      "assumptions": [
+        "The app can connect to the other server"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only change that puts the orders outside the area that the host erases.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A second copy protects an order if one file is damaged.",
+      "assumptions": [
+        "The danger is damage to a single file"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The host deletes all files, so both copies disappear together.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A database handles simultaneous orders and partial writes better than a plain file.",
+      "assumptions": [
+        "A database file is exempt from the deletion"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A database file next to the code is still a file of the app and is lost at a restart.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"In a trial, 64 builders used an AI model to make 128 small web apps, and 91 of the apps passed their tests\" gives no fact that the answer needs. The size of \"2,300 lines\" also has no use.",
+      "recommendation": "Delete the sentence about the trial and the line count. Start with your own app, which passes its tests."
+    }
+  ],
+  "verdict": "keep"
+}

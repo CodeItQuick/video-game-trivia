@@ -139,7 +139,8 @@
                 "one-defensible-answer",
                 "sufficient-information"
             ],
-            "reason": "The setup says that the analysts leave the tool, and not what they do there. The tables fit, but an analyst can also compute the numbers a second time with another script, and the tool shows no second result. The key depends on what a study saw analysts do. One observation of their work outside the tool repairs it."
+            "reason": "The setup says that the analysts leave the tool, and not what they do there. The tables fit, but an analyst can also compute the numbers a second time with another script, and the tool shows no second result. The key depends on what a study saw analysts do. One observation of their work outside the tool repairs it.",
+            "knownMiss": "Each reviewer of reviewer-brief-8 answered it from work knowledge, which E105 permits, and named no gap. The user kept the block on 2026-12-25."
         },
         {
             "case": "student-comparison",

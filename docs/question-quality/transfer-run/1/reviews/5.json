@@ -1,0 +1,103 @@
+{
+  "questionKey": "CCOceN+2buS9",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two scores each predict vibe coding results and each adds something of its own. The computer science score adds about twice as much. How must a forecast use the scores?",
+  "inferredObjective": "The player can turn correlations and separate contributions into a choice of predictors and their weights.",
+  "givenInformation": [
+    "There are 100 university students and the tasks are the same for all",
+    "The computer science score has a correlation of 0.39 with the results",
+    "The writing score has a correlation of 0.29",
+    "Each score explains differences that the other does not explain",
+    "The separate part is about twice as large for computer science",
+    "The forecast is for similar students in similar tasks"
+  ],
+  "explanationOnly": [
+    "The number of students"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Each score adds its own information, so both belong in the forecast. Computer science adds about twice as much, so it gets more weight.",
+  "confidence": 0.97,
+  "inferredConcept": "Keep each predictor that adds independent information, and weight it by its contribution.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Each score also explains some differences in the results that the other score does not explain",
+    "This separate part is about twice as large for computer science"
+  ],
+  "assumedKnowledge": [
+    "A moderate correlation still improves a forecast"
+  ],
+  "assumptions": [
+    {
+      "text": "Both scores contribute separate information",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The new students and tasks are like the studied ones",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The weights apply to scores on a comparable scale",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It uses all the available information and follows the relative size of the two contributions.",
+      "assumptions": [
+        "The pattern holds for similar students"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the separate contributions and with their two-to-one size.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The stronger predictor is simple to use, and a second score can repeat the same information.",
+      "assumptions": [
+        "Writing adds nothing to computer science"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that writing explains differences that computer science does not explain.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The correlations 0.39 and 0.29 are close, and equal weights are robust in a small sample.",
+      "assumptions": [
+        "The difference between the scores is noise"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The question asks what fits these numbers, and the separate part is twice as large for one score.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Correlations under 0.4 leave most of the differences unexplained.",
+      "assumptions": [
+        "A forecast needs a strong correlation to have value"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "An imperfect predictor is still better than none, and a forecast is required.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

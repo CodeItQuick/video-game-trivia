@@ -1,0 +1,108 @@
+{
+  "questionKey": "N6Iyq4kcn5ON",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Analysts who read code well still leave a review tool to complete their checks of generated analysis scripts. Which added panel gives them what they probably look for elsewhere?",
+  "inferredObjective": "The player can find the evidence that a review tool lacks, from what it shows already and from how data analysts check an analysis.",
+  "givenInformation": [
+    "The tool shows the request, the script and the final numbers",
+    "The analysts are experienced and read such scripts easily",
+    "They often leave the tool to finish a check",
+    "Only one panel can be added"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The tool shows the start, the code and the end, but not the data between the steps. Analysts usually run a script in parts and look at the tables, to find lost rows, bad joins or wrong filters.",
+  "confidence": 0.93,
+  "inferredConcept": "To check a multi-step calculation, a reviewer needs the intermediate state and not only the procedure and the final result.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "The tool shows the request, the script and the final numbers",
+    "The analysts read such scripts easily",
+    "they often leave the tool to finish a check"
+  ],
+  "assumedKnowledge": [
+    "Data analysts check an analysis by inspection of the data after each filter, join or aggregation"
+  ],
+  "assumptions": [
+    {
+      "text": "Analysts commonly inspect intermediate data when they check an analysis",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The analysts do not need help to understand the code",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The scripts have several steps that produce tables",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "An independent second solution shows a difference in the final numbers, and analysts sometimes repeat an analysis to confirm it.",
+      "assumptions": [
+        "The analysts leave the tool to get a second solution from a model"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "A difference does not show which script is wrong, so the analyst must still look at the data. The text does not suggest that the analysts ask for other scripts.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "An explanation tells the reviewer what the model intended in each step, which makes a mismatch with the request visible.",
+      "assumptions": [
+        "The analysts have trouble to follow the script"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The analysts read such scripts easily, so the explanation repeats what they already get from the code.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The missing part of the tool is the data between the steps. An analyst who has only code and final numbers must run the script elsewhere to see it.",
+      "assumptions": [
+        "The checks that remain are about the data and not about the code"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It adds evidence that the tool does not show, and it agrees with the normal practice of analysts who can already read the code.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Unit tests are the standard evidence that code functions behave correctly, and the tool shows none.",
+      "assumptions": [
+        "The analysis scripts have functions with unit tests, and analysts depend on them"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "One-off analysis scripts rarely have unit tests, and errors often come from the real data, which such tests do not cover.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The information that the tool lacks, together with the usual checks of analysts who read code easily",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

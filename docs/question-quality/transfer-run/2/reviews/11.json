@@ -1,0 +1,109 @@
+{
+  "questionKey": "SYO7CZUF7vEh",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A colleague thinks that computer science achievement goes with better vibe coding only because it reflects general cognitive skill. Which groups of students must you compare to check that?",
+  "inferredObjective": "The player can choose a comparison that holds a suspected confounder constant and varies the factor in question.",
+  "givenInformation": [
+    "Higher computer science achievement went with better vibe coding results",
+    "Better writing skill also went with better vibe coding results",
+    "The colleague says that computer science achievement only stands for general cognitive skill"
+  ],
+  "explanationOnly": [
+    "The year of the study",
+    "The number of students"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "With equal cognitive skills, the claim predicts that computer science achievement makes no difference to the results. If the higher achievers still do better, the claim is wrong.",
+  "confidence": 0.96,
+  "inferredConcept": "To test if a factor matters apart from a confounder, hold the confounder constant and vary the factor.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "only shows that these students have better cognitive skills in general"
+  ],
+  "assumedKnowledge": [
+    "A confounder must be equal in the compared groups before a difference says something about the other factor"
+  ],
+  "assumptions": [
+    {
+      "text": "The comparison looks at the vibe coding results of the two groups",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The claim is that computer science achievement has no part of its own",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The colleague claims that cognitive skills influence vibe coding, and the test must show that influence",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The words \"The computer science part only shows\" make the claim one about computer science achievement, which has no effect of its own."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "If cognitive skill is the real cause, students with equal achievement and better cognitive skills must get better results. This comparison checks that prediction.",
+      "assumptions": [
+        "An effect of cognitive skill is enough to prove the claim"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "An effect of cognitive skill does not exclude a separate effect of computer science achievement. The word \"only\" in the claim stays untested.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The suspected real cause is equal, so each remaining difference in results goes with computer science achievement.",
+      "assumptions": [
+        "The vibe coding results of the groups are compared"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The claim predicts no difference here, and the opposite view predicts one. The comparison can thus prove the colleague wrong.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Writing skill is the other factor of the study, so its role must be separated from the results.",
+      "assumptions": [
+        "The claim is about writing skill"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The claim is about the computer science part. Groups with equal results also remove the outcome that the test must compare.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Equal writing skill removes one known influence, so an effect of cognitive skill becomes clearer.",
+      "assumptions": [
+        "The role of computer science achievement does not need a check"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The comparison does not control or vary computer science achievement, which is the subject of the claim.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"A 2026 study measured 100 university students\" gives a year and a sample size that no answer uses.",
+      "recommendation": "Shorten the start to say that a study measured university students, and move the year and the number to the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

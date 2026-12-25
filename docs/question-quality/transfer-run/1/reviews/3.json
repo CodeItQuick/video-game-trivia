@@ -1,0 +1,112 @@
+{
+  "questionKey": "CazDfiTiGhIm-2",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Memory grows during two days of constant load. A colleague blames only a cache that fills. Which observation makes that explanation doubtful?",
+  "inferredObjective": "The player can tell the growth curve of a cache that fills, which flattens, from the steady growth of a memory leak.",
+  "givenInformation": [
+    "The service passes its functional tests",
+    "The traffic is constant for two days",
+    "The memory use grows",
+    "The service keeps replies in a cache in memory",
+    "The colleague says that only the cache causes the growth"
+  ],
+  "explanationOnly": [
+    "An AI model generated the service"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A cache that fills adds less and less memory and then stops. Growth at the same rate on day two shows no such plateau. The other observations occur with a cache and with a leak.",
+  "confidence": 0.95,
+  "inferredConcept": "To separate two causes, look for an observation that one cause predicts and the other does not.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "constant traffic for two days",
+    "only the cache that fills"
+  ],
+  "assumedKnowledge": [
+    "A cache with a limit, or with repeated requests, stops its growth under steady load",
+    "A memory leak grows at a steady rate under steady load"
+  ],
+  "assumptions": [
+    {
+      "text": "The cache has a size limit or an expiry time, or the requests repeat, and it is full well before the end of day two",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The size limit of the cache, and the time in which this traffic fills it"
+    },
+    {
+      "text": "The traffic is equal on both days",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The cache has no limit and each request is new, so the cache alone grows at a constant rate and no observation speaks against it",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "A statement that the cache has a fixed limit that the traffic reaches on day one"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The drop shows that the process held the memory, which is typical of a leak.",
+      "assumptions": [
+        "A cache survives a restart"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The cache is in the memory of the service, so a restart empties it too.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The functional tests also use the cache, so extra memory looks like another cause.",
+      "assumptions": [
+        "The functional tests already filled the cache"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Two days of traffic store more replies than a short test run, so the cache explains the higher level.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A cache that fills must slow down and level off. This growth does not.",
+      "assumptions": [
+        "The cache has a limit that the traffic reaches before the end of day two"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only observation that can disagree with a cache that fills, and the word \"fills\" suggests a limit.",
+      "resolvedBy": "A stated limit for the cache"
+    },
+    {
+      "answer": "D",
+      "argument": "Constant load needs constant memory, so growth shows a leak.",
+      "assumptions": [
+        "A cache does not grow under constant traffic"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A cache also grows under constant traffic until it is full, so the observation fits the colleague.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says only that the service \"keeps replies in a cache in its memory\". It gives no limit and no fill time. A cache with no limit that receives new requests grows at the same rate on both days, so answer C does not speak against it. The player must guess the limit from the word \"fills\".",
+      "recommendation": "Add one fact to the setup: the cache has a fixed maximum size, and this traffic fills it within the first day."
+    }
+  ],
+  "verdict": "reword"
+}

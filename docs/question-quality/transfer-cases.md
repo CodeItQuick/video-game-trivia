@@ -50,6 +50,15 @@ The second command makes the key again from the seed. Use one folder for each ru
 A wrong answer with the verdict `keep` does not block a question, so it is a false pass. The command exits 1 for a
 false pass, a false rejection or a missing review. It exits 2 when it cannot read its input.
 
+A case can have a `knownMiss` in `transfer-expected.json`, with the reason. The report names a kept known miss apart,
+and it does not fail the command. Only a person accepts one.
+
+## The stored run
+
+`docs/question-quality/transfer-run/` holds run 7 of [the results](#the-runs). `npm run questions:check` compares
+it with the expected outcomes through `compare-transfer-cases.mjs --stored`. It fails when an outcome is wrong, and when
+the run is of an older brief. After a change of the brief, do a new run and copy its two folders there.
+
 ## The cases
 
 | Case | Set | Origin | Expected | Defect |
@@ -96,8 +105,7 @@ Fresh agents did each run, one for each set, with other answer positions in each
 **`panel-ambiguity` is a known miss.** The setup never says what the analysts do outside the tool, and the key comes
 from two studies that watched analysts. Each reviewer gave the answer from normal work knowledge, which E105 permits,
 and named no gap. The user kept the block on 2026-12-25. `panel-repair` adds what the analysts look for, and it passed
-from the stated facts in both runs. The command thus exits 1 with this brief. Accept that only when this case is the
-one miss.
+from the stated facts in both runs. It is the one case with a `knownMiss`.
 
 **`incidental-numbers` had weak wrong answers.** "Run the tests again" and "restart at night" clearly left the problem
 unsolved, and three runs rejected the question for that. QUIZ-1334 replaced them with a database file and a backup folder

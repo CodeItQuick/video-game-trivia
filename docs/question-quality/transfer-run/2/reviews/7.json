@@ -1,0 +1,130 @@
+{
+  "questionKey": "VuT5BTbhoiQy",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "One person walks once through a purchase in a ten-minute demo of a generated ticket shop. Which of four faults will probably not become visible in that walk?",
+  "inferredObjective": "The player can tell a fault that one pass through the main flow shows from a fault that needs volume or time to appear.",
+  "givenInformation": [
+    "A coding agent built a complete ticket shop from the requirements",
+    "The demo lasts ten minutes and comes before the launch",
+    "One person searches for events on a date, selects a seat, pays and reads the confirmation page"
+  ],
+  "explanationOnly": [
+    "That a coding agent built the shop"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Connections that stay open cause trouble only when many orders use up the pool, and the demo makes about one order. The other three faults occur each time, in data that the person sees during the purchase.",
+  "confidence": 0.99,
+  "inferredConcept": "A short walk through the main path by one user does not show faults that build up with load or time.",
+  "solutionMethod": "giveaway",
+  "decisiveClues": [
+    "ten-minute demo",
+    "one person"
+  ],
+  "assumedKnowledge": [
+    "A database accepts a limited number of open connections, so a connection leak shows only after many requests"
+  ],
+  "assumptions": [
+    {
+      "text": "The demo makes only a few orders",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The person sees the seat, the date and the fee on the pages and knows what they must be",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A person who looks only for a completed purchase can overlook that the confirmation names another seat.",
+      "assumptions": [
+        "The person does not compare the seat on the confirmation with the selected seat"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The person selects a seat and reads the confirmation page, so a seat that is wrong each time is in view.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A wrong fee can look normal, because the person does not calculate the correct fee during the demo.",
+      "assumptions": [
+        "The person does not know the correct fee"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The fee is wrong on each order and is part of the payment, so the demo puts it on the screen. The leak gives no sign at all after one order.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The search can return events of a different day, and a person in a hurry can miss the day.",
+      "assumptions": [
+        "The person does not read the date in the results or on the confirmation"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The person searches on a date and reads the confirmation, so a date that is wrong each time is in view.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "One order leaves about one connection open. The pool has room for it, so each page works.",
+      "assumptions": [
+        "The connection limit is higher than the number of orders in the demo"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The fault needs many orders, and one person in ten minutes does not make them.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "least likely",
+      "decidedBy": "Whether the steps of the demo make the effect of the fault visible",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "D",
+  "giveaways": [
+    {
+      "kind": "leaked-key",
+      "explanation": "Answer D says of itself that it \"stays hidden in a short demo\", which is the property that the question asks for.",
+      "resolvedBy": "Delete the text after \"open\" in answer D, so that the player must conclude that the fault stays hidden."
+    }
+  ],
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The words \"causes trouble only after many orders and so stays hidden in a short demo\" answer the question directly. The player finds the match and does not reason about the fault.",
+      "recommendation": "End answer D after the fault itself: the order function leaves its database connection open."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Answer D is several times longer than the others and is the only one with \"usually\" and a reason. The other three are short and all say \"always wrong\". The form alone points to D.",
+      "recommendation": "Give the four answers about the same length and detail, and state only the fault in each one."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "A seat or a date that is \"always wrong\" is plainly visible to a person who selects the seat, searches on the date and reads the confirmation. Only the fee can tempt a person with some knowledge.",
+      "recommendation": "Replace at least one of answers A and C with a fault that the demo shows, but that a player must trace through the steps to see."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,103 @@
+{
+  "questionKey": "mgpsw6Eghx6G-2",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Each round needs an instruction and a score, and you can do only one of them. From the trial results, who must do which job so that the page ends closest to the picture?",
+  "inferredObjective": "The player can use trial evidence to give the scarce human time to the job where the human makes a difference, and hand over the job where the AI does equally well.",
+  "givenInformation": [
+    "There are ten rounds, each with one instruction and one score",
+    "The person has time for one job in each round",
+    "The score only decides if the new page replaces the old one",
+    "Pages got closer to the picture with the instructions of the person",
+    "Pages moved away from the picture with the instructions of the AI",
+    "The person and the AI gave almost the same scores",
+    "Both have the picture"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The instructions of the person improve the page and those of the AI make it worse, while the scores are almost equal. The person gains most from the instruction job and loses almost nothing when the AI scores.",
+  "confidence": 0.98,
+  "inferredConcept": "Delegate the task where the delegate performs as well as you, and keep the task where your own work changes the outcome.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "The pages got closer to the picture with your instructions, and moved away from it with instructions from the AI",
+    "The AI and you gave each page almost the same score",
+    "You have time for one job in each round"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The trial used the same work, so its results apply to the ten rounds",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The AI can do its job in each round without time from the person",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The person is the final judge of quality. A human score rejects each bad page, so the AI can produce the many attempts.",
+      "assumptions": [
+        "Some AI instructions improve the page, and human scores select better than AI scores"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "AI instructions moved the pages away from the picture, and the human scores added almost nothing over the AI scores. A rejection keeps the old page but does not improve it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "An exchange gives fresh ideas and keeps the person in contact with both jobs.",
+      "assumptions": [
+        "A mix of instruction writers gives better pages than the person alone"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Half of the rounds then use AI instructions, which made the pages worse in the trial.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The first instruction sets the direction, and the AI then only has to continue it. That saves human time.",
+      "assumptions": [
+        "The AI keeps the direction of the first instruction"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Nine of the ten instructions come from the writer that moved pages away from the picture. The person has time for an instruction in each round.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Each round gets the instruction type that worked, and the scores stay almost the same as human scores.",
+      "assumptions": [
+        "The trial results continue in the ten rounds"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only division that uses instructions from the person in each round, and the equal scores show that the AI can score.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "closest",
+      "decidedBy": "How near the final page is to the shared picture",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}
