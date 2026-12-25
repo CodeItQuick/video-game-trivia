@@ -15,7 +15,7 @@ import path from 'node:path';
 import process from 'node:process';
 import { parseArgs } from 'node:util';
 import { changedQuestions } from './bank-history.mjs';
-import { added, changesBetween, dimensionsOf, measureOf } from './question-report/measure.mjs';
+import { added, changesBetween, dimensionsOf, measureOf, readingOf } from './question-report/measure.mjs';
 import { bankFolders, readBanks } from './read-bank.mjs';
 import { REPOSITORY, jsonOf } from './run-script.mjs';
 import { table } from './table.mjs';
@@ -55,7 +55,15 @@ const BANK_COLUMNS = {
 
 const counted = (title, counts, whole) => table([[title, 'count', 'share'], ...Object.entries(counts).toSorted(([one], [two]) => one.localeCompare(two)).map(([name, count]) => [name, count, percent(count, whole)])]);
 
-function textOf({ total, dimensions, banks, changes, strongest }) {
+/**
+The reading effort now, and in the baseline when the report compares whole banks.
+*/
+function readingText(reading, before) {
+    const old = new Map(before.map(one => [one.name, one.value]));
+    return table([['Reading effort', 'target', 'now', 'baseline'], ...reading.map(one => [one.name, one.target, one.value ?? '-', old.get(one.name) ?? '-'])]);
+}
+
+function textOf({ total, dimensions, banks, reading, readingBefore, changes, strongest }) {
     const { questions, words, guesses } = total;
     return [
         table([
@@ -76,6 +84,7 @@ function textOf({ total, dimensions, banks, changes, strongest }) {
         Object.keys(total.rules).length > 0 ? counted('Defects by rule', total.rules, questions) : 'Defects by rule: none',
         counted('Types', total.types, questions),
         table([['Guess', 'choices', 'accuracy (chance 25%)'], ...Object.entries(guesses).map(([name, one]) => [name, one.choices, percent(one.correct, one.choices)])]),
+        readingText(reading, readingBefore),
         table([['Words of a question', 'mean'], ...Object.entries(words).map(([name, count]) => [name, mean(count, questions)])]),
         table([Object.keys(BANK_COLUMNS), ...Object.entries(banks).map(([name, one]) => Object.values(BANK_COLUMNS).map(cellOf => cellOf(one, name, strongest)))]),
         changesText(changes),
@@ -89,8 +98,8 @@ function changesText(changes) {
 }
 
 /**
-The changes of whole banks, and of their sum. A bank with no baseline is all new. With `isEvery`, a bank
-of the baseline that does not exist now is a change too.
+The changes of whole banks and of their sum, and the baseline of that sum. A bank with no baseline is
+all new. With `isEvery`, a bank of the baseline that does not exist now is a change too.
 */
 function changesOf(banks, isEvery) {
     if (!existsSync(BASELINE)) {throw new Error(`${BASELINE} does not exist. Write it with --save`);}
@@ -98,7 +107,7 @@ function changesOf(banks, isEvery) {
     const names = [...new Set([...Object.keys(banks), ...(isEvery ? Object.keys(baseline) : [])])];
     const before = added(names.map(name => baseline[name] ?? {}));
     const all = [['all of these banks', changesBetween(before, added(Object.values(banks)))], ...names.map(name => [name, changesBetween(baseline[name] ?? {}, banks[name] ?? {})])];
-    return Object.fromEntries(all.filter(([, changes]) => changes.length > 0));
+    return { before, changes: Object.fromEntries(all.filter(([, changes]) => changes.length > 0)) };
 }
 
 async function main() {
@@ -128,7 +137,12 @@ async function main() {
     const whole = Object.fromEntries(Object.entries(banks).filter(([name]) => values.since === undefined && isWhole(name)));
     const strongest = Object.fromEntries(guesses.banks.map(one => [one.name, one.strongest]));
     const isEvery = targets.length === 0 && values.since === undefined;
-    const result = { total: added([empty, ...Object.values(banks)]), dimensions: dimensionsOf(reviews.questions), banks, strongest, changes: Object.keys(whole).length > 0 ? changesOf(whole, isEvery) : undefined };
+    const compared = Object.keys(whole).length > 0 ? changesOf(whole, isEvery) : undefined;
+    const total = added([empty, ...Object.values(banks)]);
+    // A part of a bank has no baseline, so the column is empty when one target is a file.
+    const isAllWhole = Object.keys(whole).length === Object.keys(banks).length;
+    const readingBefore = compared && isAllWhole ? readingOf(compared.before) : [];
+    const result = { total, dimensions: dimensionsOf(reviews.questions), banks, strongest, reading: readingOf(total), readingBefore, changes: compared?.changes };
     console.log(values.json ? JSON.stringify(result, undefined, 2) : textOf(result));
 }
 

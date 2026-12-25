@@ -108,8 +108,13 @@ rubric. With no `--changed`, the command only lists the new and changed question
 It gives the review status of the questions, the mean score of each dimension, the defects by rule, the
 assessment types, the guesses, the words, the evidence, and one line for each bank. It changes no bank file.
 
-[bank-baseline.json](bank-baseline.json) holds the counts of each bank on 2026-12-24, before any question
-of E103 changed. The report lists each count that is different now. It compares whole banks only, so a file or
+The table "Reading effort" compares the words with the targets of E106, and with the baseline when each target is a whole
+bank. It counts the prose, and it counts code, logs and tables apart. The reading grade reads the setup and the question with
+no technical term, because a developer knows those terms. No value of the table fails a command. A long question needs a written
+reason in `word-budgets.json`.
+
+[bank-baseline.json](bank-baseline.json) holds the counts of each bank on 2026-12-25, after E105 replaced the Vibe Coding
+questions and before E106 changes any question. The report lists each count that is different now. It compares whole banks only, so a file or
 `--changed` gives no comparison. With no target, it also names a bank that does not exist now. `node domain/scripts/question-report.mjs --save` writes a new baseline.
 Save one only when a round of changes ends, because the old numbers are then only in git.
 

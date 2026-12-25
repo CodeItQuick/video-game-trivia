@@ -20,6 +20,7 @@
       "QQ010 Warning": 15,
       "QQ012 Review": 2,
       "QQ013 Warning": 1,
+      "QQ016 Warning": 1,
       "QQ017 Review": 4,
       "QQ020 Review": 4,
       "QQ022 Review": 25,
@@ -29,7 +30,19 @@
       "setup": 6541,
       "question": 3273,
       "answers": 3680,
-      "explanation": 14804
+      "explanation": 14804,
+      "codeAndTables": 0
+    },
+    "long": {
+      "setup": 0,
+      "total": 1,
+      "answer": 0,
+      "withReason": 0
+    },
+    "plain": {
+      "letters": 47345,
+      "words": 8980,
+      "sentences": 895
     },
     "guesses": {
       "longest": {
@@ -106,6 +119,7 @@
       "QQ007 Warning": 3,
       "QQ009 Warning": 30,
       "QQ012 Review": 5,
+      "QQ016 Warning": 1,
       "QQ017 Review": 2,
       "QQ022 Review": 19,
       "QQ033 Review": 43
@@ -114,7 +128,19 @@
       "setup": 6255,
       "question": 3026,
       "answers": 4140,
-      "explanation": 13371
+      "explanation": 13371,
+      "codeAndTables": 0
+    },
+    "long": {
+      "setup": 0,
+      "total": 1,
+      "answer": 0,
+      "withReason": 0
+    },
+    "plain": {
+      "letters": 42535,
+      "words": 8523,
+      "sentences": 906
     },
     "guesses": {
       "longest": {
@@ -201,7 +227,19 @@
       "setup": 5648,
       "question": 1830,
       "answers": 3880,
-      "explanation": 16952
+      "explanation": 16952,
+      "codeAndTables": 0
+    },
+    "long": {
+      "setup": 0,
+      "total": 0,
+      "answer": 0,
+      "withReason": 0
+    },
+    "plain": {
+      "letters": 34063,
+      "words": 6798,
+      "sentences": 800
     },
     "guesses": {
       "longest": {
@@ -279,6 +317,7 @@
       "QQ010 Warning": 1,
       "QQ012 Review": 5,
       "QQ015 Warning": 3,
+      "QQ016 Warning": 1,
       "QQ017 Review": 5,
       "QQ020 Review": 4,
       "QQ022 Review": 29,
@@ -289,7 +328,19 @@
       "setup": 5541,
       "question": 3006,
       "answers": 3532,
-      "explanation": 15918
+      "explanation": 15918,
+      "codeAndTables": 0
+    },
+    "long": {
+      "setup": 0,
+      "total": 1,
+      "answer": 0,
+      "withReason": 0
+    },
+    "plain": {
+      "letters": 39573,
+      "words": 7784,
+      "sentences": 917
     },
     "guesses": {
       "longest": {
@@ -375,7 +426,19 @@
       "setup": 6046,
       "question": 3372,
       "answers": 6932,
-      "explanation": 17041
+      "explanation": 17041,
+      "codeAndTables": 0
+    },
+    "long": {
+      "setup": 0,
+      "total": 0,
+      "answer": 0,
+      "withReason": 0
+    },
+    "plain": {
+      "letters": 46019,
+      "words": 8643,
+      "sentences": 856
     },
     "guesses": {
       "longest": {
@@ -453,6 +516,7 @@
       "QQ009 Warning": 27,
       "QQ010 Warning": 16,
       "QQ012 Review": 15,
+      "QQ016 Warning": 7,
       "QQ022 Review": 30,
       "QQ033 Review": 78
     },
@@ -460,7 +524,19 @@
       "setup": 7677,
       "question": 3225,
       "answers": 4065,
-      "explanation": 17180
+      "explanation": 17180,
+      "codeAndTables": 0
+    },
+    "long": {
+      "setup": 3,
+      "total": 4,
+      "answer": 0,
+      "withReason": 0
+    },
+    "plain": {
+      "letters": 52549,
+      "words": 10180,
+      "sentences": 1092
     },
     "guesses": {
       "longest": {
@@ -547,7 +623,19 @@
       "setup": 6403,
       "question": 2946,
       "answers": 3867,
-      "explanation": 14846
+      "explanation": 14846,
+      "codeAndTables": 0
+    },
+    "long": {
+      "setup": 0,
+      "total": 0,
+      "answer": 0,
+      "withReason": 0
+    },
+    "plain": {
+      "letters": 44125,
+      "words": 8211,
+      "sentences": 813
     },
     "guesses": {
       "longest": {
@@ -625,6 +713,7 @@
       "QQ010 Warning": 3,
       "QQ012 Review": 6,
       "QQ013 Warning": 2,
+      "QQ016 Warning": 1,
       "QQ020 Review": 4,
       "QQ022 Review": 99,
       "QQ023 Review": 1,
@@ -635,7 +724,19 @@
       "setup": 5792,
       "question": 3298,
       "answers": 3508,
-      "explanation": 13061
+      "explanation": 13061,
+      "codeAndTables": 0
+    },
+    "long": {
+      "setup": 0,
+      "total": 1,
+      "answer": 0,
+      "withReason": 0
+    },
+    "plain": {
+      "letters": 39784,
+      "words": 7905,
+      "sentences": 879
     },
     "guesses": {
       "longest": {
@@ -722,7 +823,19 @@
       "setup": 5078,
       "question": 1854,
       "answers": 4469,
-      "explanation": 19896
+      "explanation": 19896,
+      "codeAndTables": 0
+    },
+    "long": {
+      "setup": 0,
+      "total": 0,
+      "answer": 0,
+      "withReason": 0
+    },
+    "plain": {
+      "letters": 33038,
+      "words": 6426,
+      "sentences": 800
     },
     "guesses": {
       "longest": {
@@ -801,7 +914,7 @@
       "QQ009 Warning": 31,
       "QQ010 Warning": 29,
       "QQ012 Review": 1,
-      "QQ016 Warning": 9,
+      "QQ016 Warning": 11,
       "QQ017 Review": 6,
       "QQ022 Review": 22,
       "QQ026 Review": 6,
@@ -811,7 +924,19 @@
       "setup": 6551,
       "question": 3309,
       "answers": 4426,
-      "explanation": 16597
+      "explanation": 16597,
+      "codeAndTables": 0
+    },
+    "long": {
+      "setup": 0,
+      "total": 2,
+      "answer": 0,
+      "withReason": 0
+    },
+    "plain": {
+      "letters": 43585,
+      "words": 8555,
+      "sentences": 885
     },
     "guesses": {
       "longest": {
@@ -898,7 +1023,19 @@
       "setup": 5514,
       "question": 3317,
       "answers": 9014,
-      "explanation": 12915
+      "explanation": 12915,
+      "codeAndTables": 0
+    },
+    "long": {
+      "setup": 0,
+      "total": 0,
+      "answer": 0,
+      "withReason": 0
+    },
+    "plain": {
+      "letters": 42156,
+      "words": 8056,
+      "sentences": 834
     },
     "guesses": {
       "longest": {
@@ -972,6 +1109,7 @@
       "QQ006 Warning": 7,
       "QQ009 Warning": 27,
       "QQ010 Warning": 4,
+      "QQ016 Warning": 1,
       "QQ020 Review": 3,
       "QQ022 Review": 19,
       "QQ023 Review": 25,
@@ -982,7 +1120,19 @@
       "setup": 6191,
       "question": 3174,
       "answers": 3134,
-      "explanation": 12658
+      "explanation": 12658,
+      "codeAndTables": 0
+    },
+    "long": {
+      "setup": 0,
+      "total": 1,
+      "answer": 0,
+      "withReason": 0
+    },
+    "plain": {
+      "letters": 45443,
+      "words": 8723,
+      "sentences": 928
     },
     "guesses": {
       "longest": {
@@ -1062,6 +1212,7 @@
       "QQ012 Review": 1,
       "QQ013 Warning": 2,
       "QQ015 Warning": 88,
+      "QQ016 Warning": 1,
       "QQ017 Review": 8,
       "QQ020 Review": 48,
       "QQ022 Review": 55,
@@ -1072,7 +1223,19 @@
       "setup": 6564,
       "question": 2907,
       "answers": 3628,
-      "explanation": 23531
+      "explanation": 23531,
+      "codeAndTables": 0
+    },
+    "long": {
+      "setup": 0,
+      "total": 1,
+      "answer": 0,
+      "withReason": 0
+    },
+    "plain": {
+      "letters": 41827,
+      "words": 8216,
+      "sentences": 820
     },
     "guesses": {
       "longest": {
@@ -1155,7 +1318,19 @@
       "setup": 8163,
       "question": 4456,
       "answers": 18588,
-      "explanation": 33188
+      "explanation": 33188,
+      "codeAndTables": 0
+    },
+    "long": {
+      "setup": 0,
+      "total": 0,
+      "answer": 0,
+      "withReason": 0
+    },
+    "plain": {
+      "letters": 56341,
+      "words": 10685,
+      "sentences": 1104
     },
     "guesses": {
       "longest": {
@@ -1240,7 +1415,19 @@
       "setup": 4890,
       "question": 2078,
       "answers": 4749,
-      "explanation": 21486
+      "explanation": 21486,
+      "codeAndTables": 0
+    },
+    "long": {
+      "setup": 0,
+      "total": 0,
+      "answer": 0,
+      "withReason": 0
+    },
+    "plain": {
+      "letters": 32405,
+      "words": 6448,
+      "sentences": 800
     },
     "guesses": {
       "longest": {
@@ -1320,7 +1507,7 @@
       "QQ010 Warning": 30,
       "QQ012 Review": 3,
       "QQ013 Warning": 3,
-      "QQ016 Warning": 38,
+      "QQ016 Warning": 41,
       "QQ017 Review": 3,
       "QQ020 Review": 1,
       "QQ022 Review": 28,
@@ -1332,7 +1519,19 @@
       "setup": 6324,
       "question": 3542,
       "answers": 4592,
-      "explanation": 16301
+      "explanation": 16301,
+      "codeAndTables": 0
+    },
+    "long": {
+      "setup": 0,
+      "total": 3,
+      "answer": 0,
+      "withReason": 0
+    },
+    "plain": {
+      "letters": 46929,
+      "words": 9101,
+      "sentences": 846
     },
     "guesses": {
       "longest": {
@@ -1412,6 +1611,7 @@
       "QQ010 Warning": 7,
       "QQ012 Review": 20,
       "QQ015 Warning": 23,
+      "QQ016 Warning": 1,
       "QQ020 Review": 1,
       "QQ022 Review": 160,
       "QQ024 Review": 116,
@@ -1421,7 +1621,19 @@
       "setup": 6054,
       "question": 3673,
       "answers": 9106,
-      "explanation": 16056
+      "explanation": 16056,
+      "codeAndTables": 0
+    },
+    "long": {
+      "setup": 0,
+      "total": 1,
+      "answer": 0,
+      "withReason": 0
+    },
+    "plain": {
+      "letters": 42235,
+      "words": 8717,
+      "sentences": 814
     },
     "guesses": {
       "longest": {
@@ -1499,6 +1711,7 @@
       "QQ009 Warning": 25,
       "QQ010 Warning": 47,
       "QQ012 Review": 16,
+      "QQ016 Warning": 3,
       "QQ022 Review": 38,
       "QQ033 Review": 32
     },
@@ -1506,7 +1719,19 @@
       "setup": 5555,
       "question": 3124,
       "answers": 4522,
-      "explanation": 14294
+      "explanation": 14294,
+      "codeAndTables": 0
+    },
+    "long": {
+      "setup": 0,
+      "total": 3,
+      "answer": 0,
+      "withReason": 0
+    },
+    "plain": {
+      "letters": 39933,
+      "words": 8016,
+      "sentences": 819
     },
     "guesses": {
       "longest": {
@@ -1592,7 +1817,19 @@
       "setup": 5907,
       "question": 3212,
       "answers": 11118,
-      "explanation": 13078
+      "explanation": 13078,
+      "codeAndTables": 0
+    },
+    "long": {
+      "setup": 0,
+      "total": 0,
+      "answer": 0,
+      "withReason": 0
+    },
+    "plain": {
+      "letters": 40102,
+      "words": 8436,
+      "sentences": 863
     },
     "guesses": {
       "longest": {
@@ -1676,7 +1913,19 @@
       "setup": 4078,
       "question": 2792,
       "answers": 13038,
-      "explanation": 18005
+      "explanation": 18005,
+      "codeAndTables": 0
+    },
+    "long": {
+      "setup": 0,
+      "total": 0,
+      "answer": 0,
+      "withReason": 0
+    },
+    "plain": {
+      "letters": 31364,
+      "words": 6211,
+      "sentences": 722
     },
     "guesses": {
       "longest": {
@@ -1763,7 +2012,19 @@
       "setup": 6849,
       "question": 3199,
       "answers": 3471,
-      "explanation": 14475
+      "explanation": 14475,
+      "codeAndTables": 0
+    },
+    "long": {
+      "setup": 0,
+      "total": 0,
+      "answer": 0,
+      "withReason": 0
+    },
+    "plain": {
+      "letters": 48249,
+      "words": 9315,
+      "sentences": 1113
     },
     "guesses": {
       "longest": {
@@ -1851,7 +2112,19 @@
       "setup": 5844,
       "question": 3314,
       "answers": 4188,
-      "explanation": 13494
+      "explanation": 13494,
+      "codeAndTables": 0
+    },
+    "long": {
+      "setup": 0,
+      "total": 0,
+      "answer": 0,
+      "withReason": 0
+    },
+    "plain": {
+      "letters": 42797,
+      "words": 8500,
+      "sentences": 803
     },
     "guesses": {
       "longest": {
@@ -1932,6 +2205,7 @@
       "QQ012 Review": 1,
       "QQ013 Warning": 1,
       "QQ015 Warning": 33,
+      "QQ016 Warning": 4,
       "QQ017 Review": 8,
       "QQ020 Review": 63,
       "QQ022 Review": 14,
@@ -1942,7 +2216,19 @@
       "setup": 6258,
       "question": 2558,
       "answers": 4520,
-      "explanation": 24160
+      "explanation": 24160,
+      "codeAndTables": 0
+    },
+    "long": {
+      "setup": 2,
+      "total": 2,
+      "answer": 0,
+      "withReason": 0
+    },
+    "plain": {
+      "letters": 44034,
+      "words": 8225,
+      "sentences": 897
     },
     "guesses": {
       "longest": {
@@ -2025,7 +2311,19 @@
       "setup": 6127,
       "question": 2149,
       "answers": 3658,
-      "explanation": 19552
+      "explanation": 19552,
+      "codeAndTables": 0
+    },
+    "long": {
+      "setup": 0,
+      "total": 0,
+      "answer": 0,
+      "withReason": 0
+    },
+    "plain": {
+      "letters": 37303,
+      "words": 7626,
+      "sentences": 915
     },
     "guesses": {
       "longest": {
@@ -2112,7 +2410,19 @@
       "setup": 5805,
       "question": 3179,
       "answers": 3170,
-      "explanation": 11979
+      "explanation": 11979,
+      "codeAndTables": 0
+    },
+    "long": {
+      "setup": 0,
+      "total": 0,
+      "answer": 0,
+      "withReason": 0
+    },
+    "plain": {
+      "letters": 44151,
+      "words": 8365,
+      "sentences": 919
     },
     "guesses": {
       "longest": {
@@ -2198,7 +2508,19 @@
       "setup": 5330,
       "question": 1917,
       "answers": 4052,
-      "explanation": 22589
+      "explanation": 22589,
+      "codeAndTables": 0
+    },
+    "long": {
+      "setup": 0,
+      "total": 0,
+      "answer": 0,
+      "withReason": 0
+    },
+    "plain": {
+      "letters": 34453,
+      "words": 6578,
+      "sentences": 807
     },
     "guesses": {
       "longest": {
@@ -2285,7 +2607,19 @@
       "setup": 6152,
       "question": 3266,
       "answers": 3506,
-      "explanation": 12357
+      "explanation": 12357,
+      "codeAndTables": 0
+    },
+    "long": {
+      "setup": 0,
+      "total": 0,
+      "answer": 0,
+      "withReason": 0
+    },
+    "plain": {
+      "letters": 44616,
+      "words": 8558,
+      "sentences": 880
     },
     "guesses": {
       "longest": {
@@ -2344,91 +2678,96 @@
   },
   "vibe-coding-questions": {
     "questions": 400,
-    "withoutIntent": 395,
-    "withEvidence": 400,
-    "withBlindReview": 6,
+    "withoutIntent": 0,
+    "withEvidence": 157,
+    "withBlindReview": 400,
     "statuses": {
-      "pending": 400
+      "approved": 400
     },
     "types": {
-      "evidence-interpretation": 1,
-      "practical-application": 3,
-      "prediction": 1,
-      "unclassified": 395
+      "conceptual-understanding": 77,
+      "diagnosis": 101,
+      "evidence-interpretation": 37,
+      "practical-application": 127,
+      "prediction": 39,
+      "research-calibration": 19
     },
     "rules": {
-      "QQ004 Review": 1,
-      "QQ004 Warning": 1,
-      "QQ005 Warning": 13,
-      "QQ006 Warning": 2,
-      "QQ007 Warning": 10,
-      "QQ009 Warning": 22,
-      "QQ010 Warning": 22,
-      "QQ012 Review": 13,
-      "QQ017 Review": 15,
-      "QQ020 Review": 2,
-      "QQ022 Review": 1,
-      "QQ023 Review": 8,
-      "QQ033 Review": 20
+      "QQ004 Review": 2,
+      "QQ016 Warning": 633,
+      "QQ020 Review": 1,
+      "QQ033 Review": 11
     },
     "words": {
-      "setup": 6570,
-      "question": 3100,
-      "answers": 3849,
-      "explanation": 15970
+      "setup": 27165,
+      "question": 5269,
+      "answers": 17178,
+      "explanation": 54715,
+      "codeAndTables": 0
+    },
+    "long": {
+      "setup": 245,
+      "total": 364,
+      "answer": 24,
+      "withReason": 0
+    },
+    "plain": {
+      "letters": 121770,
+      "words": 28806,
+      "sentences": 2625
     },
     "guesses": {
       "longest": {
-        "choices": 392,
-        "correct": 165
+        "choices": 393,
+        "correct": 68
       },
       "shortest": {
-        "choices": 392,
-        "correct": 59
+        "choices": 393,
+        "correct": 105
       },
       "most qualified": {
-        "choices": 60,
-        "correct": 21
-      },
-      "least absolute": {
-        "choices": 91,
-        "correct": 37
-      },
-      "most complete grammar": {
-        "choices": 60,
-        "correct": 5
-      },
-      "most technical terms": {
-        "choices": 310,
-        "correct": 100
-      },
-      "most punctuation": {
-        "choices": 25,
-        "correct": 13
-      },
-      "unique exception": {
-        "choices": 1,
-        "correct": 0
-      },
-      "most specific": {
-        "choices": 37,
+        "choices": 61,
         "correct": 11
       },
+      "least absolute": {
+        "choices": 153,
+        "correct": 33
+      },
+      "most complete grammar": {
+        "choices": 242,
+        "correct": 63
+      },
+      "most technical terms": {
+        "choices": 371,
+        "correct": 99
+      },
+      "most punctuation": {
+        "choices": 85,
+        "correct": 15
+      },
+      "unique exception": {
+        "choices": 3,
+        "correct": 1
+      },
+      "most specific": {
+        "choices": 162,
+        "correct": 27
+      },
       "most moderate number": {
-        "choices": 56,
-        "correct": 21
+        "choices": 25,
+        "correct": 8
       },
       "most similar": {
-        "choices": 174,
-        "correct": 35
+        "choices": 383,
+        "correct": 106
       },
       "most different": {
-        "choices": 174,
-        "correct": 48
+        "choices": 383,
+        "correct": 80
       },
       "random": {
         "choices": 400,
-        "correct": 104
+        "correct": 108
       }
     }
   }
