@@ -1,10 +1,10 @@
-// The word budgets of the three question formats, read from word-budgets.json.
+// The reading budgets of a question, read from word-budgets.json.
 // QUIZ-1203. question-friction.mjs and short-form-stats.mjs both read the budgets
 // through this module, so that neither script holds a word budget of its own.
 //
-// A reason has a level. A `warning` is a value past a recommended budget, and it
-// does not fail a command. A `flag` is a value past a maximum. A flag fails the
-// command unless word-budgets.json records an exception for the question.
+// A reason has a level. A `flag` fails a command, and a `warning` does not. A length is
+// always a warning. One with `pastLimit` needs a written reason, and an exception in
+// word-budgets.json is that reason. QUIZ-1338.
 
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -15,12 +15,14 @@ const CONFIG = fileURLToPath(new URL('./word-budgets.json', import.meta.url));
 
 export const DISPLAYED = ['a', 'b', 'c', 'e'];
 
-const FORMAT_NAMES = { short: 'short form', standard: 'standard', scenario: 'scenario' };
-const REVIEW = 'review it, or record an exception in word-budgets.json';
+const REVIEW = 'cut what changes no reasoning and keep each necessary fact, or write the reason in word-budgets.json';
+
+// A block between two lines of ```, or lines that start with `|`.
+export const STRUCTURED = /```[^]*?```|(?:^[ \t]*\|.*(?:\n|$))+/gm;
 
 const isFilled = text => typeof text === 'string' && text.trim() !== '';
 
-/** Reads the budgets. An exception with an empty field is an error, because it excuses a flag and does not say why. */
+/** Reads the budgets. An exception with an empty field is an error, because it excuses a length and does not say why. */
 export function loadBudgets(path = CONFIG) {
     const budgets = JSON.parse(readFileSync(path, 'utf8'));
     for (const { file, question, reason } of budgets.exceptions) {
@@ -54,6 +56,16 @@ export function wordCount(text) {
     return text.split(/\s+/).filter(Boolean).length;
 }
 
+/** The words of the sentences. Code, logs and tables are left out, so a block is never a reason to use prose. */
+export const proseWords = (text = '') => wordCount(text.replace(STRUCTURED, ' '));
+
+/** The words of the code, the logs and the tables. A bracket, a pipe and the name of the language are no words. */
+export function structuredWords(text = '') {
+    const blocks = text.match(STRUCTURED) ?? [];
+    const contents = blocks.map(block => block.replace(/^```.*$/gm, '').replaceAll('|', ' '));
+    return contents.join(' ').split(/\s+/).filter(word => /[\p{L}\p{N}]/u.test(word)).length;
+}
+
 function displayedAnswers(question) {
     return DISPLAYED.filter(letter => question.options[letter] !== undefined);
 }
@@ -83,55 +95,44 @@ export function formatReasons(question, budgets) {
     return [{ level: 'flag', text: `unknown format '${question.format}' (use one of ${known})` }];
 }
 
-/** One value against a recommended budget and a maximum. */
-function overBudget(label, value, budget, format) {
-    const name = FORMAT_NAMES[format];
-    if (value > budget.max) {
-        return [{ level: 'flag', budget: true, text: `${label} is ${value}w (maximum ${budget.max} for ${name}): ${REVIEW}` }];
+/** One length against its target and its limit. A text is never too short. */
+function overBudget(label, value, budget) {
+    if (value > budget.limit) {
+        return [{ level: 'warning', pastLimit: true, text: `${label} is ${value}w (limit ${budget.limit}): ${REVIEW}` }];
     }
-    if (value > budget.recommended) {
-        return [{ level: 'warning', budget: true, text: `${label} is ${value}w (recommended ${budget.recommended} for ${name})` }];
+    if (value > budget.targetMax) {
+        return [{ level: 'warning', text: `${label} is ${value}w (target ${budget.targetMin} to ${budget.targetMax})` }];
     }
     return [];
 }
 
 export function setupReasons(question, budgets) {
-    const format = formatOf(question, budgets);
-    return overBudget('setup', wordCount(question.setup ?? ''), budgets.formats[format].setupWords, format);
+    return overBudget('setup', proseWords(question.setup), budgets.setupWords);
 }
 
-/** The setup, the question and the four displayed answers. Nothing else is counted. */
+/** The prose of the setup, the question and the four displayed answers. Nothing else is counted. */
 export function totalWords(question) {
-    const answers = displayedAnswers(question).reduce((sum, letter) => sum + wordCount(question.options[letter]), 0);
-    return wordCount(question.setup ?? '') + wordCount(question.question) + answers;
+    const answers = displayedAnswers(question).reduce((sum, letter) => sum + proseWords(question.options[letter]), 0);
+    return proseWords(question.setup) + proseWords(question.question) + answers;
 }
 
 export function totalReasons(question, budgets) {
-    const format = formatOf(question, budgets);
-    return overBudget('setup, question and answers together', totalWords(question), budgets.formats[format].totalWords, format);
+    return overBudget('setup, question and answers together', totalWords(question), budgets.totalWords);
 }
 
 export function answerReasons(question, budgets) {
-    const format = formatOf(question, budgets);
-    const budget = budgets.formats[format].answerWords;
-    const name = FORMAT_NAMES[format];
-    const counted = displayedAnswers(question).map(letter => ({ letter, words: wordCount(question.options[letter]) }));
+    const { targetMin, targetMax, limit } = budgets.formats[formatOf(question, budgets)].answerWords;
+    const counted = displayedAnswers(question).map(letter => ({ letter, words: proseWords(question.options[letter]) }));
+    const listOf = answers => answers.map(answer => `${answer.letter} (${answer.words}w)`).join(', ');
 
     const reasons = [];
-    const tooLong = counted.filter(answer => answer.words > budget.max);
-    if (tooLong.length) {
-        const list = tooLong.map(answer => `${answer.letter} (${answer.words}w)`).join(', ');
-        reasons.push({ level: 'flag', budget: true, text: `over ${budget.max} words for ${name}: ${list}: ${REVIEW}` });
+    const pastLimit = counted.filter(answer => answer.words > limit);
+    if (pastLimit.length) {
+        reasons.push({ level: 'warning', pastLimit: true, text: `answer over the limit of ${limit} words: ${listOf(pastLimit)}: ${REVIEW}` });
     }
-    const outside = counted.filter(answer =>
-        answer.words <= budget.max && (answer.words > budget.recommendedMax || answer.words < budget.recommendedMin));
-    if (outside.length) {
-        const list = outside.map(answer => `${answer.letter} (${answer.words}w)`).join(', ');
-        reasons.push({
-            level: 'warning',
-            budget: true,
-            text: `outside the recommended ${budget.recommendedMin} to ${budget.recommendedMax} words for ${name}: ${list}`,
-        });
+    const pastTarget = counted.filter(answer => answer.words > targetMax && answer.words <= limit);
+    if (pastTarget.length) {
+        reasons.push({ level: 'warning', text: `answer over the target of ${targetMin} to ${targetMax} words: ${listOf(pastTarget)}` });
     }
     return reasons;
 }
@@ -145,16 +146,16 @@ export function exceptionFor(file, question, budgets) {
 }
 
 /**
-Splits the reasons of one question into flags, warnings and excepted flags.
+Splits the reasons of one question into flags, warnings and excepted lengths.
 
-An exception covers a flag past a maximum, and no other flag. A question with two
+An exception covers a length past its limit, and nothing else. A question with two
 answers that mean the same thing is still flagged.
 */
 export function sortReasons(reasons, exception) {
-    const isExcepted = reason => reason.level === 'flag' && reason.budget === true && exception !== undefined;
+    const isExcepted = reason => reason.pastLimit === true && exception !== undefined;
     return {
-        flags: reasons.filter(reason => reason.level === 'flag' && !isExcepted(reason)),
-        warnings: reasons.filter(reason => reason.level === 'warning'),
+        flags: reasons.filter(reason => reason.level === 'flag'),
+        warnings: reasons.filter(reason => reason.level === 'warning' && !isExcepted(reason)),
         excepted: reasons.filter(isExcepted),
     };
 }

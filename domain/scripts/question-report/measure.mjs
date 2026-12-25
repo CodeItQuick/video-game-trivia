@@ -2,11 +2,33 @@
 //
 // Each value of a measure is a count, so the measure of all banks is the sum of the banks, and a
 // comparison with the baseline needs no rounding.
-const DISPLAYED = ['a', 'b', 'c', 'e'];
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import {
+    answerReasons, DISPLAYED, exceptionFor, loadBudgets, proseWords, setupReasons, structuredWords, totalReasons,
+} from '../../../.claude/skills/sharpening-quiz-questions/scripts/word-budgets.mjs';
+import { gradeOf, plainCounts } from '../question-rules/rules/readability.mjs';
 
-const words = (text = '') => text.split(/\s+/).filter(Boolean).length;
+const budgets = loadBudgets();
+const { settings } = JSON.parse(readFileSync(path.join(import.meta.dirname, '../question-rules/rules/readability.json'), 'utf8'));
+
 const countBy = (all, nameOf) => Object.fromEntries([...Map.groupBy(all, one => nameOf(one))].map(([name, own]) => [name, own.length]).toSorted(([one], [two]) => one.localeCompare(two)));
 const sum = (all, valueOf) => all.reduce((total, one) => total + valueOf(one), 0);
+
+const isPast = (reasons, question) => reasons(question, budgets).some(one => one.pastLimit);
+const isLong = question => [setupReasons, totalReasons, answerReasons].some(reasons => isPast(reasons, question));
+
+/**
+The questions past a limit of word-budgets.json, and how many of them have a written reason.
+*/
+function longOf(questions) {
+    return {
+        setup: questions.filter(one => isPast(setupReasons, one)).length,
+        total: questions.filter(one => isPast(totalReasons, one)).length,
+        answer: questions.filter(one => isPast(answerReasons, one)).length,
+        withReason: questions.filter(one => isLong(one) && exceptionFor(one.file, one, budgets) !== undefined).length,
+    };
+}
 
 /**
 The measure of one bank. `issues`, `rows` and `guesses` are the parts of the three checks that belong
@@ -22,11 +44,14 @@ export function measureOf({ questions, issues, rows, guesses }) {
         types: countBy(questions, one => one.intent?.assessmentType ?? 'unclassified'),
         rules: countBy(issues, one => `${one.rule} ${one.severity}`),
         words: {
-            setup: sum(questions, one => words(one.setup)),
-            question: sum(questions, one => words(one.question)),
-            answers: sum(questions, one => sum(DISPLAYED, slot => words(one.options[slot]))),
-            explanation: sum(questions, one => words(one.explanation)),
+            setup: sum(questions, one => proseWords(one.setup)),
+            question: sum(questions, one => proseWords(one.question)),
+            answers: sum(questions, one => sum(DISPLAYED, slot => proseWords(one.options[slot]))),
+            explanation: sum(questions, one => proseWords(one.explanation)),
+            codeAndTables: sum(questions, one => sum([one.setup, one.question, ...DISPLAYED.map(slot => one.options[slot])], text => structuredWords(text))),
         },
+        long: longOf(questions),
+        plain: added([{ letters: 0, words: 0, sentences: 0 }, ...questions.map(one => plainCounts(one, settings))]),
         guesses: Object.fromEntries(guesses.map(({ strategy, choices, correct }) => [strategy, { choices, correct }])),
     };
 }
@@ -65,4 +90,29 @@ is left out, because the score gives it 0 points there.
 export function dimensionsOf(rows) {
     const all = rows.flatMap(one => one.dimensions ?? []).filter(one => !one.isUnmeasured);
     return [...Map.groupBy(all, one => one.name)].map(([name, own]) => ({ name, questions: own.length, points: sum(own, one => one.points) / own.length, of: own[0].of }));
+}
+
+const range = ({ targetMin, targetMax }) => `${targetMin} to ${targetMax}`;
+const mean = (part, whole) => whole ? Number((part / whole).toFixed(1)) : undefined;
+
+/**
+The reading effort of a measure: each value of E106 with its target. A measure with no such counts, such
+as an old baseline, gives no value.
+*/
+export function readingOf({ questions = 0, words, long, plain }) {
+    if (!questions || !long || !plain) {return [];}
+    const { setupWords, totalWords, quizWords, readingGrade, formats } = budgets;
+    const total = words.setup + words.question + words.answers;
+    return [
+        { name: 'mean words of a question', target: range(totalWords), value: mean(total, questions) },
+        { name: 'mean words of a setup', target: range(setupWords), value: mean(words.setup, questions) },
+        { name: 'mean words of an answer', target: range(formats.standard.answerWords), value: mean(words.answers, DISPLAYED.length * questions) },
+        { name: `words of a quiz of ${quizWords.questions} questions`, target: range(quizWords), value: Math.round(quizWords.questions * total / questions) },
+        { name: 'reading grade, with no technical terms', target: range(readingGrade), value: plain.sentences ? mean(gradeOf(plain), 1) : undefined },
+        { name: `questions with a setup over ${setupWords.limit} words`, target: 'a reason', value: long.setup },
+        { name: `questions over ${totalWords.limit} words`, target: 'a reason', value: long.total },
+        { name: `questions with an answer over ${formats.standard.answerWords.limit} words`, target: 'a reason', value: long.answer },
+        { name: 'long questions with a written reason', target: '', value: long.withReason },
+        { name: 'words of code, logs and tables', target: '', value: words.codeAndTables },
+    ];
 }

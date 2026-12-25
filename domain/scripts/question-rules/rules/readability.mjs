@@ -4,7 +4,7 @@
 // do not count as words, clauses or acronyms.
 import { countsOf, sentencesOf } from '../../../../.claude/skills/sharpening-quiz-questions/scripts/stem-stats.mjs';
 import {
-    answerReasons, exceptionFor, formatOf, loadBudgets, setupReasons, totalReasons, wordCount,
+    answerReasons, exceptionFor, formatOf, loadBudgets, setupReasons, STRUCTURED, totalReasons, wordCount,
 } from '../../../../.claude/skills/sharpening-quiz-questions/scripts/word-budgets.mjs';
 import { DISPLAYED } from '../../read-bank.mjs';
 
@@ -19,7 +19,7 @@ const base = {
 };
 
 const NOT_PROSE = [
-    /```[^]*?```/g,
+    STRUCTURED,
     /`[^`]*`/g,
     /\$\$[^$]*\$\$/g,
     /\\\([^]*?\\\)/g,
@@ -138,15 +138,17 @@ function clausesOf(sentence) {
 // The brackets of a call such as `all()` or `O(n)` and of a gloss such as `(SLO)` add no thought.
 const parenthesesOf = sentence => (sentence.match(/(?<!\w)\((?!\)|[A-Z][A-Z0-9-]*s?\))/g) ?? []).length;
 
+function isTechnicalTerm(word, { terms, codeWords }) {
+    const plain = /\w[\w-]*/.exec(word)?.[0] ?? '';
+    return (/^[A-Z][A-Z0-9]+s?$/.test(plain) && !codeWords.has(plain)) || terms.has(plain.toLowerCase()) || terms.has(plain.toLowerCase().replace(/s$/, ''));
+}
+
 /**
 The part of a sentence that has the most technical terms, over `span` words.
 */
 function densestSpan(sentence, { terms, codeWords, span }) {
     const words = sentence.split(/\s+/);
-    const isTerm = words.map(word => {
-        const plain = /\w[\w-]*/.exec(word)?.[0] ?? '';
-        return (/^[A-Z][A-Z0-9]+s?$/.test(plain) && !codeWords.has(plain)) || terms.has(plain.toLowerCase()) || terms.has(plain.toLowerCase().replace(/s$/, ''));
-    });
+    const isTerm = words.map(word => isTechnicalTerm(word, { terms, codeWords }));
     const counts = words.map((_, start) => isTerm.slice(start, start + span).filter(Boolean).length);
     const count = Math.max(...counts);
     const start = counts.indexOf(count);
@@ -186,10 +188,27 @@ function sumAndLongest(lengths) {
 /**
 The automated readability index. It needs letters, words and sentences only, and no count of syllables.
 */
-function readingGrade(sentences) {
+export const gradeOf = ({ letters, words, sentences }) => 4.71 * letters / words + 0.5 * words / sentences - 21.43;
+
+function countsForGrade(sentences) {
     const text = sentences.join(' ');
-    const words = wordCount(text);
-    return 4.71 * (text.match(/[\p{L}\p{N}]/gu) ?? []).length / words + 0.5 * words / sentences.length - 21.43;
+    return { letters: (text.match(/[\p{L}\p{N}]/gu) ?? []).length, words: wordCount(text), sentences: sentences.length };
+}
+
+/**
+The counts of the setup and the question for a reading grade, with no technical term, acronym or
+code. An established term is not hard for a developer, so it must not raise the grade. QUIZ-1338.
+Counts add up over questions, and grades do not.
+*/
+export function plainCounts(question, settings) {
+    // Here a word of SQL is a term too, so `codeWords` excludes nothing.
+    const technical = { terms: new Set([...settings.technicalTerms, ...settings.codeWords.map(word => word.toLowerCase())]), codeWords: new Set() };
+    const sentences = fieldsOf(question)
+        .filter(({ field }) => field === 'setup' || field === 'question')
+        .flatMap(({ text }) => sentencesOf(text))
+        .map(sentence => sentence.split(/\s+/).filter(word => /[\p{L}\p{N}]/u.test(word) && !isTechnicalTerm(word, technical)).join(' '))
+        .filter(Boolean);
+    return countsForGrade(sentences);
 }
 
 function readingReport(questions, settings) {
@@ -200,14 +219,14 @@ function readingReport(questions, settings) {
         const { sum, longest } = sumAndLongest(lengths);
         const long = lengths.filter(one => one > settings.reportedLongSentence).length;
         // A grade needs whole sentences, and most answers are a phrase.
-        const grade = part === 'answer' ? '' : `, reading grade ${readingGrade(sentences).toFixed(1)} (information only)`;
+        const grade = part === 'answer' ? '' : `, reading grade ${gradeOf(countsForGrade(sentences)).toFixed(1)} (information only)`;
         return [part, `${(sum / lengths.length).toFixed(1)} words in a sentence on average, longest ${longest}, ${long} of ${sentences.length} over ${settings.reportedLongSentence}${grade}`];
     }));
 }
 
 // --- QQ016 ---
 
-const isPastMaximum = reason => reason.level === 'flag' && reason.budget === true;
+const isPastLimit = reason => reason.pastLimit === true;
 
 function inProse(question) {
     const options = Object.fromEntries(DISPLAYED.map(slot => [slot, proseOf(question.options[slot])]));
@@ -215,15 +234,15 @@ function inProse(question) {
 }
 
 /**
-Only a value past a maximum is an issue. `question-friction.mjs` and `short-form-stats.mjs`
-print a value past a recommended budget, and the report gives its count.
+Only a value past a limit is an issue. `question-friction.mjs` and `short-form-stats.mjs`
+print a value past a target, and the report gives its count.
 */
 function budgetReasons(question) {
     const prose = inProse(question);
     const format = formatOf(question, budgets);
     const { max } = budgets.formats[format].questionWords;
     const words = wordCount(prose.question);
-    const ofQuestion = words > max ? [{ level: 'flag', budget: true, text: `question is ${words}w (maximum ${max} for the format '${format}')` }] : [];
+    const ofQuestion = words > max ? [{ pastLimit: true, text: `question is ${words}w (limit ${max} for the format '${format}')` }] : [];
     return [
         ...setupReasons(prose, budgets).map(reason => ({ field: 'setup', ...reason })),
         ...ofQuestion.map(reason => ({ field: 'question', ...reason })),
@@ -234,15 +253,15 @@ function budgetReasons(question) {
 
 function pastBudget(question) {
     const isExcepted = exceptionFor(question.file, question, budgets) !== undefined;
-    const past = budgetReasons(question).filter(reason => isPastMaximum(reason));
+    const past = budgetReasons(question).filter(reason => isPastLimit(reason));
     return isExcepted ? [] : past.map(({ field, text }) => ({ field, message: text }));
 }
 
 function budgetReport(questions) {
     const within = questions.filter(one => pastBudget(one).length === 0);
     return {
-        'questions past a maximum': questions.length - within.length,
-        'questions past a recommended budget only': within.filter(one => budgetReasons(one).some(reason => !isPastMaximum(reason))).length,
+        'questions past a limit': questions.length - within.length,
+        'questions past a target only': within.filter(one => budgetReasons(one).some(reason => !isPastLimit(reason))).length,
     };
 }
 
@@ -295,9 +314,9 @@ export const rules = [{
     report: readingReport,
 }, {
     id: 'QQ016',
-    title: 'The question is past a maximum of its format',
+    title: 'The question is past a length limit, and no written reason accepts it',
     passes: { ...base, format: 'standard' },
-    fails: { ...base, format: 'short', c: 'The new value of the order, after a short delay' },
+    fails: { ...base, c: 'The new value of the order, after the job that clears the cache ran one more time' },
     checkQuestion: pastBudget,
     report: budgetReport,
 }, {

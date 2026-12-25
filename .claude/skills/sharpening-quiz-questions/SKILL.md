@@ -133,7 +133,7 @@ Pass `--all` to see deviations in `a`, `b` and `e` too. They are context.
 
 Answer-length parity pushes every gloss, qualifier and hedge out of `c` and into the stem. Left unmeasured, the stem absorbs all of it and becomes a 40-word single sentence the candidate has to hold open in one breath. That fails a candidate for reading load, not for judgement, which is the same defect as testing vocabulary by accident.
 
-Four rules, drawn from the ASD-STE100 style this repo uses elsewhere. `stem-stats.mjs` fails only a sentence over 25 words. Rules 3 and 4, and its counts of commas and clauses, are advice: a short sentence that a colleague says aloud can break them and be clear.
+Four rules, drawn from the ASD-STE100 style this repo uses elsewhere. `stem-stats.mjs` gives advice and fails nothing. Rules 2, 3 and 4, and its counts of commas and clauses, are advice: a short sentence that a colleague says aloud can break them and be clear.
 
 1. **Split the setup from the question.** Scenario sentences first, the interrogative last and alone. Never fold the question into the same sentence as the facts it depends on.
    - Valid: `setup: 'You rename a private helper method. A test breaks.'` then `question: 'What does the break tell you?'`
@@ -181,27 +181,39 @@ the type or the objective of an old question to reach it.
 
 No gate measures these rules. `It improves, imperfectly` passes each script and
 fails rule 2 of the language rules. When one of these rules and a word count
-conflict, the rule wins: use a wider format from Three Formats.
+conflict, the rule wins: keep the words, and write the reason as Three Formats says.
 
 ## Three Formats
 
 A question has one of three formats. Pick the format that the objective needs
 before you write. The gates then measure the question against that format.
 
-| Format | Use it when | Setup words | Words in each answer | Total words |
-|---|---|---|---|---|
-| Short form | The answer is one action or one magnitude | 22, at most 35 | 1 to 5, at most 8 | 50, at most 75 |
-| Standard | An answer needs a clause to mean one thing | 35, at most 60 | 3 to 10, at most 15 | 80, at most 120 |
-| Scenario | The answer depends on several facts of a workplace case | 60, at most 100 | 3 to 15, at most 25 | 120, at most 180 |
+| Format | Use it when | Target for each answer |
+|---|---|---|
+| Short form | The answer is one action or one magnitude | 1 to 5 words |
+| Standard | An answer needs a clause to mean one thing | 5 to 10 words |
+| Scenario | The answer depends on several facts of a workplace case | 5 to 10 words |
 
-The first number is the recommended value. A question past it gets a warning,
-and the command exits 0. The second number is the maximum. A question past it
-gets a flag, and the command exits 1. For a flag, shorten the question, give it a
-wider format, or record an exception with its reason in the `exceptions` list of
-`scripts/word-budgets.json`. That file holds every number of this table, and
-`question-friction.mjs` and `short-form-stats.mjs` read it. The total counts the
-setup, the question and the four answers. It leaves out the explanation, the
-citations and the intent.
+The length of the whole question is the same for each format (E106):
+
+| Part | Target | Limit |
+|---|---|---|
+| Setup | 25 to 40 words | 60 |
+| Each answer | See above | 15 |
+| Setup, question and answers together | 60 to 85 words | 100 |
+
+A length is always a warning, and no command exits 1 for it. A question past a target
+needs a second look. A question past a limit needs one of two things: cut what changes no
+reasoning, or write the reason in the `exceptions` list of `scripts/word-budgets.json`.
+An exception with no reason stops the command. A text below a target is fine. If you cut a
+necessary fact, the warning goes away and the question is broken, so the review of the old
+words no longer counts (QQ035).
+
+`word-budgets.json` holds every number of these tables. The total leaves out the
+explanation, the citations and the intent. Code, a log or a table has its own count and adds
+nothing to these, so a block is never too long because of prose limits. Put it between two
+lines of three backticks, or start each line of a table with `|`. The screens do not show a
+block yet (QUIZ-1344), so do not use one in a bank before that.
 
 State the format in the question: `format: 'standard'` or `format: 'scenario'`.
 A question with no `format` is measured as short form when each answer has three
@@ -224,8 +236,8 @@ e: 'The tests that protect the payment page'
 ```
 
 `examples/formats.ts` holds this example, a scenario example and the three
-short-form shots, in a form that the gates read. Each one passes the gates of its
-format. Short form: `short-form-stats.mjs` and `question-friction.mjs`. Standard
+short-form shots, in a form that the gates read. No gate flags them. The scenario example
+is past the limit of 100 words, and QUIZ-1339 shortens the examples. The gates of each format: Short form: `short-form-stats.mjs` and `question-friction.mjs`. Standard
 and scenario: those two, and `answer-length-stats.mjs`, `option-parallelism.mjs`
 and `stem-stats.mjs`.
 
@@ -354,17 +366,15 @@ anything.
 
 | Field | Budget of the short form |
 |---|---|
-| `setup` | 2 sentences recommended. 22 words recommended, at most 35 |
+| `setup` | 2 sentences recommended. The words of Three Formats |
 | `question` | one sentence, 10 words recommended |
-| each answer | 1 to 5 words recommended, at most 8. A band spread of 1 is recommended (`short-form-stats.mjs`) |
-| `setup`, `question` and answers together | 50 words recommended, at most 75 |
+| each answer | 1 to 5 words recommended. A band spread of 1 is recommended (`short-form-stats.mjs`) |
 
 Every number is in `scripts/word-budgets.json`. The two scripts read that file
-and hold no word budget of their own. The Three Formats section gives the budgets of
-the standard and the scenario format.
+and hold no word budget of their own.
 
-The user's specification of 2026-12-21 gave the budgets for the setup, the answers and
-the total. The budget for the question sentence is older. QUIZ-1203 records both.
+The user's criteria of 2026-12-25 (E106) gave the targets and the limits. They replace the
+numbers of QUIZ-1203. The budget for the question sentence is older.
 `junior-tester.ts` and `mid-tester.ts` are examples of the short form that fit them.
 
 `explanation` is exempt and always will be. It is shown after the player answers,
@@ -393,8 +403,7 @@ Do not cut a fact that the answer needs.
 
 **Replace** — overwrite the index with a new question. Any one of these is enough:
 
-- The scenario does not fit the scenario format, which is the widest of the
-  three.
+- The setup is past 60 words, and you can write no reason for the words that stay.
 - Two options stay defensible at the answer length of the format. `short-form-stats.mjs` catches the
   synonym pairs it knows; a pair it does not know still ruins the question.
 - The stem asks two things at once, so no single short answer is right.
@@ -501,7 +510,7 @@ Each pass, pick 2-3 dimensions with the worst signal in the file. Don't try to f
 | **Format monotony** | Every stem is "What is X?" / "What does X mean?" | Track format per question; aim for a mix (see below), and keep pure recall well under half the file |
 | **Conversational tone** | Stems read like textbook definitions, not something you'd ask a person | Rewrite stems as scenario/reaction/judgment prompts where the topic supports it |
 | **Option parallelism** | One option breaks the grammatical shape the other three share: passive voice, a different connector, a colon-gloss | `scripts/option-parallelism.mjs <dir>`, which reports only a lone deviant `c`, and fails only on the colon. See Option Parallelism below |
-| **Stem readability** | The stem is one long sentence carrying the scenario, its qualifiers and the question at once | `scripts/stem-stats.mjs <dir>`, which flags a sentence over 25 words, and gives advice on 2+ commas, 2+ subordinate clauses, or an appositive. See Stem Rules below |
+| **Stem readability** | The stem is one long sentence carrying the scenario, its qualifiers and the question at once | `scripts/stem-stats.mjs <dir>`, which gives advice on a sentence over 25 words, 2+ commas, 2+ subordinate clauses, or an appositive. See Stem Rules below |
 
 **Question format variety** (mix across a 10-question tier, don't force every question into a novel format):
 - **Knowledge-recall**: "What is X?" (keep some, since self-assessments still need a factual floor)

@@ -153,8 +153,8 @@ Others compare the key, the explanation and the objective with the ledger row.
 - Conversational words, as a colleague at the next desk uses them. Sentences of 25 words or fewer, and no em or en dashes.
 - Prefer Simplified Technical English: active voice, no contractions, no semicolons, no "should", "would", "may", "might",
   "could". These are advice. When one of them makes a clear sentence less clear, keep the clear sentence.
-- `format`: `'standard'` (setup at most 60 words, each answer 3 to 15 words, at most 120 words in total) or
-  `'scenario'` (setup at most 100, each answer at most 25, at most 180 in total). Use standard if it fits.
+- `format`: `'standard'`, or `'scenario'` when the answer depends on several facts. For both, write a setup of 25 to 40 words, answers of
+  5 to 10 words and 60 to 85 words in total. More than 60, 15 or 100 needs a written reason. Never cut a fact that the answer needs.
 - `question` is one sentence and differs from each other question of the bank.
 - `c` is the correct answer. Keep `mmr` and the first tag. Exactly two tags. Write no `id`.
 - `explanation`: one paragraph. **The first sentence is the general idea, in words that hold with no name or number of this case.** A sentence such as

@@ -32,7 +32,7 @@ for (const gate of ['question-friction.mjs', 'short-form-stats.mjs', 'stem-stats
         const run = runGate(gate, NATURAL);
 
         assert.equal(run.status, 0);
-        assert.match(run.stdout, /^0\/1 (?:questions|stems) flagged/m);
+        assert.match(run.stdout, /^0\/1 (?:questions flagged|stems with advice)/m);
     });
 }
 
@@ -51,20 +51,17 @@ test('the short-form gate fails a short question when its setup is removed', () 
 });
 
 test('two clauses in a short question are advice', () => {
-    assert.deepEqual(stemReasons('What do you check when a user who paid sees no order?'), { flags: [], advice: ['clauses (2)'] });
+    assert.deepEqual(stemReasons('What do you check when a user who paid sees no order?'), ['clauses (2)']);
 });
 
 test('two commas in a question are advice', () => {
-    assert.deepEqual(stemReasons('After the rename, with no other change, what broke?'), {
-        flags: [],
-        advice: ['commas (2)', 'appositive'],
-    });
+    assert.deepEqual(stemReasons('After the rename, with no other change, what broke?'), ['commas (2)', 'appositive']);
 });
 
-test('a question sentence of 26 words is a flag', () => {
+test('a question sentence of 26 words is advice', () => {
     const stem = `${Array.from({ length: 26 }, () => 'word').join(' ')}?`;
 
-    assert.deepEqual(stemReasons(stem), { flags: ['long sentence (26w)'], advice: [] });
+    assert.deepEqual(stemReasons(stem), ['long sentence (26w)']);
 });
 
 test('a key with its own grammar is advice, and the command exits 0', () => {
@@ -82,11 +79,11 @@ test('a key that alone has a colon is a flag, and the command exits 1', () => {
     assert.match(run.stdout, /^ {4}punctuation: c is the only option with a colon-gloss$/m);
 });
 
-test('stem-stats exits 1 on a sentence that is too long', () => {
+test('stem-stats exits 0 on a long sentence', () => {
     const run = runGate('stem-stats.mjs', `export default [{ question: '${Array.from({ length: 26 }, () => 'word').join(' ')}?', ${ANSWERS} }];`);
 
-    assert.equal(run.status, 1);
-    assert.match(run.stdout, /^1\/1 stems flagged, 0 with advice only$/m);
+    assert.equal(run.status, 0);
+    assert.match(run.stdout, /^1\/1 stems with advice$/m);
 });
 
 for (const [gate, summary] of [
@@ -94,7 +91,7 @@ for (const [gate, summary] of [
     ['short-form-stats.mjs', '0/7 questions flagged, '],
     ['answer-length-stats.mjs', 'when that average is under 10 words): 0/7'],
     ['option-parallelism.mjs', '0/7 questions flagged, 0 with advice only'],
-    ['stem-stats.mjs', '0/7 stems flagged, 0 with advice only'],
+    ['stem-stats.mjs', '0/7 stems with advice'],
 ]) {
     test(`${gate} finds no flag in the examples of the decisive clue`, () => {
         const run = spawnSync(process.execPath, [join(HERE, gate), join(HERE, '..', 'examples', 'decisive-clue.ts')], { encoding: 'utf8' });

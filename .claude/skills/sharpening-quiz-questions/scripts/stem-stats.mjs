@@ -5,9 +5,8 @@
 //   node scripts/stem-stats.mjs domain/src/software-testing-questions
 //   node scripts/stem-stats.mjs domain/src/software-testing-questions/senior-tester.ts
 //
-// Exits 1 when any stem is flagged, so it can gate a commit. Only a sentence that is too
-// long is a flag. The commas, the clauses, an appositive and a fused question are advice,
-// because a clear natural sentence can have each of them. QUIZ-1326.
+// Each result is advice, so it exits 0. A clear natural sentence can be long, and it can have
+// commas, clauses, an appositive or a fused question. QUIZ-1326 and QUIZ-1338.
 
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -50,19 +49,18 @@ export function countsOf(sentence) {
     };
 }
 
-/** The flags and the advice of one stem. */
+/** The advice of one stem. */
 export function stemReasons(stem) {
-    const flags = [];
     const advice = [];
     for (const sentence of sentencesOf(stem)) {
         const { words, commas, clauses } = countsOf(sentence);
-        if (words > MAX_WORDS_PER_SENTENCE) flags.push(`long sentence (${words}w)`);
+        if (words > MAX_WORDS_PER_SENTENCE) advice.push(`long sentence (${words}w)`);
         if (commas > MAX_COMMAS_PER_SENTENCE) advice.push(`commas (${commas})`);
         if (clauses > MAX_SUBORDINATORS_PER_SENTENCE) advice.push(`clauses (${clauses})`);
         if (hasAppositive(sentence)) advice.push('appositive');
     }
     if (questionIsFused(stem)) advice.push('question fused with setup');
-    return { flags: [...new Set(flags)], advice: [...new Set(advice)] };
+    return [...new Set(advice)];
 }
 
 // The question belongs in its own sentence, so the reader meets the facts first.
@@ -78,31 +76,28 @@ function main(argv) {
         return 2;
     }
 
-    let flagged = 0;
     let advised = 0;
     let total = 0;
 
     for (const { file, questions } of banksForGate(target)) {
         questions.forEach(({ question: stem }, i) => {
             total++;
-            const { flags, advice } = stemReasons(stem);
-            const notes = [...flags, ...advice.map(text => `advice: ${text}`)];
+            const advice = stemReasons(stem);
             const sentences = sentencesOf(stem);
             const longest = Math.max(...sentences.map(wordsIn));
-            if (flags.length) flagged++;
-            else if (advice.length) advised++;
+            if (advice.length) advised++;
             console.log([
                 path.basename(file).padEnd(18),
                 ('#' + (i + 1)).padEnd(4),
                 `sent=${sentences.length}`,
                 `longest=${String(longest).padStart(2)}w`,
-                notes.length ? '<< ' + notes.join(', ') : 'ok'
+                advice.length ? '<< advice: ' + advice.join(', ') : 'ok'
             ].join(' '));
         });
     }
 
-    console.log(`\n${flagged}/${total} stems flagged, ${advised} with advice only`);
-    return flagged ? 1 : 0;
+    console.log(`\n${advised}/${total} stems with advice`);
+    return 0;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) process.exit(main(process.argv));

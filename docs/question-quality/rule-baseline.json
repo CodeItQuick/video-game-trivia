@@ -173,24 +173,38 @@
         "domain/src/ai-code-review-questions/junior.ts#81": [
             "QQ015"
         ],
+        "domain/src/ai-code-review-questions/senior.ts#81": [
+            "QQ016"
+        ],
         "domain/src/ai-code-review-questions/staff.ts#82": [
             "QQ020"
         ],
         "domain/src/vibe-coding-questions/mid.ts#31": [
             "QQ010"
         ],
+        "domain/src/vibe-coding-questions/senior.ts#75": [
+            "QQ016"
+        ],
         "domain/src/llm-apis-questions/mid.ts#48": [
             "QQ022"
         ],
         "domain/src/llm-apis-questions/senior.ts#90": [
-            "QQ004",
-            "QQ033"
+            "QQ004"
         ],
         "domain/src/agentic-coding-questions/junior.ts#96": [
             "QQ022"
         ],
         "domain/src/agentic-coding-questions/mid.ts#2": [
             "QQ033"
+        ],
+        "domain/src/agent-specs-questions/staff.ts#2": [
+            "QQ016"
+        ],
+        "domain/src/ai-security-questions/junior.ts#25": [
+            "QQ016"
+        ],
+        "domain/src/ai-security-questions/senior.ts#83": [
+            "QQ016"
         ],
         "domain/src/ai-governance-questions/mid.ts#5": [
             "QQ012"
@@ -245,6 +259,9 @@
         ],
         "domain/src/agent-specs-questions/senior.ts#51": [
             "QQ022"
+        ],
+        "domain/src/ai-security-questions/mid.ts#97": [
+            "QQ016"
         ],
         "domain/src/ai-security-questions/staff.ts#52": [
             "QQ033"
