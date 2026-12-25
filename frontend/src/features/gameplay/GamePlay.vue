@@ -2,6 +2,7 @@
 import { ref, computed } from 'vue';
 import ButtonGroup from '../../components/ButtonGroup.vue';
 import QuestionReport from '../../components/QuestionReport.vue';
+import QuestionSetup from '../../components/QuestionSetup.vue';
 import { useActiveTime } from '../../active-time';
 import type { QuestionReviewData } from '../../components/question-review-types';
 import { quizDefinitionFor } from '../../quiz-registry/quiz-registry';
@@ -189,7 +190,7 @@ void askQuestion();
         <!-- QUIZ-1336. The setup comes first, as normal text. The question takes
              the emphasis, with a setup and without one. -->
         <div class="max-w-2xl mx-auto mb-8 text-left">
-          <p v-if="currentSetup" class="question-setup">{{ currentSetup }}</p>
+          <QuestionSetup v-if="currentSetup" :setup="currentSetup" />
           <h3 class="text-2xl font-semibold font-heading leading-snug">{{ currentQuestion[0] }}</h3>
         </div>
         <!-- A named group: the options carry only their answer text now, so

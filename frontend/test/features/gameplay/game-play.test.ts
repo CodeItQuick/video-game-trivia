@@ -559,13 +559,13 @@ describe('GamePlay – feedback', () => {
     const wrapper = await mountGamePlayAndFlush();
     await answerQuestionNamed(wrapper, 'First');
     const named = wrapper.get('.question-report__question').text();
-    expect(named).toBe('A scenario. First');
+    expect(named).toBe('A scenario.First');
   });
 
   it('sets the setup of the last question apart from the question', async () => {
     const wrapper = await mountGamePlayAndFlush();
     await answerQuestionNamed(wrapper, 'First');
-    const parts = wrapper.findAll('.question-report__question > span').map(element => element.text());
+    const parts = wrapper.findAll('.question-report__question > *').map(element => element.text());
     expect(parts).toEqual(['A scenario.', 'First']);
   });
 
@@ -577,6 +577,6 @@ describe('GamePlay – feedback', () => {
     await details.trigger('toggle');
     await answerQuestionNamed(wrapper, 'Second');
     const named = wrapper.get('.question-report__question').text();
-    expect(named).toBe('A scenario. First');
+    expect(named).toBe('A scenario.First');
   });
 });

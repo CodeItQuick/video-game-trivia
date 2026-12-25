@@ -3,6 +3,7 @@ import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 import type { BossQuestion } from './lesson-types';
 import { answerLabel } from './answer-label';
 import RoundFade from './RoundFade.vue';
+import QuestionSetup from '../../components/QuestionSetup.vue';
 import absentValues from '../../absent.json';
 
 const { absent } = absentValues;
@@ -104,7 +105,7 @@ const optionClass = (option: number) => {
     <RoundFade @entered="refocus">
     <div v-if="fighting" :key="index">
       <p class="boss-progress text-sm mb-1 tabular-nums">Round {{ index + 1 }} of {{ questions.length }}</p>
-      <p v-if="question.setup" class="boss-setup question-setup">{{ question.setup }}</p>
+      <QuestionSetup v-if="question.setup" class="boss-setup" :setup="question.setup" />
       <p class="boss-question text-lg font-semibold mb-3">{{ question.question }}</p>
       <button
         v-for="(option, optionIndex) in question.options"
