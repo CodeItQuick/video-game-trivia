@@ -5,7 +5,7 @@ name: Checks
 # update, a GitHub Actions update and the pull request of a person wait for a person.
 #
 # Each check is a job of its own, so the pull request shows it by name, and one
-# failure does not hide the others. The `&` names in the first two jobs are reused below.
+# failure does not hide the others. The `&` names in the first jobs are reused below.
 on:
   pull_request:
     branches: [main]
@@ -24,7 +24,8 @@ jobs:
     steps:
       # The build compares the questions with `main`. The checkout is the merge of the pull
       # request, so its first parent is `main`, and two commits are sufficient. QUIZ-1240.
-      - uses: actions/checkout@v7
+      - &full-checkout
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
           fetch-depth: 2
@@ -37,6 +38,19 @@ jobs:
         run: for dir in . domain server frontend; do (cd "$dir" && npm ci) || exit 1; done
       - run: npm run build
         working-directory: domain
+        env:
+          QUESTIONS_BASE: HEAD^1
+
+  # Fails on a changed question with no objective, no intent or no passed review, and names the
+  # repair. It reads the reviews in the repository, and it starts none. QUIZ-1332.
+  check-questions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - *full-checkout
+      - *node
+      - *install
+      - run: npm run questions:check -- --changed
         env:
           QUESTIONS_BASE: HEAD^1
 
@@ -126,7 +140,7 @@ jobs:
 
   merge:
     # `needs` holds the merge until every check passes, so no branch rule is necessary.
-    needs: [build-domain, build-frontend, lint-domain, lint-server, lint-frontend, test-domain, test-server, test-frontend, e2e]
+    needs: [build-domain, check-questions, build-frontend, lint-domain, lint-server, lint-frontend, test-domain, test-server, test-frontend, e2e]
     # GITHUB_TOKEN cannot merge a change to a workflow file, so only npm updates.
     if: github.event.pull_request.user.login == 'dependabot[bot]' && startsWith(github.head_ref, 'dependabot/npm_and_yarn/')
     runs-on: ubuntu-latest
