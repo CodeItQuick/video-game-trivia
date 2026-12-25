@@ -51,6 +51,14 @@ describe('the comparison of reviews with the expected outcomes', () => {
         expect(comparisonText(rows)).toContain('Known misses, which a person accepted: 1\n  hidden: keep, chose the key');
     });
 
+    it('calls a kept known miss with a wrong answer a false pass', () => {
+        const cases = [{ ...CASES[1], knownMiss: 'The user kept the block.' }];
+
+        const [row] = compareCases(cases, KEY, { hidden: review('keep', 'D') });
+
+        expect(row.result).toBe('false pass');
+    });
+
     it('marks a block whose serious findings do not name the expected defect', () => {
         const reviews = { hidden: review('reword', 'B', finding('brevity'), finding('sufficient-information', 'minor')) };
 

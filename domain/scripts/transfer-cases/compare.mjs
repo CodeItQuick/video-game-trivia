@@ -50,8 +50,9 @@ function resultOf({ expected, categories, knownMiss }, correct, review) {
     const defects = [...new Set(review.findings.filter(one => isSerious(one)).map(one => one.category))];
     const row = { verdict: review.verdict, choseKey: isKey, defects };
     if (expected === 'pass') {return { ...row, result: isKept && isKey ? 'correct' : 'false rejection' };}
-    // A person accepted this miss with a reason, so it stays in the report and does not fail the comparison.
-    if (isKept && knownMiss) {return { ...row, result: 'known miss' };}
+    // A person accepted this miss with a reason, so it stays in the report and does not fail the comparison. The
+    // person accepted a reviewer that finds the key, and not one that chose a wrong answer. E105, finding B2.
+    if (isKept && isKey && knownMiss) {return { ...row, result: 'known miss' };}
     return { ...row, result: isKept ? 'false pass' : 'correct', isOtherDefect: !isKept && defects.every(one => !categories.includes(one)) };
 }
 
