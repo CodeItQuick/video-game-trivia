@@ -1,8 +1,10 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { bankQuestions, questionerForPlayer } from '../src/questioners/player-questioner.js';
 import { questionKey } from '../src/question-key.js';
 import type { TieredQuestioner } from '../src/questioners/tiered-questioner.js';
 import type { IQuestioner } from '../src/questioners/questioner-interface.js';
+import { drawCategories } from './support/tiers.js';
+import { byCodeUnit, sortedCopy } from './support/sorting.js';
 
 // The api-design bank holds 400 questions and is not growing: 100 tagged REST Design & Usability and 100 tagged Query Styles, none with both.
 const apiDesignBank = bankQuestions('api-design')!;
@@ -12,6 +14,8 @@ const keys = apiDesignBank.map(question => questionKey(question));
 const heldBy = (questioner: IQuestioner) => (questioner as TieredQuestioner).allQuestions().length;
 
 describe('questionerForPlayer', () => {
+    afterEach(() => vi.restoreAllMocks());
+
     it('leaves the whole bank for a player with no history', () => {
         const answered = new Set<string>();
         const sitting = questionerForPlayer('api-design', answered);
@@ -47,6 +51,26 @@ describe('questionerForPlayer', () => {
         const sitting = questionerForPlayer('api-design', answered, answeredWrong, ['REST Design & Usability', 'Query Styles']);
 
         expect(sitting.remaining).toBe(200);
+    });
+
+    // QUIZ-1350. A category of this bank holds 25 questions of each tier.
+    it('draws the planned mix from a drafted topic', () => {
+        vi.spyOn(Math, 'random').mockReturnValue(0);
+        const noKeys = new Set<string>();
+        const sitting = questionerForPlayer('api-design', noKeys, noKeys, ['Query Styles']);
+        const questioner = sitting.questioner as TieredQuestioner;
+        questioner.drawPlannedMix();
+
+        const categories = drawCategories(questioner, 10);
+
+        const sortedCategories = sortedCopy(categories, byCodeUnit);
+        const leftOver = questioner.allQuestions();
+        const leftOverTags = new Set(leftOver.map(question => question.tags()[0]));
+        expect(sortedCategories).toEqual([
+            'easy', 'easy', 'hard', 'hard', 'hard', 'medium', 'medium', 'medium', 'medium', 'medium',
+        ]);
+        expect(leftOver).toHaveLength(90);
+        expect([...leftOverTags]).toEqual(['Query Styles']);
     });
 
     it('marks the bank exhausted when fewer than ten unseen questions are left', () => {

@@ -1,8 +1,40 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.TieredQuestioner = void 0;
+exports.TieredQuestioner = exports.DIFFICULTY_MIX = void 0;
 const question_js_1 = require("../question.js");
 const practice_citations_js_1 = require("../generated/practice-citations.js");
+// From the least to the most difficult.
+const DIFFICULTIES = ['easy', 'medium', 'hard', 'extreme'];
+/**
+How many questions of each tier one branch sitting plans. QUIZ-1350. This is the one setting of the
+mix: two junior, five mid, three senior and no staff questions. The counts add up to `totalQuestionsNeeded`.
+
+It is a target. A repeated mistake, a drafted topic and an empty tier come before it.
+*/
+exports.DIFFICULTY_MIX = {
+    easy: 2,
+    medium: 5,
+    hard: 3,
+    extreme: 0,
+};
+function plannedSlots() {
+    const slots = DIFFICULTIES.flatMap(tier => Array.from({ length: exports.DIFFICULTY_MIX[tier] }, () => tier));
+    return slots;
+}
+/**
+The candidate that is the fewest tiers away from `target`. The candidates come easiest first, so the
+easier one wins a tie.
+*/
+function nearestTier(target, candidates) {
+    const start = DIFFICULTIES.indexOf(target);
+    const distanceOf = (tier) => Math.abs(DIFFICULTIES.indexOf(tier) - start);
+    const byDistance = [...candidates];
+    byDistance.sort((left, right) => {
+        const distanceDifference = distanceOf(left) - distanceOf(right);
+        return distanceDifference;
+    });
+    return byDistance[0];
+}
 function randomIndex(length) {
     const randomPosition = Math.random() * length;
     const index = Math.floor(randomPosition);
@@ -25,17 +57,20 @@ class TieredQuestioner {
     currentQuestion;
     currentQuestionDifficulty = 'easy';
     /**
-    Whether this sitting samples the whole bank instead of climbing. QUIZ-153.
+    Whether this sitting samples the bank instead of climbing. QUIZ-153.
     
-    A branch sitting draws at random across the four tiers, so ten questions
-    measure what a player knows across the spread rather than where they
-    stop. The role test keeps the climb, because its Junior-to-Staff result
+    A branch sitting draws the planned mix of tiers in a random order, so ten
+    questions measure what a player knows across the spread rather than where
+    they stop. The role test keeps the climb, because its Junior-to-Staff result
     is only meaningful as a stall point.
     
     A flag rather than a subclass: every bank is already its own subclass of
     this one, so a second hierarchy would mean fourteen more classes.
     */
     drawsAtRandom = false;
+    // QUIZ-1350. The tiers of the mix that this sitting did not draw yet.
+    // Empty until the first draw, and undefined in a snapshot from before this field.
+    slotsLeft = [];
     categoryLabels;
     totalQuestionsNeeded = 10;
     // Every ordering of the four displayed answers, so c lands in each slot equally often.
@@ -106,49 +141,62 @@ class TieredQuestioner {
     question actually came from.
     */
     poolToDrawFrom() {
-        const tiers = [
-            ['easy', this.easy],
-            ['medium', this.medium],
-            ['hard', this.hard],
-            ['extreme', this.extreme],
-        ];
-        const stocked = tiers.filter(([, questions]) => questions.length > 0);
-        if (this.drawsAtRandom) {
-            // QUIZ-153. Every stocked tier is equally likely, so one sitting
-            // samples the bank rather than one rung of it. An empty tier is out
-            // of the draw for the same reason the walk below skips it: a blank
-            // question is reachable in normal play otherwise.
-            if (stocked.length === 0) {
-                return [];
-            }
-            // QUIZ-079 comes first. A requeued question sits in the tier it came
-            // from, and a uniform pick would step over that tier and leave the
-            // second attempt to chance. Narrowing the draw to the tiers holding
-            // one keeps the requeue a promise rather than a lottery.
-            const holdingRequeued = stocked.filter(([, questions]) => {
-                const hasRequeued = questions.some(question => this.prioritised.includes(question));
-                return hasRequeued;
-            });
-            const pool = holdingRequeued.length > 0 ? holdingRequeued : stocked;
-            const picked = pool[randomIndex(pool.length)];
-            this.currentQuestionDifficulty = picked[0];
-            return picked[1];
-        }
-        const start = tiers.findIndex(([tier]) => tier === this.currentQuestionDifficulty);
-        const byDistance = [...tiers];
-        byDistance.sort((left, right) => {
-            const leftOffset = tiers.indexOf(left) - start;
-            const leftDistance = Math.abs(leftOffset);
-            const rightOffset = tiers.indexOf(right) - start;
-            const rightDistance = Math.abs(rightOffset);
-            return leftDistance - rightDistance;
-        });
-        const found = byDistance.find(([, questions]) => questions.length > 0);
-        if (!found) {
+        const tiers = {
+            easy: this.easy,
+            medium: this.medium,
+            hard: this.hard,
+            extreme: this.extreme,
+        };
+        const stocked = DIFFICULTIES.filter(tier => tiers[tier].length > 0);
+        if (stocked.length === 0) {
             return [];
         }
-        this.currentQuestionDifficulty = found[0];
-        return found[1];
+        if (this.drawsAtRandom) {
+            // QUIZ-079 comes before the mix. A requeued question sits in the
+            // tier it came from, and the mix can step over that tier. The draw
+            // from the tiers holding one keeps the requeue a promise.
+            const holdingRequeued = stocked.filter(tier => {
+                const hasRequeued = tiers[tier].some(question => this.prioritised.includes(question));
+                return hasRequeued;
+            });
+            this.currentQuestionDifficulty = holdingRequeued.length > 0
+                ? this.tierOfRequeued(holdingRequeued)
+                : this.tierOfNextSlot(stocked);
+        }
+        else {
+            this.currentQuestionDifficulty = nearestTier(this.currentQuestionDifficulty, stocked);
+        }
+        return tiers[this.currentQuestionDifficulty];
+    }
+    /**
+    A tier with a requeued question. It uses the slot of the mix nearest to it,
+    so a repeated mistake takes the place of a planned question. QUIZ-1350.
+    */
+    tierOfRequeued(holdingRequeued) {
+        const tier = holdingRequeued[randomIndex(holdingRequeued.length)];
+        const slots = this.openSlots();
+        const slot = nearestTier(tier, slots);
+        slots.splice(slots.indexOf(slot), 1);
+        return tier;
+    }
+    /**
+    The tier of a random slot of the mix, or the nearest tier that still holds
+    a question. QUIZ-1350.
+    */
+    tierOfNextSlot(stocked) {
+        const slots = this.openSlots();
+        const [slot] = slots.splice(randomIndex(slots.length), 1);
+        return nearestTier(slot, stocked);
+    }
+    /**
+    The slots left to draw. A draw past the last slot starts the mix again:
+    a page load during a sitting draws one more question.
+    */
+    openSlots() {
+        if (!this.slotsLeft?.length) {
+            this.slotsLeft = plannedSlots();
+        }
+        return this.slotsLeft;
     }
     displayQuestionAndAnswers() {
         this.currentQuestionIdxOrdering = randomIndex(this.randIdx.length);
@@ -191,17 +239,17 @@ class TieredQuestioner {
         this.currentQuestionDifficulty = tier;
     }
     /**
-    Makes this sitting sample every tier instead of climbing. QUIZ-153.
+    Makes this sitting draw DIFFICULTY_MIX instead of climbing. QUIZ-153, QUIZ-1350.
     
     Set before the first question is drawn. The role test never calls it:
     `RoleTrackQuestioner` drives its branches through `resumeAt`, and a
     branch that ignored that would break the one climb the role test has.
     */
-    drawEveryTierAtRandom() {
+    drawPlannedMix() {
         this.drawsAtRandom = true;
     }
     /**
-    Whether this sitting samples at random rather than climbing.
+    Whether this sitting draws the mix in a random order rather than climbing.
     */
     isRandomDraw() {
         return this.drawsAtRandom;

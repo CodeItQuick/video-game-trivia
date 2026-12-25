@@ -1,4 +1,4 @@
-import { describe, it, expect, afterEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { TieredQuestioner, RawQuestion } from '../src/questioners/tiered-questioner.js';
 import { Question } from '../src/question.js';
 import { questionKey } from '../src/question-key.js';
@@ -492,11 +492,11 @@ describe('TieredQuestioner asking a requeued question first', () => {
 });
 
 /**
-QUIZ-153. A branch sitting samples the whole bank instead of climbing to
+QUIZ-153. A branch sitting draws the planned mix instead of climbing to
 where the player stops. The role test keeps the climb, because its
 Junior-to-Staff result is only meaningful as a stall point.
 */
-describe('TieredQuestioner drawing every tier at random', () => {
+describe('TieredQuestioner drawing without a climb', () => {
     afterEach(() => vi.restoreAllMocks());
 
     it('climbs by default, so the role test is unchanged', () => {
@@ -509,36 +509,20 @@ describe('TieredQuestioner drawing every tier at random', () => {
         expect(result.resetCorrect).toBe(true);
     });
 
-    it('does not climb on two correct answers once set to draw at random', () => {
+    it('does not climb on two correct answers once set to draw the mix', () => {
         const questioner = questionerWithNamedTiers();
-        questioner.drawEveryTierAtRandom();
+        questioner.drawPlannedMix();
 
         const result = questioner.onAnswerResult(2, 0);
         expect(result).toEqual({ resetCorrect: false, resetWrong: false });
     });
 
-    it('does not drop on three wrong answers once set to draw at random', () => {
+    it('does not drop on three wrong answers once set to draw the mix', () => {
         const questioner = questionerWithNamedTiers();
-        questioner.drawEveryTierAtRandom();
+        questioner.drawPlannedMix();
 
         const result = questioner.onAnswerResult(0, 3);
         expect(result).toEqual({ resetCorrect: false, resetWrong: false });
-    });
-
-    it('reaches every tier without the player answering anything', () => {
-        const questioner = questionerWithNamedTiers();
-        questioner.drawEveryTierAtRandom();
-
-        // Forty seeded draws over four stocked tiers of twenty, so the run
-        // repeats and cannot miss a tier by chance.
-        const randomSpy = vi.spyOn(Math, 'random');
-        const seededDraw = seededRandom(1);
-        randomSpy.mockImplementation(seededDraw);
-        const categories = drawCategories(questioner, 40);
-        const seen = new Set(categories);
-        const sortedSeen = sortedCopy(seen, byCodeUnit);
-
-        expect(sortedSeen).toEqual(['easy', 'extreme', 'hard', 'medium']);
     });
 
     // The climbing draw starts at easy and needs two correct answers to leave
@@ -557,7 +541,7 @@ describe('TieredQuestioner drawing every tier at random', () => {
 
     it('ignores a stored tier, because a random draw has nowhere to resume to', () => {
         const questioner = questionerWithNamedTiers();
-        questioner.drawEveryTierAtRandom();
+        questioner.drawPlannedMix();
 
         questioner.resumeAt('extreme');
 
@@ -594,7 +578,7 @@ describe('TieredQuestioner drawing every tier at random', () => {
             emptyExtremeTier,
             TIER_LABELS,
         );
-        questioner.drawEveryTierAtRandom();
+        questioner.drawPlannedMix();
 
         const drawn = drawStemsAndCategories(questioner, 5);
         const anyStem: unknown = expect.stringMatching(/./);
@@ -616,10 +600,119 @@ describe('TieredQuestioner drawing every tier at random', () => {
             emptyExtremeTier,
             TIER_LABELS,
         );
-        questioner.drawEveryTierAtRandom();
+        questioner.drawPlannedMix();
 
         const displayed = questioner.displayQuestionAndAnswers();
         expect(displayed).toEqual(['', '', '', '', '', '', '']);
+    });
+});
+
+// QUIZ-1350. The four tiers of a questioner, with this many questions in each one.
+function questionerDrawingTheMix(easy: number, medium: number, hard: number, extreme: number): OpenTieredQuestioner {
+    const easyTier = tierQuestions('easy', easy);
+    const mediumTier = tierQuestions('medium', medium);
+    const hardTier = tierQuestions('hard', hard);
+    const extremeTier = tierQuestions('extreme', extreme);
+    const questioner = new OpenTieredQuestioner(easyTier, mediumTier, hardTier, extremeTier, TIER_LABELS);
+    questioner.drawPlannedMix();
+    return questioner;
+}
+
+function countsOf(categories: string[]) {
+    const countOf = (tierName: string) => categories.filter(category => category === tierName).length;
+    return { easy: countOf('easy'), medium: countOf('medium'), hard: countOf('hard'), extreme: countOf('extreme') };
+}
+
+const useSeed = (seed: number) => {
+    const randomSpy = vi.spyOn(Math, 'random');
+    const seededDraw = seededRandom(seed);
+    randomSpy.mockImplementation(seededDraw);
+};
+
+const questionsOfTier = (questioner: TieredQuestioner, count: number, tierName: string) => {
+    const questions = questioner.allQuestions();
+    const ofTier = questions.filter(question => question.tags()[0] === tierName);
+    const firstOfTier = ofTier.slice(0, count);
+    return firstOfTier;
+};
+
+describe('TieredQuestioner drawing the planned mix of difficulty', () => {
+    beforeEach(() => useSeed(1));
+    afterEach(() => vi.restoreAllMocks());
+
+    it.each([1, 2, 3])('draws two junior, five mid and three senior questions with seed %i', seed => {
+        useSeed(seed);
+        const questioner = questionerDrawingTheMix(20, 20, 20, 20);
+
+        const categories = drawCategories(questioner, 10);
+
+        const counts = countsOf(categories);
+        expect(counts).toEqual({ easy: 2, medium: 5, hard: 3, extreme: 0 });
+    });
+
+    it.each([
+        ['junior', 0, 'easy'],
+        ['mid', 0.5, 'medium'],
+        ['senior', 0.99, 'hard'],
+    ])('can start with a %s question', (_name, draw, expected) => {
+        vi.spyOn(Math, 'random').mockReturnValue(draw);
+        const questioner = questionerDrawingTheMix(20, 20, 20, 20);
+
+        const categories = drawCategories(questioner, 1);
+
+        expect(categories).toEqual([expected]);
+    });
+
+    // A page load during a sitting draws again, so a sitting can draw more than ten times.
+    it('starts the mix again after the tenth draw', () => {
+        const questioner = questionerDrawingTheMix(20, 20, 20, 20);
+
+        const categories = drawCategories(questioner, 20);
+
+        const counts = countsOf(categories);
+        expect(counts).toEqual({ easy: 4, medium: 10, hard: 6, extreme: 0 });
+    });
+
+    it.each([
+        ['three junior mistakes', 'easy', 3, { easy: 3, medium: 4, hard: 3, extreme: 0 }],
+        ['three mid mistakes', 'medium', 3, { easy: 2, medium: 5, hard: 3, extreme: 0 }],
+        ['one staff mistake', 'extreme', 1, { easy: 2, medium: 5, hard: 2, extreme: 1 }],
+    ])('asks %s first, each one in the place of a planned question', (_name, tierName, count, expected) => {
+        const questioner = questionerDrawingTheMix(20, 20, 20, 20);
+        const mistakes = questionsOfTier(questioner, count, tierName);
+        questioner.prioritise(mistakes);
+
+        const drawn = drawStemsAndCategories(questioner, 10);
+
+        const firstStems = drawn.slice(0, count).map(draw => draw.stem);
+        const mistakeStems = mistakes.map(question => question.message());
+        const categories = drawn.map(draw => draw.category);
+        const counts = countsOf(categories);
+        expect(firstStems).toEqual(mistakeStems);
+        expect(counts).toEqual(expected);
+    });
+
+    it.each([
+        ['junior', [1, 20, 20, 20], { easy: 1, medium: 6, hard: 3, extreme: 0 }],
+        ['mid', [20, 2, 20, 20], { easy: 5, medium: 2, hard: 3, extreme: 0 }],
+        ['senior', [20, 20, 1, 20], { easy: 2, medium: 7, hard: 1, extreme: 0 }],
+        ['junior and mid', [0, 0, 20, 20], { easy: 0, medium: 0, hard: 10, extreme: 0 }],
+    ] as const)('fills a short %s tier from the nearest tier with questions', (_name, [easy, medium, hard, extreme], expected) => {
+        const questioner = questionerDrawingTheMix(easy, medium, hard, extreme);
+
+        const categories = drawCategories(questioner, 10);
+
+        const counts = countsOf(categories);
+        expect(counts).toEqual(expected);
+    });
+
+    it('reaches the staff tier when the other tiers cannot fill the sitting', () => {
+        const questioner = questionerDrawingTheMix(3, 0, 2, 20);
+
+        const categories = drawCategories(questioner, 10);
+
+        const counts = countsOf(categories);
+        expect(counts).toEqual({ easy: 3, medium: 0, hard: 2, extreme: 5 });
     });
 });
 

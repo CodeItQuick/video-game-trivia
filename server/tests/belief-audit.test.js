@@ -12,10 +12,10 @@ questions come out wrong varies. A test that needs entries, or none, seeds
 the shuffle. These assert the audit's shape and its relationship to the run,
 never a particular claim.
 */
-// Seeded security sittings, read on 2026-11-02 with the spy after readyApp():
-// seed 1 audits 2 wrong answers, seed 44 audits none. A bank edit can move these.
+// Seeded security sittings, read on 2026-12-25 with the spy after readyApp():
+// seed 1 audits 1 wrong answer, seed 5 audits none. A bank edit or a new draw can move these.
 const SOME_FOLKLORE_WRONG = 1;
-const NO_FOLKLORE_WRONG = 44;
+const NO_FOLKLORE_WRONG = 5;
 // A fresh app for each test, read through this holder.
 const server = {};
 
