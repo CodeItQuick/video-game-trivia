@@ -70,6 +70,30 @@ With `--changed`, `questions:validate-skills` reads only the changed skills, and
 the intents (`check-questions.ts`) are always checked whole. `questions:validate-evidence` also prints the
 warnings of a ledger that passes, and it exits 2 for a target that no ledger names.
 
+### Blocking and advisory findings
+
+Each finding has a `severity`. A `blocking` finding gives exit code 1. An `advisory` finding fails nothing.
+
+| Severity | What gives it |
+|---|---|
+| `blocking` | An Error of a rule, a failure of the schema, and QQ027, QQ028, QQ029, QQ031 and QQ034 to QQ037. A wrong fact, a wrong key and a second defensible answer block through the review, in QQ036 |
+| `advisory` | A Warning or a Review of a rule. The length (QQ016) and the long sentences (QQ015) are here. The reading grade is only in the report and in the ranking |
+
+The advisory findings are in the output only with `--changed` or `--base`, under "Advice on the changed questions". An old bank has too many of them.
+A problem of a catalogue or a mapping has no question, so its rule is `objective-schema` and it names the file.
+
+```text
+Advice on the changed questions, which fails nothing:
+devops-questions/sre.ts #101  key 9zW4HoIaVRaa
+  QQ016: setup is 61w (limit 60): cut what changes no reasoning and keep each necessary fact, or write the reason in word-budgets.json
+    Repair: Revise the question, or keep it when the advice does not fit
+
+The questions to revise:
+devops-questions/sre.ts #101  key 9zW4HoIaVRaa
+  QQ035: no finished review approves the present question: no blind review of it is finished
+    Repair: Run `npm run questions:review:blind -- <bank file> --changed --again`, and finish the review with reviewing-question-clarity
+```
+
 ## The blind review and its approvals
 
 `questions:review:blind` prepares the next batch of blind reviews, and an agent for each question does
@@ -143,6 +167,10 @@ reason in `word-budgets.json`.
 The table "Technical depth" gives the three shares of [the difficulty rubric](difficulty.md). It counts a written exception apart, and it gives
 the number of questions that do not state their depth. Those are in no share.
 
+The last table gives each bank its own line, with the three shares and the number of questions in them. A bank that misses a share gets a
+Warning, such as `Warning  devops: 55% that needs software knowledge, and the target is 70 or more. 100 question(s) state their depth`.
+The exit code stays 0. A bank with no stated depth has no share and no Warning.
+
 [bank-baseline.json](bank-baseline.json) holds the counts of each bank on 2026-12-25, after E105 replaced the Vibe Coding
 questions and before E106 changes any question. The report lists each count that is different now. It compares whole banks only, so a file or
 `--changed` gives no comparison. With no target, it also names a bank that does not exist now. `node domain/scripts/question-report.mjs --save` writes a new baseline.
@@ -165,6 +193,51 @@ reviews, and it changes no bank file. It exits 0 for each ranking.
 Inside a level, the order is: the player reports, the first role test, the displays, then the number of
 defects. The first role test is the easy tier of the track that `/` opens. A Review severity asks a reader and
 breaks no rule, so it gives no level. `keep` does not mean that a review approved the question.
+
+### The reading effort and the technical depth
+
+QUIZ-1346 added the reading effort and the depth to the ranking. **The row `keep` below replaces the row of the table above.** The order is
+`factual`, `critical`, `disguised`, `defect`, `shallow`, `cosmetic`, `unproven` and `keep`.
+
+| Level | Meaning |
+|---|---|
+| `disguised` | The reading effort is high, and the technical depth is low. It comes before each other defect that is not factual or critical. A wrong key teaches something false, and a long text only takes time |
+| `shallow` | The depth is low, and the text is not hard to read. The shares of the bank decide if it must change |
+| `unproven` | No check found a defect. The depth is unknown, or no review approved the present question |
+| `keep` | No finding is open, no word limit is passed with no written reason, the depth is known and not low, and a review approved the present question. Do not change it |
+
+- **The reading effort is high** when the setup, the total or an answer passes its `limit` in `word-budgets.json` with no written reason, or
+  when the reviewer judged it high. A value past a target only is not high. A high effort with no low depth is `cosmetic`.
+- **The depth is low** when the reviewer says that a reader with no software knowledge finds the answer, or judged a difficulty below the tier. It is
+  also low when the `intent` says that the question needs no software knowledge or only recall. A `depthException` excuses each of these, but not a
+  difficulty below the tier.
+- **The depth is unknown** when no review of `reviewer-brief-9` or later read the present words and the `intent` does not state both fields. An
+  unknown depth is never low. The command counts these questions apart, and it names the longest ones first.
+
+Two questions of one level with the same number of findings are in the order of their words, with the longest first. With one file, the command lists
+each question to fix. With more files, it lists the first ten. This is an example:
+
+```text
+Reading effort  depth low  depth enough  depth unknown
+high                    1             0              3
+not high                0            12             84
+
+The questions to fix first, 1 of 1
+1. domain/src/devops-questions/sre.ts #7  disguised  104 words, depth low
+     advisory  the reading effort is high: 104 words, and past the word limit of: setup, total. And the technical depth is low: the intent asks only for recall
+```
+
+With `--json`, `questions` holds one record for each question, in the order of the ranking. **`null` is unknown, because nobody measured, stated or judged
+the value. A 0 or an empty list is a result.**
+
+| Part of the record | What it holds |
+|---|---|
+| `questionKey`, `place`, `lessons` | The question, and the ids of the lessons that teach the claim behind its key or that show it as an example. An empty list says that no lesson has it |
+| `measured` | Numbers that a script counts: the words of the setup, the total and the mean answer, the reading grade, and the limits that are passed |
+| `stated` | What the author wrote: the level of the tier, the objective, the knowledge, the reasoning, the exception, and the number of wrong answers with a reason |
+| `judged` | What a blind reviewer said: the correct answers, if the wrong answers are plausible, the difficulty, the reading effort, the knowledge, the leaks of the answer, and the sentences to remove |
+| `findings` | Each finding with its level, and `blocking` or `advisory` |
+| `effort`, `depth`, `level`, `review` | The decision of the ranking with its reasons, and the status of the review |
 
 The reports and the displays are in the database. To count them, write them to a file first:
 
