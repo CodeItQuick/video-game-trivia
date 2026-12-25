@@ -1415,10 +1415,15 @@ export const silentFailures: Lesson = {
         },
         {
             heading: 'How a generated web app looks against how it behaves',
-            text: 'Can you trust a generated web app that looks right? A generated web app can look right and still fail in behavior. In 2026 studies, 13 of 14 coding systems scored lower on behavior than on visual match, audited deliveries had unresponsive controls 90.1 percent of the time, and every app in a four-app study held a silent failure. A third 2026 study of 450 scripts from Claude 3.5 Haiku, GPT-4o-mini and Gemini 2.5 Flash found that about 85 percent ran and about 45 percent of those failed silently. The row does not name the models behind the coding systems of the other studies.',
+            text: 'Can you trust a generated web app that looks right? A generated web app can look right and still fail in behavior. In 2026 studies, 13 of 14 coding systems scored lower on behavior than on visual match, audited deliveries had unresponsive controls 90.1 percent of the time, and every app in a four-app study held a silent failure. A third 2026 study of 450 scripts from Claude 3.5 Haiku, GPT-4o-mini and Gemini 2.5 Flash found that about 85 percent ran and about 45 percent of those failed silently. The row does not name the models behind the coding systems of the other studies, and these rates describe the systems, apps and scripts that were tested, not your app.',
             claimId: 'vibe_coding-100',
             check: { statement: 'In a 2026 study, 13 of 14 coding systems scored lower on behavior than on visual match.', verdict: 'True' },
             badge: 'Coding systems and scripts, 2026, three models named',
+            // QUIZ-1331. The worked example that a scored question then asks about in a different situation.
+            aside: {
+                heading: 'A Worked Example: The Same Screenshot',
+                text: 'Say that the only test of your generated calendar compares a screenshot with the design, and it passes. Now remove the code behind the delete button and run the test again. It still passes, because the picture did not change and the test never presses anything. So the pass tells you that the calendar looks right, and it leaves open whether the button works. Next to each check that passed, write one thing that it did not try, and test the one that costs the most if it is broken.',
+            },
         },
         {
             heading: 'Code that runs against code that is scientifically right',
