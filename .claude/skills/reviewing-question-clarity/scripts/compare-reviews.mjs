@@ -18,12 +18,15 @@ import { readRecorded, reveal, secondReviewReasons } from './reveal-reviews.mjs'
 import { readEach, reviewProblems, schemaProblems } from './review-schema.mjs';
 
 const text = { type: 'string', minLength: 1 };
-// What an investigation can find, and what each finding does to the question.
+// What an investigation can find, and what each finding does to the question. A key that only the
+// evidence shows is a hidden study result, so that cause blocks. QUIZ-1325. When the text gives the
+// data and a reviewer misread it, the cause is `odd-review`.
 export const CAUSES = {
     'fact-missing': 'blocked',
     'two-defensible-answers': 'blocked',
     'factual-defect': 'blocked',
-    'evidence-unknown-to-reviewer': 'cleared',
+    'evidence-unknown-to-reviewer': 'blocked',
+    'answer-given-away': 'blocked',
     'odd-review': 'cleared',
     open: 'for-the-user',
 };

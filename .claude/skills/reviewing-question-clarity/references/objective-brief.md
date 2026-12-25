@@ -1,6 +1,6 @@
 # Objective brief
 
-Version: `objective-brief-2`. `OBJECTIVE_PROMPT_VERSION` in
+Version: `objective-brief-3`. `OBJECTIVE_PROMPT_VERSION` in
 `scripts/compare-objectives.mjs` holds the same text. If you change the brief
 below, change both.
 
@@ -24,9 +24,11 @@ Read these two files, and no other file. Do not search the repository or the web
 - `<assessment-types.md, AS AN ABSOLUTE PATH>`: what each assessment type tests
 
 Each question has the text that a player sees, `written` (the objective, the
-assessment type and the knowledge that the author expects) and `blindReview` (the
-objective that the reviewer inferred, the reason for the answer that the reviewer
-picked, and `answerableWithoutKnowledge`).
+assessment type and the knowledge that the author expects) and `blindReview`: the
+objective and the concept that the reviewer inferred, the reason for the answer that
+the reviewer picked, the method that found it (`solutionMethod`), the words that decided
+it (`decisiveClues`), the knowledge that it needs (`assumedKnowledge`), and each
+giveaway that the reviewer saw (`giveaways`).
 
 For each question, do these steps:
 
@@ -47,19 +49,21 @@ For each question, do these steps:
 3. **Accident.** Say what a player needs to choose the answer. If the written
    objective does not ask for it, write a flag:
    - `vocabulary`: the player needs only the meaning of a term.
-   - `reading`: the text gives the answer to a careful reader, or a hard sentence
-     decides who answers correctly.
-   - `research-trivia`: the player must recall what one study found, such as a
-     number, a year or a ranking, and no decision at work depends on it. The
-     assessment type `evidence-interpretation` or `research-calibration` does not
-     excuse a number that only a reader of the study knows. It does excuse a
-     question that asks how large an effect is when the size changes a decision.
-4. **No knowledge.** If `answerableWithoutKnowledge` is true, write a
-   `no-knowledge` flag. Write it also when it is false and you see that the
-   answers alone, or general reasoning alone, give the answer.
+   - `reading`: a hard sentence decides who answers correctly, and not the concept.
+   - `research-trivia`: the answer needs a measured result, a size or a ranking that the
+     text does not give, and that only a reader of the study knows. Write the flag also
+     when a decision at work depends on the result, and for each assessment type. Judge
+     the text yourself, because the blind reviewer can be wrong. A question that gives
+     the data and asks what the data supports has no such flag.
+4. **Giveaway.** If `giveaways` is not empty, write a `giveaway` flag. Write it also
+   when you see that the style of the answers, a set of implausible wrong answers or a
+   key that the text states gives the answer with no reasoning. Reasoning from the
+   stated facts, relevant knowledge and elimination on substance are sound. A question
+   that a careful reader solves in one of these ways has no flag for that, also when it
+   needs no knowledge of software.
 
 A flag has three fields: `kind`, which is `different-concept`, `different-type`,
-`vocabulary`, `reading`, `research-trivia` or `no-knowledge`; `explanation`, with the words of
+`vocabulary`, `reading`, `research-trivia` or `giveaway`; `explanation`, with the words of
 the question that show it; and `suggestedFix`, the smallest change that makes the
 question test the written objective. If the written objective is the weak part,
 say that. Do not write a new question.
@@ -74,7 +78,7 @@ Use exactly these fields, and no other field:
 ```json
 {
   "questionKey": "<the questionKey of the question>",
-  "promptVersion": "objective-brief-2",
+  "promptVersion": "objective-brief-3",
   "sameConcept": true,
   "reason": "...",
   "flags": [

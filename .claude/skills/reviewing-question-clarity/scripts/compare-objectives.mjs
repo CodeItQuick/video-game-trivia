@@ -19,13 +19,13 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import { readRecorded } from './reveal-reviews.mjs';
-import { readEach, schemaProblems } from './review-schema.mjs';
+import { giveawaysOf, readEach, schemaProblems } from './review-schema.mjs';
 
-export const OBJECTIVE_PROMPT_VERSION = 'objective-brief-2';
+export const OBJECTIVE_PROMPT_VERSION = 'objective-brief-3';
 // Rule QQ030: a question that tests one of these by accident.
 const ACCIDENTS = ['vocabulary', 'reading', 'research-trivia'];
 // `different-type`: the assessment type of the intent does not fit the question. QUIZ-1235.
-export const FLAG_KINDS = ['different-concept', 'different-type', ...ACCIDENTS, 'no-knowledge'];
+export const FLAG_KINDS = ['different-concept', 'different-type', ...ACCIDENTS, 'giveaway'];
 
 const text = { type: 'string', minLength: 1 };
 
@@ -57,12 +57,12 @@ export function objectivePairs(blind, key, reviews) {
             continue;
         }
         const { questionKey, setup, question, answers } = blind.questions.find(one => one.position === position);
-        const { inferredObjective, selectedReason, answerableWithoutKnowledge } = reviews[position];
+        const { inferredObjective, inferredConcept, selectedReason, solutionMethod, decisiveClues, assumedKnowledge } = reviews[position];
         const { learningObjective, assessmentType, requiredKnowledge } = intent;
         questions.push({
             position, questionKey, setup, question, answers,
             written: { learningObjective, assessmentType, requiredKnowledge },
-            blindReview: { inferredObjective, selectedReason, answerableWithoutKnowledge },
+            blindReview: { inferredObjective, inferredConcept, selectedReason, solutionMethod, decisiveClues, assumedKnowledge, giveaways: giveawaysOf(reviews[position]).map(one => one.text) },
         });
     }
     return { questions, withoutIntent };
@@ -79,8 +79,8 @@ export function comparisonProblems(comparison, pair) {
     if (comparison.sameConcept === kinds.includes('different-concept')) {
         problems.push(`comparison.sameConcept is ${comparison.sameConcept}, and the flags do not agree with it`);
     }
-    if (pair.blindReview.answerableWithoutKnowledge && !kinds.includes('no-knowledge')) {
-        problems.push('comparison has no no-knowledge flag, and the blind reviewer needed no knowledge');
+    if (pair.blindReview.giveaways.length > 0 && !kinds.includes('giveaway')) {
+        problems.push('comparison has no giveaway flag, and the blind reviewer saw a giveaway');
     }
     return problems;
 }

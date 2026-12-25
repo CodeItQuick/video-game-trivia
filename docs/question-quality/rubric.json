@@ -1,5 +1,5 @@
 {
-    "version": "rubric-1",
+    "version": "rubric-2",
     "dimensions": [
         { "name": "Question clarity", "points": 20, "categories": ["comprehension", "brevity"] },
         { "name": "Sufficient context", "points": 15, "categories": ["sufficient-information"] },

@@ -41,10 +41,13 @@ export function reveal(blind, key, reviews) {
             confidence: review.confidence,
             verdict: review.verdict,
             contextFailures: contextFailures(review),
-            missingFacts: review.assumptions.filter(one => one.kind === 'missing').map(({ text, resolvedBy }) => ({ text, resolvedBy })),
+            missingFacts: review.assumptions.filter(one => ['missing', 'study-result'].includes(one.kind)).map(({ text, resolvedBy }) => ({ text, resolvedBy })),
             otherReadings: review.otherReadings,
             inferredObjective: review.inferredObjective,
-            answerableWithoutKnowledge: review.answerableWithoutKnowledge,
+            inferredConcept: review.inferredConcept,
+            solutionMethod: review.solutionMethod,
+            decisiveClues: review.decisiveClues,
+            assumedKnowledge: review.assumedKnowledge,
             categories: categoriesOf(review.findings),
             seriousCategories: categoriesOf(review.findings.filter(finding => finding.severity !== 'minor')),
         };
@@ -173,7 +176,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         console.log(`#${row.position}  ${row.verdict.padEnd(8)}  chose ${answer}  ${row.categories.join(', ')}`);
         for (const one of row.contextFailures) console.log(`      fails, ${one.reason}: ${one.text} Resolved by: ${one.resolvedBy}`);
         for (const one of row.otherReadings) console.log(`      other reading, ${one.removedByText ? 'removed by the text' : 'still open'}, leads to ${one.answer}: ${one.reading} Resolved by: ${one.resolvedBy}`);
-        if (row.answerableWithoutKnowledge) console.log('      a person who does not know the subject can pick this answer');
+        console.log(`      solved by ${row.solutionMethod}, concept: ${row.inferredConcept} Clues: ${row.decisiveClues.join(' | ') || 'none'} Needs: ${row.assumedKnowledge.join(' | ') || 'no knowledge'}`);
     }
     printCounts(results);
     const unsettled = results.filter(row => secondReviewReasons(row).length > 0);

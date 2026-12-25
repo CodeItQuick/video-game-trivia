@@ -22,7 +22,7 @@ test('a question with no finding gets 100, with the version of the rubric', () =
     const result = score();
 
     assert.equal(result.score, 100);
-    assert.equal(result.rubricVersion, 'rubric-1');
+    assert.equal(result.rubricVersion, 'rubric-2');
     assert.deepEqual(lost(result), []);
 });
 
@@ -62,6 +62,22 @@ test('a second defensible answer and a missing fact take points with no finding'
     ]);
 });
 
+test('a hidden study result and a giveaway take points with no finding', () => {
+    const result = score({
+        assumptions: [{ text: 'One partner scored higher.', kind: 'study-result', changesAnswer: true, resolvedBy: 'The scores.' }],
+        giveaways: [{ kind: 'leaked-key', explanation: 'The setup says it.', resolvedBy: 'Delete it.' }],
+    });
+
+    assert.deepEqual(lost(result), [
+        ['Sufficient context', 6, ['major: study-result-hidden: One partner scored higher.']],
+        ['Resistance to guesses', 2, ['major: answer-given-away: leaked-key: The setup says it.']],
+    ]);
+});
+
+test('a deduction from the stated facts that needs no knowledge takes no points', () => {
+    assert.equal(score({ solutionMethod: 'stated-facts', assumedKnowledge: [] }).score, 100);
+});
+
 test('a flag of the evidence scope review takes points for the evidence', () => {
     const scope = { ...PASSES, flags: [{ aspect: 'population', standing: 'wider', explanation: 'Only students.' }], notes: [{ kind: 'cause', explanation: 'A little.' }] };
 
@@ -90,7 +106,7 @@ test('the rubric fails when a category of a review has no dimension', () => {
     assert.deepEqual(rubricProblems({ ...RUBRIC, dimensions }), ["the category 'brevity' is not in exactly one dimension"]);
 });
 
-const recordOf = (scores, fields = {}) => ({ rubricVersion: 'rubric-1', promptVersion: 'reviewer-brief-7', scores, ...fields });
+const recordOf = (scores, fields = {}) => ({ rubricVersion: 'rubric-2', promptVersion: 'reviewer-brief-8', scores, ...fields });
 
 test('a comparison leaves out a dimension that one side did not measure', () => {
     const then = scoreOf({ row: ROW, review: { ...VALID, findings: [finding('comprehension', 'major')] }, correct: 'D', scope: undefined }, RUBRIC);
@@ -103,7 +119,7 @@ test('a comparison leaves out a dimension that one side did not measure', () => 
 test('a comparison of two rubric versions is refused', () => {
     const { problems, changes } = compareScores(recordOf([score()], { rubricVersion: 'rubric-0' }), recordOf([score()]));
 
-    assert.deepEqual(problems, ['the rubricVersion differs: rubric-0 and rubric-1. Score both again with one version.']);
+    assert.deepEqual(problems, ['the rubricVersion differs: rubric-0 and rubric-2. Score both again with one version.']);
     assert.equal(changes, undefined);
 });
 

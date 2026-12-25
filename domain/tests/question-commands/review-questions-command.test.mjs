@@ -31,7 +31,7 @@ describe('node domain/scripts/review-questions.mjs', { timeout: 60_000 }, () => 
         const { prepared } = prepare('--batch', '1');
 
         expect(prepared.map(one => one.positions)).toEqual([[1]]);
-        expect(path.basename(prepared[0].folder)).toMatch(/^rookie-brief-7-[\da-f]{8}$/);
+        expect(path.basename(prepared[0].folder)).toMatch(/^rookie-brief-8-[\da-f]{8}$/);
         const blindFile = path.join(folderOf(prepared[0]), 'blind.json');
         expect(existsSync(blindFile)).toBe(true);
     });
@@ -70,7 +70,7 @@ describe('node domain/scripts/review-questions.mjs', { timeout: 60_000 }, () => 
         repository.writeBank([first]);
         const [{ folder }] = prepare().prepared;
         const started = folderOf({ folder });
-        const older = started.replace('brief-7', 'brief-6');
+        const older = started.replace('brief-8', 'brief-7');
         renameSync(started, older);
 
         const again = prepare();

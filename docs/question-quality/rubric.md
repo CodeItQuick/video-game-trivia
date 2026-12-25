@@ -1,7 +1,8 @@
 # The scoring rubric
 
-Version: `rubric-1`. A reviewed question gets a score from 0 to 100 on this page.
-QUIZ-1232 wrote it on 2026-12-23. [rubric.json](rubric.json) holds the version, the
+Version: `rubric-2`. A reviewed question gets a score from 0 to 100 on this page.
+QUIZ-1232 wrote version 1 on 2026-12-23. Version 2, of QUIZ-1325, takes no points for a sound
+deduction, and it blocks a hidden study result and a giveaway. [rubric.json](rubric.json) holds the version, the
 points and the part of the points that a defect keeps. If you change one of them, or
 a definition below, give both files a new version.
 
@@ -22,8 +23,11 @@ The score lists the reason of each finding.
 
 - A reviewer that chose an answer that is not the key is a `blocker` for "Exactly one
   defensible answer".
-- A missing assumption, an undecided comparison and a second defensible answer are
-  `major`, also when the reviewer wrote no finding for them.
+- A missing assumption, a hidden study result, an undecided comparison, a second
+  defensible answer and a giveaway are `major`, also when the reviewer wrote no finding
+  for them.
+- Reasoning from the stated facts, relevant knowledge and elimination on substance take no
+  points. An easy question can have 100 points.
 - A question with no evidence scope review gets no points for "Evidence alignment",
   and the score says so. Its highest score is 85.
 
@@ -67,12 +71,22 @@ points.
 | No defensible answer | Two blind reviews |
 | A key that is factually wrong: `replace` | An investigation |
 | Missing necessary context | Two blind reviews, or an investigation |
+| A key that needs a study result that the question does not give | Two blind reviews, an investigation, or the comparison of the objectives |
+| An answer that a giveaway shows: its style, implausible alternatives or a leaked key | Two blind reviews, or an investigation |
 | Evidence that contradicts the key: `replace` | The evidence scope review: the direction is different |
 | A material misstatement of the research | The evidence scope review: another aspect does not match, or a material overstatement |
 | Numeric ranges that overlap | Rule QQ002 |
 | An explanation that contradicts the key | The explanation review |
 | A premise that the question does not disclose | The explanation review: the explanation adds it |
 | An objective that is not the written one | The comparison of the objectives |
+
+A result that decides something at work is still a hidden result when the question does not give
+it. A question that gives the data and asks what the data supports has no such defect.
+
+A verdict belongs to the version of the brief and of the rubric that `verdicts.json` names. The
+scripts refuse to give a present verdict to the reviews of an older brief. The old verdict stays
+readable, and it counts only while the words, the claims, the objective and the explanation stay
+the same.
 
 An investigation that does not decide gives `escalate`. A question that needs a second review
 or an investigation has no verdict until it is there.
@@ -92,7 +106,8 @@ no sentence is there without a use.
 ## Sufficient context: 15 points
 
 The setup and the question give each fact that the answer needs. A fact that a person
-who does this work knows does not have to be there.
+who does this work knows does not have to be there. A measured result that only a reader of
+the study knows has to be there.
 
 - **Poor:** "Why does the model write calls to the old API?" The answer needs the
   training cutoff and the release date, and the text gives neither.
@@ -130,8 +145,8 @@ The question asks for a decision or a diagnosis that a person makes at work.
 
 - **Poor:** "What percent of prompts did a 2026 study count as debugging?" No decision
   depends on the number.
-- **Acceptable:** "You plan a project with an agent. What share of the prompts goes to
-  repair?" The setup has a decision, but the question asks for the number.
+- **Acceptable:** "You plan a project with an agent. What is the name for the time that
+  goes to repair?" The setup has a decision, but the question asks for a term.
 - **Excellent:** "You plan a project with an agent, and the plan has no time for
   repair. What do you change?"
 
@@ -162,7 +177,8 @@ one level of detail.
 ## Resistance to guesses: 5 points
 
 The form of the answers does not show the key. Length, a qualifier, an absolute word
-and a word of the setup are parts of the form.
+and a word of the setup are parts of the form. A text that states the key, and wrong answers
+that nobody can believe, also show it. A player who reasons from the facts does not guess.
 
 - **Poor:** Three answers start with "All", and the key says "They often keep data for
   training".

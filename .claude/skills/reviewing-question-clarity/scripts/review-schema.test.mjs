@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { after, test } from 'node:test';
 import { defending, defense, VALID } from './review.fixture.mjs';
-import { contextFailures, readReviews, reviewProblems } from './review-schema.mjs';
+import { contextFailures, readReviews, REVIEW_SCHEMA, reviewProblems } from './review-schema.mjs';
 
 const QUESTION = { position: 3, questionKey: 'Ejt4I3JOPmor', question: 'What is the cause?' };
 const COMPARING = { ...QUESTION, question: 'What is the most likely cause?' };
@@ -243,7 +243,7 @@ test('a keep verdict on a question that fails for context is a problem', () => {
     const review = { ...VALID, assumptions: [MISSING] };
 
     assert.deepEqual(reviewProblems(review, QUESTION), [
-        'review.verdict is keep, and the review fails for context: The two tests share a database.',
+        'review.verdict is keep, and the review fails the question: The two tests share a database.',
     ]);
 });
 
@@ -271,7 +271,7 @@ test('a keep verdict with two defensible answers is a problem', () => {
     const review = { ...VALID, answerDefenses: defending(SECOND) };
 
     assert.deepEqual(reviewProblems(review, QUESTION), [
-        'review.verdict is keep, and the review fails for context: B: Two tests at the same time also give this failure.',
+        'review.verdict is keep, and the review fails the question: B: Two tests at the same time also give this failure.',
     ]);
 });
 
@@ -279,7 +279,7 @@ test('a keep verdict with no defensible answer is a problem', () => {
     const review = { ...VALID, answerDefenses: defending(defense('D', 'wrong', { resolvedBy: 'Name the shared table.' })) };
 
     assert.deepEqual(reviewProblems(review, QUESTION), [
-        'review.verdict is keep, and the review fails for context: D: The facts decide on D.',
+        'review.verdict is keep, and the review fails the question: D: The facts decide on D.',
     ]);
 });
 
@@ -293,7 +293,7 @@ test('an assumption of an unknown kind is a problem', () => {
     const review = { ...VALID, assumptions: [{ ...MISSING, kind: 'obvious' }] };
 
     assert.deepEqual(reviewProblems(review, QUESTION), [
-        "review.assumptions[0].kind is 'obvious', not one of 'stated', 'prior-knowledge', 'missing'",
+        "review.assumptions[0].kind is 'obvious', not one of 'stated', 'prior-knowledge', 'missing', 'study-result'",
     ]);
 });
 
@@ -341,6 +341,125 @@ test('a defensible answer that contradicts the scenario is a problem', () => {
     const review = { ...VALID, answerDefenses: defending({ ...SECOND, contradictsScenario: true }), verdict: 'reword', findings: [FINDING] };
 
     assert.deepEqual(reviewProblems(review, QUESTION), ['review calls B defensible, and its assumptions contradict the scenario']);
+});
+
+const HIDDEN = { text: 'The study ranks one partner above the other.', kind: 'study-result', changesAnswer: true, resolvedBy: 'Give the scores of both partners.' };
+const LEAKED = { kind: 'leaked-key', explanation: 'The setup says leftover data.', resolvedBy: 'Delete the last sentence.' };
+const FORM = { ...FINDING, part: 'answers', category: 'guess-resistance', explanation: 'D is twice as long.', recommendation: 'Shorten D.' };
+
+test('an answer that needs a hidden study result fails the question', () => {
+    assert.deepEqual(contextFailures({ ...VALID, assumptions: [HIDDEN] }), [
+        { reason: 'study-result-hidden', text: 'The study ranks one partner above the other.', resolvedBy: 'Give the scores of both partners.' },
+    ]);
+});
+
+test('a keep verdict on a question that needs a hidden study result is a problem', () => {
+    const review = { ...VALID, solutionMethod: 'study-result', assumptions: [HIDDEN] };
+
+    assert.deepEqual(reviewProblems(review, QUESTION), [
+        'review.verdict is keep, and the review fails the question: The study ranks one partner above the other.',
+    ]);
+});
+
+test('a hidden study result that does not change the answer passes, and still names what settles it', () => {
+    const problems = ['Give the scores.', ''].map(resolvedBy => reviewProblems({ ...VALID, assumptions: [{ ...HIDDEN, changesAnswer: false, resolvedBy }] }, QUESTION));
+
+    assert.deepEqual(problems, [[], ["review names no information that resolves 'The study ranks one partner above the other.'"]]);
+});
+
+test('a question that gives the data and asks what it supports can be kept', () => {
+    const data = { text: 'Partner A finished 8 of 10 tasks, and partner B finished 3.', kind: 'stated', changesAnswer: true, resolvedBy: '' };
+    const review = { ...VALID, solutionMethod: 'stated-facts', decisiveClues: ['A finished 8 of 10 tasks'], assumptions: [data] };
+
+    assert.deepEqual(reviewProblems(review, QUESTION), []);
+});
+
+test('each sound method can be kept, also when the answer needs no knowledge', () => {
+    const problems = ['stated-facts', 'relevant-knowledge', 'elimination'].map(solutionMethod => reviewProblems({ ...VALID, solutionMethod, assumedKnowledge: [] }, QUESTION));
+
+    assert.deepEqual(problems, [[], [], []]);
+});
+
+test('a leaked key and implausible alternatives fail the question', () => {
+    const jokes = { kind: 'implausible-alternatives', explanation: 'The others are jokes.', resolvedBy: 'Write three real causes.' };
+
+    assert.deepEqual(contextFailures({ ...VALID, giveaways: [LEAKED, jokes] }), [
+        { reason: 'answer-given-away', text: 'leaked-key: The setup says leftover data.', resolvedBy: 'Delete the last sentence.' },
+        { reason: 'answer-given-away', text: 'implausible-alternatives: The others are jokes.', resolvedBy: 'Write three real causes.' },
+    ]);
+});
+
+test('a form that shows the selected answer fails the question, with the fix of its finding', () => {
+    const review = { ...VALID, answerShownByForm: 'D', findings: [FORM] };
+
+    assert.deepEqual(contextFailures(review), [
+        { reason: 'answer-given-away', text: 'style: the form of the answers shows D', resolvedBy: 'Shorten D.' },
+    ]);
+});
+
+test('a form that points to another answer gives nothing away', () => {
+    assert.deepEqual(reviewProblems({ ...VALID, answerShownByForm: 'A' }, QUESTION), []);
+});
+
+test('a form that shows the selected answer needs a major finding', () => {
+    const review = { ...VALID, answerShownByForm: 'D', findings: [{ ...FORM, severity: 'minor' }], verdict: 'reword' };
+
+    assert.deepEqual(reviewProblems(review, QUESTION), [
+        'review says that the form shows the selected answer, and it has no major guess-resistance finding',
+        "review names no information that resolves 'style: the form of the answers shows D'",
+    ]);
+});
+
+test('a solution method that the other fields do not support is a problem', () => {
+    const problems = ['stated-facts', 'study-result', 'giveaway', 'guess'].flatMap(solutionMethod => reviewProblems({ ...VALID, solutionMethod, decisiveClues: [] }, QUESTION));
+
+    assert.deepEqual(problems, [
+        'review.solutionMethod is stated-facts, and the review names no decisive clue',
+        'review.solutionMethod is study-result, and the review names no study-result assumption that changes the answer',
+        'review.solutionMethod is giveaway, and the review names no giveaway of the selected answer',
+        'review.solutionMethod is guess, and the review names nothing that leaves the answer open',
+    ]);
+});
+
+test('a solution method that the other fields support has no problem', () => {
+    const fields = { verdict: 'reword', findings: [FINDING] };
+    const reviews = [
+        { ...fields, solutionMethod: 'study-result', assumptions: [HIDDEN] },
+        { ...fields, solutionMethod: 'giveaway', giveaways: [LEAKED] },
+        { ...fields, solutionMethod: 'guess', comparisons: [UNDECIDED] },
+    ];
+
+    assert.deepEqual(reviews.map(one => reviewProblems({ ...VALID, ...one }, QUESTION)), [[], [], []]);
+});
+
+// QUIZ-1283: the brief and the schema disagreed about these two cases.
+test('another reading always names what removes it, also when the text removes it', () => {
+    const review = { ...VALID, otherReadings: [{ reading: 'Which test runs first?', answer: 'B', removedByText: true, resolvedBy: '' }] };
+
+    assert.deepEqual(reviewProblems(review, QUESTION), ['review.otherReadings[0].resolvedBy is empty']);
+});
+
+test('an undecided comparing word names what settles it only when it changes the answer', () => {
+    const review = { ...VALID, verdict: 'reword', findings: [FINDING] };
+    const problems = [true, false].map(changesAnswer => reviewProblems({ ...review, comparisons: [{ ...UNDECIDED, changesAnswer, resolvedBy: '' }] }, QUESTION));
+
+    assert.deepEqual(problems, [["review names no information that resolves 'most likely: how often each cause occurs'"], []]);
+});
+
+test('the brief shows each field of the schema, and states the rule for resolvedBy that the schema has', () => {
+    const brief = readFileSync(new URL('../references/reviewer-brief.md', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+    const example = JSON.parse(brief.split('```json\n').at(-1).split('\n```')[0]);
+
+    assert.deepEqual(Object.keys(example), Object.keys(REVIEW_SCHEMA.properties));
+    assert.equal(example.promptVersion, 'reviewer-brief-8');
+    assert.match(brief, /- each other reading, also when the text removes it\./);
+    assert.match(brief, /- a comparing word with `isStated` `false` and `changesAnswer` `true`\./);
+});
+
+test('a review of an older brief does not pass as a present review', () => {
+    const review = { ...VALID, promptVersion: 'reviewer-brief-7' };
+
+    assert.deepEqual(reviewProblems(review, QUESTION), ["review.promptVersion is 'reviewer-brief-7', not one of 'reviewer-brief-8'"]);
 });
 
 test('a review that is null is a problem', () => {

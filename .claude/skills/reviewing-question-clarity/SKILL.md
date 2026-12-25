@@ -13,7 +13,8 @@ answer from the field name. This skill gives each question to a reader that sees
 only what a player sees, and it records what that reader understood.
 
 The review does not prove that a key is correct or wrong. It finds a question
-that a competent reader misreads, cannot answer, or can answer from its form.
+that a competent reader misreads, cannot answer, or can answer from its form. A clear puzzle
+that a careful reader solves from its facts is a good question (E105).
 
 ## Place in the question workflow
 
@@ -120,19 +121,22 @@ review passes. So each review is on disk before the key is revealed. It writes
 `results.json`, and it prints one line for each question and the counts.
 
 Under a question that **fails**, the script prints the reason and the information
-that resolves it. There are four reasons:
+that resolves it. There are six reasons:
 
 - `assumption-missing`: the answer needs a fact that the text does not give and that a person who knows the subject cannot know, and the answer changes without it.
 - `comparison-undecided`: nothing states what decides "best", "most likely", "most effective" or "first", and another reasonable choice changes the answer.
 - `second-answer`: a second answer is `defensible` under the given facts.
 - `no-answer`: no answer is `defensible`.
+- `study-result-hidden`: the answer needs a measured result, a size or a ranking that the text does not give, also when a decision at work depends on it. A question that gives the data and asks what the data supports does not fail.
+- `answer-given-away`: the style of the answers, a set of implausible alternatives or a leaked key shows the answer that the reviewer chose.
 
-A stated fact, prior knowledge and an `edge-case` answer do not fail a question. The
+A stated fact, prior knowledge, elimination on substance and an `edge-case` answer do not fail a question. The
 schema check rejects a `keep` on a question that fails, a `keep` with a blocker or a
 major finding, and a `keep` with another reading that the text does not remove.
 
 The script also prints each other reading with the information that removes it, and
-tells if that information is in the text. It prints each question that a person who does not know the subject can answer. Last, it names
+tells if that information is in the text. For each question it prints the solution method, the concept, the
+decisive clues and the assumed knowledge. Last, it names
 the questions that need a second review.
 
 ### 6. Run a second review on each conflict
@@ -179,8 +183,9 @@ refuses `false` with a cause that clears the question. It prints both objectives
 | `fact-missing` | The reviewers filled one gap with different assumptions | `blocked` |
 | `two-defensible-answers` | The given facts support a second answer | `blocked` |
 | `factual-defect` | The evidence does not support the key or a stated fact | `blocked` |
-| `evidence-unknown-to-reviewer` | The claim supports the key, and general knowledge leads to a different answer. The question tests the evidence, and that is valid | `cleared` |
-| `odd-review` | One review misread a fact that the text states. Quote the fact | `cleared` |
+| `evidence-unknown-to-reviewer` | The claim supports the key, and the text and general knowledge do not lead to it. The key needs a hidden study result. The fix gives the data in the question, or asks for the principle | `blocked` |
+| `answer-given-away` | The style, implausible alternatives or a leaked key shows the key | `blocked` |
+| `odd-review` | One review misread a fact or the data that the text states. Quote the words | `cleared` |
 | `open` | You cannot decide | `for-the-user` |
 
 Four rules hold for each investigation:
@@ -221,8 +226,9 @@ fix. Do not repair a comparison yourself. Send it to a new agent.
 |---|---|
 | `different-concept` | The question tests something else than its written objective |
 | `different-type` | The assessment type of the intent does not fit the question. Correct the type in the intent, or change the question |
-| `vocabulary`, `reading`, `research-trivia` (rule QQ030) | The question tests a term, careful reading or a study result by accident |
-| `no-knowledge` | A person who does not know the subject can choose the answer |
+| `vocabulary`, `reading` (rule QQ030) | The question tests a term or a hard sentence by accident |
+| `research-trivia` (rule QQ030) | The answer needs a study result that the text does not give. This is a critical defect |
+| `giveaway` | The style, implausible alternatives or a leaked key shows the answer. A sound deduction has no flag |
 
 ### 8. Review the evidence
 
@@ -274,13 +280,13 @@ script counts, and not the `verdict` field of one blind review.
 Two blind reviews, an investigation, a review that sees the evidence, or rule QQ002 does.
 An investigation that
 clears a conflict also gives back the points that the rejected claims took. `CRITICAL` in the
-script lists the ten defects, and `rubric.md` says what confirms each one.
+script lists the twelve defects, and `rubric.md` says what confirms each one.
 
 **Each new or changed question gets a blind review.** A question inside its word budget, or
 with no flag from a script, gets one too. The verdict script reads reviews only, so it gives no
 verdict to a question that nobody reviewed.
 
-A flag of step 7 other than `different-concept` and `no-knowledge` is not in the score. Give it to
+A flag of step 7 other than `different-concept` and `research-trivia` does not change the verdict. Give it to
 `sharpening-quiz-questions`. If the written objective is the weak part, change the intent, and
 report the old one.
 
@@ -351,20 +357,24 @@ the schema: each field is required, and no other field is allowed.
 | Field | Holds |
 |---|---|
 | `questionKey` | The key of the question, from `blind.json` |
-| `promptVersion` | The version of the brief: `reviewer-brief-7` |
+| `promptVersion` | The version of the brief: `reviewer-brief-8` |
 | `paraphrase` | The question in the words of the reviewer |
 | `inferredObjective` | What the question appears to test |
 | `givenInformation` | The facts that the text gives |
 | `explanationOnly` | The facts that make a good explanation, and that the answer does not need |
 | `selectedAnswer`, `selectedReason`, `confidence` | The label that the reviewer chose, the reason, and a number from 0 to 1 |
-| `answerableWithoutKnowledge` | `true` when a careful reader who never worked with software can find this answer |
-| `assumptions` | Each thing that the answer needs: `text`, `kind` (`stated`, `prior-knowledge` or `missing`), `changesAnswer`, `resolvedBy`. The only place for a missing fact |
+| `inferredConcept` | The concept or principle behind the question, in words that fit a different situation |
+| `solutionMethod` | `stated-facts`, `relevant-knowledge` or `elimination`, which are sound, or `study-result`, `giveaway` or `guess`. The schema check rejects a method that the other fields do not support |
+| `decisiveClues` | The words of the text that decide the answer |
+| `assumedKnowledge` | What a player must know, because the text does not say it |
+| `assumptions` | Each thing that the answer needs: `text`, `kind` (`stated`, `prior-knowledge`, `missing` or `study-result`), `changesAnswer`, `resolvedBy`. The only place for a missing fact |
 | `otherReadings` | Each other reasonable reading: `reading`, the `answer` that it leads to, `removedByText`, `resolvedBy`. The schema check rejects a `keep` when the text does not remove a reading |
 | `answerDefenses` | Each of the four answers one time: `answer`, `argument`, `assumptions`, `contradictsScenario`, `standing` (`defensible`, `edge-case` or `wrong`), `reason`, `resolvedBy` |
 | `strongestCompetitor` | The label of the best answer after the selected one |
 | `comparisons` | Each comparing word of the question: `word`, `decidedBy`, `isStated`, `changesAnswer`, `resolvedBy` |
 | `secondReadWords` | The words that need a second read |
-| `answerShownByForm` | The label that the form alone shows, or `""` |
+| `answerShownByForm` | The label that the form alone shows, or `""`. This is the test of the form with the question covered. `guess-keys.mjs` does the same test on a whole bank |
+| `giveaways` | Each other giveaway: `kind` (`implausible-alternatives` or `leaked-key`), `explanation`, `resolvedBy` |
 | `findings` | For each defect: `part`, `category`, `severity`, `explanation`, `recommendation` |
 | `verdict` | `keep`, `reword`, `replace` or `escalate` |
 
@@ -395,7 +405,17 @@ count how many swaps the new brief flags. `objective-brief-1` flagged 5 of 5, an
 none of the 5 objectives that were not swapped. Version 2 adds the assessment type.
 In two runs on the ten corrected questions, with five types swapped in each,
 `objective-brief-2` flagged 10 of 10 swapped types. It also flagged 2 of 10 original
-types, of questions 9 and 10, and those two flags look correct.
+types, of questions 9 and 10, and those two flags look correct. `objective-brief-3` (QUIZ-1325)
+replaces `no-knowledge` with `giveaway`, and it has no measurement yet.
+
+**A new version does not touch an old review.** The scripts of steps 4 to 9 refuse the reviews of an
+older brief, because such a review does not have the present fields. Do not edit or convert it. Its
+`results.json` and `verdicts.json` stay readable: `--count` groups them by version, and
+`node domain/scripts/review-questions.mjs --status` uses the stored verdict while the question stays the same. That status names the old
+versions. A new claim, objective, explanation or wording ends the approval.
+
+`reviewer-brief-8` (QUIZ-1325) has no measurement yet. It replaces `answerableWithoutKnowledge` with the solution
+method, the clues, the assumed knowledge and the concept, and it corrects the rule for `resolvedBy`.
 
 | Brief, on 2026-12-22 | `keep` on the defective ten | `keep` on the corrected ten |
 |---|---|---|
@@ -442,9 +462,9 @@ excused weak answers. On defective question 2, whose wrong answers have no relat
 question, it gave a `major` finding on `distractor-quality` in 2 of 5 runs. Versions 4 and
 6 gave it in 5 of 5. Version 6 asks the reviewer to count the credible wrong answers.
 
-**The flag `answerableWithoutKnowledge` does not separate the sets.** Version 4 set it on
-7 of the defective ten and on 7 of the corrected ten. Do not act on the flag alone. Act
-on a `major` finding.
+**The old flag `answerableWithoutKnowledge` did not separate the sets.** Version 4 set it on
+7 of the defective ten and on 7 of the corrected ten, because it put a sound deduction and a
+giveaway in one group. Version 8 dropped it.
 
 ## Evidence scope review
 
