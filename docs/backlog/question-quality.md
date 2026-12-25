@@ -4077,7 +4077,7 @@ each one. `questions:coverage` is a new command. The job `check-questions` of `c
 takes about 4.5 s with `--changed` and about 5.3 s whole, as before. `panel-ambiguity` is a recorded known miss, which the report names.
 
 ### QUIZ-1333 · Pilot the new approach on the Vibe Coding quiz
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-1324, QUIZ-1325, QUIZ-1326, QUIZ-1327, QUIZ-1328, QUIZ-1329
 **Discovered by:** the Vibe Coding review on 2026-12-25. The 9/10 run missed the screenshot ranking for a defensible reason. A wholesale rewrite would hide whether the new rules help.
 
@@ -4091,6 +4091,13 @@ takes about 4.5 s with `--changed` and about 5.3 s whole, as before. `panel-ambi
 - Run the old and new cases blind against the same criteria. Show every changed key, verdict, alternative, transfer example and evidence boundary. Require zero unresolved blockers and no increase in form-only leakage on the fixed set.
 - Exercise a ten-question sitting and review screen. Record cost, elapsed time and unresolved learner evidence. Recommend expand, revise or stop. Leave the other banks untouched. Run final integrated checks after merging the parallel branches.
 - Rewrite `docs/question-quality/remediation.md` for the next bank, so that it starts from objectives. QUIZ-1294 to QUIZ-1321 follow it.
+
+
+**Shipped:** all 400 questions of `domain/src/vibe-coding-questions/` are new, each with an objective, a situation and approved reviews.
+The commits are in four stacked branches: `quiz-1333` (junior), `quiz-1333-mid`, `quiz-1333-staff` and `quiz-1333-senior`.
+`docs/question-quality/vibe-coding-pilot.md` holds the comparison, the cost of about 21.8 million tokens, the sampled questions and the
+recommendation: revise, then expand to one bank. `docs/question-quality/remediation.md` starts from objectives now. No learner evidence exists yet.
+QUIZ-1335, QUIZ-1336 and QUIZ-1337 hold what the pilot found.
 
 ### QUIZ-1334 · Settle the two test questions where the new reviewer disagrees with the expected result
 **Type:** Bug | **Priority:** P1 | **Status:** ✅ Done
@@ -4245,6 +4252,6 @@ miss is `panel-ambiguity`, and `docs/question-quality/transfer-cases.md` names i
 | QUIZ-1330 | Measure learning on a different example | E105 Teach Transferable Concepts in Developer Quizzes | P2 | Yes |
 | QUIZ-1331 | Practise a lesson concept in a fresh quiz scenario | E105 Teach Transferable Concepts in Developer Quizzes | P2 | Yes |
 | QUIZ-1332 | Enforce the new review rules on changed questions | E105 Teach Transferable Concepts in Developer Quizzes | P1 | Yes |
-| QUIZ-1333 | Pilot the new approach on the Vibe Coding quiz | E105 Teach Transferable Concepts in Developer Quizzes | P1 | No |
+| QUIZ-1333 | Pilot the new approach on the Vibe Coding quiz | E105 Teach Transferable Concepts in Developer Quizzes | P1 | Yes |
 | QUIZ-1334 | Settle the two test questions where the new reviewer disagrees with the expected result | E105 Teach Transferable Concepts in Developer Quizzes | P1 | Yes |
 | QUIZ-1335 | QQ029 asks for a claim where the guide of the assessment types does not | E101 Question Quality Regression Suite | P3 | No |
