@@ -218,7 +218,7 @@ const effortTuningQuestions = [
         "kind": "term",
         "verdict": "good",
         "acceptedByUser": true,
-        "reason": "\"Optimistic\" and \"pessimistic locking\" are the established names, and the question tests the difference.",
+        "reason": "\"Optimistic\" and \"pessimistic locking\" are the established names, and the question tests the difference. Only the key has a semicolon, which shows it (QQ007). QUIZ-1353 corrects this.",
         "terms": [
             "optimistic locking",
             "pessimistic locking"
@@ -264,7 +264,7 @@ const effortTuningQuestions = [
         "kind": "concise",
         "verdict": "good",
         "acceptedByUser": true,
-        "reason": "66 words. The player must know that a saga commits each step and compensates, and that 2PC holds locks. The wrong answers are real confusions of the two.",
+        "reason": "66 words. The player must know that a saga commits each step and compensates, and that 2PC holds locks. The wrong answers are real confusions of the two. Only the key has a semicolon, which shows it (QQ007). QUIZ-1353 corrects this.",
         "defects": [],
         "setup": "An order spans three services and must not leave stock reserved when payment fails.",
         "question": "What is the difference between saga pattern and two-phase commit?",

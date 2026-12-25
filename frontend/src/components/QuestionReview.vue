@@ -51,9 +51,8 @@ const hasWhy = computed(() => {
     >
       {{ heading }}{{ isPartialAnswer ? ' - Partial Credit' : '' }}
     </h3>
-    <!-- Same order of emphasis as GamePlay: the setup leads, the stem follows. -->
-    <p v-if="review.setup" class="mb-2 text-lg font-semibold leading-relaxed">{{ review.setup }}</p>
-    <p class="mb-4" :class="review.setup ? 'text-base text-text-secondary' : 'text-lg font-semibold'">{{ review.questionText }}</p>
+    <p v-if="review.setup" class="question-setup">{{ review.setup }}</p>
+    <p class="mb-4 text-lg font-semibold">{{ review.questionText }}</p>
 
     <!-- Ordered by CSS so the Why markup exists once, whichever side it sits on -->
     <div class="flex flex-col">

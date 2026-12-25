@@ -45,6 +45,18 @@ describe('PracticePage', () => {
     expect(answers).toEqual(['Answer A', 'Answer B', 'Answer C', 'Answer D']);
   });
 
+  // QUIZ-1336. The heading takes the focus, so it holds the setup too.
+  it('puts the setup before the question in the heading', async () => {
+    const session = asking('Q1', 0);
+    stubApi({ [SESSION]: { body: { ...session, question: { ...session.question, setup: 'A scenario. It has two sentences.' } } } });
+    const wrapper = await mountPage();
+
+    const parts = textsAt(wrapper, '.practice-question h2 > span');
+    const setup = textAt(wrapper, '.question-setup');
+    expect(parts).toEqual(['A scenario. It has two sentences.', 'Q1']);
+    expect(setup).toBe('A scenario. It has two sentences.');
+  });
+
   it('sends the place of the chosen answer, and the time on the screen', async () => {
     vi.useFakeTimers({ toFake: ['performance'], now: 0 });
     stubApi({ [SESSION]: { body: asking('Q1', 0) }, [`POST ${ANSWERS}`]: { body: reply(true) } });

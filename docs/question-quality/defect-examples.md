@@ -181,7 +181,7 @@ Expected: `good`. 40 words. The player must know that a failed compare-and-swap 
 > - Two-phase commit works across services while sagas work in one process
 > - Two-phase commit scales better because no coordinator is involved
 
-Expected: `good`. 66 words. The player must know that a saga commits each step and compensates, and that 2PC holds locks. The wrong answers are real confusions of the two.
+Expected: `good`. 66 words. The player must know that a saga commits each step and compensates, and that 2PC holds locks. The wrong answers are real confusions of the two. Only the key has a semicolon, which shows it (QQ007). QUIZ-1353 corrects this.
 
 ### 14.7 Long with a written reason: must pass
 
@@ -237,7 +237,7 @@ Expected: `good`. "Transitive dependency" and "lockfile" are the established nam
 > - Pessimistic locking detects conflicts after the transaction commits
 > - Pessimistic locking applies to databases and never to in-memory state
 
-Expected: `good`. "Optimistic" and "pessimistic locking" are the established names, and the question tests the difference.
+Expected: `good`. "Optimistic" and "pessimistic locking" are the established names, and the question tests the difference. Only the key has a semicolon, which shows it (QQ007). QUIZ-1353 corrects this.
 
 ## Part 2: for measurement only
 

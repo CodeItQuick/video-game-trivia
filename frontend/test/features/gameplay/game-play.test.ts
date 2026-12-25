@@ -533,6 +533,21 @@ const answerQuestionNamed = async (wrapper: ReturnType<typeof mount>, questionTe
   await flushPromises();
 };
 
+// QUIZ-1336.
+describe('GamePlay – setup', () => {
+  it('puts the setup before the question, and outside its heading', async () => {
+    const wrapper = await mountGamePlayAndFlush({ ask: { setup: 'A scenario. It has two sentences.' } });
+    const texts = wrapper.findAll('.question-setup, h3').map(element => element.text());
+    expect(texts).toEqual(['A scenario. It has two sentences.', 'What is 2+2?']);
+  });
+
+  it('shows no setup for a question without one', async () => {
+    const wrapper = await mountGamePlayAndFlush();
+    const setups = wrapper.findAll('.question-setup');
+    expect(setups).toHaveLength(0);
+  });
+});
+
 describe('GamePlay – feedback', () => {
   it('offers no feedback before the first answer', async () => {
     const wrapper = await mountGamePlayAndFlush();
@@ -545,6 +560,13 @@ describe('GamePlay – feedback', () => {
     await answerQuestionNamed(wrapper, 'First');
     const named = wrapper.get('.question-report__question').text();
     expect(named).toBe('A scenario. First');
+  });
+
+  it('sets the setup of the last question apart from the question', async () => {
+    const wrapper = await mountGamePlayAndFlush();
+    await answerQuestionNamed(wrapper, 'First');
+    const parts = wrapper.findAll('.question-report__question > span').map(element => element.text());
+    expect(parts).toEqual(['A scenario.', 'First']);
   });
 
   it('keeps the form on its question while the player writes', async () => {
