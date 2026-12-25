@@ -62,6 +62,8 @@ key, when the question fails, or when the first review escalates it or states a 
 defect. A conflict between the two reviews gets an investigation. Its result is a
 blocked question, a cleared question, or a question for the user. Then another agent
 compares the objective that the reviewer inferred with the `intent` of the question.
+The reviewer judges the reading effort and the difficulty apart, and it never sees the tier. A script compares the
+difficulty with the tier after the review.
 The reviews are in `docs/question-quality/reviews/`. Last, one more agent, which sees the
 key, reviews the explanation. Rule QQ031 of `check-questions --since` fails a new or changed
 question until that review approves its present words and evidence claims. Rules QQ034, QQ035 and QQ036 of

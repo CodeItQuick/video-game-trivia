@@ -69,8 +69,10 @@ in each later step if that command wrote the form.
 
 ```
 cd domain
-npm run blind-questions -- src/<area>-questions/<file>.ts --out ../docs/question-quality/reviews/<area>-questions/<file> --only 12,13,14
+npm run blind-questions -- src/<area>-questions/<file>.ts --out ../docs/question-quality/reviews/<area>-questions/<batch> --only 12,13,14
 ```
+
+`<batch>` is a neutral name, such as `batch-12`. The reviewer sees the path, and the name of the bank file is its tier.
 
 The script writes two files to the folder. `blind.json` holds the setup, the
 question and the four answers of each question, in a shuffled order under the
@@ -87,7 +89,7 @@ node .claude/skills/reviewing-question-clarity/scripts/batch-prompts.mjs <folder
 
 The script writes one prompt file for each ten questions, and prints its path. Each prompt is
 `references/reviewer-brief.md`, word for word, with a list of questions. It leaves out a question
-that has a review. For each prompt file, spawn one fresh agent of the type `question-reviewer`,
+that has a review, and it stops when the path shows the tier. For each prompt file, spawn one fresh agent of the type `question-reviewer`,
 with only this text: "Read the file <path> and do exactly what it says. It is your complete task.
 Open no other file than the ones it names." That agent type has two tools, so it starts with a
 small context. If the type is not available, use a general agent.
@@ -101,7 +103,7 @@ results of the same version.
 ### 4. Check the reviews
 
 ```
-node .claude/skills/reviewing-question-clarity/scripts/review-schema.mjs docs/question-quality/reviews/<area>-questions/<file>
+node .claude/skills/reviewing-question-clarity/scripts/review-schema.mjs docs/question-quality/reviews/<area>-questions/<batch>
 ```
 
 The script fails when a review is missing, is not JSON, or does not fit the
@@ -113,7 +115,7 @@ fails, report the question and the problem line.
 ### 5. Reveal the key
 
 ```
-node .claude/skills/reviewing-question-clarity/scripts/reveal-reviews.mjs docs/question-quality/reviews/<area>-questions/<file>
+node .claude/skills/reviewing-question-clarity/scripts/reveal-reviews.mjs docs/question-quality/reviews/<area>-questions/<batch>
 ```
 
 The script runs the check of step 4 again, and it reads `key.json` only when each
@@ -139,6 +141,15 @@ tells if that information is in the text. For each question it prints the soluti
 decisive clues and the assumed knowledge. Last, it names
 the questions that need a second review.
 
+It keeps judgments and measurements apart, on the screen and in `results.json`:
+
+- `judged`: what the reviewer judged. The difficulty, the reading effort, who finds the answer, the sentences to remove
+  and the unclear phrases.
+- `measured`: the words that the script counted, also the words of the sentences to remove.
+- `intentFindings`: the script compares the difficulty with the tier of the file, and `outsiderFindsAnswer` with
+  `needsSoftwareKnowledge` of the intent. A difference is a finding with a reason and a correction. The reviewer saw neither
+  one, so do not ask it to explain the difference. The finding takes no points, and `verdicts.json` lists it as an improvement.
+
 ### 6. Run a second review on each conflict
 
 One review does not decide the fate of a question. `reveal-reviews.mjs` asks for a
@@ -151,7 +162,7 @@ word, the same question object from `blind.json`, and `<folder>/second-reviews/<
 output file. A second review has no batch. Tell the agent nothing about the first review or the reason. Then run:
 
 ```
-node .claude/skills/reviewing-question-clarity/scripts/compare-reviews.mjs docs/question-quality/reviews/<area>-questions/<file>
+node .claude/skills/reviewing-question-clarity/scripts/compare-reviews.mjs docs/question-quality/reviews/<area>-questions/<batch>
 ```
 
 The script checks the second reviews by the same schema. It prints the answer, the
@@ -198,7 +209,7 @@ Four rules hold for each investigation:
 ### 7. Compare the objectives
 
 ```
-node .claude/skills/reviewing-question-clarity/scripts/compare-objectives.mjs --prepare docs/question-quality/reviews/<area>-questions/<file>
+node .claude/skills/reviewing-question-clarity/scripts/compare-objectives.mjs --prepare docs/question-quality/reviews/<area>-questions/<batch>
 ```
 
 The script writes `objectives.json`: the objective that the reviewer inferred, next
@@ -216,7 +227,7 @@ the explanation review, as [one agent for the reviews that see the key](#one-age
 shows. Then check the result:
 
 ```
-node .claude/skills/reviewing-question-clarity/scripts/compare-objectives.mjs docs/question-quality/reviews/<area>-questions/<file>
+node .claude/skills/reviewing-question-clarity/scripts/compare-objectives.mjs docs/question-quality/reviews/<area>-questions/<batch>
 ```
 
 It writes `objective-results.json`, and prints each flag with an explanation and a
@@ -259,7 +270,7 @@ first, because a draft that fails the evidence needs no other review.
 ### 9. Give the verdict, and act on it
 
 ```
-node .claude/skills/reviewing-question-clarity/scripts/verdict-reviews.mjs docs/question-quality/reviews/<area>-questions/<file>
+node .claude/skills/reviewing-question-clarity/scripts/verdict-reviews.mjs docs/question-quality/reviews/<area>-questions/<batch>
 ```
 
 The script scores each question on `docs/question-quality/rubric.md`, and it writes
@@ -320,7 +331,7 @@ A question with a `reword` or a `replace` goes to an author agent, and each draf
 reviews. The loop stops after three failed drafts, and then the user gets the question with its
 history. The bank file does not change before a draft is accepted.
 
-`L` is a new folder, `docs/question-quality/reviews/<area>-questions/<file>-<position>-loop`.
+`L` is a new folder, `docs/question-quality/reviews/<area>-questions/loop-<n>`.
 
 1. If the question has no `intent`, write one from the present words first
    (`sharpening-quiz-questions/references/intent-and-identity.md`). The loop keeps it.
@@ -357,22 +368,25 @@ the schema: each field is required, and no other field is allowed.
 | Field | Holds |
 |---|---|
 | `questionKey` | The key of the question, from `blind.json` |
-| `promptVersion` | The version of the brief: `reviewer-brief-8` |
+| `promptVersion` | The version of the brief: `reviewer-brief-9` |
 | `paraphrase` | The question in the words of the reviewer |
 | `inferredObjective` | What the question appears to test |
 | `givenInformation` | The facts that the text gives |
-| `explanationOnly` | The facts that make a good explanation, and that the answer does not need |
 | `selectedAnswer`, `selectedReason`, `confidence` | The label that the reviewer chose, the reason, and a number from 0 to 1 |
 | `inferredConcept` | The concept or principle behind the question, in words that fit a different situation |
 | `solutionMethod` | `stated-facts`, `relevant-knowledge` or `elimination`, which are sound, or `study-result`, `giveaway` or `guess`. The schema check rejects a method that the other fields do not support |
 | `decisiveClues` | The words of the text that decide the answer |
 | `assumedKnowledge` | What a player must know, because the text does not say it |
+| `developerFindsAnswer`, `outsiderFindsAnswer` | If a developer who works with the subject finds the answer, and if an intelligent reader with no software knowledge finds it. The schema check rejects a `keep` when no developer finds it |
+| `difficulty` | `Beginner`, `Intermediate`, `Advanced` or `Expert`, by [the difficulty rubric](../../../docs/question-quality/difficulty.md) |
 | `assumptions` | Each thing that the answer needs: `text`, `kind` (`stated`, `prior-knowledge`, `missing` or `study-result`), `changesAnswer`, `resolvedBy`. The only place for a missing fact |
 | `otherReadings` | Each other reasonable reading: `reading`, the `answer` that it leads to, `removedByText`, `resolvedBy`. The schema check rejects a `keep` when the text does not remove a reading |
 | `answerDefenses` | Each of the four answers one time: `answer`, `argument`, `assumptions`, `contradictsScenario`, `standing` (`defensible`, `edge-case` or `wrong`), `reason`, `resolvedBy` |
 | `strongestCompetitor` | The label of the best answer after the selected one |
 | `comparisons` | Each comparing word of the question: `word`, `decidedBy`, `isStated`, `changesAnswer`, `resolvedBy` |
-| `secondReadWords` | The words that need a second read |
+| `removableSentences` | Each sentence or detail that changes no reasoning when it is gone: `quote`, `reason`. The schema check rejects a quote that the question does not have |
+| `unclearPhrases` | Each phrase that needs a second read or that a developer does not say: `quote`, `developerSays` |
+| `readingEffort` | `low`, `medium` or `high`. It never changes the difficulty |
 | `answerShownByForm` | The label that the form alone shows, or `""`. This is the test of the form with the question covered. `guess-keys.mjs` does the same test on a whole bank |
 | `giveaways` | Each other giveaway: `kind` (`implausible-alternatives` or `leaked-key`), `explanation`, `resolvedBy` |
 | `findings` | For each defect: `part`, `category`, `severity`, `explanation`, `recommendation` |
@@ -414,8 +428,12 @@ older brief, because such a review does not have the present fields. Do not edit
 `node domain/scripts/review-questions.mjs --status` uses the stored verdict while the question stays the same. That status names the old
 versions. A new claim, objective, explanation or wording ends the approval.
 
-`reviewer-brief-8` (QUIZ-1325) has no measurement yet. It replaces `answerableWithoutKnowledge` with the solution
-method, the clues, the assumed knowledge and the concept, and it corrects the rule for `resolvedBy`.
+`reviewer-brief-8` (QUIZ-1325) replaces `answerableWithoutKnowledge` with the solution method, the clues, the assumed
+knowledge and the concept. `docs/question-quality/regression-set.md` and `transfer-cases.md` hold its measurements.
+
+`reviewer-brief-9` (QUIZ-1342) judges the reading effort and the technical depth apart. It has no measurement yet. Compare it
+with version 8 on the effort group and on the transfer cases, and keep it only when it finds more defects and rejects no more
+good questions.
 
 | Brief, on 2026-12-22 | `keep` on the defective ten | `keep` on the corrected ten |
 |---|---|---|
@@ -477,7 +495,7 @@ this review.
 1. Prepare the input. `--only` takes the positions of the new and changed questions.
 
    ```
-   node .claude/skills/reviewing-question-clarity/scripts/evidence-scope.mjs --prepare domain/src/<area>-questions/<file>.ts --out docs/question-quality/reviews/<area>-questions/<file>/scope --only 12,13
+   node .claude/skills/reviewing-question-clarity/scripts/evidence-scope.mjs --prepare domain/src/<area>-questions/<file>.ts --out docs/question-quality/reviews/<area>-questions/<batch>/scope --only 12,13
    ```
 
    The script writes `scope.json`: each question with its correct answer, and each
@@ -531,7 +549,7 @@ review to the agent of a blind review, and never give a blind reviewer `explanat
 
    ```
    cd domain
-   npm run explanation-input -- src/<area>-questions/<file>.ts --out ../docs/question-quality/reviews/<area>-questions/<file> --only 12,13,14
+   npm run explanation-input -- src/<area>-questions/<file>.ts --out ../docs/question-quality/reviews/<area>-questions/<batch> --only 12,13,14
    ```
 
 2. Run `batch-prompts.mjs` with `--kinds explanation`, as in step 3 of the process. The brief is
@@ -539,7 +557,7 @@ review to the agent of a blind review, and never give a blind reviewer `explanat
 3. Check the reviews. Do not repair a review yourself. Send it to a new agent.
 
    ```
-   node .claude/skills/reviewing-question-clarity/scripts/explanation-reviews.mjs docs/question-quality/reviews/<area>-questions/<file>
+   node .claude/skills/reviewing-question-clarity/scripts/explanation-reviews.mjs docs/question-quality/reviews/<area>-questions/<batch>
    ```
 
 | Status | Means | What to do |
