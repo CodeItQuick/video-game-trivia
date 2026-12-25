@@ -54,6 +54,14 @@ test('a short-form question inside every budget has no reason', () => {
     assert.deepEqual(frictionReasons(question(), BUDGETS), []);
 });
 
+test('a block is no sentence of the setup, and it ends the sentence before it', () => {
+    const block = '```log\nOne. Two. Three. Four.\n```';
+    assert.deepEqual(frictionReasons(question({ setup: `${block}\nThe log says this:\n${block}\nThe job stops.` }), BUDGETS), []);
+    assert.deepEqual(frictionReasons(question({ setup: `The job runs. The log says:\n${block}\nThe job stops.` }), BUDGETS), [
+        { level: 'warning', text: 'setup is 3 sentences (recommended 2 for short form)' },
+    ]);
+});
+
 test('a setup past the target is a warning', () => {
     assert.deepEqual(frictionReasons(question({ setup: words(41) }), BUDGETS), [
         { level: 'warning', text: 'setup is 41w (target 25 to 40)' },

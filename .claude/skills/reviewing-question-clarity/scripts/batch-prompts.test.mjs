@@ -41,6 +41,15 @@ test('a blind prompt holds each question and no placeholder', () => {
     assert.doesNotMatch(text, /<THE QUESTION|<OUTPUT FILE/);
 });
 
+test('a prompt shows a block with its line breaks, and names its question', () => {
+    const folder = reviewFolder();
+    const setup = 'The log says:\n```log\n02:00 start\n02:01 stop\n```';
+    writeFileSync(join(folder, 'blind.json'), JSON.stringify({ questions: [{ position: 3, setup: 'The job stops.' }, { position: 5, setup }] }));
+    assert.equal(run(folder, '--kinds', 'blind').status, 0);
+    const [, shown] = prompt(folder, 'blind-1.md').split('## Questions')[1].split('\n]\n```\n');
+    assert.equal(shown, '\nThe setup of position 5, with its line breaks:\n\nThe log says:\n```log\n02:00 start\n02:01 stop\n```\n');
+});
+
 /** A copy of a review folder below a folder with this name, with one question of a senior file. */
 function folderNamed(name) {
     const folder = join(reviewFolder(), name);

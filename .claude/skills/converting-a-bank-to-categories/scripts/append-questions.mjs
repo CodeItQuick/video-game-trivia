@@ -34,9 +34,15 @@ function allStems(questionsRoot) {
     return owners;
 }
 
+// A setup with a block is a list of its lines, so that a person can read it. QUIZ-1344.
+function renderSetup(setup) {
+    const lines = setup.split('\n').map(line => `'${escape(line)}'`);
+    return lines.length === 1 ? lines[0] : `[\n${lines.map(line => `            ${line},\n`).join('')}        ].join('\\n')`;
+}
+
 function renderQuestion(q) {
     const lines = ['    {'];
-    if (q.setup) lines.push(`        setup: '${escape(q.setup)}',`);
+    if (q.setup) lines.push(`        setup: ${renderSetup(q.setup)},`);
     lines.push(`        question: '${escape(q.question)}',`);
     for (const k of ['a', 'b', 'c', 'e']) lines.push(`        ${k}: '${escape(q[k])}',`);
     lines.push(`        mmr: ${q.mmr},`);
