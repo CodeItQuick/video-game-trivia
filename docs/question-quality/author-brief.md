@@ -43,7 +43,7 @@ about the study.
 3. Write the decisive clue: the fact that makes the key better than each other answer.
 4. **Ask if code, a log, a configuration or a table says the scenario in fewer words than prose.** If it does, use it: 12 lines at most,
    only the lines that the answer needs, real names, valid syntax, and messages that the tool really prints. `structure-rules.md`, rule 8,
-   has the form. The screens show no table yet, so write prose for a table.
+   has the form of a block. Rule 9 has the form of a table, for a comparison of values, and of an ordered list, for an order of events.
 5. Write the setup, the question and the four answers. For each wrong answer, write what that player misunderstands. Then
    delete each sentence, name, date and number that changes no reasoning.
 6. Read the ledger rows. Give each row to the one question that it supports best, and use it one time at most. Aim at a row for half of your
@@ -105,7 +105,7 @@ When you hesitate between two angles, take the simplest question that practices 
 
 - `format`: `'standard'`, or `'scenario'` when the answer depends on several facts. For both, write a setup of 25 to 40 words, answers of
   5 to 10 words and 60 to 85 words in total. More than 60, 15 or 100 needs a written reason. Never cut a fact that the answer needs.
-  A block does not count. Write a setup with a block as a list of lines with `.join('\n')`, and name the language after the first fence.
+  A block and the cells of a table do not count, and the steps of a list do. Write a setup with one of them as a list of lines with `.join('\n')`, and name the language of a block after the first fence.
 - `question` is one sentence and differs from each other question of the bank.
 - `c` is the correct answer. Keep `mmr` and the first tag. Exactly two tags. Write no `id`.
 - `explanation`: one paragraph. **The first sentence is the general idea, in words that hold with no name or number of this case.** Then

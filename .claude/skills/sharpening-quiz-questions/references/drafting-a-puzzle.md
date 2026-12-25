@@ -138,8 +138,7 @@ $ python app.py
 ModuleNotFoundError: No module named 'color_kit'
 ```
 
-`structure-rules.md`, rule 8, has the form of a block in a bank file. The screens show no table yet, so write prose for a
-table.
+`structure-rules.md`, rule 8, has the form of a block in a bank file. Rule 9 has the form of a table and of an ordered list.
 
 Then write the prose as you say it to a colleague at the next desk (`language-rules.md`). Delete each sentence that
 changes no reasoning (`context-checklist.md`, section 9). The targets for the length are in `Three Formats` of `SKILL.md`.
