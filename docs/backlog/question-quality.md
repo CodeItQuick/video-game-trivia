@@ -4444,7 +4444,15 @@ one. One file of 100 questions tests the new rules for less, and the other three
 - QUIZ-1294 to QUIZ-1321 name the new procedure, or this ticket closes them with the reason
 
 ### QUIZ-1350 · Give a ten-question quiz a planned mix of difficulty
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-25. Each quiz on one bank draws two junior, five mid and three senior questions, in a random order. `DIFFICULTY_MIX` in
+`tiered-questioner.ts` holds the mix. A repeated mistake takes the place of the nearest planned question, a drafted topic comes before the mix, and
+the nearest tier fills a short one. The role tests keep their climb. The quizzes with no tiers do not change: `folklore`, `grade-the-claim`,
+`mbti`, `leadership` and `work-style`.
+**Staff questions** stay reachable in the role tests, for a player who reached that tier, after a mistake on one, and when the other tiers are used
+up. The `frontend` bank is in no role test. A player of that bank meets a staff question after about 30 quizzes, or earlier with a topic.
+**Titles:** the planned mix gives fewer points, so the user chose lower title limits. They changed in the developer quiz and in 21 others. A
+branch still needs the points of six staff questions, so in most banks it needs two quizzes or more.
 **Depends on:** QUIZ-1340
 **Covers:** 6.7, 6.9
 **Discovered by:** the user on 2026-12-25. The criteria ask for two Beginner, five Intermediate and three Advanced questions. The quiz draws at random.
@@ -4637,7 +4645,7 @@ to correct.
 | QUIZ-1347 | Rewrite one Vibe Coding file as the pilot | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
 | QUIZ-1348 | Let developers judge the rewritten questions | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
 | QUIZ-1349 | Decide on the other files and the other banks | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
-| QUIZ-1350 | Give a ten-question quiz a planned mix of difficulty | E106 Reduce Reading Effort and Increase Technical Depth | P3 | No |
+| QUIZ-1350 | Give a ten-question quiz a planned mix of difficulty | E106 Reduce Reading Effort and Increase Technical Depth | P3 | Yes |
 | QUIZ-1351 | Correct the minor findings of the E105 review | E101 Question Quality Regression Suite | P2 | No |
 | QUIZ-1352 | Stop two rules that flag correct text in the effort group | E106 Reduce Reading Effort and Increase Technical Depth | P3 | Yes |
 | QUIZ-1353 | Reword the 52 keys that a semicolon shows | E106 Reduce Reading Effort and Increase Technical Depth | P2 | No |
