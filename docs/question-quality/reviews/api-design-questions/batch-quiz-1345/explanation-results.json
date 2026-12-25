@@ -1,0 +1,23 @@
+{
+  "bank": "api-design-questions",
+  "file": "api-developer.ts",
+  "results": [
+    {
+      "position": 10,
+      "questionKey": "Gcs9Cw/5TmHe",
+      "explanationKey": "GkMpmcjxZkSC",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A check on a shared value protects a rule only when nothing else can change that value between the check and the write. Put the check and the write in one atomic operation.",
+        "situation": "A sign-up service runs a SELECT to see if a username is free, and then runs an INSERT. The table has no unique constraint. Two people submit the same new username at the same moment, and the team wants no duplicates.",
+        "action": "Do not trust the separate SELECT. Let the database do the check and the insert as one atomic step, for example with a unique constraint and an INSERT that fails on a conflict.",
+        "difference": "The task is to keep a value unique, not to count requests against a limit. The deciding fact is the absence of a row that both requests see, not a stale number that both requests increase, and the remedy is a constraint and not a script.",
+        "stopsWhere": "It gives no advice when the check and the write cannot be in one atomic operation, for example when the check is in one service and the write is in the system of another company. It also does not say when a small excess is acceptable, so that a cheaper approximate limiter is the better choice.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

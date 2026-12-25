@@ -1,0 +1,66 @@
+{
+  "bank": "api-design-questions",
+  "file": "api-developer.ts",
+  "seed": "1798223229295",
+  "questions": [
+    {
+      "position": 10,
+      "questionKey": "Gcs9Cw/5TmHe",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Contracts, Limits & Evolution",
+        "Atomic Counters"
+      ],
+      "intent": {
+        "learningObjective": "Predict that a rate limiter with a separate read and write admits more requests than its limit when requests overlap.",
+        "assessmentType": "prediction",
+        "intendedAudience": "an API developer",
+        "requiredKnowledge": [
+          "what a rate limiter does",
+          "that two requests can run at the same time",
+          "that a command in Redis is one step"
+        ],
+        "essentialContext": [
+          "Decisive clue: request B reads 99 before request A writes 100",
+          "the limit is 100 requests per minute",
+          "the limiter reads the count, checks it, and writes the new count"
+        ],
+        "misconceptionTested": "Redis runs one command at a time, so a limiter in Redis has no race",
+        "evidenceClaimIds": [
+          "api_design-142"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The first request changes what the second request sees, whatever the order of the steps is.",
+            "whyPlausible": "With one request after the other, request A does take the last slot, and request B is refused.",
+            "whyIncorrect": "Request B reads the count before request A writes it, so request B also sees 99.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A store that runs one command at a time makes each sequence of commands safe.",
+            "whyPlausible": "Redis does run its commands one at a time, and one command that adds to a count is safe.",
+            "whyIncorrect": "The limiter sends a read and a write as two commands, and the steps show the read of request B between them.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Two requests at the same time make a counter count too much.",
+            "whyPlausible": "Two writes do happen, and a count that is too high refuses requests too early.",
+            "whyIncorrect": "Both requests write 100, so the count goes up by one and not by two.",
+            "isInvented": true
+          }
+        ],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "apply"
+      }
+    }
+  ]
+}

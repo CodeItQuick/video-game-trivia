@@ -1,0 +1,28 @@
+{
+  "bank": "api-design-questions",
+  "file": "api-developer.ts",
+  "questions": [
+    {
+      "position": 10,
+      "questionKey": "Gcs9Cw/5TmHe",
+      "explanationKey": "GkMpmcjxZkSC",
+      "setup": "Your API allows 100 requests per minute. For each request, the rate limiter reads a count from Redis, checks it, and writes the new count. The count is 99 when two requests arrive:\n1. Request A reads 99.\n2. Request B reads 99.\n3. Request A writes 100.\n4. Request B writes 100.",
+      "question": "What happens to the limit?",
+      "correctAnswer": "It is exceeded, because both requests pass the check",
+      "wrongAnswers": {
+        "a": "It holds, because request A takes the last slot",
+        "b": "It holds, because Redis runs one command at a time",
+        "e": "It gets stricter, because the count goes up twice"
+      },
+      "explanation": "A check protects a limit only when no other request can change the count between the read and the write. Both requests read 99 and pass the check, so the API serves 101 requests and the count says 100. Redis does run one command at a time, but the read and the write are two commands, and another request can run between them. Let one atomic operation read, check and write the count, such as a Lua script in Redis. In laboratory trials with Redis, SQLite and PostgreSQL, limiters with separate reads and writes admitted more requests than their limit, and atomic ones held it. No trial used production traffic.",
+      "evidence": [
+        {
+          "claimId": "api_design-142",
+          "claim": "A rate limiter that reads its counter and then writes it in two steps admits more requests than its limit when requests arrive at the same time, while a limiter whose admission is one atomic operation holds the limit.",
+          "grade": "moderate",
+          "boundary": "Redis with 1 to 64 workers, and SQLite and PostgreSQL with bursts of simultaneous requests. Laboratory trials."
+        }
+      ]
+    }
+  ]
+}

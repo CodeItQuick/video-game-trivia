@@ -1,0 +1,100 @@
+{
+  "questionKey": "Gcs9Cw/5TmHe",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An API rate limiter that keeps its count in Redis.",
+      "inEvidence": "Rate limiters on Redis with 1 to 64 workers, and on SQLite and PostgreSQL.",
+      "standing": "match",
+      "explanation": "The setup names Redis, which is one of the three stores that the boundary lists, and the system is a rate limiter in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The limiter 'reads a count from Redis, checks it, and writes the new count', and two requests both read 99 before either one writes.",
+      "inEvidence": "A limiter that 'reads its counter and then writes it in two steps', when 'requests arrive at the same time'.",
+      "standing": "match",
+      "explanation": "The four numbered steps are one specific case of overlapping requests on a two-step limiter. Two overlapping requests fit inside the studied range of workers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether the limit of 100 requests per minute holds or is exceeded.",
+      "inEvidence": "Whether the limiter 'admits more requests than its limit' or 'holds the limit'.",
+      "standing": "match",
+      "explanation": "Both are about the number of admitted requests against the limit.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The limit 'is exceeded, because both requests pass the check'.",
+      "inEvidence": "The two-step limiter 'admits more requests than its limit'.",
+      "standing": "match",
+      "explanation": "The effect goes the same way: the separate read and write lets too many requests through, not too few.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One traced sequence at the edge of the limit, with no statement about how often it occurs or how large the excess is.",
+      "inEvidence": "'Laboratory trials' with 1 to 64 workers and bursts of simultaneous requests.",
+      "standing": "match",
+      "explanation": "The laboratory setting limits statements about frequency or size in production. The question makes neither, so the missing limit does not lead a player outside the evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The answer says plainly that the limit is exceeded in the listed sequence.",
+      "inEvidence": "A moderate grade, and a claim that states the excess for requests that arrive at the same time.",
+      "standing": "match",
+      "explanation": "The setup fixes the order of the reads and the writes, so the plain wording covers only a case where the overlap already occurred. It does not say that each two-step limiter always fails.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "'Laboratory trials', with set numbers of workers ('1 to 64 workers') and 'bursts of simultaneous requests', that compare a two-step limiter with an atomic one."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The limit is exceeded 'because both requests pass the check'.",
+      "inEvidence": "Laboratory trials compared a two-step limiter with an atomic limiter, and only the two-step one went over its limit.",
+      "severity": "none",
+      "explanation": "The design is experimental and the claim contrasts the two forms of admission. The 'because' also follows from the two reads of 99 in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One limiter goes over its limit in one listed sequence.",
+      "inEvidence": "Two-step limiters admit more than their limit when requests arrive at the same time.",
+      "severity": "none",
+      "explanation": "The result for this case comes from the listed steps, and not from an average or a rate across many limiters.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The excess occurs in the sequence where both requests read 99.",
+      "inEvidence": "The excess occurs 'when requests arrive at the same time'.",
+      "severity": "none",
+      "explanation": "The question keeps the condition of overlap and gives it as a fact. It does not say that the overlap occurs often or always.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player predicts a result from a known sequence of steps.",
+      "inEvidence": "Trials of the admission behavior of limiters, not a score across many tasks.",
+      "severity": "none",
+      "explanation": "The question does not use a benchmark difference to explain one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A Redis limiter with a separate read and write.",
+      "inEvidence": "The trials included Redis, and also SQLite and PostgreSQL.",
+      "severity": "none",
+      "explanation": "The question stays with a store that was studied and does not extend the result to all stores or all limiters.",
+      "suggestedFix": ""
+    }
+  ]
+}

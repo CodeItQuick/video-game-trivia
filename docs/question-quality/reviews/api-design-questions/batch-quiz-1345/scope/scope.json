@@ -1,0 +1,27 @@
+{
+  "bank": "api-design-questions",
+  "file": "api-developer.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 10,
+      "questionKey": "Gcs9Cw/5TmHe",
+      "setup": "Your API allows 100 requests per minute. For each request, the rate limiter reads a count from Redis, checks it, and writes the new count. The count is 99 when two requests arrive:\n1. Request A reads 99.\n2. Request B reads 99.\n3. Request A writes 100.\n4. Request B writes 100.",
+      "question": "What happens to the limit?",
+      "correctAnswer": "It is exceeded, because both requests pass the check",
+      "wrongAnswers": [
+        "It holds, because request A takes the last slot",
+        "It holds, because Redis runs one command at a time",
+        "It gets stricter, because the count goes up twice"
+      ],
+      "claims": [
+        {
+          "id": "api_design-142",
+          "claim": "A rate limiter that reads its counter and then writes it in two steps admits more requests than its limit when requests arrive at the same time, while a limiter whose admission is one atomic operation holds the limit.",
+          "grade": "moderate",
+          "boundary": "Redis with 1 to 64 workers, and SQLite and PostgreSQL with bursts of simultaneous requests. Laboratory trials."
+        }
+      ]
+    }
+  ]
+}
