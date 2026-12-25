@@ -20,7 +20,7 @@ Writes the review of a copied folder again with the fields of the present brief,
 */
 export function reviewWithPresentBrief(folder) {
     const file = path.join(folder, 'reviews/1.json');
-    const present = { answerableWithoutKnowledge: undefined, promptVersion: 'reviewer-brief-8', inferredConcept: 'Fixed settings fit one workload.', solutionMethod: 'stated-facts', decisiveClues: ['a different mix'], assumedKnowledge: [], giveaways: [] };
+    const present = { answerableWithoutKnowledge: undefined, explanationOnly: undefined, secondReadWords: undefined, promptVersion: 'reviewer-brief-9', inferredConcept: 'Fixed settings fit one workload.', solutionMethod: 'stated-facts', decisiveClues: ['a different mix'], assumedKnowledge: [], developerFindsAnswer: true, outsiderFindsAnswer: false, difficulty: 'Advanced', readingEffort: 'medium', removableSentences: [], unclearPhrases: [], giveaways: [] };
     changeJson(file, review => ({ ...review, ...present }));
     execFileSync(process.execPath, [path.join(SCRIPTS, 'reveal-reviews.mjs'), folder], { stdio: 'ignore' });
     execFileSync(process.execPath, [path.join(SCRIPTS, 'verdict-reviews.mjs'), folder], { stdio: 'ignore' });

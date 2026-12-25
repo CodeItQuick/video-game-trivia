@@ -119,6 +119,8 @@ export function verdictOf({ row, score, second, scope, objective, explanation, o
     const verdict = isOpen ? 'escalate' : worst;
 
     const lost = score.dimensions.filter(one => one.points < one.of).flatMap(one => one.reasons.map(reason => `${one.name}: ${reason}`));
+    // The author reads the improvements, and a difference from the intent takes no points. QUIZ-1342.
+    const againstIntent = row.intentFindings.map(one => `Against the intent, ${one.about}: ${one.explanation} Fix: ${one.recommendation}`);
     const why = [
         `The score is ${score.score} of 100, and that gives ${byScore}${byScore === 'keep' && score.score < bands.keep ? ' with small improvements' : ''}.`,
         ...(critical.length > 0 ? [`${byScore === worst ? 'It also has a critical defect' : 'A critical defect overrides the score'}: ${[...new Set(critical.map(one => one.kind))].join(', ')}.`] : []),
@@ -127,7 +129,7 @@ export function verdictOf({ row, score, second, scope, objective, explanation, o
         ...(row.verdict === verdict ? [] : [`The blind reviewer said ${row.verdict}.`]),
     ];
     const notReviewed = Object.entries({ evidence: scope, objective, explanation }).filter(([, one]) => !one).map(([name]) => name);
-    return { position, questionKey, score: score.score, verdict, why: why.join(' '), critical, improvements: lost, notReviewed };
+    return { position, questionKey, score: score.score, verdict, why: why.join(' '), critical, improvements: [...lost, ...againstIntent], notReviewed };
 }
 
 /** The verdicts of a review folder, or the problems. */

@@ -46,7 +46,7 @@ describe('node domain/scripts/check-reviews.mjs', { timeout: 60_000 }, () => {
 
         const { status, stdout } = check();
 
-        expect(stdout).toBe('1 changed question(s) checked against reviewer-brief-8 and rubric-2, 0 finding(s)\n');
+        expect(stdout).toBe('1 changed question(s) checked against reviewer-brief-9 and rubric-3, 0 finding(s)\n');
         expect(status).toBe(0);
     });
 
@@ -55,7 +55,7 @@ describe('node domain/scripts/check-reviews.mjs', { timeout: 60_000 }, () => {
 
         const { status, stdout } = check();
 
-        expect(stdout).toContain('QQ035 llm-apis-questions/senior.ts #2: reviewer-brief-7 and rubric-1 approved it, and a changed question needs reviewer-brief-8 and rubric-2');
+        expect(stdout).toContain('QQ035 llm-apis-questions/senior.ts #2: reviewer-brief-7 and rubric-1 approved it, and a changed question needs reviewer-brief-9 and rubric-3');
         expect(status).toBe(1);
     });
 
@@ -114,7 +114,7 @@ describe('node domain/scripts/check-reviews.mjs', { timeout: 60_000 }, () => {
 
         const { status, stdout } = check();
 
-        expect(stdout).toContain('QQ035 llm-apis-questions/senior.ts #2: reviewer-brief-7 and rubric-1 rejected it, and a changed question needs reviewer-brief-8 and rubric-2');
+        expect(stdout).toContain('QQ035 llm-apis-questions/senior.ts #2: reviewer-brief-7 and rubric-1 rejected it, and a changed question needs reviewer-brief-9 and rubric-3');
         expect(status).toBe(1);
     });
 

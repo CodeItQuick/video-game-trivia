@@ -5,11 +5,18 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { counts, resultsRecord, reveal, rowsByVersion, secondReviewReasons } from './reveal-reviews.mjs';
+import { counts, intentFindings, resultsRecord, reveal, rowsByVersion, secondReviewReasons } from './reveal-reviews.mjs';
 import { defense, VALID } from './review.fixture.mjs';
 
 const SCRIPT = fileURLToPath(new URL('./reveal-reviews.mjs', import.meta.url));
-const BLIND = { bank: 'demo-questions', file: 'junior.ts', seed: '7' };
+const ANSWERS = ['A bug', 'The timer', 'Low coverage', 'Old data'].map((text, index) => ({ label: 'ABCD'[index], text }));
+const BLIND = {
+    bank: 'demo-questions', file: 'junior.ts', seed: '7',
+    questions: [
+        { position: 3, questionKey: 'first', setup: 'Your test passes alone. A log shows one line.', question: 'Why does it fail?', answers: ANSWERS },
+        { position: 4, questionKey: 'second', setup: '', question: 'Which one?', answers: ANSWERS },
+    ],
+};
 const KEY = {
     questions: [
         { position: 3, questionKey: 'first', slots: { A: 'e', B: 'b', C: 'a', D: 'c' }, correct: 'D', tags: ['Isolation', 'Order'] },
@@ -58,6 +65,9 @@ test('a review that picks the correct label agrees with the key', () => {
         solutionMethod: 'relevant-knowledge',
         decisiveClues: ['It fails after test_create_user'],
         assumedKnowledge: ['A test can leave data behind.'],
+        judged: { difficulty: 'Beginner', readingEffort: 'low', developerFindsAnswer: true, outsiderFindsAnswer: false, removableSentences: [], unclearPhrases: [] },
+        measured: { setupWords: 9, questionWords: 4, answerWords: 8, totalWords: 21, removableWords: 0 },
+        intentFindings: [],
         categories: [],
         seriousCategories: [],
     });
@@ -91,6 +101,9 @@ test('a review that picks a wrong label names its slot, and each category one ti
         solutionMethod: 'relevant-knowledge',
         decisiveClues: ['It fails after test_create_user'],
         assumedKnowledge: ['A test can leave data behind.'],
+        judged: { difficulty: 'Beginner', readingEffort: 'low', developerFindsAnswer: true, outsiderFindsAnswer: false, removableSentences: [], unclearPhrases: [] },
+        measured: { setupWords: 0, questionWords: 2, answerWords: 8, totalWords: 10, removableWords: 0 },
+        intentFindings: [],
         categories: ['comprehension', 'sufficient-information'],
         seriousCategories: ['sufficient-information'],
     });
@@ -102,6 +115,43 @@ test('a review that does not defend the key says so', () => {
     const [, row] = reveal(BLIND, KEY, reviews);
 
     assert.deepEqual([row.keyIsDefensible, row.defensibleCount], [false, 1]);
+});
+
+test('the words of the removable sentences are counted by the script, and the sentences are a judgment of the reviewer', () => {
+    const removable = { quote: 'A log shows one line.', reason: 'No answer uses the log.' };
+
+    const [row] = reveal(BLIND, KEY, { ...REVIEWS, 3: { ...REVIEWS[3], removableSentences: [removable] } });
+
+    assert.deepEqual(row.judged.removableSentences, [removable]);
+    assert.equal(row.measured.removableWords, 5);
+});
+
+test('a difficulty that differs from the tier is a finding, with a reason and a correction', () => {
+    const [finding, ...others] = intentFindings({ ...VALID, difficulty: 'Beginner' }, 'devops-questions/sre.ts', undefined);
+
+    assert.deepEqual(others, []);
+    assert.equal(finding.about, 'difficulty');
+    assert.equal(finding.explanation, 'The reviewer judged Beginner, and the tier mid asks for Intermediate.');
+    assert.match(finding.recommendation, /^Change the technical reasoning to Intermediate,/);
+});
+
+test('the reading effort never changes the difficulty finding', () => {
+    const found = ['low', 'medium', 'high'].map(readingEffort => intentFindings({ ...VALID, readingEffort }, 'demo-questions/junior.ts', undefined));
+
+    assert.deepEqual(found, [[], [], []]);
+});
+
+test('a file with no known tier, such as a fixture, has no difficulty finding', () => {
+    assert.deepEqual(intentFindings(VALID, 'fixtures/tuning-questions.ts', undefined), []);
+});
+
+test('an answer that an outsider finds is a finding only against an intent that asks for software knowledge', () => {
+    const review = { ...VALID, outsiderFindsAnswer: true };
+    const explanationsOf = intent => intentFindings(review, 'demo-questions/junior.ts', intent).map(one => one.explanation);
+
+    assert.deepEqual(explanationsOf({ needsSoftwareKnowledge: true }), ['The intent has needsSoftwareKnowledge true, and the reviewer says that a reader with no software knowledge finds the answer.']);
+    assert.deepEqual(explanationsOf({ needsSoftwareKnowledge: false }), []);
+    assert.deepEqual(explanationsOf({}), []);
 });
 
 test('the counts are by bank, by topic and by defect category', () => {

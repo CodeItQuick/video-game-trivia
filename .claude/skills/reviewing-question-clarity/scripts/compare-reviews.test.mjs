@@ -148,7 +148,7 @@ function recordedFolder() {
     for (const name of ['reviews', 'second-reviews', 'investigations']) mkdirSync(join(root, name));
     const slots = { A: 'a', B: 'b', C: 'e', D: 'c' };
     save(root, 'blind.json', { bank: 'demo-questions', file: 'junior.ts', seed: '7', questions: [
-        { position: 3, questionKey: 'third', question: 'Why?' }, { position: 4, questionKey: 'fourth', question: 'Why?' },
+        { position: 3, questionKey: 'third', question: 'Why?', answers: [] }, { position: 4, questionKey: 'fourth', question: 'Why?', answers: [] },
     ] });
     save(root, 'key.json', { questions: [
         { position: 3, questionKey: 'third', slots, correct: 'D', tags: [] },

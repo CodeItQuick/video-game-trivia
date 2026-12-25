@@ -16,16 +16,51 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
+import { proseWords } from '../../sharpening-quiz-questions/scripts/word-budgets.mjs';
+import { DIFFICULTY_OF_TIER, tierOf } from '../../../../server/src/domain/dist/question-intent.js';
 import { contextFailures, defensibleAnswers, PROMPT_VERSION, readReviews } from './review-schema.mjs';
 
 const categoriesOf = findings => [...new Set(findings.map(finding => finding.category))].sort();
 // A serious finding in one of these says that the question is ambiguous.
 const AMBIGUITY = ['one-defensible-answer', 'sufficient-information'];
 
-/** One result row for each reviewed question: the review, joined to the key. */
+/** The numbers that this script counts. No agent gives them. QUIZ-1342. */
+function measuredOf({ setup, question, answers }, { removableSentences }) {
+    const count = texts => texts.reduce((sum, one) => sum + proseWords(one), 0);
+    const [setupWords, questionWords, answerWords] = [[setup ?? ''], [question], answers.map(one => one.text)].map(texts => count(texts));
+    return { setupWords, questionWords, answerWords, totalWords: setupWords + questionWords + answerWords, removableWords: count(removableSentences.map(one => one.quote)) };
+}
+
+/**
+ * The differences between the review and what the author wrote: the tier and the need for software knowledge. QUIZ-1342.
+ * The blind reviewer sees neither, so only this script compares them. They are advice, and no difference changes a score.
+ */
+export function intentFindings(review, file, intent) {
+    const tier = tierOf(file);
+    const level = DIFFICULTY_OF_TIER[tier];
+    const { needsSoftwareKnowledge } = intent ?? {};
+    return [
+        ...(level && level !== review.difficulty ? [{
+            about: 'difficulty',
+            explanation: `The reviewer judged ${review.difficulty}, and the tier ${tier} asks for ${level}.`,
+            recommendation: `Change the technical reasoning to ${level}, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier.`,
+        }] : []),
+        ...(needsSoftwareKnowledge !== undefined && needsSoftwareKnowledge === review.outsiderFindsAnswer ? [{
+            about: 'knowledge',
+            explanation: `The intent has needsSoftwareKnowledge ${needsSoftwareKnowledge}, and the reviewer says that a reader with no software knowledge ${review.outsiderFindsAnswer ? 'finds' : 'does not find'} the answer.`,
+            recommendation: needsSoftwareKnowledge ? 'Make the answer depend on the requiredKnowledge of the intent, or correct the intent.' : 'State the knowledge in the setup, or correct the intent.',
+        }] : []),
+    ];
+}
+
+/**
+ * One result row for each reviewed question: the review, joined to the key. `judged` holds judgments of the
+ * reviewer, and `measured` holds numbers that this script counted.
+ */
 export function reveal(blind, key, reviews) {
     return key.questions.map(entry => {
         const review = reviews[entry.position];
+        const { difficulty, readingEffort, developerFindsAnswer, outsiderFindsAnswer, removableSentences, unclearPhrases } = review;
         return {
             bank: blind.bank,
             file: blind.file,
@@ -48,6 +83,9 @@ export function reveal(blind, key, reviews) {
             solutionMethod: review.solutionMethod,
             decisiveClues: review.decisiveClues,
             assumedKnowledge: review.assumedKnowledge,
+            judged: { difficulty, readingEffort, developerFindsAnswer, outsiderFindsAnswer, removableSentences, unclearPhrases },
+            measured: measuredOf(blind.questions.find(one => one.position === entry.position), review),
+            intentFindings: intentFindings(review, `${blind.bank}/${blind.file}`, entry.intent),
             categories: categoriesOf(review.findings),
             seriousCategories: categoriesOf(review.findings.filter(finding => finding.severity !== 'minor')),
         };
@@ -177,6 +215,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         for (const one of row.contextFailures) console.log(`      fails, ${one.reason}: ${one.text} Resolved by: ${one.resolvedBy}`);
         for (const one of row.otherReadings) console.log(`      other reading, ${one.removedByText ? 'removed by the text' : 'still open'}, leads to ${one.answer}: ${one.reading} Resolved by: ${one.resolvedBy}`);
         console.log(`      solved by ${row.solutionMethod}, concept: ${row.inferredConcept} Clues: ${row.decisiveClues.join(' | ') || 'none'} Needs: ${row.assumedKnowledge.join(' | ') || 'no knowledge'}`);
+        const { judged, measured } = row;
+        const finds = isFound => isFound ? 'finds the answer' : 'does not find the answer';
+        console.log(`      judged by the reviewer: ${judged.difficulty}, reading effort ${judged.readingEffort}, a developer ${finds(judged.developerFindsAnswer)}, a reader with no software knowledge ${finds(judged.outsiderFindsAnswer)}`);
+        for (const one of judged.removableSentences) console.log(`        removable: "${one.quote}" ${one.reason}`);
+        for (const one of judged.unclearPhrases) console.log(`        unclear: "${one.quote}" A developer says: "${one.developerSays}"`);
+        console.log(`      measured by the script: ${measured.setupWords} words of setup, ${measured.totalWords} in total, ${measured.removableWords} in the removable text`);
+        for (const one of reviews[row.position].findings) console.log(`      finding, ${one.severity} ${one.category}, ${one.part}: ${one.explanation} Fix: ${one.recommendation}`);
+        for (const one of row.intentFindings) console.log(`      finding against the intent, ${one.about}: ${one.explanation} Fix: ${one.recommendation}`);
     }
     printCounts(results);
     const unsettled = results.filter(row => secondReviewReasons(row).length > 0);

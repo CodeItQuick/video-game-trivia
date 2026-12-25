@@ -10,7 +10,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const PROMPT_VERSION = 'reviewer-brief-8';
+export const PROMPT_VERSION = 'reviewer-brief-9';
 export const LABELS = ['A', 'B', 'C', 'D'];
 // The nine requirements of docs/question-quality/precedence.md, in its order.
 export const CATEGORIES = [
@@ -25,6 +25,9 @@ export const ASSUMPTION_KINDS = ['stated', 'prior-knowledge', 'missing', 'study-
 export const SOLUTION_METHODS = ['stated-facts', 'relevant-knowledge', 'elimination', 'study-result', 'giveaway', 'guess'];
 // The giveaways that the form does not show. `answerShownByForm` holds that one.
 export const GIVEAWAY_KINDS = ['implausible-alternatives', 'leaked-key'];
+// The levels of docs/question-quality/difficulty.md. The reviewer gives one and never sees the tier. QUIZ-1342.
+export const DIFFICULTIES = ['Beginner', 'Intermediate', 'Advanced', 'Expert'];
+export const READING_EFFORTS = ['low', 'medium', 'high'];
 // How an answer stands under the given facts. `edge-case` is correct only in
 // circumstances that the scenario does not suggest.
 export const STANDINGS = ['defensible', 'edge-case', 'wrong'];
@@ -57,6 +60,8 @@ const answerDefense = {
 };
 const comparison = { type: 'object', properties: { word: text, decidedBy: text, isStated: flag, changesAnswer: flag, resolvedBy: maybeText } };
 const giveaway = { type: 'object', properties: { kind: { type: 'string', enum: GIVEAWAY_KINDS }, explanation: text, resolvedBy: text } };
+const removable = { type: 'object', properties: { quote: text, reason: text } };
+const unclear = { type: 'object', properties: { quote: text, developerSays: text } };
 const finding = {
     type: 'object',
     properties: {
@@ -76,21 +81,25 @@ export const REVIEW_SCHEMA = {
         promptVersion: { type: 'string', enum: [PROMPT_VERSION] },
         paraphrase: text,
         inferredObjective: text,
+        inferredConcept: text,
         givenInformation: texts,
-        explanationOnly: texts,
         selectedAnswer: label,
         selectedReason: text,
         confidence: { type: 'number', minimum: 0, maximum: 1 },
-        inferredConcept: text,
-        solutionMethod: { type: 'string', enum: SOLUTION_METHODS },
         decisiveClues: texts,
         assumedKnowledge: texts,
+        solutionMethod: { type: 'string', enum: SOLUTION_METHODS },
+        developerFindsAnswer: flag,
+        outsiderFindsAnswer: flag,
+        difficulty: { type: 'string', enum: DIFFICULTIES },
         assumptions: { type: 'array', items: assumption },
         otherReadings: { type: 'array', items: otherReading },
         answerDefenses: { type: 'array', items: answerDefense },
         strongestCompetitor: label,
         comparisons: { type: 'array', items: comparison },
-        secondReadWords: texts,
+        removableSentences: { type: 'array', items: removable },
+        unclearPhrases: { type: 'array', items: unclear },
+        readingEffort: { type: 'string', enum: READING_EFFORTS },
         answerShownByForm: { type: 'string', enum: ['', ...LABELS] },
         giveaways: { type: 'array', items: giveaway },
         findings: { type: 'array', items: finding },
@@ -190,6 +199,17 @@ function defenseProblems(review) {
     return problems;
 }
 
+// A reviewer can copy a quote with other quotation marks, or without the last period.
+const plain = words => words.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replaceAll('`', '').replace(/\s+/g, ' ').replace(/[\s.,;:?!]+$/, '').trim();
+
+/** A quote that the question does not have, so nothing is there to remove or to measure. QUIZ-1342. */
+function quoteProblems(review, { setup = '', question, answers = [] }) {
+    const shown = plain([setup, question, ...answers.map(one => one.text)].join('\n'));
+    return ['removableSentences', 'unclearPhrases'].flatMap(field => review[field]
+        .filter(one => !shown.includes(plain(one.quote)))
+        .map(one => `review.${field} quotes '${one.quote}', and the question does not say it`));
+}
+
 /** The problems of one review of one blind question. */
 export function reviewProblems(review, blindQuestion) {
     const problems = schemaProblems(REVIEW_SCHEMA, review, 'review');
@@ -197,7 +217,7 @@ export function reviewProblems(review, blindQuestion) {
     if (review.questionKey !== blindQuestion.questionKey) {
         problems.push(`review.questionKey is '${review.questionKey}', and the question has '${blindQuestion.questionKey}'`);
     }
-    problems.push(...defenseProblems(review), ...methodProblems(review));
+    problems.push(...defenseProblems(review), ...methodProblems(review), ...quoteProblems(review, blindQuestion));
     if (review.answerShownByForm === review.selectedAnswer && !formFinding(review)) {
         problems.push('review says that the form shows the selected answer, and it has no major guess-resistance finding');
     }
@@ -209,6 +229,7 @@ export function reviewProblems(review, blindQuestion) {
     if (review.verdict === 'keep' && serious) problems.push(`review.verdict is keep, and a finding is a ${serious.severity}`);
     const failures = contextFailures(review);
     if (review.verdict === 'keep' && failures.length > 0) problems.push(`review.verdict is keep, and the review fails the question: ${failures[0].text}`);
+    if (review.verdict === 'keep' && !review.developerFindsAnswer) problems.push('review.verdict is keep, and a developer does not find the answer');
     const openReading = review.otherReadings.find(one => !one.removedByText);
     if (review.verdict === 'keep' && openReading) problems.push(`review.verdict is keep, and the text does not remove another reading: ${openReading.reading}`);
     const unresolved = [...failures, ...review.assumptions.filter(one => isUnstated(one) && !one.changesAnswer)]

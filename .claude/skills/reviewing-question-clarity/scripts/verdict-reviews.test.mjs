@@ -11,7 +11,7 @@ import { CRITICAL, overlapDefects, RUBRIC, verdictOf } from './verdict-reviews.m
 const SCRIPT = fileURLToPath(new URL('./verdict-reviews.mjs', import.meta.url));
 const REVEAL = fileURLToPath(new URL('./reveal-reviews.mjs', import.meta.url));
 const COMPARE = fileURLToPath(new URL('./compare-reviews.mjs', import.meta.url));
-const ROW = { position: 3, questionKey: 'one', agreesWithKey: true, selectedAnswer: 'D', verdict: 'keep', contextFailures: [], categories: [], seriousCategories: [] };
+const ROW = { position: 3, questionKey: 'one', agreesWithKey: true, selectedAnswer: 'D', verdict: 'keep', contextFailures: [], categories: [], seriousCategories: [], intentFindings: [] };
 const scored = score => ({ score, dimensions: [{ name: 'Distractor quality', points: 8, of: 10, reasons: ['minor: answer A: Nobody picks it.'] }] });
 const failure = reason => ({ reason, text: 'A fact.', resolvedBy: 'The date.' });
 const blocked = (reasons, investigation) => ({ status: 'blocked', conflicts: [], first: { contextFailures: reasons.map(failure) }, second: { contextFailures: reasons.map(failure) }, investigation });
@@ -159,6 +159,14 @@ test('the command reads both blind reviews, and refuses a comparison that is old
     assert.match(stale.stderr, /second-results\.json: does not agree with the reviews/);
 });
 
+test('a difference from the intent is an improvement with its fix, and it does not change the verdict', () => {
+    const row = { ...ROW, intentFindings: [{ about: 'difficulty', explanation: 'The reviewer judged Beginner, and the tier mid asks for Intermediate.', recommendation: 'Change it.' }] };
+    const result = verdictOf({ row, score: { score: 100, dimensions: [] } }, RUBRIC);
+
+    assert.equal(result.verdict, 'keep');
+    assert.deepEqual(result.improvements, ['Against the intent, difficulty: The reviewer judged Beginner, and the tier mid asks for Intermediate. Fix: Change it.']);
+});
+
 const FINDING = { part: 'answers', category: 'guess-resistance', severity: 'major', explanation: 'D is twice as long.', recommendation: 'Shorten D.' };
 const RANKING = { text: 'The study ranks one partner above the other.', kind: 'study-result', changesAnswer: true, resolvedBy: 'Give the scores.' };
 const DATA = { text: 'The setup gives the scores of both partners.', kind: 'stated', changesAnswer: true, resolvedBy: '' };
@@ -186,13 +194,13 @@ for (const [name, fields, expected] of [
 }
 
 test('the command refuses the reviews of an older brief, and leaves their verdicts as they are', () => {
-    writeFileSync(join(folder, 'reviews', '3.json'), JSON.stringify({ ...VALID, promptVersion: 'reviewer-brief-7' }));
+    writeFileSync(join(folder, 'reviews', '3.json'), JSON.stringify({ ...VALID, promptVersion: 'reviewer-brief-8' }));
     writeFileSync(join(folder, 'results.json'), '{}');
     writeFileSync(join(folder, 'verdicts.json'), 'the verdicts of rubric-1');
     const { status, stderr } = spawnSync(process.execPath, [SCRIPT, folder], { encoding: 'utf8' });
 
     assert.equal(status, 1);
-    assert.match(stderr, /review\.promptVersion is 'reviewer-brief-7', not one of 'reviewer-brief-8'/);
+    assert.match(stderr, /review\.promptVersion is 'reviewer-brief-8', not one of 'reviewer-brief-9'/);
     assert.equal(readFileSync(join(folder, 'verdicts.json'), 'utf8'), 'the verdicts of rubric-1');
 });
 

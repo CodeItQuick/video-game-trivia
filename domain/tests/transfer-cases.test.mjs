@@ -232,7 +232,7 @@ describe('node domain/scripts/compare-transfer-cases.mjs', { timeout: 60_000 }, 
     it('passes the stored run of the present brief, and names its known miss', () => {
         const { status, stdout } = run('--stored');
 
-        expect(stdout).toContain('Reviewer: reviewer-brief-8\nFalse passes: 0 of 5');
+        expect(stdout).toContain('Reviewer: reviewer-brief-9\nFalse passes: 0 of 5');
         expect(stdout).toContain('Known misses, which a person accepted: 1\n  panel-ambiguity');
         expect(status).toBe(0);
     });
