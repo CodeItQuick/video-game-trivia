@@ -7,6 +7,9 @@ An author knows the facts behind a question, so the author does not see when
 the question omits one. The player then guesses what the author assumed. This
 list holds the facts that questions most often omit.
 
+The result of a study is such a fact. If the key needs it, the setup gives it. No player has to
+know what a study found.
+
 These lines are requirement 3, sufficient information, of
 `docs/question-quality/precedence.md`. A word count never removes one of these
 facts. If the fact does not fit the format, use a wider format.
@@ -14,12 +17,13 @@ facts. If the fact does not fit the format, use a wider format.
 ## How to use it
 
 1. Write the key. Then list each fact that makes the key correct and each other
-   answer wrong.
+   answer wrong. Mark the decisive clue, the fact without which two answers are defensible
+   (`drafting-a-puzzle.md`, section 2).
 2. For each fact, find the sentence of the setup or the question that states it.
 3. If a fact is only in your head, in the ledger or in the explanation, write it
    into the setup.
 4. If a fact is common knowledge for the tier, it can stay out. If you are not
-   sure, state it.
+   sure, state it. A measured result is never common knowledge.
 
 ## Contents
 

@@ -3,8 +3,8 @@
 Read this file before you write or change a wrong answer. QUIZ-1213 wrote it.
 
 A wrong answer is a mistake that a real person makes. If a player can remove the
-wrong answers without thought, the correct answer shows nothing about what the
-player knows.
+wrong answers without thought, the correct answer shows nothing about how the
+player thinks. A player who removes them with sound reasons from the setup solved the question.
 
 In `docs/question-quality/precedence.md`, rules 1 to 4 and rule 9 are requirement 6,
 distractor quality. Rules 5 to 8 are requirement 7, resistance to guesses. None of
@@ -37,8 +37,8 @@ c:        'Give the assistant the library documentation'
 
 Put each answer into the scenario. It must be a thing that a person in that
 scenario can do, see or conclude, and it must reply to the question. An answer that
-denies a fact of the setup does not fit, because the player removes it without
-knowledge. If the setup says that the tests run the line, no answer says that they
+denies a fact of the setup does not fit, because the player removes it by matching
+words and not by thought. If the setup says that the tests run the line, no answer says that they
 do not.
 
 - Valid: `e: 'Tell the assistant the version of the library'`. A developer can do it, and it is about correct calls.
@@ -46,14 +46,14 @@ do not.
 
 ## 2. Two or more wrong answers are credible to a player with part of the knowledge
 
-Name what a player with part of the knowledge knows. Then ask which answers that
+Name what a player with part of the knowledge knows, or which clue the player misses. Then ask which answers that
 player can still choose. Two or more wrong answers must stay. The third can be
 easier (rule 4).
 
 - Valid: `a: 'Tell the assistant to check each library call'` and `b: 'Use a larger model for the library calls'`. A player who knows that models make errors can choose each one.
 - Invalid: the same `a`, with `b: 'Use a shorter file name'` and `e: 'Use a darker editor theme'`. Only `a` stays, so the player chooses between two answers.
 
-Credible is not the same as defensible. A player with the full knowledge must be
+Credible is not the same as defensible. A player who reasons well must be
 able to say why each wrong answer is wrong, from the facts of the setup.
 
 ## 3. No absurd answer, no joke and no term from another subject
@@ -124,7 +124,7 @@ accepts the old entry.
 | `optionId` | `'a'`, `'b'` or `'e'` |
 | `misconception` | The false belief of a player who picks this answer, as one sentence |
 | `whyPlausible` | What makes the belief reasonable for a player with part of the knowledge |
-| `whyIncorrect` | The fact that makes the answer wrong in this scenario |
+| `whyIncorrect` | The fact of the setup that makes the answer wrong, and so what the player misunderstands. Not "a study found the opposite" |
 | `evidenceClaimId` | The ledger row that documents the belief |
 | `isInvented` | `true` when no ledger row documents the belief. Then write no claim id |
 

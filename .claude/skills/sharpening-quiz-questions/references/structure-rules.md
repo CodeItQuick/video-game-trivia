@@ -46,7 +46,7 @@ true?" do not.
 | A decision | `'Which change do you make first?'` |
 | A prediction | `'What happens to the error rate?'` |
 | A diagnosis | `'What is the most likely cause?'` |
-| A measurement | `'How large is the difference that the studies measured?'` |
+| A measurement | `'How much review time do you reserve?'` |
 | A conclusion from evidence | `'What does this result support?'` |
 
 - Invalid: `question: 'What is true about this pipeline?'`
@@ -70,14 +70,14 @@ say what kind of answer is correct, and a second reader must say the same thing.
 If the question has a meaning only after you read the answers, write the missing
 words into the question.
 
-- Valid: `question: 'How many of the flaky tests did a rerun find?'` With the answers hidden, the reader knows that the answer is a quantity.
+- Valid: `question: 'How many of the ten flaky tests can one rerun miss?'` With the answers hidden, the reader knows that the answer is a quantity.
 - Invalid: `question: 'What about the flaky tests?'` With the answers hidden, the reader cannot tell if the answer is a cause, an action or a number.
 
 ## 6. Both sides, the wanted outcome, or the symptoms
 
 - A comparison names both sides.
-  - Valid: `'Which finds more defects: a review of small changes or a review of large changes?'`
-  - Invalid: `'Is a review of small changes better?'`
+  - Valid: `'Which reaches your users sooner: one large change or five small ones?'`, with the times in the setup
+  - Invalid: `'Are small changes better?'`
 - A recommendation names the outcome that is wanted.
   - Valid: `'Which change most reduces the time from commit to release?'`
   - Invalid: `'Which change is best?'`
@@ -94,5 +94,6 @@ scenario that adds no fact is decoration.
 - Valid: `setup: 'Your team reviews each change. A review of more than 400 lines takes two days.'`
 - Invalid: `setup: 'It is Monday morning at a busy startup. Your team reviews each change. A review of more than 400 lines takes two days.'`
 
-Do not delete a sentence that gives a fact that the answer needs. The context
+Never delete the decisive clue, also when it makes the question easier
+(`drafting-a-puzzle.md`). Do not delete a sentence that gives a fact that the answer needs. The context
 checklist in `context-checklist.md` lists those facts.

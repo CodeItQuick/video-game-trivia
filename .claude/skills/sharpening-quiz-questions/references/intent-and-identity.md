@@ -49,8 +49,8 @@ intent: {
 | `learningObjective` | One sentence: what a player who answers correctly can do. Start with a verb. |
 | `assessmentType` | One type of `references/assessment-types.md`, which says how to pick it. |
 | `intendedAudience` | The tier, in words: `a junior tester`. |
-| `requiredKnowledge` | What the player must know before the question, and that the question does not teach. |
-| `essentialContext` | Each fact in the setup or the question that the key depends on. `references/context-checklist.md` finds them. |
+| `requiredKnowledge` | What the player must know before the question, and that the question does not teach. Never the result of a study. |
+| `essentialContext` | Each fact in the setup or the question that the key depends on. For a new question, the first entry starts with `Decisive clue:` (`references/drafting-a-puzzle.md`, section 2). `references/context-checklist.md` finds them. |
 | `misconceptionTested` | Optional. The wrong belief that the strongest wrong answer states. |
 | `evidenceClaimIds` | The claim ids that the question keys, from the ledger of the area. An empty list when the area has no ledger. |
 | `distractors` | One entry for each of `a`, `b` and `e`: the misconception, why it is plausible, why it is incorrect, and its claim id or `isInvented: true`. `references/distractor-rules.md`, rule 9, has the fields and an example. |
