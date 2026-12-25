@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Fails the domain build when a bank breaks an id rule of ADR 0006 (QUIZ-1262)
 // or holds an intent that is not valid (QUIZ-1207), such as one that names a claim
-// that is not in the ledger (rule QQ029, QUIZ-1225). It also fails a block of a setup that the app
-// cannot show, and a JavaScript, TypeScript or JSON block that does not parse (QUIZ-1344).
+// that is not in the ledger (rule QQ029, QUIZ-1225). It also fails a block, a table or a list of a
+// setup that the app cannot show, and a JavaScript, TypeScript or JSON block that does not parse (QUIZ-1344).
 //
 // With `--since <git ref>` it also runs rules QQ027 and QQ028: a bank question that is new
 // or changed since the branch left that ref must state a learning objective,

@@ -5,6 +5,9 @@ const which = { question: 'Which one?', a: 'a', b: 'b', c: 'c', e: 'e' };
 const intent = { learningObjective: 'Find the error', assessmentType: 'diagnosis', intendedAudience: 'a developer', requiredKnowledge: [], essentialContext: [], evidenceClaimIds: [] };
 const problemsOf = (question: object) => setupProblems([{ file: 'x-questions/a.ts', questions: [which, { ...which, ...question }] }]);
 const UNREAD = 'x-questions/a.ts #2: a block of the setup does not close, or it names no known language. The languages are javascript, typescript, python, java, c, sql, html, css, bash, dockerfile, json, yaml, diff, log';
+const MALFORMED_TABLE = 'x-questions/a.ts #2: a table of the setup is malformed. It needs a header, a line such as | --- | --- |, and one row or more. Each line starts and ends with |, and has the same number of cells';
+const MALFORMED_LIST = 'x-questions/a.ts #2: a list of the setup is malformed. It needs two items or more, with the numbers 1., 2., 3. and no gap';
+const NOT_IN_SETUP = 'x-questions/a.ts #2: the question or an answer holds a block, a table or a list, and only the setup can hold one';
 
 describe('setupProblems', () => {
     it.each([
@@ -12,6 +15,9 @@ describe('setupProblems', () => {
         ['TypeScript', '```typescript\nconst total: number = <number>sum(items);\n```'],
         ['JSON', '```json\n{ "retries": 3 }\n```'],
         ['a log, which has no parser', '```log\n} 02:00:01 ECONNREFUSED {\n```'],
+        ['a table and a list', 'Two plans:\n| Plan | Cost |\n| --- | --- |\n| A | $5 |\nThen:\n1. A deploy starts.\n2. It fails.'],
+        ['a pipe and a number inside a sentence', 'The code says `a || b`, and it took 3.5 seconds. Then 2. x ran.'],
+        ['the rows and the steps of a log', '```log\n| a |\n4. four\n```'],
     ])('accepts %s', (_, setup) => {
         const problems = problemsOf({ setup });
 
@@ -62,9 +68,45 @@ describe('setupProblems', () => {
         expect(problems).toEqual(['x-questions/a.ts #2: a block of the setup is empty']);
     });
 
-    it('names a block in an answer', () => {
-        const problems = problemsOf({ b: '```json\n{}\n```' });
+    it.each([
+        ['a block', '```json\n{}\n```'],
+        ['a table', '| a |\n| --- |\n| 1 |'],
+        ['a list', '1. one\n2. two'],
+    ])('names %s in an answer', (_, b) => {
+        const problems = problemsOf({ b });
 
-        expect(problems).toEqual(['x-questions/a.ts #2: the question or an answer holds a block, and only the setup can hold one']);
+        expect(problems).toEqual([NOT_IN_SETUP]);
+    });
+
+    // QUIZ-1345.
+    it.each([
+        ['a row with too few cells', '| Plan | Cost |\n| --- | --- |\n| A |'],
+        ['no line below the header', '| Plan | Cost |\n| A | $5 |'],
+        ['a row with no first pipe', '| Plan | Cost |\n| --- | --- |\n| A | $5 |\nB | $6 |'],
+        ['a row with no last pipe', '| Plan | Cost |\n| --- | --- |\n| A | $5 |\n| B | $6'],
+        ['a row with a space before it', '| Plan | Cost |\n| --- | --- |\n| A | $5 |\n  | B | $6 |'],
+    ])('names a table that has %s', (_, setup) => {
+        const problems = problemsOf({ setup });
+
+        expect(problems).toEqual([MALFORMED_TABLE]);
+    });
+
+    it.each([
+        ['a header', '| Plan | |\n| --- | --- |\n| A | $5 |'],
+        ['a row', '| Plan | Cost |\n| --- | --- |\n| A | |'],
+    ])('names an empty cell of %s', (_, setup) => {
+        const problems = problemsOf({ setup });
+
+        expect(problems).toEqual(['x-questions/a.ts #2: a cell of a table is empty. Write a word such as none']);
+    });
+
+    it.each([
+        ['a gap', '1. one\n3. three'],
+        ['one item', 'It fails:\n1. one'],
+        ['a space before an item', '1. one\n2. two\n 3. three'],
+    ])('names a list that has %s', (_, setup) => {
+        const problems = problemsOf({ setup });
+
+        expect(problems).toEqual([MALFORMED_LIST]);
     });
 });

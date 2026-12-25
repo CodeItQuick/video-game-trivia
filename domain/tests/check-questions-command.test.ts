@@ -67,6 +67,15 @@ describe('npm run check-questions', { timeout: 60_000 }, () => {
         expect(run.exitCode).toBe(1);
     });
 
+    it('exits 1 for a malformed table', () => {
+        repository.writeBank([{ ...which, setup: '| Plan | Cost |\n| --- | --- |\n| A |' }]);
+
+        const run = repository.check();
+
+        expect(run.errors).toContain('area-questions/rookie.ts #1: a table of the setup is malformed');
+        expect(run.exitCode).toBe(1);
+    });
+
     it('compares --since with the commit where the branch left the ref', () => {
         repository.writeBank([which]);
         repository.commit();
