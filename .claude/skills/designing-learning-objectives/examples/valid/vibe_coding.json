@@ -1,0 +1,41 @@
+{
+  "area": "vibe_coding",
+  "objectives": [
+    {
+      "id": "vibe_coding.check-the-saved-data",
+      "category": "Whole-App Generation",
+      "action": "Choose the check that shows if a feature stores data",
+      "principle": "A screen can show a result that no other part of the app received",
+      "prerequisites": ["The difference between a page and the place that stores its data"],
+      "misconception": "If the page shows a success message, the feature is complete",
+      "limits": ["A page that only displays fixed text has no stored data to check"],
+      "takeaway": "Save something, open the app in a new browser, and look for it",
+      "situations": [
+        {
+          "id": "vibe_coding.check-the-saved-data.booking-gone",
+          "pattern": "diagnosis",
+          "description": "A booking page shows a confirmation, and the list of bookings on another computer is empty."
+        },
+        {
+          "id": "vibe_coding.check-the-saved-data.stock-count",
+          "pattern": "choose-a-check",
+          "description": "Two employees will change one stock count from different phones, and there is time for one check."
+        }
+      ],
+      "evidence": [
+        {
+          "claimId": "vibe_coding-44",
+          "role": "supports",
+          "basis": "observed",
+          "note": "Agents that built websites tended to generate the frontend only."
+        },
+        {
+          "claimId": "vibe_coding-20",
+          "role": "background",
+          "basis": "observed",
+          "note": "A folklore row can be background. It supplies the misconception."
+        }
+      ]
+    }
+  ]
+}

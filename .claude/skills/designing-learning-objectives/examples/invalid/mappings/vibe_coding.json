@@ -1,0 +1,19 @@
+{
+  "area": "vibe_coding",
+  "questions": [
+    {
+      "questionKey": "not-a-question",
+      "version": "not-a-version",
+      "file": "mid.ts",
+      "objectiveId": "vibe_coding.no-such-objective",
+      "scenarioId": "vibe_coding.no-such-objective.first"
+    },
+    {
+      "questionKey": "not-a-question",
+      "version": "",
+      "file": "expert.ts",
+      "objectiveId": "vibe_coding.remember-who-won",
+      "scenarioId": "vibe_coding.remember-who-won.no-such-situation"
+    }
+  ]
+}
