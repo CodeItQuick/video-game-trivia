@@ -1,0 +1,104 @@
+{
+  "questionKey": "akuTPvX+s0nk",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A customer saw a success message, but the booking is absent from the owner's list and from the customer's own list on the same phone. The question asks where the booking went.",
+  "inferredObjective": "The player can use what two different views show to decide if data was saved on the server, saved in the browser, or not saved.",
+  "givenInformation": [
+    "The customer booked on a phone and saw a green confirmation",
+    "The next day, the owner's list of all bookings on another computer lacks the booking",
+    "That list shows a booking that the owner typed in at home",
+    "\"My bookings\" on the same phone is empty"
+  ],
+  "explanationOnly": [
+    "AI agents sometimes build a screen that shows success before the save exists",
+    "A success message is not evidence of a save"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The list of all bookings lacks it, so the server does not have it. The same phone lacks it too, so the browser did not keep it. The green text is then only text.",
+  "confidence": 0.93,
+  "inferredConcept": "A success message is not proof of persistence, so look for the data in each place that can hold it",
+  "solutionMethod": "elimination",
+  "decisiveClues": [
+    "the list of all bookings on another computer",
+    "It shows only a booking that the owner typed in at home",
+    "opens \"My bookings\" on the same phone, and it is empty"
+  ],
+  "assumedKnowledge": [
+    "A site can keep data in the browser of one device",
+    "Data in a browser shows again on the same device"
+  ],
+  "assumptions": [
+    {
+      "text": "The owner's list covers the bookings of all customers",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "\"My bookings\" shows a booking that the browser of the phone kept",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The customer uses the same browser on the phone and did not clear its data",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A wrong customer name explains why \"My bookings\" is empty although the site confirmed the booking.",
+      "assumptions": ["The owner's list hides the booking"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The list of all bookings shows the booking under any name, but it shows only the one that the owner typed in.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "An old copy of the list explains why the owner does not see a booking from the day before.",
+      "assumptions": ["The customer's empty list has a second, separate cause"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "If the server saved the booking, the customer sees it in \"My bookings\", which is empty.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Storage in the browser is a common fault of generated sites, and it explains why another computer does not show the booking.",
+      "assumptions": ["\"My bookings\" does not read the storage, or the storage was cleared"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A booking in the browser shows on the same phone, and there the list is empty.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "One cause explains both empty places: the message appears, and no code stores the booking.",
+      "assumptions": ["The message does not depend on a successful save"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that fits both lists with no extra fault.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The cause that explains both the owner's list and the empty list on the phone with no additional fault",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

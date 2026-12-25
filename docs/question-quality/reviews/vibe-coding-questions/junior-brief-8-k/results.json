@@ -1,0 +1,122 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798200704344",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T12:16:49.685Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 15,
+      "questionKey": "akuTPvX+s0nk",
+      "tags": [
+        "Whole-App Generation",
+        "Missing Storage"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.93,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The phone held the booking for a short time in the open page, and lost it later",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The words \"on the same phone, and it is empty too\" show that the phone did not keep it, so \"nothing saved the booking\" is the better description."
+        }
+      ],
+      "inferredObjective": "The player can use two observations from different places to locate a data-loss fault, and knows that a success message is not proof of a save.",
+      "inferredConcept": "A success message shows only that the interface displayed a message. Read the data back from each place that can hold it to find if it was stored.",
+      "solutionMethod": "elimination",
+      "decisiveClues": [
+        "the list of all bookings on another computer, and it is empty",
+        "\"My bookings\" on the same phone, and it is empty too"
+      ],
+      "assumedKnowledge": [
+        "A site can keep data in the browser of one device only",
+        "A page can show a confirmation when no save occurred"
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 55,
+      "questionKey": "TPyDwSIG0pyh",
+      "tags": [
+        "Whole-App Generation",
+        "Extend or Rebuild"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can apply a stated benchmark result to a choice between an extension of working code and a rebuild, against the offer of the AI.",
+      "inferredConcept": "Extend working, stable code with an AI in preference to a rebuild, because the existing code removes part of the work.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "it is stable",
+        "AI models found it easier to extend a stable codebase than to build the same app from zero"
+      ],
+      "assumedKnowledge": [],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 96,
+      "questionKey": "U6CrWzZmM2Ti",
+      "tags": [
+        "Iteration & Repair",
+        "Return to Work"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks what the full log suggests, with the text of the message, and not what the times support",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The words \"do the times in this log support\" limit the evidence to the times."
+        }
+      ],
+      "inferredObjective": "The player can add up durations from a log, and can tell a supported conclusion from a cause that the log does not prove.",
+      "inferredConcept": "Timestamps support a conclusion about duration, but a sequence or a coincidence in a log does not prove a cause.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "starts with your message and ends when the AI is done",
+        "10:00 to 10:02, 11:05 to 11:08, and 11:30 to 11:34",
+        "Each turn made a different change"
+      ],
+      "assumedKnowledge": [
+        "A trend in a few different tasks does not prove a cause"
+      ],
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "JMoUxQ1vb72D",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask for a prediction of a success text when the delivery behind it fails. The setup gives the start state, the change on Friday and the order of events, and the question asks what the player sees on Saturday, so prediction fits. The key is not stated: the player must combine \"as soon as a visitor presses Send\" with \"it ignores the reply\". That is reasoning from facts and not a giveaway.",
+  "flags": []
+}

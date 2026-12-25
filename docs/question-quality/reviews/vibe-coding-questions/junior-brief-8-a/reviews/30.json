@@ -1,0 +1,33 @@
+{
+  "questionKey": "X+C9fDgqDRXS",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The receipt will take its amount from a price page that was only opened once. Which action now prevents wrong amounts on the receipt?",
+  "inferredObjective": "The player can verify the correctness of a part before another part is built on its output.",
+  "givenInformation": ["The calendar passed ten correct bookings", "The price page was opened one time and showed an amount", "The receipt copies its amount from the price page"],
+  "explanationOnly": ["That an AI tool built both parts"],
+  "selectedAnswer": "B",
+  "selectedReason": "The receipt inherits each amount of the price page, and nobody checked that those amounts are correct. The price list is the independent source for that check.",
+  "confidence": 0.97,
+  "inferredConcept": "Verify a component against an independent source before you build on it, because its faults spread.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["it showed an amount", "copies its amount from the price page", "to keep wrong amounts off it"],
+  "assumedKnowledge": ["An amount on the screen is not proof that the amount is correct"],
+  "assumptions": [
+    { "text": "The amounts on the price page are not yet verified", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A price list exists and is correct", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The instruction prevents a difference between the two amounts.", "assumptions": ["The price page is correct"], "contradictsScenario": false, "standing": "wrong", "reason": "The receipt already copies the amount. A perfect match with an unverified page copies a wrong amount too.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It tests the only source of the amounts against the true prices before the copy exists.", "assumptions": ["The price list holds the true prices"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only action that can reveal a wrong amount at its source.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Other months can have special cases, and a wrong date can lead to a wrong price.", "assumptions": ["The calendar is the weak part"], "contradictsScenario": false, "standing": "wrong", "reason": "The calendar already has ten correct results, while the price page, which supplies the amount, has none.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A clear list of fields gives the AI a better request.", "assumptions": ["A missing field is the risk"], "contradictsScenario": false, "standing": "wrong", "reason": "A field list decides what the receipt shows. It does not test whether the amount is right.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

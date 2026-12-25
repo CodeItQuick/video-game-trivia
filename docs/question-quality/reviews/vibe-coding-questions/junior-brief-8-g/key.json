@@ -1,0 +1,59 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798200518673",
+  "questions": [
+    {
+      "position": 11,
+      "questionKey": "xlWpWmaF9LqK",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Builders & Skills",
+        "Word Meanings"
+      ],
+      "intent": {
+        "learningObjective": "Choose the sentence that states what a word means for the builder, when the app gives it another meaning.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a junior developer",
+        "requiredKnowledge": [
+          "the AI sees only the request and the files that it receives"
+        ],
+        "essentialContext": [
+          "Decisive clue: the app calls a rental late from midnight, and the shop calls it late one hour after closing",
+          "the shop closes at 6 pm"
+        ],
+        "misconceptionTested": "a word that is clear to its writer has the same meaning for the app",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The extra hour is the only thing that the app does not know.",
+            "whyPlausible": "The owner does give people one more hour.",
+            "whyIncorrect": "The app counts from midnight, so one hour late means 1 am and not 7 pm.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The one hour of the shop is the distance between the two rules.",
+            "whyPlausible": "One hour is the only length of time in the rule of the owner, and the list does show the drill too late.",
+            "whyIncorrect": "The list shows the drill from midnight, so one hour earlier is 11 pm and not 7 pm.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The AI knows the rule of this shop from the type of business.",
+            "whyPlausible": "An AI tool does know much about rental shops in general.",
+            "whyIncorrect": "The extra hour after 6 pm is the rule of this owner, and the sentence does not name it.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

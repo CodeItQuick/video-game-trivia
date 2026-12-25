@@ -1,0 +1,124 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "rubricVersion": "rubric-2",
+  "promptVersion": "reviewer-brief-8",
+  "verdicts": [
+    {
+      "position": 5,
+      "questionKey": "+qKy5PGZkvZQ",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 14,
+      "questionKey": "3DTRh3WipM/R",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 29,
+      "questionKey": "4CG0zjwH/WJ3",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 45,
+      "questionKey": "nPW1ZZdGweJe",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 49,
+      "questionKey": "JMltnAutwuGU",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 68,
+      "questionKey": "DP65BFW5QaVE",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 69,
+      "questionKey": "dvYc4AEtMFd7",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 78,
+      "questionKey": "X5gwbn8YRXJo",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 84,
+      "questionKey": "DE/9JLmqz9CC",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 99,
+      "questionKey": "a9S1RRhs6PUB",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    }
+  ]
+}

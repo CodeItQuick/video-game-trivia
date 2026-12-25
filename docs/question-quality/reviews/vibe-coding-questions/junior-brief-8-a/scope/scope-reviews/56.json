@@ -1,0 +1,100 @@
+{
+  "questionKey": "3AeozSaXVfSJ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Nine colleagues who try a flower shop page on laptops and a phone.",
+      "inEvidence": "\"527 accounts from a 2025 survey of researchers who write code\" with AI.",
+      "standing": "different",
+      "explanation": "The colleagues are test users of a page. The survey is about people who write code with AI. The setup does not say that an AI wrote the page.",
+      "suggestedFix": "Make the reader a person who built the page with an AI tool and checked it only by opening it."
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Eight equal laptops give a good result, and one phone gives a bad one.",
+      "inEvidence": "People check AI output by running it, and seldom with automated tests or a review by another person.",
+      "standing": "different",
+      "explanation": "The claim says nothing about different devices or about reports that disagree. In the setup, nine other people check the page, which the claim calls rare.",
+      "suggestedFix": "Cite a claim about faults that appear only on some devices, or change the setup to a builder who only ran the page."
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether the page has a fault on a phone that laptops do not show.",
+      "inEvidence": "Which checks people use, and what their confidence tracks.",
+      "standing": "different",
+      "explanation": "The claim measures habits and confidence. It does not measure which faults a run on one kind of device misses, and the correct answer needs that fact.",
+      "suggestedFix": "Cite a claim that measures faults missed by a check on one device."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Equal checks on one kind of device leave a fault on another kind hidden.",
+      "inEvidence": "Confidence in the check follows confidence in the tool and in oneself, \"not the strategy used\".",
+      "standing": "different",
+      "explanation": "The claim links confidence to trust. It has no link between the device of a check and the faults that it finds.",
+      "suggestedFix": "Ask what the confidence of the builder rests on, or cite another claim."
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One shop page and nine reports.",
+      "inEvidence": "A survey of researchers, tools of 2025, models not named.",
+      "standing": "match",
+      "explanation": "None of these limits changes how a player reads the nine reports. The problem is the subject of the claim, and not a missing limit.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The page \"has a fault on her phone\", stated as a fact.",
+      "inEvidence": "Grade moderate, for a statement about habits of checking.",
+      "standing": "match",
+      "explanation": "The setup supports the certainty by itself: other shop pages work on her phone, and the answer stays with that phone. The claim adds no support.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"527 accounts from a 2025 survey of researchers who write code, with a 2025 grey literature review\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The page, and not the phone, has the fault.",
+      "inEvidence": "No statement about the cause of a fault.",
+      "severity": "none",
+      "explanation": "The question does not turn a correlation of the survey into a cause. It draws the conclusion from the reports in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A reading of nine specific reports.",
+      "inEvidence": "Survey results for a group.",
+      "severity": "none",
+      "explanation": "The question applies no group rate to a person or to this page.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "A fault on \"her phone\".",
+      "inEvidence": "People \"mostly\" check by running.",
+      "severity": "none",
+      "explanation": "The answer does not say that all phones fail, or that laptop checks always miss faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The page is at fault in this one case.",
+      "inEvidence": "A survey, and no benchmark or corpus of failures.",
+      "severity": "none",
+      "explanation": "The reading rests on the facts of the case, such as \"Other shop pages work on her phone\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One page, one phone and one kind of laptop.",
+      "inEvidence": "Researchers who write code with tools of 2025.",
+      "severity": "none",
+      "explanation": "The question does not carry the survey result to a larger group, because it does not use that result.",
+      "suggestedFix": ""
+    }
+  ]
+}

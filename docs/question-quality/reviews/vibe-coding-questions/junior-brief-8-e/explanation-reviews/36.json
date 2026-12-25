@@ -1,0 +1,26 @@
+{
+  "explanationKey": "KtMIbT+TgbI0",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A test can fail only on the property that it observes, so a fault in another property needs a test that does the action and looks at its effect.",
+    "situation": "A nightly job saves a backup of the orders. A monitor checks that the backup file exists and has the usual size, and it is green each day. The file is encrypted, and the person who had the key left the company.",
+    "action": "Do not rely on the green monitor. Restore the backup to a spare machine, and look for a known order in it.",
+    "difference": "The task is to decide if a backup can be trusted, not to find the fault behind a complaint. The deciding fact is that size says nothing about a restore without the key, and no page or picture is involved.",
+    "stopsWhere": "It gives no advice when the action cannot be tried safely, such as a real payment or an alarm to the fire service. It also does not say which of many actions deserves a test first.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A button that starts no code looks the same as a button that works, so the test passes and Mia still cannot delete an entry\" fits both conditions of the question.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Mia, the picture test, the design and the covered, outside and same-color buttons are all on the screen. The benchmark is given as outside support.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason that the test cannot see this fault: it compares a picture, and missing code does not change the picture.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It grants that a covered button also stops Mia, and then says that this \"changes the picture, and the test then fails\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The result is that 13 of 14 systems scored lower on behavior than on look. The next sentence, \"So a generated page can look right and still not work\", is the claim itself and no larger rule.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says that the numbers come from one 2026 benchmark of 14 AI coding systems. The choice of the fault does not depend on the other limits.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a concrete test to write: one that \"presses the button and then looks for the entry\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the design shows the button beside each entry and that the test uses Mia's screen size and entries. The explanation can therefore say that the other faults change the picture.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports the lower scores for behavior and does not say why the systems got them.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the fact that the test compares a picture and the idea that \"it notices only what a person can see\". The second applies it to the button.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a test notices only what it looks at also shows that a check of file size does not prove that a backup can be restored.", "suggestedFix": "" }
+  ]
+}

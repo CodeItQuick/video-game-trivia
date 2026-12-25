@@ -1,0 +1,100 @@
+{
+  "questionKey": "D1q9zgevodO6",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A programming student who builds an app on Replit.",
+      "inEvidence": "\"19 students thinking aloud on Replit in 2025\".",
+      "standing": "match",
+      "explanation": "The person and the tool are the same as in the study, and the setup gives the small number of students.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A next session of 20 prompts on an app that is already in progress.",
+      "inEvidence": "Prompts of students in vibe coding sessions on Replit.",
+      "standing": "match",
+      "explanation": "Monday is one more vibe coding session on the same tool. The note and the rounding rule are details that do not change the share.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of prompts about faults.",
+      "inEvidence": "\"61 percent of students' prompts on Replit were debugging requests\".",
+      "standing": "match",
+      "explanation": "A prompt about a fault is a debugging request, and 61 percent of 20 is 12.2, which is \"About 12 prompts\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "More prompts go to faults than to other work.",
+      "inEvidence": "\"Most prompting in a vibe coding session is repair, not new features\".",
+      "standing": "match",
+      "explanation": "Twelve of 20 is a majority for repair, as in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The share comes from 19 students in one 2025 study.",
+      "inEvidence": "19 students thinking aloud, models not named.",
+      "standing": "match",
+      "explanation": "The setup states the year, the group and the tool, so the player sees how small the source is. The missing think-aloud detail does not change the calculation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"If Monday follows that share\", about 12 prompts.",
+      "inEvidence": "Moderate grade, one measured share.",
+      "standing": "match",
+      "explanation": "The condition and the word \"About\" keep the number an estimate.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"19 students thinking aloud on Replit in 2025, and 11,579 Cursor and GitHub Copilot sessions from 2025 to 2026\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The note omits open faults, and a share of prompts is about faults.",
+      "inEvidence": "A measured share of prompt types.",
+      "severity": "none",
+      "explanation": "The question does not say that the missing list causes the debugging prompts or that a better note lowers their number.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One student on one Monday, under a condition.",
+      "inEvidence": "A share over all prompts of 19 students.",
+      "severity": "none",
+      "explanation": "\"If Monday follows that share\" shows that the session can differ from the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "An approximate count from a known share.",
+      "inEvidence": "61 percent of prompts.",
+      "severity": "none",
+      "explanation": "The frequent type of prompt stays a share and does not become the only type.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained by the share.",
+      "inEvidence": "A distribution of prompts.",
+      "severity": "none",
+      "explanation": "The changed rounding in the setup is background, and the question does not ask for its reason.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A student on Replit.",
+      "inEvidence": "Students on Replit.",
+      "severity": "none",
+      "explanation": "The question applies the number to the tool and the type of user that produced it.",
+      "suggestedFix": ""
+    }
+  ]
+}

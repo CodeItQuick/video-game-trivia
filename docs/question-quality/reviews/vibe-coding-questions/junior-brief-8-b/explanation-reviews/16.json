@@ -1,0 +1,26 @@
+{
+  "explanationKey": "ZcS546rXpsRM",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A check must do the same thing as the real use, and its expected result must be one that a broken system cannot show.",
+    "situation": "A backup job reports success each night. Next week the team replaces the server and must rely on the backup. There is time for one check this afternoon.",
+    "action": "Change one record, run the backup, restore it on another machine and look for the changed record there. The success message can also appear with an empty or old file.",
+    "difference": "The task is to trust a restore before a server change, with one user and no shared count. The deciding fact is that a status message does not show the content of the file, not that two phones write one value.",
+    "stopsWhere": "It is not enough for a fault that needs exact timing. One pass with one change from each side can succeed, and two changes in the same instant can still lose one.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"the check needs a change from each phone and one shared result\" describes the marked check.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats the two phones, the reload, the equal counts and the ten changes, which are all displayed. The study is marked as outside support.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says what a broken app shows: with a separate count on each phone, each one shows \"one fewer and not two fewer\". So the expected result tells the two cases apart.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the equal counts, it says that they \"can be the same example number, because nobody changed it\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"A 2026 study of six AI app builder platforms found\" marks the finding. \"Absent or broken data handling\" is a plain form of the absent or broken backends in the claim. The advice stands apart after \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year and the six platforms, and it says that the authors \"describe only their own sample\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player can act on it: \"change data from two devices, and look for the combined result on both\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the two employees, their two phones and the shared counts. A count on one phone only is presented with \"if\" and \"can\", as a possible fault.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports what the study found on the platforms and gives no story about why their data handling failed.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one joins the real use, two people on two phones, to the check that copies it. Sentence two shows why this result reveals a fault. The study comes near the end.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a check that copies the real use and cannot pass on a broken system also selects a restore instead of a success message.", "suggestedFix": "" }
+  ]
+}

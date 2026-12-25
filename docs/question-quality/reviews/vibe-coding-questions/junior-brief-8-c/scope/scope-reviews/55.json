@@ -1,0 +1,100 @@
+{
+  "questionKey": "fP8jFV9Ogm6r",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI that must deliver a club app.",
+      "inEvidence": "Models that build or extend an application in the ViBench study.",
+      "standing": "match",
+      "explanation": "Both are about an AI model that does the development work on an application.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A member list that a developer built and that 'is stable', to which sign-up is added, or a new app with both parts.",
+      "inEvidence": "The extension of 'a stable reference codebase' against 'building the same application from zero'.",
+      "standing": "match",
+      "explanation": "The stable list is the existing codebase, and each route ends at the same app with both parts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which request is 'the easier way' for the AI.",
+      "inEvidence": "What is 'easier for a model'.",
+      "standing": "match",
+      "explanation": "The question keeps the measure of the claim and does not change it to cost, speed or quality.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "To add to the existing list is easier than to build new.",
+      "inEvidence": "Extension 'is easier' than a build from zero.",
+      "standing": "match",
+      "explanation": "The order of the two routes is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says that the list is stable and that the result comes from a benchmark.",
+      "inEvidence": "The codebase was stable, and the result comes from one 2026 study.",
+      "standing": "match",
+      "explanation": "The question carries the limit that matters most, 'stable', so a player does not learn to extend a broken codebase.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The request 'gives the AI the easier way' in this one project.",
+      "inEvidence": "Moderate grade, from one benchmark study.",
+      "standing": "wider",
+      "explanation": "The setup reports the result correctly, but the question then states it as a fact for this app. Only the benchmark supports that step, because the setup gives no result for the club app itself.",
+      "suggestedFix": "Ask 'Which request is likely to give the AI the easier way to the app that the club wants?'"
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'The same 2026 ViBench study', with a result about what is 'easier for a model' across two forms of the same application task."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The start from the existing list makes the work easier.",
+      "inEvidence": "The benchmark compared the two starts for the same application.",
+      "severity": "none",
+      "explanation": "The comparison of starts is the finding itself, and the setup reports it as what the models found.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The request 'gives' the easier way for this club app.",
+      "inEvidence": "A result across the tasks of a benchmark.",
+      "severity": "minor",
+      "explanation": "The word 'gives' makes a benchmark result certain for one project. A player with the exact finding makes the same request, so the choice does not change.",
+      "suggestedFix": "Replace 'gives the AI' with 'is likely to give the AI' in the question."
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No frequency is given, and the setup says 'found it easier'.",
+      "inEvidence": "The claim says 'is easier' and gives no rate.",
+      "severity": "none",
+      "explanation": "The question does not turn a rate into 'always', because the claim itself has no rate or 'often'.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The setup contains no failed task.",
+      "inEvidence": "A difference between two benchmark conditions.",
+      "severity": "none",
+      "explanation": "The question looks forward to a request and explains no failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'AI models' in a benchmark, and then the AI of the club.",
+      "inEvidence": "'A model' in ViBench, with no model named.",
+      "severity": "none",
+      "explanation": "The question names the benchmark as the source and does not claim the result for each tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

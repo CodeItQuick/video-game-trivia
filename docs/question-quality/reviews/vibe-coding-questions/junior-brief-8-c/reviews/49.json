@@ -1,0 +1,40 @@
+{
+  "questionKey": "JMltnAutwuGU",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Fast instructions from the tool made the map worse each round, and slow ones from you made it better. Who directs the last hour if the map must match the print more closely?",
+  "inferredObjective": "The player can put the direction of progress above the speed of the rounds when choosing who guides an iterative AI task.",
+  "givenInformation": [
+    "Both trials started from the same first version",
+    "The tool wrote each instruction in a second, and each round moved further from the print",
+    "You wrote each instruction in five minutes, and each round came closer",
+    "One hour is left for trial 3"
+  ],
+  "explanationOnly": ["The product is a web page of a printed map"],
+  "selectedAnswer": "D",
+  "selectedReason": "Your rounds improve the map, and an hour gives time for up to about twelve of them. More rounds from the tool only increase the distance from the print.",
+  "confidence": 0.96,
+  "inferredConcept": "Fast iteration helps only when the feedback points toward the goal",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["each round moved further from the print", "each round came closer", "An hour is left for trial 3"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The effect of each writer in trial 3 is the same as in the first two trials", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An hour is enough for several of your rounds", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Time is short, and the tool can do many times more rounds than you.", "assumptions": ["More rounds bring improvement"], "contradictsScenario": true, "standing": "wrong", "reason": "Each round of the tool increased the distance, so more of them make the result worse.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Two reviewers can find differences that one misses.", "assumptions": ["Instructions from the tool help in a mix"], "contradictsScenario": true, "standing": "wrong", "reason": "The rounds of the tool moved the map away, so its turns undo a part of your progress.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The tool costs only seconds, and you still have most of the hour to correct.", "assumptions": ["The tool gives a better start than the first version"], "contradictsScenario": true, "standing": "wrong", "reason": "The tool gives a worse start, and your slow rounds then repair new damage.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Your instructions are the only ones that brought improvement, and the hour allows several.", "assumptions": ["The pattern continues"], "contradictsScenario": false, "standing": "defensible", "reason": "The two trials show it directly from the same start.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "closer", "decidedBy": "The likeness of the map to the print at the end of the trial", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

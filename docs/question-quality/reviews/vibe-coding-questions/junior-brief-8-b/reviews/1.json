@@ -1,0 +1,48 @@
+{
+  "questionKey": "5Y9zSvoFYQjq",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "I gave an AI a late-fee rule and told it that the library is closed on Sunday. A book is two calendar days late and one of the days is that Sunday. What fee can I expect from the app before I see it?",
+  "inferredObjective": "The player sees that a request leaves a rule open, and does not expect one certain result from it.",
+  "givenInformation": [
+    "The fee is 10 cents for each day that a book is late",
+    "The library is closed on Sunday",
+    "The book is due on Saturday and comes back on Monday",
+    "The request does not say if a closed day counts as a late day"
+  ],
+  "explanationOnly": ["The app is for a programming course", "The player volunteers at the library"],
+  "selectedAnswer": "D",
+  "selectedReason": "Sunday and Monday are after the due date, so a count of each day gives 20 cents. A count that skips the closed day gives 10 cents. The request states the closed day but not its effect on the fee, so both results obey it.",
+  "confidence": 0.93,
+  "inferredConcept": "An ambiguous requirement permits more than one correct implementation, so the result is not certain until the rule is stated.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Charge 10 cents for each day that a book is late", "We are closed on Sunday"],
+  "assumedKnowledge": ["An AI tool fills a gap in a request with its own choice"],
+  "assumptions": [
+    { "text": "The request does not say what the closed day does to the fee", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The due day itself is not a late day", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for the single most probable fee, and the Sunday sentence is there to exempt that day", "answer": "B", "removedByText": true, "resolvedBy": "The request says only \"We are closed on Sunday\" and gives no effect on the fee, and answer B claims no more than that" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The app can show either fee, and AI code does contain errors in date counts.", "assumptions": ["The uncertainty comes from a counting error"], "contradictsScenario": false, "standing": "wrong", "reason": "Both fees follow from a correct count under one reading of the request, so no error is necessary to explain them.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Nobody mentions a closed day in a fee rule unless the day must not be charged.", "assumptions": ["The AI takes the closed day as a free day"], "contradictsScenario": false, "standing": "wrong", "reason": "The text does not say that a closed day is free. A certain 10 cents rests on an inference that the AI does not have to make.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The words \"each day\" include Sunday, and the closed day is only a remark.", "assumptions": ["The AI ignores the second sentence or treats it as background"], "contradictsScenario": false, "standing": "wrong", "reason": "It gives no role to the second sentence of the request, which can equally limit the first.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The request supports a count with Sunday and a count without it, so I must expect one of the two.", "assumptions": ["The effect of the closed day is not stated"], "contradictsScenario": false, "standing": "defensible", "reason": "It names both results and the true reason for them, which is the gap in the request.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Which fee do you predict\" asks for one fee, but two answers give a pair of possible fees. The player adjusts the question after the answers are read.",
+      "recommendation": "Ask what the player can predict about the fee, so that a range fits the question."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "f51e4hc+FLAv",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An office worker who knows the rules checks a calculation that an AI tool built.",
+      "inEvidence": "People who check AI-generated data analysis, in four small studies, and business users in a survey.",
+      "standing": "match",
+      "explanation": "A two-step grant calculation is a simple case of generated analysis of data, and the worker is a person who checks it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The worker sees only the entries and the final grant, and one more line can show something.",
+      "inEvidence": "Visible steps and helper columns, compared with \"a chat reply with raw code\".",
+      "standing": "match",
+      "explanation": "The page hides the step between input and result, and the new line makes that step visible as a helper column does. The start is a page without code and not a chat reply, but the finding about a visible step still applies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The line \"helps the worker see which of the two steps is wrong\".",
+      "inEvidence": "The visible steps \"made errors easier to find\".",
+      "standing": "match",
+      "explanation": "To locate the wrong step is to find the error. Both are about checking and not about speed or trust.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The value after the first step helps the worker find the error.",
+      "inEvidence": "Decomposition into visible steps helps people check.",
+      "standing": "match",
+      "explanation": "The visible intermediate value is the help in both, with the same positive effect.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"A page that an AI tool built\", in use at an office.",
+      "inEvidence": "\"Research prototypes, not commercial builders\", and step formatting \"helped business users only partly\".",
+      "standing": "wider",
+      "explanation": "A page that an AI tool built for an office reads as the product of a commercial builder, which the boundary excludes. A player would apply the finding to such pages.",
+      "suggestedFix": "Start the setup with \"A prototype of an AI data analysis tool calculates a housing grant.\""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which line helps the worker see\", without a word of doubt.",
+      "inEvidence": "Moderate grade, small samples, and a partial benefit for business users.",
+      "standing": "match",
+      "explanation": "The worker \"knows both rules\", so the value between the two steps lets the worker check each step alone. The question compares four lines and promises no size of effect.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"Four small within-subjects studies from 2023 to 2025\" and \"a 2025 survey\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The intermediate value helps the worker to find the wrong step.",
+      "inEvidence": "Within-subjects studies in which visible steps made errors easier to find.",
+      "severity": "none",
+      "explanation": "The studies compared the forms of display with the same people, and the claim itself says \"helps\" and \"made\". That supports a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The line helps this one worker.",
+      "inEvidence": "Group results with 12 to 24 participants, and a partial benefit in the survey.",
+      "severity": "none",
+      "explanation": "The setup gives this worker the knowledge that the check needs. The question asks which line gives useful information, and it does not promise that the worker finds each error.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The best line of the four is the one with the intermediate income.",
+      "inEvidence": "Errors were \"easier to find\" with visible steps.",
+      "severity": "none",
+      "explanation": "\"Helps\" has the same strength as \"easier\". The question does not say that visible steps always reveal an error.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player chooses a line for the page and does not name the wrong step.",
+      "inEvidence": "Studies of how people check, without scores of systems.",
+      "severity": "none",
+      "explanation": "No benchmark difference explains the wrong grants in the question.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A page from an unnamed AI tool in office use.",
+      "inEvidence": "Research prototypes with code generators of 2023 to 2025.",
+      "severity": "minor",
+      "explanation": "The step from prototypes to a built page goes past the boundary. The player still learns the same practice, to show the value between two steps, and the correct answer does not depend on the type of tool.",
+      "suggestedFix": "Name the tool as a prototype for data analysis in the setup."
+    }
+  ]
+}

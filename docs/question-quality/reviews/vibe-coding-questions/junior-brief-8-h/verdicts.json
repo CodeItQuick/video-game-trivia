@@ -1,0 +1,36 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "rubricVersion": "rubric-2",
+  "promptVersion": "reviewer-brief-8",
+  "verdicts": [
+    {
+      "position": 79,
+      "questionKey": "D1q9zgevodO6",
+      "score": 86,
+      "verdict": "keep",
+      "why": "The score is 86 of 100, and that gives keep with small improvements. The blind reviewer said reword.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: major: question: The words \"are about faults, the part that your note omits\" join the calculation to a second idea. The reader goes back to find what \"the part\" refers to and if the note changes the number. The \"20 prompts\" also appear here for the first time.",
+        "Question clarity: minor: setup: The sentences \"A new chat once rounded your prices in another way, so your note for Monday holds the rounding rule\" and \"It lists no open faults\" add nothing that the calculation needs.",
+        "Practical relevance: minor: question: The scenario is about what a note for the next session must hold, but the answer is only 61 percent of 20. A player can answer with no thought about the note."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 83,
+      "questionKey": "ScwqhrNOV1x9",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    }
+  ]
+}

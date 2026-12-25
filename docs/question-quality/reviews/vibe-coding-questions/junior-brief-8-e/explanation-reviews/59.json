@@ -1,0 +1,26 @@
+{
+  "explanationKey": "bzf/eg0S1JqD",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Find out if the instruction or the product is wrong, and repair the fault where it is with the smallest change.",
+    "situation": "A printer delivers 500 event badges. Your order form has the correct room number on it, but the sign for one door shows the wrong number. The badges are correct, and you can print one sign yourself.",
+    "action": "Print the one sign again, and do not change the order form or order the full set again.",
+    "difference": "The task is the repair of a delivery and not an edit of code. The deciding fact is that one separate item is wrong while the order was right.",
+    "stopsWhere": "It gives the wrong advice when the product is made again from its source at each build. A repair of the product then disappears, and the source or the generator needs the change.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'The fault is in the code and not in the request, so you correct the word there' supports the correction in the one line.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The correct request, the one line, the colleague and the three other repairs are all displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the place of the fault and the small review as reasons: the colleague 'reads one changed line'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who wanted the file written again reads that a new version 'gives your colleague more lines to read'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It makes no statement about research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The list of evidence is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives an order of work: read the request again, and 'if it asked for the correct thing and you can find the line, repair the line'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup quotes the request and gives the single line and the review by the colleague. That new generation can change more is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No finding is reported, and the text does not guess why the AI misspelled the word.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the correct request and the one visible line. The second gives the idea to repair the fault where it is.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The question of whether the order or the product is wrong also decides the repair of one wrong sign in a print delivery.", "suggestedFix": "" }
+  ]
+}

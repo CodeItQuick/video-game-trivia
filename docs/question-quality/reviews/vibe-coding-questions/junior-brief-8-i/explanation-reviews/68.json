@@ -1,0 +1,26 @@
+{
+  "explanationKey": "3iHTz8PiEb3D",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Two results can be compared only when the same steps and an equally able person produced them.",
+    "situation": "A team wants to pick one of two backup services. The vendor of the first reports a restore time of 4 minutes, measured by its own engineer on a small database. The team measured 20 minutes for the second, on its full production database.",
+    "action": "Do not pick from the two numbers. Let one person of the team restore the same production database with both services, and compare those times.",
+    "difference": "The task is a purchase decision from measured times, not a comparison of self-given app ratings. The deciding fact is the different size of the data and the interest of the vendor, not a check that one builder did not do.",
+    "stopsWhere": "It gives no advice when the goal is to learn how different people experience one product. There the person must vary, so one constant tester hides the result.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"If Lena places an order in his app, the steps and the person are the same for both apps\" supports the marked answer directly.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of Lena, Omar, the order, the one page and the ratings, which are all displayed. It names answers by content, and the survey numbers are support for the finding.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the two differences, \"the steps of the check, and the person who did it\", and shows that the order by Lena removes both.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the order by Omar it says \"the steps are equal, but he can miss a fault that Lena sees\". That is the exact defect of the strongest wrong answer.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is marked with \"The 2026 survey asked 162 people\" and stays inside the claim. The rule about comparison and the advice after \"Next time\" are not presented as results.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 162 people and the population \"who build software with AI\". The think-aloud study is not used, so its limit changes nothing here.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Next time, ask who checked an app, and how, before you use its rating\" is an action for work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The order by Lena, the single page that Omar saw, their experience and the survey result are all in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says that the capacity differed with experience, as the claim does, and gives no further reason for the finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the rule of equal steps and person. The second says that both differ between these results.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule of equal steps and an equal person also decides how to compare two restore times from different sources.", "suggestedFix": "" }
+  ]
+}

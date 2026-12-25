@@ -1,0 +1,7 @@
+{
+  "questionKey": "zZgvSHa/3sg/",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives trace two different totals to a choice that the request left open. The reviewer names the rounding rule, which is the case of that choice in this text. The question asks why two known totals differ, so diagnosis fits. The amounts in the setup let the player test each cause with a short calculation, which the written knowledge includes.",
+  "flags": []
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "RxHFSQ39Ejnt",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "\"Your lamp shop\", with no word about who or what built the page.",
+      "inEvidence": "300 user interfaces that commercial language models generated.",
+      "standing": "wider",
+      "explanation": "The claim is about \"a generated interface\". The setup does not say that an AI tool made the shop, so the statement covers pages from any source.",
+      "suggestedFix": "Start the setup with \"An AI tool built your lamp shop page. It shows twelve lamps as pictures, with no other text.\""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An automatic check passes because each picture has a label, and each label is the word \"image\".",
+      "inEvidence": "Interfaces that pass automated checks and hold violations such as meaningless alt text.",
+      "standing": "match",
+      "explanation": "The label \"image\" on every picture is a clear case of \"meaningless alt text\" that a syntactic checker accepts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Screen reader users cannot tell the lamps apart.",
+      "inEvidence": "The interface can \"still fail screen reader users\" through semantic violations.",
+      "standing": "match",
+      "explanation": "The inability to distinguish the lamps is the direct result of labels with no meaning, and the setup says that there is no other text.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The check passes and the visitors still have a problem.",
+      "inEvidence": "Automated checks pass and screen reader users still fail.",
+      "standing": "match",
+      "explanation": "The gap goes the same way in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One type of violation in one shop.",
+      "inEvidence": "Three commercial models, and an evaluation of ChatGPT and Claude, 2025 to 2026.",
+      "standing": "match",
+      "explanation": "The limits concern counts per model. They do not change what a repeated label tells a visitor.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The visitors \"cannot tell one lamp from another lamp\".",
+      "inEvidence": "Moderate grade, and the interface \"can pass\" and still fail.",
+      "standing": "match",
+      "explanation": "The setup fixes the facts: the same label everywhere and no other text. The certain words follow from this case and not from a rate.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2026 analysis of 300 LLM-generated UIs\", and an evaluation \"in which expert review found semantic structure barriers\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Labels with one repeated word leave the lamps without a difference.",
+      "inEvidence": "Meaningless alt text is itself given as a violation that fails the users.",
+      "severity": "none",
+      "explanation": "The link is part of the meaning of the violation, and not a correlation that the question changed into a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The visitors of one shop who use a screen reader.",
+      "inEvidence": "Violations counted across 300 interfaces.",
+      "severity": "none",
+      "explanation": "The setup states the defect of this page, so no average is applied to it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The check missed a problem in this case.",
+      "inEvidence": "An interface \"can\" pass and still fail.",
+      "severity": "none",
+      "explanation": "The question does not say that automatic checks always miss such problems.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The problem is read from the labels in the setup.",
+      "inEvidence": "A corpus count of semantic violations.",
+      "severity": "none",
+      "explanation": "The corpus is not used as the reason. The visible labels are.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A shop page of unknown origin.",
+      "inEvidence": "Interfaces from three commercial models, plus ChatGPT and Claude output.",
+      "severity": "minor",
+      "explanation": "The setup drops the word \"generated\". A player still learns the same action, to read the labels and not only trust the check.",
+      "suggestedFix": "Say in the setup that an AI tool built the page."
+    }
+  ]
+}

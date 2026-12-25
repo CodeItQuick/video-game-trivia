@@ -1,0 +1,123 @@
+{
+  "questionKey": "D1q9zgevodO6",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "In a study, 61 percent of the prompts were debugging requests. If I send 20 prompts on Monday with the same share, how many are about faults?",
+  "inferredObjective": "It appears to teach that a handover note for a new chat must list the open faults, but the player only calculates 61 percent of 20.",
+  "givenInformation": [
+    "The player builds an app on Replit.",
+    "The note for Monday holds a rounding rule and no open faults.",
+    "In a study, 61 percent of the prompts of 19 students were debugging requests.",
+    "The player sends 20 prompts, and Monday follows that share."
+  ],
+  "explanationOnly": [
+    "The year of the study and the number of students",
+    "The rounding of prices in a new chat",
+    "The content of the note"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "61 percent of 20 is 12.2, so about 12 prompts.",
+  "confidence": 0.98,
+  "inferredConcept": "Apply a known share to a planned amount of work to estimate where the effort goes.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "61 percent of their prompts were debugging requests",
+    "If Monday follows that share",
+    "your 20 prompts"
+  ],
+  "assumedKnowledge": [
+    "A debugging request is a prompt about a fault."
+  ],
+  "assumptions": [
+    {
+      "text": "The share of 61 percent applies to the 20 prompts of Monday.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Prompts about faults are the same as debugging requests.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The share of 61 percent of 20 prompts is about 12.",
+      "assumptions": [
+        "The study share applies."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The calculation with the stated numbers gives 12.2.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Faults feel like a small part of the work, so one prompt in five is a natural estimate.",
+      "assumptions": [
+        "The share is about 20 percent."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The stated share is three times as large.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Without a list of faults in the note, more prompts than usual go to faults.",
+      "assumptions": [
+        "The incomplete note raises the share to 80 percent."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question fixes the share at the value of the study.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The note covers part of the work, and the rest is about 39 percent of 20.",
+      "assumptions": [
+        "The question asks for the prompts that are not about faults."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Eight is the number of the other prompts, and the question asks for those about faults.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [
+    "how many of your 20 prompts are about faults, the part that your note omits",
+    "A new chat once rounded your prices in another way, so your note for Monday holds the rounding rule"
+  ],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The words \"are about faults, the part that your note omits\" join the calculation to a second idea. The reader goes back to find what \"the part\" refers to and if the note changes the number. The \"20 prompts\" also appear here for the first time.",
+      "recommendation": "Delete \"the part that your note omits\" and say in the setup that you plan 20 prompts for Monday."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The scenario is about what a note for the next session must hold, but the answer is only 61 percent of 20. A player can answer with no thought about the note.",
+      "recommendation": "Use the 61 percent as a fact and ask what the note for Monday still needs."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentences \"A new chat once rounded your prices in another way, so your note for Monday holds the rounding rule\" and \"It lists no open faults\" add nothing that the calculation needs.",
+      "recommendation": "Remove these sentences, or change the question so that it uses them."
+    }
+  ],
+  "verdict": "reword"
+}

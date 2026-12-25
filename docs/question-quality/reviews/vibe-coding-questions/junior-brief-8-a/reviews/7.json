@@ -1,0 +1,46 @@
+{
+  "questionKey": "UugQZMfqPjgT",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Viewers live four hours ahead of the organizers. Morning talks show the right day for them, and late evening talks show the day before. What does the app do that gives both results?",
+  "inferredObjective": "The player can diagnose a missing time zone conversion from the hours at which the date is wrong.",
+  "givenInformation": [
+    "Organizers enter talks in their local time",
+    "The clock of the viewers is four hours ahead",
+    "Morning talks have the correct day for the viewers",
+    "Talks after eight in the evening are listed one day early"
+  ],
+  "explanationOnly": ["The talks are online"],
+  "selectedAnswer": "A",
+  "selectedReason": "A talk after 20:00 for the organizers starts after midnight for the viewers, on the next day. An app that keeps the organizers' day is then one day early, while a morning talk is on the same day in both cities.",
+  "confidence": 0.97,
+  "inferredConcept": "A date depends on the time zone, so an omitted conversion shows only near midnight.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["the clock is four hours ahead", "Talks after eight in the evening are listed one day early", "morning talks have the correct day"],
+  "assumedKnowledge": ["The calendar day changes at midnight in each city separately"],
+  "assumptions": [
+    { "text": "\"After eight in the evening\" is the time that the organizers enter", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The viewers are ahead of the organizers and not behind them", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The four hours push only the late talks over midnight, so the unconverted day is wrong for exactly those talks.", "assumptions": ["The app does no conversion of the day"], "contradictsScenario": false, "standing": "defensible", "reason": "It predicts the correct mornings, the wrong evenings, the limit at eight and the direction of the error.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A double conversion is a common time zone fault, and it also affects only some hours.", "assumptions": ["Extra hours can move a talk to an earlier day"], "contradictsScenario": true, "standing": "wrong", "reason": "Eight added hours move a talk later. Talks from four to eight in the evening then show one day late, and later talks show the correct day.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Stale data can show an old day for a talk that an organizer changed.", "assumptions": ["The late talks all moved by one day"], "contradictsScenario": false, "standing": "wrong", "reason": "Old data has no connection with the hour of the talk, so it does not explain a limit at eight.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A count from zero gives a day that is one too low, which matches \"one day early\".", "assumptions": ["The fault touches only the late talks"], "contradictsScenario": true, "standing": "wrong", "reason": "The same count makes the morning talks wrong too, but their day is correct.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["lists the day in the city of the organizers"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Lists the day in the city of the organizers\" can mean that the list appears in that city. The intended sense is the calendar day that is valid there.",
+      "recommendation": "Say that the app lists the day that it is for the organizers, not for the viewers."
+    }
+  ],
+  "verdict": "keep"
+}

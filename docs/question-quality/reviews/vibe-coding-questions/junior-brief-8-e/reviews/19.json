@@ -1,0 +1,87 @@
+{
+  "questionKey": "aHnRD4gH9tE8",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A page sums daily hours into a monthly total. Paper totals exist for two years, but those of this year come from the page. The question asks which test shows if the page sums correctly.",
+  "inferredObjective": "The player can recognize that a reference copied from the program under test proves nothing, and can pick the reference made by hand.",
+  "givenInformation": [
+    "The page adds up the daily hours of a digger",
+    "Last year, the mechanic wrote the daily hours and added up each month by hand",
+    "This year, he writes the daily hours on paper",
+    "This year, he copies each month's total from the page"
+  ],
+  "explanationOnly": [
+    "A comparison of a program with its own output always agrees"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The total of last April was added up by hand, so it is independent of the page. The daily hours to enter are also on paper.",
+  "confidence": 0.98,
+  "inferredConcept": "An expected value must come from a source independent of the thing under test",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Last year, the mechanic wrote the hours on paper and added up each month by hand",
+    "he copies each month's total from the page"
+  ],
+  "assumedKnowledge": [
+    "A match with a copied result is not evidence"
+  ],
+  "assumptions": [
+    {
+      "text": "The hand total of last April is correct enough to be a reference",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "This year's paper total is the page's own output",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The daily hours of this year are on paper next to a total, and recent data reflects the present use of the page.",
+      "assumptions": ["The paper total of this year was added up by hand"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The mechanic copied that total from the page, so the test compares the page with itself.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Last year's sheet has both the inputs and a total that a person worked out without the page.",
+      "assumptions": ["The mechanic added up correctly"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only test with an independent expected total.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "It uses real data from before the page, and an error message shows a fault quickly.",
+      "assumptions": ["A wrong sum causes a visible error"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A page can show a wrong total with no error, and this test ignores the known total on the sheet.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A person who knows diggers sees a total that is far out of range.",
+      "assumptions": ["Each wrong total is also an unusual one"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A total that omits one day still looks usual, so the test does not show that the total is correct.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

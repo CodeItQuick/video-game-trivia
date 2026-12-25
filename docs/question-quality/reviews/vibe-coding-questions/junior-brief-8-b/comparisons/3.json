@@ -1,0 +1,7 @@
+{
+  "questionKey": "N/i7c/aBqqpu",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to select the observation that separates the failing case from the working case. The question asks which sentence to add to a message, which is an action, so practical application fits. The wrong sentences on products and browsers are true in the setup, so the player must compare the cases to reject them.",
+  "flags": []
+}

@@ -1,0 +1,47 @@
+{
+  "questionKey": "djFFoS6xGamk",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "An owner wrote exact rules for labels, and an AI tool can read the rules and measure labels. What does the written list make possible for the tool?",
+  "inferredObjective": "The player knows that explicit measurable criteria let a tool check its own output.",
+  "givenInformation": [
+    "The list states the width, the digit color and the number of decimals.",
+    "The owner accepts every label that meets the list.",
+    "The list gives no reasons.",
+    "The tool reads the list, makes labels and can measure them.",
+    "One label is 38 mm wide."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The criteria are complete and measurable, and the tool can measure. It can thus detect the 38 mm label against the 40 mm rule.",
+  "confidence": 0.97,
+  "inferredConcept": "A written, measurable acceptance criterion makes automatic verification possible.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["40 mm wide", "The owner accepts every label that meets the list", "can measure them", "One label is 38 mm wide"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The list is the full standard for a good label.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The tool can compare a measurement with a rule.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A label that breaks a written rule is wrong, and the tool can measure each label.", "assumptions": ["The rules are measurable."], "contradictsScenario": false, "standing": "defensible", "reason": "The list supplies the standard, and the tool has the means to apply it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A tool that knows the rules before it starts builds them into each label.", "assumptions": ["To read a rule is to obey it."], "contradictsScenario": true, "standing": "wrong", "reason": "The tool read the list and still made a 38 mm label.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The present rules show a pattern, from which the tool can propose more.", "assumptions": ["The rules reveal the purpose of the owner."], "contradictsScenario": true, "standing": "wrong", "reason": "The list gives no reasons, so it is no base for rules that the owner did not choose.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The owner decides what is acceptable, so the final judgment is human.", "assumptions": ["The owner has criteria outside the list."], "contradictsScenario": true, "standing": "wrong", "reason": "The owner accepts all that meets the list, so the knowledge of a good label is written down.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["because the list defines them"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In \"It can find wrong labels, because the list defines them\", the word \"them\" points to wrong labels. The list describes correct labels, so the reader must turn the statement around.",
+      "recommendation": "End the answer with \"because the list defines good ones\"."
+    }
+  ],
+  "verdict": "keep"
+}

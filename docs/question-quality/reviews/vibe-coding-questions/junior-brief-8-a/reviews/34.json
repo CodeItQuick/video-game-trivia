@@ -1,0 +1,38 @@
+{
+  "questionKey": "bXeTMl2vYB3W",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Judges will run the uploaded file on a machine with nothing on it. Which available check is most like that?",
+  "inferredObjective": "The player can choose a test environment that matches the target and does not contain leftovers from development.",
+  "givenInformation": ["The app runs on both laptops of the team", "The judges start it from the contest file", "The machine of the judges is empty", "One hour is left, with time for one check"],
+  "explanationOnly": ["The app is for a contest"],
+  "selectedAnswer": "D",
+  "selectedReason": "A reset laptop has no tools or packages from the build, and the check uses the contest file itself. Both conditions match those of the judges.",
+  "confidence": 0.95,
+  "inferredConcept": "Test the delivered artifact in an environment as clean as the one of the receiver.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["start the app from this file on an empty machine", "it runs on both of your laptops"],
+  "assumedKnowledge": ["A factory reset removes installed programs", "A new folder or a restart does not remove installed programs"],
+  "assumptions": [
+    { "text": "The machine of the judges has nothing installed for the app", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A laptop where the app already runs contains what the app needs", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The reset of the school laptop fits in the hour, or is already done", "kind": "missing", "changesAnswer": false, "resolvedBy": "A statement that the school laptop is already reset. The question asks for the closest check, so the answer stays the same." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It uses the real file on a second computer, so it finds a file that is missing from the upload.", "assumptions": ["The laptop of the partner has nothing extra"], "contradictsScenario": true, "standing": "wrong", "reason": "The app already runs there, so the laptop holds the needed tools and is not empty.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A restart clears running programs and memory, so the app starts from zero.", "assumptions": ["Running programs are the only leftovers"], "contradictsScenario": true, "standing": "wrong", "reason": "Installed tools survive a restart, and this check does not even use the contest file.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A new folder shows if the contest file is complete without the project files beside it.", "assumptions": ["Everything that the app needs is inside its folder"], "contradictsScenario": true, "standing": "wrong", "reason": "Programs installed on the laptop still help the app, and the judges do not have them.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The laptop is as empty as the machine of the judges, and the start uses the same file.", "assumptions": ["The reset removes installed programs"], "contradictsScenario": false, "standing": "defensible", "reason": "Only this check matches both the file and the empty machine.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "closest", "decidedBy": "Similarity to a start from the contest file on an empty machine", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    { "part": "answer D", "category": "sufficient-information", "severity": "minor", "explanation": "\"after a factory reset\" does not say if the reset is already done. A reset can use most of the \"one hour\", so a careful player wonders if the check is possible.", "recommendation": "Say that the school laptop was already reset, for example \"a school laptop that was reset today\"." }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,361 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "rubricVersion": "rubric-2",
+  "promptVersion": "reviewer-brief-8",
+  "scopePromptVersion": "evidence-scope-brief-2",
+  "scores": [
+    {
+      "position": 8,
+      "questionKey": "SR+Fj77ii6Ao",
+      "rubricVersion": "rubric-2",
+      "score": 87,
+      "verdict": "keep",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 16,
+          "of": 20,
+          "reasons": [
+            "minor: setup: The sentence \"The service passes each functional test after a restart\" does not help to select or reject any of the four causes."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 6,
+          "of": 15,
+          "reasons": [
+            "major: direction of the question against its evidence, 'wider': The correct answer is a mechanism, retained old data, and the claim stops at the growth. The missing fact is that unreleased data caused the growth, and that a restart clears it. The setup itself gives the restart as a clue, so the answer fits the case, but the ledger does not supply that link.",
+            "minor: The question overstates the evidence a little (cause): The mechanism goes past the words of the claim. The player still learns the same practice, to watch the memory of a service in long runs, and the setup supports the mechanism through the daily growth and the restart."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "position": 15,
+      "questionKey": "akuTPvX+s0nk",
+      "rubricVersion": "rubric-2",
+      "score": 100,
+      "verdict": "keep",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Sufficient context",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "position": 55,
+      "questionKey": "TPyDwSIG0pyh",
+      "rubricVersion": "rubric-2",
+      "score": 100,
+      "verdict": "keep",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Sufficient context",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "position": 60,
+      "questionKey": "hBUruC7spg12",
+      "rubricVersion": "rubric-2",
+      "score": 91,
+      "verdict": "keep",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Sufficient context",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 6,
+          "of": 15,
+          "reasons": [
+            "major: outcome of the question against its evidence, 'different': The question asks \"Why does the list not have the order\", and the answer is a gap in the request. The claim has no result about how to recognize such a gap, or about how often a missing detail gives a wrong program. It reports the repair action, which the question never asks for."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "position": 92,
+      "questionKey": "f51e4hc+FLAv",
+      "rubricVersion": "rubric-2",
+      "score": 91,
+      "verdict": "keep",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Sufficient context",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 6,
+          "of": 15,
+          "reasons": [
+            "major: limits of the question against its evidence, 'wider': A page that an AI tool built for an office reads as the product of a commercial builder, which the boundary excludes. A player would apply the finding to such pages.",
+            "minor: The question overstates the evidence a little (generalization): The step from prototypes to a built page goes past the boundary. The player still learns the same practice, to show the value between two steps, and the correct answer does not depend on the type of tool."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "position": 96,
+      "questionKey": "U6CrWzZmM2Ti",
+      "rubricVersion": "rubric-2",
+      "score": 100,
+      "verdict": "keep",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Sufficient context",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    }
+  ]
+}

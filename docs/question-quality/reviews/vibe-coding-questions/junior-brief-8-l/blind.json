@@ -1,0 +1,79 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798200704344",
+  "questions": [
+    {
+      "position": 8,
+      "questionKey": "SR+Fj77ii6Ao",
+      "setup": "An AI tool built the service that sends train departures to the screens of a station. The service passes each functional test after a restart. In the station it answers requests from the screens all week, and it uses more memory each day. A restart of the service on any day brings the memory down again.",
+      "question": "Which cause fits the way this memory grows and shrinks?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The timetable holds more trains late in the week"
+        },
+        {
+          "label": "B",
+          "text": "The service never lets go of old departures while it runs"
+        },
+        {
+          "label": "C",
+          "text": "The computer in the station has too little memory"
+        },
+        {
+          "label": "D",
+          "text": "The service loads a saved file that grows each day"
+        }
+      ]
+    },
+    {
+      "position": 60,
+      "questionKey": "hBUruC7spg12",
+      "setup": "You are a programming student, and you asked the AI: \"Show our members, sorted by name.\" The app shows Adam Young, Bella Archer and Zoe Cole, in that order. Your club always sorts by family name, from A to Z, so you expected Bella first.",
+      "question": "Why does the list not have the order that your club uses?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The request does not say which name to sort by"
+        },
+        {
+          "label": "B",
+          "text": "The request does not say in which direction to sort"
+        },
+        {
+          "label": "C",
+          "text": "The code sorts the family names from Z to A"
+        },
+        {
+          "label": "D",
+          "text": "The code does not follow the sort rule you gave"
+        }
+      ]
+    },
+    {
+      "position": 92,
+      "questionKey": "f51e4hc+FLAv",
+      "setup": "A page that an AI tool built calculates a housing grant. It subtracts an amount from the income for each child, and multiplies the rest by the rate of the region. Some grants are wrong. The office worker knows both rules, and sees the entries and the grant. One more line fits on the page.",
+      "question": "Which line helps the worker see which of the two steps is wrong?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The average grant of similar families in the region"
+        },
+        {
+          "label": "B",
+          "text": "The income that is left after the first step"
+        },
+        {
+          "label": "C",
+          "text": "The official rules for the amount and the rate"
+        },
+        {
+          "label": "D",
+          "text": "The explanation that the AI gives for the grant"
+        }
+      ]
+    }
+  ]
+}

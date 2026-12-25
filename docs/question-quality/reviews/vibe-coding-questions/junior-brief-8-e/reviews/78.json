@@ -1,0 +1,46 @@
+{
+  "questionKey": "X5gwbn8YRXJo",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Mia expects to halve her repair time because AI explanations make errors clear at once. The question asks which wrong assumption links her premise to her plan.",
+  "inferredObjective": "The player can see that a clearer explanation of an error does not by itself make the repair faster, and can find that hidden step in a plan.",
+  "givenInformation": [
+    "Students repair six small programs, with a compiler message or with an AI explanation",
+    "The explanations make the errors clearer to the students",
+    "The repair is faster in only one program",
+    "Mia plans half the time because she understands each error at once"
+  ],
+  "explanationOnly": [
+    "The name of the study behind the scenario",
+    "The reasons that a repair takes time after the error is understood, such as the search for the correct change and the test of it"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Mia says that she understands each error at once, \"so\" she needs half the time. That step is valid only if easy understanding gives a quick repair, and the result of one faster program in six speaks against it.",
+  "confidence": 0.97,
+  "inferredConcept": "Better comprehension of a problem is not the same as faster completion of the work",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "The explanations make the errors clearer to them, but the repair is faster in only one program",
+    "I understand each error at once, so I need half the time"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "Mia bases the shorter time on her understanding of the error", "kind": "stated", "changesAnswer": true, "resolvedBy": "The word \"so\" in her statement" },
+    { "text": "Clearer errors did not generally give faster repairs", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that the repair is faster in only one program" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for any belief that Mia holds about AI explanations, true or false", "answer": "B", "removedByText": true, "resolvedBy": "The question says \"false belief\", and the setup says that the explanations make the errors clearer" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A tool that also changed the code would save repair time, so a person who believes this expects a large gain.", "assumptions": ["Mia thinks that the explanation does the repair"], "contradictsScenario": true, "standing": "wrong", "reason": "Mia gives her understanding as the reason, and she does not say that the code changes for her.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Mia relies on the clarity of the explanation, so this belief is part of her plan.", "assumptions": ["The belief is false"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup confirms that the explanations are clearer, so this belief is true.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Her sentence goes from quick understanding directly to half the time, which needs this belief.", "assumptions": ["Her word \"so\" shows her reason"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the step that her statement needs, and the repair times in the setup contradict it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Mia already repaired six programs, and a person often expects practice to make the next repairs faster.", "assumptions": ["Mia counts on her practice"], "contradictsScenario": true, "standing": "wrong", "reason": "She names the understanding of each error as the reason and does not mention practice.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "dvYc4AEtMFd7",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the smallest part of the work that can be checked alone. The text tests it, because a division by single items breaks the payment pair, and the shared ticket page is a wrong reason to group. The answers are ways to divide the work, so practical-application fits. The player reasons from the stated dependency and the goal of few possible causes.",
+  "flags": []
+}

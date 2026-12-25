@@ -1,0 +1,31 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798200518673",
+  "questions": [
+    {
+      "position": 11,
+      "questionKey": "xlWpWmaF9LqK",
+      "setup": "A shop owner who cannot program asks an AI tool for a list of late rentals. His shop closes at 6 pm, and he gives people one more hour. The app calls a rental late from midnight, so a missing drill appears the next day.",
+      "question": "Which sentence tells the AI tool when his shop calls a rental late?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Use the word late in the way that rental shops use it"
+        },
+        {
+          "label": "B",
+          "text": "Show a rental when it is at least one hour late"
+        },
+        {
+          "label": "C",
+          "text": "Show a rental one hour earlier than the list does now"
+        },
+        {
+          "label": "D",
+          "text": "A drill due Monday is late on Monday at 7 pm"
+        }
+      ]
+    }
+  ]
+}

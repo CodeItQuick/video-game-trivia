@@ -1,0 +1,36 @@
+{
+  "questionKey": "BBOzI4X4oBSz",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The install from the project list succeeds on a second laptop, but one package is absent there. Why does the builder not have this problem?",
+  "inferredObjective": "The player can diagnose an undeclared dependency from a clean install that still leaves a package missing.",
+  "givenInformation": ["The app starts for the builder", "The colleague has the same files", "The install command installs each package on the project list", "The command ends without an error", "Nine packages load and the tenth is missing"],
+  "explanationOnly": ["The exact number of packages"],
+  "selectedAnswer": "B",
+  "selectedReason": "The command installed everything on the list without an error, so a package that is still missing is not on the list. The builder has it from an earlier install.",
+  "confidence": 0.96,
+  "inferredConcept": "A project works only on the machine of its author when it depends on something that it does not declare.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["installs each package on the list of the project", "The command ends without an error", "a tenth package is missing"],
+  "assumedKnowledge": ["A package can be installed on one computer without an entry in the project list"],
+  "assumptions": [
+    { "text": "The install command handled every entry of the list", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An install command reports a failed download as an error", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The builder installed the tenth package separately at some time", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Installs on different days can give different versions, a common cause of a difference between two laptops.", "assumptions": ["The package is present in some version"], "contradictsScenario": true, "standing": "wrong", "reason": "The package is missing, not old.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A complete install of an incomplete list gives exactly this result: no install error, then a missing package at the start of the app.", "assumptions": ["The builder has the package from another install"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the clean install, the nine loaded packages and the working laptop of the builder together.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One interrupted download leaves nine packages and no tenth one.", "assumptions": ["The command hides a failed download"], "contradictsScenario": true, "standing": "wrong", "reason": "The command ended without an error, and a failed download normally produces one.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A fixed path to a folder of the builder works on one laptop only.", "assumptions": ["Only the tenth package uses such a path"], "contradictsScenario": true, "standing": "wrong", "reason": "The answer speaks of all packages of the app, and nine of them load for the colleague.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The cause that fits the clean install, the nine loaded packages and the one missing package", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

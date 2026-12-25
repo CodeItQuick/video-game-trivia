@@ -1,0 +1,100 @@
+{
+  "questionKey": "akuTPvX+s0nk",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A booking site that an AI agent built.",
+      "inEvidence": "Websites from agents on FullStack-Bench, and from six app builder platforms.",
+      "standing": "match",
+      "explanation": "The boat site is a website that an agent was asked to build.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The booking of the customer is gone, but a booking that the owner typed in at home shows on another computer.",
+      "inEvidence": "Agents \"tend to generate the frontend only\", with missing data processing and storage.",
+      "standing": "wider",
+      "explanation": "The booking of the owner moved from one computer to another, so this site has storage that works for one path. The claim describes sites where the part behind the page is missing. It does not report sites that save one kind of booking and lose another.",
+      "suggestedFix": "Remove the booking of the owner: \"The next day, the owner opens the list of all bookings on another computer, and it is empty.\""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The page showed a success message, and nothing saved the booking.",
+      "inEvidence": "Visual effects \"mask missing data processing and storage\".",
+      "standing": "match",
+      "explanation": "The green confirmation is the visible part that hides the missing storage, and the lost booking is the result of that gap.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A page can look complete while the storage behind it is absent.",
+      "inEvidence": "The frontend is present and hides the absent part.",
+      "standing": "match",
+      "explanation": "The question does not reverse the relation. The look of the page conceals the gap in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"An AI agent\", with no year.",
+      "inEvidence": "Models of 2026.",
+      "standing": "match",
+      "explanation": "The date of the models does not change how the symptoms in the setup point to a booking that was not saved.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What most likely happened\".",
+      "inEvidence": "Agents \"tend to\" do this, with a moderate grade.",
+      "standing": "match",
+      "explanation": "\"Most likely\" has the same strength as \"tend to\".",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"FullStack-Bench with frontend, backend and database tests, 2026, and six app builder platforms in 2026\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The booking is lost because nothing saved it.",
+      "inEvidence": "Tests found that data processing and storage are missing behind the page.",
+      "severity": "none",
+      "explanation": "The answer describes what a site without storage does. It does not make a cause out of a correlation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The likely event at one site.",
+      "inEvidence": "A tendency across many generated sites.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely event and does not give the tendency as certain for this site.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"most likely\".",
+      "inEvidence": "\"tend to generate the frontend only\".",
+      "severity": "none",
+      "explanation": "The wording keeps the result a tendency.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player explains one lost booking.",
+      "inEvidence": "A pattern that a benchmark measured across tasks.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely explanation. The empty list on the same phone and the absent entry in the owner's list support it from inside the case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One agent built one site.",
+      "inEvidence": "Several agents and six builder platforms.",
+      "severity": "none",
+      "explanation": "The evidence covers more than one tool, and the question makes no statement about all agents.",
+      "suggestedFix": ""
+    }
+  ]
+}

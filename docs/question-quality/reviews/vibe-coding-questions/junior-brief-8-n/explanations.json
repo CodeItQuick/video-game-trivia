@@ -1,0 +1,36 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 22,
+      "questionKey": "SPEXxbS7YrqV",
+      "explanationKey": "iJCVouosdpaS",
+      "setup": "On your computer, your app accepts a photo from your phone. On their own computers, two customers get an error when they upload a scan. Both scans come from the same model of scanner. One customer sends you the scan. It opens normally on your computer, but your app gives the same error.",
+      "question": "What does your own test with the scan add to the report for the AI?",
+      "correctAnswer": "The fault comes with the file, and not with their computers",
+      "wrongAnswers": {
+        "a": "The fault is in the scanner, and not in your app",
+        "b": "The fault affects each scan, and not only this model",
+        "e": "The fault depends on the file size, and not on the file type"
+      },
+      "explanation": "Your computer accepts the photo and gives the error for the scan, so only the file changed. The error also moved with the file from the computer of a customer to yours. That removes their computers from the search. It does not blame the scanner, because the scan opens normally and your app can still read it wrongly. You tested one model of scanner, so you know nothing about the others. The photo and the scan can differ in size, in type and in more ways, so the test does not say which one matters. Next time, change one thing between a case that works and a case that fails, and send both files to the AI.",
+      "evidence": []
+    },
+    {
+      "position": 47,
+      "questionKey": "MEJqVnYCYmMP",
+      "explanationKey": "7/8MbYrnbVZ1",
+      "setup": "Your sales import passed its check: it lists January to December in order. Your chart passed too: you typed the months as 01 to 12, and it sorted them correctly. You connect the two parts and change neither. The chart now starts with April, August and December.",
+      "question": "What do the two passed checks and the new chart show together?",
+      "correctAnswer": "The chart check did not use months as the import writes them",
+      "wrongAnswers": {
+        "a": "The import sends the months to the chart in a mixed order",
+        "b": "The connection changed a part that had passed its check",
+        "e": "One of the two checks reported a pass for a wrong result"
+      },
+      "explanation": "The checks prove the parts with their own test data, and not the joined page. The chart sorted 01 to 12 correctly, but the import sends names such as April. April, August and December are the first names in the alphabet, so the chart sorts the names as words. Both checks were correct for what they tested, and no check gave the chart a month name. The import is not the source of the order, because it lists January first. Neither part changed, and each passed check saw a correct result. Next time, give the second part a real result of the first part, and check the joined app too.",
+      "evidence": []
+    }
+  ]
+}

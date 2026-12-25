@@ -1,0 +1,33 @@
+{
+  "questionKey": "j8IDltM6tGmF",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The club has a working member list and needs event sign-up that uses it. The AI wants to rebuild everything. What do I reply, if I want a fault to be easy to locate?",
+  "inferredObjective": "The player can choose to extend working software in place of a rewrite when a new feature depends on it.",
+  "givenInformation": ["A small member list exists and passes the check", "Sign-up lets members pick their name from that list", "The AI offers a new app with both parts", "The user wants few places to search after a failure"],
+  "explanationOnly": ["The club is a rowing club", "A developer built the list"],
+  "selectedAnswer": "B",
+  "selectedReason": "The list already passes its check, so only the added sign-up is new and suspect. Sign-up can also use the existing names directly.",
+  "confidence": 0.95,
+  "inferredConcept": "Extend a part that is known to work, so that new faults can only come from a small new part.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["it passes your check", "members pick their name from the list", "you want few places to search"],
+  "assumedKnowledge": ["New code is a more probable place for a fault than unchanged code that passed a check"],
+  "assumptions": [
+    { "text": "The existing list works", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A small list app can accept a sign-up part", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "One fresh app is designed for both jobs, and the copied names keep the current data.", "assumptions": ["A rebuilt list is as reliable as the checked one"], "contradictsScenario": true, "standing": "wrong", "reason": "The whole app is then new, so a failure can be in any part of it or in the copied names.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The checked part stays, and the search after a failure begins in the one part that was added.", "assumptions": ["The addition leaves most of the list code alone"], "contradictsScenario": false, "standing": "defensible", "reason": "It satisfies both the need for the shared names and the wish for a small search area.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An early check of the riskiest part finds sign-up faults before others matter.", "assumptions": ["The new member list needs no search"], "contradictsScenario": true, "standing": "wrong", "reason": "The order of checks does not reduce the quantity of new code, and the rebuilt list becomes suspect again.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The checked list is untouched, and all new faults are in a separate app.", "assumptions": ["Two lists of names stay equal"], "contradictsScenario": true, "standing": "wrong", "reason": "Members must pick from the existing list. A second list adds a place where names can differ.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

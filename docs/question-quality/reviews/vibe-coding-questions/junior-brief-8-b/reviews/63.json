@@ -1,0 +1,102 @@
+{
+  "questionKey": "0TzKE2Zu4FOJ",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A person who cannot program has a one-evening voting app with a paper fallback and a weekly ordering app whose input changes. Which of them needs a developer on hand for later repairs?",
+  "inferredObjective": "The player can decide from lifetime, change and fallback which AI-built app needs a person who can maintain it.",
+  "givenInformation": [
+    "The owner cannot program.",
+    "Both apps passed their tests today.",
+    "The party app runs on one Saturday, and paper votes are possible.",
+    "The shop app sends orders each week.",
+    "The supplier sometimes changes its order form."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The shop app runs repeatedly and depends on a form that changes, so it will need repair. The party app ends after one evening and has paper as a fallback.",
+  "confidence": 0.93,
+  "inferredConcept": "The need for maintenance grows with the lifetime of software and with changes around it, not with its test result today.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "the guests can also vote on paper",
+    "each week",
+    "the supplier sometimes changes its order form"
+  ],
+  "assumedKnowledge": [
+    "An app can fail later when a form that it depends on changes."
+  ],
+  "assumptions": [
+    {
+      "text": "The shop continues to use its app for a long time.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A developer costs time or money, so you find one only where the need is real.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Any app that its owner cannot repair needs a developer, whatever its lifetime.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The one Saturday and the paper votes show that a failure of the party app needs no repair."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Weekly use and a changing form make a later fault probable, and the owner cannot repair it.",
+      "assumptions": ["The weekly orders continue."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Only this app has a future in which a repair matters.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Both apps work now, so a developer has nothing to do.",
+      "assumptions": ["A test today also covers later changes."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The order form changes after the test, so the result of today does not protect the shop app.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Many simultaneous votes can break an app that one person tested, and the evening cannot be repeated.",
+      "assumptions": ["A failure at the party has no fallback."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Guests can vote on paper, and nobody needs the app after Saturday.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The owner cannot repair either app, so each one needs a person who can.",
+      "assumptions": ["Each app is worth a repair."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The lack of skill is equal for both, but the paper votes and the single evening remove the need for one of them.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"For which app do you find a developer\" reads as a fact about what you do. The player must supply the idea of need, which is what separates answer A from answer D.",
+      "recommendation": "Ask which app needs a developer who can repair it later."
+    }
+  ],
+  "verdict": "keep"
+}

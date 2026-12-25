@@ -1,0 +1,13 @@
+{
+  "questionKey": "SPEXxbS7YrqV",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements ask for the correct and limited conclusion from one test with the failing file. The reviewer names the method, one changed factor, and the author names the result, what the test shows and leaves open. Only the written type does not fit well.",
+  "flags": [
+    {
+      "kind": "different-type",
+      "explanation": "The question \"What does your own test with the scan add to the report for the AI?\" shows a result and asks what it supports. The four answers are conclusions of different reach, such as \"The fault affects each scan, and not only this model\". The player says \"this data supports that, and no more\", which is evidence interpretation and not the limit of a general idea.",
+      "suggestedFix": "Change the written type to evidence-interpretation, and start the objective with the verb \"interpret\"."
+    }
+  ]
+}

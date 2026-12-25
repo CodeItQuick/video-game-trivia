@@ -1,0 +1,100 @@
+{
+  "questionKey": "xlWpWmaF9LqK",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "\"A shop owner who cannot program\" gives instructions to an AI tool.",
+      "inEvidence": "67 non-programmers, and 10 low-code customers who edited an app through GPT-4 Turbo.",
+      "standing": "match",
+      "explanation": "The owner is one of the \"people who cannot program\" that the claim is about.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "He asked for a list with the word \"late\", and the app uses another meaning of the word than he does.",
+      "inEvidence": "Non-programmers who prompt a code model and do not say what they want in terms that the model can act on.",
+      "standing": "match",
+      "explanation": "The midnight rule of the app is an example of a request that did not carry the meaning of the person to the model.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A sentence with a day and an exact hour tells the tool the rule.",
+      "inEvidence": "The studies found a communication barrier. The claim reports no wording that removes it.",
+      "standing": "wider",
+      "explanation": "The claim supports that vague terms are a problem. The player also learns a remedy, a concrete example with a time, and the claim does not say that such an example was tested. The missing fact is a result about concrete examples in prompts.",
+      "suggestedFix": "Ask for the barrier and not for the remedy, for example \"What did his request leave out?\" with the answer \"The hour from which his shop calls a rental late\". Or add a claim about concrete examples in prompts."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A sentence that states the rule clearly gives the tool what it needs.",
+      "inEvidence": "The lack of terms that the model can act on is what stops people.",
+      "standing": "match",
+      "explanation": "The question goes the same way as the claim: usable terms help, and unclear terms hinder.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"An AI tool\", with no year and no type.",
+      "inEvidence": "\"Pre-agent chat tools\" of 2024.",
+      "standing": "match",
+      "explanation": "A newer tool also cannot know the private rule of this shop from the word \"late\", because the setup shows that his rule is his own. The limit does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The sentence \"tells the AI tool when his shop calls a rental late\".",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question is about the content of the sentence. It does not promise that the tool then builds the list correctly.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2024 controlled study of 67 non-programmers, and a 2024 user study of 10 low-code customers\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question asks which sentence holds the rule of the shop.",
+      "inEvidence": "Missing vocabulary and understanding form a barrier.",
+      "severity": "none",
+      "explanation": "Neither the setup nor the answer says that the new sentence causes a correct app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One owner has a misunderstanding with his tool.",
+      "inEvidence": "A barrier in groups of 67 and 10 people.",
+      "severity": "none",
+      "explanation": "The misunderstanding is given as an event in the setup. It is not predicted for him from the group result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The question gives no frequency for such misunderstandings.",
+      "inEvidence": "The claim says that people \"hit a communication barrier\", without a rate.",
+      "severity": "none",
+      "explanation": "Nothing in the text says that a request always fails or that a clear one always works.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The setup shows that the app starts \"late\" at midnight.",
+      "inEvidence": "Two studies with people, and no benchmark.",
+      "severity": "none",
+      "explanation": "The setup gives the wrong rule of the app openly, so the player does not infer a failure from a score.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A person without programming skill states a rule to an unnamed tool.",
+      "inEvidence": "Chat tools of 2024, with non-programmers and low-code customers.",
+      "severity": "none",
+      "explanation": "The person belongs to the studied group, and the question makes no claim about professionals or about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

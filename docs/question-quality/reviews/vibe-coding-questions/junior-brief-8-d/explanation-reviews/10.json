@@ -1,0 +1,26 @@
+{
+  "explanationKey": "YcYhtzncVqcK",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Two different results can both follow one request when the request leaves a choice open. State that choice in the request.",
+    "situation": "Two colleagues ask an AI tool for \"a list of overdue library books\". A book is due today. One list contains it and the other does not. Both programs read the same records without an error.",
+    "action": "Do not search for a defect in one of the programs. See that the request does not say if a book is overdue on its due date, decide it, and write it in the request.",
+    "difference": "The task is to select records, with no money, no sum and no rounding. The deciding fact is the unstated meaning of a word at a date limit.",
+    "stopsWhere": "It gives the wrong advice when the request does state the rule and one result breaks it, for example a page that uses 12% tax. That is a defect, and a clearer request is not the repair.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Both follow the request, because it does not say when to round\" is the marked answer, and the calculation gives the two displayed totals.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 10%, the three lines, $0.12, $0.35 and Omar are displayed. $3.48, 11.6 cents and 34.8 cents follow from the displayed amounts.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows both paths: 11.6 cents rounded three times gives 36 cents, and 34.8 cents rounded one time gives 35 cents.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who suspects decimal errors reads that \"The addition is also exact, because three times 12 cents is 36 cents\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research. It uses only arithmetic on the displayed amounts.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` is empty, so no research limit is necessary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"say in the request if each line or only the total is rounded\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the amounts, the rate and the place where each page adds the tax. The rest is calculation.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so there is no cause of one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the deciding fact, that the request \"does not say when to round\", and the idea that both pages therefore follow it. The second sentence applies it to a line.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The last sentence speaks only of rounding, but the first sentence carries the wider idea that an open request permits two correct results. That idea decides the case of the overdue books.", "suggestedFix": "" }
+  ]
+}

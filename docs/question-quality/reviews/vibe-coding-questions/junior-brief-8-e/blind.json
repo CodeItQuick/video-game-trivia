@@ -1,0 +1,655 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798200518673",
+  "questions": [
+    {
+      "position": 2,
+      "questionKey": "7onX4nFo0I3i",
+      "setup": "An AI tool built a page that turns the weight of a goat into a daily amount of feed. The farmer cannot read code. Ten new goats arrived today. For last month's goats she has a paper table, which the vet worked out by hand with the same feeding rule.",
+      "question": "Which check tells the farmer the most about whether the page calculates the feed correctly?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Enter the new goats two times, and compare the two sets of amounts"
+        },
+        {
+          "label": "B",
+          "text": "Enter last month's goats, and compare the amounts with the table"
+        },
+        {
+          "label": "C",
+          "text": "Enter the new goats, and ask the AI tool to confirm each amount"
+        },
+        {
+          "label": "D",
+          "text": "Enter last month's goats, and see if heavier goats get more feed"
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "+qKy5PGZkvZQ",
+      "setup": "In a sleep study, people rate each night from 1 to 5. An AI tool wrote the script that analyzes the ratings. It runs with no error, and its average of 4.1 for all people looks normal. You check one person. Two nights have a 5, and the third has no rating. The script shows 3.3 for this person.",
+      "question": "What does the script do with the missing rating of this person?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It fills the gap with the average of 4.1"
+        },
+        {
+          "label": "B",
+          "text": "It counts the missing rating as a 1"
+        },
+        {
+          "label": "C",
+          "text": "It counts the missing rating as a 0"
+        },
+        {
+          "label": "D",
+          "text": "It leaves the missing rating out of the average"
+        }
+      ]
+    },
+    {
+      "position": 13,
+      "questionKey": "kXFvn8LN3hAt",
+      "setup": "Your dance school gives a discount to brothers, sisters, and cousins who share a home. Your Portuguese request says only \"brothers and sisters\", because you found no short word for those cousins. Only their price is wrong. A friend offers an exact English translation, because your AI model scores slightly higher on coding tests in English.",
+      "question": "What does the plan of your friend leave unsolved?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The AI needs the programming terms for a discount"
+        },
+        {
+          "label": "B",
+          "text": "The AI still has to work with Portuguese names in the app"
+        },
+        {
+          "label": "C",
+          "text": "The AI still reads a rule for brothers and sisters only"
+        },
+        {
+          "label": "D",
+          "text": "The AI needs an example of each price in the school"
+        }
+      ]
+    },
+    {
+      "position": 14,
+      "questionKey": "3DTRh3WipM/R",
+      "setup": "A cook who cannot program wants an app for large dinners. She takes a photo of a recipe and enters the number of guests. The app reads the amounts from the photo, changes them for the guests, and prints a shopping list.",
+      "question": "Which first request asks for one part whose result she can compare with the recipe?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Read the photo, and print the shopping list for ten guests"
+        },
+        {
+          "label": "B",
+          "text": "Read the photo, and show each ingredient with its amount"
+        },
+        {
+          "label": "C",
+          "text": "Read the photo, and confirm that all amounts are correct"
+        },
+        {
+          "label": "D",
+          "text": "Print a shopping list, and use invented amounts for now"
+        }
+      ]
+    },
+    {
+      "position": 19,
+      "questionKey": "aHnRD4gH9tE8",
+      "setup": "An AI tool built a page that adds up the daily hours of a digger. Last year, the mechanic wrote the hours on paper and added up each month by hand. This year, he still writes the daily hours on paper, but he copies each month's total from the page.",
+      "question": "Which test tells you if the page gives the correct total for a month?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Enter April of this year, and compare with the total on paper"
+        },
+        {
+          "label": "B",
+          "text": "Enter April of last year, and compare with the total on paper"
+        },
+        {
+          "label": "C",
+          "text": "Enter April of last year, and see if the page shows any error"
+        },
+        {
+          "label": "D",
+          "text": "Enter April of this year, and see if the total is usual for a digger"
+        }
+      ]
+    },
+    {
+      "position": 21,
+      "questionKey": "RxHFSQ39Ejnt",
+      "setup": "An AI tool built your lamp shop page. It shows twelve lamps as pictures, with no other text. Some visitors use a screen reader, a program that reads the text label of each picture aloud. An automatic check passes, because each picture has a label. Every label is the word \"image\".",
+      "question": "Which problem of these visitors did the check miss?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "They cannot make the program read the labels"
+        },
+        {
+          "label": "B",
+          "text": "They cannot tell one lamp from another lamp"
+        },
+        {
+          "label": "C",
+          "text": "They cannot notice that the page has pictures"
+        },
+        {
+          "label": "D",
+          "text": "They cannot move from one picture to the next"
+        }
+      ]
+    },
+    {
+      "position": 29,
+      "questionKey": "4CG0zjwH/WJ3",
+      "setup": "One request to an AI tool made a spreadsheet for your club. It imports the payments, adds them for each member, and then adds all members. It shows one total of $840. You add the payments in the file by hand and get $900.",
+      "question": "What keeps you from seeing which step lost the $60?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The first two steps give no result that you can see"
+        },
+        {
+          "label": "B",
+          "text": "You have no second spreadsheet to compare this one with"
+        },
+        {
+          "label": "C",
+          "text": "Your request did not include the correct total of $900"
+        },
+        {
+          "label": "D",
+          "text": "The spreadsheet has too many steps for one AI request"
+        }
+      ]
+    },
+    {
+      "position": 34,
+      "questionKey": "bXeTMl2vYB3W",
+      "setup": "You and a partner used an AI coding tool to build an app for a contest, and it runs on both of your laptops. You must upload the contest file in one hour. The judges will start the app from this file on an empty machine. You have time for one more check.",
+      "question": "Which last check comes closest to the start that the judges will do?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Start the app on your own laptop after a full restart"
+        },
+        {
+          "label": "B",
+          "text": "Start the contest file on a school laptop after a factory reset"
+        },
+        {
+          "label": "C",
+          "text": "Start the contest file on the laptop of your partner"
+        },
+        {
+          "label": "D",
+          "text": "Start the contest file from a new folder on your own laptop"
+        }
+      ]
+    },
+    {
+      "position": 36,
+      "questionKey": "8NGSoilyJBGx",
+      "setup": "An AI tool built your calendar app and one test. The test takes a picture of the page and compares it with the design, which shows a delete button beside each entry. It uses the screen size and the entries of Mia. The test passes today, but Mia says that she cannot delete an entry.",
+      "question": "Which fault fits the words of Mia and also the passed test?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A press on the delete button starts no code"
+        },
+        {
+          "label": "B",
+          "text": "The delete button has the same color as the page"
+        },
+        {
+          "label": "C",
+          "text": "The delete button is outside the edge of the page"
+        },
+        {
+          "label": "D",
+          "text": "An entry on the calendar covers the delete button"
+        }
+      ]
+    },
+    {
+      "position": 37,
+      "questionKey": "7ruQwYh5jNko",
+      "setup": "An AI tool built the sign-up form of your bakery. It passed ten tests. Each test used a new person and a correct email address. The form saves each account, with its paid orders, under the email address. A lost paid order costs you far more than a lost sign-up. You have time for one more test.",
+      "question": "Which sign-up do you try with your last test?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A new person signs up with a very long name"
+        },
+        {
+          "label": "B",
+          "text": "A new person types an email address without the @ sign"
+        },
+        {
+          "label": "C",
+          "text": "A new person leaves the email address empty"
+        },
+        {
+          "label": "D",
+          "text": "A customer signs up again with the same address"
+        }
+      ]
+    },
+    {
+      "position": 39,
+      "questionKey": "rynofHGVdi2O",
+      "setup": "A beginner asks an AI tool for a small program that draws a seat plan, and adds a correction after each failure. The request now has 20 lines, and two of them disagree about the aisle. The program always puts chairs in the aisle. Another beginner gives the same tool six new lines, written from the goal. The aisle is now free, but two guests have no seat. Each request gave the same result in three runs.",
+      "question": "Which conclusion do the results of the two seat plan requests support?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The number of lines decides the result, and six lines are the right number"
+        },
+        {
+          "label": "B",
+          "text": "The tool can keep the aisle free, and the old request gets in the way"
+        },
+        {
+          "label": "C",
+          "text": "The tool cannot draw a correct plan, and a new request only moves the fault"
+        },
+        {
+          "label": "D",
+          "text": "The old request is almost complete, and one more line frees the aisle"
+        }
+      ]
+    },
+    {
+      "position": 45,
+      "questionKey": "nPW1ZZdGweJe",
+      "setup": "Your club has 2,000 members and a new sign-in page. Five friends tested the page while you sat beside them, and all five got in. Behind the page is only the training calendar. A member who cannot sign in phones you, and you can take ten calls in an evening.",
+      "question": "After this test, to whom do you open the page tonight?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Twenty members, because you can help the ones who fail"
+        },
+        {
+          "label": "B",
+          "text": "The five testers alone, because five friends are too few"
+        },
+        {
+          "label": "C",
+          "text": "The 2,000 members, because a member who fails can phone you"
+        },
+        {
+          "label": "D",
+          "text": "The 2,000 members, because each of the five testers got in"
+        }
+      ]
+    },
+    {
+      "position": 49,
+      "questionKey": "JMltnAutwuGU",
+      "setup": "An AI tool redraws a printed map as a web page. Two trials started from the same first version. In trial 1, the tool wrote each instruction in a second, and each round moved further from the print. In trial 2, you wrote each in five minutes, and each round came closer. An hour is left for trial 3.",
+      "question": "Who writes the instructions in trial 3 to bring the map closer to the print?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The tool, because it finishes many more rounds in the hour"
+        },
+        {
+          "label": "B",
+          "text": "Both in turns, because two sides notice more differences"
+        },
+        {
+          "label": "C",
+          "text": "The tool at first, because you can correct its map later"
+        },
+        {
+          "label": "D",
+          "text": "You, because your slow rounds go the correct way"
+        }
+      ]
+    },
+    {
+      "position": 54,
+      "questionKey": "B8crCP/IeGe5",
+      "setup": "Version 4 of your bakery app passed its checks. Version 5 added a login, a color theme and a new date format. Now the list shows new orders and none of the old ones. Both kinds are in the same storage file, and their dates are written in the same way. Only the new orders name a customer.",
+      "question": "Which change in version 5 best explains the missing bakery orders?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The update makes the app read orders from a new place"
+        },
+        {
+          "label": "B",
+          "text": "The login makes the list show the orders of one person"
+        },
+        {
+          "label": "C",
+          "text": "The date format makes the old dates impossible to read"
+        },
+        {
+          "label": "D",
+          "text": "The theme gives the old orders the color of the page"
+        }
+      ]
+    },
+    {
+      "position": 56,
+      "questionKey": "3AeozSaXVfSJ",
+      "setup": "Eight colleagues open your new flower shop page on the same kind of laptop. Each one orders a bouquet with no problem. A ninth colleague opens it on her phone and cannot reach the order button. Other shop pages work on her phone. Your customers use phones.",
+      "question": "How do you read the nine reports together?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The page has a fault on laptops too, which the eight missed"
+        },
+        {
+          "label": "B",
+          "text": "The page is fine, and one report against eight is an accident"
+        },
+        {
+          "label": "C",
+          "text": "The page has a fault on her phone, which laptops did not show"
+        },
+        {
+          "label": "D",
+          "text": "Her phone has a fault, which the eight good orders confirm"
+        }
+      ]
+    },
+    {
+      "position": 57,
+      "questionKey": "ewmouh9wWFfq",
+      "setup": "An AI in your code editor built the member export of your choir app, and it writes that all tests pass. Last month it wrote the same, and the print shop got a file with no addresses. In a study of chats in such editors, developers handed checks to the AI instead of checking the output themselves.",
+      "question": "Which step replaces this habit before the next file goes to the print shop?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Ask the AI to list each field that the export writes to the file"
+        },
+        {
+          "label": "B",
+          "text": "Ask the AI to run all its tests again, and read the report"
+        },
+        {
+          "label": "C",
+          "text": "Press the export button, and wait for the success message"
+        },
+        {
+          "label": "D",
+          "text": "Open the file, and read the rows of three members"
+        }
+      ]
+    },
+    {
+      "position": 59,
+      "questionKey": "UO1Phfc3Hx5D",
+      "setup": "You learn to program. Your request to the AI was: \"Add a button with the text Save draft.\" The button works, but it says \"Save darft\". You search the project, and you find that text in one line of one file. A colleague must read each line that changes today.",
+      "question": "How do you correct the text on the button?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Send the same request again, and take the new button"
+        },
+        {
+          "label": "B",
+          "text": "Correct the word in that line, and keep the rest"
+        },
+        {
+          "label": "C",
+          "text": "Add a spelling rule to the request, and send it again"
+        },
+        {
+          "label": "D",
+          "text": "Ask the AI to write the file again with correct spelling"
+        }
+      ]
+    },
+    {
+      "position": 65,
+      "questionKey": "djFFoS6xGamk",
+      "setup": "A shop owner writes a list for price labels: 40 mm wide, black digits, two decimals. The owner accepts every label that meets the list. The list gives no reasons for its rules. An AI tool reads the list, makes ten labels and can measure them. One label is 38 mm wide.",
+      "question": "What can the tool do for the owner, now that the list exists?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It can find wrong labels, because the list defines them"
+        },
+        {
+          "label": "B",
+          "text": "It can skip the check, because it read the list first"
+        },
+        {
+          "label": "C",
+          "text": "It can set new rules, because it knows all the old ones"
+        },
+        {
+          "label": "D",
+          "text": "It can only make labels, because the owner alone knows good ones"
+        }
+      ]
+    },
+    {
+      "position": 68,
+      "questionKey": "DP65BFW5QaVE",
+      "setup": "Lena, a developer, and Omar, a beginner, each built a shop app with AI. Both rate their own app eight out of ten. Lena placed an order in hers and found two faults. Omar saw only his start page and found none. In a survey, the capacity to check such apps differed with the experience of the builder.",
+      "question": "Which missing fact do you need to compare how well the two apps work?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "How a third person rates the two start pages"
+        },
+        {
+          "label": "B",
+          "text": "What Omar finds when he places an order in his app"
+        },
+        {
+          "label": "C",
+          "text": "How sure Omar is that his app deserves an eight"
+        },
+        {
+          "label": "D",
+          "text": "What Lena finds when she places an order in his app"
+        }
+      ]
+    },
+    {
+      "position": 69,
+      "questionKey": "dvYc4AEtMFd7",
+      "setup": "You add three items to a theater site: a payment button, a page that confirms the payment, and a seating map. The button and the map go on the ticket page. The button and the confirmation page do not work without each other. After each change, you run a check.",
+      "question": "How do you divide the three items, so that a failed check leaves few possible causes?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Into two changes, with the two payment items together"
+        },
+        {
+          "label": "B",
+          "text": "Into one change, with all three items together"
+        },
+        {
+          "label": "C",
+          "text": "Into two changes, with the two ticket page items together"
+        },
+        {
+          "label": "D",
+          "text": "Into three changes, with each item on its own"
+        }
+      ]
+    },
+    {
+      "position": 72,
+      "questionKey": "F70ryBKXqd+l",
+      "setup": "In a demo, an AI tool built the server code of a photo blog in a popular framework, and it worked. Your team must write server code for warehouse stock in an old framework that few people know. In a benchmark, AI models failed more often in less popular frameworks. You have one afternoon for a trial.",
+      "question": "Which trial tells you most about the tool in your warehouse work?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The photo blog of the demo, in another popular framework"
+        },
+        {
+          "label": "B",
+          "text": "The whole stock service, in the popular framework"
+        },
+        {
+          "label": "C",
+          "text": "A small stock service, in the old framework"
+        },
+        {
+          "label": "D",
+          "text": "Ten questions on the old framework, with known answers"
+        }
+      ]
+    },
+    {
+      "position": 78,
+      "questionKey": "X5gwbn8YRXJo",
+      "setup": "Students repair six small programs, with a compiler message or with an AI explanation. The explanations make the errors clearer to them, but the repair is faster in only one program. Mia is one of the students. She plans her next repairs with AI explanations: \"I understand each error at once, so I need half the time.\"",
+      "question": "Which false belief is behind the plan that Mia makes?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "An AI explanation of an error also changes the code"
+        },
+        {
+          "label": "B",
+          "text": "An AI explanation is clearer than a message of the compiler"
+        },
+        {
+          "label": "C",
+          "text": "An error that is easy to understand is quick to repair"
+        },
+        {
+          "label": "D",
+          "text": "Practice with the first programs makes later repairs quicker"
+        }
+      ]
+    },
+    {
+      "position": 84,
+      "questionKey": "DE/9JLmqz9CC",
+      "setup": "A chemist builds a web page with an AI tool. The page converts lab units and saves each sample. She gave the tool only the formulas. She worked out 50 samples by hand, and all results match. A month later, a stranger emails her a correct list of her saved samples.",
+      "question": "Which gap in her check explains the email from the stranger?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "She did not check how long the page keeps each sample"
+        },
+        {
+          "label": "B",
+          "text": "She did not check what other people can open on the page"
+        },
+        {
+          "label": "C",
+          "text": "She did not check what the AI tool learned about her samples"
+        },
+        {
+          "label": "D",
+          "text": "She did not check if the page saves each sample correctly"
+        }
+      ]
+    },
+    {
+      "position": 87,
+      "questionKey": "hlA2xeZiUTbe",
+      "setup": "A colleague gave the paid version of an AI product a small part of your swim school app. The result scored ten out of ten on her checks. Your team will use the free version. It has the same screens and buttons, but a different model writes the code.",
+      "question": "What can you use again from her trial to judge the free version?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Her task and her checks, because they fit your app"
+        },
+        {
+          "label": "B",
+          "text": "Her finished code, because it shows the usual quality"
+        },
+        {
+          "label": "C",
+          "text": "Her score, because both versions are the same product"
+        },
+        {
+          "label": "D",
+          "text": "Her score, but a little lower because the free version is cheaper"
+        }
+      ]
+    },
+    {
+      "position": 93,
+      "questionKey": "nsn/2wpif/h4",
+      "setup": "Your chat has 200 messages, and many describe the page Offers. Yesterday your team dropped that page in a meeting. A file on your laptop lists the current pages. You now start a new part of the project, which is a menu with all pages. The AI sees only its own chat.",
+      "question": "How do you start the work on the menu?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Open a new chat, and paste the page list into it"
+        },
+        {
+          "label": "B",
+          "text": "Open a new chat, and ask the AI for the menu"
+        },
+        {
+          "label": "C",
+          "text": "Open a new chat, and paste the old messages into it"
+        },
+        {
+          "label": "D",
+          "text": "Stay in this chat, and ask the AI for the menu"
+        }
+      ]
+    },
+    {
+      "position": 99,
+      "questionKey": "a9S1RRhs6PUB",
+      "setup": "An AI design tool made the screen of a delivery app. On white, it shows the order number in black and the address in light gray. Both are plain text in the same size. The testers read both. Some drivers can make out the order number but not the address.",
+      "question": "Which problem of this generated screen do these drivers meet?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The address stands too close to the order number"
+        },
+        {
+          "label": "B",
+          "text": "The address and its background are too similar in color"
+        },
+        {
+          "label": "C",
+          "text": "The letters of the address are too small to read"
+        },
+        {
+          "label": "D",
+          "text": "The address has no label that a screen reader can speak aloud"
+        }
+      ]
+    },
+    {
+      "position": 100,
+      "questionKey": "I9iO2EC+xrV5",
+      "setup": "Four students tested your family photo app and found no fault. On the phone of your grandmother, the Share button is outside the screen. She uses the largest text size, and the students use the normal size. A friend suggests a test with ten more students, who also use the normal size.",
+      "question": "Why can this larger test miss the next fault of this kind?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The new testers have no written list of the screens to open"
+        },
+        {
+          "label": "B",
+          "text": "The new testers get too little time to find a hidden fault"
+        },
+        {
+          "label": "C",
+          "text": "Ten more testers are too few to meet such a rare fault"
+        },
+        {
+          "label": "D",
+          "text": "The new testers see the same layout as the first four"
+        }
+      ]
+    }
+  ]
+}

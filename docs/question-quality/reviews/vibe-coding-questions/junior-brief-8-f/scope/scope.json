@@ -1,0 +1,127 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 8,
+      "questionKey": "SR+Fj77ii6Ao",
+      "setup": "An AI tool built the service that sends train departures to the screens of a station. The service passes each functional test after a restart. In the station it answers requests from the screens all week, and it uses more memory each day. A restart of the service on any day brings the memory down again.",
+      "question": "Which cause fits the way this memory grows and shrinks?",
+      "correctAnswer": "The service never lets go of old departures while it runs",
+      "wrongAnswers": [
+        "The timetable holds more trains late in the week",
+        "The computer in the station has too little memory",
+        "The service loads a saved file that grows each day"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-79",
+          "claim": "Generated service applications that pass their functional tests degrade under sustained load: in 48- to 50-hour runs, memory grew steadily in most application and environment combinations",
+          "grade": "moderate",
+          "boundary": "Two studies from one group, 2025 and 2026, with Bolt and other LLM generation platforms on BaxBench backend scenarios. The 2026 study found the same aging patterns in human-written implementations, so the finding is that functional tests miss it, not that generated code ages worse"
+        }
+      ]
+    },
+    {
+      "position": 15,
+      "questionKey": "akuTPvX+s0nk",
+      "setup": "An AI agent built a booking site for rental boats. A customer books on a phone and sees a green confirmation. The next day, the owner opens the list of all bookings on another computer, and it is empty. The customer opens \"My bookings\" on the same phone, and it is empty too.",
+      "question": "What most likely happened to the booking of the boat?",
+      "correctAnswer": "The page showed a green text, and nothing saved the booking",
+      "wrongAnswers": [
+        "The phone kept it in its browser, and did not send it",
+        "The server saved it, and the owner sees an old copy of the list",
+        "The server saved it, but under the name of another customer"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-44",
+          "claim": "Agents asked to build a website tend to generate the frontend only, and fancy visual effects mask missing data processing and storage",
+          "grade": "moderate",
+          "boundary": "FullStack-Bench with frontend, backend and database tests, 2026, and six app builder platforms in 2026. Models of 2026"
+        }
+      ]
+    },
+    {
+      "position": 55,
+      "questionKey": "TPyDwSIG0pyh",
+      "setup": "A developer built a member list for your rowing club, and it is stable. Now the club wants one app with the list and event sign-up. The AI offers to build a new app with both parts. In a benchmark, AI models found it easier to extend a stable codebase than to build the same app from zero.",
+      "question": "Which request is likely to give the AI the easier way to the app that the club wants?",
+      "correctAnswer": "Add the sign-up to the member list that we have",
+      "wrongAnswers": [
+        "Build a new app with both parts, in small steps",
+        "Build a new app, and copy the member names into it",
+        "Build the sign-up first, and then move the list into it"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-16",
+          "claim": "Extending a stable reference codebase is easier for a model than building the same application from zero",
+          "grade": "moderate",
+          "boundary": "The same 2026 ViBench study as `-15`"
+        }
+      ]
+    },
+    {
+      "position": 60,
+      "questionKey": "hBUruC7spg12",
+      "setup": "You are a programming student, and you asked the AI: \"Show our members, sorted by name.\" The app shows Adam Young, Bella Archer and Zoe Cole, in that order. Your club always sorts by family name, from A to Z, so you expected Bella first.",
+      "question": "Why does the list not have the order that your club uses?",
+      "correctAnswer": "The request does not say which name to sort by",
+      "wrongAnswers": [
+        "The code sorts the family names from Z to A",
+        "The request does not say in which direction to sort",
+        "The code does not follow the sort rule you gave"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-61",
+          "claim": "Learners who meet a runnable bug in generated code tend to edit the code directly and succeed more often next attempt, while a wrong program caused by the prompt leads them to refine the prompt",
+          "grade": "moderate",
+          "boundary": "2,636 sessions from 917 introductory students in a 2026 prompt-centered course with injected bugs. Models not named"
+        }
+      ]
+    },
+    {
+      "position": 92,
+      "questionKey": "f51e4hc+FLAv",
+      "setup": "A page that an AI tool built calculates a housing grant. It subtracts an amount from the income for each child, and multiplies the rest by the rate of the region. Some grants are wrong. The office worker knows both rules, and sees the entries and the grant. One more line fits on the page.",
+      "question": "Which line helps the worker see which of the two steps is wrong?",
+      "correctAnswer": "The income that is left after the first step",
+      "wrongAnswers": [
+        "The official rules for the amount and the rate",
+        "The average grant of similar families in the region",
+        "The explanation that the AI gives for the grant"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-71",
+          "claim": "Breaking AI-generated data analysis into visible steps helps people check it: step-wise or phase-wise decomposition, helper columns and visual traces of the code made errors easier to find than a chat reply with raw code",
+          "grade": "moderate",
+          "boundary": "Four small within-subjects studies from 2023 to 2025 (n=18, 24, 12 and 18) with code generators of those years, and a 2025 survey in which step formatting helped business users only partly (`-21`). Research prototypes, not commercial builders"
+        }
+      ]
+    },
+    {
+      "position": 96,
+      "questionKey": "U6CrWzZmM2Ti",
+      "setup": "A turn of your AI coding tool starts with your message and ends when the AI is done. Your log shows three turns: 10:00 to 10:02, 11:05 to 11:08, and 11:30 to 11:34. Each turn made a different change. Your message at 11:05 starts with: \"Which page did I still want to test?\"",
+      "question": "Which conclusion do the times in this log support?",
+      "correctAnswer": "From 10:00 to 11:34, the tool waited for most of the time",
+      "wrongAnswers": [
+        "The long break made you forget which page to test",
+        "From 10:00 to 11:34, the tool worked for most of the time",
+        "The longer chat made each turn slower than the turn before"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-49",
+          "claim": "In 2026 agent workloads the long waits sit at the user: agent turns complete quickly, and the gaps between turns are user idle periods of minutes",
+          "grade": "moderate",
+          "boundary": "Production GitHub Copilot traces of 3.2 million users in June 2026, and 4,300 Claude Code and Codex sessions in 2026. Bounds `-07`, which measured waiting for the model in 2025 streamed chat sessions"
+        }
+      ]
+    }
+  ]
+}

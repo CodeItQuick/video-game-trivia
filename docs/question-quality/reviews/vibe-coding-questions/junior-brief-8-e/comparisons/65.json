@@ -1,0 +1,7 @@
+{
+  "questionKey": "djFFoS6xGamk",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives say that a complete written goal lets a tool do the comparison. The reviewer states only this half, which is a narrower form of the written distinction. The text also tests the other half, because one wrong answer lets the tool set new rules. The player shows what a written goal does and does not make possible, so conceptual understanding fits.",
+  "flags": []
+}

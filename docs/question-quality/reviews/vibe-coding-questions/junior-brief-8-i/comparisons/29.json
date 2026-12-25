@@ -1,0 +1,7 @@
+{
+  "questionKey": "4CG0zjwH/WJ3",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives are about a wrong final number that does not show the faulty step. The reviewer adds the remedy, visible intermediate results, which is the other side of the same idea. The answers are causes for the inability to find the step, so diagnosis fits. The setup says only that the spreadsheet \"shows one total of $840\", and the player must conclude that the import and the member totals are hidden and that this matters more than a second spreadsheet or the correct total.",
+  "flags": []
+}

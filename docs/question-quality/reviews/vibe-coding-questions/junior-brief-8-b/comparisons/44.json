@@ -1,0 +1,7 @@
+{
+  "questionKey": "rDSQS7mH5Uk7",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements are about a silent fault that gets no reports because users do not trace its effect to the tool. The question \"Why does the order tool most likely have no reports?\" asks for that cause. The four answers are causes, and the empty shelves and the ten color reports rule out the wrong ones, so diagnosis fits.",
+  "flags": []
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "Zv8/x63sBZE3",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author wants a check that separates example data from user data, and the reviewer describes the same check as a test with a known own record. The four answers are actions, so practical application fits. The player reasons from the fact that nobody entered a customer, and needs no term or study.",
+  "flags": []
+}

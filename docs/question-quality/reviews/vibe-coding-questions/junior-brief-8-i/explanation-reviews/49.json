@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Qi1uX8obyQ0V",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "In repeated work, the direction of each round matters before its speed, because fast rounds in the wrong direction only add distance from the goal.",
+    "situation": "A team tunes a slow database query. An automatic tuner changes a setting every minute, and the query time went from 2 to 5 seconds over its last ten changes. A colleague makes one change in twenty minutes, and her last three changes took the time from 2 to 1.4 seconds. Two hours are left before the release.",
+    "action": "Stop the tuner, and let the colleague make the changes for the two hours, with the query time measured after each one.",
+    "difference": "The task is performance work with a measured time, not the visual copy of a map. The choice is between two ways to change settings, and nobody writes instructions for an AI.",
+    "stopsWhere": "It gives the wrong advice when the correct rounds are too slow to reach the goal in the time left, or when a method must get worse for a short time before it improves.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Your rounds came closer to the print, and the rounds of the tool moved away from it\" supports the choice of you as the writer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the two trials, the five minutes and the hour of the setup. The 20 experiments are named as separate research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why slow rounds win: they go toward the print, and \"an hour is enough for several rounds\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "To a player who chose speed it says \"The tool is faster, but more of its rounds can lead further away\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study result has its own sentences, \"In 20 experiments from 2026 with 737 people\", and agrees with the claim. The scenario reasoning and the \"Next time\" advice stand apart from it.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year and the size are given. The unnamed models do not change the answer, because the two trials in the setup decide it.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"compare the direction of a few rounds\" and to give the instructions to the side that comes closer, which is more than the study result.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The direction of each trial, the time for an instruction and the hour that is left are all in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives no cause for the result of the experiments, and says \"Your two trials do not show why the tool moved away\".", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "\"The direction of the rounds decides, and not their speed\" is the idea, and the next sentence gives the opposite directions of the two trials.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "Direction before speed decides between an automatic tuner and a colleague in database work, which is a different task.", "suggestedFix": "" }
+  ]
+}

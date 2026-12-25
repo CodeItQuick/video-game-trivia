@@ -1,0 +1,26 @@
+{
+  "explanationKey": "DHTBO8qnK9NI",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "When a repair of one thing breaks another each time, both depend on something shared with conflicting needs. Stop the single repairs, find the shared thing, and solve both needs together.",
+    "situation": "The sales team changes the format of a customer number in a shared sheet so that its invoices print. The support team then cannot search, and changes the format back. This occurred each week for a month.",
+    "action": "Bring both needs to one decision: keep one stored format, and give each team its own display column.",
+    "difference": "Two teams change shared data, not an AI that changes code. The solution is an agreement on one format, and the conflict appears over weeks between people.",
+    "stopsWhere": "It misleads when two faults alternate by chance or through an outside event, for example a network that fails at some hours. Then no shared part with two needs exists.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Both parts depend on that file, and each repair fits it to one of them\" is the marked cause.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses keys.js, the menu, the search, the old copy, the long chat and the separate faults, which are all displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It derives the shared code from two facts: only keys.js changed, and one part stopped each time the other started.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For two faults in separate code, it says that \"a repair of the menu leaves the search alone\", which the setup contradicts.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The paragraph has only a diagnosis and advice. No study is named.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "Evidence is empty, so this check has nothing to require.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to stop, to look for \"what the two parts share\" and to ask for one repair that names both.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The single changed file, the immediate effect and the first repair that stopped the search are all in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The cause is for the fault on the site, and no research result is explained.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the one changed file and the exchange of faults. The second gives the idea of a shared dependency that each repair fits to one side.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of one shared thing with two needs resolves a format conflict between two teams.", "suggestedFix": "" }
+  ]
+}

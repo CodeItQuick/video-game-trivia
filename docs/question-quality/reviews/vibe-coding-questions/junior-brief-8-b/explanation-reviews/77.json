@@ -1,0 +1,26 @@
+{
+  "explanationKey": "RzyJCSQTI+Ze",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A check is valid only for the version that was checked. A change that rewrites everything cancels it, so keep a repair as small as the fault.",
+    "situation": "A lawyer approved a contract of twenty pages. The customer then asks for a new delivery date. A salesperson wants to write the text again in a friendlier style and send it today with the note 'approved by legal'.",
+    "action": "Change only the date in the approved text and show that one change to the lawyer. If the whole text is new, ask for a new approval of all of it.",
+    "difference": "It concerns an approval by another person and what someone can claim about a document. The deciding fact is that the approved wording is replaced by choice, and no list is copied by an AI.",
+    "stopsWhere": "It gives the wrong advice when the same small fault occurs in most lines or the design is wrong, because many small repairs then cost more than a new version with a new check.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It states 'All fifty prices are unchecked again', the same as the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The mug, the 8 and the 18, the other 49 prices and the lines near the mug all come from the setup and the answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that every line is new, so 'your check belongs to the old page and not to the new one'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "To a player who thinks only of the mug, it says that the other 49 were correct on the old page, 'but a new copy can contain a new mistake'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research and says so: 'no study is behind it'.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The practical rule is to 'look at the size of the fault before you choose the size of the repair'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That the AI writes every line anew, and that the old check covered all fifty, are both in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It names no finding, so it cannot give an unsupported cause for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence has the decisive fact, 'writes every line anew', and the idea that a check belongs to one version.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a check belongs to the old version decides what a salesperson can say about a rewritten contract.", "suggestedFix": "" }
+  ]
+}

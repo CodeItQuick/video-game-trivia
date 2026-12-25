@@ -1,0 +1,100 @@
+{
+  "questionKey": "WY51G2Wmkzqd",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One automated test that an AI tool built together with a calendar.",
+      "inEvidence": "Generated web and mobile apps, and generated scripts.",
+      "standing": "different",
+      "explanation": "The question asks what \"this test\" does. The claim is about apps that look right and fail in behavior, and no part of it studies generated tests.",
+      "suggestedFix": "Name a claim about generated tests, or ask about the calendar: what can be broken although the page looks right."
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The delete button stays on the page and has no code behind it.",
+      "inEvidence": "Apps that look right with \"unresponsive controls\" and silent failures.",
+      "standing": "match",
+      "explanation": "A visible button that does nothing is the state that the audits found. That a person removed the code is a detail of the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The method of a test: it compares the page with a stored picture.",
+      "inEvidence": "Scores of apps on behavior and on visual match.",
+      "standing": "different",
+      "explanation": "The claim measures how well apps behave and look. It does not say how a test works, or that a test can use a stored picture. The answer needs that fact, and the claim does not give it.",
+      "suggestedFix": "Ask what the passed test leaves unknown, with the answer that the delete button can do nothing although the page looks right."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The look stays right while the behavior is broken, and the test sees only the look.",
+      "inEvidence": "Systems scored lower on behavior than on visual match.",
+      "standing": "match",
+      "explanation": "Both separate look from behavior, and in both the look is right while the behavior fails.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One calendar, with no rate.",
+      "inEvidence": "14 systems, 4 apps and 450 scripts, each from 2026 studies.",
+      "standing": "match",
+      "explanation": "The limits concern the rates, and the question uses no rate.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The test does this \"each time that it runs\".",
+      "inEvidence": "Moderate grade, about apps.",
+      "standing": "match",
+      "explanation": "The certain words come from the two trials in the setup and the four given options. They do not present the moderate finding as stronger than it is.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"VISTA, 14 coding systems\" with scores is a benchmark, and \"audited deliveries\" and \"FlowCheck, 23 failures across 4 apps\" are observations of what happened"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The player reads the method of the test from two changes to the page.",
+      "inEvidence": "Scores and audits of apps.",
+      "severity": "none",
+      "explanation": "The inference uses the changes in the setup. It does not turn a correlation from the claim into a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One test of one calendar.",
+      "inEvidence": "Rates over systems and deliveries.",
+      "severity": "none",
+      "explanation": "The question does not use the 90.1 percent or another rate for this calendar.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Each time that it runs\" describes a fixed program.",
+      "inEvidence": "Rates of failures in apps.",
+      "severity": "none",
+      "explanation": "The words describe how one test works, and not how often AI tools make such tests.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The behavior of the test is explained from two observed results.",
+      "inEvidence": "Differences between visual and behavior scores.",
+      "severity": "none",
+      "explanation": "The benchmark difference is not given as the reason that the test passed or failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One test from one AI tool.",
+      "inEvidence": "Several coding systems and models.",
+      "severity": "none",
+      "explanation": "The question does not say that all generated tests compare pictures.",
+      "suggestedFix": ""
+    }
+  ]
+}

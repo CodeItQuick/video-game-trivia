@@ -1,0 +1,26 @@
+{
+  "explanationKey": "s5AkHDqzSrpF",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Information reaches only those that can see the place where it is kept, so put what all need in the place that all of them read.",
+    "situation": "Two programs on two servers send reminder emails. Each keeps the list of sent reminders in its own memory. Both read the same customer database. Some customers get each reminder two times.",
+    "action": "Record each sent reminder in the customer database, and let each program look there before it sends.",
+    "difference": "The task is to remove double work between programs, not to spread a style rule to chats. The deciding fact is that each program hides its own finished work from the other.",
+    "stopsWhere": "It gives wrong advice for a secret, such as a password, that only one participant must have. It also does not solve two programs that write at the same moment.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"the file is the one place that all four chats have in common\" supports the rule in the shared notes file.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Mia, the four chats, the builders, the dates and the shared file are all displayed, and each rejected step is one that the player sees.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It derives the step from what a chat can see: its own messages and the shared file, and only the file is common.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose the message to the builders reads that it \"informs people, and the chats still do not see it until each person passes it on\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research, and it says that \"The answer follows from what a chat can see\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No claim is given in `evidence`, so this check has nothing to ask for.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The lesson is an action with a time: write a decision \"in the shared file before you go on\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The visibility rule and the two new chats of tomorrow are in the setup. Nothing else is needed for the answer.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no finding of a study in the text, so no cause of one is claimed.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one states what a chat sees, and sentence two states the idea of the one common place.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The common place idea decides where the two email programs must record their work, which is a different task with another deciding fact.", "suggestedFix": "" }
+  ]
+}

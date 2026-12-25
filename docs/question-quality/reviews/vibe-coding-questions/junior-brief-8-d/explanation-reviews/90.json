@@ -1,0 +1,26 @@
+{
+  "explanationKey": "yUHmJsB00iRE",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "An improved rate does not remove errors, and the number that remains grows with the volume.",
+    "situation": "A web shop changes its payment provider, and failed payments fall from 4 percent to 1 percent. In the same month the orders grow from 1,000 to 50,000. The manager wants to end the job of the person who helps customers with failed payments.",
+    "action": "Keep the person, and probably add help. The failures go from about 40 to about 500, although the rate is better.",
+    "difference": "The task is a staffing decision, not an estimate from one rate. The deciding fact is the growth of the volume, which is larger than the gain in the rate. The question has a fixed volume.",
+    "stopsWhere": "It does not say which errors matter. One wrong payment to a supplier can cost more than 500 failed orders, and a count hides that.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"15 percent were still wrong. For 200 queries, that is about 30 each month\" gives the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the 85 and 48 percent, the 200 queries and the displayed numbers 5, 100 and 170. The name SQLucid only identifies the study that the setup mentions.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It derives the wrong part from the right part and applies it to the monthly volume.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"The number 170 counts the right queries\" tells the player that the count is for the opposite group.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The 85 percent is given as the study result, 30 is called \"a first plan\", and the advice comes after \"Next time\". No sentence says that the study tested a second check.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names \"a 2024 user study of a research prototype, SQLucid, with models of that year\" and says that the number of the player can differ.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to show explained steps to a person who cannot read code, and to \"Keep a second check for the queries that matter most\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The rate, the volume and the expectation of the same result are all in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says that accuracy was higher with the explained steps, which the claim says too. It offers no mechanism for the remaining errors.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general idea, \"A better success rate still leaves errors\", and the second gives the deciding 85 percent.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The link between rate and volume also decides a staffing question in a shop, where the rate improves and the errors still increase.", "suggestedFix": "" }
+  ]
+}

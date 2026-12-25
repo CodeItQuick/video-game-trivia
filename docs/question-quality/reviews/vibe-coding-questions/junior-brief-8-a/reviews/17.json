@@ -1,0 +1,48 @@
+{
+  "questionKey": "TYjvDW4MoQT4",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "An address typed without a connection appeared in the profile and was gone after a reload the next day. Which place had the address reached when it first appeared?",
+  "inferredObjective": "The player can tell a value that only the screen holds from a value that is queued, sent or stored.",
+  "givenInformation": [
+    "The phone had no connection when the member typed the address.",
+    "The profile showed the new address at once.",
+    "The phone is online the next day.",
+    "A reload of the profile brings the old address back."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "Without a connection the address cannot reach the server or the database. A saved list on the phone sends it when the connection returns, but the old address came back, so only the open page had it.",
+  "confidence": 0.9,
+  "inferredConcept": "An interface can show a change before anything stores it, and a reload shows what is really stored.",
+  "solutionMethod": "elimination",
+  "decisiveClues": ["no connection at that moment", "the phone is online", "the old address is back"],
+  "assumedKnowledge": ["A page can show a new value before the server confirms it.", "An offline queue sends its entries when the connection returns."],
+  "assumptions": [
+    { "text": "Nothing reached the server at the moment of typing.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that the phone had no connection." },
+    { "text": "A queue on the phone sends the address before or at the reload, once the phone is online.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The address waited in a queue on the phone, and the queue had not sent it yet when she reloaded.", "answer": "A", "removedByText": true, "resolvedBy": "The words \"The next day, the phone is online\" give a working queue its chance to send the address." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Apps for phones often keep offline changes in a queue, and the quick display fits such a design.", "assumptions": ["The queue failed or was slower than the reload."], "contradictsScenario": false, "standing": "edge-case", "reason": "A working queue sends the address when the phone is online. The return of the old address then needs an additional fault that the setup does not suggest.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The server can receive a change and fail to store it, which also brings the old value back.", "assumptions": ["The request left the phone."], "contradictsScenario": true, "standing": "wrong", "reason": "No request leaves a phone that has no connection.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The profile showed the address, so it looks stored, and the reload looks like the cause of the loss.", "assumptions": ["The display proves storage."], "contradictsScenario": true, "standing": "wrong", "reason": "The database was out of reach, and a reload reads data and does not replace it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The page changed its own display at once, and the reload removed that temporary value.", "assumptions": ["The app kept no copy for later."], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the immediate display, the missing connection and the loss after the reload with no additional fault.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"The next day, the phone is online. She reloads the profile\" does not say how long the phone was online before the reload. A strict reader can argue that a queue had no time to send the address, which gives answer A some support.",
+      "recommendation": "Say that the phone was online for some hours with the app open before the reload."
+    }
+  ],
+  "verdict": "keep"
+}

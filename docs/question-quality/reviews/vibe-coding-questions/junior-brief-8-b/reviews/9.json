@@ -1,0 +1,40 @@
+{
+  "questionKey": "GcIi2fyljp5X",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The app looks for a free room at page load and never again. Forty people load the page, then ten book the same slot. How many bookings are stored?",
+  "inferredObjective": "The player can predict the double bookings that follow when a check occurs long before the write.",
+  "givenInformation": [
+    "The app checks the room only when the page opens",
+    "The Book button adds a booking to the list",
+    "Forty people open the page for one free room and hour",
+    "Ten of them press Book after all forty pages are open"
+  ],
+  "explanationOnly": ["In the demo, one person at a time booked", "The day is Monday"],
+  "selectedAnswer": "D",
+  "selectedReason": "All forty pages passed the check while the room was free. The button does not check again, so each of the ten presses adds a booking.",
+  "confidence": 0.97,
+  "inferredConcept": "A check that is separate from the action goes stale when many users act at the same time.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["only when a person opens the booking page", "The Book button then adds a booking to the list", "ten of them press Book"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "No other check stops a second booking when the button is pressed", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Each of the ten people presses the button one time", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks what the list must hold in a correct booking app", "answer": "B", "removedByText": true, "resolvedBy": "The words \"What does the list hold\" together with \"only when a person opens the booking page\" ask for the real behavior of this app" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Each of the forty people saw a free room, so the app can hold it for each open page.", "assumptions": ["An open page creates a booking"], "contradictsScenario": true, "standing": "wrong", "reason": "The button adds the booking, and thirty people do not press it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The app checks if a room is free, so the first booking blocks the nine that follow.", "assumptions": ["The check runs again at the button"], "contradictsScenario": true, "standing": "wrong", "reason": "The check runs only when the page opens, and all pages were open before the first press.", "resolvedBy": "" },
+    { "answer": "C", "argument": "If the list keeps one entry for a room and hour, each press replaces the entry before it.", "assumptions": ["A new booking overwrites the old one"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the button adds a booking to the list, so earlier bookings stay.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Nothing between the page load and the write rejects a person, so ten presses make ten entries.", "assumptions": ["Each person presses one time"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the time of the check and from what the button does.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

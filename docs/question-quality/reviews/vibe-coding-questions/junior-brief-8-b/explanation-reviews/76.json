@@ -1,0 +1,26 @@
+{
+  "explanationKey": "9E+1ZffNKov6",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Measure the result after each step of a process, and look for the fault at the first measurement that is not what you expect.",
+    "situation": "A photo upload takes 14 seconds, and the team wants 3. The log shows 1 second for the transfer, 12 seconds for the resize and 1 second for the save. A developer wants to buy a faster network.",
+    "action": "Work on the resize step first, because it is the first step with an unexpected value. Do not buy the network.",
+    "difference": "The problem is a slow process and not a wrong total. The deciding fact is the time of each step, and no row is lost or repeated.",
+    "stopsWhere": "It does not help when each step looks correct alone and the fault comes from two steps that run at the same time, because no single number looks wrong.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'So some orders are now in the list more than one time' agrees with the marked cause, a second step that repeats orders.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 200 orders, the 212 rows and the customer lookup are the displayed facts. The customer who is saved twice is introduced with 'for example'.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the 12 extra rows with the total: the repeated orders are there again 'and their amounts count again'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who blamed unpaid orders reads that the first step 'is not the cause, because it shows the right 200 orders'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It contains no research result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, so no limit is due.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to 'ask for the number of rows after each step' and to look at the first unexpected number.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives both row counts and calls the 200 right. The double customer is only one possible mechanism, and the conclusion does not depend on it.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The cause that it gives is for the fault in the report, not for a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the change from 200 to 212 and then the general rule that a search for the customer 'must not add rows'. The numbers are scenario facts, not study data.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The advice to look at the first unexpected number after each step also finds the slow step of an upload.", "suggestedFix": "" }
+  ]
+}

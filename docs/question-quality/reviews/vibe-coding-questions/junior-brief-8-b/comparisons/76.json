@@ -1,0 +1,7 @@
+{
+  "questionKey": "phCfMNVvXSJo",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author and the reviewer both want the player to find the faulty step from the results between the steps. The question goes from a symptom, a total that is too high, back to its cause, so diagnosis fits. The change from 200 to 212 rows separates the causes, and the player must still see that repeated rows raise the sum.",
+  "flags": []
+}

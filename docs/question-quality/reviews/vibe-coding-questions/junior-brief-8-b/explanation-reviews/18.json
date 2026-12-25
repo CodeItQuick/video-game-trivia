@@ -1,0 +1,26 @@
+{
+  "explanationKey": "W2Qsm1VS5VF/",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Output that can exist without your input proves nothing about the link to your input. Put in something that only you know, and see if it comes out.",
+    "situation": "An AI tool built a monitoring panel for five servers. All five lights are green, but nobody gave the panel the addresses of the servers. The team wants to rely on it for the night shift.",
+    "action": "Stop one test server on purpose, and see if its light turns red. Do not count the green lights as proof.",
+    "difference": "The task is to trust an alarm, and the test is a fault that you cause, not a record that you enter. The missing server addresses decide it.",
+    "stopsWhere": "If one record arrives correctly, the principle does not say if a large import or an unusual record also works. It proves the link and not the full quality.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Only a customer that you enter yourself shows if new data reaches the dashboard\" is the marked check.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The twelve customers, the total, the reload and the other device are all displayed. The benchmarks are support and are not presented as a part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that example data can appear \"with no link to the place where the gym stores its customers\", so a new record is needed to test that link.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose the reload learns that example data \"can survive a reload\" and that such a check can pass on \"a page with fixed content\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "One sentence, \"In two benchmarks of 2026\", holds the finding, and it matches the claim about basic functions and the data layer. The advice comes after \"Next time\" and does not read as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year and the small number of sources. The number of agents does not change the use of the check, because the check follows from the empty gym data.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"enter one record that only you know, and look for it on each page that must show it\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The deciding fact, that nobody entered a customer, is in the setup. \"They are example data\" is a conclusion from it.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that the projects failed in the part that handles data and does not say why.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence uses the fact that nobody entered a customer. The second says that a dashboard can show example data with no link to stored data. The study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a known input decides how to test the green monitoring panel, which has no customer records.", "suggestedFix": "" }
+  ]
+}

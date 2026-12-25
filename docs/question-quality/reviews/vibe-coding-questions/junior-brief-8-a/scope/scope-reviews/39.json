@@ -1,0 +1,102 @@
+{
+  "questionKey": "rynofHGVdi2O",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two beginners who ask an AI tool for a seat plan.",
+      "inEvidence": "Beginning coders and CS1 students who prompt a model for a program: \"When a generated program is wrong\".",
+      "standing": "wider",
+      "explanation": "The people match, because both are beginners. The artifact does not: the setup asks for \"a seat plan\", and the claim is about \"a generated program\". The setup never says that code makes the plan.",
+      "suggestedFix": "Write \"asks an AI tool for a small program that draws a seat plan\"."
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One beginner \"adds a correction after each failure\" until the request has 20 lines. Another writes six new lines from the goal.",
+      "inEvidence": "\"beginners kept extending a failing prompt even when a fresh one would have worked better\".",
+      "standing": "match",
+      "explanation": "The setup shows the same two paths: a failing request that grows, and a fresh request. The two lines that disagree are a detail of the example."
+    ,
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The fresh request frees the aisle, and the old request does not.",
+      "inEvidence": "The claim reports what novices do after a failure, and that a fresh prompt \"would have worked better\" in such cases.",
+      "standing": "match",
+      "explanation": "The success of a fresh prompt against an extended one is part of the claim, and the correct answer rests on that part."
+      ,
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The old request \"gets in the way\", and the fresh one does better.",
+      "inEvidence": "A fresh prompt would have worked better than the extended failing prompt.",
+      "standing": "match",
+      "explanation": "Both put the fresh request ahead of the extended one.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The fresh request is better on the aisle, but \"two guests have no seat\".",
+      "inEvidence": "A code model of 2023 and GPT-4o mini, with beginners only.",
+      "standing": "match",
+      "explanation": "The setup keeps a remaining fault, so a player does not learn that a fresh request solves everything. The missing model names do not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question asks which conclusion \"the results of the two seat plan requests support\".",
+      "inEvidence": "Grade moderate.",
+      "standing": "match",
+      "explanation": "The conclusion is limited to these two requests, and three equal runs of each support it.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"beginners kept extending a failing prompt\" and \"whose prompting did not improve during the study\" describe measured behavior. No words show assigned conditions."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The old request \"gets in the way\" of a free aisle.",
+      "inEvidence": "A fresh prompt would have worked better in some cases of an extended failing prompt.",
+      "severity": "none",
+      "explanation": "The cause comes from the comparison in the setup: the same tool, two requests, three equal runs each. The question does not present it as a research result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A conclusion about two specific requests.",
+      "inEvidence": "Behavior of groups of beginners.",
+      "severity": "none",
+      "explanation": "The results of this case are given in the setup, so no group rate is applied to one person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The tool \"can keep the aisle free\".",
+      "inEvidence": "A fresh prompt would have worked better at times.",
+      "severity": "none",
+      "explanation": "The word \"can\" states an ability that the setup shows, and not a result that always happens.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The old request explains the blocked aisle.",
+      "inEvidence": "No benchmark or corpus difference is part of the claim.",
+      "severity": "none",
+      "explanation": "The explanation uses the two observed results, and not a score across many tasks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One beginner case with one tool and a seat plan.",
+      "inEvidence": "Beginners with two models, on programs.",
+      "severity": "minor",
+      "explanation": "The question moves the finding from a program to a seat plan. A player still learns the same action, which is to try a fresh request when an extended one keeps failing.",
+      "suggestedFix": "Say that the beginner asks for a small program that draws the seat plan."
+    }
+  ]
+}

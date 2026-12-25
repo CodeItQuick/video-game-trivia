@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Yk1kVdhZ1+5S",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Make each step as small as possible, but not smaller than the group that a check can confirm alone.",
+    "situation": "You move 10,000 customer records to a new system. The old system gives a control total for each country, and it gives none for a single customer or a city. You must choose the size of each load.",
+    "action": "Load one country at a time and compare its total before the next load. Do not load single cities, because no check can confirm them, and do not load all countries together.",
+    "difference": "The task is a data move and not the order of new features. The deciding fact is where a control total exists, and not two items that need each other.",
+    "stopsWhere": "It gives no advice when no group can pass a check before everything is complete, for example a switch that must occur for all users at the same moment.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'They form one change' for the button and its page, and the map 'is the other one', which is the marked division.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses only the three displayed items and the check after each change, and it names each wrong division by its content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It links the pair to the check: the two items work only together, so only the pair can pass, and the map gets its own check.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For three separate changes it says that the button goes in without its page, 'and that check fails also when the button is correct'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to 'look for the smallest group of items that can pass a check without the rest'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "'The map works without them' follows from the setup, which gives one dependency only, between the button and the confirmation page.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so there is no cause for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the idea, 'A small change helps only if it can pass a check', and the second is the fact that the button and the page work only together.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The smallest group that a check can confirm also decides the size of a data load, where the limit comes from the control totals.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "questionKey": "9RsCKOXVhtnp",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two separately built fare pages give the same amount. Which error can make that amount wrong and still leave both pages equal?",
+  "inferredObjective": "The player sees that agreement between two tools does not detect an error in the input that both received.",
+  "givenInformation": [
+    "A fare is a start fee plus a price for each kilometer.",
+    "One request goes to two AI tools, and each builds a page.",
+    "Both pages show 36 euros for the same trip.",
+    "A colleague says that two tools cannot agree on a wrong fare."
+  ],
+  "explanationOnly": ["A colleague says that two tools cannot agree on a wrong fare."],
+  "selectedAnswer": "A",
+  "selectedReason": "Both tools get the same request, so an old price in it gives both pages the same wrong fare. An error in one tool alone makes the two amounts different.",
+  "confidence": 0.97,
+  "inferredConcept": "Agreement between two results is weak evidence when both come from the same source, because a shared error passes unseen.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["You send one request to two AI tools", "both pages show 36 euros", "although both pages agree"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "Both tools use the price that the request names.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An error in one tool is not matched by a second error of equal size in the other.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Any fault that comes from the request counts, so an unclear request is also a shared cause.", "answer": "C", "removedByText": true, "resolvedBy": "Answer C says that only one tool guesses wrong, and the setup says that both pages show the same fare." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The wrong price is in the common input, so both pages calculate correctly from a wrong number.", "assumptions": ["The price changed since last year."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only error that reaches both pages in the same way.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A start fee that is added two times makes a fare wrong.", "assumptions": ["The second page has an error of the same size."], "contradictsScenario": true, "standing": "wrong", "reason": "The first page then shows more than the second, but both show 36 euros.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The request is common to both tools, and an unclear request leads to guesses.", "assumptions": ["The other tool makes the same guess."], "contradictsScenario": true, "standing": "wrong", "reason": "The text limits the wrong guess to one tool, so the start fees and the totals differ.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A mix of units is a frequent cause of a wrong distance price.", "assumptions": ["The first tool has an equal error."], "contradictsScenario": true, "standing": "wrong", "reason": "Only the second page changes, so the two fares are no longer equal.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"A colleague says that two tools cannot agree on a wrong fare\" adds no fact that the answer needs. The question does not refer to the colleague, and it already says \"although both pages agree\".",
+      "recommendation": "Delete the sentence about the colleague."
+    }
+  ],
+  "verdict": "keep"
+}

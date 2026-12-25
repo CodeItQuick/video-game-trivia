@@ -1,0 +1,40 @@
+{
+  "questionKey": "fP8jFV9Ogm6r",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A club has a stable member list and wants one app with the list and event sign-up. Which instruction to the AI makes the job easier for it?",
+  "inferredObjective": "The player can refuse an offer to rebuild and ask for an extension of stable code instead.",
+  "givenInformation": [
+    "A stable member list exists.",
+    "The club wants one app with the list and event sign-up.",
+    "The AI offers to build a new app with both parts.",
+    "AI models found it easier to extend a stable codebase than to build the same app from zero."
+  ],
+  "explanationOnly": ["The name and the size of the benchmark"],
+  "selectedAnswer": "B",
+  "selectedReason": "Only B extends the stable code. Each other request starts a new codebase, which the benchmark found harder.",
+  "confidence": 0.98,
+  "inferredConcept": "Extend working software in place of a rebuild when the base is sound.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["it is stable", "easier to extend a stable codebase than to build the same app from zero"],
+  "assumedKnowledge": ["To add a feature to an existing app is to extend its codebase."],
+  "assumptions": [
+    { "text": "The member list is a stable codebase.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The benchmark result applies to a small club app.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A new app has one consistent design, and the names are quick to copy.", "assumptions": ["A new build is easier than an extension."], "contradictsScenario": true, "standing": "wrong", "reason": "It keeps the data and discards the stable code, so the AI builds from zero.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The list works already, so the AI writes only the sign-up part.", "assumptions": ["The list code is stable."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the one request that extends the existing codebase, and it gives one app with both parts.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Small steps make AI work easier to control, also in a new app.", "assumptions": ["Step size matters more than the start point."], "contradictsScenario": true, "standing": "wrong", "reason": "The steps help, but the AI still writes the list again, and small steps are possible in an extension too.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The unknown part comes first, and the known list follows.", "assumptions": ["To move the list costs little."], "contradictsScenario": true, "standing": "wrong", "reason": "The sign-up starts from zero, and the move of the list is extra work.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "easier", "decidedBy": "The benchmark result on extension against a build from zero", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

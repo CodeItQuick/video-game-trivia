@@ -1,0 +1,100 @@
+{
+  "questionKey": "nsn/2wpif/h4",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A builder in a team who makes a project with pages through an AI chat.",
+      "inEvidence": "899 developers in Cursor and GitHub Copilot sessions, and one developer with a 108,000-line build.",
+      "standing": "match",
+      "explanation": "The player is a person who builds software in chat sessions with an AI, which is the group of the claim (\"builders manage the model's context on purpose\").",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A chat of 200 messages holds an old decision, a file holds the current pages, and a new part of the project starts.",
+      "inEvidence": "Projects that grow, where developers start new sessions to refresh context and keep plans in persistent files.",
+      "standing": "match",
+      "explanation": "The long chat, the file outside the chat and the move to new work are a specific case of a growing project whose knowledge must pass from one session to the next.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which way to start gives the AI the current page list and not the dropped page.",
+      "inEvidence": "What developers do to manage context, and the coherence of agents across sessions.",
+      "standing": "match",
+      "explanation": "The answer is the practice that the claim describes. That the AI needs the list follows from the setup (\"The AI sees only its own chat\"), so no further measure of quality is necessary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A new chat plus the written list is better than a new chat alone.",
+      "inEvidence": "Agents lost coherence across sessions \"until project knowledge was written down\".",
+      "standing": "match",
+      "explanation": "In both, a new session alone loses the project knowledge, and the written text brings it back.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question does not ask how to write the file, and it is about the start of new work.",
+      "inEvidence": "The boundary leaves the writing of the plan file and drift within one conversation to other topics.",
+      "standing": "match",
+      "explanation": "The list exists already, and the old page in the chat is a fact of the setup, not a statement about drift. The question stays with the move between sessions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One start is correct for this case.",
+      "inEvidence": "Moderate grade, from session logs and one experience report.",
+      "standing": "match",
+      "explanation": "The facts of the setup decide the case: the old chat describes a dropped page, and an empty chat does not know the pages. The question states no rule that each project needs a new chat.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"11,579 Cursor and GitHub Copilot sessions from 899 developers\" and \"a 2026 experience report of 283 sessions over 70 days\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The player chooses a start. No sentence says what a new chat causes.",
+      "inEvidence": "Observed practice, and one build in which coherence came after the knowledge was written down.",
+      "severity": "none",
+      "explanation": "The setup and the answer contain no predicted effect and no \"because\". The reason comes from what the AI can see in this case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "An action for one builder on one day.",
+      "inEvidence": "A practice seen in the sessions of many developers.",
+      "severity": "none",
+      "explanation": "The question does not say that this builder gets a result that was measured for the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The setup does not say that the AI will put the page Offers in the menu.",
+      "inEvidence": "The claim gives no rate for such an error.",
+      "severity": "none",
+      "explanation": "The old chat only holds outdated text. No outcome is presented as frequent or as certain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Nothing failed yet, and the menu is still to build.",
+      "inEvidence": "Session logs and an experience report.",
+      "severity": "none",
+      "explanation": "The question is about a next step, so it gives no reason for a failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI that \"sees only its own chat\".",
+      "inEvidence": "Cursor and GitHub Copilot sessions, and agents in one large build.",
+      "severity": "none",
+      "explanation": "The setup limits the case to a tool that knows only its chat, so the player does not carry the answer to tools that read the project files themselves.",
+      "suggestedFix": ""
+    }
+  ]
+}

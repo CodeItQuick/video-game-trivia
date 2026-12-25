@@ -1,0 +1,26 @@
+{
+  "explanationKey": "h6csIhkOID28",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A check against one source finds only conflicts with facts that the source contains. To find other problems, add facts from the people whom the source leaves out.",
+    "situation": "An AI plans to remove an old column from a database and checks its plan against the written specification. The specification does not mention that the finance team exports this column each quarter.",
+    "action": "Do not accept a second check against the same specification. Ask the teams that read the database which columns they use, add this to the specification, and then check again.",
+    "difference": "The task is the removal of stored data and not the layout of a page. The deciding fact is an export by another team that a written document omits.",
+    "stopsWhere": "It gives no help when the source contains the fact and the AI still overlooks it. Then more facts do not solve the problem.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"the chat says nothing about Ivo or his list\" points to the problem with the order list as the one that the check misses.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Ivo, the list, the Mondays, the email and the prices are all in the setup, and it names no answer by position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: the check uses the chat, so \"the AI has no fact that shows a problem for the person who packs the orders\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The mixed prices can seem subtle, but the text says that the new prices \"are all in the chat, so the check has a chance to find those problems\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It cites no study. It argues only from the contents of the chat.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no research claim, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"ask the person who uses the tool each day before you choose the feature\" and to put the answer into the chat.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says what the chat covers and that Ivo packs from the list on the start page.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "\"A second look at the same chat adds no new fact\" is logic about a check and not a cause for a research result.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that the chat omits Ivo. The second says why this decides: without the fact, the AI cannot see the problem.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The limit of a check against an incomplete source decides the database case, which has another task and another missing fact.", "suggestedFix": "" }
+  ]
+}

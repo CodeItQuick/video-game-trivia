@@ -1,0 +1,26 @@
+{
+  "explanationKey": "tLEI4FCgRwR3",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A generated app can lack a rule that no prompt named. When a new party arrives after the demo, test what that party must not see, because the old checks do not look for it.",
+    "situation": "An AI tool built a ticket tool for a support team. Staff write private notes in each ticket. Next week the tool will also mail a summary of a ticket to the customer who opened it. No prompt said that customers will read anything.",
+    "action": "Name the customer as the new reader, put a private note in a test ticket, send the summary, and look for the note in the mail.",
+    "difference": "There is no second organization, no shared list and no sign-in. The task is to check an outgoing mail, and the deciding fact is that one ticket mixes private and public text.",
+    "stopsWhere": "It gives no advice when growth adds no new party, for example when the same school enters ten times more pupils and the list becomes slow. Nobody new must be kept from any data there.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that \"only a search for a class of the other school finds that\", which is the marked test.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The shared database, the prompts about one school, the wrong password, the missing sign-in and the teacher's own classes are all displayed. The 2026 report is presented as a separate finding.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: the data is in one database and \"no prompt told the AI tool that two schools exist\", so the list can show pupils of the other school.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the test of the teacher's own classes it says \"A teacher who finds each own class can still see classes of the other school\", so that test can pass while the leak exists.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is marked with \"In a 2026 report, one team\" and matches the claim about constraints such as tenant isolation. The advice starts separately with \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, \"one team\" and \"two generated systems\", which are the limits of the report that it uses.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Write down who is new after the demo, and test what they must not see\" is an action that a player can do at work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the same database, the prompts about \"the school\" and the list with names of pupils. No new scenario fact is used as a reason.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports where the effort of the team moved, to rules \"that the generator left out\", and the claim says the same. It does not tell why the generator left them out.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the shared database and the rule that no prompt named. The second draws the consequence that data can cross to the wrong teacher. The report comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The advice to name who is new and test what they must not see decides the check of a customer mail, which has a different task and a different deciding fact.", "suggestedFix": "" }
+  ]
+}

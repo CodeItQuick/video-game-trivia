@@ -1,0 +1,26 @@
+{
+  "explanationKey": "s5AkHDqzSrpF",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "What a chat can see decides what it knows, so the place where you put information decides which chats it reaches.",
+    "situation": "One builder needs the password of a test payment account in a single chat for one hour. The team has a shared notes file that every chat reads, also the chats of two outside contractors who must not have the password.",
+    "action": "Keep the password out of the shared file, because each chat that reads the file receives it.",
+    "difference": "The task is to limit who receives information, not to spread a rule. The deciding fact is that some readers must not have it, so the action is the opposite of the one in the question.",
+    "stopsWhere": "It gives no advice when two rules in the shared file contradict each other. Each chat sees both, and the principle does not say which one wins.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"the file is the one place that all four chats have in common\" supports a rule in the shared notes file.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the four chats, a message to the builders, a message in one chat and corrected pages, and the player sees each of them.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the visibility of the file: a rule there reaches \"your chat, the chat of Mia and the two new ones\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A message to the builders \"informs people, and the chats still do not see it until each person passes it on\", so it is not a single step.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It says openly that \"no study is behind it\" and that the answer follows from what a chat can see.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No claim is listed for this question, so no research limit is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The habit is clear: after a decision in a chat, \"write it in the shared file before you go on\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that a chat sees its own messages and the shared notes file, \"and nothing else\". The argument needs only that.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports no finding from research, so it cannot give an unsupported cause for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one is the deciding fact about what a chat sees. Sentence two is the idea of the common place that makes it decisive.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The same link between place and reader tells a builder to keep a password out of the file, which is a different goal and a different action.", "suggestedFix": "" }
+  ]
+}

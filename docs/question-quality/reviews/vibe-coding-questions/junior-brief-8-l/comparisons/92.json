@@ -1,0 +1,7 @@
+{
+  "questionKey": "f51e4hc+FLAv",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements ask the player to select the intermediate value that lets a person check two steps apart and locate a fault. The text tests this: the worker sees the entries and the grant, and must learn \"which of the two steps is wrong\". The player chooses one line to show, under the limit \"One more line fits on the page\", so practical application fits. The choice needs the idea that a value between the steps can be calculated again, which is the written knowledge. The wrong lines are plausible aids for the worker, and they fail on substance because none shows what the page calculated in the first step.",
+  "flags": []
+}

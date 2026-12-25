@@ -1,0 +1,26 @@
+{
+  "explanationKey": "8rwwMUQlG96t",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When the unknown part is equal, the harm of a missed fault and the chance that a person notices it decide how careful a release must be.",
+    "situation": "A developer has one hour to review two AI changes of 80 lines each. One changes the colors of an internal report. The other changes the script that deletes old backups at night, and nobody reads its output.",
+    "action": "Spend most of the hour on the deletion script, because a missed fault there destroys data and no person sees it in time.",
+    "difference": "The task is to divide review time, and not to release one of two apps. Lost backups that nobody can restore decide it, and not a payment.",
+    "stopsWhere": "If the less harmful product has far more faults, the harm of one fault does not decide alone. The principle gives no way to weigh many small faults against one large fault.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The difference is what a missed fault does\" supports the greater harm in the pay calculator.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The votes, the payments, the equal length and the equal test are displayed. The word \"Ready\" is not, but it stands for the idea of a release and is not presented as a fact or an answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It compares the two results: a wrong vote is visible and costs a lunch, and a wrong payment reaches the bank before a person looks.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expected more faults in the pay calculator learns that nothing makes them more frequent, \"because both do simple sums\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation argues from the two apps and does not refer to a study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` holds no claim, so no population or year is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to name the worst fault that the test can miss and who notices it, before the width of the release is set.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Who sees a wrong vote and who sees a wrong payment are both in the setup. The small cost of a lunch is common knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives reasons for a decision only, and it reports no finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one removes the equal factors, and sentence two names the harm of a missed fault as the factor that remains.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "Harm and visibility decide how to divide the review hour, which is not a release decision.", "suggestedFix": "" }
+  ]
+}

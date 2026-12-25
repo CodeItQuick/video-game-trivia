@@ -1,0 +1,33 @@
+{
+  "questionKey": "UO1Phfc3Hx5D",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A working button has a typing error in one known line, and a colleague reviews every changed line. What is the sensible way to repair the label?",
+  "inferredObjective": "The player can recognize when a direct edit by hand is better than a new AI request.",
+  "givenInformation": ["The request had the correct spelling", "The button works but shows \"Save darft\"", "The wrong text is in one line of one file", "A colleague must read each changed line"],
+  "explanationOnly": ["The user learns to program"],
+  "selectedAnswer": "D",
+  "selectedReason": "The location is known and the change is one word. A direct edit gives the reviewer one line to read and leaves the working button alone.",
+  "confidence": 0.97,
+  "inferredConcept": "Make the smallest change that repairs a known fault.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["you find that text in one line of one file", "A colleague must read each line that changes today", "The button works"],
+  "assumedKnowledge": ["New output from an AI can change lines that had no fault"],
+  "assumptions": [
+    { "text": "The wrong text occurs in one place only", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "A beginner can edit a word inside a line of code", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The request was correct, and AI output varies, so a second attempt probably has the correct spelling.", "assumptions": ["The new button differs only in its text"], "contradictsScenario": true, "standing": "wrong", "reason": "A new button can bring different code, and the colleague must then read all of it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The AI can repair the word and find other spelling errors in the same file.", "assumptions": ["A rewritten file keeps all other lines the same"], "contradictsScenario": true, "standing": "wrong", "reason": "A full rewrite can touch many lines, which increases the review work for one wrong word.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A better request prevents the same type of error in later work.", "assumptions": ["The request caused the error"], "contradictsScenario": true, "standing": "wrong", "reason": "The request already spelled the text correctly. To send it again generates the button again.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The place is found, the correct word is known, and nothing else needs a change.", "assumptions": ["The label text has no other function in the code"], "contradictsScenario": false, "standing": "defensible", "reason": "It repairs the label with one changed line, which is the least possible review.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

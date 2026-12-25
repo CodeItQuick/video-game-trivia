@@ -1,0 +1,7 @@
+{
+  "questionKey": "bXeTMl2vYB3W",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author asks for a start on a machine that never ran the app, and the reviewer asks for a clean environment that matches the target. Both are the same choice. The player needs to know what a restart, a new folder and a factory reset leave on a laptop, and the written knowledge lists this. The answers are checks to do, so practical application fits.",
+  "flags": []
+}

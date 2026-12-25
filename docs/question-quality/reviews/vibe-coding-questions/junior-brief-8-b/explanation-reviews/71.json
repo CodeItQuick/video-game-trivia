@@ -1,0 +1,26 @@
+{
+  "explanationKey": "27zWkEgVpsr0",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Plan with a result from work of the same size and kind as yours, and reserve time for the part that fails there.",
+    "situation": "A support team wants an AI to answer long complaint letters. The seller reports 95 percent correct answers for short questions about opening hours. A trial of the team with 200 of its own complaint letters gave 60 percent usable answers.",
+    "action": "Plan enough people to answer about 40 percent of the complaint letters by hand, and do not use the figure of the seller for the plan.",
+    "difference": "The task is a staff plan for customer letters and not a forecast of failed software tests. The deciding fact is a trial on the own letters of the team, and not a public benchmark.",
+    "stopsWhere": "It gives no number when no score exists for work like yours. It also misleads when the similar score is old and the tool changed much since then.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"leaves 55 percent or a little more, which is slightly more than half\" is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The rental app, the puzzle score, the 16 models and the 45 percent are in the setup. The absence of repair rounds is a detail of the study and matches \"from one request\".", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It selects the score for whole apps because a rental app is a whole app, and then subtracts it from 100 percent.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who takes a middle value learns that a quarter is \"near the middle of the two scores, but the puzzle result does not repair a whole app\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": false, "reason": "The evidence gives only a ceiling: no model exceeded 45 percent. The explanation says that the failures are \"55 percent or a little more\" and that \"the best model did get a large part right\". Both treat the best score as near 45 percent, and no claim says that.", "suggestedFix": "If the study gives the score of the best model, state it in the claim and in the setup, for example \"about 45 percent\" in place of \"no more than 45 percent\". The setup has the same weak point as the explanation." },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 16 models and \"no repair rounds\", and it adds \"Your own app can differ\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"find a score for work like yours, and reserve time for repairs from that score\" is practical and does not depend on this benchmark.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the wish for a complete rental app and both scores. Accounts and a calendar only illustrate what such an app contains.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says that a puzzle is \"one short function\", which is knowledge of the subject. It does not say why the models got a low score.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence joins the deciding fact, a whole app, with the idea to plan with the score for whole apps. The calculation follows it.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The choice of a score from similar work decides the staff plan for complaint letters, where no software is built.", "suggestedFix": "" }
+  ]
+}

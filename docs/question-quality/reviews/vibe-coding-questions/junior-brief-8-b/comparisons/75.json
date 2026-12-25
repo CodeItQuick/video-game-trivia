@@ -1,0 +1,7 @@
+{
+  "questionKey": "ZZzYD/MTr5ES",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask which faults an expert can find when she calculates sample cases again. The reviewer names also the faults outside the sample, which is the other side of the same limit. The player works out the result of a stated check from its conditions, so prediction fits. Conceptual understanding fits too, because the question is about the limit of a check. The player needs the effect of a discount on tax, which the author expects.",
+  "flags": []
+}

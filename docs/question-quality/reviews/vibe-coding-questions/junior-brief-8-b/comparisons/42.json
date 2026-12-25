@@ -1,0 +1,7 @@
+{
+  "questionKey": "J3iEToFSXy1Y",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to reach an urgent goal by a way that avoids the failing repair. The blind one calls this way a small manual workaround, which is the form that it has in this case. The setup gives a goal, a deadline and an unknown cause, and the answers are plans, so practical-application fits. The three other plans fail on the facts, because the export was empty \"since the day you built it\" and five repairs did not help.",
+  "flags": []
+}

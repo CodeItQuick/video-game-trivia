@@ -1,0 +1,37 @@
+{
+  "questionKey": "P80cEipa6SyD",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Four margin repairs did not help labels that print off the paper. Which next step finds the cause?",
+  "inferredObjective": "The player can stop a series of failed repairs and check the input that all of those repairs depend on.",
+  "givenInformation": ["Four repairs each changed another margin and none worked", "The app measures margins from the paper size in its settings", "The paper comes from a new supplier"],
+  "explanationOnly": ["The real dimensions of the new paper"],
+  "selectedAnswer": "D",
+  "selectedReason": "All margins start from the paper size in the settings, and a new supplier can deliver another size. A comparison tests that shared basis directly.",
+  "confidence": 0.97,
+  "inferredConcept": "When repeated repairs fail, test the assumption that they share.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["The app measures margins from the paper size in its settings", "The paper comes from a new supplier", "find out why"],
+  "assumedKnowledge": ["Paper from another supplier can have another size"],
+  "assumptions": [
+    { "text": "The margins depend on the paper size in the settings", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A new supplier can deliver paper of a different size", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The aim is labels that print correctly as soon as possible, with or without a known cause", "answer": "C", "removedByText": true, "resolvedBy": "The words \"to find out why the labels do not fit\" ask for the cause." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Four failures suggest that the present model is too weak for the task.", "assumptions": ["The margin values are the cause"], "contradictsScenario": false, "standing": "wrong", "reason": "A stronger model repeats the same kind of repair with the same unverified paper size, and it explains nothing.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A history of the changes shows the AI what already failed.", "assumptions": ["The cause is in the margin values"], "contradictsScenario": false, "standing": "wrong", "reason": "Each value is relative to the paper size in the settings, so the history cannot show that the real paper differs.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A smaller label can fit whatever the cause is.", "assumptions": ["A workaround is enough"], "contradictsScenario": true, "standing": "wrong", "reason": "The question asks why the labels do not fit, and a smaller label hides that reason.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One measurement confirms or removes the only thing that recently changed outside the code.", "assumptions": ["The settings can hold the old size"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only step that tests the value under all the margins against the real paper.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "next", "decidedBy": "The step that finds the cause of the bad fit", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,96 @@
+{
+  "questionKey": "MQNIB78CAY1l",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The AI explained why the app fails on an empty phone field, and I called it solved. No file changed. Why does the failure come back?",
+  "inferredObjective": "The player separates an explanation of a fault from a repair, and uses the list of changed files as evidence.",
+  "givenInformation": [
+    "The app stops with an error when a guest gives no phone number.",
+    "The AI explains that the code cannot handle an empty phone field.",
+    "The player tells a colleague that it is solved.",
+    "The next guest without a number gets the same error.",
+    "No file changed since the first error."
+  ],
+  "explanationOnly": [
+    "The player learns to program."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "No file changed, so nobody made a repair. The code still cannot handle an empty phone field.",
+  "confidence": 0.96,
+  "inferredConcept": "To understand a problem is not to fix it, and only a change to the system changes its behavior.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Your project shows no changed file since the first error",
+    "The AI explains it"
+  ],
+  "assumedKnowledge": [
+    "A repair of code changes at least one file."
+  ],
+  "assumptions": [
+    {
+      "text": "No repair was made in the project.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The explanation of the AI fits the error, because the error occurs exactly when the field is empty.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The explanation left the code as it was, so the same input gives the same error.",
+      "assumptions": [
+        "The explained fault is real."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The unchanged files and the matching input both support it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "An error that returns after a diagnosis often means that the diagnosis was wrong.",
+      "assumptions": [
+        "Someone applied a repair that followed the diagnosis."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Nobody applied a repair, so the return of the error says nothing against the diagnosis, and the diagnosis fits both failures.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A fix that is not online yet is a common reason for a repeated error.",
+      "assumptions": [
+        "A repaired version exists."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Without a changed file, no repaired version exists.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "AI tools sometimes edit the wrong place and leave the real fault.",
+      "assumptions": [
+        "The AI edited the code."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The project shows no edit at all.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

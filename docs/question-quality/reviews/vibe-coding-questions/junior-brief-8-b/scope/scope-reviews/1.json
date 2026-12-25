@@ -1,0 +1,100 @@
+{
+  "questionKey": "5Y9zSvoFYQjq",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A person in a programming course who asks for a small fee app.",
+      "inEvidence": "120 beginning coders and more than 900 CS1 students. The boundary says \"Programming students, not non-programmers\".",
+      "standing": "match",
+      "explanation": "The words \"For a programming course\" put the player in the group that was studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A two-sentence request in words does not say if the closed Sunday counts as a late day.",
+      "inEvidence": "Beginners wrote prompts for problems at their own skill level, and the most common failure was \"leaving out key details\".",
+      "standing": "match",
+      "explanation": "The library request is one specific case of a prompt that leaves out a key detail. The library and the amounts are permitted scenario details.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The request permits two fees, so the player cannot predict one fee.",
+      "inEvidence": "Students struggled to write working prompts, and the common failure was a missing key detail.",
+      "standing": "match",
+      "explanation": "The answer identifies the missing detail through its effect on the fee. The two counts follow from the text of the request, and no other fact is necessary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A gap in the request leaves the result open.",
+      "inEvidence": "Missing key details are a failure of the prompt.",
+      "standing": "match",
+      "explanation": "Both go from the incomplete description to a result that the author cannot rely on.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A small task in a course, with no name of a model.",
+      "inEvidence": "A code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini.",
+      "standing": "match",
+      "explanation": "The answer rests on the ambiguity of the request and not on the strength of a model, so the age of the models does not change it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"10 or 20 cents\" keeps both results open.",
+      "inEvidence": "Moderate grade, with a struggle and a most common failure as the results.",
+      "standing": "match",
+      "explanation": "The question does not say that the app will be wrong. It says only that the request \"allows both counts\".",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2024 controlled study with a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The fee is open \"because the request allows both counts\".",
+      "inEvidence": "Leaving out key details was the most common failure of the prompts.",
+      "severity": "none",
+      "explanation": "The \"because\" gives the logical reason for two readings of one text. It does not turn a correlation into a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One request has one gap, and the gap is visible in the setup.",
+      "inEvidence": "A frequent failure in a group of students.",
+      "severity": "none",
+      "explanation": "The question shows the gap in the request and does not infer it from the group result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Two fees are possible.",
+      "inEvidence": "A most common failure, not a failure that always occurs.",
+      "severity": "none",
+      "explanation": "The answer names two possible values and does not call one of them certain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player predicts a fee before the app opens.",
+      "inEvidence": "Failures across many prompts of students.",
+      "severity": "none",
+      "explanation": "No failure occurred yet, so the question does not explain a failure with a corpus result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A student in a course writes the request.",
+      "inEvidence": "Programming students.",
+      "severity": "none",
+      "explanation": "The question stays with students and makes no statement about professionals or all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

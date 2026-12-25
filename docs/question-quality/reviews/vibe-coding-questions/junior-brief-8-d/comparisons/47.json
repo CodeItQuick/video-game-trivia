@@ -1,0 +1,7 @@
+{
+  "questionKey": "MEJqVnYCYmMP",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives concern parts that pass alone and fail together. The reviewer adds the reason, input in another format, which is a narrower statement of what the two passed checks do not cover. The question asks what the checks and the chart \"show together\", so evidence-interpretation fits, although a diagnosis is near. The player sees the alphabetical order and the typed numbers, and both are in the listed knowledge or the setup.",
+  "flags": []
+}

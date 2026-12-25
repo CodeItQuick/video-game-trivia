@@ -1,0 +1,26 @@
+{
+  "explanationKey": "iJCVouosdpaS",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Compare a case that works with a case that fails when only one thing differs. The fault goes with that thing, and the test says nothing about what you did not vary.",
+    "situation": "A colleague cannot open a report page, and you can. You sign in with your own account on the colleague's laptop and in the same browser, and the page opens. The colleague signs in again there and gets the error.",
+    "action": "Report that the fault goes with the account and not with the laptop or browser. Do not yet claim which permission or setting of the account causes it.",
+    "difference": "There is no file and no upload. The varied thing is the account on one machine, and the decision is to look at account data instead of the device.",
+    "stopsWhere": "It gives no clear answer for a fault that comes and goes. One success and one failure can then differ by chance, although only one thing changed on purpose.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The error also moved with the file\" and \"That removes their computers from the search\" state both halves of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The photo, the scan, the customers' computers, the one scanner model and the normal opening of the scan are all in the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It reasons from the comparison: one computer accepts the photo and rejects the scan, \"so only the file changed\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "To a player who blames the scanner it says that \"the scan opens normally and your app can still read it wrongly\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is reported. The conclusions come from the test in the setup.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no research claim in `evidence`, so nothing needs a limit.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to \"change one thing between a case that works and a case that fails, and send both files to the AI\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The accepted photo and the repeated error, which decide the answer, are both in the setup. The possible differences in size and type are general knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The explanation has no research finding to give a cause for, and it leaves the cause of the fault open.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first two sentences give the photo and scan comparison and the idea behind it: only one thing changed, and the error moved with it.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of one changed thing also separates an account from a laptop, where no file exists.", "suggestedFix": "" }
+  ]
+}

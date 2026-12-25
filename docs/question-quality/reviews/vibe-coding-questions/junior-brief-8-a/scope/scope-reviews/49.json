@@ -1,0 +1,100 @@
+{
+  "questionKey": "ya53xv8u6sPC",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One person and one AI tool that work on a drawing in rounds.",
+      "inEvidence": "737 participants and unnamed models in 20 vibe coding experiments.",
+      "standing": "match",
+      "explanation": "A person who instructs an AI over several rounds is a case of the human and AI pairs in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The tool redraws a printed map \"from your one-line description\", so it works without the print. You have the print.",
+      "inEvidence": "Human-led and AI-led instruction \"in vibe coding\". The claim does not say what the AI knew of the target.",
+      "standing": "wider",
+      "explanation": "The two trials copy the comparison of the claim. The setup adds that only the person has the print, and the answer depends on this. The missing fact is whether the AI that gave instructions in the experiments could see the target.",
+      "suggestedFix": "Ask who must write the instructions in a third trial, so that the answer does not depend on what the tool could see."
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How close the redrawn map comes to the print.",
+      "inEvidence": "Performance of the work under human-led and AI-led instruction.",
+      "standing": "match",
+      "explanation": "Closeness to the wanted result is one form of performance.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Trial 1 failed because the tool \"chose changes without knowing the colors of the print\".",
+      "inEvidence": "\"AI-provided instructions often collapsed performance\", with no reason given.",
+      "standing": "wider",
+      "explanation": "The order of the two trials agrees with the claim. The question then asks \"Why\", and its answer is a mechanism that the claim does not contain.",
+      "suggestedFix": "Ask \"Who must write the instructions in the next trial?\" with the answer \"You, and the tool carries them out\"."
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Trials with instructions from the tool or from you.",
+      "inEvidence": "Hybrids did best \"when humans gave the instructions and the AI evaluated\". Models are not named.",
+      "standing": "match",
+      "explanation": "The question gives no rule against AI help in general, so the missing hybrid result does not mislead.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The reason for the bad trial is stated as a fact.",
+      "inEvidence": "Grade moderate, and the claim says \"often\" and gives no reason.",
+      "standing": "wider",
+      "explanation": "\"Why did trial 1 move away\" has one flat answer, but the claim supports only that this result is common with AI-led instruction.",
+      "suggestedFix": "If the reason stays, ask for \"the most likely reason\" and cite a claim that gives it."
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"20 experiments with 737 participants\", with human-led against AI-led instruction."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Missing knowledge of the print's colors caused the bad trial.",
+      "inEvidence": "The experiments support that AI-led instruction lowers performance. They do not say why.",
+      "severity": "material",
+      "explanation": "The correct answer is the mechanism itself. A player learns that missing knowledge of the target is the reason, and could conclude that an AI that sees the print leads well. The claim does not support that.",
+      "suggestedFix": "Ask who must write the instructions next, and not why trial 1 failed."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One pair of trials with a known result.",
+      "inEvidence": "Results across 737 participants.",
+      "severity": "none",
+      "explanation": "The setup reports the result of this case, so the question does not predict it from an average.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Trial 1 went wrong this time.",
+      "inEvidence": "AI instructions \"often\" collapsed performance.",
+      "severity": "none",
+      "explanation": "The question does not say that AI-led rounds always fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "It names the reason for one failed trial.",
+      "inEvidence": "Experiments, and no benchmark or corpus.",
+      "severity": "none",
+      "explanation": "The unsupported reason is not taken from a benchmark difference. The entry for `cause` holds this defect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One AI tool that draws one map.",
+      "inEvidence": "Unnamed models in vibe coding experiments.",
+      "severity": "none",
+      "explanation": "The question speaks of one tool and one map, and makes no statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

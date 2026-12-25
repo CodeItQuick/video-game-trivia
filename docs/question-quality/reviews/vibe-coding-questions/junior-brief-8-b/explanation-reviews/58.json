@@ -1,0 +1,26 @@
+{
+  "explanationKey": "pgx4drrmKkZs",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "False items from a source do not decide the truth of its other items. Each item is a place to look until a person checks it.",
+    "situation": "An AI tool reads 30 supplier contracts and marks nine dates on which a contract renews itself. A clerk finds that two of the first three dates are wrong. A missed date costs a full year of fees.",
+    "action": "Open the other six contracts at the marked places and read the dates. Do not discard the list, and do not cancel a contract on the word of the tool.",
+    "difference": "The task is a review of contracts and not a release of a page. The deciding fact is the cost of a missed date, and the items are extracted facts and not bug reports.",
+    "stopsWhere": "It gives no practical advice when the list has 50,000 items and nearly all are false. A check of each one by hand is not possible, so the person needs a sample or a better source.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Nobody looked at the last eight, and a real bug can be among them\" supports the marked answer directly.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The four followed reports, the one real bug and the last eight are displayed. The 120 websites are clearly a separate test.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason from the sample: one of four was real, so the list \"mixes real bugs with false ones\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who misses a confirmation by the tester learns that it \"does not help, because the same tester wrote the three false reports\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": false, "reason": "\"Tests of AI testers show the same mix\" is a general result for many tests. The evidence gives a share of false reports for one agent tester only. The other study is about bugs that models did not find.", "suggestedFix": "Change \"Tests of AI testers show the same mix\" to \"One test of an AI tester also found a mix\"." },
+    { "check": "states-limits", "passes": false, "reason": "The text says \"one agent tester on 120 websites\" but gives no year and does not say that the sites were academic sites built by people. A player can apply the 85 percent to a present tool and a generated sign-up page.", "suggestedFix": "Write \"For one agent tester in 2025, on 120 academic websites built by people\"." },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to use a report as \"a place to look\" and to follow it by hand before a repair or a deletion.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That nobody looked at the last eight follows from the setup, where you followed only the first four and the colleague deletes the others.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives the 85 percent with no statement about why the reports were false.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the one real report in four and the idea that such a list is mixed, so unread items stay open. The study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about a report as a place to look also decides what to do with the other dates that an AI marked in contracts.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "4e5LtyAeZoH3",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A developer and a beginner who each built an app with an AI tool.",
+      "inEvidence": "\"Non-coders, novices and professional developers\" who vibe code.",
+      "standing": "match",
+      "explanation": "Lena and Omar are one person from each of two studied groups.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Both give their own app the same rating, but the developer checks it much more deeply.",
+      "inEvidence": "The groups perceive quality similarly, and their capacity to evaluate and verify differs.",
+      "standing": "match",
+      "explanation": "\"Both rate their own app eight out of ten\" and the two unequal checks show both halves of the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A rating is not enough to compare how well the apps work. A result of an equal check is needed.",
+      "inEvidence": "Perceived quality, and the capacity to evaluate, debug and verify.",
+      "standing": "match",
+      "explanation": "The question separates perceived quality from verified quality, as the claim does, and it does not state which app is better.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The person with more experience checks more and finds more.",
+      "inEvidence": "The capacity to evaluate \"differs with experience\".",
+      "standing": "match",
+      "explanation": "The developer has the stronger check in the scenario, which agrees with the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "What Omar, the beginner, finds in an order is enough to compare his app with the app that the developer checked.",
+      "inEvidence": "The capacity to \"evaluate, debug and verify\" differs with experience.",
+      "standing": "wider",
+      "explanation": "The answer makes the steps of the check equal but not the person who judges. By the claim, a beginner can miss a fault that a developer sees in the same order, so a result from Omar does not give an equal comparison. A player can learn that the same steps remove the difference in experience, and the evidence does not say that.",
+      "suggestedFix": "Change the correct answer to \"What Lena finds when she places an order in his app\"."
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question asks for the missing fact and gives no verdict on the apps.",
+      "inEvidence": "Moderate grade, from a survey and a think-aloud study.",
+      "standing": "match",
+      "explanation": "The request for one more fact is a careful conclusion that a moderate finding can support.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2026 survey of 162 vibe coders, and a 2025 think-aloud study\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause of the ratings or the faults is stated.",
+      "inEvidence": "A difference in capacity that goes with experience.",
+      "severity": "none",
+      "explanation": "The setup tells what each person did, and the question does not say that experience caused it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Two named persons with stated ratings and stated checks.",
+      "inEvidence": "Group results of a survey and a think-aloud study.",
+      "severity": "none",
+      "explanation": "The facts about Lena and Omar are given and are not derived from the groups.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The result of the order in the app of Omar stays open.",
+      "inEvidence": "Capacity differs with experience.",
+      "severity": "none",
+      "explanation": "The question does not say that a beginner always misses faults or that his app has faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The two faults of the developer are not explained.",
+      "inEvidence": "No benchmark or corpus difference.",
+      "severity": "none",
+      "explanation": "The question looks for a missing observation and not for the reason of a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A developer and a beginner with an unnamed AI tool.",
+      "inEvidence": "A survey with these groups, and students on Replit.",
+      "severity": "none",
+      "explanation": "The survey covers both groups, so the question does not carry a result about students to developers.",
+      "suggestedFix": ""
+    }
+  ]
+}

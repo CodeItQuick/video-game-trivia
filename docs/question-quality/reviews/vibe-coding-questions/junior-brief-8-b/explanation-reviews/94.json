@@ -1,0 +1,26 @@
+{
+  "explanationKey": "ibt3T7nZ8/t6",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A standing note gives each new session its facts, so an old note misleads each session. Correct the note on the day that the fact changes.",
+    "situation": "Today your company cuts the refund period from 30 to 14 days. A help bot reads the policy page at the start of each conversation. The manager plans to tell the staff by email and to update the page next month.",
+    "action": "Update the policy page today, because each new conversation takes its answer from that page and not from the email.",
+    "difference": "The task is to prevent a fault at the moment of a change, not to diagnose one with a test. The deciding fact is the planned delay of the page update, and no comparison of two sessions exists.",
+    "stopsWhere": "It does not help when the note is correct but the session does not follow it. A newer note then changes nothing.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"That file is a year old, and it describes a shop with one store\" supports the answer that the file describes the shop from before last month.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed test without the file, the normal chats, the age of the file and the ideas of the other answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It uses the test as proof: a chat without the number asks, the normal chats do not, \"so they get an answer from the file\", and the file is old.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For a file that says too little, it says that \"the normal chats lacked the number too. The test shows that a chat then asks\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It says openly \"This follows from the test, and no study is behind it\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` is empty, so no limit of a study is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"correct the project file on the same day\" is one clear habit for work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "One store in the file follows from a file of a year ago and a second store of last month. \"The normal chats do not ask\" follows from the setup, where they build for one store and only the test chat asks.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The cause concerns the chats of the scenario and comes from the test. No research finding is explained.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the deciding test result and the idea that the AI asks when the number is missing. The second applies it: a chat that does not ask has an answer already.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "\"An old note misleads each new session\" decides when to update the policy page, which is prevention and not a diagnosis.", "suggestedFix": "" }
+  ]
+}

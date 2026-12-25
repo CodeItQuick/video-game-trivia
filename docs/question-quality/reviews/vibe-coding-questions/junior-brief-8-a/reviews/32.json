@@ -1,0 +1,34 @@
+{
+  "questionKey": "JMoUxQ1vb72D",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A form thanks the visitor before it sends anything and ignores the result of the send. When sending is broken, what does the visitor see?",
+  "inferredObjective": "The player can trace the order of events and predict that a success message appears although delivery fails.",
+  "givenInformation": ["The thank-you text appears as soon as Send is pressed", "The message goes to the mail service after that", "The form ignores the reply of the service", "The service refuses every message from Friday", "The test is on Saturday"],
+  "explanationOnly": ["The form belongs to a dentist"],
+  "selectedAnswer": "A",
+  "selectedReason": "The text appears before the send, and the reply is ignored, so a refusal changes neither the text nor its speed.",
+  "confidence": 0.97,
+  "inferredConcept": "A confirmation that does not depend on the result of an operation gives no evidence that the operation succeeded.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["as soon as a visitor presses Send", "then passes the message to a mail service", "it ignores the reply"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The thank-you text does not wait for the mail service", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A refusal is a reply, so the form ignores it", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Nobody changed the form between Thursday and Saturday", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The page shows the text at the press of the button and uses nothing that the service returns, so Saturday looks the same as Thursday.", "assumptions": ["The form code is unchanged"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the stated order and from the ignored reply.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A service with trouble often answers slowly, and a page that waits for it is slow too.", "assumptions": ["The text waits for the service"], "contradictsScenario": true, "standing": "wrong", "reason": "The text appears as soon as Send is pressed, before the message is passed on.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The service refuses the message, and a well-made form reports that to the visitor.", "assumptions": ["The form reads the reply"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the form ignores the reply, so it cannot show a refusal.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Many forms keep the typed text after a failed send so that the visitor can try again.", "assumptions": ["The form detects the failure"], "contradictsScenario": true, "standing": "wrong", "reason": "This form detects no failure and has already shown the thank-you text.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

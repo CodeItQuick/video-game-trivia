@@ -1,0 +1,26 @@
+{
+  "explanationKey": "GjxaoV3DyAj9",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A result alone does not show how a program reached it. A person or an AI needs the values that went in to follow the steps.",
+    "situation": "A nightly job rejects about ten loan requests, and its log holds only the word \"rejected\". The team can change the log today, but it cannot run an old night again.",
+    "action": "Write the input values of each decision to the log, such as the income and the limit in use, so that the next rejection can be followed.",
+    "difference": "The task is to design a log before the fault occurs, and not to complete a report after it. The fact that an old run cannot be repeated decides it.",
+    "stopsWhere": "If the result depends on time, on order or on another system, the same input values can give another result. The input alone then does not explain it.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"With the daily price, the days and the discount, the AI can follow the same calculation\" supports the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The totals, the browser, the screen size, the pictures and the suspicion are all in the displayed text.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that the code \"turns the values of the form into a total\" and that the message has only totals. The missing part is thus the input.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the suspected code it says that \"nobody can check that line without the values\", which tells the player what is still missing.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No research appears in the text.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence is attached to the question, so no limit is owed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Send what went in, what came out and what you expected\" is a habit that the player can use in each fault report.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": false, "reason": "\"Two more pictures give two more results with no values behind them\" uses a new fact as the reason. The setup says only of the first picture that it shows no other part of the invoice. A picture of a full invoice can show the days and the price.", "suggestedFix": "Change the sentence to say that the pictures belong to other invoices and do not give the values behind these 90 euros. As an alternative, let the wrong answer say that those pictures show only the totals." },
+    { "check": "adds-no-cause", "passes": true, "reason": "The text explains how a calculation works and gives no cause for a study result.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence has both parts: code turns input into a total, and the message holds only the totals.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The need for the input behind a result decides what the log of the loan job must hold.", "suggestedFix": "" }
+  ]
+}

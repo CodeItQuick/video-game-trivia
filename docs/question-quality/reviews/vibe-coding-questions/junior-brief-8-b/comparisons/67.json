@@ -1,0 +1,7 @@
+{
+  "questionKey": "E7p0ghIia+96",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives separate faults that technical skill shows from faults that only knowledge of the field shows. The player does not need medical training, because it is enough to see that the order of two patients is a medical judgement and that the other three faults are software faults. The question asks for the limit of what a developer can notice, so conceptual-understanding fits.",
+  "flags": []
+}

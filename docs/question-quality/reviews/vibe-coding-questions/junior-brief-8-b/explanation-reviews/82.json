@@ -1,0 +1,26 @@
+{
+  "explanationKey": "S7302fIMvSYs",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Choose the change that removes the exact barrier of this person. A change that helps a person with another barrier does not help.",
+    "situation": "Warehouse workers miss the alarm of a stock app. They wear ear protection against the noise, and they look at the screen all day. The team can make the alarm louder, translate its spoken text or show a red banner.",
+    "action": "Show the red banner, because the workers can see and cannot hear. The louder sound and the translation still need hearing.",
+    "difference": "The app must reach the worker, and here the worker does not have to control the app. The deciding fact is a sense that the workplace blocks, not an input device.",
+    "stopsWhere": "It gives no choice when one budget must serve groups with different barriers, because it fits a change to one known person.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'A text field accepts the keyboard, so she can type the day' supports the marked change.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It covers the keyboard, the mouse clicks, the larger days, the open calendar and the spoken description. The player saw all of them.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It matches the only input of the customer with a control that accepts this input.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It says who the spoken description is for, 'a person who cannot see the page', and that this customer 'sees it well'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Nothing in the text is presented as a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "With an empty evidence list, no population or year is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a cheap test for work: 'put the mouse away and try the main task with the keyboard only'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the calendar reacts only to clicks, that she sees well and that she uses only the keyboard. A text field that accepts typing is general knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains how the controls work, and no research finding occurs.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the mismatch between a keyboard and a calendar for clicks. The second sentence shows the idea: the control must accept the input that she has.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The method of asking which barrier each change removes also selects a visible alarm for workers who cannot hear.", "suggestedFix": "" }
+  ]
+}

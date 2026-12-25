@@ -1,0 +1,7 @@
+{
+  "questionKey": "ScwqhrNOV1x9",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements ask the player to choose a first AI-built project whose errors the owner can recognize with her own knowledge. The text tests this: Rosa \"sets the opening hours herself\", while the accountant \"is away all month\" and the overtime rules change. The answers are actions under the limits of a case, so practical-application fits. The player must connect the new overtime rules to the wages of last month, and must see that an approval by the tool is not a check by Rosa. That is reasoning from stated facts, and each wrong answer offers a plausible check, so there is no giveaway.",
+  "flags": []
+}

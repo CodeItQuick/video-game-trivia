@@ -1,0 +1,26 @@
+{
+  "explanationKey": "qZpnyZdmuXTw",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A success text that appears before the work, and that ignores the result, cannot tell you about the result. Look at the place where the work must arrive.",
+    "situation": "A nightly job writes \"Backup complete\" to its log at its first line, and then copies the database to a remote disk. It does not read the result of the copy. An auditor asks if last week has backups.",
+    "action": "Do not use the log as proof. Open the remote disk, and restore one of the files from last week.",
+    "difference": "The person must prove past backups for an audit and not predict a page after a click. The deciding fact is the position of a log line in a job that nobody watches.",
+    "stopsWhere": "It gives no answer when the program does read the reply but the service says \"accepted\" and drops the message later, because then the text does depend on a reply and can still be wrong.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"You see the same text at the same speed\" is the marked answer in other words.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the thank-you text, the mail service, the ignored reply and the three other outcomes that the player sees.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The order of events is the reason: the form \"shows its text before it contacts the mail service\" and ignores the reply.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expected an error text learns that this \"needs a form that reads the reply\", and this form does not.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text is only reasoning about the form. It claims no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no boundary, because evidence is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to send a test message and to \"look for it in the inbox of the office\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The order and the ignored reply are in the setup. That the office gets no message follows from the refusal of each message.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only causes concern how the form works, and no study finding occurs.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the order and the ignored reply. Sentence two says what makes them decisive: nothing that happens later at the service \"can change the page\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The same idea tells an auditor not to trust a log line that a backup job writes before the copy.", "suggestedFix": "" }
+  ]
+}

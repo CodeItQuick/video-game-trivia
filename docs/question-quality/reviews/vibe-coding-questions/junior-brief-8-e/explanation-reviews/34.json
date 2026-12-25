@@ -1,0 +1,26 @@
+{
+  "explanationKey": "WdMqr2yjYYeC",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Test in the conditions of the person who receives the work, without the things that your own place quietly supplies.",
+    "situation": "An administrator writes a guide for new employees to request a parking place. Every link works when she tries it. Her account has rights to all internal pages, and a new employee gets an account with only the basic rights.",
+    "action": "Follow the guide with a new account that has only the basic rights, and correct each link that asks for more.",
+    "difference": "The task is to check a written guide, not to start an app. The deciding fact is the extra rights of the author's account, and no installed package or upload file is involved.",
+    "stopsWhere": "It gives the wrong advice when the receiver does not start from empty. Customers who upgrade have old settings and data, and a clean start hides the conflicts with them.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It asks for the contest file and a machine that holds nothing else, and says \"A school laptop after a factory reset is such a machine\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The empty machine, the restart, the new folder and the partner's laptop are displayed. The study of 300 programs supports the point and is not mixed with the contest.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It matches the reset laptop with the two conditions of the judges, the file and the empty machine, and explains what the other machines still hold.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The partner's laptop is a different machine, \"but the app already ran there, so it also has what the app needs\". This answers the player who thought that another machine is enough.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The 68.3 percent and the half of the failures are tied to the 2026 study and match the claim. The choice of laptop is argued from the setup and not from the study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says \"a 2026 study of 300 programs from AI coding agents\". The lower rate for Java does not change which last check a player chooses.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"start the app from its files alone in a place that never ran it\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the app runs on both laptops and that the judges use an empty machine. What a restart or a reset leaves behind is knowledge about computers.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The one cause, that half of the failures came from \"missing packages and settings\", is in the claim as missing dependencies and configuration.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence joins the deciding fact, \"The judges use an empty machine\", with the idea that the check must have the same conditions and nothing extra.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a place without your own extras also decides that a guide must be tried with a basic account and not with the author's account.", "suggestedFix": "" }
+  ]
+}

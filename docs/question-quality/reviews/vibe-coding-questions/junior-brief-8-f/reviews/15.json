@@ -1,0 +1,51 @@
+{
+  "questionKey": "akuTPvX+s0nk",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A site confirmed a booking, but the booking is absent from the full list of the owner and from the list of the customer on the original phone. Where did the booking go?",
+  "inferredObjective": "The player can use two observations from different places to locate a data-loss fault, and knows that a success message is not proof of a save.",
+  "givenInformation": [
+    "The customer booked on a phone and saw a green confirmation",
+    "The next day, the list of all bookings is empty on the computer of the owner",
+    "\"My bookings\" is empty on the phone that made the booking"
+  ],
+  "explanationOnly": [
+    "An AI agent built the site",
+    "The boats are rental boats"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The booking is absent from the shared list and also from the device that made it. A confirmation with no save behind it explains both empty lists with one cause.",
+  "confidence": 0.93,
+  "inferredConcept": "A success message shows only that the interface displayed a message. Read the data back from each place that can hold it to find if it was stored.",
+  "solutionMethod": "elimination",
+  "decisiveClues": [
+    "the list of all bookings on another computer, and it is empty",
+    "\"My bookings\" on the same phone, and it is empty too"
+  ],
+  "assumedKnowledge": [
+    "A site can keep data in the browser of one device only",
+    "A page can show a confirmation when no save occurred"
+  ],
+  "assumptions": [
+    { "text": "Both lists are empty", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "\"My bookings\" shows a booking that the browser of this phone holds", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A generated page can show a success text that no save supports", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The phone held the booking for a short time in the open page, and lost it later", "answer": "B", "removedByText": true, "resolvedBy": "The words \"on the same phone, and it is empty too\" show that the phone did not keep it, so \"nothing saved the booking\" is the better description." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A cached page can show an owner a list from before the booking, although the server has the new record.", "assumptions": ["The phone of the customer also shows an old copy"], "contradictsScenario": false, "standing": "wrong", "reason": "An old copy at the owner does not explain the empty \"My bookings\" of the customer.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Generated sites often keep records in browser storage. Then another computer cannot see them, which matches the empty list of the owner.", "assumptions": ["The browser lost its storage before the customer looked again"], "contradictsScenario": true, "standing": "wrong", "reason": "A booking in the storage of the phone appears in \"My bookings\" on that phone, and that list is empty.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The green text is only a part of the page. With no save behind it, each later list is empty on each device.", "assumptions": ["The confirmation does not depend on the result of a save"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains both empty lists and the confirmation with no additional fault.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A wrong customer name hides the booking from the person who made it, so \"My bookings\" is empty.", "assumptions": ["The list of the owner does not show the bookings of all customers"], "contradictsScenario": true, "standing": "wrong", "reason": "The owner opens the list of all bookings, and a booking under any name appears there.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The cause that explains both empty lists with no additional fault", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

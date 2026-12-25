@@ -1,0 +1,33 @@
+{
+  "questionKey": "RxHFSQ39Ejnt",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Each lamp picture has the same useless label, and a tool that only looks for a label is satisfied. What difficulty remains for a person who hears the labels?",
+  "inferredObjective": "The player can see that a label that is present can still carry no useful information for a screen reader user.",
+  "givenInformation": ["The shop shows twelve lamps as pictures with no other text", "A screen reader reads the label of each picture aloud", "The check passes because each picture has a label", "Every label is the word \"image\""],
+  "explanationOnly": ["The name of the accessibility guideline for text alternatives"],
+  "selectedAnswer": "B",
+  "selectedReason": "The visitor hears the word \"image\" twelve times and has no other text, so nothing separates one lamp from another.",
+  "confidence": 0.98,
+  "inferredConcept": "An automatic check of presence does not prove that the content is meaningful.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["with no other text", "Every label is the word \"image\""],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The page gives no other text that names a lamp", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A screen reader can move between pictures and announce them when they have labels", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Twelve identical announcements can make a visitor think that the focus did not move.", "assumptions": ["The movement itself fails"], "contradictsScenario": false, "standing": "wrong", "reason": "The program still moves through labeled pictures. The identical words hide the difference between lamps, not the movement.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The labels are the only text, and all of them are the same word.", "assumptions": ["No other text names the lamps"], "contradictsScenario": false, "standing": "defensible", "reason": "The same spoken word for each of the twelve lamps leaves no way to separate them.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The visitor gets nothing useful, so the labels seem not to work.", "assumptions": ["The program does not read the labels"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the program reads the label of each picture aloud, and each picture has one.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A blind visitor does not see pictures, so the visitor can miss that they exist.", "assumptions": ["The program is silent at a picture"], "contradictsScenario": true, "standing": "wrong", "reason": "The visitor hears \"image\" at each picture, so the existence of pictures is the one thing that the label tells.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

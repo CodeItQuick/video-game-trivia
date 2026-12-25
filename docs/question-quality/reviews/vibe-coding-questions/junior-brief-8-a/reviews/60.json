@@ -1,0 +1,33 @@
+{
+  "questionKey": "+Y7QZxw9RsBl",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "I asked for members sorted by name and got first-name order, but my club uses family names. Where did it go wrong?",
+  "inferredObjective": "The player can trace an unexpected result to a detail that the request left open.",
+  "givenInformation": ["The request was \"Show our members, sorted by name.\"", "The order is Adam Young, Bella Archer, Zoe Cole", "Adam joined last", "The club always sorts by family name", "The user expected Bella first"],
+  "explanationOnly": ["The user learns to program"],
+  "selectedAnswer": "B",
+  "selectedReason": "Adam, Bella, Zoe is alphabetical by first name, so the code did sort by a name. The request never said that the family name was meant.",
+  "confidence": 0.96,
+  "inferredConcept": "An unstated local convention leaves a request open to a valid but unwanted interpretation.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["sorted by name", "Adam Young, Bella Archer and Zoe Cole, in that order", "Your club always sorts by family name"],
+  "assumedKnowledge": ["The AI does not know a club custom that the request leaves out"],
+  "assumptions": [
+    { "text": "The quoted request is all that the AI received about the order", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "\"Name\" can mean the first name or the family name", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Young is first in the list, and Y is near the end of the alphabet, so the order looks reversed.", "assumptions": ["Cole comes before Archer in the list"], "contradictsScenario": true, "standing": "wrong", "reason": "A reversed family-name order is Young, Cole, Archer, but the app shows Archer before Cole.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The app followed one valid meaning of \"name\", and the user had the other meaning in mind.", "assumptions": ["The user did not tell the AI about the club custom"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the request text and with the first-name order on the screen.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Lists with no sort often appear in the order of entry, which is a frequent fault.", "assumptions": ["Adam joined first"], "contradictsScenario": true, "standing": "wrong", "reason": "Adam joined last but is first in the list.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The request did contain \"sorted by name\", and the result is not the order that the user wanted.", "assumptions": ["The request named the family name"], "contradictsScenario": true, "standing": "wrong", "reason": "The list is sorted by first name, so the AI obeyed the rule that it received.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

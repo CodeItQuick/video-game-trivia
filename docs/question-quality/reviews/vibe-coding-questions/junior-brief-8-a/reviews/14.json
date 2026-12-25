@@ -1,0 +1,50 @@
+{
+  "questionKey": "W6zqLMFB7fEB",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "An app has three steps, and each step feeds the next. What does the cook request first, so that he can see for himself that the data for the later steps is right?",
+  "inferredObjective": "The player can choose a first small step whose output a person without programming skill can inspect before other steps depend on it.",
+  "givenInformation": [
+    "The cook cannot program.",
+    "Part one reads amounts from a photo of a recipe.",
+    "Part two changes those amounts for more guests.",
+    "Part three prints a shopping list from the new amounts."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "The later parts depend on the amounts from the photo. A visible list of ingredients and amounts lets the cook compare it with the recipe.",
+  "confidence": 0.95,
+  "inferredConcept": "Build the step that others depend on first, and make its output visible so that a person can verify it.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["lets the cook check", "Part two changes those amounts", "from the new amounts"],
+  "assumedKnowledge": ["A statement of an AI tool that its own output is correct is not a check by a person."],
+  "assumptions": [
+    { "text": "The cook can compare the shown amounts with the recipe in the photo.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The amounts from the photo are the input that the later parts rely on.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup describes the chain of the three parts." }
+  ],
+  "otherReadings": [
+    { "reading": "The tool does the check and reports the result to the cook.", "answer": "C", "removedByText": true, "resolvedBy": "The words \"lets the cook check\" make the cook the person who checks." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The cook sees a real result at once and can judge the final list for ten guests.", "assumptions": ["A wrong final list shows which part failed."], "contradictsScenario": false, "standing": "wrong", "reason": "The list shows only changed amounts, so an error in the photo step mixes with an error in the later steps.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It limits the work to part one and puts its output in front of the cook.", "assumptions": ["The cook has the recipe at hand."], "contradictsScenario": false, "standing": "defensible", "reason": "It alone shows the real input of the later parts before those parts exist.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It also starts with part one, and it asks explicitly for correctness.", "assumptions": ["The tool can judge its own reading of the photo."], "contradictsScenario": false, "standing": "wrong", "reason": "The cook gets a yes and sees no amounts, so he has nothing to check.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Invented amounts let the cook approve the list format early.", "assumptions": ["The format is the main risk."], "contradictsScenario": false, "standing": "wrong", "reason": "Invented amounts tell nothing about the amounts that the photo step produces.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "first", "decidedBy": "The order of the requests, with the condition that the cook can check the input of the other parts.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["what the other two parts will use"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"What the other two parts will use\" refers to parts that the question does not name. Also, part three uses \"the new amounts\" from part two, and not directly the output of part one. The reader must go back to the setup to connect the phrase with the amounts from the photo.",
+      "recommendation": "Name the parts, for example \"what parts two and three depend on\"."
+    }
+  ],
+  "verdict": "keep"
+}

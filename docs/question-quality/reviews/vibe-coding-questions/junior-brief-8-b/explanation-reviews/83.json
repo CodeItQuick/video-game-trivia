@@ -1,0 +1,26 @@
+{
+  "explanationKey": "7DmKYma3lHwI",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Give the AI work whose mistakes you can see with your own knowledge. An explanation or an approval by the tool does not replace that knowledge.",
+    "situation": "A support agent speaks English and German. An AI can draft replies to German and to Japanese customers today. The Japanese colleague returns next week, and the AI offers a back-translation of each Japanese reply.",
+    "action": "Use the AI for the German replies now, and keep the Japanese replies until the colleague can read them.",
+    "difference": "The task is to divide daily messages between now and later, not to choose a first page to build. The deciding fact is which language the agent can read.",
+    "stopsWhere": "It is too strict when a mistake costs nothing or a reliable automatic check exists, because the person then does not have to see each mistake.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'Rosa sets the opening hours, so she sees a wrong hour at once' supports the card that she reads herself.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The hours, the wages of last month, the explanation of each line and the approval by the tool are the displayed options.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that Rosa is the source of the hours, so her own look finds a mistake.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It admits that last month looks like a good test, and then says that those wages 'follow the old overtime rules'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation is reasoning from the case and cites no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no research claim whose limit a player needs.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It ends with a rule for the next choice: 'start with a page whose mistakes you can see yourself'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": false, "reason": "'Nobody replaces the accountant this month' is a new fact of the scenario, and it is a reason against the wages page. The setup says only that the accountant 'is away all month'.", "suggestedFix": "Replace 'nobody replaces the accountant this month' with 'the accountant is away all month'. If the fact is necessary, add it to the setup." },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives reasons for advice and none for a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence has the decisive fact, Rosa sets the hours, and its consequence, she sees a mistake. The second shows the opposite case of the wages.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The test 'whose mistakes you can see yourself' decides which language a support agent gives to the AI.", "suggestedFix": "" }
+  ]
+}

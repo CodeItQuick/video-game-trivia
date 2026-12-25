@@ -1,0 +1,46 @@
+{
+  "questionKey": "TPyDwSIG0pyh",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The club has a stable member list and wants one app that also has event sign-up. Given a benchmark result about extension and new builds, which request is the easier job for the AI?",
+  "inferredObjective": "The player can apply a stated benchmark result to a choice between an extension of working code and a rebuild, against the offer of the AI.",
+  "givenInformation": [
+    "The member list exists and is stable",
+    "The club wants one app with the list and event sign-up",
+    "The AI offers to build a new app with both parts",
+    "In a benchmark, AI models found it easier to extend a stable codebase than to build the same app from zero"
+  ],
+  "explanationOnly": [
+    "The name of the benchmark and the size of the difference"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The member list is the stable codebase, and a request to add the sign-up to it is an extension. Each other request starts a new app.",
+  "confidence": 0.98,
+  "inferredConcept": "Extend working, stable code with an AI in preference to a rebuild, because the existing code removes part of the work.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "it is stable",
+    "AI models found it easier to extend a stable codebase than to build the same app from zero"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The member list is a stable codebase", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Extension is easier for AI models than a build from zero", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The AI can get and change the code of the member list", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The list already works. The AI adds one part, and the result is one app with both parts.", "assumptions": ["The code of the member list is available to the AI"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only request that extends the stable code, which the benchmark shows as the easier way.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The AI gets a clean design, and the club keeps its data because the names move across.", "assumptions": ["The data is the hard part and the code is not"], "contradictsScenario": true, "standing": "wrong", "reason": "A copy of the names keeps the data only. The AI still builds the app from zero.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The AI works on one part at a time and uses the list later, so existing work is not lost.", "assumptions": ["A move of the list into new code is less work than an addition to the list"], "contradictsScenario": false, "standing": "wrong", "reason": "The base is new code, and the move of the list is an additional job. The stable code is not the base that the AI extends.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Small steps are good practice with an AI, and each step is easy to check.", "assumptions": ["Small steps remove the cost of a build from zero"], "contradictsScenario": true, "standing": "wrong", "reason": "The size of the steps does not change the fact that the AI builds the working list again.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "easier", "decidedBy": "The benchmark result about extension of a stable codebase and a build from zero", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

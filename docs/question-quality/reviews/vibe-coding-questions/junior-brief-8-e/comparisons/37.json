@@ -1,0 +1,7 @@
+{
+  "questionKey": "7ruQwYh5jNko",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to choose the untested case with the most costly fault. The reviewer only adds the mechanism, a duplicate key that overwrites data, which is also the written required knowledge. The question asks for one last test under a cost, so the text tests this and the application type fits.",
+  "flags": []
+}

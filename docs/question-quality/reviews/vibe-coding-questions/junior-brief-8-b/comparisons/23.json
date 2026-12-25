@@ -1,0 +1,7 @@
+{
+  "questionKey": "PvOJrczbNBjV",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The missing fact of the author and the input values of the reviewer are the same thing: what the AI needs to follow a wrong calculation. The question asks what the player adds to the message, so the answer is an action and practical application fits. Knowledge that a total depends on its input is enough, and the written objective asks for it.",
+  "flags": []
+}

@@ -1,0 +1,105 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 4,
+      "questionKey": "3ZrYGa4IM/y4",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the test that a second customer in shared storage makes necessary. The reviewer names the crossing of data, which is the concrete form of the condition that the demo did not contain. The answers are four tests to do, so practical-application fits. A player needs to see that the other three tests were already possible with one school, and that is reasoning on substance.",
+      "flags": []
+    },
+    {
+      "position": 10,
+      "questionKey": "zZgvSHa/3sg/",
+      "sameConcept": true,
+      "reason": "Both objectives trace two different results of one request to a choice that the request did not state. The reviewer names the rounding rule, which is the narrower statement of the same idea. The question goes from a one-cent symptom back to its cause, so diagnosis fits. The player gets there with 10% of $1.16 and of $3.48, which is the listed knowledge.",
+      "flags": []
+    },
+    {
+      "position": 22,
+      "questionKey": "SPEXxbS7YrqV",
+      "sameConcept": true,
+      "reason": "The author asks what one test with a failing file shows and leaves open. The reviewer asks for the correct and limited conclusion from the same reproduction. The answers are conclusions of different reach, on the computers, the scanner, all scans and the file size, so evidence-interpretation fits. The player compares the accepted photo with the rejected scan and needs no special term.",
+      "flags": []
+    },
+    {
+      "position": 23,
+      "questionKey": "PvOJrczbNBjV",
+      "sameConcept": true,
+      "reason": "The missing fact in the written objective is the input of the calculation, and the reviewer names the same input values for the same purpose. The player chooses what to add to a message under stated limits, so practical-application fits. The suspected code is a credible alternative, and the player rejects it because the AI can already read the code and lacks the values.",
+      "flags": []
+    },
+    {
+      "position": 31,
+      "questionKey": "spUc6iMa+GIU",
+      "sameConcept": true,
+      "reason": "Both objectives separate a build that gains from checked steps from a build that is too small for them. The reviewer counts parts that can fail separately, and the author speaks of one look that checks the tool, which are two sides of one limit. The question asks where the idea of a split starts to apply, so conceptual-understanding fits. The player needs to see that an average adds steps before the pairs.",
+      "flags": []
+    },
+    {
+      "position": 47,
+      "questionKey": "MEJqVnYCYmMP",
+      "sameConcept": true,
+      "reason": "Both objectives concern parts that pass alone and fail together. The reviewer adds the reason, input in another format, which is a narrower statement of what the two passed checks do not cover. The question asks what the checks and the chart \"show together\", so evidence-interpretation fits, although a diagnosis is near. The player sees the alphabetical order and the typed numbers, and both are in the listed knowledge or the setup.",
+      "flags": []
+    },
+    {
+      "position": 52,
+      "questionKey": "42gruT5ND2bX",
+      "sameConcept": true,
+      "reason": "Both objectives ask how much a clean build says about an app that nobody ran. The reviewer adds the two rates, which are the data that the setup gives for this judgment. The answers state how far the build result goes and why, so evidence-interpretation fits. The setup supplies the shares, so no memory of the study is necessary, and the player must still combine them to see that many failed apps also built.",
+      "flags": []
+    },
+    {
+      "position": 58,
+      "questionKey": "FvKBGL9igLAf",
+      "sameConcept": true,
+      "reason": "Both statements ask the player to judge unchecked reports from a tester that is sometimes wrong, and to see that the checked ones do not settle them. The written objective adds the release plan, which is only the setting. The answers are conclusions from one real report in four, so evidence-interpretation fits. The player needs no term and no study result.",
+      "flags": []
+    },
+    {
+      "position": 71,
+      "questionKey": "iYmb5yvmS9Vi",
+      "sameConcept": true,
+      "reason": "Both statements base the expectation for a whole app on the whole-app score and set the puzzle score aside. The words \"If your app goes as in RAL-Bench\" help the player to pick the score, but the player must still turn at most 45 percent passed into the part that fails. The answers are sizes on one scale, so research-calibration fits. The setup gives the measured result, so no knowledge of the study is necessary.",
+      "flags": []
+    },
+    {
+      "position": 79,
+      "questionKey": "D1q9zgevodO6",
+      "sameConcept": true,
+      "reason": "Both statements apply the known share of debugging prompts to a planned session and connect it to a note that omits the faults. The estimate is what the player produces. The second half of the written objective, what the note lacks, is not tested, because the text says \"It lists no open faults\" and \"the part that your note omits\". That narrows the objective and does not change its concept. The answers are amounts on one scale, so research-calibration fits, and the setup supplies the 61 percent.",
+      "flags": []
+    },
+    {
+      "position": 83,
+      "questionKey": "ScwqhrNOV1x9",
+      "sameConcept": true,
+      "reason": "Both statements choose a first AI-built project by one test: the owner can judge the result with her own knowledge. The player selects an action under stated limits, the absent accountant and the new overtime rules, so practical-application fits. The wrong answers offer real alternatives, a test with old wages, an explanation and an approval by the tool, and the player must reason to reject each one.",
+      "flags": []
+    },
+    {
+      "position": 90,
+      "questionKey": "99aWZUdYKhye",
+      "sameConcept": true,
+      "reason": "Both statements ask for the number of errors that remain after an improvement, at the volume of the plan. The blind statement is wider, because it does not name the explained steps, but the task is the same. The player turns 85 percent right into an amount of wrong queries, so research-calibration fits. The setup shows the result of the study, and the key of 30 is not a number in the text.",
+      "flags": []
+    },
+    {
+      "position": 95,
+      "questionKey": "jbNy2qFoPXMf",
+      "sameConcept": true,
+      "reason": "Both statements put a decision in the place that every chat reads, and contrast it with one chat or a message between people. The answers are four actions, so practical-application fits. The setup says what a chat can see but not what to do, so the player must still work out that a message to the builders does not reach their chats in one step. That is sound reasoning from stated facts.",
+      "flags": []
+    },
+    {
+      "position": 98,
+      "questionKey": "XbwsagXeMYOv",
+      "sameConcept": true,
+      "reason": "Both statements estimate the faults behind a clean checker report, from the rate in a larger set of pages. The player scales 541 faults in 300 pages to 20 pages, and the result is an amount to plan for, so research-calibration fits. The setup gives both numbers, so the player does not have to know the study. The answers \"None\", \"About 2\" and \"About 540\" each match a real error: trust in the checker, the rate for one page, and the total with no scaling.",
+      "flags": []
+    }
+  ]
+}

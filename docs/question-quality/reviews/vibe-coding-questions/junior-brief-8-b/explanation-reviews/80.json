@@ -1,0 +1,26 @@
+{
+  "explanationKey": "RT7DHVNHHgP3",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Access to a system does not give the ability to change it. If only the builder knows how it works, the owners are stuck without the builder, so try a small change alone before others depend on it.",
+    "situation": "A freelancer set up the automatic invoices of a small firm, and her contract ends in two weeks. The firm has all passwords. No employee ever changed an invoice rule.",
+    "action": "Before the contract ends, let an employee change one invoice rule without her help, and use the open questions to learn the setup.",
+    "difference": "The task is to prepare for the departure of a person, not to explain a failure that already occurred. The deciding fact is that nobody practiced a change while help is still available.",
+    "stopsWhere": "It gives poor advice for a throwaway prototype that nobody will change, because the time to learn its code then has no return.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'The tool knew where to make a change, and the team never learned it' supports the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The nine places, the closed tool and the daily ticket sales are displayed. The experiment is presented as outside support.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says what the missing knowledge does here: the students 'do not know what each of the nine places does', so they can only guess.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It rejects the missing test directly: the shop sells tickets each day, 'so neither a fault nor a missing test explains the guess'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study sentences have the year, the group and both rates as in the evidence. The last sentence is an instruction to the player and does not claim a tested effect.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives '2026', '78 learners' and 'a short maintenance task', the limits that matter for this use.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It asks for one action: 'try one small change without the AI' before other people depend on the app.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the tool wrote the shop and that the students guess. That the team never learned the code is the diagnosis itself, which these facts support.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives the 77 and the 39 percent without a story about why the groups differ.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first two sentences set access to the files against knowledge of the code, and say that this knowledge stayed with the tool. The study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The contrast between access and knowledge, with the advice to try one change alone, decides what to do before a freelancer leaves.", "suggestedFix": "" }
+  ]
+}

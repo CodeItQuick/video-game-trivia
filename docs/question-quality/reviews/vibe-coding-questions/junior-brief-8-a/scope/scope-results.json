@@ -1,0 +1,1177 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [
+    3,
+    6,
+    7,
+    9,
+    10,
+    12,
+    17,
+    20,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    30,
+    31,
+    32,
+    33,
+    35,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    51,
+    53,
+    54,
+    61,
+    62,
+    64,
+    65,
+    66,
+    67,
+    69,
+    70,
+    73,
+    74,
+    75,
+    76,
+    77,
+    81,
+    82,
+    83,
+    84,
+    87,
+    88,
+    89,
+    91,
+    94,
+    95,
+    100
+  ],
+  "results": [
+    {
+      "position": 1,
+      "questionKey": "5Y9zSvoFYQjq",
+      "claimIds": [
+        "vibe_coding-87"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"A 2024 controlled study with a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 2,
+      "questionKey": "uBSkqh5d+Akd",
+      "claimIds": [
+        "vibe_coding-75"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"choosing between the outputs of candidate SQL programs on chosen inputs\" and \"a 2025 study of 18 users in which tests generated from prompt constraints and shown visually improved detection of issues\". The words imply assigned tasks and a comparison, but they do not name a randomized design."
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "certainty",
+          "inQuestion": "\"How does the farmer find out if the page calculates the feed correctly?\" sounds as if one comparison settles the matter.",
+          "inEvidence": "75 percent accuracy in one study and \"improved detection\" in the other, with a moderate grade.",
+          "standing": "wider",
+          "explanation": "The evidence shows a useful check that still misses some errors. The words \"find out if\" give no sign that a page can agree with last month's table and be wrong for another weight.",
+          "suggestedFix": "Change the question to \"Which check tells the farmer the most about whether the page calculates the feed correctly?\""
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "likelihood",
+          "inQuestion": "The comparison shows if the page is correct, with no reservation.",
+          "inEvidence": "Judgments on concrete inputs were right in 75 percent of the cases.",
+          "severity": "minor",
+          "explanation": "\"Find out if\" presents a good check as a complete one. The player still learns the same action, a comparison with known answers, and that action has the support of the claim.",
+          "suggestedFix": "Ask which check tells the farmer the most, and not how she finds out."
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "questionKey": "3ZrYGa4IM/y4",
+      "claimIds": [
+        "vibe_coding-52"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2026 experience report from one full-stack team on two systems, and the 2025 product team interviews\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 5,
+      "questionKey": "q9t6Mk8Qb5Kh",
+      "claimIds": [
+        "vibe_coding-74"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"One 2026 molecular dynamics evaluation of eight state-of-the-art models, a 2025 benchmark of open-source LLMs writing scientific analysis code\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "population",
+          "inQuestion": "A shop report on product ratings that an AI tool built.",
+          "inEvidence": "LAMMPS input scripts, scientific analysis code and charts. The boundary ends with \"Domain-specific scientific code\".",
+          "standing": "wider",
+          "explanation": "An average of shop ratings is ordinary business code. The boundary limits the finding to scientific code, so the question takes the lesson to a larger group of programs.",
+          "suggestedFix": "Make the report a scientific analysis, for example an average of sensor readings in which one reading is missing."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "The lesson about code that runs applies to a report of a shop.",
+          "inEvidence": "\"Domain-specific scientific code\".",
+          "severity": "minor",
+          "explanation": "The question leaves the scientific domain. The answer rests on numbers that the player can verify, and the action, a hand check of one item, is the same as for the studied code.",
+          "suggestedFix": "Move the scenario to a small scientific analysis with one missing measurement."
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "DKzVXP4ZM7x8",
+      "claimIds": [
+        "vibe_coding-79"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"in 48- to 50-hour runs\" with \"Bolt and other LLM generation platforms on BaxBench backend scenarios\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "population",
+          "inQuestion": "An AI-built app that shows train departures on a station screen.",
+          "inEvidence": "\"Generated service applications\" on \"BaxBench backend scenarios\".",
+          "standing": "wider",
+          "explanation": "The setup describes a display app, and it does not mention a service that answers requests. The studies measured backend services only.",
+          "suggestedFix": "Make the slow part a service, for example \"An AI tool built the service that sends train departures to the station screens\"."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "The pattern applies to a screen app in a station.",
+          "inEvidence": "Backend scenarios from one research group.",
+          "severity": "minor",
+          "explanation": "The question extends a backend result to a display app. The player still learns to suspect memory growth when a long run is slow and a restart helps, which is what the exact finding teaches.",
+          "suggestedFix": "Say that the app is a service that runs all week and answers the station screens."
+        }
+      ]
+    },
+    {
+      "position": 11,
+      "questionKey": "z3GLi31jLsqU",
+      "claimIds": [
+        "vibe_coding-38"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"A 2024 controlled study of 67 non-programmers, and a 2024 user study of 10 low-code customers\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "A sentence with a day and an hour makes the list follow the rule.",
+          "inEvidence": "The studies found that the barrier exists. No measure of a repair is reported.",
+          "standing": "wider",
+          "explanation": "The claim says that people have difficulty to say what they want \"in terms the model can act on\". It does not say that a concrete example removes the difficulty. That fact is missing from the claim.",
+          "suggestedFix": "Ask \"Which sentence tells the AI tool when his shop calls a rental late?\", so that the answer is about the statement of the rule and not about the result."
+        },
+        {
+          "aspect": "certainty",
+          "inQuestion": "\"so that the list follows his rule\" promises the result of the added sentence.",
+          "inEvidence": "Moderate grade, and no result about a request that was made clearer.",
+          "standing": "wider",
+          "explanation": "The words \"so that\" state success as certain. The evidence supports only that the terms of a request matter.",
+          "suggestedFix": "Replace \"does he add so that the list follows his rule\" with \"states his rule most clearly\"."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "cause",
+          "inQuestion": "The added sentence makes the list follow the rule of the owner.",
+          "inEvidence": "A barrier in communication, with no test of a remedy.",
+          "severity": "minor",
+          "explanation": "The question predicts the effect of a change that the claim does not report. The player learns to state the exact day and hour, and the exact finding, that the model needs terms it can act on, leads to the same action.",
+          "suggestedFix": "Ask which sentence states the rule most clearly."
+        }
+      ]
+    },
+    {
+      "position": 13,
+      "questionKey": "kXFvn8LN3hAt",
+      "claimIds": [
+        "vibe_coding-69"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"Function-level benchmarks: nine code models in 2024, three reasoning models on HumanEval-XL in 2026\" and \"A 2024 study found non-native English speaking students could solve problems by prompting in their own language\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "conditions",
+          "inQuestion": "The request leaves out a group, the cousins who share a home, and an exact translation keeps the gap.",
+          "inEvidence": "The same benchmark tasks in different languages. Nothing says that a task had a missing rule.",
+          "standing": "different",
+          "explanation": "The studies changed the language of the request. The setup has a request with missing content, and the language is not the reason for the wrong price. The claim did not study this situation.",
+          "suggestedFix": "Give the player a complete Portuguese request, and ask how much an English translation is likely to help with a current commercial model."
+        },
+        {
+          "aspect": "outcome",
+          "inQuestion": "The AI still reads a rule for brothers and sisters only.",
+          "inEvidence": "pass@1 on function-level tasks, and the difficulty of students to name programming terms.",
+          "standing": "different",
+          "explanation": "The correct answer is about a requirement that stays absent after a translation. The claim measures accuracy by language. The necessary fact, that a translation does not add a missing rule, comes from the meaning of \"exact translation\" and not from the claim.",
+          "suggestedFix": "Make the small gain in accuracy the correct answer, or connect the question to a claim about requests that leave out key details."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 14,
+      "questionKey": "W6zqLMFB7fEB",
+      "claimIds": [
+        "vibe_coding-68"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"A 2023 experiment with ChatGPT\", \"a 2024 quasi-experiment with 50 learners\" and \"a 2025 study of 36 non-major students in which technical expertise ... predicted success\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "A first request for part one, with visible amounts, lets the cook check the input of the other parts.",
+          "inEvidence": "The studies measured who could develop software, and what predicted that success.",
+          "standing": "wider",
+          "explanation": "The claim supports work in parts. It says nothing about which part comes first, or about a check of the output between parts. The setup also gives the three parts to the player, so the measured ability is already done.",
+          "suggestedFix": "Give the whole app as one wish with no parts, and ask which first request takes one part that the AI tool can build alone."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 15,
+      "questionKey": "akuTPvX+s0nk",
+      "claimIds": [
+        "vibe_coding-44"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"FullStack-Bench with frontend, backend and database tests, 2026, and six app builder platforms in 2026\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "population",
+          "inQuestion": "A site for boat bookings. The setup does not say who or what built it.",
+          "inEvidence": "Websites that agents generated, and six app builder platforms.",
+          "standing": "wider",
+          "explanation": "The finding is about \"Agents asked to build a website\". No word in the setup, the question or the answer mentions an agent or an AI tool, so the player learns the statement for each booking site.",
+          "suggestedFix": "Start the setup with \"An AI tool built a booking site for a boat rental.\""
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "The pattern applies to a booking site of unknown origin.",
+          "inEvidence": "Sites from agents and app builder platforms.",
+          "severity": "minor",
+          "explanation": "The setup omits that an AI tool built the site, so the pattern sounds general. The clues in the setup carry the answer, and the player would do the same check of the stored data on a generated site.",
+          "suggestedFix": "Say in the setup that an AI tool built the site."
+        }
+      ]
+    },
+    {
+      "position": 16,
+      "questionKey": "JJEuWqrKbSFs",
+      "claimIds": [
+        "vibe_coding-12"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"none scored above 60 percent on engineering quality\", \"Six platforms, three domains and 18 evaluation cells\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 18,
+      "questionKey": "Zv8/x63sBZE3",
+      "claimIds": [
+        "vibe_coding-37"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"ProjDevBench with six agents in 2026\". The boundary does not describe the method of the backend constraint study."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 19,
+      "questionKey": "aHnRD4gH9tE8",
+      "claimIds": [
+        "vibe_coding-36"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Two 2026 end-to-end web application benchmarks with frontier models\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "conditions",
+          "inQuestion": "One person tests a sum, and must notice that the paper total of this year is a copy from the page.",
+          "inEvidence": "Several evaluators judge the same apps step by step, and their verdicts are compared.",
+          "standing": "different",
+          "explanation": "The study compares one checker with another checker. The scenario has one checker and two reference totals, one independent and one copied. The claim did not study the source of a reference value.",
+          "suggestedFix": "Link the question to a claim about independent expected results, or write a scenario in which two checkers give different verdicts on the same page."
+        },
+        {
+          "aspect": "outcome",
+          "inQuestion": "Whether the total of the page is correct, measured against a total made by hand.",
+          "inEvidence": "Agreement between evaluators, from 31.8 to 93.6 percent, and 99 percent agreement with human experts for one evaluator.",
+          "standing": "different",
+          "explanation": "Agreement between judges is not the correctness of a calculation. The claim does not give the fact that the answer needs: a reference that comes from the page itself cannot show an error of the page.",
+          "suggestedFix": "Name a claim that supports the use of an expected result from a source other than the app."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 21,
+      "questionKey": "RxHFSQ39Ejnt",
+      "claimIds": [
+        "vibe_coding-73"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2026 analysis of 300 LLM-generated UIs\", and an evaluation \"in which expert review found semantic structure barriers\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "population",
+          "inQuestion": "\"Your lamp shop\", with no word about who or what built the page.",
+          "inEvidence": "300 user interfaces that commercial language models generated.",
+          "standing": "wider",
+          "explanation": "The claim is about \"a generated interface\". The setup does not say that an AI tool made the shop, so the statement covers pages from any source.",
+          "suggestedFix": "Start the setup with \"An AI tool built your lamp shop page. It shows twelve lamps as pictures, with no other text.\""
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "A shop page of unknown origin.",
+          "inEvidence": "Interfaces from three commercial models, plus ChatGPT and Claude output.",
+          "severity": "minor",
+          "explanation": "The setup drops the word \"generated\". A player still learns the same action, to read the labels and not only trust the check.",
+          "suggestedFix": "Say in the setup that an AI tool built the page."
+        }
+      ]
+    },
+    {
+      "position": 29,
+      "questionKey": "4CG0zjwH/WJ3",
+      "claimIds": [
+        "vibe_coding-99"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"WorkstreamBench, 18 agents on end-to-end finance spreadsheet tasks\", and models scored on \"small problem statements and the Wall task\" and on \"spreadsheet modeling assessments\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "Whether a person can find the step that lost the $60.",
+          "inEvidence": "Quality against professional modeling standards, and correctness of the result.",
+          "standing": "different",
+          "explanation": "The claim measures how good the spreadsheet is. It does not measure how a person locates an error, and it says nothing about visible intermediate results.",
+          "suggestedFix": "Ask what the evidence covers, for example which part of the request to make smaller, or name a claim about visible intermediate results."
+        },
+        {
+          "aspect": "direction",
+          "inQuestion": "Hidden results of the first steps prevent the search for the error.",
+          "inEvidence": "A longer chain of calculations goes with a worse result.",
+          "standing": "different",
+          "explanation": "The two relations have different starts and different ends. The evidence is nearer to the wrong answer \"The spreadsheet has too many steps for one AI request\", although that answer does not reply to what hides the faulty step.",
+          "suggestedFix": "Name a claim that links visible steps to finding an error, and replace the wrong answer about too many steps."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 34,
+      "questionKey": "bXeTMl2vYB3W",
+      "claimIds": [
+        "vibe_coding-65"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"One 2026 study of 300 artifacts from three coding agents\", in which the researchers measured how many artifacts ran in a clean environment"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "population",
+          "inQuestion": "An app that \"you and a partner built\", with no mention of a coding agent.",
+          "inEvidence": "Complete apps generated by a coding agent, 300 artifacts from three agents.",
+          "standing": "wider",
+          "explanation": "The setup reads as an app that two people wrote. The study covers only generated artifacts, so the statement reaches a larger group of apps.",
+          "suggestedFix": "Write \"You and a partner used an AI coding tool to build an app for a contest\"."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "An app with builders who are people, as the setup tells it.",
+          "inEvidence": "Artifacts from three coding agents.",
+          "severity": "minor",
+          "explanation": "The finding moves from generated apps to any app. The player learns the same useful action, a start on a clean machine, so the belief and the action do not change.",
+          "suggestedFix": "Say in the setup that an AI coding tool generated the app."
+        }
+      ]
+    },
+    {
+      "position": 36,
+      "questionKey": "WY51G2Wmkzqd",
+      "claimIds": [
+        "vibe_coding-100"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"VISTA, 14 coding systems\" with scores is a benchmark, and \"audited deliveries\" and \"FlowCheck, 23 failures across 4 apps\" are observations of what happened"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "population",
+          "inQuestion": "One automated test that an AI tool built together with a calendar.",
+          "inEvidence": "Generated web and mobile apps, and generated scripts.",
+          "standing": "different",
+          "explanation": "The question asks what \"this test\" does. The claim is about apps that look right and fail in behavior, and no part of it studies generated tests.",
+          "suggestedFix": "Name a claim about generated tests, or ask about the calendar: what can be broken although the page looks right."
+        },
+        {
+          "aspect": "outcome",
+          "inQuestion": "The method of a test: it compares the page with a stored picture.",
+          "inEvidence": "Scores of apps on behavior and on visual match.",
+          "standing": "different",
+          "explanation": "The claim measures how well apps behave and look. It does not say how a test works, or that a test can use a stored picture. The answer needs that fact, and the claim does not give it.",
+          "suggestedFix": "Ask what the passed test leaves unknown, with the answer that the delete button can do nothing although the page looks right."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 37,
+      "questionKey": "ynoU5KB8uHVX",
+      "claimIds": [
+        "vibe_coding-06"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"grey literature review of 101 practitioner sources\", \"think-aloud study with students\", \"hackathon observing limited engagement\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "population",
+          "inQuestion": "The owner of a sign-up form for a bakery. The setup does not mention AI.",
+          "inEvidence": "Vibe coders: practitioners in grey literature, students on Replit and participants of a hackathon.",
+          "standing": "wider",
+          "explanation": "Nothing in the setup says that the form was generated or that the reader is a vibe coder, so the statement applies to any form and any tester.",
+          "suggestedFix": "Say that an AI tool built the sign-up form."
+        },
+        {
+          "aspect": "conditions",
+          "inQuestion": "Ten tests are done, and one more test must be selected by the cost of a failure.",
+          "inEvidence": "Builders run the app, often skip quality assurance, or give the checks back to the AI.",
+          "standing": "different",
+          "explanation": "The person in the scenario tests with care and weighs costs. The studies describe people who often do not test. The choice of a next test was not studied.",
+          "suggestedFix": "Use a scenario in which the builder only ran the app once, and ask what stays unchecked."
+        },
+        {
+          "aspect": "outcome",
+          "inQuestion": "Which sign-up case can reveal the most expensive failure.",
+          "inEvidence": "How builders verify, and how rarely they analyze or edit the code.",
+          "standing": "different",
+          "explanation": "The claim reports verification habits. It gives no result about repeated addresses, lost orders or the value of a test case.",
+          "suggestedFix": "Name a claim about risk-based selection of tests or about failures with duplicate records."
+        },
+        {
+          "aspect": "direction",
+          "inQuestion": "A higher cost of failure must lead the choice of the test.",
+          "inEvidence": "A description of what builders do, with no comparison of better and worse checks.",
+          "standing": "different",
+          "explanation": "The claim says what people do and not what they get from a better selection. It supports no order between the four sign-ups.",
+          "suggestedFix": "Name a claim that links the cost or the risk of a failure to the choice of a test."
+        },
+        {
+          "aspect": "certainty",
+          "inQuestion": "One sign-up is the right last test, because it can put the paid orders in danger.",
+          "inEvidence": "Moderate grade, with no data on the effect of a repeated address.",
+          "standing": "wider",
+          "explanation": "The answer needs the fact that a second sign-up with the same address can replace or damage the existing account. Neither the setup nor the claim gives that fact.",
+          "suggestedFix": "Add to the setup that the form saves each account under its email address, and name a claim that supports the choice."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 38,
+      "questionKey": "E+VytPheEjGg",
+      "claimIds": [
+        "vibe_coding-97"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Spec2Game, 14 LLMs and 3,330 generated projects\", \"GameXpert-Bench, 97 games across 11 genres\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 39,
+      "questionKey": "rynofHGVdi2O",
+      "claimIds": [
+        "vibe_coding-88"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"beginners kept extending a failing prompt\" and \"whose prompting did not improve during the study\" describe measured behavior. No words show assigned conditions."
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "population",
+          "inQuestion": "Two beginners who ask an AI tool for a seat plan.",
+          "inEvidence": "Beginning coders and CS1 students who prompt a model for a program: \"When a generated program is wrong\".",
+          "standing": "wider",
+          "explanation": "The people match, because both are beginners. The artifact does not: the setup asks for \"a seat plan\", and the claim is about \"a generated program\". The setup never says that code makes the plan.",
+          "suggestedFix": "Write \"asks an AI tool for a small program that draws a seat plan\"."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "One beginner case with one tool and a seat plan.",
+          "inEvidence": "Beginners with two models, on programs.",
+          "severity": "minor",
+          "explanation": "The question moves the finding from a program to a seat plan. A player still learns the same action, which is to try a fresh request when an extended one keeps failing.",
+          "suggestedFix": "Say that the beginner asks for a small program that draws the seat plan."
+        }
+      ]
+    },
+    {
+      "position": 49,
+      "questionKey": "ya53xv8u6sPC",
+      "claimIds": [
+        "vibe_coding-29"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"20 experiments with 737 participants\", with human-led against AI-led instruction."
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "conditions",
+          "inQuestion": "The tool redraws a printed map \"from your one-line description\", so it works without the print. You have the print.",
+          "inEvidence": "Human-led and AI-led instruction \"in vibe coding\". The claim does not say what the AI knew of the target.",
+          "standing": "wider",
+          "explanation": "The two trials copy the comparison of the claim. The setup adds that only the person has the print, and the answer depends on this. The missing fact is whether the AI that gave instructions in the experiments could see the target.",
+          "suggestedFix": "Ask who must write the instructions in a third trial, so that the answer does not depend on what the tool could see."
+        },
+        {
+          "aspect": "direction",
+          "inQuestion": "Trial 1 failed because the tool \"chose changes without knowing the colors of the print\".",
+          "inEvidence": "\"AI-provided instructions often collapsed performance\", with no reason given.",
+          "standing": "wider",
+          "explanation": "The order of the two trials agrees with the claim. The question then asks \"Why\", and its answer is a mechanism that the claim does not contain.",
+          "suggestedFix": "Ask \"Who must write the instructions in the next trial?\" with the answer \"You, and the tool carries them out\"."
+        },
+        {
+          "aspect": "certainty",
+          "inQuestion": "The reason for the bad trial is stated as a fact.",
+          "inEvidence": "Grade moderate, and the claim says \"often\" and gives no reason.",
+          "standing": "wider",
+          "explanation": "\"Why did trial 1 move away\" has one flat answer, but the claim supports only that this result is common with AI-led instruction.",
+          "suggestedFix": "If the reason stays, ask for \"the most likely reason\" and cite a claim that gives it."
+        }
+      ],
+      "overstated": [
+        {
+          "kind": "cause",
+          "inQuestion": "Missing knowledge of the print's colors caused the bad trial.",
+          "inEvidence": "The experiments support that AI-led instruction lowers performance. They do not say why.",
+          "severity": "material",
+          "explanation": "The correct answer is the mechanism itself. A player learns that missing knowledge of the target is the reason, and could conclude that an AI that sees the print leads well. The claim does not support that.",
+          "suggestedFix": "Ask who must write the instructions next, and not why trial 1 failed."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "position": 50,
+      "questionKey": "hE3oljbIngcP",
+      "claimIds": [
+        "vibe_coding-94"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"A four-week student hackathon\" and \"ten design teams of 40 students\" are observed teams, and \"team experiments of 47 students\" is experimental."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 52,
+      "questionKey": "42gruT5ND2bX",
+      "claimIds": [
+        "vibe_coding-98"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"AppForge\", \"SWE-Bench Mobile\" and \"OpenHarmony Bench in 2026 with eight LLMs\" score models on fixed tasks."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 55,
+      "questionKey": "j8IDltM6tGmF",
+      "claimIds": [
+        "vibe_coding-16"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"The same 2026 ViBench study\" and \"easier for a model\" point to models scored on tasks. The boundary gives no more detail."
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "The goal is \"few places to search\" when something fails.",
+          "inEvidence": "How easy the work is for the model.",
+          "standing": "different",
+          "explanation": "The setup judges the choice by the search effort of a person after a failure. The claim says only what is \"easier for a model\". The missing fact is that an extension leaves fewer places to search than a new build.",
+          "suggestedFix": "Replace the last sentence of the setup with \"You want the way that is easier for the AI to get right.\""
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 56,
+      "questionKey": "3AeozSaXVfSJ",
+      "claimIds": [
+        "vibe_coding-53"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"527 accounts from a 2025 survey of researchers who write code, with a 2025 grey literature review\"."
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "population",
+          "inQuestion": "Nine colleagues who try a flower shop page on laptops and a phone.",
+          "inEvidence": "\"527 accounts from a 2025 survey of researchers who write code\" with AI.",
+          "standing": "different",
+          "explanation": "The colleagues are test users of a page. The survey is about people who write code with AI. The setup does not say that an AI wrote the page.",
+          "suggestedFix": "Make the reader a person who built the page with an AI tool and checked it only by opening it."
+        },
+        {
+          "aspect": "conditions",
+          "inQuestion": "Eight equal laptops give a good result, and one phone gives a bad one.",
+          "inEvidence": "People check AI output by running it, and seldom with automated tests or a review by another person.",
+          "standing": "different",
+          "explanation": "The claim says nothing about different devices or about reports that disagree. In the setup, nine other people check the page, which the claim calls rare.",
+          "suggestedFix": "Cite a claim about faults that appear only on some devices, or change the setup to a builder who only ran the page."
+        },
+        {
+          "aspect": "outcome",
+          "inQuestion": "Whether the page has a fault on a phone that laptops do not show.",
+          "inEvidence": "Which checks people use, and what their confidence tracks.",
+          "standing": "different",
+          "explanation": "The claim measures habits and confidence. It does not measure which faults a run on one kind of device misses, and the correct answer needs that fact.",
+          "suggestedFix": "Cite a claim that measures faults missed by a check on one device."
+        },
+        {
+          "aspect": "direction",
+          "inQuestion": "Equal checks on one kind of device leave a fault on another kind hidden.",
+          "inEvidence": "Confidence in the check follows confidence in the tool and in oneself, \"not the strategy used\".",
+          "standing": "different",
+          "explanation": "The claim links confidence to trust. It has no link between the device of a check and the faults that it finds.",
+          "suggestedFix": "Ask what the confidence of the builder rests on, or cite another claim."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 57,
+      "questionKey": "/yBmiyjEL4UB",
+      "claimIds": [
+        "vibe_coding-46"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"11,579 Cursor and GitHub Copilot sessions from 899 developers\", with \"a 2025 grey literature review\"."
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "A check of the file by a person finds what the word of the AI misses.",
+          "inEvidence": "How developers behave: they delegate the check.",
+          "standing": "wider",
+          "explanation": "The claim measures who does the check, and not which check finds a fault. The missing fact is that a delegated check misses faults that a look at the output finds. Only the story of last month supplies it.",
+          "suggestedFix": "Ask \"Which step is a check that you do yourself, and not one that you hand to the AI?\""
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 58,
+      "questionKey": "FvKBGL9igLAf",
+      "claimIds": [
+        "vibe_coding-76"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"A 2026 benchmark of 102 AI-generated web applications\" and an agent-based tester scored on 120 websites."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 59,
+      "questionKey": "UO1Phfc3Hx5D",
+      "claimIds": [
+        "vibe_coding-24"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"13,305 interactions from 355 introductory students in 2025, and a 2025 framework analysis\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "The hand edit is the correct way to repair the text, because a colleague must read each changed line.",
+          "inEvidence": "The logs show what builders do: they move to manual edits, and most edits are short. The framework names the decision of when to edit by hand as a core skill.",
+          "standing": "wider",
+          "explanation": "The claim measures how often and how builders edit, not whether a hand edit gives a better result or fewer changed lines than a new request. The answer needs the fact that a new request or a rewritten file can change more lines, and the claim does not give that fact.",
+          "suggestedFix": "Ask what the study found that most students do at this point: \"Which repair is most like the manual edits that students made in a 2025 study?\""
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 60,
+      "questionKey": "+Y7QZxw9RsBl",
+      "claimIds": [
+        "vibe_coding-61"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"2,636 sessions from 917 introductory students in a 2026 prompt-centered course with injected bugs\". The boundary does not say that students were assigned to conditions."
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "Where the fault comes from: the request and not the code.",
+          "inEvidence": "What learners do after each type of fault (edit the code or refine the prompt), and how often the next attempt succeeds.",
+          "standing": "different",
+          "explanation": "The claim takes the type of the fault as given and measures the reaction of the learner. The question stops at the type of the fault and never reaches the reaction. A player learns how to read a sort order, which the study did not measure.",
+          "suggestedFix": "Keep the setup, and ask for the next step: \"What do you change first?\" with the correct answer \"The request, so that it names the family name\"."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 63,
+      "questionKey": "0TzKE2Zu4FOJ",
+      "claimIds": [
+        "vibe_coding-10"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2026 survey of 85 users with 39 interviews, a 2025 hackathon, and a 2026 first-person account\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 68,
+      "questionKey": "4e5LtyAeZoH3",
+      "claimIds": [
+        "vibe_coding-02"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2026 survey of 162 vibe coders, and a 2025 think-aloud study\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "limits",
+          "inQuestion": "What Omar, the beginner, finds in an order is enough to compare his app with the app that the developer checked.",
+          "inEvidence": "The capacity to \"evaluate, debug and verify\" differs with experience.",
+          "standing": "wider",
+          "explanation": "The answer makes the steps of the check equal but not the person who judges. By the claim, a beginner can miss a fault that a developer sees in the same order, so a result from Omar does not give an equal comparison. A player can learn that the same steps remove the difference in experience, and the evidence does not say that.",
+          "suggestedFix": "Change the correct answer to \"What Lena finds when she places an order in his app\"."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 71,
+      "questionKey": "iYmb5yvmS9Vi",
+      "claimIds": [
+        "vibe_coding-43"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"RAL-Bench with 16 frontier models in 2026, zero-shot, and Web-Bench in 2025 against a HumanEval Pass@1 of 99.4 percent\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 72,
+      "questionKey": "xGRvG6FjD5wb",
+      "claimIds": [
+        "vibe_coding-42"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"BaxBench, 392 backend tasks in 2025 with OpenAI o1 best at 62 percent correct, and the 2026 constraint study in eight frameworks\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "A trial with one stock function tells more about the tool than a trial with the photo blog, both in the old framework.",
+          "inEvidence": "How often generated backends fail in different frameworks.",
+          "standing": "wider",
+          "explanation": "The finding supports the part \"in the old framework\". It does not say that the subject of the app, stock or photos, changes the failure rate, and it does not say what one function predicts for a backend. The option \"The photo blog of the demo, in the old framework\" also tests the factor that the claim measured, so the evidence does not separate it from the correct answer.",
+          "suggestedFix": "Change that wrong answer to \"The photo blog of the demo, in another popular framework\", so that the framework alone decides."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 78,
+      "questionKey": "MQNIB78CAY1l",
+      "claimIds": [
+        "vibe_coding-27"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"A 2024 within-subjects study of 106 students with GPT-4\", with explanations compared to compiler messages in six tasks"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "conditions",
+          "inQuestion": "The learner reads the explanation, makes no repair and says that the error is solved. No file changes.",
+          "inEvidence": "Novices got an explanation and then worked on the repair, and their speed and debugging performance were measured.",
+          "standing": "different",
+          "explanation": "\"Your project shows no changed file\" removes the repair attempt that the studies measured. The claim does not describe novices who take an explanation for a repair and stop.",
+          "suggestedFix": "Let the learner try the repair after the explanation: replace the last three sentences of the setup with \"You feel that you understand the error, and you start the repair.\""
+        },
+        {
+          "aspect": "outcome",
+          "inQuestion": "The error comes back because the code was not changed.",
+          "inEvidence": "How clear an error feels, and how fast or how well novices repair it.",
+          "standing": "different",
+          "explanation": "The answer is a fact about unchanged code. It holds with a good, a bad or no explanation. The measured gap between the feeling of clarity and the speed of the repair is not what the player must know.",
+          "suggestedFix": "Ask \"What does the clear explanation change most, by the 2024 study?\" with the correct answer \"How clear the error feels, more than how fast you repair it\"."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 79,
+      "questionKey": "D1q9zgevodO6",
+      "claimIds": [
+        "vibe_coding-92"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"19 students thinking aloud on Replit in 2025, and 11,579 Cursor and GitHub Copilot sessions from 2025 to 2026\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 80,
+      "questionKey": "8DdAnd/MvkSQ",
+      "claimIds": [
+        "vibe_coding-50"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"A 2026 between-subjects experiment with 78 AI-native learners\" and \"a 2026 mixed-methods study finding non-technical users blocked at maintenance\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 85,
+      "questionKey": "GQuzJz06IGDX",
+      "claimIds": [
+        "vibe_coding-40"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'Real coding agent use' and 'One 2026 dataset of almost 18,000 open-source sessions'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 86,
+      "questionKey": "Z1ZnzZGyaPDX",
+      "claimIds": [
+        "vibe_coding-96"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'Design2Code, 484 real web pages with GPT-4V, GPT-4o, Gemini and Claude models' and 'Interaction2Code, 127 pages and 374 interactions'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 90,
+      "questionKey": "99aWZUdYKhye",
+      "claimIds": [
+        "vibe_coding-101"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "'SQLucid, a 2024 user study', with accuracy compared 'against 56 and 67 percent for two earlier correction methods'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 92,
+      "questionKey": "ny1FThj5DI5n",
+      "claimIds": [
+        "vibe_coding-71"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "'Four small within-subjects studies from 2023 to 2025' and 'a 2025 survey'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 93,
+      "questionKey": "cGfVoy8HL3ft",
+      "claimIds": [
+        "vibe_coding-86"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'11,579 Cursor and GitHub Copilot sessions from 899 developers' and 'a 2026 experience report of 283 sessions'"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "conditions",
+          "inQuestion": "Within one chat of 200 messages, the AI keeps a dropped page after two corrections.",
+          "inEvidence": "Developers start new sessions to refresh context, and agents lost coherence across sessions. 'drift within one conversation belongs to `prompting`'.",
+          "standing": "wider",
+          "explanation": "The new chat and the written list agree with the claim. But the event that makes the player leave the chat, an old fact that survives two corrections, is drift within one conversation, and the boundary puts that outside this claim.",
+          "suggestedFix": "Replace 'You corrected the AI twice, and it still links to Offers' with 'You now start a new part of the project', and change the first wrong answer to 'Stay in this chat, and ask for a menu with all pages'."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 96,
+      "questionKey": "hCcnIN9HpJrN",
+      "claimIds": [
+        "vibe_coding-49"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'Production GitHub Copilot traces of 3.2 million users in June 2026, and 4,300 Claude Code and Codex sessions'"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "The gap was on the user's side, 'so note the open check'.",
+          "inEvidence": "Where the waiting time sits.",
+          "standing": "wider",
+          "explanation": "The first half of the answer is the measured result. The second half gives a remedy for lost memory. The claim measured time only, and the missing fact is that a gap makes users forget or that a note helps them continue.",
+          "suggestedFix": "Change the correct answer to 'The gap was on your side, and not in the AI turn', and cut the advice from the wrong answers also."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 97,
+      "questionKey": "iYZBRbOFycuj",
+      "claimIds": [
+        "vibe_coding-78"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'Two 2025 evaluations against WCAG 2.1, of chat models and of AI design tools of that year'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 98,
+      "questionKey": "XbwsagXeMYOv",
+      "claimIds": [
+        "vibe_coding-73"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'A 2026 analysis of 300 LLM-generated UIs' and an evaluation 'in which expert review found semantic structure barriers'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 99,
+      "questionKey": "s+b6G4fZ+HaJ",
+      "claimIds": [
+        "vibe_coding-77"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'84 percent of ChatGPT-built sites from 88 developers had violations', 'five AI design tools with 50 UIs', and builders 'tested with a screen reader'"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "conditions",
+          "inQuestion": "Text is readable in the office and in the evening, but not outside at noon.",
+          "inEvidence": "Generated sites and UIs were examined for accessibility failures. No light condition is named.",
+          "standing": "wider",
+          "explanation": "The low-contrast screen is inside the evidence. The change between noon, evening and office, on which the setup is built, is not in the claim or the boundary.",
+          "suggestedFix": "Remove the noon and evening events, and say that some users cannot read the address on the screen."
+        },
+        {
+          "aspect": "outcome",
+          "inQuestion": "Similar colors explain why drivers cannot read a text.",
+          "inEvidence": "AI design tools and website builders 'produced contrast, target size and screen reader problems'.",
+          "standing": "different",
+          "explanation": "The claim measured which problems the output has. It did not measure if people can read such text. The missing fact is that low contrast makes text unreadable in bright light.",
+          "suggestedFix": "Ask 'Which known problem of AI-made screens does the address show?', with the answer 'Too little contrast between the text and its background'."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "cause",
+          "inQuestion": "The similar colors are the cause of the reading failure.",
+          "inEvidence": "A record of contrast problems in generated output, with no measured effect on readers.",
+          "severity": "minor",
+          "explanation": "The word 'cause' goes past a count of problems. The player still learns to avoid light gray text on white, which is the contrast problem that the claim records.",
+          "suggestedFix": "Ask which problem the address has, and not which cause explains the reading."
+        }
+      ]
+    }
+  ]
+}

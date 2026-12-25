@@ -1,0 +1,93 @@
+{
+  "questionKey": "+qKy5PGZkvZQ",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "One person has ratings 5, 5 and a gap, and the script reports 3.3. The question asks how the script treats the gap to reach that number.",
+  "inferredObjective": "The player can work back from one small hand-checked case to the way a script handles missing data.",
+  "givenInformation": [
+    "Ratings go from 1 to 5",
+    "The script runs with no error",
+    "The average for all people is 4.1 and looks normal",
+    "One person has two nights with a 5 and a third night with no rating",
+    "The script shows 3.3 for this person"
+  ],
+  "explanationOnly": [
+    "A normal overall average can hide a wrong treatment of gaps",
+    "A 0 is not a valid rating on this scale"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Two ratings of 5 give 10, and 10 divided by three nights is 3.3. The gap adds nothing to the sum but counts as a night, so it acts as a 0.",
+  "confidence": 0.98,
+  "inferredConcept": "A small case with a known input exposes silent mistreatment of missing data",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Two nights have a 5, and the third has no rating",
+    "The script shows 3.3 for this person"
+  ],
+  "assumedKnowledge": ["How to calculate an average"],
+  "assumptions": [
+    {
+      "text": "The number 3.3 is the average of this person's nights",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The script rounds to one decimal",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The person has exactly three nights",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "To fill a gap with the overall average is a known method, and 4.1 is in the setup.",
+      "assumptions": ["The result for this person is near 4.7"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "5, 5 and 4.1 give 4.7, and the script shows 3.3.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The scale starts at 1, so a script can use the lowest valid rating for a gap, and the result is also low.",
+      "assumptions": ["The result for this person is near 3.7"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "5, 5 and 1 give 3.7, and the script shows 3.3.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The sum of 10 over three nights is exactly the 3.3 that the script shows.",
+      "assumptions": ["The number is a plain average"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only treatment in the list that gives 3.3.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Many analysis tools skip empty values by default, and the script reports no error.",
+      "assumptions": ["The result for this person is 5"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Without the gap, the average of 5 and 5 is 5.0, not 3.3.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

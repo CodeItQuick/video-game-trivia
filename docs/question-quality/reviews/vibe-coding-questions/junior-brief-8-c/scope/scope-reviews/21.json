@@ -1,0 +1,100 @@
+{
+  "questionKey": "RxHFSQ39Ejnt",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A shop page from an AI tool, and visitors who use a screen reader.",
+      "inEvidence": "300 UIs from three commercial models, and \"screen reader users\".",
+      "standing": "match",
+      "explanation": "The lamp page is a generated interface, and its visitors are the users that the claim names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An automatic check passes because each picture has a label, and every label is \"image\".",
+      "inEvidence": "Interfaces that pass automated checks while they hold violations \"such as meaningless alt text\".",
+      "standing": "match",
+      "explanation": "The label \"image\" on twelve pictures is meaningless alt text, and the check sees only that a label exists.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The visitors cannot tell the lamps apart.",
+      "inEvidence": "Semantic violations that \"fail screen reader users\".",
+      "standing": "match",
+      "explanation": "The answer says in plain words what meaningless labels do to a listener. The setup makes it certain, because the page has \"no other text\" and all labels are equal.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A passed check does not show that the page works for these visitors.",
+      "inEvidence": "An interface \"can pass automated accessibility checks and still fail\".",
+      "standing": "match",
+      "explanation": "The pass and the failure occur together in the question exactly as in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One page, with a check that looks for the presence of a label.",
+      "inEvidence": "Models of 2025 to 2026, and \"syntactic checkers\".",
+      "standing": "match",
+      "explanation": "The setup describes a syntactic check, so the question does not extend the result to each kind of check. The age of the models does not alter the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The visitors \"cannot tell one lamp from another lamp\".",
+      "inEvidence": "Moderate grade, and the claim says that this \"can\" occur.",
+      "standing": "match",
+      "explanation": "The firm words concern a page where each lamp has the same label. They do not say that all generated pages have this problem.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2026 analysis of 300 LLM-generated UIs, and a 2025 evaluation of ChatGPT and Claude output in which expert review found semantic structure barriers\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Equal labels leave the visitors without a way to separate the lamps.",
+      "inEvidence": "Violations such as meaningless alt text fail screen reader users.",
+      "severity": "none",
+      "explanation": "The consequence follows from the content of the labels in the setup. It is not a causal reading of a correlation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One page has the problem.",
+      "inEvidence": "541 violations over 300 UIs.",
+      "severity": "none",
+      "explanation": "The setup shows the bad labels of this page, so the question does not derive them from the count.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The question gives no rate of bad labels.",
+      "inEvidence": "The claim says \"can pass\" and \"still fail\".",
+      "severity": "none",
+      "explanation": "The text does not say that generated pages always or usually have such labels.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The check missed the meaning of the labels.",
+      "inEvidence": "Syntactic checkers cannot see semantic violations.",
+      "severity": "none",
+      "explanation": "The reason that the check passed is written in the setup, \"because each picture has a label\". No score difference is used.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An AI tool\" built one shop page.",
+      "inEvidence": "Three commercial models, and output of ChatGPT and Claude.",
+      "severity": "none",
+      "explanation": "The question uses one example and makes no statement about all tools or all checkers.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "questionKey": "nY8wbNDvPyNe",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A fault appears only with very large text. Why does a test with more people who use normal text not find another fault like it?",
+  "inferredObjective": "The player sees that more testers with the same settings do not add coverage, and that a test needs different settings.",
+  "givenInformation": [
+    "Four students found no fault.",
+    "The Share button is outside the screen on the phone of the grandmother.",
+    "She uses the largest text size.",
+    "The four students and the ten new ones use the normal size."
+  ],
+  "explanationOnly": ["The app is for family photos."],
+  "selectedAnswer": "A",
+  "selectedReason": "The fault depends on the text size. The new students use the normal size, so they get the layout that already worked.",
+  "confidence": 0.98,
+  "inferredConcept": "Variety in the test conditions finds more faults than repetition of one condition.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["She uses the largest text size", "ten more students, who also use the normal size"],
+  "assumedKnowledge": ["A larger text size can move the elements of a screen."],
+  "assumptions": [
+    { "text": "The large text size pushes the button outside the screen.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "\"This kind\" means a fault that appears with large text.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup contrasts the two text sizes." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The same text size gives the same screen, so the hidden condition never occurs in the test.", "assumptions": ["The layout depends on the text size."], "contradictsScenario": false, "standing": "defensible", "reason": "It names the condition that the first test and the larger test both leave out.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A small sample often misses a rare problem, so more people are necessary.", "assumptions": ["The fault occurs by chance among users of the normal size."], "contradictsScenario": true, "standing": "wrong", "reason": "The fault follows the text size, so a hundred testers with the normal size miss it too.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Fast users skip parts of the screen and do not report a missing button.", "assumptions": ["The button is missing on the phones of the students."], "contradictsScenario": true, "standing": "wrong", "reason": "With the normal size the button is not gone, so speed has no effect.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Testers who know the author sometimes hide criticism.", "assumptions": ["The students saw a fault and did not report it."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that they found no fault, and their text size explains it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "larger", "decidedBy": "The number of testers, ten more than the first four", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only B is a wrong answer that a person with some knowledge can pick. \"Young testers are too fast\" and \"Student testers are too polite\" are stereotypes about people. They do not touch the text size, which the setup names for each group, so a reader drops both at once.",
+      "recommendation": "Replace C and D with common mistakes about test coverage, for example that the new testers need more time or a written list of the screens."
+    }
+  ],
+  "verdict": "reword"
+}

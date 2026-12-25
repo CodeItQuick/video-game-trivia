@@ -1,0 +1,102 @@
+{
+  "questionKey": "0j7n9S04XKNP",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Omar inherits a live app. He already fixed a fault locally, but the departing volunteer did the release. With time for one more practice, which one makes him able to fix the live app alone?",
+  "inferredObjective": "The player can find the step of a handover that the new owner did not yet do alone, and can choose practice for that step.",
+  "givenInformation": [
+    "The volunteer leaves in two weeks.",
+    "Forty people use the app each day.",
+    "Omar has the same AI tool and the notes.",
+    "Omar repaired a fault on his laptop.",
+    "The volunteer, not Omar, put the repair online.",
+    "There is time for one more exercise."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "The users get a repair only when it is online, and that is the one step that Omar did not do. He must do it once while she can still help.",
+  "confidence": 0.95,
+  "inferredConcept": "A handover is proven when the new owner does the complete task, with the release, before the old owner leaves.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "then she put his repair online",
+    "for the forty users without her"
+  ],
+  "assumedKnowledge": [
+    "A repair on a laptop does not reach the users until somebody releases it."
+  ],
+  "assumptions": [
+    {
+      "text": "Omar did not put a version online before.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A release needs its own access and steps, which local repair work does not exercise.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The skill to protect is the diagnosis of faults, so harder practice is best.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The words \"for the forty users without her\" make the release part of the task."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Omar uses the same AI tool, so the original requests show him the intent of the app and how to ask for changes.",
+      "assumptions": ["Omar lacks an understanding of how the app was built."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "He already repaired a fault without them, and requests to read do not give him the ability to release.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "It covers the only step that she still did for him, at low risk, while she is there to help.",
+      "assumptions": ["She did the release because he had not learned it."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Without this step no repair of his reaches a user after she leaves.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Notes remain after she leaves, and more detail helps with parts that he never opened.",
+      "assumptions": ["The present notes are too short."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The present notes were enough for a repair, and notes on files do not exercise the release.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Future faults can be more difficult than the first one, so harder practice builds skill.",
+      "assumptions": ["The limit of Omar is the difficulty of the fault."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It repeats the part that he can do and ends on his laptop again, so users still depend on her.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "The outcome: Omar can repair the app for the forty users without her.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,29 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "results": [
+    {
+      "position": 11,
+      "questionKey": "xlWpWmaF9LqK",
+      "explanationKey": "BaG2A5YdF95O",
+      "promptVersion": "explanation-brief-2",
+      "status": "revise",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A word in a request can mean one thing to you and another thing to the software. Find that word and state your own meaning in exact terms.",
+        "situation": "A gym manager asks an AI tool to email all active members. The app marks an account as active when its password was used in the last year. The manager means people who paid this month's fee.",
+        "action": "The manager finds the word \"active\" and writes what it means for the gym: a member is active when the fee for this month is paid.",
+        "difference": "The task is to select people for an email, not to set the moment when an item becomes overdue. The deciding fact is which record defines the status, a payment or a login, and not a closing time plus an extra hour.",
+        "stopsWhere": "It gives no advice when the word already has one agreed meaning and the defect is elsewhere, for example when the app compares times in the wrong time zone. A new definition of the word does not repair that calculation.",
+        "kind": "new-situation"
+      },
+      "failures": [
+        {
+          "check": "starts-with-principle",
+          "reason": "The first two sentences give the deciding facts: the owner and the app use \"late\" for two moments, and the shop's moment is 7 pm. Both sentences are about this shop only. The general idea, that a word can have two meanings and that you must write yours down, comes only in the last sentence.",
+          "suggestedFix": "Move the general idea to the start, for example as a short first sentence that says that an app keeps its own meaning of a word until the request states yours."
+        }
+      ]
+    }
+  ]
+}

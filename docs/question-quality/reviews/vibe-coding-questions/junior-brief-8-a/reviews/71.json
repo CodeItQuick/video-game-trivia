@@ -1,0 +1,114 @@
+{
+  "questionKey": "iYmb5yvmS9Vi",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The best model of a whole-app benchmark passes at most 45 percent of the functional tests. If my rental app matches that result, what share of the functional tests fails after one request?",
+  "inferredObjective": "The player bases an expectation for a whole app on the whole-app result, not on the puzzle score, and turns a pass rate into a failure rate.",
+  "givenInformation": [
+    "The tool solves 99 percent of short coding puzzles.",
+    "In RAL-Bench, 16 models each built whole apps from one request.",
+    "The model in the tool was the best, with no more than 45 percent on tests of what the apps do.",
+    "The player wants a complete rental app, and the question assumes the RAL-Bench result."
+  ],
+  "explanationOnly": [
+    "The name RAL-Bench",
+    "The year 2026",
+    "The number of models"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A whole app matches the benchmark, not the puzzles. At most 45 percent pass, so about 55 percent fail, which is slightly more than half.",
+  "confidence": 0.96,
+  "inferredConcept": "Predict performance from evidence on tasks of the same size and kind, not from evidence on easier tasks.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "with no more than 45 percent on tests of what the apps do",
+    "If your app goes as in RAL-Bench"
+  ],
+  "assumedKnowledge": [
+    "A test that does not pass is a failed test."
+  ],
+  "assumptions": [
+    {
+      "text": "The app gets a result like that of the best model in the benchmark.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The result is near the 45 percent limit and not far below it.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The 99 percent puzzle score predicts the result of the app.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The words \"If your app goes as in RAL-Bench\" name the other result."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The best model of 16 must pass most tests, so a failure of a quarter feels realistic for a first version.",
+      "assumptions": [
+        "About 75 percent of the tests pass."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A pass rate of 75 percent is above the stated maximum of 45 percent.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The tool solves 99 percent of coding tasks, so one in a hundred fails.",
+      "assumptions": [
+        "The puzzle score carries over to whole apps."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question asks for the result of the app benchmark, where at most 45 percent pass.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "With 45 percent passed, the other 55 percent fail.",
+      "assumptions": [
+        "The pass rate is close to the stated limit."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The subtraction from the stated figure gives about 55 percent.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The text gives only an upper limit, so the real pass rate can be far lower than 45 percent.",
+      "assumptions": [
+        "The best model passes only a few percent."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "A writer who reports a limit of 45 percent normally means a result near it, and nothing suggests a result near zero.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [
+    "with no more than 45 percent"
+  ],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"no more than 45 percent\" is an upper limit, while the question asks for one amount. A literal reader stops to ask how far below 45 percent the result was.",
+      "recommendation": "Give the result as \"about 45 percent\", if the source supports it."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,39 @@
+{
+  "questionKey": "rynofHGVdi2O",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A patched request of 20 lines with a contradiction always blocks the aisle. A fresh request of six lines frees the aisle but leaves two guests without a seat. What can you conclude from the two results?",
+  "inferredObjective": "The player can draw a conclusion from a comparison of two prompts that goes no further than the evidence, and can see that a contradictory patched prompt is the obstacle.",
+  "givenInformation": [
+    "The old request has 20 lines, and two disagree about the aisle",
+    "The old request always gives chairs in the aisle",
+    "The new request has six lines written from the goal, for the same tool",
+    "The new result has a free aisle and two guests without a seat",
+    "Each result repeated in three runs"
+  ],
+  "explanationOnly": ["The person who writes each request is a beginner"],
+  "selectedAnswer": "B",
+  "selectedReason": "The same tool freed the aisle in three runs with another request, so it has the ability. The request is what changed, and the old one contains a conflict about the aisle.",
+  "confidence": 0.95,
+  "inferredConcept": "When one input changes and the fault disappears, the fault lies in that input and not in the ability of the tool",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["two of them disagree about the aisle", "gives the same tool six new lines", "The aisle is now free", "the same result in three runs"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The tool is the same in both cases", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The difference is not chance", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The short request did better on the aisle, and the length is the most visible difference.", "assumptions": ["Length alone caused the change"], "contradictsScenario": true, "standing": "wrong", "reason": "The content changed too, and six lines still left two guests without a seat, so nothing shows that six is right.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One success in the same tool, repeated three times, proves the ability. The old text with its conflict is what stood in the way.", "assumptions": ["Tool and task are the same"], "contradictsScenario": false, "standing": "defensible", "reason": "It claims only what the two results show.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Neither plan is correct, and the second one swapped the aisle fault for a seat fault.", "assumptions": ["Two failed requests prove that no request works"], "contradictsScenario": false, "standing": "wrong", "reason": "Two attempts cannot prove inability, and the first version of a new request is not the limit of the tool.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Only the aisle is named as wrong in the old plan, so one clear line can settle it.", "assumptions": ["One more correction works where the earlier ones did not"], "contradictsScenario": true, "standing": "wrong", "reason": "The old request grew by corrections and still fails, with a conflict inside. No result shows that another line helps.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

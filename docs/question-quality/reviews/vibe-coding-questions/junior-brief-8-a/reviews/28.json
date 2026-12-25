@@ -1,0 +1,33 @@
+{
+  "questionKey": "T1YUszyvhhC2",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two small tools are alike in origin, size and tests. Why is it right to ship the vote now and hold the pay calculator back?",
+  "inferredObjective": "The player can base the amount of checking before a release on the consequence of an undetected fault.",
+  "givenInformation": ["One AI tool built both", "Both do simple sums and are equally long", "The same test covered half of each", "Everybody sees a wrong vote count at noon", "Nobody looks at a payment before it reaches the bank"],
+  "explanationOnly": ["The name of the risk model of likelihood and impact"],
+  "selectedAnswer": "A",
+  "selectedReason": "The setup makes the likelihood of a fault equal and leaves the consequence as the difference. A wrong payment goes to the bank unseen, and a wrong vote count is seen at once and costs little.",
+  "confidence": 0.96,
+  "inferredConcept": "The risk of a release depends on the harm of a fault and on who notices it, not only on how likely the fault is.",
+  "solutionMethod": "elimination",
+  "decisiveClues": ["Both do simple sums and are equally long", "The same short test covered half of each", "Nobody looks at a payment before it reaches the bank"],
+  "assumedKnowledge": ["A wrong payment harms people more than a wrong lunch vote"],
+  "assumptions": [
+    { "text": "The two tools have about the same chance of a hidden fault", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A wrong salary is a larger harm than a wrong lunch count", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A pay fault moves real money before a person sees it, and a vote fault only disturbs a lunch.", "assumptions": ["Payments matter more than lunch"], "contradictsScenario": false, "standing": "defensible", "reason": "The consequence and the visibility are the only stated differences between the tools.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Pay rules are often complex, so an AI tool can get them wrong more often.", "assumptions": ["The pay calculator is harder to build"], "contradictsScenario": true, "standing": "wrong", "reason": "One tool made both, and both do simple sums at equal length, so nothing suggests more faults in one.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Half of the pay calculator is untested, and that is a good reason to wait.", "assumptions": ["The untested share is larger there"], "contradictsScenario": true, "standing": "wrong", "reason": "The test covered half of each, and they are equally long, so the untested part is the same size.", "resolvedBy": "" },
+    { "answer": "D", "argument": "To correct a payment at the bank takes more work than to correct a vote.", "assumptions": ["The repair of the code includes the return of the money"], "contradictsScenario": false, "standing": "wrong", "reason": "The answer speaks of a known fault in the tool. Equal length and simple sums give no longer repair, and the danger here is a fault that nobody knows.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "4IL34EX8k5eF",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "To locate a fault in a chain of steps, look at what passes from one step to the next and compare it with what must be there. A wrong value puts the fault before that point, and a correct value puts it after.",
+    "situation": "A web shop puts each order in a queue, and a second program reads the queue and sends the confirmation mails. Yesterday the shop took 500 orders, but customers got only 430 mails. Two teams each say that the other program is at fault. The log of the queue shows that 500 orders arrived in it.",
+    "action": "Give the problem to the team of the mail program, because all orders were present at the point between the two programs.",
+    "difference": "The task is to assign lost messages to one of two teams, not to choose a line for a page. The deciding fact is a count that is already known at the handover, and no person calculates a formula again.",
+    "stopsWhere": "The principle gives no advice when nobody knows the correct value at the middle point, for example the inner numbers of a language model. A comparison is then not possible.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says \"The income that is left lies between the steps\" and shows how this value finds the wrong step, so it supports the marked line.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The two steps, the entries, the grant, the official rules, the average and the explanation of the AI are all displayed to the player. No letter or position names an answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives both branches of the check: \"If it differs, the first step is wrong. If it is the same and the grant is wrong, the fault is in the second step.\"", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The explanation of the AI is the most tempting wrong line, because it seems to describe the calculation. The text says that it \"says what it means to do\", in contrast to a line that shows what the page calculated. The sentence is short, but the point is there.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The paragraph makes no claim about a study, and presents its rule as reasoning about the two steps.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no evidence and thus no boundary that the player must know.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It ends with a thing to do on the next page: \"show the value between two steps that a person can calculate again\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the worker \"knows both rules, and sees the entries and the grant\" and gives the two steps in order. The explanation uses only these facts.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No finding is reported, so there is no cause of a finding that needs a claim.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"A value between two steps shows on which side of it a fault lies\". The next sentence gives the deciding fact, that the worker sees only the start and the end of two steps.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a check at the point between two steps also decides which of two programs loses orders, where the task and the deciding fact are different.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "questionKey": "fMt+rMps/RYZ",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A delete fault shows in the version with photos and also in the version before it, which has separate data. Where does the fault come from?",
+  "inferredObjective": "The player can use an older version to decide if the latest change caused a fault.",
+  "givenInformation": [
+    "Version 7 adds photos.",
+    "In version 7 a delete also removes the next plant.",
+    "Version 6 has its own older copy of the data.",
+    "The same steps in version 6 give the same fault."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "Version 6 has no photos and does not share data with version 7, but it shows the same fault. The fault is therefore older than the photos.",
+  "confidence": 0.97,
+  "inferredConcept": "If a fault also occurs in a version without the latest change, that change is not its cause.",
+  "solutionMethod": "elimination",
+  "decisiveClues": [
+    "Version 7 of your garden app adds photos",
+    "which has its own older copy of the data",
+    "You repeat the steps there, and the next plant disappears too"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "Version 6 has no photos.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The same symptom after the same steps has the same cause in both versions.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The photos are the new element, and a wrong link between neighbors explains why the next plant goes.",
+      "assumptions": ["The fault needs photos."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The fault occurs in version 6, where the photos do not exist.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "AI tools often change code outside the request, and the friend met the fault after such an update.",
+      "assumptions": ["The delete step of version 6 works."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Version 6 has the delete step from before that work, and it fails in the same way.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The version before the photos already removes the wrong plant, and nobody had noticed.",
+      "assumptions": ["The kept version 6 is unchanged."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that agrees with a fault in both versions and with separate data.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Damaged data gives the same symptom in each version that reads it.",
+      "assumptions": ["Both versions read the same data."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Version 6 has its own older copy, so version 7 cannot damage it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "The evidence: the explanation must agree with the results of both versions.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

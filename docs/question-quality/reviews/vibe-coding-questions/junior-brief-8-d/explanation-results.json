@@ -1,0 +1,256 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "results": [
+    {
+      "position": 4,
+      "questionKey": "3ZrYGa4IM/y4",
+      "explanationKey": "tLEI4FCgRwR3",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A generated app can lack a rule that no prompt named. When a new party arrives after the demo, test what that party must not see, because the old checks do not look for it.",
+        "situation": "An AI tool built a ticket tool for a support team. Staff write private notes in each ticket. Next week the tool will also mail a summary of a ticket to the customer who opened it. No prompt said that customers will read anything.",
+        "action": "Name the customer as the new reader, put a private note in a test ticket, send the summary, and look for the note in the mail.",
+        "difference": "There is no second organization, no shared list and no sign-in. The task is to check an outgoing mail, and the deciding fact is that one ticket mixes private and public text.",
+        "stopsWhere": "It gives no advice when growth adds no new party, for example when the same school enters ten times more pupils and the list becomes slow. Nobody new must be kept from any data there.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 10,
+      "questionKey": "zZgvSHa/3sg/",
+      "explanationKey": "YcYhtzncVqcK",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "Two different results can both follow one request when the request leaves a choice open. State that choice in the request.",
+        "situation": "Two colleagues ask an AI tool for \"a list of overdue library books\". A book is due today. One list contains it and the other does not. Both programs read the same records without an error.",
+        "action": "Do not search for a defect in one of the programs. See that the request does not say if a book is overdue on its due date, decide it, and write it in the request.",
+        "difference": "The task is to select records, with no money, no sum and no rounding. The deciding fact is the unstated meaning of a word at a date limit.",
+        "stopsWhere": "It gives the wrong advice when the request does state the rule and one result breaks it, for example a page that uses 12% tax. That is a defect, and a clearer request is not the repair.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 22,
+      "questionKey": "SPEXxbS7YrqV",
+      "explanationKey": "iJCVouosdpaS",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Compare a case that works with a case that fails when only one thing differs. The fault goes with that thing, and the test says nothing about what you did not vary.",
+        "situation": "A colleague cannot open a report page, and you can. You sign in with your own account on the colleague's laptop and in the same browser, and the page opens. The colleague signs in again there and gets the error.",
+        "action": "Report that the fault goes with the account and not with the laptop or browser. Do not yet claim which permission or setting of the account causes it.",
+        "difference": "There is no file and no upload. The varied thing is the account on one machine, and the decision is to look at account data instead of the device.",
+        "stopsWhere": "It gives no clear answer for a fault that comes and goes. One success and one failure can then differ by chance, although only one thing changed on purpose.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 23,
+      "questionKey": "PvOJrczbNBjV",
+      "explanationKey": "AsQPyBpn6xaj",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "Code makes a result from its input, so a report of a wrong result needs the input, the result and the expected result.",
+        "situation": "A generated mail filter put a message from a supplier in the spam folder. You have a screenshot of the folder with only the number of messages. The AI can read the filter rules.",
+        "action": "Send the sender, the subject and the text of that message, say that it went to spam, and say that it belongs in the inbox. After the repair, send the same message through the filter again.",
+        "difference": "The code sorts a text and calculates no amount. The missing fact is the content of a message that arrived, and not values that you typed in a form.",
+        "stopsWhere": "It is not sufficient when the same input gives different results, for example when two people save at the same moment. The input then does not repeat the fault, and the order of events is necessary.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 31,
+      "questionKey": "spUc6iMa+GIU",
+      "explanationKey": "WbVhmUIhMVjZ",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "Checks between steps are useful when a wrong result can come from several steps that you cannot see. When one look at the result covers everything, they find no more.",
+        "situation": "A finished night job reads orders, removes the canceled ones, converts the currencies and mails one sum. The sum was wrong twice this month, and nobody could say which part failed. A colleague asks where to add output to the job.",
+        "action": "Write out the result after each of the hidden steps, so that the next wrong sum points to one of them.",
+        "difference": "The job exists already, and nobody plans requests for a new page. The deciding fact is that only a final sum leaves the job, and the decision is where to record results.",
+        "stopsWhere": "It gives the wrong advice for one visible step that cannot be undone, such as the deletion of old accounts. A check before that step is useful although no step is hidden.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 47,
+      "questionKey": "MEJqVnYCYmMP",
+      "explanationKey": "7/8MbYrnbVZ1",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A passed check proves a part only for the data that the check used. Test the receiving part with real output of the part before it.",
+        "situation": "A generated sign-up form passed its check with the name \"Anna Smith\". A label printer program passed with short names that its author typed. Next week the form will feed the printer, and customers from many countries sign up.",
+        "action": "Before the launch, sign up with real long names and names with accents, and print the labels from the stored result.",
+        "difference": "Nothing has failed yet, so the task is to choose a check and not to explain a wrong chart. The deciding fact is the length and the characters of real names, not a sort order.",
+        "stopsWhere": "It does not help when the data has the correct form and the parts fail for another reason, such as a receiver that is too slow for the number of records. A single real result passes there.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 52,
+      "questionKey": "42gruT5ND2bX",
+      "explanationKey": "72Qnx9CQ/jpj",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "A result that good and bad cases share does not tell you which case you have. Use a check that a bad case fails.",
+        "situation": "You choose a hosting company. All ten candidates answered \"yes\" to the question \"Do you make backups?\". Last year, four of the ten could not restore the data of a customer.",
+        "action": "Give the \"yes\" almost no weight, and ask each candidate to restore a test database while you watch.",
+        "difference": "The task is to select a supplier, with no app and no build. The deciding fact is a common answer to a form, and the better check is a restore.",
+        "stopsWhere": "It gives the wrong advice when the shared result is absent. An app that does not build certainly cannot sell a ticket, so a failed check can be decisive although a passed one says little.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 58,
+      "questionKey": "FvKBGL9igLAf",
+      "explanationKey": "1c7H6F0AoKfV",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A source that is sometimes right and sometimes wrong settles nothing about a claim that nobody examined, so look at the claim yourself before you act on it or discard it.",
+        "situation": "An AI log monitor says that a database index is unused. Earlier this week it made two such claims: one was right and one was wrong. A teammate wants to drop the index now, and it takes six hours to build it again.",
+        "action": "Look at the queries that use the index before anybody drops it. The claim is a place to look, not a decision.",
+        "difference": "The task is to accept a claim and make a costly change, not to discard claims before a release. The deciding fact is the unverified claim behind a change that is slow to reverse, not a set of unread reports that can hide a bug.",
+        "stopsWhere": "It gives no help when a source sends thousands of reports and nobody can follow each one by hand. Then a person needs a way to rank or sample them.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 71,
+      "questionKey": "iYmb5yvmS9Vi",
+      "explanationKey": "uV/GwHOs966V",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Base a plan on a score that was measured on work like yours, and ignore a better score from easier or smaller work.",
+        "situation": "A support team must buy one of two speech-to-text services. Service A makes the fewest errors on studio recordings. Service B makes the fewest errors on noisy phone calls. The team will transcribe only phone calls.",
+        "action": "Buy service B, because its score comes from the kind of audio that the team has.",
+        "difference": "The task is a choice between two products, not a prediction of failed tests. The deciding fact is the noise in the audio, not the size of the program.",
+        "stopsWhere": "It gives no advice when no score exists for work like yours. Then you must run a small trial of your own.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 79,
+      "questionKey": "D1q9zgevodO6",
+      "explanationKey": "3KT0JkDLlxmv",
+      "promptVersion": "explanation-brief-2",
+      "status": "revise",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "Prepare first for the kind of work that takes the largest part of the effort, and look for that kind in your preparation.",
+        "situation": "A team lead has one hour to train new support staff. Last quarter, 55 percent of the tickets were about locked accounts, 25 percent about invoices and 20 percent about exports. Her draft agenda covers only invoices and exports.",
+        "action": "Put locked accounts first on the agenda, and shorten the other two topics.",
+        "difference": "The task is to order the topics of a training hour, not to calculate a number of prompts. The deciding fact is the comparison of three ticket types, not one percentage of a planned total.",
+        "stopsWhere": "It misleads when a rare kind of work does much more harm than the frequent kind, such as a data leak. Frequency alone then gives the wrong order.",
+        "kind": "new-situation"
+      },
+      "failures": [
+        {
+          "check": "separates-inference",
+          "reason": "The last sentence marks the advice well, but the opening calls faults \"the work that takes the largest share of the time\" and then supports it with \"61 percent\". The claim counts prompts that were debugging requests. It measures no time, so the explanation claims more than the evidence.",
+          "suggestedFix": "Replace \"the largest share of the time\" with \"the largest share of the prompts\"."
+        }
+      ]
+    },
+    {
+      "position": 83,
+      "questionKey": "ScwqhrNOV1x9",
+      "explanationKey": "ZWV8TphJenjH",
+      "promptVersion": "explanation-brief-2",
+      "status": "revise",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Begin AI work with a piece whose mistakes you can recognize from what you already know.",
+        "situation": "A developer uses an AI tool to move 40 tables to a new database. She can move all of them in one run, or start with one table. She knows the correct row count and total of the orders table from a signed report, and she has no such numbers for the other tables.",
+        "action": "Move the orders table first and compare it with the signed report, before the other tables follow.",
+        "difference": "The task is to divide one technical job of a skilled person into steps, not to pick a product for a beginner. The deciding fact is a trusted total for one table, not who has the authority over the content.",
+        "stopsWhere": "It gives no advice when the urgent work is work that you cannot judge. Then you need a person who can judge it, not another first piece.",
+        "kind": "new-situation"
+      },
+      "failures": [
+        {
+          "check": "starts-with-principle",
+          "reason": "The first two sentences give only facts about Rosa and her accountant. The general idea that makes them decisive, a first project \"whose mistakes you can see yourself\", appears only in the last sentence.",
+          "suggestedFix": "Move the idea of the last sentence to the start: a first page must be one whose mistakes the builder can see."
+        }
+      ]
+    },
+    {
+      "position": 90,
+      "questionKey": "99aWZUdYKhye",
+      "explanationKey": "yUHmJsB00iRE",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "An improved rate does not remove errors, and the number that remains grows with the volume.",
+        "situation": "A web shop changes its payment provider, and failed payments fall from 4 percent to 1 percent. In the same month the orders grow from 1,000 to 50,000. The manager wants to end the job of the person who helps customers with failed payments.",
+        "action": "Keep the person, and probably add help. The failures go from about 40 to about 500, although the rate is better.",
+        "difference": "The task is a staffing decision, not an estimate from one rate. The deciding fact is the growth of the volume, which is larger than the gain in the rate. The question has a fixed volume.",
+        "stopsWhere": "It does not say which errors matter. One wrong payment to a supplier can cost more than 500 failed orders, and a count hides that.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 95,
+      "questionKey": "jbNy2qFoPXMf",
+      "explanationKey": "s5AkHDqzSrpF",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "What a chat can see decides what it knows, so the place where you put information decides which chats it reaches.",
+        "situation": "One builder needs the password of a test payment account in a single chat for one hour. The team has a shared notes file that every chat reads, also the chats of two outside contractors who must not have the password.",
+        "action": "Keep the password out of the shared file, because each chat that reads the file receives it.",
+        "difference": "The task is to limit who receives information, not to spread a rule. The deciding fact is that some readers must not have it, so the action is the opposite of the one in the question.",
+        "stopsWhere": "It gives no advice when two rules in the shared file contradict each other. Each chat sees both, and the principle does not say which one wins.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 98,
+      "questionKey": "XbwsagXeMYOv",
+      "explanationKey": "r8878Oe9MvqJ",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "An automatic check that something is present does not show that its content is good, so a clean result leaves work for a person.",
+        "situation": "A build rule rejects each pull request with an empty description. All 60 pull requests of the release passed it. A product manager wants to copy the descriptions into the release notes for customers, with no review.",
+        "action": "Read the descriptions before they go to customers, because the rule only shows that they are not empty.",
+        "difference": "The task is to decide if texts are ready to publish, not to scale a fault count. The deciding fact is what the build rule examines, and no rate from a study is involved.",
+        "stopsWhere": "It gives the wrong advice when the check does measure the thing that matters, such as a rule on the maximum size of a file. A manual look then adds nothing.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

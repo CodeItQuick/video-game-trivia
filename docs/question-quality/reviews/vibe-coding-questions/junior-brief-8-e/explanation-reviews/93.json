@@ -1,0 +1,26 @@
+{
+  "explanationKey": "eF1gV7CQg4je",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "The AI works from what its chat contains, so start new work with a clean chat and give it the facts that are true now.",
+    "situation": "You spent an hour in a chat on a login fault. The AI made three guesses, and all were wrong. You now find the exact error line in the server log, which the chat never received.",
+    "action": "Open a new chat, and give it the error line and the code of the login. Do not bring the three wrong guesses with you.",
+    "difference": "The task is a repair and not a new part of a site. The deciding fact is a new measurement against wrong guesses, and not a team decision that removed a page.",
+    "stopsWhere": "It gives the wrong advice when the old chat contains many decisions that are still correct and written nowhere else. A new chat then loses them.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'A new chat has no old messages about Offers, and the list gives it the pages for the menu' supports both halves of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The meeting, the file, Offers and the menu are displayed. The sessions in code editors are a finding that supports the answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says what each part of the action does: the new chat removes the old page, and the list supplies the current ones.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who opens a new chat with no list reads that 'A new chat with only the task does not know any page'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study sentences describe what developers did and what occurred in one project. They do not claim that a new chat gave better results, and the advice stands apart.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says 'code editors from 2025 to 2026' and 'a long project of one developer', so the player sees the setting and the single case.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "'Open a new chat and bring the current facts with you' is a direct habit for work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the meeting, the file with the current pages and the limit that the AI sees only its own chat. That the old chat does not know about the decision follows from these.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "'To refresh the context' and 'until the project knowledge was written down' are both in the claim.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the deciding fact, that the decision is in the file and not in the chat. The second gives how a chat works: a new one has no old messages, and it knows what you give it.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "A clean chat with the present facts also decides the login repair, where the old content is wrong guesses.", "suggestedFix": "" }
+  ]
+}

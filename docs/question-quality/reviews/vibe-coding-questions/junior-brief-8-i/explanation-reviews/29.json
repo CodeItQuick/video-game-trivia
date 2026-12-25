@@ -1,0 +1,26 @@
+{
+  "explanationKey": "XWJg/Y9av1P3",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "When only the end of a chain is visible, faults in different links look the same, so make the result after each link visible to find the bad one.",
+    "situation": "A web form passes each message to a filter, then to a translation service, then to a support inbox. Some customers say that their messages never arrive. The team can see only the inbox.",
+    "action": "Record each message after the form, the filter and the translation, then find the last place where a lost message still appears.",
+    "difference": "The task is to find lost messages in a live chain of services, not a wrong sum in a file. The deciding fact is an absent item with no record between services, and no number is compared.",
+    "stopsWhere": "It gives little help when each step alone gives a correct result and the fault comes from timing between steps, because each visible result looks correct.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"You see only the number after the last one\" supports the answer that the first two steps show no result.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The import, the member totals, the last sum and the $840 are the steps and the number of the setup. The possible faults are given as possibilities, not as facts.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the mechanism: a lost payment, a missed member total entry or a skipped member \"gives the same $840\", so the end number cannot name the step.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"Too many steps can be a reason for a mistake, but it does not hide the place\" separates the cause of a fault from the view of it.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research, and nothing in it reads as the result of a study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "`evidence` is empty, so there is no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Ask for a visible result after each step\" is a clear instruction for the next request.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the three steps and says that the spreadsheet \"shows one total of $840\".", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so there is no cause for one. The faults that it lists are how such a calculation works.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"A fault in any hidden step can give the same last number\", then states that this spreadsheet shows only the number after the last of three steps.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea tells a team with a chain of services to record messages between services, which is a different task with a different symptom.", "suggestedFix": "" }
+  ]
+}

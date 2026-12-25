@@ -1,0 +1,92 @@
+{
+  "questionKey": "GQuzJz06IGDX",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A second developer reviews only sessions that are both high-stakes and almost fully agent-written. With the study shares, how many of the 100 planned sessions is that?",
+  "inferredObjective": "The player can apply a review rule with two conditions and a published share to plan review capacity.",
+  "givenInformation": [
+    "The agent wrote nearly all the code in 41 percent of the sessions.",
+    "A person wrote all the code in 25 percent of the sessions.",
+    "The team expects the same shares in each kind of work.",
+    "The plan has 50 sessions on payment rules and 50 on throwaway charts.",
+    "The second developer reads when a mistake is expensive and the agent wrote nearly all the code."
+  ],
+  "explanationOnly": [
+    "The study is from 2026.",
+    "The study covered almost 18,000 open-source sessions.",
+    "A person wrote all the code in 25 percent of the sessions."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Only the 50 payment sessions have expensive mistakes, and 41 percent of 50 is 20.5.",
+  "confidence": 0.97,
+  "inferredConcept": "When a rule needs two conditions, apply the rate of one only to the group that meets the other.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "41 percent",
+    "the same shares in each kind of work",
+    "50 sessions on payment rules and 50 on throwaway charts",
+    "when two things are true"
+  ],
+  "assumedKnowledge": [
+    "A mistake in payment rules is expensive, and a mistake in a throwaway chart is not."
+  ],
+  "assumptions": [
+    {
+      "text": "All payment sessions and no chart sessions count as expensive to get wrong.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "Payment errors cost money, and the word throwaway marks the charts as low-stakes."
+    },
+    {
+      "text": "The 41 percent share holds for the payment sessions.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that the team expects the same shares in each kind of work."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The review applies to a small part of the payment work, and a quarter of 50 is near this number.",
+      "assumptions": ["The 25 percent share is the relevant one."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The 25 percent share is for code that a person wrote, and the rule uses the 41 percent share.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Both conditions together leave 41 percent of the 50 payment sessions.",
+      "assumptions": ["Payment sessions are the expensive ones."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The calculation uses each condition of the rule and gives 20.5.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The agent writes nearly all the code in 41 of the 100 sessions.",
+      "assumptions": ["The stakes of the session do not matter."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "This count includes chart sessions, which do not meet the cost condition.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Payment code is risky, so each of the 50 payment sessions deserves a second reader.",
+      "assumptions": ["The author of the code does not matter."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The rule also needs code that the agent wrote almost alone, which is not true for all 50.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

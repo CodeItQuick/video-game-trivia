@@ -1,0 +1,26 @@
+{
+  "explanationKey": "s/1MW0xCOlOP",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A fault with a condition appears only when a test creates that condition. A test without it shows a normal result, whatever else it includes.",
+    "situation": "Notes disappear when two nurses save the same patient record in the same minute. A tester saved 200 records alone after the repair, and all were correct. The team asks if the repair can go live.",
+    "action": "Do not accept the 200 saves as proof. Let two people save one record at the same time, and decide after that test.",
+    "difference": "The task is to approve a repair and not to predict a speed measurement. Two simultaneous users are the condition, and no quantity of rows matters.",
+    "stopsWhere": "If nobody knows the condition of the fault, the principle does not tell which condition to create. The first task is then to compare cases that fail with cases that work.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"All 40 pages open in one second\" agrees with equally fast pages, and the text ties it to the 20 rows.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 100 rows, the 20 rows, the 40 pages and the one second are the numbers of the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the mechanism: the delay needs more than 100 rows, and the test has 20.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The idea of a small delay is refuted directly: \"the delay starts only above 100 rows\", so a short list has no part of it.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text has no study result that the advice can be confused with.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The list of evidence is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to name the page and the number of rows, and to repeat the measurement with the same rows after the repair.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The limit, the test size and the normal speed are stated before the question. The text adds no other fact of the app.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains the measurements of the story and not a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence sets the condition against the test. The second gives the idea that the fault \"stays hidden\" without it.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The missing condition shows why 200 single saves do not prove the repair, which is a decision of another type.", "suggestedFix": "" }
+  ]
+}

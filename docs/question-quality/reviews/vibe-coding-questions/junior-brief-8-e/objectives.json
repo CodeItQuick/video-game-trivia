@@ -1,0 +1,1241 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 2,
+      "questionKey": "7onX4nFo0I3i",
+      "setup": "An AI tool built a page that turns the weight of a goat into a daily amount of feed. The farmer cannot read code. Ten new goats arrived today. For last month's goats she has a paper table, which the vet worked out by hand with the same feeding rule.",
+      "question": "Which check tells the farmer the most about whether the page calculates the feed correctly?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Enter the new goats two times, and compare the two sets of amounts"
+        },
+        {
+          "label": "B",
+          "text": "Enter last month's goats, and compare the amounts with the table"
+        },
+        {
+          "label": "C",
+          "text": "Enter the new goats, and ask the AI tool to confirm each amount"
+        },
+        {
+          "label": "D",
+          "text": "Enter last month's goats, and see if heavier goats get more feed"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose an input whose correct result is known from a source other than the app.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a page can give the same wrong amount each time",
+          "an AI tool can confirm its own mistake"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can choose a check that compares program output with known answers that did not come from the program.",
+        "inferredConcept": "Verify output against an independent source of correct results",
+        "selectedReason": "The vet's table holds amounts for the same rule that a person worked out without the page. A match or a mismatch on each goat is direct evidence about the calculation.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "she has a paper table, which the vet worked out by hand with the same feeding rule"
+        ],
+        "assumedKnowledge": [
+          "A check needs an expected result that does not come from the thing under test"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 5,
+      "questionKey": "+qKy5PGZkvZQ",
+      "setup": "In a sleep study, people rate each night from 1 to 5. An AI tool wrote the script that analyzes the ratings. It runs with no error, and its average of 4.1 for all people looks normal. You check one person. Two nights have a 5, and the third has no rating. The script shows 3.3 for this person.",
+      "question": "What does the script do with the missing rating of this person?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It fills the gap with the average of 4.1"
+        },
+        {
+          "label": "B",
+          "text": "It counts the missing rating as a 1"
+        },
+        {
+          "label": "C",
+          "text": "It counts the missing rating as a 0"
+        },
+        {
+          "label": "D",
+          "text": "It leaves the missing rating out of the average"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a wrong average with one small case that a person can work out without the script.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "how to calculate an average"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can work back from one small hand-checked case to the way a script handles missing data.",
+        "inferredConcept": "A small case with a known input exposes silent mistreatment of missing data",
+        "selectedReason": "Two ratings of 5 give 10, and 10 divided by three nights is 3.3. The gap adds nothing to the sum but counts as a night, so it acts as a 0.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "Two nights have a 5, and the third has no rating",
+          "The script shows 3.3 for this person"
+        ],
+        "assumedKnowledge": [
+          "How to calculate an average"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 13,
+      "questionKey": "kXFvn8LN3hAt",
+      "setup": "Your dance school gives a discount to brothers, sisters, and cousins who share a home. Your Portuguese request says only \"brothers and sisters\", because you found no short word for those cousins. Only their price is wrong. A friend offers an exact English translation, because your AI model scores slightly higher on coding tests in English.",
+      "question": "What does the plan of your friend leave unsolved?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The AI needs the programming terms for a discount"
+        },
+        {
+          "label": "B",
+          "text": "The AI still has to work with Portuguese names in the app"
+        },
+        {
+          "label": "C",
+          "text": "The AI still reads a rule for brothers and sisters only"
+        },
+        {
+          "label": "D",
+          "text": "The AI needs an example of each price in the school"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a request that the AI reads badly from a request that leaves out a condition.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "the AI sees only the request and the files that it receives",
+          "an exact translation adds no new facts"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player sees that a missing rule in a request stays missing in another language, and that the fix is to state the rule.",
+        "inferredConcept": "A change of form does not add a requirement that the request omits",
+        "selectedReason": "An exact translation carries over what the request says. The request does not mention cousins, so the English text does not either, and their price stays wrong.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "says only \"brothers and sisters\"",
+          "Only their price is wrong",
+          "exact English translation"
+        ],
+        "assumedKnowledge": [
+          "An AI model builds the rule that the request states"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 14,
+      "questionKey": "3DTRh3WipM/R",
+      "setup": "A cook who cannot program wants an app for large dinners. She takes a photo of a recipe and enters the number of guests. The app reads the amounts from the photo, changes them for the guests, and prints a shopping list.",
+      "question": "Which first request asks for one part whose result she can compare with the recipe?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Read the photo, and print the shopping list for ten guests"
+        },
+        {
+          "label": "B",
+          "text": "Read the photo, and show each ingredient with its amount"
+        },
+        {
+          "label": "C",
+          "text": "Read the photo, and confirm that all amounts are correct"
+        },
+        {
+          "label": "D",
+          "text": "Print a shopping list, and use invented amounts for now"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a request that takes one part out of an app idea and gives a result that the builder can check.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a statement of the AI about its own work can be wrong",
+          "the amounts for ten guests can differ from the amounts in a recipe"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can cut an app into a first small piece whose output a person without code knowledge can verify.",
+        "inferredConcept": "Build in small steps that each have an observable, checkable result",
+        "selectedReason": "It stops after the reading step and shows the ingredients and amounts. The recipe has the same items, so she can compare them line by line.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "one part whose result she can compare with the recipe",
+          "The app reads the amounts from the photo, changes them for the guests, and prints a shopping list"
+        ],
+        "assumedKnowledge": [
+          "A statement by the tool that a result is correct is not a result to compare"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 19,
+      "questionKey": "aHnRD4gH9tE8",
+      "setup": "An AI tool built a page that adds up the daily hours of a digger. Last year, the mechanic wrote the hours on paper and added up each month by hand. This year, he still writes the daily hours on paper, but he copies each month's total from the page.",
+      "question": "Which test tells you if the page gives the correct total for a month?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Enter April of this year, and compare with the total on paper"
+        },
+        {
+          "label": "B",
+          "text": "Enter April of last year, and compare with the total on paper"
+        },
+        {
+          "label": "C",
+          "text": "Enter April of last year, and see if the page shows any error"
+        },
+        {
+          "label": "D",
+          "text": "Enter April of this year, and see if the total is usual for a digger"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a record whose totals did not come from the app that you test.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a page can calculate wrongly and show no error"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can recognize that a reference copied from the program under test proves nothing, and can pick the reference made by hand.",
+        "inferredConcept": "An expected value must come from a source independent of the thing under test",
+        "selectedReason": "The total of last April was added up by hand, so it is independent of the page. The daily hours to enter are also on paper.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "Last year, the mechanic wrote the hours on paper and added up each month by hand",
+          "he copies each month's total from the page"
+        ],
+        "assumedKnowledge": [
+          "A match with a copied result is not evidence"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 21,
+      "questionKey": "RxHFSQ39Ejnt",
+      "setup": "An AI tool built your lamp shop page. It shows twelve lamps as pictures, with no other text. Some visitors use a screen reader, a program that reads the text label of each picture aloud. An automatic check passes, because each picture has a label. Every label is the word \"image\".",
+      "question": "Which problem of these visitors did the check miss?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "They cannot make the program read the labels"
+        },
+        {
+          "label": "B",
+          "text": "They cannot tell one lamp from another lamp"
+        },
+        {
+          "label": "C",
+          "text": "They cannot notice that the page has pictures"
+        },
+        {
+          "label": "D",
+          "text": "They cannot move from one picture to the next"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a label that is present from a label that helps the visitor.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "a visitor who cannot see a picture depends on the words that the program reads"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player understands that an automatic accessibility check can prove that a label exists but not that the label is useful.",
+        "inferredConcept": "A check for presence does not judge the quality of the content",
+        "selectedReason": "The visitor hears \"image\" twelve times and no other text, so nothing separates one lamp from the next.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "Every label is the word \"image\"",
+          "with no other text"
+        ],
+        "assumedKnowledge": [],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 29,
+      "questionKey": "4CG0zjwH/WJ3",
+      "setup": "One request to an AI tool made a spreadsheet for your club. It imports the payments, adds them for each member, and then adds all members. It shows one total of $840. You add the payments in the file by hand and get $900.",
+      "question": "What keeps you from seeing which step lost the $60?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The first two steps give no result that you can see"
+        },
+        {
+          "label": "B",
+          "text": "You have no second spreadsheet to compare this one with"
+        },
+        {
+          "label": "C",
+          "text": "Your request did not include the correct total of $900"
+        },
+        {
+          "label": "D",
+          "text": "The spreadsheet has too many steps for one AI request"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose why a wrong final number does not point to the step that caused it.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a mistake in an early step changes the results of the later steps"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see that a chain of steps with only a final output hides the place of an error, and that visible intermediate results are what locate it.",
+        "inferredConcept": "Intermediate results must be observable to locate a fault in a multi-step process",
+        "selectedReason": "The only visible output is the last total. The import and the sums for each member are not shown, so the $60 could be lost in any step and nothing tells them apart.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "It shows one total of $840",
+          "It imports the payments, adds them for each member, and then adds all members"
+        ],
+        "assumedKnowledge": [
+          "A fault is located by a check of the result after each step"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 34,
+      "questionKey": "bXeTMl2vYB3W",
+      "setup": "You and a partner used an AI coding tool to build an app for a contest, and it runs on both of your laptops. You must upload the contest file in one hour. The judges will start the app from this file on an empty machine. You have time for one more check.",
+      "question": "Which last check comes closest to the start that the judges will do?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Start the app on your own laptop after a full restart"
+        },
+        {
+          "label": "B",
+          "text": "Start the contest file on a school laptop after a factory reset"
+        },
+        {
+          "label": "C",
+          "text": "Start the contest file on the laptop of your partner"
+        },
+        {
+          "label": "D",
+          "text": "Start the contest file from a new folder on your own laptop"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the start that shows if an app runs on a machine that never ran it.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "an app needs packages and settings as well as its own code",
+          "a factory reset removes installed programs",
+          "a restart and a new folder remove no installed program"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can choose a test environment that matches the target, without the tools and settings that remain on the machines of the developers.",
+        "inferredConcept": "Test the delivered package in a clean environment that matches the target",
+        "selectedReason": "A laptop after a factory reset has none of the installed parts of the team, and the check uses the contest file. It matches both conditions of the judges.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "from this file on an empty machine",
+          "it runs on both of your laptops"
+        ],
+        "assumedKnowledge": [
+          "A development laptop holds installed parts that an app can need",
+          "A factory reset removes installed programs and files"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 36,
+      "questionKey": "8NGSoilyJBGx",
+      "setup": "An AI tool built your calendar app and one test. The test takes a picture of the page and compares it with the design, which shows a delete button beside each entry. It uses the screen size and the entries of Mia. The test passes today, but Mia says that she cannot delete an entry.",
+      "question": "Which fault fits the words of Mia and also the passed test?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A press on the delete button starts no code"
+        },
+        {
+          "label": "B",
+          "text": "The delete button has the same color as the page"
+        },
+        {
+          "label": "C",
+          "text": "The delete button is outside the edge of the page"
+        },
+        {
+          "label": "D",
+          "text": "An entry on the calendar covers the delete button"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a fault that stays possible after a test of the look passed.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a test passes or fails",
+          "a button can be on a page with no code behind it"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can tell what a visual comparison test proves (appearance) from what it does not touch (behavior after a press).",
+        "inferredConcept": "A test shows only the property that it observes, so a check of appearance does not prove function",
+        "selectedReason": "A button without code behind it looks exactly as designed, so the picture matches, and a press does nothing. Each other fault changes the picture.",
+        "solutionMethod": "elimination",
+        "decisiveClues": [
+          "takes a picture of the page and compares it with the design",
+          "shows a delete button beside each entry",
+          "the screen size and the entries of Mia"
+        ],
+        "assumedKnowledge": [
+          "A button can look right and have no action connected to it"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 37,
+      "questionKey": "7ruQwYh5jNko",
+      "setup": "An AI tool built the sign-up form of your bakery. It passed ten tests. Each test used a new person and a correct email address. The form saves each account, with its paid orders, under the email address. A lost paid order costs you far more than a lost sign-up. You have time for one more test.",
+      "question": "Which sign-up do you try with your last test?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A new person signs up with a very long name"
+        },
+        {
+          "label": "B",
+          "text": "A new person types an email address without the @ sign"
+        },
+        {
+          "label": "C",
+          "text": "A new person leaves the email address empty"
+        },
+        {
+          "label": "D",
+          "text": "A customer signs up again with the same address"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the untested case whose fault costs the most.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a second save under the same name can replace the first one"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can choose the untested input that can cause the most costly failure, here a duplicate key that can overwrite stored data.",
+        "inferredConcept": "Risk-based choice of tests: spend limited effort where an untested case can do the most damage",
+        "selectedReason": "A second sign-up with a used address can replace the saved account and its paid orders. The other cases can lose only a sign-up of a person who has no orders.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "saves each account, with its paid orders, under the email address",
+          "A lost paid order costs you far more than a lost sign-up",
+          "Each test used a new person"
+        ],
+        "assumedKnowledge": [
+          "A second save under the same key can overwrite the first"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 39,
+      "questionKey": "rynofHGVdi2O",
+      "setup": "A beginner asks an AI tool for a small program that draws a seat plan, and adds a correction after each failure. The request now has 20 lines, and two of them disagree about the aisle. The program always puts chairs in the aisle. Another beginner gives the same tool six new lines, written from the goal. The aisle is now free, but two guests have no seat. Each request gave the same result in three runs.",
+      "question": "Which conclusion do the results of the two seat plan requests support?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The number of lines decides the result, and six lines are the right number"
+        },
+        {
+          "label": "B",
+          "text": "The tool can keep the aisle free, and the old request gets in the way"
+        },
+        {
+          "label": "C",
+          "text": "The tool cannot draw a correct plan, and a new request only moves the fault"
+        },
+        {
+          "label": "D",
+          "text": "The old request is almost complete, and one more line frees the aisle"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret what a new request with a different fault shows about the old request.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "the same result in several runs is less likely to be chance"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can draw a conclusion from a comparison of two prompts that goes no further than the evidence, and can see that a contradictory patched prompt is the obstacle.",
+        "inferredConcept": "When one input changes and the fault disappears, the fault lies in that input and not in the ability of the tool",
+        "selectedReason": "The same tool freed the aisle in three runs with another request, so it has the ability. The request is what changed, and the old one contains a conflict about the aisle.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "two of them disagree about the aisle",
+          "gives the same tool six new lines",
+          "The aisle is now free",
+          "the same result in three runs"
+        ],
+        "assumedKnowledge": [],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 45,
+      "questionKey": "nPW1ZZdGweJe",
+      "setup": "Your club has 2,000 members and a new sign-in page. Five friends tested the page while you sat beside them, and all five got in. Behind the page is only the training calendar. A member who cannot sign in phones you, and you can take ten calls in an evening.",
+      "question": "After this test, to whom do you open the page tonight?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Twenty members, because you can help the ones who fail"
+        },
+        {
+          "label": "B",
+          "text": "The five testers alone, because five friends are too few"
+        },
+        {
+          "label": "C",
+          "text": "The 2,000 members, because a member who fails can phone you"
+        },
+        {
+          "label": "D",
+          "text": "The 2,000 members, because each of the five testers got in"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret a small friendly test as support for a release that is as wide as the help you can give.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "a small share of 2,000 people is still many people",
+          "friends with help beside them can succeed where strangers fail"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can size the first release so that the likely failures stay within the support capacity, and does not read a small assisted test as proof for all users.",
+        "inferredConcept": "Staged release: limit the exposed group to the number of failures that you can handle",
+        "selectedReason": "Twenty members give new evidence, and the expected failures fit in ten calls. With 2,000 members, a failure rate of 1 percent already gives 20 calls. The low stakes make a wait with the five testers unnecessary.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "2,000 members",
+          "you can take ten calls in an evening",
+          "Behind the page is only the training calendar",
+          "while you sat beside them"
+        ],
+        "assumedKnowledge": [
+          "Five successes do not show a failure rate near zero",
+          "A release can go to a small group first"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 49,
+      "questionKey": "JMltnAutwuGU",
+      "setup": "An AI tool redraws a printed map as a web page. Two trials started from the same first version. In trial 1, the tool wrote each instruction in a second, and each round moved further from the print. In trial 2, you wrote each in five minutes, and each round came closer. An hour is left for trial 3.",
+      "question": "Who writes the instructions in trial 3 to bring the map closer to the print?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The tool, because it finishes many more rounds in the hour"
+        },
+        {
+          "label": "B",
+          "text": "Both in turns, because two sides notice more differences"
+        },
+        {
+          "label": "C",
+          "text": "The tool at first, because you can correct its map later"
+        },
+        {
+          "label": "D",
+          "text": "You, because your slow rounds go the correct way"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose who writes the next instructions from the results of two trials.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "an hour is enough for several instructions of five minutes"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can put the direction of progress above the speed of the rounds when choosing who guides an iterative AI task.",
+        "inferredConcept": "Fast iteration helps only when the feedback points toward the goal",
+        "selectedReason": "Your rounds improve the map, and an hour gives time for up to about twelve of them. More rounds from the tool only increase the distance from the print.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "each round moved further from the print",
+          "each round came closer",
+          "An hour is left for trial 3"
+        ],
+        "assumedKnowledge": [],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 54,
+      "questionKey": "B8crCP/IeGe5",
+      "setup": "Version 4 of your bakery app passed its checks. Version 5 added a login, a color theme and a new date format. Now the list shows new orders and none of the old ones. Both kinds are in the same storage file, and their dates are written in the same way. Only the new orders name a customer.",
+      "question": "Which change in version 5 best explains the missing bakery orders?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The update makes the app read orders from a new place"
+        },
+        {
+          "label": "B",
+          "text": "The login makes the list show the orders of one person"
+        },
+        {
+          "label": "C",
+          "text": "The date format makes the old dates impossible to read"
+        },
+        {
+          "label": "D",
+          "text": "The theme gives the old orders the color of the page"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose which of three changes made at the same time explains a new fault.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a login tells the app which person uses it",
+          "an app can show only the records that belong to one person"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can match a symptom to one of several changes by the property that separates the affected records from the unaffected ones.",
+        "inferredConcept": "Find a cause by the difference between the cases that fail and the cases that work",
+        "selectedReason": "The customer name is the one difference between the visible and the missing orders. A login that selects orders by person drops each order that names nobody.",
+        "solutionMethod": "elimination",
+        "decisiveClues": [
+          "Only the new orders name a customer",
+          "in the same storage file",
+          "their dates are written in the same way"
+        ],
+        "assumedKnowledge": [
+          "A login often filters a list to the records of the person who is signed in"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 56,
+      "questionKey": "3AeozSaXVfSJ",
+      "setup": "Eight colleagues open your new flower shop page on the same kind of laptop. Each one orders a bouquet with no problem. A ninth colleague opens it on her phone and cannot reach the order button. Other shop pages work on her phone. Your customers use phones.",
+      "question": "How do you read the nine reports together?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The page has a fault on laptops too, which the eight missed"
+        },
+        {
+          "label": "B",
+          "text": "The page is fine, and one report against eight is an accident"
+        },
+        {
+          "label": "C",
+          "text": "The page has a fault on her phone, which laptops did not show"
+        },
+        {
+          "label": "D",
+          "text": "Her phone has a fault, which the eight good orders confirm"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret many equal reports and one different report by the device that each one used.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "a page can look different on a phone and on a laptop"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player sees that many passes in one environment say nothing about a different environment.",
+        "inferredConcept": "Repeated passes under one condition are not evidence for an untested condition.",
+        "selectedReason": "The device is what differs between the passes and the failure. The phone works with other shops, so the page is at fault there.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "on the same kind of laptop",
+          "on her phone and cannot reach the order button",
+          "Other shop pages work on her phone"
+        ],
+        "assumedKnowledge": [
+          "A page can have a different layout on a phone screen."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 57,
+      "questionKey": "ewmouh9wWFfq",
+      "setup": "An AI in your code editor built the member export of your choir app, and it writes that all tests pass. Last month it wrote the same, and the print shop got a file with no addresses. In a study of chats in such editors, developers handed checks to the AI instead of checking the output themselves.",
+      "question": "Which step replaces this habit before the next file goes to the print shop?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Ask the AI to list each field that the export writes to the file"
+        },
+        {
+          "label": "B",
+          "text": "Ask the AI to run all its tests again, and read the report"
+        },
+        {
+          "label": "C",
+          "text": "Press the export button, and wait for the success message"
+        },
+        {
+          "label": "D",
+          "text": "Open the file, and read the rows of three members"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a check that looks at the result, and not at a report of the AI about the result.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a person can open an exported file and read its rows"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player inspects the real output personally and does not accept a report from the tool that made it.",
+        "inferredConcept": "Verify the artifact directly, independent of the claims of its producer.",
+        "selectedReason": "The habit is to let the AI do the check. D is the only step in which a person looks at the content of the file.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "Last month it wrote the same, and the print shop got a file with no addresses",
+          "handed checks to the AI instead of checking the output themselves"
+        ],
+        "assumedKnowledge": [
+          "A success message shows that the export ran, not that its data is complete."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 59,
+      "questionKey": "UO1Phfc3Hx5D",
+      "setup": "You learn to program. Your request to the AI was: \"Add a button with the text Save draft.\" The button works, but it says \"Save darft\". You search the project, and you find that text in one line of one file. A colleague must read each line that changes today.",
+      "question": "How do you correct the text on the button?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Send the same request again, and take the new button"
+        },
+        {
+          "label": "B",
+          "text": "Correct the word in that line, and keep the rest"
+        },
+        {
+          "label": "C",
+          "text": "Add a spelling rule to the request, and send it again"
+        },
+        {
+          "label": "D",
+          "text": "Ask the AI to write the file again with correct spelling"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a direct repair when the request was correct and the faulty line is known.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "how to change a word in a file",
+          "an AI that generates code again can change other lines too"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player makes a tiny known repair by hand and does not generate the code again.",
+        "inferredConcept": "Match the size of a change to the size of the defect.",
+        "selectedReason": "The place of the error is known, so one edited line repairs it and gives the colleague one line to read.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "you find that text in one line of one file",
+          "A colleague must read each line that changes today"
+        ],
+        "assumedKnowledge": [
+          "A new generation can change lines that were already correct."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 65,
+      "questionKey": "djFFoS6xGamk",
+      "setup": "A shop owner writes a list for price labels: 40 mm wide, black digits, two decimals. The owner accepts every label that meets the list. The list gives no reasons for its rules. An AI tool reads the list, makes ten labels and can measure them. One label is 38 mm wide.",
+      "question": "What can the tool do for the owner, now that the list exists?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It can find wrong labels, because the list defines them"
+        },
+        {
+          "label": "B",
+          "text": "It can skip the check, because it read the list first"
+        },
+        {
+          "label": "C",
+          "text": "It can set new rules, because it knows all the old ones"
+        },
+        {
+          "label": "D",
+          "text": "It can only make labels, because the owner alone knows good ones"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a comparison with a complete written goal from the choice of the goal.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "a tool can compare a measured width with a written width"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that explicit measurable criteria let a tool check its own output.",
+        "inferredConcept": "A written, measurable acceptance criterion makes automatic verification possible.",
+        "selectedReason": "The criteria are complete and measurable, and the tool can measure. It can thus detect the 38 mm label against the 40 mm rule.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "40 mm wide",
+          "The owner accepts every label that meets the list",
+          "can measure them",
+          "One label is 38 mm wide"
+        ],
+        "assumedKnowledge": [],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 68,
+      "questionKey": "DP65BFW5QaVE",
+      "setup": "Lena, a developer, and Omar, a beginner, each built a shop app with AI. Both rate their own app eight out of ten. Lena placed an order in hers and found two faults. Omar saw only his start page and found none. In a survey, the capacity to check such apps differed with the experience of the builder.",
+      "question": "Which missing fact do you need to compare how well the two apps work?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "How a third person rates the two start pages"
+        },
+        {
+          "label": "B",
+          "text": "What Omar finds when he places an order in his app"
+        },
+        {
+          "label": "C",
+          "text": "How sure Omar is that his app deserves an eight"
+        },
+        {
+          "label": "D",
+          "text": "What Lena finds when she places an order in his app"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret two equal ratings by the check, and by the person who did the check.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "a start page does not show if an order works"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player sees that a fair comparison needs the same test by an equally able tester on both apps.",
+        "inferredConcept": "Hold the measurement method and the observer constant when you compare two things.",
+        "selectedReason": "Lena's order in Omar's app holds the test and the tester constant. An order by Omar changes the tester, and a beginner can miss faults that Lena sees.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "Lena placed an order in hers and found two faults",
+          "Omar saw only his start page",
+          "the capacity to check such apps differed with the experience of the builder"
+        ],
+        "assumedKnowledge": [
+          "A comparison is fair only when both sides get the same check."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 69,
+      "questionKey": "dvYc4AEtMFd7",
+      "setup": "You add three items to a theater site: a payment button, a page that confirms the payment, and a seating map. The button and the map go on the ticket page. The button and the confirmation page do not work without each other. After each change, you run a check.",
+      "question": "How do you divide the three items, so that a failed check leaves few possible causes?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Into two changes, with the two payment items together"
+        },
+        {
+          "label": "B",
+          "text": "Into one change, with all three items together"
+        },
+        {
+          "label": "C",
+          "text": "Into two changes, with the two ticket page items together"
+        },
+        {
+          "label": "D",
+          "text": "Into three changes, with each item on its own"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish the smallest change that a check can pass from the smallest item on a list.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "a check passes only if the part that it uses works"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player divides work into the smallest parts that can work and be checked alone.",
+        "inferredConcept": "Split work along dependencies, not along location, so that each part is testable.",
+        "selectedReason": "The two payment items work only as a pair, so they form one change. The map is independent, so it gets its own change and its own check.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "do not work without each other",
+          "After each change, you run a check"
+        ],
+        "assumedKnowledge": [
+          "A check of an incomplete feature fails even when its code is correct."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 72,
+      "questionKey": "F70ryBKXqd+l",
+      "setup": "In a demo, an AI tool built the server code of a photo blog in a popular framework, and it worked. Your team must write server code for warehouse stock in an old framework that few people know. In a benchmark, AI models failed more often in less popular frameworks. You have one afternoon for a trial.",
+      "question": "Which trial tells you most about the tool in your warehouse work?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The photo blog of the demo, in another popular framework"
+        },
+        {
+          "label": "B",
+          "text": "The whole stock service, in the popular framework"
+        },
+        {
+          "label": "C",
+          "text": "A small stock service, in the old framework"
+        },
+        {
+          "label": "D",
+          "text": "Ten questions on the old framework, with known answers"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a trial that uses the framework of the real work.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a framework decides how a developer must write the code",
+          "an answer about a framework is not code that runs"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player designs a small trial that keeps the conditions that matter in the real work.",
+        "inferredConcept": "Evaluate a tool on a representative sample of the real work.",
+        "selectedReason": "It uses the real framework, the real type of task and a size that fits an afternoon.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "in an old framework that few people know",
+          "failed more often in less popular frameworks",
+          "one afternoon for a trial"
+        ],
+        "assumedKnowledge": [
+          "Correct answers about a framework do not prove correct code in it."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 78,
+      "questionKey": "X5gwbn8YRXJo",
+      "setup": "Students repair six small programs, with a compiler message or with an AI explanation. The explanations make the errors clearer to them, but the repair is faster in only one program. Mia is one of the students. She plans her next repairs with AI explanations: \"I understand each error at once, so I need half the time.\"",
+      "question": "Which false belief is behind the plan that Mia makes?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "An AI explanation of an error also changes the code"
+        },
+        {
+          "label": "B",
+          "text": "An AI explanation is clearer than a message of the compiler"
+        },
+        {
+          "label": "C",
+          "text": "An error that is easy to understand is quick to repair"
+        },
+        {
+          "label": "D",
+          "text": "Practice with the first programs makes later repairs quicker"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a plan that takes a clear explanation of an error for a quick repair.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a compiler message reports an error in the code"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see that a clearer explanation of an error does not by itself make the repair faster, and can find that hidden step in a plan.",
+        "inferredConcept": "Better comprehension of a problem is not the same as faster completion of the work",
+        "selectedReason": "Mia says that she understands each error at once, \"so\" she needs half the time. That step is valid only if easy understanding gives a quick repair, and the result of one faster program in six speaks against it.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "The explanations make the errors clearer to them, but the repair is faster in only one program",
+          "I understand each error at once, so I need half the time"
+        ],
+        "assumedKnowledge": [],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 84,
+      "questionKey": "DE/9JLmqz9CC",
+      "setup": "A chemist builds a web page with an AI tool. The page converts lab units and saves each sample. She gave the tool only the formulas. She worked out 50 samples by hand, and all results match. A month later, a stranger emails her a correct list of her saved samples.",
+      "question": "Which gap in her check explains the email from the stranger?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "She did not check how long the page keeps each sample"
+        },
+        {
+          "label": "B",
+          "text": "She did not check what other people can open on the page"
+        },
+        {
+          "label": "C",
+          "text": "She did not check what the AI tool learned about her samples"
+        },
+        {
+          "label": "D",
+          "text": "She did not check if the page saves each sample correctly"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a fault that lies outside the subject that the builder can judge.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a web page can show saved data to anybody when nothing limits the access"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can tell a test of correct results from a test of access to stored data, and can match the symptom to the missing access check.",
+        "inferredConcept": "Correct output does not show that data is protected, so access needs its own check",
+        "selectedReason": "The stranger has the saved samples, so a person without permission can reach them. Her check covered only the numbers and not the access of other people.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "saves each sample",
+          "a stranger emails her a correct list of her saved samples",
+          "She gave the tool only the formulas"
+        ],
+        "assumedKnowledge": [
+          "Data that a web page saves can be open to other people when nobody sets a limit on access"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 87,
+      "questionKey": "hlA2xeZiUTbe",
+      "setup": "A colleague gave the paid version of an AI product a small part of your swim school app. The result scored ten out of ten on her checks. Your team will use the free version. It has the same screens and buttons, but a different model writes the code.",
+      "question": "What can you use again from her trial to judge the free version?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Her task and her checks, because they fit your app"
+        },
+        {
+          "label": "B",
+          "text": "Her finished code, because it shows the usual quality"
+        },
+        {
+          "label": "C",
+          "text": "Her score, because both versions are the same product"
+        },
+        {
+          "label": "D",
+          "text": "Her score, but a little lower because the free version is cheaper"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish the parts of a trial that carry over to another version from the parts that do not.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "the model is the part of an AI product that writes the code"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a result belongs to the model that made it, and that the test itself can run again on another model.",
+        "inferredConcept": "An evaluation transfers to a new system as a procedure, and its result does not transfer",
+        "selectedReason": "A different model writes the code in the free version, so the score and the code of the paid version say nothing certain about it. The task and the checks come from the app and can run again.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "a different model writes the code",
+          "a small part of your swim school app"
+        ],
+        "assumedKnowledge": [
+          "The quality of generated code depends on the model and not on the screens of the product"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 93,
+      "questionKey": "nsn/2wpif/h4",
+      "setup": "Your chat has 200 messages, and many describe the page Offers. Yesterday your team dropped that page in a meeting. A file on your laptop lists the current pages. You now start a new part of the project, which is a menu with all pages. The AI sees only its own chat.",
+      "question": "How do you start the work on the menu?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Open a new chat, and paste the page list into it"
+        },
+        {
+          "label": "B",
+          "text": "Open a new chat, and ask the AI for the menu"
+        },
+        {
+          "label": "C",
+          "text": "Open a new chat, and paste the old messages into it"
+        },
+        {
+          "label": "D",
+          "text": "Stay in this chat, and ask the AI for the menu"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose which facts to bring to a new chat when a new part of the project starts.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a new chat starts with no messages of the old one"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can choose a clean context for a new task and supply the current facts that the AI cannot see.",
+        "inferredConcept": "A new task needs a fresh context that contains the current facts and leaves out the outdated ones",
+        "selectedReason": "The old chat holds outdated facts about Offers, and a new chat holds no facts about the pages. A new chat with the current list has the correct facts and no old ones.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "many describe the page Offers",
+          "Yesterday your team dropped that page in a meeting",
+          "A file on your laptop lists the current pages",
+          "The AI sees only its own chat"
+        ],
+        "assumedKnowledge": [
+          "Old messages in a chat influence the next answers of the AI"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 99,
+      "questionKey": "a9S1RRhs6PUB",
+      "setup": "An AI design tool made the screen of a delivery app. On white, it shows the order number in black and the address in light gray. Both are plain text in the same size. The testers read both. Some drivers can make out the order number but not the address.",
+      "question": "Which problem of this generated screen do these drivers meet?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The address stands too close to the order number"
+        },
+        {
+          "label": "B",
+          "text": "The address and its background are too similar in color"
+        },
+        {
+          "label": "C",
+          "text": "The letters of the address are too small to read"
+        },
+        {
+          "label": "D",
+          "text": "The address has no label that a screen reader can speak aloud"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a contrast problem that some users meet and the testers did not.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a text is difficult to see when its color is close to the color behind it",
+          "a screen reader speaks the text of a screen"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can recognize low color contrast as the reason that some people cannot read a text that the testers can read.",
+        "inferredConcept": "Text needs enough contrast with its background for all of its users",
+        "selectedReason": "The color is the only stated difference between the two texts. Light gray on white has little contrast, so people with weaker sight or in bright light cannot read it.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "On white, it shows the order number in black and the address in light gray",
+          "Both are plain text in the same size"
+        ],
+        "assumedKnowledge": [
+          "Light gray text on white is hard to read for some people"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 100,
+      "questionKey": "I9iO2EC+xrV5",
+      "setup": "Four students tested your family photo app and found no fault. On the phone of your grandmother, the Share button is outside the screen. She uses the largest text size, and the students use the normal size. A friend suggests a test with ten more students, who also use the normal size.",
+      "question": "Why can this larger test miss the next fault of this kind?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The new testers have no written list of the screens to open"
+        },
+        {
+          "label": "B",
+          "text": "The new testers get too little time to find a hidden fault"
+        },
+        {
+          "label": "C",
+          "text": "Ten more testers are too few to meet such a rare fault"
+        },
+        {
+          "label": "D",
+          "text": "The new testers see the same layout as the first four"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish more testers from testers who use the app in another way.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "larger text takes more space on a screen"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that more testers with the same settings do not extend what a test covers.",
+        "inferredConcept": "The variety of conditions in a test decides what it can find, and the number of similar testers does not",
+        "selectedReason": "The fault comes with the largest text size. Testers with the normal size get the layout that already looked correct, so their number does not help.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "She uses the largest text size, and the students use the normal size",
+          "ten more students, who also use the normal size"
+        ],
+        "assumedKnowledge": [
+          "A larger text size changes the layout of a screen"
+        ],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

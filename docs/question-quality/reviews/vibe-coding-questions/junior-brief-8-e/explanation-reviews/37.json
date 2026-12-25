@@ -1,0 +1,26 @@
+{
+  "explanationKey": "ZZZtOzezUndJ",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "List the cases that your tests did not try, and spend scarce test time on the gap whose failure costs the most.",
+    "situation": "A script moves invoices to a new archive. It was tried on small invoices with one page. Before tonight's run you can try one more case: an invoice with a long title, which can get an ugly file name, or a run that stops halfway, after which the script deletes the originals.",
+    "action": "Try the run that stops halfway, because lost originals cost far more than an ugly file name.",
+    "difference": "The task is a file migration and not a form. The deciding fact is an interrupted run that deletes originals, and not a second record under the same key.",
+    "stopsWhere": "It gives no clear advice when the most expensive gap is almost impossible and a cheaper gap occurs each day, because it does not weigh the chance of a failure.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that 'a second sign-up with the same address can replace the old account and its orders', which supports the repeated sign-up of a customer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The ten tests with new people, the paid orders and the three other sign-ups are all in the displayed text, and no answer is named by a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It joins the storage under the address to the possible loss of paid orders, and it says that the ten tests 'cannot show this'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the address without the @ sign reads that it is also untested, but that 'a new person has no orders yet, so the worst result there is a lost sign-up'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so there is no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives a step for work: 'list what your tests did not try, and test the most expensive gap first'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the storage key, the cost of a lost order and the new person in each test. That a second save can replace the first is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding is present, so no cause is given for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first two sentences give the highest cost, the person who can suffer it, and the storage under one address that lets a second save replace the first.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of the most expensive untested gap decides which case to try before a file migration, which is a different task with a different deciding fact.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "kXFvn8LN3hAt",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A person who writes a request in Portuguese to a model with a slight English advantage.",
+      "inEvidence": "Code models that received requests in languages other than English, and non-native English speaking students.",
+      "standing": "match",
+      "explanation": "A Portuguese request is an example of a request \"in a language other than English\", and \"slightly higher\" agrees with the result for current commercial models.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The request leaves out a group, the cousins who share a home, and an exact translation keeps the gap.",
+      "inEvidence": "The same benchmark tasks in different languages. Nothing says that a task had a missing rule.",
+      "standing": "different",
+      "explanation": "The studies changed the language of the request. The setup has a request with missing content, and the language is not the reason for the wrong price. The claim did not study this situation.",
+      "suggestedFix": "Give the player a complete Portuguese request, and ask how much an English translation is likely to help with a current commercial model."
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The AI still reads a rule for brothers and sisters only.",
+      "inEvidence": "pass@1 on function-level tasks, and the difficulty of students to name programming terms.",
+      "standing": "different",
+      "explanation": "The correct answer is about a requirement that stays absent after a translation. The claim measures accuracy by language. The necessary fact, that a translation does not add a missing rule, comes from the meaning of \"exact translation\" and not from the claim.",
+      "suggestedFix": "Make the small gain in accuracy the correct answer, or connect the question to a claim about requests that leave out key details."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "English gives a slight advantage on coding tests.",
+      "inEvidence": "Other languages cost accuracy, and current commercial models show \"only a slight English advantage\".",
+      "standing": "match",
+      "explanation": "The part of the setup that uses the finding has the correct direction.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"your AI model scores slightly higher on coding tests in English\"",
+      "inEvidence": "Function-level benchmarks, with larger losses for open-source models.",
+      "standing": "match",
+      "explanation": "The setup limits the advantage to one model and to coding tests, so a player does not apply it to all models.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The plan of the friend certainly leaves the missing rule.",
+      "inEvidence": "Moderate grade for the effect of the language.",
+      "standing": "match",
+      "explanation": "The firm answer follows from the word \"exact\" and from the quoted request. The question does not make the language effect more certain than the claim does.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"Function-level benchmarks: nine code models in 2024, three reasoning models on HumanEval-XL in 2026\" and \"A 2024 study found non-native English speaking students could solve problems by prompting in their own language\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The missing words, and not the language, leave the price wrong.",
+      "inEvidence": "Differences in accuracy between languages.",
+      "severity": "none",
+      "explanation": "The question does not present a language difference as the cause of the wrong price. It says the opposite.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The model of the player has a slight English advantage.",
+      "inEvidence": "Three named models showed a slight advantage.",
+      "severity": "none",
+      "explanation": "The setup gives the score of this model as a fact of the scenario, and the correct answer does not depend on it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "An exact translation does not add the cousins.",
+      "inEvidence": "No rate for omitted rules.",
+      "severity": "none",
+      "explanation": "The question does not change a frequent result into a certain one. Its certainty comes from the text of the request.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The price of the cousins is wrong because the request does not name them.",
+      "inEvidence": "Benchmark differences between languages.",
+      "severity": "none",
+      "explanation": "The question rejects the use of a benchmark difference as the explanation for one wrong price.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A slight English advantage for one model with a Portuguese request.",
+      "inEvidence": "Chinese instructions in one study, and a slight advantage for three commercial models in another.",
+      "severity": "none",
+      "explanation": "The question makes no statement about all models or all languages.",
+      "suggestedFix": ""
+    }
+  ]
+}

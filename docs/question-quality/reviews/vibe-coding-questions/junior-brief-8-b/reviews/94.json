@@ -1,0 +1,41 @@
+{
+  "questionKey": "0/HZyrplaXaw",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Chats that read an old project file build for one store, and a chat without the file asks for the number. What causes the wrong assumption?",
+  "inferredObjective": "The player uses a comparison with and without the project file to find that outdated instructions cause the wrong output.",
+  "givenInformation": [
+    "Each new chat reads the project file first.",
+    "The file is a year old.",
+    "The second store opened last month.",
+    "Chats with the file build for one store.",
+    "A chat without the file asks how many stores there are."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "Without the file the AI asks, so the file supplies the idea of one store. The file is older than the second store, so it describes the earlier shop.",
+  "confidence": 0.95,
+  "inferredConcept": "Standing instructions that nobody updates continue to steer the tool with old facts.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["You wrote it a year ago", "Last month the shop opened a second store", "It asks you how many stores the shop has"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "Nobody updated the file after the second store opened.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup gives a year as the age of the text and names no later edit." },
+    { "text": "One test chat shows the usual behavior of the AI without the file.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The file does not mention the number of stores, and the AI fills the gap with one store.", "answer": "C", "removedByText": true, "resolvedBy": "The test shows that the AI asks when it has no number." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "One store is the usual case, so an AI takes it as a default.", "assumptions": ["The AI fills a missing number without a question."], "contradictsScenario": true, "standing": "wrong", "reason": "In the test the AI had no number, and it asked for one.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The file is the only difference between the two kinds of chat, and its text is older than the change.", "assumptions": ["The file still has its text of a year ago."], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the wrong pages and also the question in the test chat.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The file does not mention the second store, so it lacks a fact about the stores.", "assumptions": ["A gap in the file leads to one store."], "contradictsScenario": true, "standing": "wrong", "reason": "A gap leads to a question, as the test shows. The problem is an old fact and not a short text.", "resolvedBy": "" },
+    { "answer": "D", "argument": "If the chat starts too early, the file has no effect on the pages.", "assumptions": ["The chat reads the file late."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that each chat reads the file first, and a chat without it asks.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

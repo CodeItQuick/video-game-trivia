@@ -1,0 +1,55 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798199597890",
+  "questions": [
+    {
+      "position": 22,
+      "questionKey": "SPEXxbS7YrqV",
+      "setup": "On your computer, your app accepts a photo from your phone. On their own computers, two customers get an error when they upload a scan. Both scans come from the same model of scanner. One customer sends you the scan. It opens normally on your computer, but your app gives the same error.",
+      "question": "What does your own test with the scan add to the report for the AI?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The fault comes with the file, and not with their computers"
+        },
+        {
+          "label": "B",
+          "text": "The fault is in the scanner, and not in your app"
+        },
+        {
+          "label": "C",
+          "text": "The fault depends on the file size, and not on the file type"
+        },
+        {
+          "label": "D",
+          "text": "The fault affects each scan, and not only this model"
+        }
+      ]
+    },
+    {
+      "position": 47,
+      "questionKey": "MEJqVnYCYmMP",
+      "setup": "Your sales import passed its check: it lists January to December in order. Your chart passed too: you typed the months as 01 to 12, and it sorted them correctly. You connect the two parts and change neither. The chart now starts with April, August and December.",
+      "question": "What do the two passed checks and the new chart show together?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The chart check did not use months as the import writes them"
+        },
+        {
+          "label": "B",
+          "text": "One of the two checks reported a pass for a wrong result"
+        },
+        {
+          "label": "C",
+          "text": "The connection changed a part that had passed its check"
+        },
+        {
+          "label": "D",
+          "text": "The import sends the months to the chart in a mixed order"
+        }
+      ]
+    }
+  ]
+}

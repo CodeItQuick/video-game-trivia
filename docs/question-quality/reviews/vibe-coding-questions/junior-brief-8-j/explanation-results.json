@@ -1,0 +1,23 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "results": [
+    {
+      "position": 11,
+      "questionKey": "xlWpWmaF9LqK",
+      "explanationKey": "iIPf+pw18Od2",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A tool applies its own meaning of a word until the request states the meaning of the person, so find the word with two meanings and write down what it means in your case.",
+        "situation": "A gym manager asks an AI tool for a report that counts active members. The tool counts each person with a paid contract. The manager wants only the people who visited the gym in the last 30 days, because she plans the number of trainers from the count.",
+        "action": "She writes in the request that an active member is a person who visited at least one time in the last 30 days, and she does not only ask for a better count of active members.",
+        "difference": "The task is a count of people for staff planning, not the start time of an overdue list. The deciding fact is which behavior puts a person in a group, visits or payment, and not a closing time plus an extra hour.",
+        "stopsWhere": "The principle gives no advice when both sides already share the meaning and the code calculates it incorrectly, for example with a wrong time zone. Another statement of the meaning does not repair that defect.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

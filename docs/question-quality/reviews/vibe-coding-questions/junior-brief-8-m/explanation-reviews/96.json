@@ -1,0 +1,81 @@
+{
+  "explanationKey": "bUAEzF6vnW8R",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Split the elapsed time into the periods when a worker is active and the gaps when it waits for someone. The totals show where the time went, but they do not show why.",
+    "situation": "A team wants to deliver pull requests faster and has budget for one change. For a typical pull request, the automated checks run for 12 minutes, the reviewer reads for 20 minutes, and the pull request is open for two days. A colleague proposes faster build servers.",
+    "action": "Compare the active minutes with the open time first. Almost all of the two days is a gap between activities, so do not buy the servers. Ask why the pull requests wait for a reviewer, because the times do not give that cause.",
+    "difference": "The task is to choose an investment in a process between people, not to read which conclusion a chat log supports. The deciding fact is that the proposed change acts on a small active part of the elapsed time, not that a tool has no message between turns.",
+    "stopsWhere": "It gives wrong advice when work continues in the gaps, for example when a background agent runs after the visible turn ends. Then a gap in the log is not waiting time.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "It gives nine minutes of work in 94 minutes and says that \"in the other 85 minutes, the tool had no message to work on\". The sums are correct and support that the tool waited for most of the time.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The two, three and four minutes, the 94 minutes, the forgotten page and the different change in each turn all come from the displayed log. No answer is named by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the rule that the tool \"works only during a turn\" and then subtracts the turn minutes from the full period. That is a reason and not a repetition of the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A player who blamed the longer chat reads that each turn was a little longer, but \"each turn made a different change, so the length of the chat is only one possible reason\". This accepts the true trend and rejects the cause.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The finding is attributed to \"Records of GitHub Copilot\" and stays inside the claim: quick turns and idle minutes between them. The advice comes later and is marked with \"As practical advice\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It names the product, the month and the population: \"GitHub Copilot from June 2026, with 3.2 million users\". The answer rests on the log itself, so the omitted Claude Code and Codex sessions change nothing for the player.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The player learns to look at the times before a judgment about a slow result, and to \"write down the open test before you leave\". Both are actions at work.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the three time ranges, the definition of a turn, the different changes and the message about the page. The explanation only calculates from them.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-cause",
+      "passes": true,
+      "reason": "It gives no cause for the idle periods of the users and says so: \"The records do not show why people were away.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "starts-with-principle",
+      "passes": true,
+      "reason": "The first sentence gives the idea that time between turns is time that the tool waits. The second gives the deciding fact, nine of the 94 minutes. The study comes much later.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "transfers",
+      "passes": true,
+      "reason": "The split between active time and waiting time also decides whether faster build servers help a slow pull request. That is a different task with a different deciding fact.",
+      "suggestedFix": ""
+    }
+  ]
+}

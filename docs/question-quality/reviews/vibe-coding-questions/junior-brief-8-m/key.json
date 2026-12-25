@@ -1,0 +1,62 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798200704344",
+  "questions": [
+    {
+      "position": 96,
+      "questionKey": "U6CrWzZmM2Ti",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Iteration & Repair",
+        "Return to Work"
+      ],
+      "intent": {
+        "learningObjective": "Interpret the times of a log to see on which side the work waited.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a junior developer who builds apps with AI",
+        "requiredKnowledge": [
+          "how to calculate the minutes between two times"
+        ],
+        "essentialContext": [
+          "Decisive clue: the three turns take two, three and four minutes, and the log covers 94 minutes",
+          "a turn starts with your message and ends when the AI is done",
+          "each turn made another change"
+        ],
+        "misconceptionTested": "a long wait in work with an AI comes from the AI",
+        "evidenceClaimIds": [
+          "vibe_coding-49"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Two things that happen one after the other are cause and effect.",
+            "whyPlausible": "A long break does often come before a lost thought.",
+            "whyIncorrect": "The times show how long the break was, and they do not show why you forgot the page.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The time between two messages is the working time of the AI.",
+            "whyPlausible": "A slow answer is a common reason to wait with many tools.",
+            "whyIncorrect": "The three turns take nine minutes together, and the log covers 94 minutes.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A pattern in three times shows its cause.",
+            "whyPlausible": "The turns do become longer, from two to four minutes.",
+            "whyIncorrect": "Each turn made another change, so the times do not separate the length of the chat from the size of the change.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

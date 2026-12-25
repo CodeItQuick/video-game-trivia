@@ -1,0 +1,41 @@
+{
+  "questionKey": "/yBmiyjEL4UB",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The AI's claim of passed tests was wrong before and let a file with no addresses reach the printer. What additional check catches such a file this time?",
+  "inferredObjective": "The player can replace the AI's own assurance with a direct look at the output against an independent source.",
+  "givenInformation": ["An AI built the member export", "It says that all tests pass", "It said the same last month and confirmed it when asked", "The print shop then received a file with no addresses"],
+  "explanationOnly": ["The app is for a choir"],
+  "selectedAnswer": "B",
+  "selectedReason": "The earlier failure was in the file itself while the AI's words were positive. A look at the real file against another source shows absent or wrong addresses.",
+  "confidence": 0.96,
+  "inferredConcept": "Verify the actual result against an independent source, not against the word of its producer.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Last month it wrote the same words", "the AI said yes", "a file with no addresses"],
+  "assumedKnowledge": ["Tests can pass although the output is wrong"],
+  "assumptions": [
+    { "text": "The AI's confirmation did not find the fault last month", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A paper list of members with addresses is available, because the answer names it", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Fresh output that a person reads is better than a sentence that says the tests pass.", "assumptions": ["A test checks the addresses in the file"], "contradictsScenario": true, "standing": "wrong", "reason": "The same claim of passed tests came before a bad file, so a repeat of those tests can miss the same fault.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A direct comparison shows in minutes if the file holds the addresses and if they are correct.", "assumptions": ["Three members are enough to show a field that is absent for all"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only step that examines the item that goes to the print shop.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A list of fields makes an absent address field visible before anything is sent.", "assumptions": ["The AI's list agrees with the real file"], "contradictsScenario": true, "standing": "wrong", "reason": "It depends again on a statement by the AI, and such a statement was false last month.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A person runs the real function and sees that it finishes.", "assumptions": ["A success message proves complete contents"], "contradictsScenario": false, "standing": "wrong", "reason": "The message shows that an export ended, and it does not show that addresses are in the file.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"the paper list\" appears for the first time in the answer. The setup does not say that the choir has such a list, or that it holds addresses.",
+      "recommendation": "Say in the setup that the choir keeps a paper list of its members and their addresses."
+    }
+  ],
+  "verdict": "keep"
+}

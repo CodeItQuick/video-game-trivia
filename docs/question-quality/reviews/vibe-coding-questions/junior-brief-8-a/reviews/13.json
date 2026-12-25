@@ -1,0 +1,42 @@
+{
+  "questionKey": "kXFvn8LN3hAt",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A request leaves out the cousins who also get a discount. A friend wants to translate it word for word into English. Which problem stays after the translation?",
+  "inferredObjective": "The player sees that a faithful translation keeps a gap in the content, so the missing rule itself must go into the request.",
+  "givenInformation": [
+    "Brothers, sisters and cousins who share a home get the discount.",
+    "The Portuguese request names only brothers and sisters.",
+    "The author left the cousins out because no short word came to mind.",
+    "Only the price for those cousins is wrong.",
+    "The friend offers an exact translation into English.",
+    "The model scores slightly higher on coding tests in English."
+  ],
+  "explanationOnly": ["The model scores slightly higher on coding tests in English."],
+  "selectedAnswer": "D",
+  "selectedReason": "An exact translation says the same thing in another language. The request then still omits the cousins, and their price stays wrong.",
+  "confidence": 0.97,
+  "inferredConcept": "A change of the form of a specification does not repair a requirement that the specification omits.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["says only \"brothers and sisters\"", "Only their price is wrong", "exact English translation"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The translation adds nothing that the Portuguese text does not say.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup calls the translation exact." },
+    { "text": "The wrong price comes from the omitted cousins and not from the language skill of the model.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that every other price is right." }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for any difficulty that remains when the request is English and the school is Portuguese.", "answer": "C", "removedByText": true, "resolvedBy": "The words \"Only their price is wrong\" limit the unsolved problem to the cousins." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Examples of prices make a pricing rule clear, and the translation adds none.", "assumptions": ["The tool misunderstands prices in general."], "contradictsScenario": true, "standing": "wrong", "reason": "All prices except one group are right, so an example of each price is not what the request lacks.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A precise technical term can help a model that does better on English coding tests.", "assumptions": ["The model did not understand the discount."], "contradictsScenario": true, "standing": "wrong", "reason": "The discount works for brothers and sisters, so the model already understood it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The app of a Portuguese school keeps Portuguese names, and a translated request does not change them.", "assumptions": ["Portuguese names cause an error in the app."], "contradictsScenario": true, "standing": "wrong", "reason": "Nothing in the app fails because of its names. The one fault is the price for the cousins.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The English text names the same two groups as the original, so the tool never learns of the cousins.", "assumptions": ["The friend translates and does not correct."], "contradictsScenario": false, "standing": "defensible", "reason": "It names the exact cause of the single wrong price, and the plan does not touch that cause.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

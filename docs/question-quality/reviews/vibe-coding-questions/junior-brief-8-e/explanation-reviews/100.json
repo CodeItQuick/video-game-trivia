@@ -1,0 +1,26 @@
+{
+  "explanationKey": "huv4jQTfqYVO",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "More tests under the same condition repeat one check, and one test under a different condition can show a new fault.",
+    "situation": "An import tool read 20 price files correctly, all from one supplier who writes 3.50. Next month a supplier who writes 3,50 joins. You have time to test only a few more files.",
+    "action": "Test one file of the new supplier first. Do not add more files of the first supplier.",
+    "difference": "The task is the selection of input files and not of people for a screen test. The deciding fact is the way that a supplier writes a decimal, and not a text size.",
+    "stopsWhere": "It gives the wrong advice when a fault occurs at random under one condition, for example a request that fails one time in 500. More runs of the same test then do help.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'Each phone with the normal text size shows the layout that the first four students saw' is the marked reason.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It stays with the displayed text sizes, the Share button, the ten testers, the time and the list of screens.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains the mechanism: large text pushes the button away, and the normal size keeps it in place, so the new testers cannot see the fault.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "To the idea that ten are too few, it answers that testers of the same kind 'repeat the same check, so a higher number does not help'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It names no study and presents nothing as a measured result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence belongs to this question, so there is no limit to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to 'list how the real users differ from your testers' and to try the main task in one of those ways.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives both text sizes, the lost button and the size that the ten students use. The effect of large text on a layout is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause is how text size changes a layout, which is how software works and not a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the general mechanism, that large text can push a button off the screen. The second gives the deciding fact, that the normal size shows the layout already seen.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a different condition instead of a higher number decides which price file to test.", "suggestedFix": "" }
+  ]
+}

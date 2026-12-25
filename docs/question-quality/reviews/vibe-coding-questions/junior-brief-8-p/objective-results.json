@@ -1,0 +1,27 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 88,
+      "questionKey": "JVyqv8LD2BMX",
+      "sameConcept": true,
+      "reason": "Both objectives concern the evidence that shows a failure rate: repeated runs of the same request. The setup already shows that the request can fail, and the question asks \"how often\", so the text tests the written distinction. The blind reviewer names the rate half of it. Conceptual understanding fits, because the player must know what repeated runs show that a public score, other requests or a code comparison do not.",
+      "flags": []
+    },
+    {
+      "position": 91,
+      "questionKey": "4gphPvZGexpV",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to separate measured chart values from the values that the drawn line filled in. The blind reviewer adds that only the measured values support a claim, and the question asks exactly that. March and July are measured, and each wrong answer needs a value from the months with the broken counter.",
+      "flags": [
+        {
+          "kind": "different-type",
+          "explanation": "The question asks \"Which statement about the visits does the counter support?\", and the four answers are claims about the data, for example \"The museum had about 1,100 visits in May\". The setup shows a result and the detail that limits it, and the player says what the data supports. That is evidence interpretation, and not the limit of a general idea.",
+          "suggestedFix": "Change the assessment type to evidence-interpretation. The question text can stay."
+        }
+      ]
+    }
+  ]
+}

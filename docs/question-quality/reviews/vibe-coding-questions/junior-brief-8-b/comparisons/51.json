@@ -1,0 +1,7 @@
+{
+  "questionKey": "nD3dCdM0bHEw",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements are about the handover of a setting that only the builder has. The reviewer adds that the setting is a secret, which the author lists as required knowledge. The question \"What do you send\" asks for an action, and \"The service bills the owner of a key\" rules out the own file, so practical-application fits.",
+  "flags": []
+}

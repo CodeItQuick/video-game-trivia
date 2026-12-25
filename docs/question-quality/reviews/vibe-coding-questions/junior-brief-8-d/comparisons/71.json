@@ -1,0 +1,7 @@
+{
+  "questionKey": "iYmb5yvmS9Vi",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements base the expectation for a whole app on the whole-app score and set the puzzle score aside. The words \"If your app goes as in RAL-Bench\" help the player to pick the score, but the player must still turn at most 45 percent passed into the part that fails. The answers are sizes on one scale, so research-calibration fits. The setup gives the measured result, so no knowledge of the study is necessary.",
+  "flags": []
+}

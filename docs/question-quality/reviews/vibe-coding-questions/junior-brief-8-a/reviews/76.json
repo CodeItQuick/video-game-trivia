@@ -1,0 +1,101 @@
+{
+  "questionKey": "phCfMNVvXSJo",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A report goes from 200 correct orders to 212 rows after the customer lookup, and its sum is too large. What is the probable cause?",
+  "inferredObjective": "The player compares the results between the steps of a data report to find the step that adds rows.",
+  "givenInformation": [
+    "Step one picks the paid orders of May and shows the right 200 orders.",
+    "Step two looks up the customer of each order and shows 212 rows.",
+    "Step three adds the amounts.",
+    "The total is too high."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The lookup must keep one row for each order. It adds 12 rows, so some orders appear again and their amounts count again.",
+  "confidence": 0.97,
+  "inferredConcept": "Check the intermediate result of each step, because the first step with an unexpected result holds the fault.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "The first step shows the right 200 orders",
+    "The second step shows 212 rows"
+  ],
+  "assumedKnowledge": [
+    "A lookup that finds more than one match can repeat a row."
+  ],
+  "assumptions": [
+    {
+      "text": "The 200 orders of the first step are correct.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The last step adds the amount of each of the 212 rows.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Rounding up each amount before the sum always gives a total that is too high.",
+      "assumptions": [
+        "The last step rounds."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Nothing shows a rounding, and it does not explain the 12 extra rows, which already raise the total.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Unpaid orders in a report of paid orders raise the sum.",
+      "assumptions": [
+        "The selection of the first step is wrong."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that the first step shows the right orders.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Wrong source data gives a wrong total even when each step works.",
+      "assumptions": [
+        "Some stored amounts are wrong."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "No fact points to wrong amounts, and the growth from 200 to 212 rows stays unexplained.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Twelve rows appear in the lookup step, which must not add any, and each one adds an amount.",
+      "assumptions": [
+        "The extra rows repeat existing orders."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains both the row count and the high total.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "Which cause explains the row counts and the high total",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

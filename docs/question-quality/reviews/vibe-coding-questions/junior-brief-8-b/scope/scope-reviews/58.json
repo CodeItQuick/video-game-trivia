@@ -1,0 +1,100 @@
+{
+  "questionKey": "FvKBGL9igLAf",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI tester that reports bugs on a web page.",
+      "inEvidence": "An \"agent tester\" on 120 websites, and vision-language models on 102 AI-generated web apps.",
+      "standing": "match",
+      "explanation": "A sign-up page under an AI tester is one case of a web page that such an agent checks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The tester lists twelve bugs, and a person follows four of them by hand.",
+      "inEvidence": "Bug reports of an agent tester that were judged true or false.",
+      "standing": "match",
+      "explanation": "The check by hand sorts the reports into real and false, as the false positive rate in the claim does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether the reports that nobody checked can hold a real bug.",
+      "inEvidence": "\"bug reports on 120 websites were 85 percent false positives\".",
+      "standing": "match",
+      "explanation": "The measure is the share of false reports. A share of 85 percent leaves some real ones, which is what the correct answer needs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Most reports are false, but false ones do not clear the rest.",
+      "inEvidence": "Most reports are false, and not all.",
+      "standing": "match",
+      "explanation": "The three false reports out of four point the same way as the claim, and the real one stands for the smaller part.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One new page, with no origin given.",
+      "inEvidence": "The rate of false reports comes from \"human-built academic websites\" and one tester of 2025.",
+      "standing": "match",
+      "explanation": "The question gives no rate for other pages. The answer needs only that some reports are real, so the kind of site does not change it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The reports \"can still contain a real bug\".",
+      "inEvidence": "Grade moderate, with 85 percent false reports.",
+      "standing": "match",
+      "explanation": "\"Can\" states a possibility, and the rate in the claim supports a possibility.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"A 2026 benchmark of 102 AI-generated web applications\" and an agent-based tester scored on 120 websites."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No effect of one thing on another is stated.",
+      "inEvidence": "Scores of testers on web pages.",
+      "severity": "none",
+      "explanation": "The answer names what the deleted reports can contain, and not what causes a false report.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Eight specific reports on one page.",
+      "inEvidence": "A rate across 120 websites.",
+      "severity": "none",
+      "explanation": "The answer does not say how many of the eight are real, so the rate is not made certain for this page.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "A real bug \"can\" remain.",
+      "inEvidence": "Some reports were not false positives.",
+      "severity": "none",
+      "explanation": "The question keeps the result open, and does not promise that a real bug is there.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The mistake is in the plan of a person.",
+      "inEvidence": "Benchmark scores of AI testers.",
+      "severity": "none",
+      "explanation": "The question does not use a score to explain why the tester gave three false reports.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One AI tester on one page.",
+      "inEvidence": "Several vision-language models and one agent-based tester.",
+      "severity": "none",
+      "explanation": "The question makes no statement about the quality of all AI testers.",
+      "suggestedFix": ""
+    }
+  ]
+}

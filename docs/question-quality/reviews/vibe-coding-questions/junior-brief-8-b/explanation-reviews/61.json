@@ -1,0 +1,26 @@
+{
+  "explanationKey": "8EPf98/T7d5m",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Software that does what its last instruction says is not faulty. When the world changes, somebody must correct the instruction first.",
+    "situation": "A nightly backup copies the two folders that its settings name. Last month a colleague moved the contracts to a third folder. Today a restore works, but it contains no contracts.",
+    "action": "Do not search for a fault in the backup program. Add the third folder to the settings, then run the backup again, and make this a step of each folder move.",
+    "difference": "The task is the recovery of files and not an entry rule for people. The deciding fact is a list of folders that no longer matches where the files are, and not a number on each side of a limit.",
+    "stopsWhere": "It gives no advice when the old request was unclear, because then nobody can say if the results agree with it.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"both results fit the limit of 16 from March\" supports the answer that the page still does what the March request asked for.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The ages 15 and 17, the limit of 16 and the change by the club are all in the setup. No answer has a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It compares each signup with the March limit and concludes that \"the code does what the request said\". That is a reason and not a repetition.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who suspects the age calculation reads \"Both ages are on the correct side of 16, so nothing points to a wrong calculation\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research and says that no study is necessary.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so there is no boundary to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Next time a rule changes, correct the request first, and then change the app to match it\" is a clear action.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Each scenario fact that it uses is in the setup: the March request, the new club rule and the two results.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports no research finding. \"a page does not learn that by itself\" is knowledge of how software works.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the two results against the limit of 16. The second gives the idea: code can match its request while \"the request is out of date\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a correct program with an old instruction decides the backup case, where the settings and not the program need the change.", "suggestedFix": "" }
+  ]
+}

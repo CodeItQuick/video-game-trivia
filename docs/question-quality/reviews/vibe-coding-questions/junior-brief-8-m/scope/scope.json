@@ -1,0 +1,27 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 96,
+      "questionKey": "U6CrWzZmM2Ti",
+      "setup": "A turn of your AI coding tool starts with your message and ends when the AI is done. Your log shows three turns: 10:00 to 10:02, 11:05 to 11:08, and 11:30 to 11:34. Each turn made a different change. Your message at 11:05 starts with: \"Which page did I still want to test?\"",
+      "question": "Which conclusion do the times in this log support?",
+      "correctAnswer": "From 10:00 to 11:34, the tool waited for most of the time",
+      "wrongAnswers": [
+        "The long break made you forget which page to test",
+        "From 10:00 to 11:34, the tool worked for most of the time",
+        "The longer chat made each turn slower than the turn before"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-49",
+          "claim": "In 2026 agent workloads the long waits sit at the user: agent turns complete quickly, and the gaps between turns are user idle periods of minutes",
+          "grade": "moderate",
+          "boundary": "Production GitHub Copilot traces of 3.2 million users in June 2026, and 4,300 Claude Code and Codex sessions in 2026. Bounds `-07`, which measured waiting for the model in 2025 streamed chat sessions"
+        }
+      ]
+    }
+  ]
+}

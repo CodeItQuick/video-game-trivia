@@ -1,0 +1,42 @@
+{
+  "questionKey": "/Zkvh/I69LfR",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Prices that are mostly unchecked can go out on web pages that you can correct and in letters that you cannot. When do you send each, if you want early news with an acceptable risk?",
+  "inferredObjective": "The player releases the reversible channel first, uses it to find mistakes, and delays the irreversible channel to its deadline.",
+  "givenInformation": [
+    "The app calculated 3,000 prices, and you checked five.",
+    "A page has a button to report a mistake, and you can correct it in a minute.",
+    "You cannot call back a letter.",
+    "The new price applies from next month.",
+    "Customers want the news soon.",
+    "The letters must leave by Friday."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The pages can go out at once because a mistake there is easy to report and correct before the price applies. The letters are permanent, so they wait until Friday and profit from the corrections.",
+  "confidence": 0.97,
+  "inferredConcept": "Act early where a mistake is reversible, and wait for evidence where it is not.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["next to a button to report a mistake", "You can correct a page in a minute, but you cannot call back a letter", "the letters must leave by Friday", "you checked five of them"],
+  "assumedKnowledge": ["Five checks of 3,000 results leave a real chance of mistakes."],
+  "assumptions": [
+    { "text": "A wrong price on a page does little harm, because customers pay it only from next month.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Some customers look at their page and report mistakes before Friday.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Customers get the news on the first day, and their reports correct the prices before the permanent letters leave.", "assumptions": ["A page mistake is cheap."], "contradictsScenario": false, "standing": "defensible", "reason": "It uses the correctable channel at once and the permanent one at the last allowed time.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Letters take time in the mail, so an early departure brings the news sooner.", "assumptions": ["The prices are already correct."], "contradictsScenario": true, "standing": "wrong", "reason": "It sends the channel that you cannot correct first, after a check of only five prices.", "resolvedBy": "" },
+    { "answer": "C", "argument": "All customers want to know soon, and both channels on the first day reach everyone earliest.", "assumptions": ["A wrong letter costs little."], "contradictsScenario": true, "standing": "wrong", "reason": "The question limits the speed by the risk, and a wrong letter cannot come back.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Four more days permit more checks before any customer sees a price.", "assumptions": ["A wrong price on a page is a serious harm."], "contradictsScenario": false, "standing": "wrong", "reason": "It delays the pages although they are correctable in a minute, and it loses the customer reports that can improve the letters.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "as early as", "decidedBy": "The earliest date for each channel at which a wrong price can still be corrected.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "hCcnIN9HpJrN",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Users of an AI coding tool, and the player as one of them.",
+      "inEvidence": "3.2 million GitHub Copilot users, and Claude Code and Codex sessions.",
+      "standing": "match",
+      "explanation": "The usage records in the setup are of the same type as the production traces.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A turn of 2 minutes, then a gap of 63 minutes before the next message of the user.",
+      "inEvidence": "Agent turns complete quickly, and the gaps between turns are user idle periods of minutes.",
+      "standing": "match",
+      "explanation": "The order of a short turn and a long user gap is the same. The gap of 63 minutes is long for 'periods of minutes', but it is one personal log and not a typical value.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The gap was on the user's side, 'so note the open check'.",
+      "inEvidence": "Where the waiting time sits.",
+      "standing": "wider",
+      "explanation": "The first half of the answer is the measured result. The second half gives a remedy for lost memory. The claim measured time only, and the missing fact is that a gap makes users forget or that a note helps them continue.",
+      "suggestedFix": "Change the correct answer to 'The gap was on your side, and not in the AI turn', and cut the advice from the wrong answers also."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The user, and not the AI, makes the long gap.",
+      "inEvidence": "'the long waits sit at the user'.",
+      "standing": "match",
+      "explanation": "Both put the wait on the same side.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "An AI coding tool with turns that start and finish.",
+      "inEvidence": "Agent workloads of 2026. The claim bounds `-07`, which measured streamed chat sessions of 2025.",
+      "standing": "match",
+      "explanation": "The setup describes turns that run and end, so a player does not apply the result to a wait for a streamed reply.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Which conclusion fits both the records and your own log?'",
+      "inEvidence": "Moderate grade, with very large traces.",
+      "standing": "match",
+      "explanation": "The question asks for a fit, and the times in the log show the side of the gap directly.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'Production GitHub Copilot traces of 3.2 million users in June 2026, and 4,300 Claude Code and Codex sessions'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The gap was on the user's side.",
+      "inEvidence": "The gaps between turns are user idle periods.",
+      "severity": "none",
+      "explanation": "The answer locates the gap and does not say what caused the user to stay away or to forget.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One gap in the player's own log.",
+      "inEvidence": "A pattern over many users.",
+      "severity": "none",
+      "explanation": "The times 10:02 and 11:05 prove the side of this gap. The pattern of the group is not needed as proof.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The records show short turns and long user gaps.",
+      "inEvidence": "Turns complete quickly, and the long waits sit at the user.",
+      "severity": "none",
+      "explanation": "The setup reports the pattern in the same strength and does not add 'always'.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The delay in this log came from the user.",
+      "inEvidence": "Traces of time per turn and per gap.",
+      "severity": "none",
+      "explanation": "The log gives the reason for this delay, and no task failure is explained from the traces.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The records of one AI coding tool.",
+      "inEvidence": "Three coding tools in production use.",
+      "severity": "none",
+      "explanation": "The question stays with coding tools and speaks of one tool only.",
+      "suggestedFix": ""
+    }
+  ]
+}

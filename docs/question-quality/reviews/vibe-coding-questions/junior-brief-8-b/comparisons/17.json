@@ -1,0 +1,7 @@
+{
+  "questionKey": "TYjvDW4MoQT4",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to separate a value that a page shows from a value that is stored. The reviewer adds the queued and the sent state, which are the wrong answers of the same concept. The question asks how far the address came, so the text tests this. The type fits, because the player shows where a display stops as proof of storage.",
+  "flags": []
+}

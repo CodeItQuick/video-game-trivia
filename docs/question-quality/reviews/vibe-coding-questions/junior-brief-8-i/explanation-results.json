@@ -1,0 +1,176 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "results": [
+    {
+      "position": 5,
+      "questionKey": "+qKy5PGZkvZQ",
+      "explanationKey": "cUYJltYqTfvS",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A plausible summary number can hide a fault, so work out one small case with an awkward input yourself and compare it with the output of the program.",
+        "situation": "An AI tool wrote a script that calculates the hours between clock-in and clock-out for a warehouse. The monthly total looks usual. One guard started at 22:00 and stopped at 06:00 the next day, and you can look up the hours that the script gives for that shift.",
+        "action": "Work out that the shift is 8 hours, then compare this with the output for the guard before you trust the monthly total.",
+        "difference": "The task is a calculation of time across midnight, not an average. The deciding fact is a shift that crosses a date, not a missing value, and the person must choose the case to check.",
+        "stopsWhere": "It gives no advice when nobody can work out the correct result of a small case, such as the output of a random simulation, or when the fault occurs only with a large quantity of data.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 14,
+      "questionKey": "3DTRh3WipM/R",
+      "explanationKey": "drZh1lJwHLCf",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Ask first for a single part of the idea, and pick a part whose output you can hold against something that you already trust.",
+        "situation": "A landlord wants a tool that reads bank statements, matches each payment to a tenant, and sends reminders for late rent. He has a paper ledger that shows which tenant made each payment last month. The bank already gives the statements as a clean table.",
+        "action": "Ask first only for the match of last month's payments to tenants, shown as a list, and compare the list with the ledger. Leave the reminders for a later request.",
+        "difference": "The first useful part is a match step and not the read step, and the trusted reference is a record of past decisions and not the input itself. The person must find which part has a reference.",
+        "stopsWhere": "It gives no advice when no part has a trusted reference, such as a forecast of next year's costs, or when the main risk is in how the parts work together.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 29,
+      "questionKey": "4CG0zjwH/WJ3",
+      "explanationKey": "XWJg/Y9av1P3",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "When only the end of a chain is visible, faults in different links look the same, so make the result after each link visible to find the bad one.",
+        "situation": "A web form passes each message to a filter, then to a translation service, then to a support inbox. Some customers say that their messages never arrive. The team can see only the inbox.",
+        "action": "Record each message after the form, the filter and the translation, then find the last place where a lost message still appears.",
+        "difference": "The task is to find lost messages in a live chain of services, not a wrong sum in a file. The deciding fact is an absent item with no record between services, and no number is compared.",
+        "stopsWhere": "It gives little help when each step alone gives a correct result and the fault comes from timing between steps, because each visible result looks correct.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 45,
+      "questionKey": "nPW1ZZdGweJe",
+      "explanationKey": "bllILopgG3fR",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "Expose only as many people to an unproven change as you can help if it fails, then make the group larger as you learn.",
+        "situation": "A company moves its 600 employees to a new laptop image. Three technicians tried it on their own laptops. A broken laptop needs a two-hour repair at the desk, and the support team can do six repairs in a day.",
+        "action": "Move about a dozen employees on the first day, repair the laptops that break, and choose the size of the next group from the share that failed.",
+        "difference": "The task is a hardware migration with a costly repair for each failure, not access to a page. The limit comes from repair hours, and a failure stops a person's work.",
+        "stopsWhere": "It gives the wrong advice when one failure cannot be repaired, such as a leak of private data. The capacity to help does not make even a small group safe there.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 49,
+      "questionKey": "JMltnAutwuGU",
+      "explanationKey": "Qi1uX8obyQ0V",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "In repeated work, the direction of each round matters before its speed, because fast rounds in the wrong direction only add distance from the goal.",
+        "situation": "A team tunes a slow database query. An automatic tuner changes a setting every minute, and the query time went from 2 to 5 seconds over its last ten changes. A colleague makes one change in twenty minutes, and her last three changes took the time from 2 to 1.4 seconds. Two hours are left before the release.",
+        "action": "Stop the tuner, and let the colleague make the changes for the two hours, with the query time measured after each one.",
+        "difference": "The task is performance work with a measured time, not the visual copy of a map. The choice is between two ways to change settings, and nobody writes instructions for an AI.",
+        "stopsWhere": "It gives the wrong advice when the correct rounds are too slow to reach the goal in the time left, or when a method must get worse for a short time before it improves.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 68,
+      "questionKey": "DP65BFW5QaVE",
+      "explanationKey": "3iHTz8PiEb3D",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "Two results can be compared only when the same steps and an equally able person produced them.",
+        "situation": "A team wants to pick one of two backup services. The vendor of the first reports a restore time of 4 minutes, measured by its own engineer on a small database. The team measured 20 minutes for the second, on its full production database.",
+        "action": "Do not pick from the two numbers. Let one person of the team restore the same production database with both services, and compare those times.",
+        "difference": "The task is a purchase decision from measured times, not a comparison of self-given app ratings. The deciding fact is the different size of the data and the interest of the vendor, not a check that one builder did not do.",
+        "stopsWhere": "It gives no advice when the goal is to learn how different people experience one product. There the person must vary, so one constant tester hides the result.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 69,
+      "questionKey": "dvYc4AEtMFd7",
+      "explanationKey": "Yk1kVdhZ1+5S",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "The correct size of a change is the smallest part that can pass a check without the remaining work.",
+        "situation": "A ticket has one item: rewrite the nightly import job. The job reads five file formats, each through its own reader, and a sample file exists for each format. A developer plans to replace the whole job in one step because the ticket lists one item.",
+        "action": "Split the single item. Replace the reader of one format, run its sample file, and then continue with the next format.",
+        "difference": "The task is to split one listed item, and not to group several. The deciding fact is that parts inside the item can each pass their own check, and not that two items depend on each other.",
+        "stopsWhere": "It gives no advice when no part can pass a check before the end, such as a change of a data format that all readers and writers must adopt at one moment. The smallest group is then the full work.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 78,
+      "questionKey": "X5gwbn8YRXJo",
+      "explanationKey": "h5BWeLN2/Sa6",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "The feeling that a problem is clear does not show that the problem is solved or that the solution comes quickly. Only the change and a repeated test show it.",
+        "situation": "After an outage, an AI tool writes a report that everybody in the team finds clear. The lead wants to close the incident today. Nobody changed the configuration that the report names, and nobody sent the failed request again.",
+        "action": "Keep the incident open. Change the configuration, send the same request again, and close the incident only if it succeeds.",
+        "difference": "The task is to decide if an incident can close, and not to find the belief behind a time plan. The deciding fact is that no change and no repeated request exist, and not a result about repair speed.",
+        "stopsWhere": "It gives no advice when understanding is itself the goal, such as a training session about past outages. No repair follows there, so a repeated input measures nothing.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 84,
+      "questionKey": "DE/9JLmqz9CC",
+      "explanationKey": "5natEnSi/Us3",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A check shows only the kind of fault that it is made for, so each other kind needs its own check and a person who can judge it.",
+        "situation": "An accountant wrote a report script with AI. It gives correct totals for a test file of 20 invoices. Tonight it must process two million invoices within one hour, before the bank closes its transfer window.",
+        "action": "Do not take the correct totals as proof that the script is fast enough. Run it on a full-size file and measure the time, with help from somebody who knows about the speed of programs.",
+        "difference": "The task is to decide if a script is ready before a deadline, and not to explain an event that occurred. The deciding fact is the volume and the time limit, and not a leak of data to a stranger.",
+        "stopsWhere": "It gives no advice for a kind of fault that nobody in the team can name, because nobody then sees that a check is absent.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 99,
+      "questionKey": "a9S1RRhs6PUB",
+      "explanationKey": "dAYV4OjjbKBP",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Text is readable only when its color differs enough from what is behind it, and a tester who can read it does not prove that everybody can.",
+        "situation": "A travel site puts white captions directly on photos that hotels upload. The designer approved the captions on one photo of a dark forest. Hotels will also upload photos of snow and of white beaches.",
+        "action": "Do not depend on the approved photo. Put a dark panel behind each caption, so that the difference in color stays large for each photo, and measure it.",
+        "difference": "The task is to choose a design before the content exists, and not to diagnose a complaint about a finished screen. The deciding fact is that the background changes with each upload, and not that one of two texts on the same white is paler.",
+        "stopsWhere": "It gives no advice when the color difference is large and people still cannot use the text, for example because the words are in a language that they do not know.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "questionKey": "q9t6Mk8Qb5Kh",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two ratings of 5 and one blank give 3.3 in the report. How did the report treat the blank?",
+  "inferredObjective": "The player can work back from a wrong average to the way that the code handled an empty value.",
+  "givenInformation": [
+    "Three customers bought the mug",
+    "Two customers gave 5 stars and the third gave no rating",
+    "The report shows 3.3 stars for the mug",
+    "The shop average is 4.1 stars"
+  ],
+  "explanationOnly": ["The report runs with no error", "The shop average looks normal"],
+  "selectedAnswer": "C",
+  "selectedReason": "5 plus 5 plus 0 is 10, and 10 divided by 3 is 3.3. No other listed treatment gives that number.",
+  "confidence": 0.99,
+  "inferredConcept": "Recalculate a small case by hand to find how software treats missing data.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Two of them gave it 5 stars, and the third gave no rating", "The report shows 3.3 stars for the mug"],
+  "assumedKnowledge": ["How to calculate an average"],
+  "assumptions": [
+    { "text": "The report shows a plain average, rounded to one decimal", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks what the report must do with a missing rating", "answer": "B", "removedByText": true, "resolvedBy": "The words \"does the report do\" ask for the present behavior, and the 3.3 stars show it" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "One star is the lowest rating on many sites, so a blank can become the minimum.", "assumptions": ["The scale starts at one and blanks get the minimum"], "contradictsScenario": true, "standing": "wrong", "reason": "11 divided by 3 is 3.7, not 3.3.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A good report ignores blanks, and most average functions do so.", "assumptions": ["The report handles blanks in the usual way"], "contradictsScenario": true, "standing": "wrong", "reason": "Without the blank, the average of 5 and 5 is 5.0.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Three customers divide a sum of ten stars, which is the shown value.", "assumptions": ["The value is a simple average"], "contradictsScenario": false, "standing": "defensible", "reason": "The calculation gives exactly the 3.3 of the report.", "resolvedBy": "" },
+    { "answer": "D", "argument": "To fill a gap with the overall average is a known method, and the setup gives that average.", "assumptions": ["The report fills in missing data"], "contradictsScenario": true, "standing": "wrong", "reason": "14.1 divided by 3 is 4.7, well above the shown value.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

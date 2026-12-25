@@ -1,0 +1,100 @@
+{
+  "questionKey": "X5gwbn8YRXJo",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students who repair small programs, and Mia as one of them.",
+      "inEvidence": "Novices: 106 students in 2024, and 103 crowdsourced participants in 2026.",
+      "standing": "match",
+      "explanation": "The setup keeps the students of the main study and does not move to professional developers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Six programs, each repaired \"with a compiler message or with an AI explanation\".",
+      "inEvidence": "GPT-4 explanations against compiler messages in six tasks.",
+      "standing": "match",
+      "explanation": "The setup retells the comparison of the study, with the same two kinds of help and the same number of tasks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How clear the error is to the student, and how fast the repair is.",
+      "inEvidence": "Novices \"feel the error is clearer\", and the explanation does not make them \"fix it faster\".",
+      "standing": "match",
+      "explanation": "Clarity as the student experiences it (\"clearer to them\") and the speed of the repair are the two measures of the claim, and the question turns on the gap between them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Clarity goes up, but speed mostly does not. Mia infers speed from clarity, and that inference is false.",
+      "inEvidence": "The feeling of clarity rose \"without making them fix it faster\".",
+      "standing": "match",
+      "explanation": "The false belief in the answer is the exact inference that the finding contradicts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"The repair is faster in only one program.\"",
+      "inEvidence": "The explanations won in 1 of 6 tasks.",
+      "standing": "match",
+      "explanation": "The setup keeps the one exception. The model name is absent, but it does not change which belief carries the plan of Mia.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The belief that an error that is easy to understand is quick to repair is called \"false\".",
+      "inEvidence": "Moderate grade. No gain in speed in five of six tasks, and perceived gains that did not reach objective performance in a second study.",
+      "standing": "match",
+      "explanation": "The belief is false as a rule for planning, and the evidence shows that. The setup still shows one program where the repair was faster, so the player does not learn that clarity never helps.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"A 2024 within-subjects study of 106 students with GPT-4\", which compared explanations with compiler messages in six tasks. The boundary does not give the assignment in the 2026 crowdsourced study"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "\"The explanations make the errors clearer to them.\"",
+      "inEvidence": "The explanation \"makes novices feel the error is clearer\", in a within-subjects comparison.",
+      "severity": "none",
+      "explanation": "The claim itself uses \"makes\", and a within-subjects design supports an effect of the type of message.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The plan of Mia, half the time for each repair, rests on a false belief.",
+      "inEvidence": "Results for a group of students.",
+      "severity": "none",
+      "explanation": "The question judges the reason that Mia gives. It does not say how long her own repairs will take.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The repair is faster \"in only one program\" of six.",
+      "inEvidence": "1 of 6 tasks.",
+      "severity": "none",
+      "explanation": "The count is given as it was found, and no word such as \"never\" turns it into a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The belief behind a plan, taken from the words of Mia.",
+      "inEvidence": "A study of people, not a score of systems.",
+      "severity": "none",
+      "explanation": "The false belief comes from her quote (\"I understand each error at once, so I need half the time\"), not from a benchmark difference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"AI explanations\" for students, without the name of the model.",
+      "inEvidence": "GPT-4 with students, plus a second study with other participants.",
+      "severity": "none",
+      "explanation": "The scenario stays with students and small programs. The answer is about understanding and repair, and not about the quality of all AI tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

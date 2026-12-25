@@ -1,0 +1,99 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 79,
+      "questionKey": "D1q9zgevodO6",
+      "setup": "You study programming and build an app on Replit, an AI app builder. A new chat once rounded your prices in another way, so your note for Monday holds the rounding rule. It lists no open faults. In a 2025 study, 19 students built apps on Replit, and 61 percent of their prompts were debugging requests.",
+      "question": "If Monday follows that share, how many of your 20 prompts are about faults, the part that your note omits?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 12 prompts"
+        },
+        {
+          "label": "B",
+          "text": "About 4 prompts"
+        },
+        {
+          "label": "C",
+          "text": "About 16 prompts"
+        },
+        {
+          "label": "D",
+          "text": "About 8 prompts"
+        }
+      ],
+      "written": {
+        "learningObjective": "Estimate how much of a session goes to faults, to see what a note for the next session lacks.",
+        "assessmentType": "research-calibration",
+        "requiredKnowledge": [
+          "how to calculate a percentage of 20"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "It appears to teach that a handover note for a new chat must list the open faults, but the player only calculates 61 percent of 20.",
+        "inferredConcept": "Apply a known share to a planned amount of work to estimate where the effort goes.",
+        "selectedReason": "61 percent of 20 is 12.2, so about 12 prompts.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "61 percent of their prompts were debugging requests",
+          "If Monday follows that share",
+          "your 20 prompts"
+        ],
+        "assumedKnowledge": [
+          "A debugging request is a prompt about a fault."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 83,
+      "questionKey": "ScwqhrNOV1x9",
+      "setup": "Rosa runs a cafe and cannot program. She wants to build one page with an AI tool and use it this month. She sets the opening hours herself. Her accountant works out the wages and is away all month. New rules for overtime pay start this month.",
+      "question": "Which first project do you advise for Rosa?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A page for wages, which she tests with the wages of last month"
+        },
+        {
+          "label": "B",
+          "text": "A card of opening hours, which the AI tool approves for her"
+        },
+        {
+          "label": "C",
+          "text": "A page for wages, which the AI tool explains to her line by line"
+        },
+        {
+          "label": "D",
+          "text": "A card of opening hours, which she reads against her own plan"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a first project whose wrong results the builder can see without help.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "a page for wages must follow the rules for overtime pay"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can choose a first AI-built project whose result the owner can judge with her own knowledge.",
+        "inferredConcept": "Delegate to AI first the work whose output you can verify yourself against a source that you trust.",
+        "selectedReason": "Rosa is the authority on the opening hours, so she can see each error on the card. Nobody is available to judge the wages, and last month had other overtime rules.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "She sets the opening hours herself",
+          "is away all month",
+          "New rules for overtime pay start this month"
+        ],
+        "assumedKnowledge": [
+          "An AI tool is not an independent check of its own output."
+        ],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

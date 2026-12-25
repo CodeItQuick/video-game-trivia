@@ -1,0 +1,38 @@
+{
+  "questionKey": "MEJqVnYCYmMP",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two parts each passed alone, but together they show the months in alphabetical order. What do these results tell you about the checks?",
+  "inferredObjective": "The player finds that a part was tested with input in a different format from the input that its real neighbor sends.",
+  "givenInformation": [
+    "The import lists January to December in order.",
+    "The chart sorted typed months 01 to 12 correctly.",
+    "You connected the parts and changed neither.",
+    "The chart now starts with April, August and December."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The import writes month names, and the chart check used numbers. April, August, December is alphabetical order, so the chart sorts names as text, which its check never tried.",
+  "confidence": 0.96,
+  "inferredConcept": "Two parts that pass alone can fail together when a check uses other data than the real interface carries.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["it lists January to December in order", "you typed the months as 01 to 12", "change neither", "starts with April, August and December"],
+  "assumedKnowledge": ["A program that sorts names as text puts them in alphabetical order."],
+  "assumptions": [
+    { "text": "The import sends the months as names, as its list shows them.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "April, August, December is the start of the alphabetical order of the months.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The check typed 01 to 12, but the import delivers names, so the check did not cover the real input.", "assumptions": ["The import delivers names."], "contradictsScenario": false, "standing": "defensible", "reason": "It explains both true passes and the alphabetical order after the connection.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The final chart is wrong, so one of the earlier passes looks false.", "assumptions": ["Parts that are really correct also work together."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the list was in order and that the chart sorted the numbers correctly, so both results were right for their input.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The fault appeared only after the connection, so the connection looks like the cause.", "assumptions": ["A connection can alter the code of a part."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that you change neither part. Only the input of the chart is different.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The chart shows a wrong order, so perhaps it receives the months in that order.", "assumptions": ["The chart keeps the order that it receives."], "contradictsScenario": true, "standing": "wrong", "reason": "The import lists the months in calendar order, and the chart sorts what it gets. The result is alphabetical and not random.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

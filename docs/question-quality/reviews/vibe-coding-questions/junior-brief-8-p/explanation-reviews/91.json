@@ -1,0 +1,26 @@
+{
+  "explanationKey": "RHSnVlEoEmLO",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Only a measured value supports a claim. A value that code filled in is a guess, also when the display makes it look real.",
+    "situation": "A customer table has an age in each row. The import code put 40 in each row where the customer gave no age, and that is 6 of 10 rows. Marketing wants to spend its budget on people of about 40.",
+    "action": "Do not choose the audience from this table. Separate the ages that customers gave from the filled ones, and use only the given ages.",
+    "difference": "The task is a budget decision on a table of people, not the reading of a trend in time. The deciding fact is that one default value fills most rows, not that a sensor was broken between two good months.",
+    "stopsWhere": "It is too strict when somebody tested the fill method against known values and reports its error. Such an estimate can support a careful claim.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"900 and 1,300 are counted visits. They support that July had more visits than March\" is the marked statement.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The months, the two counts, the broken counter and the 1,100 visits are displayed. The 300 and 2,000 are clearly possible values and not facts of the page.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that the counter worked in the two compared months, so both numbers are measurements.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who trusted the monthly rise learns that \"the steady rise\" is \"a guess of the code\", because the counter was broken in the three months between.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No research is reported. The text separates counted visits from guessed visits.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no claim in `evidence`, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to ask for the counted value of each month before the chart, and \"to mark each month that has none\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That the counter worked in March and July follows from \"broken only in April, May and June\". The straight line of the code is also in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "\"The picture is smooth because of the guess\" explains the chart in the scenario from the drawn line, and not a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The opening gives the fact that the counter worked in March and July, and the idea that counted values are the ones that support a statement.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The line between a counted value and a guess of the code decides the age table, which has no chart, no months and no broken device.", "suggestedFix": "" }
+  ]
+}

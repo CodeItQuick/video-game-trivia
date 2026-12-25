@@ -1,0 +1,7 @@
+{
+  "questionKey": "FvKBGL9igLAf",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements ask the player to judge unchecked reports from a tester that is sometimes wrong, and to see that the checked ones do not settle them. The written objective adds the release plan, which is only the setting. The answers are conclusions from one real report in four, so evidence-interpretation fits. The player needs no term and no study result.",
+  "flags": []
+}

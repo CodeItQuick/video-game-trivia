@@ -1,0 +1,44 @@
+{
+  "questionKey": "J3iEToFSXy1Y",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The export is broken for an unknown reason, but the page shows the 30 sales. How do you most safely deliver the report tonight?",
+  "inferredObjective": "The player chooses a small manual workaround for a deadline when the automatic path has an unknown fault.",
+  "givenInformation": [
+    "The page shows all 30 sales of the month.",
+    "The export has made an empty file since the first day.",
+    "Five repairs changed nothing.",
+    "The cause is unknown.",
+    "The manager needs the 30 sales tonight."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "The data is visible and small, so a person can copy it in minutes. Each other plan depends on an export that never worked or on a repair with an unknown cause.",
+  "confidence": 0.95,
+  "inferredConcept": "Separate the urgent result from the repair, and use the path that is known to work.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["shows the 30 sales of the month on one page", "an empty file since the day you built it", "you do not know the cause", "tonight"],
+  "assumedKnowledge": ["To copy 30 rows by hand takes little time."],
+  "assumptions": [
+    { "text": "The page shows the correct and full sales.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A person can type 30 sales and check them in one evening.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A new export can have the same unknown fault.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The risk is a typing error in the report and not a missing report.", "answer": "C", "removedByText": true, "resolvedBy": "The words \"gives the manager the report tonight\" and the five failed repairs make a missing report the main risk." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "One more repair costs little, and a success gives a report with no typing.", "assumptions": ["The deadline text helps the AI find the cause."], "contradictsScenario": true, "standing": "wrong", "reason": "Five repairs failed and the cause is unknown. A deadline adds no fact about the fault.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The page already works, and 30 rows are a short task that does not depend on the AI.", "assumptions": ["The page is correct."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only plan that depends on a part that is known to work, and the amount of work is small.", "resolvedBy": "" },
+    { "answer": "C", "argument": "New export code for another file type can avoid the broken code, and you see at once if the file is empty.", "assumptions": ["The fault is in the writer of the old file type."], "contradictsScenario": false, "standing": "edge-case", "reason": "It works only if the fault is specific to the file type. The cause is unknown, so a second empty file is a real risk tonight.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A return to an old version is the usual safe step after failed changes.", "assumptions": ["The export worked before the repairs."], "contradictsScenario": true, "standing": "wrong", "reason": "The export made an empty file from the first day, so the older version has the same fault.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "least risk", "decidedBy": "The chance that the manager has no usable report tonight.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

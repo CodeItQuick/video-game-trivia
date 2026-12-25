@@ -1,0 +1,100 @@
+{
+  "questionKey": "iYZBRbOFycuj",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A shop page that Claude made.",
+      "inEvidence": "Sites generated with ChatGPT and Claude.",
+      "standing": "match",
+      "explanation": "The setup uses one of the two chat models that the claim names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The prompt asked for a page that blind customers can use, and nobody tried the page.",
+      "inEvidence": "'Asking for accessibility in the prompt'.",
+      "standing": "match",
+      "explanation": "A request for use by blind customers is a request for accessibility, so the case is the studied one.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Fewer accessibility faults, but some barriers for screen readers stayed.",
+      "inEvidence": "The request 'reduced violations but semantic barriers persisted'.",
+      "standing": "match",
+      "explanation": "Both halves of the result are there. The claim says 'semantic barriers' and does not name screen readers, so the setup puts the term in plain words. The answer needs only that barriers can remain.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The request helps, but it is not sufficient.",
+      "inEvidence": "Fewer violations, and a site that is still not accessible.",
+      "standing": "match",
+      "explanation": "'Keep the request' uses the reduction, and the test by ear uses the barriers that persisted.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The result is used for Claude only.",
+      "inEvidence": "Across five AI design tools, the request did not improve compliance.",
+      "standing": "match",
+      "explanation": "The setup omits the design tools, but it names ChatGPT and Claude as the scope of the benefit. A player does not learn that the request helps in each tool.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Which plan for your shop page does this result support?'",
+      "inEvidence": "Moderate grade, two 2025 evaluations.",
+      "standing": "match",
+      "explanation": "The question asks for support and not for proof, and the plan is to test the page.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'Two 2025 evaluations against WCAG 2.1, of chat models and of AI design tools of that year'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Such requests 'lowered the number of accessibility faults'.",
+      "inEvidence": "'with ChatGPT and Claude it reduced violations'.",
+      "severity": "none",
+      "explanation": "The setup reports the study result with the same causal strength as the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The player's page can still have barriers, so the player tries it.",
+      "inEvidence": "Results over the evaluated output.",
+      "severity": "none",
+      "explanation": "The answer does not say that this page has a barrier. It tells the player to find out.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Some barriers' stayed.",
+      "inEvidence": "Semantic barriers persisted.",
+      "severity": "none",
+      "explanation": "The word 'some' does not turn the result into a fault on each page.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No fault on the shop page is reported or explained.",
+      "inEvidence": "Violations counted across outputs.",
+      "severity": "none",
+      "explanation": "There is no failure in the setup that needs a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A Claude page, with a study of ChatGPT and Claude.",
+      "inEvidence": "Chat models of 2025, with another result for design tools.",
+      "severity": "none",
+      "explanation": "The question stays with a studied model and dates the study.",
+      "suggestedFix": ""
+    }
+  ]
+}

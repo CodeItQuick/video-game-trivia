@@ -1,0 +1,99 @@
+{
+  "questionKey": "vSbhMGBqUdfs",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The AI says three times that the backup works, but it looks only at the backup code. Which claim does that evidence really back?",
+  "inferredObjective": "The player limits trust in an AI answer to what the AI actually inspected, and does not count repetition or detail as proof.",
+  "givenInformation": [
+    "An AI built a nightly backup of a photo archive.",
+    "The player asks three times if it works.",
+    "Before each answer the AI reads the backup code and opens nothing else.",
+    "Each answer is a longer yes with the folder, the hour and the file names."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The code is the only thing that the AI read. Code can show that a copy step exists, but not that a run finished or that the copies are complete and readable.",
+  "confidence": 0.95,
+  "inferredConcept": "A claim is only as strong as the evidence behind it, and a repeated or more detailed claim adds no evidence.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "it reads the backup code and opens nothing else"
+  ],
+  "assumedKnowledge": [
+    "Source code shows what a program is meant to do, and not what happened in a run."
+  ],
+  "assumptions": [
+    {
+      "text": "The AI saw no log, no backup folder and no copied photo.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The AI reports the content of the code correctly.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks what the AI claims with its yes, and not what its evidence shows.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The word \"support\" and the words \"opens nothing else\" ask for the evidence."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The AI read the code each time, and the copy step is visible there.",
+      "assumptions": [
+        "The AI reads the code correctly."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only statement about the thing that the AI inspected.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A working backup must give usable photos, and the AI says that it works.",
+      "assumptions": [
+        "The AI opened a copied photo."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The AI opened only the code, so no photo was tested.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The answers name the hour, which sounds like a report of an actual run.",
+      "assumptions": [
+        "The hour comes from a log."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The hour can come from the schedule in the code, and no log was opened.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The answers give the folder and the file names, as if the AI looked into the folder.",
+      "assumptions": [
+        "The names come from the folder itself."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The folder was never opened, so the names can only come from the code.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

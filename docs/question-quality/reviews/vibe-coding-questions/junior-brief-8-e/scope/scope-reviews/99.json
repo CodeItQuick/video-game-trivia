@@ -1,0 +1,100 @@
+{
+  "questionKey": "a9S1RRhs6PUB",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One screen of a delivery app that an AI design tool made.",
+      "inEvidence": "Among others, five AI design tools with 50 UIs in 2025.",
+      "standing": "match",
+      "explanation": "A screen from \"an AI design tool\" is one of the artifacts that the evidence examined.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Light gray text on white, next to black text of the same size, that some drivers cannot make out.",
+      "inEvidence": "Generated designs with contrast, target size and screen reader problems.",
+      "standing": "match",
+      "explanation": "Light gray on white is a concrete example of a contrast problem in a generated design. The drivers and the delivery app are added details.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The type of the problem: too little difference between the color of the text and its background.",
+      "inEvidence": "Types of accessibility failure, with contrast as the first one in the list for design tools.",
+      "standing": "match",
+      "explanation": "The answer names the contrast problem in plain words. The claim does not say that low contrast stops a reader, but the setup gives that effect as an observed fact.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The tool made the screen, and the screen has the contrast problem.",
+      "inEvidence": "AI design tools \"produced contrast, target size and screen reader problems\".",
+      "standing": "match",
+      "explanation": "In both, the problem is in the output of the tool, and not in the behavior of the user.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question gives no share of screens with problems and no comparison with screens made by hand.",
+      "inEvidence": "Several small samples of tools and sites, from 2024 to 2026.",
+      "standing": "match",
+      "explanation": "The years and the samples limit how common the failures are. The question does not speak about that, so no limit is lost.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The problem of this one screen is named without doubt.",
+      "inEvidence": "Moderate grade for the statement that such failures occur.",
+      "standing": "match",
+      "explanation": "The setup rules out the other options: the size is the same, the drivers look at the text, and the only difference is the color. The certainty comes from these facts.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"84 percent of ChatGPT-built sites from 88 developers had violations\", \"five AI design tools with 50 UIs in 2025\" and \"three generative website builders tested with a screen reader\": the researchers examined generated artifacts"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The similar colors are the problem that the drivers meet.",
+      "inEvidence": "Failures counted in generated designs, without a measure of readers.",
+      "severity": "none",
+      "explanation": "The question does not say that AI causes more such problems than a person does. The link from color to reading is visible in the case, where text of the same size in black is readable.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"Some drivers\" cannot make out the address.",
+      "inEvidence": "Shares of sites and designs with failures.",
+      "severity": "none",
+      "explanation": "The setup states the fault of this screen as a fact. It does not derive it from the 84 percent.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "One generated screen has one problem.",
+      "inEvidence": "Generated sites \"mostly\" had failures.",
+      "severity": "none",
+      "explanation": "No word such as \"always\" or \"each\" extends the case to all generated screens.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The problem of one screen is identified from its colors and sizes.",
+      "inEvidence": "Categories of failure over many designs.",
+      "severity": "none",
+      "explanation": "The diagnosis uses the facts of this screen (\"black\", \"light gray\", \"the same size\"), and not a difference that a corpus measured.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An AI design tool\", in one case.",
+      "inEvidence": "Five AI design tools and several website builders.",
+      "severity": "none",
+      "explanation": "The finding covers more than one tool, and the question makes no statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

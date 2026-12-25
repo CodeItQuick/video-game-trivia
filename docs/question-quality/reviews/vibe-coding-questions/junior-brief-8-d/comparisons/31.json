@@ -1,0 +1,7 @@
+{
+  "questionKey": "spUc6iMa+GIU",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives separate a build that gains from checked steps from a build that is too small for them. The reviewer counts parts that can fail separately, and the author speaks of one look that checks the tool, which are two sides of one limit. The question asks where the idea of a split starts to apply, so conceptual-understanding fits. The player needs to see that an average adds steps before the pairs.",
+  "flags": []
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "YqZbkiQzGLIR",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "An earlier check says nothing about changes that other people make after it. An action with no new check goes ahead on old information.",
+    "situation": "The tests of your branch passed on Monday. On Tuesday two colleagues merged changes to the same module. On Wednesday the merge button is still green, because the tests do not run again.",
+    "action": "Update the branch and run the tests again before the merge, because the green result describes the code of Monday.",
+    "difference": "The task is to decide on a code merge, not to predict the content of a list. The deciding fact is that colleagues changed the code after a test run, not that many visitors hold an open page.",
+    "stopsWhere": "It gives no useful advice when nothing can change between the check and the action, for example with a file that only one person can edit. A second check is then wasted work.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"each of the ten presses adds a booking\" gives the ten bookings of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The forty open pages, the ten presses, the button and the demo are those of the setup. The wrong answers are met by their content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason in two steps: the check ran while the room was free, and the button makes no new check.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expected only the first booking reads that the first press \"does not stop the other nine, because nothing looks at the list again\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It describes only how this app acts and cites no study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It asks the player to write how many people act at the same time, and to \"test with two people at once\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The answer uses only the time of the check and the action of the button, and the setup gives both. The remark on the order in the demo restates \"one person at a time booked\" and does not carry the answer.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "Its causes tell how the app works. It reports no finding from research.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the check at page load for all forty people. Sentence two gives the decisive idea that an action with no new check goes through each time.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a check that is old by the time of the action also tells a developer to repeat the tests before a late merge.", "suggestedFix": "" }
+  ]
+}

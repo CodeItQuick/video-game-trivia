@@ -1,0 +1,100 @@
+{
+  "questionKey": "akuTPvX+s0nk",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A site for boat bookings. The setup does not say who or what built it.",
+      "inEvidence": "Websites that agents generated, and six app builder platforms.",
+      "standing": "wider",
+      "explanation": "The finding is about \"Agents asked to build a website\". No word in the setup, the question or the answer mentions an agent or an AI tool, so the player learns the statement for each booking site.",
+      "suggestedFix": "Start the setup with \"An AI tool built a booking site for a boat rental.\""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A customer sees a green confirmation, but no list shows the booking. A booking that the owner typed in is stored.",
+      "inEvidence": "\"fancy visual effects mask missing data processing and storage\"",
+      "standing": "match",
+      "explanation": "The green confirmation hides that the customer form stores nothing. The owner side has storage, so the site is not frontend only, but the missing storage behind the customer page is still the situation of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Nothing saved the booking.",
+      "inEvidence": "Missing data processing and storage, from tests of the frontend, the backend and the database.",
+      "standing": "match",
+      "explanation": "The lost booking is the visible result of the missing storage that the claim names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The page looks successful while the storage is absent.",
+      "inEvidence": "The visual layer is present and masks the missing part behind it.",
+      "standing": "match",
+      "explanation": "In both, the visible part is complete and the data part is not.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No model and no date are named.",
+      "inEvidence": "\"Models of 2026\"",
+      "standing": "match",
+      "explanation": "The answer comes from the empty lists on both devices, so the date of the models does not change it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What most likely happened\"",
+      "inEvidence": "Agents \"tend to\" generate the frontend only, with a moderate grade.",
+      "standing": "match",
+      "explanation": "\"Most likely\" agrees with \"tend to\".",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"FullStack-Bench with frontend, backend and database tests, 2026, and six app builder platforms in 2026\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The booking is absent because nothing saved it.",
+      "inEvidence": "Generated sites have missing storage.",
+      "severity": "none",
+      "explanation": "An unsaved booking and an empty list are one mechanism in the scenario. The question does not present a correlation as a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The most likely event for one booking.",
+      "inEvidence": "A tendency across generated sites.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely explanation, so it does not make the tendency certain for this site.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"most likely\"",
+      "inEvidence": "\"tend to\"",
+      "severity": "none",
+      "explanation": "The two expressions have a similar strength.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player explains one lost booking.",
+      "inEvidence": "Benchmark results across many sites.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely cause, and the empty \"My bookings\" on the same phone is direct evidence against storage in the browser.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The pattern applies to a booking site of unknown origin.",
+      "inEvidence": "Sites from agents and app builder platforms.",
+      "severity": "minor",
+      "explanation": "The setup omits that an AI tool built the site, so the pattern sounds general. The clues in the setup carry the answer, and the player would do the same check of the stored data on a generated site.",
+      "suggestedFix": "Say in the setup that an AI tool built the site."
+    }
+  ]
+}

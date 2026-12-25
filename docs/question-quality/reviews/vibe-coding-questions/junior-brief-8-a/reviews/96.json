@@ -1,0 +1,56 @@
+{
+  "questionKey": "hCcnIN9HpJrN",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "General records and one personal log both show where the time goes in work with an AI tool. Which cause and remedy agree with them?",
+  "inferredObjective": "The player finds from timestamps that the wait is on the human side, and picks a remedy for that delay.",
+  "givenInformation": [
+    "AI turns are short in the usage records.",
+    "The long gaps come after a turn ends and before the user writes.",
+    "In your log the AI worked for two minutes.",
+    "You wrote again 63 minutes later.",
+    "You forgot which check was open."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "The AI finished at 10:02 and the next message came at 11:05, so the delay belongs to the user. A note of the open check helps with the thing that the user forgot.",
+  "confidence": 0.98,
+  "inferredConcept": "Measure where the time goes before you choose a remedy for a slow process.",
+  "solutionMethod": "giveaway",
+  "decisiveClues": ["The long gaps are between the end of a turn and the next message of the user", "you did not remember which check was still open"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The time from 10:02 to 11:05 is the gap in question.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The times in the log." },
+    { "text": "A written note helps a person to continue after a break.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "In a long chat a person loses the overview, and a fresh one is easier to follow.", "assumptions": ["The length of the chat caused the lost overview."], "contradictsScenario": false, "standing": "wrong", "reason": "Neither the records nor the log says anything about the length of the chat.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Both sources put the long wait after the AI turn, and the note addresses the forgotten check.", "assumptions": ["The user was the one who had to act."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only statement that agrees with the times and with the memory problem.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Smaller tasks leave less to check after each turn, so the user returns sooner.", "assumptions": ["The size of the task caused the late return."], "contradictsScenario": true, "standing": "wrong", "reason": "The task took the AI two minutes, and no fact shows that it was large.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A faster tool shortens the total time of the work.", "assumptions": ["AI time is a large part of the total."], "contradictsScenario": true, "standing": "wrong", "reason": "The AI used 2 of the 65 minutes.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["which check was still open"],
+  "answerShownByForm": "",
+  "giveaways": [
+    { "kind": "leaked-key", "explanation": "The setup says that the long gaps come before \"the next message of the user\" and that you forgot \"which check was still open\". Answer B repeats both parts as \"on your side\" and \"note the open check\".", "resolvedBy": "Give only the times in the setup, and let the player calculate who waited." }
+  ],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The second sentence states the conclusion, \"The long gaps are between the end of a turn and the next message of the user\", and the last sentence names the \"check\" that is \"still open\". Answer B is the only answer with the same words, so a player matches words and does not read the times.",
+      "recommendation": "Remove the sentence that locates the long gaps, or give it as times, and do not repeat \"open check\" in answer B."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"which check was still open\" is not clear on the first read. The setup did not mention a check before, and the text does not say who does it or on what.",
+      "recommendation": "Name the check, for example a test of one page that the user had not done yet."
+    }
+  ],
+  "verdict": "reword"
+}

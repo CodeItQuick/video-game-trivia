@@ -1,0 +1,100 @@
+{
+  "questionKey": "SR+Fj77ii6Ao",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A backend service that an AI tool built, which sends train departures to station screens.",
+      "inEvidence": "Generated service applications from Bolt and other LLM generation platforms, on BaxBench backend scenarios. Human-written implementations showed the same aging patterns.",
+      "standing": "match",
+      "explanation": "A generated departures service is one case of \"generated service applications\". The question does not say that generated code ages worse than human code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The service passes each functional test after a restart, then answers requests all week.",
+      "inEvidence": "Applications that pass their functional tests ran under sustained load for 48 to 50 hours.",
+      "standing": "match",
+      "explanation": "The setup has both studied conditions: passed functional tests and continuous requests. A week is longer than 50 hours, but the growth shows from day to day, which is inside the studied time.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The service \"uses more memory each day\".",
+      "inEvidence": "\"memory grew steadily in most application and environment combinations\".",
+      "standing": "match",
+      "explanation": "The symptom in the setup is the measure of the studies: memory use over time.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The memory grows because the service never releases old departures while it runs.",
+      "inEvidence": "The claim reports that memory grew under sustained load. It names no mechanism inside the applications.",
+      "standing": "wider",
+      "explanation": "The correct answer is a mechanism, retained old data, and the claim stops at the growth. The missing fact is that unreleased data caused the growth, and that a restart clears it. The setup itself gives the restart as a clue, so the answer fits the case, but the ledger does not supply that link.",
+      "suggestedFix": "Add a claim to the question that names unreleased memory as a cause of growth that a restart clears."
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No comparison with human-written code, and no statement that all generated services do this.",
+      "inEvidence": "The boundary says that the finding is \"that functional tests miss it, not that generated code ages worse\".",
+      "standing": "match",
+      "explanation": "The setup shows exactly the limited finding: the tests pass and the growth appears later. A player does not learn that AI code is worse.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which cause fits the way this memory grows and shrinks?\"",
+      "inEvidence": "Moderate grade, two studies from one group, growth in \"most\" combinations.",
+      "standing": "match",
+      "explanation": "The word \"fits\" asks for the explanation that agrees with the pattern, and does not claim proof. The question gives no rate for other services.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"degrade under sustained load: in 48- to 50-hour runs\", with \"application and environment combinations\" that the researchers ran"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Old departures that the service never releases cause the memory growth.",
+      "inEvidence": "The runs support growth under sustained load, but the claim does not identify what held the memory.",
+      "severity": "minor",
+      "explanation": "The mechanism goes past the words of the claim. The player still learns the same practice, to watch the memory of a service in long runs, and the setup supports the mechanism through the daily growth and the restart.",
+      "suggestedFix": "Add a claim about the cause of steady memory growth in a running service."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One service shows memory growth.",
+      "inEvidence": "Most application and environment combinations showed growth.",
+      "severity": "none",
+      "explanation": "The growth in this service is an observed fact of the setup, not a prediction from the group result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The service in the scenario grows each day.",
+      "inEvidence": "Growth occurred in \"most\" combinations.",
+      "severity": "none",
+      "explanation": "The question does not say that each generated service grows in memory.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player picks the cause that fits the observed pattern.",
+      "inEvidence": "The studies measured memory growth across many applications.",
+      "severity": "none",
+      "explanation": "The diagnosis rests on the clues of the case, the daily growth and the drop after a restart, and not on a measured difference between systems.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An AI tool\" built the service.",
+      "inEvidence": "Bolt and other LLM generation platforms, and human-written implementations with the same patterns.",
+      "severity": "none",
+      "explanation": "The evidence covers more than one platform, and the question describes one service without a statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

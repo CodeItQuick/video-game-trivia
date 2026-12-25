@@ -1,0 +1,39 @@
+{
+  "questionKey": "zZgvSHa/3sg/",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "One request gave two invoice pages. With the same three lines, their totals differ by one cent. What is the reason?",
+  "inferredObjective": "The player can trace a one-cent difference to a rounding rule that the request did not state.",
+  "givenInformation": [
+    "Both people sent the same request with 10% tax",
+    "Both entered three lines of $1.16",
+    "One page adds $0.12 tax to each line",
+    "The other page adds $0.35 tax below the last line",
+    "The totals are $3.84 and $3.83"
+  ],
+  "explanationOnly": ["The name of the other person"],
+  "selectedAnswer": "B",
+  "selectedReason": "The tax of a line is $0.116, which rounds to $0.12, and three of them make $0.36. The tax of the sum $3.48 is $0.348, which rounds to $0.35. Both pages round correctly but at different points, and the request does not choose one.",
+  "confidence": 0.96,
+  "inferredConcept": "An unstated rounding rule lets two correct implementations give different totals.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Your page adds $0.12 tax to each line", "His page adds $0.35 tax below the last line", "the same request"],
+  "assumedKnowledge": ["Money is rounded to whole cents, and rounding before a sum can differ from rounding after it"],
+  "assumptions": [
+    { "text": "Both pages round to the nearest cent", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The request gives only the tax rate and no rounding rule", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "His page shows tax in one place only, so it seems to miss some of the tax.", "assumptions": ["One line has no tax on his page"], "contradictsScenario": true, "standing": "wrong", "reason": "The tax of two lines is about $0.23, but his page adds $0.35, which is 10% of all three lines.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One page rounds per line and the other rounds the sum, and the request permits both.", "assumptions": ["Each page rounds to a cent"], "contradictsScenario": false, "standing": "defensible", "reason": "The numbers of both pages follow exactly from the two places to round.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Computers store decimal numbers with small errors, and a one-cent difference looks like such an error.", "assumptions": ["The stored error grows to a full cent in three lines"], "contradictsScenario": true, "standing": "wrong", "reason": "Three times $1.28 is exactly $3.84, so the page adds its shown amounts correctly.", "resolvedBy": "" },
+    { "answer": "D", "argument": "$0.12 on $1.16 is about 10.3%, so the page seems to charge more than 10%.", "assumptions": ["The rate in the page differs from the request"], "contradictsScenario": false, "standing": "wrong", "reason": "10% of $1.16 is $0.116, and that rounds to $0.12. The rate is as requested, and the rounding makes the extra part.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

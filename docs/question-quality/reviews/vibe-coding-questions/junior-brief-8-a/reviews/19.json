@@ -1,0 +1,40 @@
+{
+  "questionKey": "aHnRD4gH9tE8",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A page adds up machine hours. Which month do you enter, and what do you compare it with, to learn if the sum of the page is right?",
+  "inferredObjective": "The player can choose an expected value that is independent of the program under test.",
+  "givenInformation": [
+    "The page adds up the daily hours of a digger.",
+    "Last year the mechanic wrote daily hours on paper and added up each month by hand.",
+    "This year he writes daily hours on paper.",
+    "This year he copies each monthly total from the page."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "The totals of last year come from a calculation by hand, so they are independent of the page. The totals of this year come from the page itself, and a comparison with them always agrees.",
+  "confidence": 0.97,
+  "inferredConcept": "A test needs an expected result from a source that is independent of the thing under test.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["added up each month by hand", "he copies each month's total from the page"],
+  "assumedKnowledge": ["A comparison of a result with a copy of itself proves nothing."],
+  "assumptions": [
+    { "text": "The paper of last year still has the daily hours and the monthly total.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The totals that the mechanic added up by hand are reliable enough for a comparison.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The paper of this year has a total from the mechanic, so either year is a fair comparison.", "answer": "D", "removedByText": true, "resolvedBy": "The setup says that this year he copies the monthly total from the page." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A person who knows the machine sees at once when a total is far too high or too low.", "assumptions": ["Errors of the page are large."], "contradictsScenario": false, "standing": "wrong", "reason": "A usual total can still be some hours wrong, so the test does not show if it is correct.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The same daily hours go through two separate calculations, and a difference shows a fault.", "assumptions": ["The paper of last year is available."], "contradictsScenario": false, "standing": "defensible", "reason": "It gives an exact expected value that the page did not produce.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It uses real data of a full month and shows if the page can process it.", "assumptions": ["A wrong sum causes an error message."], "contradictsScenario": false, "standing": "wrong", "reason": "A page can add up incorrectly and show no message.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It compares with paper, and the data is recent and easy to find.", "assumptions": ["The total on paper was calculated by the mechanic."], "contradictsScenario": true, "standing": "wrong", "reason": "That total is a copy from the page, so a wrong sum agrees with itself.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

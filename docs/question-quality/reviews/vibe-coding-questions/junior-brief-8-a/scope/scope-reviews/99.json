@@ -1,0 +1,100 @@
+{
+  "questionKey": "s+b6G4fZ+HaJ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A delivery app screen that an AI design tool made.",
+      "inEvidence": "Websites built from prompts, and 50 UIs from five AI design tools.",
+      "standing": "match",
+      "explanation": "The screen is one example of the output of an AI design tool.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Text is readable in the office and in the evening, but not outside at noon.",
+      "inEvidence": "Generated sites and UIs were examined for accessibility failures. No light condition is named.",
+      "standing": "wider",
+      "explanation": "The low-contrast screen is inside the evidence. The change between noon, evening and office, on which the setup is built, is not in the claim or the boundary.",
+      "suggestedFix": "Remove the noon and evening events, and say that some users cannot read the address on the screen."
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Similar colors explain why drivers cannot read a text.",
+      "inEvidence": "AI design tools and website builders 'produced contrast, target size and screen reader problems'.",
+      "standing": "different",
+      "explanation": "The claim measured which problems the output has. It did not measure if people can read such text. The missing fact is that low contrast makes text unreadable in bright light.",
+      "suggestedFix": "Ask 'Which known problem of AI-made screens does the address show?', with the answer 'Too little contrast between the text and its background'."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The AI-made screen has a contrast problem.",
+      "inEvidence": "AI design tools produced contrast problems.",
+      "standing": "match",
+      "explanation": "The link from the tool to the contrast problem goes the same way.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One screen from one unnamed tool.",
+      "inEvidence": "Five AI design tools in 2025, and other tools and models of 2024 to 2026.",
+      "standing": "match",
+      "explanation": "The question gives no failure rate and does not use the 84 percent, so the age and the size of the samples do not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Which cause explains what the drivers can and cannot read?'",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The sure tone rests on the details of the setup: same size, same screen, and only the light gray text is lost. The gap in the evidence is in the outcome and not in the strength of the words.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'84 percent of ChatGPT-built sites from 88 developers had violations', 'five AI design tools with 50 UIs', and builders 'tested with a screen reader'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The similar colors are the cause of the reading failure.",
+      "inEvidence": "A record of contrast problems in generated output, with no measured effect on readers.",
+      "severity": "minor",
+      "explanation": "The word 'cause' goes past a count of problems. The player still learns to avoid light gray text on white, which is the contrast problem that the claim records.",
+      "suggestedFix": "Ask which problem the address has, and not which cause explains the reading."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One screen has the problem.",
+      "inEvidence": "Problems found across samples of sites and UIs.",
+      "severity": "none",
+      "explanation": "The setup states the light gray on white, so the problem is not derived from a rate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No statement about how often AI tools make such screens.",
+      "inEvidence": "Mostly failures, with 84 percent in one sample.",
+      "severity": "none",
+      "explanation": "The question does not say that AI-made screens always have low contrast.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The reason for one failure on one screen.",
+      "inEvidence": "Types of problems over many outputs.",
+      "severity": "none",
+      "explanation": "The diagnosis comes from the comparison of the two texts in the setup and not from a difference between scores in a corpus.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One AI design tool.",
+      "inEvidence": "Five AI design tools, website builders and chat models.",
+      "severity": "none",
+      "explanation": "The question makes no statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

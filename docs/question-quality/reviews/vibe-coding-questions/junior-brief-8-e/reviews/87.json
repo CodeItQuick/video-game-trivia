@@ -1,0 +1,57 @@
+{
+  "questionKey": "hlA2xeZiUTbe",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A trial of the paid version went well, but the team will use the free version with another model. The question asks which part of the trial still has value for a judgment of the free version.",
+  "inferredObjective": "The player knows that a result belongs to the model that made it, and that the test itself can run again on another model.",
+  "givenInformation": [
+    "The trial used the paid version on a small part of the swim school app",
+    "The result scored ten out of ten on the checks of the colleague",
+    "The team will use the free version",
+    "The free version has the same screens and buttons, but a different model writes the code"
+  ],
+  "explanationOnly": [
+    "The type of app",
+    "The names of the product and of its models"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A different model writes the code in the free version, so the score and the code of the paid version say nothing certain about it. The task and the checks come from the app and can run again.",
+  "confidence": 0.97,
+  "inferredConcept": "An evaluation transfers to a new system as a procedure, and its result does not transfer",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "a different model writes the code",
+    "a small part of your swim school app"
+  ],
+  "assumedKnowledge": [
+    "The quality of generated code depends on the model and not on the screens of the product"
+  ],
+  "assumptions": [
+    { "text": "The model of the free version is not the model of the trial", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that a different model writes the code" },
+    { "text": "The quality of the code depends on the model", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The team can run the same task in the free version", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The two versions are one product, so a result of one counts for the other", "answer": "C", "removedByText": true, "resolvedBy": "The words \"but a different model writes the code\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The task and the checks describe what the app needs, so the team can give them to the free version and see its own score.", "assumptions": ["The free version accepts the same task"], "contradictsScenario": false, "standing": "defensible", "reason": "Neither the task nor the checks depend on the model that changed.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The finished code is a concrete example, and a team can use it as a picture of what the product delivers.", "assumptions": ["Both versions write code of the same quality"], "contradictsScenario": true, "standing": "wrong", "reason": "The model of the paid version wrote that code, so it does not show the usual quality of the other model.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The product name, the screens and the buttons are the same, so one test can seem to be enough.", "assumptions": ["The interface decides the quality"], "contradictsScenario": true, "standing": "wrong", "reason": "The part that writes the code is different, and the score measured that part.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Free versions often use a weaker model, so a small discount on the score looks careful.", "assumptions": ["The price tells the size of the difference"], "contradictsScenario": false, "standing": "wrong", "reason": "Nothing gives the size of the difference, and the price does not measure it. A new run of the checks does.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The setup says that the colleague \"gave the paid version of an AI product a small part of your swim school app\". It does not say that the product had to build this part. The player learns that there was a task only from answer A.",
+      "recommendation": "Say that she let the paid version build a small part of the app."
+    }
+  ],
+  "verdict": "keep"
+}

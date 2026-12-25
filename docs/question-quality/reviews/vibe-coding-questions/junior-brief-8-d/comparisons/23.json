@@ -1,0 +1,7 @@
+{
+  "questionKey": "PvOJrczbNBjV",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The missing fact in the written objective is the input of the calculation, and the reviewer names the same input values for the same purpose. The player chooses what to add to a message under stated limits, so practical-application fits. The suspected code is a credible alternative, and the player rejects it because the AI can already read the code and lacks the values.",
+  "flags": []
+}

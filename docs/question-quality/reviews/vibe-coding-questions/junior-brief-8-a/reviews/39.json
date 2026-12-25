@@ -1,0 +1,34 @@
+{
+  "questionKey": "rynofHGVdi2O",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A long patched request with a contradiction always blocks the aisle. A short new request keeps it free but misses two seats. What can you conclude from both results?",
+  "inferredObjective": "The player can use a comparison of two requests to separate a limit of the tool from a fault in the request, without a claim that goes too far.",
+  "givenInformation": ["The old request has 20 lines, and two disagree about the aisle", "The old request always puts chairs in the aisle", "The same tool gets six new lines written from the goal", "The new plan has a free aisle, but two guests have no seat", "Each result repeated in three runs"],
+  "explanationOnly": ["Both authors are beginners"],
+  "selectedAnswer": "C",
+  "selectedReason": "The same tool kept the aisle free three times with other words, so it is able to do it. The old request, with its contradiction, is what differs.",
+  "confidence": 0.95,
+  "inferredConcept": "When the same tool succeeds with a different input, the fault is in the input and not in a limit of the tool.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["two of them disagree about the aisle", "gives the same tool six new lines", "The aisle is now free", "the same result in three runs"],
+  "assumedKnowledge": ["Contradictory instructions can give an unwanted result"],
+  "assumptions": [
+    { "text": "Both requests went to the same tool", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The results are not chance", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "One pair of requests cannot prove a best number of lines", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The old request has only one named fault, and a clear line about the aisle can overrule the two that disagree.", "assumptions": ["One more correction works although the earlier ones did not"], "contradictsScenario": false, "standing": "wrong", "reason": "Neither result tests one more line, and the earlier corrections produced the contradiction.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Neither plan is correct: one blocks the aisle, and the other leaves two guests without a seat.", "assumptions": ["Two failed requests show what the tool can never do"], "contradictsScenario": false, "standing": "wrong", "reason": "Two requests do not show that no request works. The new one also leaves out a need that a further line can state.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The new request shows the ability directly, and the changed request is the visible difference between the results.", "assumptions": ["The seat plan task is the same"], "contradictsScenario": false, "standing": "defensible", "reason": "It claims only what the repeated runs show and leaves the missing seats open.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The short request did better on the aisle, and length is an obvious difference.", "assumptions": ["Length, not content, caused the change"], "contradictsScenario": true, "standing": "wrong", "reason": "The content also differs, and six lines left two guests without a seat, so they are not the right number.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

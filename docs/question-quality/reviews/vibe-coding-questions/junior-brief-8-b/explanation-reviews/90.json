@@ -1,0 +1,26 @@
+{
+  "explanationKey": "joUbQSe9FXVz",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A better success rate still leaves a remainder of failures, so plan for that remainder and keep a second check where a failure matters most.",
+    "situation": "After an upgrade, 97 percent of the nightly backups succeed, up from 80 percent. A manager wants to stop the manual restore test for all systems, and the payroll database is one of them.",
+    "action": "Keep the restore test for the payroll database, because some backups still fail and this one is costly to lose. Drop it only where a loss is cheap.",
+    "difference": "The task is the choice of which manual check to keep, not a count of errors. The deciding fact is the cost of one failure in one system, not the monthly volume.",
+    "stopsWhere": "It gives no safe number when your conditions differ much from those of the measured rate, because the remainder can then be far larger or smaller.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"15 percent were still wrong. For 200 queries, that is about 30 each month\" gives the marked number.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 85 and 48 percent, the 200 queries and the plans for 5, 100 and 170 are all displayed. The name SQLucid only identifies the study that the setup describes.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the calculation from 85 percent right to 15 percent wrong, and then to 200 queries.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked about 100 learns that this number \"uses the 48 percent, which is the result without this help\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The result is given as \"a 2024 user study of a research prototype\", and the text says \"your own number can differ, and 30 is a first plan\". The advice is separate.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the limits that affect the plan: one 2024 user study, a research prototype, and models of that year.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to show explained steps to a person who cannot read code, and to \"Keep a second check for the queries that matter most\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The rate, the volume and the expectation of the same result are in the setup. The prototype detail limits the answer and does not decide it.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why the explained steps raised the accuracy.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "The first two sentences are a study result and a calculation: \"85 percent of the queries were right, so 15 percent were still wrong. For 200 queries, that is about 30\". The general idea, that an improved rate still leaves errors that grow with the volume, is not stated there.", "suggestedFix": "Start with one short sentence of the idea, such as: a better success rate still leaves errors, and more queries bring more of them. Then keep the calculation." },
+    { "check": "transfers", "passes": true, "reason": "The remainder of failures and the second check for important cases decide which backup test to keep, which is not a count of wrong queries.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "42gruT5ND2bX",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask how much a clean build says about an app that nobody ran. The reviewer adds the two rates, which are the data that the setup gives for this judgment. The answers state how far the build result goes and why, so evidence-interpretation fits. The setup supplies the shares, so no memory of the study is necessary, and the player must still combine them to see that many failed apps also built.",
+  "flags": []
+}

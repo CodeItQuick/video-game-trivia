@@ -1,0 +1,26 @@
+{
+  "explanationKey": "bVVZS6dBpLLk",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A better form or a better reader of a text cannot supply information that the text does not contain.",
+    "situation": "A tool writes meeting notes from the recording. The notes lack the new release date. The team agreed on that date in a phone call after the recording stopped. A manager wants to buy a more accurate notes tool.",
+    "action": "Keep the tool, and write the date from the phone call into the notes. A more accurate tool still hears a recording without the date.",
+    "difference": "The task is to repair meeting notes and decide on a purchase, not to correct a request for an app. The deciding fact is a conversation outside the recording, and no language or translation is involved.",
+    "stopsWhere": "It gives the wrong advice when the information is present and is read badly, for example a date that is in the recording but is hard to hear. Then a better reader does help.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The cousins who share a home are missing in both languages\" says the same as the marked answer: the rule still covers brothers and sisters only.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the exact translation, the cousins, the correct other prices and the slightly higher English score, which the setup shows. The programming terms, examples and Portuguese names are displayed answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: an exact translation \"carries over what the text says\", and the text does not name the cousins.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "To the player who wanted price examples, it says that the other prices are correct, so the AI understands the discount \"without programming terms or more examples\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research. The higher score in English is a fact of the setup, repeated without a larger claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, so there is no boundary to report.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player what to do with no word for a condition: \"describe it with a longer sentence or one example family\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The reason that the other prices are correct follows from \"Only their price is wrong\" in the setup. The Portuguese names come from an answer, and that same fact dismisses them.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding is explained. It accepts the English score and gives no cause for it.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence has both parts: a translation \"carries over what the text says\", and this text \"names only brothers and sisters\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that better reading does not supply what nobody wrote also decides against a better notes tool for a recording that lacks the date.", "suggestedFix": "" }
+  ]
+}

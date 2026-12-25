@@ -1,0 +1,38 @@
+{
+  "questionKey": "RpW3gDP6keEe",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "An AI tool wants to delete a field that is almost always empty. What do you find out first, if the form must stay as safe as it is?",
+  "inferredObjective": "The player judges a removal by what the rare use of a field protects, and asks the person who acts on it, not by how often it is empty.",
+  "givenInformation": [
+    "97 of 100 patients left the latex allergy field empty.",
+    "The receptionist types each form into the system.",
+    "The nurse reads the field before she picks her gloves.",
+    "You want a shorter form that is no less safe."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Safety depends on what happens for the three patients who fill in the field, and the nurse is the person who acts on it.",
+  "confidence": 0.96,
+  "inferredConcept": "Before you remove something that is rarely used, learn from its user what the rare case protects.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["The nurse reads this field before she picks her gloves", "no less safe"],
+  "assumedKnowledge": ["Latex gloves can harm a patient with a latex allergy."],
+  "assumptions": [
+    { "text": "Safety is a condition for each change of the form.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A rarely filled field can still prevent serious harm.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The nurse knows the effect of a filled field on the care of the patient, and this decides if a removal is safe.", "assumptions": ["The nurse acts on the field."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only step that gives information about the safety condition.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The aim is a shorter form, so the time that the field costs shows the gain of its removal.", "assumptions": ["Time saved decides the matter."], "contradictsScenario": false, "standing": "wrong", "reason": "It measures the gain only and says nothing about the safety that must not decrease.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Other clinics have the same problem, so their forms show what is normal.", "assumptions": ["Other clinics choose gloves and record allergies in the same way."], "contradictsScenario": false, "standing": "wrong", "reason": "Another form does not show how this clinic protects a patient with an allergy.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One hundred forms are a small sample, and 1,000 more give a reliable rate.", "assumptions": ["The rate of empty fields decides the value of the field."], "contradictsScenario": false, "standing": "wrong", "reason": "A more exact rate still counts only how often the field is empty, not what a filled one prevents.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

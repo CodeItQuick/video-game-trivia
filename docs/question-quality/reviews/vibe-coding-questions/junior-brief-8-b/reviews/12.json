@@ -1,0 +1,40 @@
+{
+  "questionKey": "YyAZuh9bTQcf",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The choir leader corrected one seat and gave no real reason. What do you ask him so that you can write the hidden rule into the request for the next plan?",
+  "inferredObjective": "The player can find the reason behind a manual correction, so that the next request holds a reusable rule and not a single fix.",
+  "givenInformation": [
+    "The plan used a list of voices and heights only.",
+    "The leader moved Ana along the back row to the chair by the door.",
+    "He said only that she needs that chair.",
+    "The next concert is in another hall."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The leader says that Ana has a need, but he does not name it. The need, for example a quick way out, still applies in a hall with other chairs.",
+  "confidence": 0.97,
+  "inferredConcept": "Ask for the purpose behind a correction, because the purpose transfers to a new situation and the specific fix does not.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["She needs that one.", "The next concert is in another hall."],
+  "assumedKnowledge": ["An AI tool can use only the constraints that the request states."],
+  "assumptions": [
+    { "text": "The leader moved Ana because of a need of hers and not because of an error in the list.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The quote of the leader says that she needs the chair." },
+    { "text": "The other hall has another arrangement of chairs and doors.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The rule is that Ana always gets the same chair, so you need its number.", "answer": "C", "removedByText": true, "resolvedBy": "The words \"The next concert is in another hall\" make an old chair number useless." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The leader knows who needs a special seat, so his list of moves shows the constraints early.", "assumptions": ["He can name the moves before he sees the plan."], "contradictsScenario": false, "standing": "wrong", "reason": "It returns names and not a reason, and the rule for Ana stays unknown.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The plan came from heights, so a wrong height can put a singer in a wrong place.", "assumptions": ["The move corrects a height error."], "contradictsScenario": true, "standing": "wrong", "reason": "Ana stayed in the back row, and the leader spoke of her need and not of the list.", "resolvedBy": "" },
+    { "answer": "C", "argument": "With the exact chair, you can tell the tool to reserve it for Ana.", "assumptions": ["The same chair has the same position in the next hall."], "contradictsScenario": true, "standing": "wrong", "reason": "The number describes the old hall and does not tell why the chair was right.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It asks for the need itself, which becomes a constraint for any hall.", "assumptions": ["The leader knows the need of Ana."], "contradictsScenario": false, "standing": "defensible", "reason": "The unexplained need is exactly the information that the list of voices and heights lacks.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

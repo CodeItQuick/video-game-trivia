@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Q3Ed1F1Poh5Q",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Times in a record show how long something took and where the gaps are. They do not show why, above all when something else changed too.",
+    "situation": "A web shop has a slower checkout from 14:00. A release went out at 13:55. A sale that doubled the number of visitors started at 14:00. A colleague wants to report that the release caused the slow checkout.",
+    "action": "Report the times as facts, and call the release one possible reason. Compare the old and the new release under the same load before you name a cause.",
+    "difference": "The task is to judge a claimed cause of an incident, not to find who waited. The deciding fact is a second change at the same moment, not the sum of the working minutes.",
+    "stopsWhere": "It does not tell how to find the cause. It also gives no advice when a log records reasons, such as an error message with a stack trace, because then the record shows more than times.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "Nine working minutes of 94 leave 85 minutes with no message, so the tool waited for most of the time. The sums are correct.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The durations, the forgotten page and the different changes come from the displayed log and message. The Copilot records are presented as separate support.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It calculates the working time and says that in the rest \"the tool had no message to work on\", which is why that time is waiting.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It accepts that each turn was longer, then says \"each turn made a different change, so the length of the chat is only one possible reason\". That is the defect of the claim about the longer chat.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"Records of GitHub Copilot\" marks what was measured, and \"As practical advice\" marks the opinion of the author. The quick turns and idle minutes match the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The product, the month and the 3.2 million users are given. The second set of sessions in the boundary would not change what a player does.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "Two usable habits are given: look at the times before you blame a wait, and write down the open test before you leave.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Each scenario fact that it uses, the three intervals, the question at 11:05 and the different changes, is in the setup. The total of 94 minutes is a calculation.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It refuses a cause for the finding: \"The records do not show why people were away.\"", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "The first two sentences are a calculation for this log: \"nine of the 94 minutes\" and \"In the other 85 minutes, the tool had no message to work on\". They give the deciding fact, but no general idea that applies to another log. The nearest one, \"times alone do not show why\", comes in the third sentence and is about a wrong answer.", "suggestedFix": "Put one general sentence first, for example that a tool works only during a turn, so the time between turns is time that it waits for the user. Then give the nine and the 94 minutes." },
+    { "check": "transfers", "passes": true, "reason": "\"Times alone do not show why\", together with the point that another change is a rival reason, decides how to report an incident after a release.", "suggestedFix": "" }
+  ]
+}

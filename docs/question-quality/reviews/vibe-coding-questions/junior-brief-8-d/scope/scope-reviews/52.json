@@ -1,0 +1,100 @@
+{
+  "questionKey": "42gruT5ND2bX",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Apps that eight AI models wrote \"for one phone system\", and a ticket app from one of these models.",
+      "inEvidence": "\"OpenHarmony Bench in 2026 with eight LLMs\".",
+      "standing": "match",
+      "explanation": "The ticket app comes from one of the tested models and runs on the same system, so it is inside the tested group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The app built without an error, and nobody ran it on a phone.",
+      "inEvidence": "Apps that built in 95 to 100 percent of tasks, with task completion scored apart from the build.",
+      "standing": "match",
+      "explanation": "The reader knows only the build result, which is the situation that the claim calls a build that \"hides whether a generated mobile app works\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether a person can buy a ticket, against whether the app builds.",
+      "inEvidence": "Build rate against completion of the task.",
+      "standing": "match",
+      "explanation": "Buying a ticket is the task of a ticket app, so it is a case of task completion.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A good build says little about function.",
+      "inEvidence": "Almost all apps built \"while only 48 to 58 percent completed the task\".",
+      "standing": "match",
+      "explanation": "With these numbers, many apps that built also failed their task, which is the reason in the correct answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names the year, the eight models and the single phone system.",
+      "inEvidence": "One benchmark on one system with eight models.",
+      "standing": "match",
+      "explanation": "The setup carries the limits of the benchmark, and keeps the new app inside them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Nearly all\" built, \"about half\" completed the task, and the build tells you \"Little\".",
+      "inEvidence": "95 to 100 percent and 48 to 58 percent, grade moderate.",
+      "standing": "match",
+      "explanation": "The round words fit the numbers, and \"Little\" does not say that the app is broken.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"AppForge\", \"SWE-Bench Mobile\" and \"OpenHarmony Bench in 2026 with eight LLMs\" score models on fixed tasks."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The reason after \"because\" is that failed apps also built well.",
+      "inEvidence": "Build rates far above completion rates.",
+      "severity": "none",
+      "explanation": "Here \"because\" gives the reason for a judgment about evidence. It does not say that a build causes a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "What the build tells you about your one app.",
+      "inEvidence": "Rates over many tasks.",
+      "severity": "none",
+      "explanation": "The answer keeps the result of this app open, and says only that the build is weak information.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"apps that failed their task also built well\".",
+      "inEvidence": "Up to 100 percent built, and about half completed the task.",
+      "severity": "none",
+      "explanation": "The words report what happened in the test, after a setup that says \"nearly all\" and \"about half\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of the ticket app is reported.",
+      "inEvidence": "Benchmark scores across tasks.",
+      "severity": "none",
+      "explanation": "The question does not explain why an app failed, so there is no diagnosis.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The same model and the same phone system as in the test.",
+      "inEvidence": "Eight models on OpenHarmony, with a similar result on Android.",
+      "severity": "none",
+      "explanation": "\"One of these models\" and \"the same system\" keep the question inside the tested models.",
+      "suggestedFix": ""
+    }
+  ]
+}

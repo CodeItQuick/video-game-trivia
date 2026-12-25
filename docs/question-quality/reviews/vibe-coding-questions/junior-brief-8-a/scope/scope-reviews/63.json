@@ -1,0 +1,100 @@
+{
+  "questionKey": "0TzKE2Zu4FOJ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A person who cannot program and built two apps with an AI tool.",
+      "inEvidence": "\"Non-technical users\" who build by vibe coding.",
+      "standing": "match",
+      "explanation": "\"You cannot program\" is the non-technical user of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One app serves one party evening with paper as a second way. The other runs each week, and its input form changes.",
+      "inEvidence": "Throw-away prototypes on one side, deployment and long-term maintenance on the other side.",
+      "standing": "match",
+      "explanation": "The party app has the short life of a throw-away build, and the shop app needs long-term maintenance. The party app also goes live, and the claim names deployment too, but the question asks only who can repair the app later.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The need for a developer who can repair the app later.",
+      "inEvidence": "Long-term maintenance stays \"dependent on technical expertise\".",
+      "standing": "match",
+      "explanation": "Later repair of an app in weekly use is maintenance, and a developer is the technical expertise.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A longer life of the app brings the need for a developer.",
+      "inEvidence": "Throw-away work is possible without expertise, and long-term work is not.",
+      "standing": "match",
+      "explanation": "The contrast has the same direction: \"its work goes on for months\" is the side that needs the expert.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A small shop app and a party app of a private builder.",
+      "inEvidence": "A survey of 85 users with 39 interviews, a hackathon, one first-person account, and cloud tools of 2025 to 2026.",
+      "standing": "match",
+      "explanation": "The scenario does not go outside these users and their type of tool, and no missing limit turns the choice around.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "A choice between two apps, with a reason.",
+      "inEvidence": "Moderate grade, \"stay dependent on technical expertise\".",
+      "standing": "match",
+      "explanation": "The question asks where the plan for help belongs. It does not say that the shop app will certainly fail.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2026 survey of 85 users with 39 interviews, a 2025 hackathon, and a 2026 first-person account\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The shop app needs a developer \"because its work goes on for months\".",
+      "inEvidence": "Users report that long-term maintenance depends on technical expertise.",
+      "severity": "none",
+      "explanation": "The word \"because\" gives the reason for a choice. The dependence on expertise in long-term work is the finding itself, not a new causal effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One builder prepares help for one app.",
+      "inEvidence": "A finding about non-technical users as a group.",
+      "severity": "none",
+      "explanation": "The builder prepares for a later repair. The question does not promise that this builder will fail alone.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The shop app is the one to prepare for.",
+      "inEvidence": "Maintenance stays dependent on expertise.",
+      "severity": "none",
+      "explanation": "The question compares two needs and does not say that a fault always comes.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Both apps passed their tests, and no failure is explained.",
+      "inEvidence": "No benchmark or corpus difference.",
+      "severity": "none",
+      "explanation": "There is no failed task to diagnose.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A non-programmer with an unnamed AI tool.",
+      "inEvidence": "Non-technical users in cloud development environments.",
+      "severity": "none",
+      "explanation": "The group is the same, and the question makes no statement about all tools or about enterprise products.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "results": [
+    {
+      "position": 79,
+      "questionKey": "D1q9zgevodO6",
+      "explanationKey": "W1uHG9lKBSCc",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "Find the kind of work that takes the largest share of the effort, and make sure that the plan covers it before the smaller parts.",
+        "situation": "A support lead writes a two-page guide for a new colleague who starts next week. The draft explains refunds and invoices. The ticket log of the last quarter shows that 55 percent of the tickets were about failed logins, 15 percent about refunds and 10 percent about invoices.",
+        "action": "Write the section about failed logins first, because the largest part of the work is absent from the draft, and keep the refund and invoice sections.",
+        "difference": "The task is to choose the content of a training guide for a person, not to calculate a number of prompts. The deciding fact is a comparison of ticket categories in the team's own log, not a debugging share from a study.",
+        "stopsWhere": "It gives the wrong advice when a rare kind of work has a very high cost, such as a data breach that occurs once a year. The share of the effort is small there, but the plan must still cover it first.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 83,
+      "questionKey": "ScwqhrNOV1x9",
+      "explanationKey": "95kK8oNp9TYx",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Before you give work to a tool, ask who can recognize a wrong result, and start with work where you are that person.",
+        "situation": "A backend developer wants to try an AI tool on text for a release this week. One candidate is the Japanese version of the help pages, and nobody on the team reads Japanese. The other is a summary of the API changes that the developer made.",
+        "action": "Start with the summary of the API changes, because the developer can see a false statement about the changes. Leave the Japanese pages until a reader of Japanese can check them.",
+        "difference": "The task is to pick a text for a release, not a first page for a person who cannot program. The deciding fact is that nobody on the team reads the language, not an absent expert and a rule that changed.",
+        "stopsWhere": "It gives no advice when the person can judge both results, or when a visible mistake does harm before anybody can correct it, such as a script that deletes live data. The person sees that mistake, but too late.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

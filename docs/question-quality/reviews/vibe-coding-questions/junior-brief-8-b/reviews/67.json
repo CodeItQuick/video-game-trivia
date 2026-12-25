@@ -1,0 +1,94 @@
+{
+  "questionKey": "E7p0ghIia+96",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A developer without medical knowledge tests a patient list whose risk rule an AI chose. Which fault is visible in the test, but does not look like a fault to the developer?",
+  "inferredObjective": "The player can separate faults that technical skill reveals from faults that only a person with knowledge of the field recognizes.",
+  "givenInformation": [
+    "The request asks for the patients with the highest risk first, with no definition of risk.",
+    "The AI tool chose the rule for risk.",
+    "The nurse is not available.",
+    "The developer reads the code and tests the list with invented patients."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The order on the screen follows the rule in the code, so the developer sees agreement. Only medical knowledge shows that fast breathing is more urgent than a mild fever.",
+  "confidence": 0.95,
+  "inferredConcept": "A test can confirm that software follows its rule, but only knowledge of the field shows that the rule itself is wrong.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "The AI tool chose the rule for risk",
+    "The nurse is on leave",
+    "still look correct to the developer"
+  ],
+  "assumedKnowledge": [
+    "Fast breathing is a more serious sign than a mild fever.",
+    "Changed order, open access and lost entries are faults that a developer recognizes."
+  ],
+  "assumptions": [
+    {
+      "text": "The developer does not have the medical knowledge of the nurse.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Fast breathing shows a higher risk than a mild fever.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks which fault the developer does not notice at all, because the test never triggers it.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The words \"can appear in this test\" require that the fault shows on the screen."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "If two patients have equal risk, either order seems acceptable to the developer.",
+      "assumptions": ["The patients that move have the same risk.", "The developer restarts the app during the test."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "In general, a list that changes with the same data is a fault that a developer recognizes without a nurse. It looks harmless only for equal risks.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A developer who is always logged in sees a normal page and suspects nothing.",
+      "assumptions": ["The developer does not try the page without a login."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The fault does not appear in a test of the order of the list. If it appears, a developer knows that it is wrong.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The developer compares the list with the code, and the two agree.",
+      "assumptions": ["The rule of the AI ranks fever too high."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The fault is on the screen, and it takes the absent knowledge of the nurse to see it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The list looks complete to a person who does not know that a second entry existed.",
+      "assumptions": ["Two people save at the same moment in the test."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "One developer tests alone, so the fault does not appear. A lost entry also looks wrong to a developer who sees it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,63 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "results": [
+    {
+      "position": 15,
+      "questionKey": "akuTPvX+s0nk",
+      "explanationKey": "KgwOEF6VCqjw",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A success message proves only that the screen showed a message. To know that data was stored, read it back from a place that must get it from storage.",
+        "situation": "An AI tool adds a \"Send weekly report by email\" button to an internal dashboard. A click shows \"Report sent\". The team lead has no email, and the log of the mail service has no entry for that hour.",
+        "action": "Do not count the feature as built because of the text. Look for the result at the receiving end and in the mail log, and treat the send step as missing.",
+        "difference": "The task is to accept or reject an outgoing action, not to find a lost record. The deciding fact is an empty log of an external service, not two empty lists in the same app.",
+        "stopsWhere": "It gives no advice when the read-back succeeds at first and the data disappears later, for example after a nightly cleanup job. The save then occurred, and the fault is in another step.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 55,
+      "questionKey": "TPyDwSIG0pyh",
+      "explanationKey": "EUturPP/sMAS",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Keep the part that is stable and works, and give the AI only the part that is not there yet, because a rebuild makes the working part a second time in new code.",
+        "situation": "A nightly import has four steps. Three of them ran correctly for a year. The step that reads dates fails since a supplier changed its file format. The AI offers to write the full import again.",
+        "action": "Refuse the full rewrite. Keep the three steps that work, and ask the AI for a new date step only.",
+        "difference": "The task is the repair of a fault, not the addition of a feature. The deciding fact is that the fault is in one step, not that a client wants two functions in one app.",
+        "stopsWhere": "It gives no advice when the existing code is unstable or its structure blocks the change. The explanation itself limits the result to a stable app, and it does not say when a rebuild is better.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 96,
+      "questionKey": "U6CrWzZmM2Ti",
+      "explanationKey": "Q3Ed1F1Poh5Q",
+      "promptVersion": "explanation-brief-2",
+      "status": "revise",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "Times in a record show how long something took and where the gaps are. They do not show why, above all when something else changed too.",
+        "situation": "A web shop has a slower checkout from 14:00. A release went out at 13:55. A sale that doubled the number of visitors started at 14:00. A colleague wants to report that the release caused the slow checkout.",
+        "action": "Report the times as facts, and call the release one possible reason. Compare the old and the new release under the same load before you name a cause.",
+        "difference": "The task is to judge a claimed cause of an incident, not to find who waited. The deciding fact is a second change at the same moment, not the sum of the working minutes.",
+        "stopsWhere": "It does not tell how to find the cause. It also gives no advice when a log records reasons, such as an error message with a stack trace, because then the record shows more than times.",
+        "kind": "new-situation"
+      },
+      "failures": [
+        {
+          "check": "starts-with-principle",
+          "reason": "The first two sentences are a calculation for this log: \"nine of the 94 minutes\" and \"In the other 85 minutes, the tool had no message to work on\". They give the deciding fact, but no general idea that applies to another log. The nearest one, \"times alone do not show why\", comes in the third sentence and is about a wrong answer.",
+          "suggestedFix": "Put one general sentence first, for example that a tool works only during a turn, so the time between turns is time that it waits for the user. Then give the nine and the 94 minutes."
+        }
+      ]
+    }
+  ]
+}

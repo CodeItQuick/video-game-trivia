@@ -1,0 +1,34 @@
+{
+  "questionKey": "JFCL7R3vX0cs",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Each repair of one feature breaks the other, and every repair edits the same single file. What is the underlying cause?",
+  "inferredObjective": "The player can recognize a conflict in shared code from a fault that alternates between two features.",
+  "givenInformation": ["A repair of the menu stops the search at once", "A repair of the search stops the menu at once", "This happens three times", "Each repair changed only keys.js"],
+  "explanationOnly": ["The exact name of the file"],
+  "selectedAnswer": "C",
+  "selectedReason": "Changes to one file affect both features in opposite ways, so both depend on that code and their needs conflict.",
+  "confidence": 0.97,
+  "inferredConcept": "A fault that moves between two features points to a shared dependency with conflicting demands.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["the search stops at once", "the menu stops at once", "each repair changed only one file, and it was always keys.js"],
+  "assumedKnowledge": ["Two features of a site can use code in the same file"],
+  "assumptions": [
+    { "text": "Every repair touched the same single file", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The other feature stops because of the repair", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A feature that breaks from an edit to a file depends on that file", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Old copies in the browser often make a repair look as if it did not work.", "assumptions": ["The visible page is older than the repair"], "contradictsScenario": true, "standing": "wrong", "reason": "Each repair has a visible effect at once, so the browser shows the new version.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Two features failed, and two separate faults are a simple explanation.", "assumptions": ["Each repair touches only the code of its own feature"], "contradictsScenario": true, "standing": "wrong", "reason": "With separate code, a menu repair does not stop the search. The repairs also all changed one file.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One piece of code in keys.js serves both parts, and each edit suits one part and breaks the other.", "assumptions": ["Both parts use the changed code"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the direction of each break, its speed, its repetition and the single file.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An AI tool in a long chat can lose earlier decisions and undo its own repair.", "assumptions": ["The chat is long"], "contradictsScenario": false, "standing": "wrong", "reason": "Lost memory can prolong the loop, but it does not explain why the first menu repair stopped a search that worked.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

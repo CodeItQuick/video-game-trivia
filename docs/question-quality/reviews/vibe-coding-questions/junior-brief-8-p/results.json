@@ -1,0 +1,81 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798199597890",
+  "promptVersion": "reviewer-brief-8",
+  "date": "2026-12-25T12:26:34.463Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 88,
+      "questionKey": "JVyqv8LD2BMX",
+      "tags": [
+        "Whole-App Generation",
+        "Repeated Trials"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows to repeat the same request many times to measure how reliable a variable generator is.",
+      "inferredConcept": "To estimate the failure rate of a variable process, take repeated samples of that same process.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "always from the same request",
+        "how often a school will get a broken app"
+      ],
+      "assumedKnowledge": [
+        "An AI tool can give a different result for the same request.",
+        "Repeated samples estimate a rate."
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 91,
+      "questionKey": "4gphPvZGexpV",
+      "tags": [
+        "Checking Unread Code",
+        "Filled Gaps"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks what the chart shows, not what the counter measured.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The question says \"does the counter support\", and the setup says that the counter was broken."
+        }
+      ],
+      "inferredObjective": "The player separates measured points from interpolated points and accepts only a claim that the measured points support.",
+      "inferredConcept": "Interpolated values are not evidence about the period that they fill.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "The door counter was broken only in April, May and June",
+        "from 900 in March to 1,300 in July"
+      ],
+      "assumedKnowledge": [],
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

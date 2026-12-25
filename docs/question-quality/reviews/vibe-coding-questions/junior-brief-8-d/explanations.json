@@ -1,0 +1,265 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 4,
+      "questionKey": "3ZrYGa4IM/y4",
+      "explanationKey": "tLEI4FCgRwR3",
+      "setup": "You built a homework app with an AI tool. Each prompt talked about \"the school\", and one school used the demo. Next month a second school joins, in the same database. Teachers sign in and see a list of classes with the names of pupils.",
+      "question": "Which test covers the risk that the second school adds?",
+      "correctAnswer": "Sign in as a teacher, and look for a class of the other school",
+      "wrongAnswers": {
+        "a": "Sign in with a wrong password, and look for any class",
+        "b": "Sign in as a teacher, and look for each class that this teacher has",
+        "e": "Open the list with no sign-in, and look for any class"
+      },
+      "explanation": "The second school shares the database, and no prompt told the AI tool that two schools exist. So the list can show a teacher the pupils of the other school, and only a search for a class of the other school finds that. A wrong password and a missing sign-in were risks in the demo too. A teacher who finds each own class can still see classes of the other school. In a 2026 report, one team moved two generated systems toward production. Its effort moved from writing code to rules that the generator left out, such as the separation of customers. Next time, write down who is new after the demo, and test what they must not see.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-52",
+          "claim": "Taking vibe-coded software toward production moves the effort from writing code to stating and auditing constraints the generator leaves out, such as tenant isolation, background processing and integration",
+          "grade": "moderate",
+          "boundary": "A 2026 experience report from one full-stack team on two systems, and the 2025 product team interviews. Small samples, and access control as a vulnerability belongs to `security`"
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "zZgvSHa/3sg/",
+      "explanationKey": "YcYhtzncVqcK",
+      "setup": "You and Omar send the same request to an AI tool: \"Make an invoice page with 10% tax.\" You both enter three lines of $1.16. Your page adds $0.12 tax to each line. His page adds $0.35 tax below the last line.",
+      "question": "Why does your page show a total of $3.84 and his page $3.83?",
+      "correctAnswer": "The request does not say when to round the tax",
+      "wrongAnswers": {
+        "a": "His page leaves out the tax of one line",
+        "b": "Your page uses a tax rate above 10%",
+        "e": "The AI tool adds decimal numbers inexactly on your page"
+      },
+      "explanation": "Both pages use 10%, and both follow the request, because it does not say when to round. The tax on one line is 11.6 cents, so your page rounds it to 12 cents three times and gets 36 cents. Omar's page takes 10% of $3.48, which is 34.8 cents, and rounds one time to 35 cents. A missing line makes a gap of about 12 cents, and not one cent. A higher rate is not necessary to explain 12 cents, because 11.6 rounds up. The addition is also exact, because three times 12 cents is 36 cents. Next time, say in the request if each line or only the total is rounded.",
+      "evidence": []
+    },
+    {
+      "position": 22,
+      "questionKey": "SPEXxbS7YrqV",
+      "explanationKey": "iJCVouosdpaS",
+      "setup": "On your computer, your app accepts a photo from your phone. On their own computers, two customers get an error when they upload a scan. Both scans come from the same model of scanner. One customer sends you the scan. It opens normally on your computer, but your app gives the same error.",
+      "question": "What does your own test with the scan add to the report for the AI?",
+      "correctAnswer": "The fault comes with the file, and not with their computers",
+      "wrongAnswers": {
+        "a": "The fault is in the scanner, and not in your app",
+        "b": "The fault affects each scan, and not only this model",
+        "e": "The fault depends on the file size, and not on the file type"
+      },
+      "explanation": "Your computer accepts the photo and gives the error for the scan, so only the file changed. The error also moved with the file from the computer of a customer to yours. That removes their computers from the search. It does not blame the scanner, because the scan opens normally and your app can still read it wrongly. You tested one model of scanner, so you know nothing about the others. The photo and the scan can differ in size, in type and in more ways, so the test does not say which one matters. Next time, change one thing between a case that works and a case that fails, and send both files to the AI.",
+      "evidence": []
+    },
+    {
+      "position": 23,
+      "questionKey": "PvOJrczbNBjV",
+      "explanationKey": "AsQPyBpn6xaj",
+      "setup": "You fill in a form to rent out a boat, and the invoice shows 90 euros. By hand, you get 100 euros. You send the AI a picture of the 90 euros and write that it must be 100. The picture shows no other part of the invoice. The AI can read the code.",
+      "question": "What do you add so that the AI can follow how the code reached 90 euros?",
+      "correctAnswer": "The daily price, the days and the discount in the form",
+      "wrongAnswers": {
+        "a": "The browser, the screen size and the time of the picture",
+        "b": "The pictures of two more invoices with a wrong total",
+        "e": "The part of the code that you suspect, with your reason"
+      },
+      "explanation": "The code turns the values of the form into a total, and the message holds only the two totals. With the daily price, the days and the discount, the AI can follow the same calculation. It can then see which step goes wrong. The browser and the screen size describe where you saw the total, and not how the code made it. Two more pictures come from other invoices, so they do not give the values behind these 90 euros. Your suspicion points to a line, but nobody can check that line without the values. Next time, send what went in, what came out and what you expected. Then enter the same values again after the repair.",
+      "evidence": []
+    },
+    {
+      "position": 31,
+      "questionKey": "spUc6iMa+GIU",
+      "explanationKey": "WbVhmUIhMVjZ",
+      "setup": "A teacher wants a page that turns a list of 24 names into random pairs. The names and the pairs are on one screen. A friend plans six requests with a check after each one, so that a mistake points to one part.",
+      "question": "Which change to the page makes the plan of your friend useful?",
+      "correctAnswer": "It pairs students by the average of their past marks",
+      "wrongAnswers": {
+        "a": "It makes the random pairs for a class of 30 names",
+        "b": "It opens on the phones of all teachers in the school",
+        "e": "It shows the random pairs in large text on a projector"
+      },
+      "explanation": "A split helps when a wrong result can come from a step that you do not see. Today the page has one input and one output on one screen, so a look at the names and pairs is the check. With past marks, the page must read the marks, calculate an average and then make the pairs. A strange pair can then come from any of these steps, so a check after each one points to the fault. A class of 30 names has the same single step. On more phones or in larger text, the pairs still come from one step, so a check after each of six requests finds no more. Next time, count the hidden steps between the input and the result before you split a small tool.",
+      "evidence": []
+    },
+    {
+      "position": 47,
+      "questionKey": "MEJqVnYCYmMP",
+      "explanationKey": "7/8MbYrnbVZ1",
+      "setup": "Your sales import passed its check: it lists January to December in order. Your chart passed too: you typed the months as 01 to 12, and it sorted them correctly. You connect the two parts and change neither. The chart now starts with April, August and December.",
+      "question": "What do the two passed checks and the new chart show together?",
+      "correctAnswer": "The chart check did not use months as the import writes them",
+      "wrongAnswers": {
+        "a": "The import sends the months to the chart in a mixed order",
+        "b": "The connection changed a part that had passed its check",
+        "e": "One of the two checks reported a pass for a wrong result"
+      },
+      "explanation": "The checks prove the parts with their own test data, and not the joined page. The chart sorted 01 to 12 correctly, but the import sends names such as April. April, August and December are the first names in the alphabet, so the chart sorts the names as words. Both checks were correct for what they tested, and no check gave the chart a month name. The import is not the source of the order, because it lists January first. Neither part changed, and each passed check saw a correct result. Next time, give the second part a real result of the first part, and check the joined app too.",
+      "evidence": []
+    },
+    {
+      "position": 52,
+      "questionKey": "42gruT5ND2bX",
+      "explanationKey": "72Qnx9CQ/jpj",
+      "setup": "A 2026 test let eight AI models write apps for one phone system. Nearly all of the apps built without an error, and about half completed their task. One of these models wrote your ticket app for the same system. It built without an error, and nobody installed it on a phone.",
+      "question": "How much does the good build tell you about buying a ticket in the app?",
+      "correctAnswer": "Little, because apps that failed their task also built well",
+      "wrongAnswers": {
+        "a": "A lot, because a broken purchase stops the build with an error",
+        "b": "A lot, because about half of the apps completed their task",
+        "e": "Little, because the build report can leave out some warnings"
+      },
+      "explanation": "A result that good and bad apps share does not separate them. Nearly all of the apps built, and about half completed their task, so many apps built well and still failed. That is why the build of your app tells you little about a purchase. A build turns code into an app, and it buys no ticket, so a broken purchase does not stop it. The share of one half was about the same before you saw your build, so the build did not add it. More warnings in the report also do not show a purchase on a phone. In this 2026 benchmark for OpenHarmony, apps built in 95 to 100 percent of the tasks, and 48 to 58 percent completed the task. Next time, install the app on a phone and buy one ticket before you call it finished.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-98",
+          "claim": "A successful build hides whether a generated mobile app works: the best of 12 LLMs made 18.8 percent of 101 Android apps functionally correct, and OpenHarmony apps built in 95 to 100 percent of tasks while only 48 to 58 percent completed the task",
+          "grade": "moderate",
+          "boundary": "AppForge in 2025, where GPT-5 was the best model. SWE-Bench Mobile in 2026, 22 agent and model configurations with a best of 12 percent and up to a sixfold gap from agent design. OpenHarmony Bench in 2026 with eight LLMs"
+        }
+      ]
+    },
+    {
+      "position": 58,
+      "questionKey": "FvKBGL9igLAf",
+      "explanationKey": "1c7H6F0AoKfV",
+      "setup": "An AI tester lists twelve bugs on your new sign-up page. You follow the first four reports by hand. One bug is real, and you repair it. The other three do not happen. A colleague now deletes the last eight reports, and wants to release today.",
+      "question": "What is the mistake in the plan of your colleague?",
+      "correctAnswer": "The last eight reports can still contain a real bug",
+      "wrongAnswers": {
+        "a": "The AI tester did not confirm the last eight reports",
+        "b": "Four checks are too few to know that the tester can be wrong",
+        "e": "After three false reports, the last eight are probably all real"
+      },
+      "explanation": "One of the four reports was real, so the list mixes real bugs with false ones. Nobody looked at the last eight, and a real bug can be among them. A confirmation from the AI tester does not help, because the same tester wrote the three false reports. Four checks are enough to know that the tester can be wrong, because you saw it three times. Three false reports also do not make the next ones true. One test of an AI tester also found a mix. For one agent tester in 2025, on 120 academic websites that people built, 85 percent of the bug reports were false. Next time, treat each report of an AI tester as a place to look, and follow it by hand before you repair or delete it.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-76",
+          "claim": "Handing the check of a generated web app to an AI testing agent is not yet reliable: every vision-language model tested performed poorly at finding the annotated bugs in 102 AI-generated web apps, and an agent tester's bug reports on 120 websites were 85 percent false positives",
+          "grade": "moderate",
+          "boundary": "A 2026 benchmark of 102 AI-generated web applications with mainstream vision-language models, and a 2025 agent-based tester on 120 human-built academic websites. The builder's delegation of a check stays here; model self-verification belongs to `llm_fundamentals`"
+        }
+      ]
+    },
+    {
+      "position": 71,
+      "questionKey": "iYmb5yvmS9Vi",
+      "explanationKey": "uV/GwHOs966V",
+      "setup": "Your AI tool solves 99 percent of a set of short coding puzzles. In RAL-Bench, a 2026 benchmark, 16 models each built whole apps from one request. The model in your tool was the best, with no more than 45 percent on tests of what the apps do. You want a complete rental app.",
+      "question": "If your app goes as in RAL-Bench, how many of these tests fail after the first request?",
+      "correctAnswer": "Slightly more than half",
+      "wrongAnswers": {
+        "a": "About one in a hundred",
+        "b": "About a quarter of them",
+        "e": "Nearly all of them"
+      },
+      "explanation": "A rental app is a whole app, so the score for whole apps is the one to plan with. If at most 45 percent of the tests pass, at least 55 percent fail. Of the four answers, slightly more than half is the nearest to that limit. One in a hundred uses the puzzle score, but a puzzle is one short function and not an app with accounts and a calendar. A quarter is near the middle of the two scores, but the puzzle result does not repair a whole app. Nearly all fits a score close to zero, and nothing in the setup points to that. RAL-Bench tested 16 models in 2026 with no repair rounds, and none scored above 45 percent for functions. Your own app can differ. Next time, find a score for work like yours, and reserve time for repairs from that score.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-43",
+          "claim": "Near-saturated function-level scores do not carry over to whole applications: no model of 16 exceeded a 45 percent functional score on application-level generation",
+          "grade": "moderate",
+          "boundary": "RAL-Bench with 16 frontier models in 2026, zero-shot, and Web-Bench in 2025 against a HumanEval Pass@1 of 99.4 percent"
+        }
+      ]
+    },
+    {
+      "position": 79,
+      "questionKey": "D1q9zgevodO6",
+      "explanationKey": "3KT0JkDLlxmv",
+      "setup": "You study programming and build an app on Replit, an AI app builder. A new chat once rounded your prices in another way, so your note for Monday holds the rounding rule. It lists no open faults. In a 2025 study, 19 students built apps on Replit, and 61 percent of their prompts were debugging requests.",
+      "question": "If Monday follows that share, how many of your 20 prompts are about faults, the part that your note omits?",
+      "correctAnswer": "About 12 prompts",
+      "wrongAnswers": {
+        "a": "About 4 prompts",
+        "b": "About 8 prompts",
+        "e": "About 16 prompts"
+      },
+      "explanation": "A plan must first cover the work that takes the largest share of the time, and your note leaves that work out. The share of faults was 61 percent, and 61 percent of 20 prompts is about 12. A guess of 4 treats faults as a small extra. The number 8 is the other part, the prompts that are not debugging. A guess of 16 leaves almost no room for other work, and the study did not find that. The rounding rule is still useful, because a new chat does not know it. The study had only 19 students, so use the number as a rough plan. Next time, write the decisions and also the open faults in the note for the next session. That advice is our step, and the study did not test it.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-92",
+          "claim": "Most prompting in a vibe coding session is repair, not new features: 61 percent of students' prompts on Replit were debugging requests, and in IDE chat sessions modification and debugging persisted across consecutive turns once the opening turns had framed the task",
+          "grade": "moderate",
+          "boundary": "19 students thinking aloud on Replit in 2025, and 11,579 Cursor and GitHub Copilot sessions from 2025 to 2026. Models not named"
+        }
+      ]
+    },
+    {
+      "position": 83,
+      "questionKey": "ScwqhrNOV1x9",
+      "explanationKey": "ZWV8TphJenjH",
+      "setup": "Rosa runs a cafe and cannot program. She wants to build one page with an AI tool and use it this month. She sets the opening hours herself. Her accountant works out the wages and is away all month. New rules for overtime pay start this month.",
+      "question": "Which first project do you advise for Rosa?",
+      "correctAnswer": "A card of opening hours, which she reads against her own plan",
+      "wrongAnswers": {
+        "a": "A page for wages, which she tests with the wages of last month",
+        "b": "A page for wages, which the AI tool explains to her line by line",
+        "e": "A card of opening hours, which the AI tool approves for her"
+      },
+      "explanation": "Rosa sets the opening hours, so she sees a wrong hour at once. The accountant is the person who knows the wages, and the accountant is away all month. The wages of last month look like a good test, but they follow the old overtime rules. An explanation of each line still leaves Rosa with no way to know if a rule is right. An approval by the AI tool is weaker than her own look, because the tool does not know her plan better than she does. Next time, start with a page whose mistakes you can see yourself.",
+      "evidence": []
+    },
+    {
+      "position": 90,
+      "questionKey": "99aWZUdYKhye",
+      "explanationKey": "yUHmJsB00iRE",
+      "setup": "Your office worker cannot read query code. A new tool explains each step of an AI query in a sentence, and the worker can correct a step. In a 2024 study of such a tool, people got 85 percent of the queries right, up from 48 percent. You expect the same result for 200 queries a month.",
+      "question": "How many wrong queries does your plan still expect each month?",
+      "correctAnswer": "About 30 of the 200 queries",
+      "wrongAnswers": {
+        "a": "About 5 of the 200 queries",
+        "b": "About 100 of the 200 queries",
+        "e": "About 170 of the 200 queries"
+      },
+      "explanation": "A better success rate still leaves errors, and more queries bring more of them. With the explained steps, 85 percent of the queries were right, so 15 percent were still wrong. For 200 queries, that is about 30 each month. A plan for 5 treats visible steps as a proof, and the study does not show that. A plan for 100 uses the 48 percent, which is the result without this help. The number 170 counts the right queries. The result comes from a 2024 user study of a research prototype, SQLucid, with models of that year. So your own number can differ, and 30 is a first plan. Next time, use the view that explains each step to a person who cannot read the code. Keep a second check for the queries that matter most.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-101",
+          "claim": "How a generated database query is shown decides how many errors non-experts catch: with interactive step-by-step explanations, accuracy rose from 48 to 85 percent, against 56 and 67 percent for two earlier correction methods, with no significant gap by expertise",
+          "grade": "moderate",
+          "boundary": "SQLucid, a 2024 user study with text-to-SQL models of that year. A 2024 study of 26 participants that found existing error-handling mechanisms of limited help, and a 2023 study of 24 participants with editable step explanations. Research prototypes. `-71` holds data analysis, and `-75` holds checks on concrete inputs"
+        }
+      ]
+    },
+    {
+      "position": 95,
+      "questionKey": "jbNy2qFoPXMf",
+      "explanationKey": "s5AkHDqzSrpF",
+      "setup": "You and Mia build one app in two chats. A chat sees its own messages and the shared notes file, and nothing else. Mia told her chat to write the day first in each date. Your pages still show the month first. Tomorrow two more builders start, each with a new chat.",
+      "question": "Which single step brings the date rule to all four chats?",
+      "correctAnswer": "Mia writes the rule in the shared notes file",
+      "wrongAnswers": {
+        "a": "Mia sends the rule to the other three builders",
+        "b": "You tell your own chat to write the day first",
+        "e": "You correct the dates on the pages that you built"
+      },
+      "explanation": "Each chat sees only its own messages and the shared notes file. So the file is the one place that all four chats have in common. A rule in that file reaches your chat, the chat of Mia and the two new ones. A message to the builders informs people, and the chats still do not see it until each person passes it on. A message in your own chat repairs one chat of four. Correct dates on your pages repair the old result, and no chat learns the rule from them. The answer follows from what a chat can see, and no study is behind it. Next time you make a decision in a chat, write it in the shared file before you go on.",
+      "evidence": []
+    },
+    {
+      "position": 98,
+      "questionKey": "XbwsagXeMYOv",
+      "explanationKey": "r8878Oe9MvqJ",
+      "setup": "An AI built your 20 web pages and told you to replace the example text of each picture. You skipped that step. An automatic checker reports no faults. A study of 300 AI-built pages found 541 faults that such checkers cannot see, such as meaningless picture text.",
+      "question": "If your pages are like those in the study, for how many hidden faults do you plan?",
+      "correctAnswer": "About 35",
+      "wrongAnswers": {
+        "a": "None",
+        "b": "About 2",
+        "e": "About 540"
+      },
+      "explanation": "A checker sees that a picture has a text, and it does not see that the text is useless. The study found 541 hidden faults in 300 pages, which is almost two on each page. For 20 pages, that is about 35. None is the number of the checker, but these are the faults that the checker cannot see. About 2 is the number for one page, and about 540 is the number for all 300 pages. The 2026 study examined user interfaces from three commercial models, so your own number can be different. Plan time to read the picture texts yourself, and do the manual steps that the AI names.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-73",
+          "claim": "A generated interface can pass automated accessibility checks and still fail screen reader users: 300 UIs from three commercial models held 541 semantic violations, such as meaningless alt text, that syntactic checkers cannot see",
+          "grade": "moderate",
+          "boundary": "A 2026 analysis of 300 LLM-generated UIs, and a 2025 evaluation of ChatGPT and Claude output in which expert review found semantic structure barriers that persisted. Models of 2025 to 2026"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "4L88Yxc22OEr",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A service that an AI tool built and that sends departures to screens.",
+      "inEvidence": "\"Generated service applications\" from Bolt and other LLM platforms, on backend scenarios.",
+      "standing": "match",
+      "explanation": "The departure service is a generated backend service that answers requests.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The service passes each functional test, then answers requests all week without a restart.",
+      "inEvidence": "Applications that pass functional tests, under sustained load in runs of 48 to 50 hours.",
+      "standing": "match",
+      "explanation": "Passed tests and continuous requests over days are the studied situation. A week is longer than 50 hours, but the slowdown is already present from day to day.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The service becomes slower each day, and data that stays in memory is the cause.",
+      "inEvidence": "The applications \"degrade\", and the measure that the claim names is memory that \"grew steadily\".",
+      "standing": "wider",
+      "explanation": "The claim supports the growth of memory. It does not report slower answers, and it does not say that memory growth makes a service slow. The missing fact is a measured link between memory growth and response time.",
+      "suggestedFix": "Make the symptom the measured one: \"In the station it answers requests from the screens all week, and it uses more memory each day. A restart brings the memory back down.\" Ask which cause fits the growth."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The state of the service gets worse as it runs longer.",
+      "inEvidence": "Applications degrade under sustained load, and memory grows over the run.",
+      "standing": "match",
+      "explanation": "Both go from a longer run to a worse state.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question says that an AI tool built the service, and it makes no comparison with human code.",
+      "inEvidence": "Human-written implementations showed the same aging, so the finding is that functional tests miss it.",
+      "standing": "match",
+      "explanation": "The setup puts the passed tests next to the slowdown, which is the finding that the boundary asks for. It does not say that generated code ages worse.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which cause fits the way this service becomes slow?\"",
+      "inEvidence": "Moderate grade, and growth in \"most\" combinations.",
+      "standing": "match",
+      "explanation": "\"Fits\" asks for the cause that agrees with the symptoms, and it does not say that the cause is proven.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"under sustained load: in 48- to 50-hour runs\", with \"application and environment combinations\" that the researchers set up on \"BaxBench backend scenarios\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Old departures in memory cause the slower answers.",
+      "inEvidence": "Sustained load goes with memory growth. The claim gives no effect of that growth on speed.",
+      "severity": "minor",
+      "explanation": "The step from memory growth to slowness is not in the claim. A player still learns to suspect memory growth in a service that runs for days after passed tests, which is what the exact finding teaches.",
+      "suggestedFix": "Replace \"it becomes slower each day\" with \"it uses more memory each day\", and adapt the question to the memory growth."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One service shows the aging.",
+      "inEvidence": "Most combinations showed it.",
+      "severity": "none",
+      "explanation": "The setup gives the slowdown as an observed fact of this service and does not predict it from the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The question does not say that each service ages.",
+      "inEvidence": "Growth in \"most\" combinations, not in all.",
+      "severity": "none",
+      "explanation": "The text speaks of \"this service\" only.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The answer names the cause that fits the slowdown of this service.",
+      "inEvidence": "A pattern across many runs.",
+      "severity": "none",
+      "explanation": "The question asks what fits, and the clues are in the case: the service slows with the days that it runs, and a restart on any day removes the problem.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An AI tool\" built the service, with no name.",
+      "inEvidence": "Bolt and other LLM generation platforms, and human-written implementations.",
+      "severity": "none",
+      "explanation": "The evidence covers more than one platform, and the question makes no statement about all of them.",
+      "suggestedFix": ""
+    }
+  ]
+}

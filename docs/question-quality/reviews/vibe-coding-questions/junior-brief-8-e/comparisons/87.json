@@ -1,0 +1,7 @@
+{
+  "questionKey": "hlA2xeZiUTbe",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives separate what carries over from a trial, the task and the checks, from what does not, the score and the code. The question asks where a trial result stops, so conceptual-understanding fits. The player must know that the model decides the quality of the code, and the written knowledge says so.",
+  "flags": []
+}

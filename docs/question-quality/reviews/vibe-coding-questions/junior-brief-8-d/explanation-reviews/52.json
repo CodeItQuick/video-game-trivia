@@ -1,0 +1,26 @@
+{
+  "explanationKey": "72Qnx9CQ/jpj",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A result that good and bad cases share does not tell you which case you have. Use a check that a bad case fails.",
+    "situation": "You choose a hosting company. All ten candidates answered \"yes\" to the question \"Do you make backups?\". Last year, four of the ten could not restore the data of a customer.",
+    "action": "Give the \"yes\" almost no weight, and ask each candidate to restore a test database while you watch.",
+    "difference": "The task is to select a supplier, with no app and no build. The deciding fact is a common answer to a form, and the better check is a restore.",
+    "stopsWhere": "It gives the wrong advice when the shared result is absent. An app that does not build certainly cannot sell a ticket, so a failed check can be decisive although a passed one says little.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Many apps built well and still failed\" supports the marked reason, and it concludes that the build \"tells you little about a purchase\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed shares, the ticket, the warnings and the phone. The exact percentages are a research finding that agrees with \"nearly all\" and \"about half\".", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the general reason, that a result which good and bad apps share \"does not separate them\", and applies it to the two shares.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose the missing warnings reads that \"More warnings in the report also do not show a purchase on a phone\", so the warnings are not the reason.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The measured shares are marked with \"In this 2026 benchmark for OpenHarmony\" and match the claim. The conclusion about the ticket app and the advice are separate sentences.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year and the one phone system, and the setup gives the eight models. The other studies in the boundary are not used.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"install the app on a phone and buy one ticket\" before the app counts as finished.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives both shares, the clean build and the missing installation. The name OpenHarmony and the exact numbers are not necessary for the answer.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why half of the apps failed. \"A build turns code into an app, and it buys no ticket\" is how software works.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general idea, and the second gives the deciding shares from the setup. The details of the benchmark come near the end.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a shared result decides how to weigh a supplier's answer, which has no relation to a build or a phone.", "suggestedFix": "" }
+  ]
+}

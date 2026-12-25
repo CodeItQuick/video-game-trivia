@@ -1,0 +1,26 @@
+{
+  "explanationKey": "0GyiCw3lSGiu",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "In repeated work, the direction of each round matters more than its speed. Compare a few rounds, and continue with the side that comes closer to the goal.",
+    "situation": "A team tunes a slow database query. An automatic tuner changes a setting each minute, and the query got slower after each of its last six changes. A colleague needs twenty minutes for each change, and the query got faster each time. Two hours are left.",
+    "action": "Let the colleague make the changes, because six slower changes in a row show the wrong direction and two hours are enough for several slow changes.",
+    "difference": "The task is performance work with a measured time, and nobody writes instructions for a drawing. The deciding fact is the trend of the query time.",
+    "stopsWhere": "It gives the wrong advice when each round can be measured and undone automatically. Many fast attempts, of which only the best is kept, can then win although most of them go the wrong way.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It puts direction above speed and says that the rounds of the tool 'moved away from the print', which supports the player as the writer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The five minutes, the hour and the drift are displayed. The 20 experiments are a finding that supports the answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why speed does not help: more rounds of the tool 'can lead further away', and an hour is enough for several rounds of the player.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the plan to let the tool start, it says 'you spend your rounds on its drift'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "'In 20 experiments from 2026' marks the finding, and both reported results are in the claim. The advice stands apart after 'Next time'.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 20 experiments and the 737 people. The unnamed models do not change what the player does with two own trials.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to 'compare the direction of a few rounds' before the choice of who continues, which is more than the ranking of the study.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The time for an instruction, the hour that is left and the direction of both trials come from the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives no cause for the result of the experiments, and it says that the two trials 'do not show why the tool moved away'.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "The first sentence gives the general idea, 'The direction of the rounds decides'. The second gives only the time budget. The deciding fact, which side moved closer and which moved away, starts in the third sentence, and the text never says directly that the rounds of the player came closer.", "suggestedFix": "Put the directions of the two trials in the second sentence: the rounds of the player came closer, and the rounds of the tool moved away. Move the time budget after it." },
+    { "check": "transfers", "passes": true, "reason": "Direction before speed decides who continues the work on a slow query, which is a different task with a different measure.", "suggestedFix": "" }
+  ]
+}

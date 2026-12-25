@@ -1,0 +1,7 @@
+{
+  "questionKey": "rynofHGVdi2O",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives use the result of a new request to judge the old one. The written text stresses the different fault that remains, and the reviewer stresses that the changed input is the obstacle, which is one inference. The setup shows the results and the answers are conclusions, so evidence interpretation fits.",
+  "flags": []
+}

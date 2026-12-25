@@ -1,0 +1,48 @@
+{
+  "questionKey": "7ruQwYh5jNko",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Ten sign-up tests covered only new people with good addresses. Accounts and paid orders are stored by email address, and lost orders are the expensive failure. Which one extra case do you test?",
+  "inferredObjective": "The player can choose the untested input that can cause the most costly failure, here a duplicate key that can overwrite stored data.",
+  "givenInformation": [
+    "Ten tests passed, each with a new person and a correct address",
+    "Each account and its paid orders are saved under the email address",
+    "A lost paid order costs far more than a lost sign-up",
+    "One more test is possible"
+  ],
+  "explanationOnly": ["An AI tool built the form"],
+  "selectedAnswer": "D",
+  "selectedReason": "A second sign-up with a used address can replace the saved account and its paid orders. The other cases can lose only a sign-up of a person who has no orders.",
+  "confidence": 0.97,
+  "inferredConcept": "Risk-based choice of tests: spend limited effort where an untested case can do the most damage",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["saves each account, with its paid orders, under the email address", "A lost paid order costs you far more than a lost sign-up", "Each test used a new person"],
+  "assumedKnowledge": ["A second save under the same key can overwrite the first"],
+  "assumptions": [
+    { "text": "The customer already has an account with paid orders under the address", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A save under a used key can replace the old record", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which bad input will people type most often?", "answer": "B", "removedByText": true, "resolvedBy": "\"A lost paid order costs you far more than a lost sign-up\" sets cost as the criterion." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Extreme lengths often break forms, and no test used one.", "assumptions": ["A broken name field is the costly failure"], "contradictsScenario": false, "standing": "wrong", "reason": "A new person has no paid orders, so the worst result is one lost sign-up.", "resolvedBy": "" },
+    { "answer": "B", "argument": "All tests used correct addresses, and a typing error is common.", "assumptions": ["Frequency counts more than cost"], "contradictsScenario": true, "standing": "wrong", "reason": "The failure is a bad new account, and the setup ranks a lost sign-up far below a lost order.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The address is the storage key, so an empty one can save an account under nothing.", "assumptions": ["Several people leave the field empty and later pay"], "contradictsScenario": false, "standing": "wrong", "reason": "The new person has no orders to lose. The case with existing paid orders is a direct risk.", "resolvedBy": "" },
+    { "answer": "D", "argument": "No test used a known address, and that is the case where the stored orders are at risk.", "assumptions": ["The save can overwrite"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only case that touches a record with paid orders.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "Answers A, B and C all open with \"A new person\", and only D opens with \"A customer\". The repeated opening makes D stand apart, although the difference is also the content that the player must judge.",
+      "recommendation": "Vary the opening of A, B or C, for example name the input first in one of them."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "nPW1ZZdGweJe",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives limit the release to the number of failures that the owner can handle, and both treat the assisted test of five friends as weak support for all members. The question tests this through the ten calls and the 2,000 members.",
+  "flags": [
+    {
+      "kind": "different-type",
+      "explanation": "The question asks 'to whom do you open the page tonight?', and each answer is a release action with a reason. The player says 'I do this' under the limit of ten calls, and does not state what the test supports.",
+      "suggestedFix": "Change the type to practical-application, and start the objective with 'Choose', for example a release that is as wide as the help that you can give."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "questionKey": "DE/9JLmqz9CC",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A chemist tested only the calculations of a page that also stores data. A stranger then has her stored data. The question asks which check she missed that accounts for this.",
+  "inferredObjective": "The player can tell a test of correct results from a test of access to stored data, and can match the symptom to the missing access check.",
+  "givenInformation": [
+    "The page converts lab units and saves each sample",
+    "The tool got only the formulas",
+    "She compared 50 samples with hand calculations, and all match",
+    "A stranger sends her a correct list of her saved samples"
+  ],
+  "explanationOnly": [
+    "The number of samples that she checked",
+    "The technical causes of open data, such as a missing login or a public database rule"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The stranger has the saved samples, so a person without permission can reach them. Her check covered only the numbers and not the access of other people.",
+  "confidence": 0.96,
+  "inferredConcept": "Correct output does not show that data is protected, so access needs its own check",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "saves each sample",
+    "a stranger emails her a correct list of her saved samples",
+    "She gave the tool only the formulas"
+  ],
+  "assumedKnowledge": [
+    "Data that a web page saves can be open to other people when nobody sets a limit on access"
+  ],
+  "assumptions": [
+    { "text": "The stranger got the list through the page or its storage", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The saved samples are correct", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that the list is correct" },
+    { "text": "The AI tool did not get the samples from her", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that she gave the tool only the formulas" }
+  ],
+  "otherReadings": [
+    { "reading": "The AI tool learned the samples and gave them to another user", "answer": "C", "removedByText": true, "resolvedBy": "The words \"She gave the tool only the formulas\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Samples that the page deletes early cannot reach a stranger a month later, so the storage time matters.", "assumptions": ["A shorter storage time prevents the access"], "contradictsScenario": false, "standing": "wrong", "reason": "The storage time limits how much is exposed, but it does not explain why a stranger can read the samples at all.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A stranger holds data that only she must see, so the page lets other people open it, and she never looked at that.", "assumptions": ["The list came from the page or its storage"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only gap that lets a stranger get the exact saved list.", "resolvedBy": "" },
+    { "answer": "C", "argument": "AI tools can keep data from their users, and that data can come out in another conversation.", "assumptions": ["The tool saw the samples"], "contradictsScenario": true, "standing": "wrong", "reason": "The tool got only the formulas, and the page saves the samples later.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Her check covered the conversion, so the saving step stayed without a test.", "assumptions": ["The page saved something wrong"], "contradictsScenario": true, "standing": "wrong", "reason": "The list of the stranger is correct, so the page saved the samples correctly.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

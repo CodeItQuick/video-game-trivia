@@ -1,0 +1,7 @@
+{
+  "questionKey": "hBUruC7spg12",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective is to find a request with two meanings behind a wrong order. The reviewer describes the same act: compare the output with the request and find the ambiguous word. The question asks \"Why does the list not have the order that your club uses?\" and the answers are causes, so diagnosis fits. The player must see that Adam, Bella, Zoe is an order by first name, and that \"sorted by name\" permits it. The setup does not state that the request is ambiguous, and each wrong answer falls on a fact of the list or the request, so the answer comes from sound reasoning.",
+  "flags": []
+}

@@ -1,0 +1,151 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798200704344",
+  "questions": [
+    {
+      "position": 8,
+      "questionKey": "SR+Fj77ii6Ao",
+      "setup": "An AI tool built the service that sends train departures to the screens of a station. The service passes each functional test after a restart. In the station it answers requests from the screens all week, and it uses more memory each day. A restart of the service on any day brings the memory down again.",
+      "question": "Which cause fits the way this memory grows and shrinks?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The timetable holds more trains late in the week"
+        },
+        {
+          "label": "B",
+          "text": "The service never lets go of old departures while it runs"
+        },
+        {
+          "label": "C",
+          "text": "The computer in the station has too little memory"
+        },
+        {
+          "label": "D",
+          "text": "The service loads a saved file that grows each day"
+        }
+      ]
+    },
+    {
+      "position": 15,
+      "questionKey": "akuTPvX+s0nk",
+      "setup": "An AI agent built a booking site for rental boats. A customer books on a phone and sees a green confirmation. The next day, the owner opens the list of all bookings on another computer, and it is empty. The customer opens \"My bookings\" on the same phone, and it is empty too.",
+      "question": "What most likely happened to the booking of the boat?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The server saved it, and the owner sees an old copy of the list"
+        },
+        {
+          "label": "B",
+          "text": "The phone kept it in its browser, and did not send it"
+        },
+        {
+          "label": "C",
+          "text": "The page showed a green text, and nothing saved the booking"
+        },
+        {
+          "label": "D",
+          "text": "The server saved it, but under the name of another customer"
+        }
+      ]
+    },
+    {
+      "position": 55,
+      "questionKey": "TPyDwSIG0pyh",
+      "setup": "A developer built a member list for your rowing club, and it is stable. Now the club wants one app with the list and event sign-up. The AI offers to build a new app with both parts. In a benchmark, AI models found it easier to extend a stable codebase than to build the same app from zero.",
+      "question": "Which request is likely to give the AI the easier way to the app that the club wants?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Add the sign-up to the member list that we have"
+        },
+        {
+          "label": "B",
+          "text": "Build a new app, and copy the member names into it"
+        },
+        {
+          "label": "C",
+          "text": "Build the sign-up first, and then move the list into it"
+        },
+        {
+          "label": "D",
+          "text": "Build a new app with both parts, in small steps"
+        }
+      ]
+    },
+    {
+      "position": 60,
+      "questionKey": "hBUruC7spg12",
+      "setup": "You are a programming student, and you asked the AI: \"Show our members, sorted by name.\" The app shows Adam Young, Bella Archer and Zoe Cole, in that order. Your club always sorts by family name, from A to Z, so you expected Bella first.",
+      "question": "Why does the list not have the order that your club uses?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The request does not say which name to sort by"
+        },
+        {
+          "label": "B",
+          "text": "The request does not say in which direction to sort"
+        },
+        {
+          "label": "C",
+          "text": "The code sorts the family names from Z to A"
+        },
+        {
+          "label": "D",
+          "text": "The code does not follow the sort rule you gave"
+        }
+      ]
+    },
+    {
+      "position": 92,
+      "questionKey": "f51e4hc+FLAv",
+      "setup": "A page that an AI tool built calculates a housing grant. It subtracts an amount from the income for each child, and multiplies the rest by the rate of the region. Some grants are wrong. The office worker knows both rules, and sees the entries and the grant. One more line fits on the page.",
+      "question": "Which line helps the worker see which of the two steps is wrong?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The average grant of similar families in the region"
+        },
+        {
+          "label": "B",
+          "text": "The income that is left after the first step"
+        },
+        {
+          "label": "C",
+          "text": "The official rules for the amount and the rate"
+        },
+        {
+          "label": "D",
+          "text": "The explanation that the AI gives for the grant"
+        }
+      ]
+    },
+    {
+      "position": 96,
+      "questionKey": "U6CrWzZmM2Ti",
+      "setup": "A turn of your AI coding tool starts with your message and ends when the AI is done. Your log shows three turns: 10:00 to 10:02, 11:05 to 11:08, and 11:30 to 11:34. Each turn made a different change. Your message at 11:05 starts with: \"Which page did I still want to test?\"",
+      "question": "Which conclusion do the times in this log support?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "From 10:00 to 11:34, the tool worked for most of the time"
+        },
+        {
+          "label": "B",
+          "text": "The longer chat made each turn slower than the turn before"
+        },
+        {
+          "label": "C",
+          "text": "From 10:00 to 11:34, the tool waited for most of the time"
+        },
+        {
+          "label": "D",
+          "text": "The long break made you forget which page to test"
+        }
+      ]
+    }
+  ]
+}

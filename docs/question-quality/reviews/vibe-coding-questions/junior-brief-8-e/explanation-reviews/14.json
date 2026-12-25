@@ -1,0 +1,26 @@
+{
+  "explanationKey": "eTmzT0fgo0pz",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Split a job into parts, and start with one part whose result you can hold against something you already have.",
+    "situation": "An office moves 4,000 customer records to a new system. The plan converts the records, merges duplicates, and sends each customer a welcome message. The old system stays readable, but after the merge no record matches one old record.",
+    "action": "Run only the conversion first, and compare converted records with the same records in the old system. Do the merge and the messages later.",
+    "difference": "The task is to order the steps of a data move, not to write a first request for an app. The deciding fact is that the merge destroys the one-to-one match with the old records.",
+    "stopsWhere": "It gives weak advice when the largest risk is in a part that nothing can be compared with, such as whether customers want the product. An easy part first then delays the important answer.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the request that \"only reads the photo and shows the ingredients\" takes one part and can be compared with the recipe, which is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The three functions, the ten guests, the confirmation and the invented amounts are all displayed. The ChatGPT experiment is outside support and is not treated as a part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It ties the answer to both conditions of the question: it is one of three parts, and \"The cook can compare its result with the recipe\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The player who chose the list for ten guests learns that it \"needs all three parts, and its amounts are not the amounts in the recipe\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It separates the two openly: the experiment \"did not study which part comes first or how to check a part, so that is our practical advice\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says \"small 2023 experiment with ChatGPT\", which gives the year, the tool and a caution about its weight.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player can act on \"write down the parts of your idea, and ask for one part with a result that you can compare\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The three functions of the app and the recipe that the cook holds are both in the setup. No other fact about her or the app is a reason.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says that the score predicted who was able to develop software, and does not add why.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "The first two sentences stay with this app: it \"does three things\", and the request \"takes one of these parts\". The general idea, that a first part needs a result that you can compare, is only stated as an idea in the last sentence.", "suggestedFix": "Start with the general idea, for example that a first request is easy to check when it asks for one part and its result can be compared with something you have." },
+    { "check": "transfers", "passes": true, "reason": "The last sentence gives a rule that also orders the steps of a move of customer records, where the merge removes the possible comparison.", "suggestedFix": "" }
+  ]
+}

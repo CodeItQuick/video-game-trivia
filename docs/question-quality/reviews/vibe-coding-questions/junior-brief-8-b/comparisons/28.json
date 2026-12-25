@@ -1,0 +1,7 @@
+{
+  "questionKey": "T1YUszyvhhC2",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives put the harm of an undetected fault apart from the likelihood of a fault. The reviewer states it as a basis for the checks before a release, which is a wider form of the same idea. The question asks for the reason and not for the action, so conceptual understanding fits. The player removes the equal factors by the stated facts, which is sound reasoning.",
+  "flags": []
+}

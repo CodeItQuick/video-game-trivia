@@ -1,0 +1,7 @@
+{
+  "questionKey": "h6fuTgWWpkYy",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the input at which a misread limit gives a wrong result. The player applies the two stated rules to four orders and says which price will be wrong, so prediction fits. The difference between \"ten or more\" and \"more than ten\" is the concept itself, so it is not a reading accident.",
+  "flags": []
+}

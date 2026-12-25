@@ -1,0 +1,7 @@
+{
+  "questionKey": "iYZBRbOFycuj",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives say that a request for accessibility helps but does not prove that the page works. The reviewer states the plan that follows from this. The answers are plans, but the question asks which one \"this result\" supports, so evidence interpretation is one of the types that fit.",
+  "flags": []
+}

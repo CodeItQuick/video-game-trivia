@@ -1,0 +1,94 @@
+{
+  "questionKey": "+dTmkfkXQb+f",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The holiday price is wrong, yet the AI-written tests are green. What about the tests let the error through?",
+  "inferredObjective": "The player sees that a passing test proves only agreement with its expected value, and that this value can itself be wrong.",
+  "givenInformation": [
+    "The price is 40 euros a day and 80 euros on a public holiday.",
+    "One AI wrote the function and the tests, and all tests pass.",
+    "A test states that Friday 25 December costs 40 euros.",
+    "That day is a public holiday, and a customer pays 40 euros."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The right price is 80 euros. The test expects 40 euros and the function gives 40 euros, so the test passes on a wrong price.",
+  "confidence": 0.97,
+  "inferredConcept": "A check gives no warning when its expected result contains the same error as the thing that it checks.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "80 euros on a public holiday",
+    "\"Friday 25 December costs 40 euros.\"",
+    "That day is a public holiday, and a customer pays 40 euros"
+  ],
+  "assumedKnowledge": [
+    "A test passes when the result equals the expected value."
+  ],
+  "assumptions": [
+    {
+      "text": "The price rule in the first sentence is the correct rule.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The tests ran on the function that the customer uses.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Weak generated tests often check only that a value exists, and such tests pass on any price.",
+      "assumptions": [
+        "The tests do not compare amounts."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The quoted test names the amount of 40 euros.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A missing case is the usual reason for a hidden defect, and the holiday rule looks untested.",
+      "assumptions": [
+        "No test uses a holiday from Monday to Friday."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The quoted test uses a Friday that is a public holiday, so the case is covered with a wrong value.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Green tests and a wrong live price can come from two different versions.",
+      "assumptions": [
+        "The live function changed after the test run."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The live function gives exactly the 40 euros that the test expects, so no version difference is necessary, and none is suggested.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The test and the function share the error, so they agree.",
+      "assumptions": [
+        "The correct holiday price is 80 euros."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The stated rule, the quoted test and the paid price together show it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "I9iO2EC+xrV5",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives separate a higher number of testers from testers with other conditions. The question asks why a larger test can miss a fault, which is a limit of an idea, so conceptual-understanding fits. The setup gives the text sizes, and the player must work out that the same size gives the same layout.",
+  "flags": []
+}

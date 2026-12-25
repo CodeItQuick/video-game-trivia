@@ -1,0 +1,49 @@
+{
+  "questionKey": "XbwsagXeMYOv",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A study gives a count of hidden faults for 300 pages. How many do you expect in 20 similar pages that passed an automatic check?",
+  "inferredObjective": "The player scales a fault rate to a smaller set of pages, and does not take a clean checker report as proof of zero faults.",
+  "givenInformation": [
+    "You have 20 AI-built pages.",
+    "You did not replace the example picture text.",
+    "The checker reports no faults.",
+    "The study found 541 hidden faults in 300 AI-built pages.",
+    "The checkers cannot see these faults."
+  ],
+  "explanationOnly": ["The AI told you to replace the example text, and you skipped that step."],
+  "selectedAnswer": "A",
+  "selectedReason": "541 divided by 300 is about 1.8 for each page. For 20 pages that gives about 36.",
+  "confidence": 0.98,
+  "inferredConcept": "A rate from a sample gives an expected count for a set of another size.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["your 20 web pages", "300 AI-built pages found 541 faults", "If your pages are like those in the study"],
+  "assumedKnowledge": ["Proportional calculation"],
+  "assumptions": [
+    { "text": "Your pages have the same fault rate as the pages of the study.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The condition in the question." },
+    { "text": "The clean report says nothing about the hidden faults.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that such checkers cannot see them." }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for the number of faults on one page.", "answer": "B", "removedByText": true, "resolvedBy": "The question says \"your pages\", and the setup gives 20 of them." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The rate of the study applied to 20 pages gives 36, which is about 35.", "assumptions": ["The rate is the same."], "contradictsScenario": false, "standing": "defensible", "reason": "The calculation uses each given number, and the question states the assumption.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The study shows nearly two hidden faults for each page.", "assumptions": ["The plan is for one page."], "contradictsScenario": true, "standing": "wrong", "reason": "This is the rate for one page, and you have 20.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The study measured this number on the same kind of page.", "assumptions": ["The number does not depend on the count of pages."], "contradictsScenario": true, "standing": "wrong", "reason": "The number belongs to 300 pages, which is 15 times your set.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The checker examined the pages and reported no fault.", "assumptions": ["The checker sees all faults."], "contradictsScenario": true, "standing": "wrong", "reason": "The question is about faults that a checker cannot see.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"told you to replace the example text of each picture. You skipped that step.\" does not change the calculation. The answer uses only the 20 pages, the 300 pages and the 541 faults.",
+      "recommendation": "Remove the two statements about the example text, and keep the example of meaningless picture text at the end."
+    }
+  ],
+  "verdict": "keep"
+}

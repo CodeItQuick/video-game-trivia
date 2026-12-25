@@ -1,0 +1,48 @@
+{
+  "questionKey": "EfyDBLg1IBRl",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "After a test with five friends whom you watched, how many members can you let use the new sign-in page tonight?",
+  "inferredObjective": "The player sizes the next release step to the strength of a small test and to the support that is available if it fails.",
+  "givenInformation": [
+    "The club has 2,000 members.",
+    "Five friends tested the page with you beside them, and all got in.",
+    "Only the training calendar is behind the page.",
+    "A member who cannot sign in phones you.",
+    "You can take ten calls in an evening."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "Five helped testers are weak evidence for 2,000 people, but the harm of a failure is small. With twenty members, ten calls cover even a failure rate of one half.",
+  "confidence": 0.94,
+  "inferredConcept": "Grow a release in steps, so that the possible failures stay within the capacity to handle them.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Five friends tested the page while you sat beside them", "only the training calendar", "you can take ten calls in an evening"],
+  "assumedKnowledge": ["A small test with help says little about a large group without help."],
+  "assumptions": [
+    { "text": "A failure costs little, because only a calendar is behind the page.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A failure rate of more than one half is unlikely after five successes.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A failure rate of only one percent among 2,000 members already gives 20 calls.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Each test passed, and the page protects nothing sensitive, so a full release has a low cost.", "assumptions": ["Five friends represent all members."], "contradictsScenario": true, "standing": "wrong", "reason": "The testers were friends with help beside them. A small failure rate among 2,000 people exceeds ten calls.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Five testers are weak evidence, so caution says to let in no other person.", "assumptions": ["A failed sign-in has a high cost."], "contradictsScenario": false, "standing": "wrong", "reason": "The risk is only a calendar, and ten calls are available. The five already got in, so this step teaches nothing.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Twenty members give real evidence, and ten calls are enough for the likely failures.", "assumptions": ["At most half of the twenty fail."], "contradictsScenario": false, "standing": "defensible", "reason": "The group is larger than the test and still fits the call limit.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The phone gives each failed member a way to get help, so nobody is stuck.", "assumptions": ["The number of calls stays at ten or fewer."], "contradictsScenario": true, "standing": "wrong", "reason": "Ten calls cover one half percent of 2,000 members, and the test does not support so low a failure rate.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["Which opening of the page does this test support for tonight?"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The words \"Which opening of the page does this test support\" need a second read. \"Opening of the page\" can mean the top of the page or the act of loading it, and \"test support\" reads first as one term. Only the answers show that the question is about who gets access.",
+      "recommendation": "Ask directly who can get access, for example: \"After this test, to whom do you open the page tonight?\""
+    }
+  ],
+  "verdict": "reword"
+}

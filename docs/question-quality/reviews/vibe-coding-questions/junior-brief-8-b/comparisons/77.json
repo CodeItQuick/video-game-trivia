@@ -1,0 +1,7 @@
+{
+  "questionKey": "zxZJh1oNZqtD",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements say that a new generation cancels the checks of the old page. The reviewer adds the cheaper manual repair, which is a consequence and not a different concept. The question goes forward from a change, 'writes every line anew', to its effect on the checks, so prediction fits. The setup gives the change but does not say that the old check is lost.",
+  "flags": []
+}

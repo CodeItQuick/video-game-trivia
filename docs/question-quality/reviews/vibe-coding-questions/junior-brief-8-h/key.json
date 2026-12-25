@@ -1,0 +1,115 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798199597890",
+  "questions": [
+    {
+      "position": 79,
+      "questionKey": "D1q9zgevodO6",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Iteration & Repair",
+        "Session Notes"
+      ],
+      "intent": {
+        "learningObjective": "Estimate how much of a session goes to faults, to see what a note for the next session lacks.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a junior developer who studies programming and builds apps with AI",
+        "requiredKnowledge": [
+          "how to calculate a percentage of 20"
+        ],
+        "essentialContext": [
+          "Decisive clue: 61 percent of the prompts of the students were debugging requests",
+          "you plan 20 prompts",
+          "the note lists no open faults"
+        ],
+        "misconceptionTested": "a note with the decisions covers most of the next session",
+        "evidenceClaimIds": [
+          "vibe_coding-92"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Faults are a small extra beside the real work.",
+            "whyPlausible": "A plan for a session usually names features and not repairs.",
+            "whyIncorrect": "The study counted 61 percent, and 4 of 20 is only 20 percent.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The larger share belongs to work that is not debugging.",
+            "whyPlausible": "8 is close to the 39 percent that remain, so the two parts are easy to exchange.",
+            "whyIncorrect": "The 61 percent are the debugging requests, and 8 of 20 is the other part.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Almost all work with an AI app builder is repair.",
+            "whyPlausible": "A bad day with an AI tool does feel like that.",
+            "whyIncorrect": "16 of 20 is 80 percent, and the study counted 61 percent.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 83,
+      "questionKey": "ScwqhrNOV1x9",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Builders & Skills",
+        "First Project"
+      ],
+      "intent": {
+        "learningObjective": "Choose a first project whose wrong results the builder can see without help.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a junior developer",
+        "requiredKnowledge": [
+          "a page for wages must follow the rules for overtime pay"
+        ],
+        "essentialContext": [
+          "Decisive clue: Rosa sets the opening hours herself, and the accountant who works out the wages is away",
+          "new rules for overtime pay start this month",
+          "she uses the page this month"
+        ],
+        "misconceptionTested": "an AI tool that writes and explains the code replaces the person who knows the subject",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A page that repeats old results also gives correct new ones.",
+            "whyPlausible": "Known results are a good test when the rules stay the same.",
+            "whyIncorrect": "The overtime rules change this month, so the old wages do not show a mistake in the new rules.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A person who gets an explanation of the code can judge its result.",
+            "whyPlausible": "An explanation does help a beginner to follow the code.",
+            "whyIncorrect": "The accountant works out the wages, so Rosa cannot tell if an explained rule is the right one.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The approval of the tool is a better check than the look of a beginner.",
+            "whyPlausible": "The tool knows more about code than Rosa does.",
+            "whyIncorrect": "Rosa sets the hours, so she is the one who knows if the card is right.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

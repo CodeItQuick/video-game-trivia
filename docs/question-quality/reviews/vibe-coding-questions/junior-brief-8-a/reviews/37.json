@@ -1,0 +1,36 @@
+{
+  "questionKey": "ynoU5KB8uHVX",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "All tests so far used new people with valid addresses. With one test left, which untested sign-up can cause the most expensive loss?",
+  "inferredObjective": "The player can choose the next test by the cost of the possible failure, not only by what is untested.",
+  "givenInformation": ["Ten tests passed, all with new people and correct addresses", "An account holds paid orders", "A lost paid order costs far more than a lost sign-up", "One test is left"],
+  "explanationOnly": ["The business is a bakery"],
+  "selectedAnswer": "B",
+  "selectedReason": "Only an existing customer has an account with paid orders. A second sign-up with the same address can replace that account, and this case is untested.",
+  "confidence": 0.95,
+  "inferredConcept": "Spend limited test effort on the untested case with the most expensive failure.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["Each test used a new person", "An account holds the paid orders of a customer", "A lost paid order costs you far more than a lost sign-up"],
+  "assumedKnowledge": ["A repeated sign-up can overwrite or duplicate an existing account"],
+  "assumptions": [
+    { "text": "The cost of a failure decides the choice", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A form without a check for existing addresses can replace the old account", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A new person has no paid orders at the time of the sign-up", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Pick the mistake that visitors make most often", "answer": "C", "removedByText": true, "resolvedBy": "\"A lost paid order costs you far more than a lost sign-up\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Very long input is a classic cause of a failed save, and nobody tried it.", "assumptions": ["A failed sign-up is the worst result"], "contradictsScenario": true, "standing": "wrong", "reason": "The loss is at most one sign-up, which the setup calls the cheaper loss.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It is the only case that touches an account with money in it, and no test covered a returning person.", "assumptions": ["The form can damage the existing account"], "contradictsScenario": false, "standing": "defensible", "reason": "It is untested and is the only case that puts existing paid orders at risk.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Typing mistakes are frequent, every test used a correct address, and later messages to this person get lost.", "assumptions": ["Frequency matters more than cost"], "contradictsScenario": true, "standing": "wrong", "reason": "The new person has no order yet, so the direct loss is a sign-up.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An empty field is the simplest incorrect input, and the form perhaps accepts it.", "assumptions": ["An account without an address is the worst result"], "contradictsScenario": true, "standing": "wrong", "reason": "It affects one new sign-up and no paid order.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "47f9dMmfnbNe",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "An AI proposal rests on the facts that the AI has. Find the fact about the goal that it lacks, and get it from the person who has it.",
+    "situation": "An AI planner proposes to move all deliveries of a bakery to 9 a.m., because the roads are empty then. The driver knows when each cafe has a person at the door. The owner wants no late bread.",
+    "action": "Ask the driver at which hours the cafes can receive bread before you accept the new times. Do not ask the planner for more road data.",
+    "difference": "The task is a time plan and not the removal of a field. The deciding fact is when a customer can receive goods, and no rare case or low count is involved.",
+    "stopsWhere": "It gives no advice when no person has the missing fact, such as the demand for a product that nobody sold before. Then the team needs a trial and not a conversation.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The nurse \"knows what a filled field changes\", which supports a question to the nurse about filled fields.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The gloves, the 1,000 more forms, the other clinics and the typing cost of the receptionist are all displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says what the nurse adds: the effect of a filled field, while the AI has only the frequency, and \"a rare answer can still protect a patient\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who wants a larger sample learns that it \"gives the same kind of fact again\", so more forms do not show the use of the field.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Nothing in the text is presented as a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No claim is attached to this question, so there is no limit to repeat.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a habit: \"ask which fact about the goal the AI does not have, and get it from the person who has it\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the nurse reads the field before she picks gloves and that the AI argued from 97 empty fields.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no finding from research that needs a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The nurse who reads the field is the opening fact, and the second sentence gives the idea that frequency is not value: \"a rare answer can still protect a patient\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The search for the fact that the AI lacks also sends the bakery owner to the driver.", "suggestedFix": "" }
+  ]
+}

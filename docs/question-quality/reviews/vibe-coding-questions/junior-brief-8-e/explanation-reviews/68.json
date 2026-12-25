@@ -1,0 +1,26 @@
+{
+  "explanationKey": "y/RAQTe58Kuj",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Two results can be compared only when the same steps and an equally able person produced them.",
+    "situation": "Two support teams report the average time to solve a ticket. One team stops the clock at the first reply, and a tool records it. The other team stops it when the customer confirms the solution, and an agent notes it by hand. A manager wants to move staff to the slower team.",
+    "action": "Do not compare the two averages yet. Let one tool measure tickets of both teams with the same end point, and then decide on the staff.",
+    "difference": "The task is a staffing decision and not a judgment of an app. The deciding fact is a different definition of the end point, and not a missing order or the experience of a builder.",
+    "stopsWhere": "It gives no advice when the same check does not fit both things, for example an app with no order function. Equal steps then measure something that one of them does not do.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'If Lena places an order in his app, the steps and the person are the same for both apps' supports the marked answer directly.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The order, the start page, the confidence of Omar and the rating of two start pages are all in the displayed text. The survey details support the finding that the setup mentions.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason: an order by Lena removes both differences, the steps and the person.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who wants Omar to place the order reads that 'the steps are equal, but he can miss a fault that Lena sees'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is attributed to 'The 2026 survey', and it matches the claim. The advice starts with 'Next time' and does not read as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 162 people and the population, 'who build software with AI'. The think-aloud study is not used, so its limit is not necessary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "'Ask who checked an app, and how, before you use its rating' is an action for work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the experience of both builders, the order, the start page and the survey result. The explanation adds no fact about Lena or Omar.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says that the capacity differed with experience, as the claim does, and it gives no story for why.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "The first two sentences give only facts: 'Two things differ between the results' and 'Lena followed an order, and Omar saw one page'. They do not say that a comparison needs equal steps and an equally able person, which is why the differences matter.", "suggestedFix": "Start with one sentence that says that two results compare only when the steps and the person are the same, and then give the two differences." },
+    { "check": "transfers", "passes": true, "reason": "The idea of equal steps and an equal observer decides the case of the two ticket averages, which has another task and another deciding fact.", "suggestedFix": "" }
+  ]
+}

@@ -579,6 +579,23 @@ version, so that the fixtures run one time and not two.
 
 ---
 
+### QUIZ-1335 · QQ029 asks for a claim where the guide of the assessment types does not
+**Type:** Bug | **Priority:** P3
+**Discovered by:** the new junior bank of QUIZ-1333 on 2026-12-25. `assessment-types.md` asks for a claim only when an
+`evidence-interpretation` question shows a published study. QQ029 in `domain/scripts/checks/question-check.ts`
+asks for one from each question of that type. Eight questions interpret a log or a test in their setup, with
+no study. They got another type to pass the rule. The review of the objectives then said that the type of two of them,
+`junior.ts#22` and `junior.ts#91`, does not fit.
+
+**Value alone:** an author gives the type that the player needs, and not the type that the rule accepts.
+
+**Acceptance Criteria:**
+- QQ029 accepts an `evidence-interpretation` question with no claim. It still asks for one from `research-calibration`
+- A test holds both cases
+- `junior.ts#22` and `junior.ts#91` of the Vibe Coding bank have the type `evidence-interpretation` again, with a new review of the objective
+
+---
+
 ### QUIZ-1289 · QQ012 says that a benchmark has no name when the name is before "is a"
 **Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
 **Shipped:** 2026-12-23. `rules/review-candidates.mjs` accepts a name before "is a" or "was a", and
@@ -4230,3 +4247,4 @@ miss is `panel-ambiguity`, and `docs/question-quality/transfer-cases.md` names i
 | QUIZ-1332 | Enforce the new review rules on changed questions | E105 Teach Transferable Concepts in Developer Quizzes | P1 | Yes |
 | QUIZ-1333 | Pilot the new approach on the Vibe Coding quiz | E105 Teach Transferable Concepts in Developer Quizzes | P1 | No |
 | QUIZ-1334 | Settle the two test questions where the new reviewer disagrees with the expected result | E105 Teach Transferable Concepts in Developer Quizzes | P1 | Yes |
+| QUIZ-1335 | QQ029 asks for a claim where the guide of the assessment types does not | E101 Question Quality Regression Suite | P3 | No |

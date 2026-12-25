@@ -1,0 +1,26 @@
+{
+  "explanationKey": "4pvAA4q+v52N",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Two results that share a source also share the mistakes of that source. Only a check that does not use the source can find them.",
+    "situation": "Two dashboards in a cold store show 4 degrees, and both read the same sensor. The food feels warm, and the manager must decide if the delivery can go out.",
+    "action": "Do not count the two dashboards as two confirmations. Measure with a separate thermometer before the delivery goes out.",
+    "difference": "The task is a release of goods, and the shared source is a physical sensor. No request, no price and no AI tool is involved.",
+    "stopsWhere": "If the two results differ, the principle does not say which one is wrong. It also gives no help when no independent source exists.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"An old price in the request gives two equal fares, and both are wrong\" supports the request with last year's price.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The double start fee, the miles, the guess and the old price are the four displayed mistakes, and each is named by its content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the shared route: \"a mistake in the request reaches both of them\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The unclear request is tempting because it also blames the request. The text says that \"a wrong guess by one tool\" sits in one page only, so the pages differ.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is mentioned. The text argues only from the scenario.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no evidence entry and therefore no boundary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to compare the fare with one from the current price list, and it says why that number is independent.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the one request, the two tools and the equal fares. The current price list appears only in the advice.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only causes are causes of a wrong fare in the scenario, not of a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence joins the fact \"both pages come from one request\" with the idea that a mistake there reaches both.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a shared source tells the manager of the cold store to use a separate thermometer, which is a different task.", "suggestedFix": "" }
+  ]
+}

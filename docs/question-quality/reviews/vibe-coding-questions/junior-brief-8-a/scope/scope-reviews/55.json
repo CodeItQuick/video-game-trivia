@@ -1,0 +1,100 @@
+{
+  "questionKey": "j8IDltM6tGmF",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI that can extend a small club app or build a new one.",
+      "inEvidence": "A model that extends a reference codebase or builds the same application from zero.",
+      "standing": "match",
+      "explanation": "Both are about an AI model that writes application code, and the club app is one example.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The member list exists and \"passes your check\". The AI offers \"a new app with both parts\".",
+      "inEvidence": "\"Extending a stable reference codebase\" against \"building the same application from zero\".",
+      "standing": "match",
+      "explanation": "The checked list stands for the stable codebase, and the offer is the same application built from zero.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The goal is \"few places to search\" when something fails.",
+      "inEvidence": "How easy the work is for the model.",
+      "standing": "different",
+      "explanation": "The setup judges the choice by the search effort of a person after a failure. The claim says only what is \"easier for a model\". The missing fact is that an extension leaves fewer places to search than a new build.",
+      "suggestedFix": "Replace the last sentence of the setup with \"You want the way that is easier for the AI to get right.\""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Extending the present app is the better choice.",
+      "inEvidence": "Extending is easier than building from zero.",
+      "standing": "match",
+      "explanation": "Both prefer the extension to the new build.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The present list already works.",
+      "inEvidence": "The codebase must be \"stable\". The boundary names only \"The same 2026 ViBench study as `-15`\".",
+      "standing": "match",
+      "explanation": "The one limit that changes the answer is stability, and the setup states it with \"it passes your check\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One instruction to the AI for this club.",
+      "inEvidence": "Grade moderate, from one study.",
+      "standing": "match",
+      "explanation": "The question asks for a choice in one case, and does not promise that the extension works.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"The same 2026 ViBench study\" and \"easier for a model\" point to models scored on tasks. The boundary gives no more detail."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The setup implies that an extension leaves fewer places to search.",
+      "inEvidence": "Extension is easier for a model than a build from zero.",
+      "severity": "none",
+      "explanation": "The question states no effect as a finding. The gap is in the measure, and the `outcome` check holds it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Advice for one club app.",
+      "inEvidence": "A result across the tasks of one study.",
+      "severity": "none",
+      "explanation": "The answer is an instruction, and it does not say that this extension will succeed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Add the sign-up to the present list.",
+      "inEvidence": "Extension is \"easier\".",
+      "severity": "none",
+      "explanation": "No words such as \"always\" or \"never\" make the preference a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "\"If something fails\" is only a possible event.",
+      "inEvidence": "A difference between two kinds of task.",
+      "severity": "none",
+      "explanation": "Nothing failed in the scenario, so the question explains no failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One unnamed AI and one small app.",
+      "inEvidence": "One 2026 study, with no models named in the claim or the boundary.",
+      "severity": "none",
+      "explanation": "The question makes no statement about all tools or about large products.",
+      "suggestedFix": ""
+    }
+  ]
+}

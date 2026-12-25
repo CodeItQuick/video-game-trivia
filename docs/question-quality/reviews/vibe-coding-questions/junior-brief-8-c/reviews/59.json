@@ -1,0 +1,46 @@
+{
+  "questionKey": "UO1Phfc3Hx5D",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A generated button works but has a typing error in one known line. How do you repair it, when a colleague reviews every changed line?",
+  "inferredObjective": "The player makes a tiny known repair by hand and does not generate the code again.",
+  "givenInformation": [
+    "The request spelled the button text correctly.",
+    "The button works.",
+    "The wrong text is in one line of one file.",
+    "A colleague must read each changed line."
+  ],
+  "explanationOnly": ["The person learns to program"],
+  "selectedAnswer": "B",
+  "selectedReason": "The place of the error is known, so one edited line repairs it and gives the colleague one line to read.",
+  "confidence": 0.98,
+  "inferredConcept": "Match the size of a change to the size of the defect.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["you find that text in one line of one file", "A colleague must read each line that changes today"],
+  "assumedKnowledge": ["A new generation can change lines that were already correct."],
+  "assumptions": [
+    { "text": "The label comes from the one line that the search found.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "AI output can differ between two runs of a request.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The request was correct, so a second run probably spells the text correctly.", "assumptions": ["The new run changes nothing else."], "contradictsScenario": false, "standing": "wrong", "reason": "It replaces a button that works and can add lines to review, with no certain gain.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One word is wrong in a known place, so change that word.", "assumptions": ["The search found the source of the label."], "contradictsScenario": false, "standing": "defensible", "reason": "It removes the error with the smallest possible review.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An explicit rule prevents the same slip in this and later output.", "assumptions": ["The request caused the error."], "contradictsScenario": true, "standing": "wrong", "reason": "The request already had the exact correct text, and a new run changes more than one word.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The AI finds and repairs every spelling error of the file in one pass.", "assumptions": ["The colleague has time for a rewritten file."], "contradictsScenario": true, "standing": "wrong", "reason": "A rewrite can touch many lines, and the colleague must read each one for a single word.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"You learn to program\" does not affect the choice. An experienced developer makes the same repair.",
+      "recommendation": "Delete the first sentence."
+    }
+  ],
+  "verdict": "keep"
+}

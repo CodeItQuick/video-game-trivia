@@ -1,0 +1,7 @@
+{
+  "questionKey": "V78TOqoZi1e2",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to separate a faulty page from a page that correctly follows an old request. The text tests this: the results 15 refused and 17 accepted fit the March limit of 16. The type fits, because the player shows the difference between a fault and an outdated request.",
+  "flags": []
+}

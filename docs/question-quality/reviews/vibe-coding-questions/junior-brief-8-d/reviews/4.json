@@ -1,0 +1,38 @@
+{
+  "questionKey": "3ZrYGa4IM/y4",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "An app made for one school gets a second school in the same database. Which test checks the danger that did not exist before?",
+  "inferredObjective": "The player can recognize that shared storage for two customers needs a test for data that crosses between them.",
+  "givenInformation": [
+    "The prompts spoke of one school only",
+    "One school used the demo",
+    "A second school joins in the same database",
+    "Signed-in teachers see classes with the names of pupils"
+  ],
+  "explanationOnly": ["The second school joins next month", "The app is for homework"],
+  "selectedAnswer": "C",
+  "selectedReason": "With one school, a list of all classes can look correct. When two schools share a database, the same list can show pupils of the other school to a valid teacher. Only this test looks for that.",
+  "confidence": 0.97,
+  "inferredConcept": "When a second customer shares a system, test that each customer sees only its own data.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["Each prompt talked about \"the school\"", "in the same database", "the risk that the second school adds"],
+  "assumedKnowledge": ["An app that was built for one customer often has no filter by customer"],
+  "assumptions": [
+    { "text": "Both schools keep their classes in one database", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A teacher must not see the pupils of another school", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "More schools bring more accounts, and a weak password check exposes the names of pupils.", "assumptions": ["The new risk is a false sign-in"], "contradictsScenario": false, "standing": "wrong", "reason": "A wrong password was already a risk with one school, so the second school does not add it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Pupil names are private, and an open list is the worst leak.", "assumptions": ["The sign-in check is the part that changes"], "contradictsScenario": false, "standing": "wrong", "reason": "An open list is equally dangerous in the demo with one school. The question asks for the added risk.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A valid teacher account can now receive rows of two schools, and this test shows if the app separates them.", "assumptions": ["The app can lack a filter by school"], "contradictsScenario": false, "standing": "defensible", "reason": "The danger appears only when a second school exists in the database, and the test targets it directly.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A change for two schools can break the list, so the teacher must still find all her classes.", "assumptions": ["The new data hides existing classes"], "contradictsScenario": false, "standing": "wrong", "reason": "A list that shows the classes of both schools passes this test, so the leak stays unseen.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

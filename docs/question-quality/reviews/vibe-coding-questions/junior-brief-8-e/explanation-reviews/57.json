@@ -1,0 +1,26 @@
+{
+  "explanationKey": "p4HiLK/b5b5f",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Look at the result itself, and do not accept a report from the party that made it.",
+    "situation": "A backup service sends a message each night that the backup is complete. Next week the team will erase an old server, and the backup will be the only copy. The service can also send a list of the saved folders.",
+    "action": "Restore some files from the backup to another machine and open them before the server is erased.",
+    "difference": "The task is to decide if a server can be erased, and the product is a backup and not an export from an AI. The deciding fact is that nobody ever restored a file.",
+    "stopsWhere": "It gives too little advice when a person cannot judge the result by sight, such as an encryption routine. A look at the output then finds nothing, and an independent expert or test is necessary.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'The new step must be a look at the output by you' and 'its rows show if the addresses are there' support the open file.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the tests, the list of fields, the button and the rows that the player sees. The numbers belong to the study that the setup mentions.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that the habit is self-checking by the AI, and that the rows of the file show the missing addresses directly.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The list of fields sounds close to the fault with the addresses, and the text answers that it 'is also a report from the AI'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding starts with 'The study looked at' and stays within the claim. It adds that the study 'does not say how many faults each kind of check finds', so the advice does not read as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the sessions, the developers and the years, and it warns that three good rows do not prove all rows. The public repositories in the boundary do not change the step.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to 'look at the result itself before you accept a report about it'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The earlier file with no addresses and the earlier passed tests are in the setup. The meaning of a success message is knowledge of software.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that developers handed over the checks, and it offers no reason for that behavior.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first two sentences give the habit, the idea of a look by the person, and the fact that the file shows the addresses. The study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The choice of the result over the report also tells a team to restore files before it erases a server.", "suggestedFix": "" }
+  ]
+}

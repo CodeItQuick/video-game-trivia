@@ -1,0 +1,100 @@
+{
+  "questionKey": "/yBmiyjEL4UB",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A developer and the reader, who use an AI to build an export for a choir app.",
+      "inEvidence": "899 developers in Cursor and GitHub Copilot sessions.",
+      "standing": "match",
+      "explanation": "The person who asked \"Are you sure?\" is a developer who works with a coding AI, and the choir app is an example.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The AI says that all tests pass, and a developer accepts its word after one question.",
+      "inEvidence": "Developers \"delegate diagnosis, comprehension and validation to the AI rather than checking code and outputs themselves\".",
+      "standing": "match",
+      "explanation": "The question \"Are you sure?\" is a clear case of validation handed to the AI in a chat.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A check of the file by a person finds what the word of the AI misses.",
+      "inEvidence": "How developers behave: they delegate the check.",
+      "standing": "wider",
+      "explanation": "The claim measures who does the check, and not which check finds a fault. The missing fact is that a delegated check misses faults that a look at the output finds. Only the story of last month supplies it.",
+      "suggestedFix": "Ask \"Which step is a check that you do yourself, and not one that you hand to the AI?\""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The reader must move from the word of the AI to a direct look at the output.",
+      "inEvidence": "Developers move the check to the AI instead of looking at outputs.",
+      "standing": "match",
+      "explanation": "The correct answer is the behavior that the claim finds absent, and two of the wrong answers are the delegation that it describes. The two do not contradict.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One export and one file.",
+      "inEvidence": "Sessions that were \"committed to public repositories\", from two tools.",
+      "standing": "match",
+      "explanation": "The source of the sessions does not change which step the reader adds here.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One step to add before the next file.",
+      "inEvidence": "Grade moderate.",
+      "standing": "match",
+      "explanation": "The question recommends a check and does not promise that three members prove the whole file.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"11,579 Cursor and GitHub Copilot sessions from 899 developers\", with \"a 2025 grey literature review\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The AI said yes, and \"The print shop then got a file with no addresses.\"",
+      "inEvidence": "Delegation of checks is observed, with no effect on faults reported.",
+      "severity": "none",
+      "explanation": "The setup tells the events in order, and does not say that delegation causes faults as a finding.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One developer delegated a check once.",
+      "inEvidence": "A pattern across 899 developers.",
+      "severity": "none",
+      "explanation": "The developer is an example, and the question does not predict what one person will do.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The word of the AI was wrong last month.",
+      "inEvidence": "No rate of wrong confirmations is given.",
+      "severity": "none",
+      "explanation": "The question reports one past error. It does not say that the AI is usually or always wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No reason is given for the missing addresses.",
+      "inEvidence": "A corpus of chat sessions.",
+      "severity": "none",
+      "explanation": "The question asks for the next step, and not why the export failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One unnamed AI in one small project.",
+      "inEvidence": "Developers with Cursor and GitHub Copilot.",
+      "severity": "none",
+      "explanation": "The scenario stays with one coding AI and makes no statement about other tools or groups.",
+      "suggestedFix": ""
+    }
+  ]
+}

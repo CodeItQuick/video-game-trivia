@@ -1,0 +1,26 @@
+{
+  "explanationKey": "hnHmjCTw22r7",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Spend scarce close reading where a mistake is expensive and no person on the team knows the code, and not on all work equally.",
+    "situation": "A lead has one hour before a release with three changes. A contractor who left wrote a script that deletes old accounts. A team member wrote new login code and explained it to two others. An intern changed the color of a button.",
+    "action": "Read the deletion script closely first, because a mistake there is expensive and nobody present knows the code.",
+    "difference": "The task is to rank three concrete changes for one hour, with no shares and no count of sessions. A departed contractor, and not an agent, makes the code unknown.",
+    "stopsWhere": "It gives no order between an expensive change that the team knows and a cheap change that nobody knows, because it does not weigh the two conditions.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'41 percent of 50 is about 20' is the marked number.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The two conditions, the payment sessions, the charts and the other three numbers are displayed. It names each answer by its value.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It first limits the group to the 50 payment sessions and then takes the share that the agent wrote, so the player sees both steps.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The player who took 41 percent of all 100 reads that 40 'also counts the charts, where a mistake is cheap'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Only the 41 and the 25 percent are given to the study, and the evidence has both. The closing rule starts with 'Next time' and has no link to a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says that the study 'covers open-source sessions, so measure your own shares later'. The year is there too.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It teaches a way to plan: decide close reading 'by the cost of a mistake and by who knows the code'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The rule, the split of 50 and 50 and the equal shares are in the setup. That a mistake in a throwaway chart is cheap is common knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why agents wrote nearly all the code in some sessions.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with 'Two conditions decide' and the fact that only the payment sessions meet the first. The study number follows as the input for the second condition.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The cost of a mistake together with who knows the code ranks three changes before a release, without a percentage.", "suggestedFix": "" }
+  ]
+}

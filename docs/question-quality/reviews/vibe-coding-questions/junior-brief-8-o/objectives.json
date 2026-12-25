@@ -1,0 +1,53 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 56,
+      "questionKey": "3AeozSaXVfSJ",
+      "setup": "Eight colleagues open your new flower shop page on the same kind of laptop. Each one orders a bouquet with no problem. A ninth colleague opens it on her phone and cannot reach the order button. Other shop pages work on her phone. Your customers use phones.",
+      "question": "How do you read the nine reports together?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The page has a fault on laptops too, which the eight missed"
+        },
+        {
+          "label": "B",
+          "text": "The page is fine, and one report against eight is an accident"
+        },
+        {
+          "label": "C",
+          "text": "The page has a fault on her phone, which laptops did not show"
+        },
+        {
+          "label": "D",
+          "text": "Her phone has a fault, which the eight good orders confirm"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a fault that only one of many reports names, by the device that each report used.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a page can look different on a phone and on a laptop"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player sees that many passes in one environment say nothing about a different environment.",
+        "inferredConcept": "Repeated passes under one condition are not evidence for an untested condition.",
+        "selectedReason": "The device is what differs between the passes and the failure. The phone works with other shops, so the page is at fault there.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "on the same kind of laptop",
+          "on her phone and cannot reach the order button",
+          "Other shop pages work on her phone"
+        ],
+        "assumedKnowledge": [
+          "A page can have a different layout on a phone screen."
+        ],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

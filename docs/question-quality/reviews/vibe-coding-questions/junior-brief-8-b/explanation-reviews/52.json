@@ -1,0 +1,26 @@
+{
+  "explanationKey": "O1VK7qJ04Z2t",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A result that good and bad cases share does not tell you which case you have. Use a check that a bad case fails.",
+    "situation": "A company hires a support agent. Almost all applicants, also those who left after a month, sent a letter with no spelling mistakes. One applicant now sends a perfect letter, and a trial call with a customer is possible.",
+    "action": "Give the perfect letter little weight, and use the trial call, because weak agents are likely to fail it.",
+    "difference": "The task is the choice of a person and not the test of an app. The deciding fact is that weak agents also wrote perfect letters, and no build or phone is involved.",
+    "stopsWhere": "It gives no advice about a failed result. An app that does not build is certainly not ready, so a check that most cases pass can still be useful when it fails.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It concludes that \"the build of your app tells you little about a purchase\", for the reason in the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The two shares, the ticket purchase and the missing phone test are displayed. The exact percentages are named as results of the benchmark that the setup mentions.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the logic, \"a result that good and bad apps share does not separate them\", and the mechanism that a build \"buys no ticket\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose the left-out warnings reads that more warnings \"also do not show a purchase on a phone\", so they are not the reason.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study result stands in one sentence that starts with \"In this 2026 benchmark\", and its numbers match the claim. The advice follows under \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year and the system, OpenHarmony, are stated, and the setup gives the eight models. The limits of the other two benchmarks do not apply to the reported numbers.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"install the app on a phone and buy one ticket before you call it finished\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives both shares and says that nobody installed the app. The name of the system identifies the study and is not a reason.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "That a build does not run a purchase is how software works. The text does not say why half of the apps failed.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "The first two sentences give the shares and their overlap: \"So many apps built well and still failed\". The general idea, that a shared result does not separate good from bad, is only in the third sentence.", "suggestedFix": "Join the first two sentences into one, so that the sentence about a result that good and bad apps share becomes the second." },
+    { "check": "transfers", "passes": true, "reason": "The idea of a shared result also decides how much weight a perfect letter gets in a hiring decision.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "r2SVlV4mT0RF",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A request for a quality can improve the result, but it does not prove the quality. Try the main task before you depend on the result.",
+    "situation": "You asked an AI for a script that moves customer records to a new system and loses none. The script has a comment that says it is safe. The move is tonight, and the old system is deleted after it.",
+    "action": "Run the script on a copy first, and compare the records before and after. Do not depend on the wording of the request or on the comment.",
+    "difference": "The task is a data move that nobody can undo, not a page for blind customers. The deciding fact is the deletion of the old system with no trial run, not a study that reports remaining barriers.",
+    "stopsWhere": "It gives little help when one trial cannot show the quality, such as security against attackers. A successful main task does not show that an attack fails.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It supports both halves of the answer: the request \"is worth a sentence\", and a person \"who tries the purchase by ear can find a barrier that is still there\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The request, the labels, the second version and the purchase by ear are all in the displayed text, and so is the study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The lower number of faults is the reason to keep the request, and the barriers that stayed are the reason to try the page.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the plan to publish with labels it says \"Labels are one part of a page, so they do not prove the complete purchase\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"in the study\" marks the finding, and \"So\" and \"Treat a request as a start\" mark the conclusion. The finding is not wider than the claim about ChatGPT and Claude.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"The study measured pages from ChatGPT and Claude in 2025\" gives the tools and the year. The player uses Claude, so the result for design tools does not change this plan.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"try the main task before you publish\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that it is a shop page, that it has labels, and that nobody tried it. The explanation adds no other fact of the page.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why some barriers stayed or why the request lowered the faults.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence repeats the deciding fact of the setup, fewer faults but some barriers. The second gives the idea that a request helps and \"does not show that a blind customer can buy something\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "\"Treat a request as a start, and try the main task\" decides the data move, where the risk and the task are different.", "suggestedFix": "" }
+  ]
+}

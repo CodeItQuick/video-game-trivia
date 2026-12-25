@@ -1,0 +1,26 @@
+{
+  "explanationKey": "x1WCwH0JcA8M",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A check that something is present does not tell you if its content is useful, so read the content for the person who needs it.",
+    "situation": "A release form has a required field for the plan to undo the release. The form accepts every release this month, because the field is never empty. In most forms the field holds the text \"see team\". A large release goes out tonight.",
+    "action": "Read the field for tonight's release, and ask if the person on duty can undo the release with those words. If not, get a real plan before the release.",
+    "difference": "The task is to approve a release, not to judge a page for people with a screen reader. The deciding fact is a plan that nobody can follow, and no pictures or generated code are involved.",
+    "stopsWhere": "It gives little help when there are thousands of items to read by hand, because it does not say which ones to read first. It also adds nothing where presence is all that matters, such as a required signature.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The visitor \"hears \\\"image\\\" twelve times and learns nothing about a lamp\", which is the marked problem that the lamps cannot be told apart.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The twelve pictures, the word \"image\", the screen reader and the passed check are the displayed facts. The analysis of 300 interfaces is presented as outside support.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains both halves: identical labels carry no information, and the check \"did not ask what the label says\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expected trouble with movement reads that the program \"reads each label and goes on to the next one, so these parts work\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The 541 faults and the limit of form checkers match the claim. The advice to read the content yourself follows separately after \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It states the year 2026, the 300 interfaces and the three commercial models, which is the population of the finding.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"read the content yourself, and ask if it helps the person who needs it\" after a check that only finds presence.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The identical labels and the reason for the pass are in the setup. That a screen reader goes from one picture to the next is knowledge about such programs.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only reason near the finding is that checkers of form \"cannot see such faults\", and the claim says this about syntactic checkers.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the fact that every label is the same word, then gives the idea: the check asked if a label is there and not what it says.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The difference between a filled field and a useful one also decides whether to accept a release form with an empty phrase as its undo plan.", "suggestedFix": "" }
+  ]
+}

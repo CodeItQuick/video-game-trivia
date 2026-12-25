@@ -1,0 +1,26 @@
+{
+  "explanationKey": "KgwOEF6VCqjw",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A success message proves only that the screen showed a message. To know that data was stored, read it back from a place that must get it from storage.",
+    "situation": "An AI tool adds a \"Send weekly report by email\" button to an internal dashboard. A click shows \"Report sent\". The team lead has no email, and the log of the mail service has no entry for that hour.",
+    "action": "Do not count the feature as built because of the text. Look for the result at the receiving end and in the mail log, and treat the send step as missing.",
+    "difference": "The task is to accept or reject an outgoing action, not to find a lost record. The deciding fact is an empty log of an external service, not two empty lists in the same app.",
+    "stopsWhere": "It gives no advice when the read-back succeeds at first and the data disappears later, for example after a nightly cleanup job. The save then occurred, and the fault is in another step.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So most likely, nothing saved the booking\" is the marked answer, and the sentence about a success text supports its first half.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the list of the owner, \"My bookings\" on the phone and the three displayed alternatives, and it uses no letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It joins two reasons: the booking is \"missing in both places that show stored bookings\", and a page can show success \"while no other part of the app has the data\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked storage in the browser learns that such a booking \"still appears under \"My bookings\" on that phone\", which contradicts the empty page.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"In 2026 tests\" introduces the finding, and \"tended to\" keeps its strength. The advice starts with \"Next time\" and does not read as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year and the subject, \"2026 tests\" of \"AI agents that built websites\", are given. The names of the benchmark and the platforms change nothing for the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns a concrete test: \"save something, open the app in a new browser, and look for it\" before the feature counts as built.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Both empty screens and the green confirmation are in the setup. The sentences about browser storage and wrong names are knowledge of how apps work.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only causal statement about the research, that visual effects \"hid missing data processing and storage\", is in the claim.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the deciding fact, the two empty places. Sentence two gives the general idea that a success text can appear with no stored data.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The gap between a success text and a real effect also decides an email feature that reports \"sent\" with no entry in the mail log.", "suggestedFix": "" }
+  ]
+}

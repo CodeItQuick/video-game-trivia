@@ -1,0 +1,51 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 8,
+      "questionKey": "SR+Fj77ii6Ao",
+      "explanationKey": "vZ44qlg39bSC",
+      "setup": "An AI tool built the service that sends train departures to the screens of a station. The service passes each functional test after a restart. In the station it answers requests from the screens all week, and it uses more memory each day. A restart of the service on any day brings the memory down again.",
+      "question": "Which cause fits the way this memory grows and shrinks?",
+      "correctAnswer": "The service never lets go of old departures while it runs",
+      "wrongAnswers": {
+        "a": "The timetable holds more trains late in the week",
+        "b": "The computer in the station has too little memory",
+        "e": "The service loads a saved file that grows each day"
+      },
+      "explanation": "A thing that a restart removes points to a cause that lives only while the program runs. A restart on any day brings the memory down, so the cause must be something that a restart removes. A restart empties the memory of a service, so old departures that collect while it runs fit. A saved file is just as large after the restart, so the service loads all of it again. The full timetable and the small computer are also still there. The functional tests passed because each one ran a short time after a restart. Next time, let a service run under load for days before the release, and watch its memory.",
+      "evidence": []
+    },
+    {
+      "position": 60,
+      "questionKey": "hBUruC7spg12",
+      "explanationKey": "e3UJGfS6Y4H8",
+      "setup": "You are a programming student, and you asked the AI: \"Show our members, sorted by name.\" The app shows Adam Young, Bella Archer and Zoe Cole, in that order. Your club always sorts by family name, from A to Z, so you expected Bella first.",
+      "question": "Why does the list not have the order that your club uses?",
+      "correctAnswer": "The request does not say which name to sort by",
+      "wrongAnswers": {
+        "a": "The code sorts the family names from Z to A",
+        "b": "The request does not say in which direction to sort",
+        "e": "The code does not follow the sort rule you gave"
+      },
+      "explanation": "Before you blame the code, find out if the result is one of the things that the request allows. The request said only \"sorted by name\", and the list is in order of first name: Adam, Bella, Zoe. So the app did one of the two things that the request allowed, and the cause is in the request. The family names are not in reverse order, because Archer comes before Cole. The request gives no direction either, but the list already runs from A to Z, so a direction changes nothing. The code did follow your rule, because a first name is a name too. Next time, compare the result with the exact words of your request, and name the detail that is missing.",
+      "evidence": []
+    },
+    {
+      "position": 92,
+      "questionKey": "f51e4hc+FLAv",
+      "explanationKey": "4IL34EX8k5eF",
+      "setup": "A page that an AI tool built calculates a housing grant. It subtracts an amount from the income for each child, and multiplies the rest by the rate of the region. Some grants are wrong. The office worker knows both rules, and sees the entries and the grant. One more line fits on the page.",
+      "question": "Which line helps the worker see which of the two steps is wrong?",
+      "correctAnswer": "The income that is left after the first step",
+      "wrongAnswers": {
+        "a": "The official rules for the amount and the rate",
+        "b": "The average grant of similar families in the region",
+        "e": "The explanation that the AI gives for the grant"
+      },
+      "explanation": "A value between two steps shows on which side of it a fault lies. The page has two steps, and the worker sees only what goes in and what comes out. The income that is left lies between the steps. The worker calculates it from the entries and compares. If it differs, the first step is wrong. If it is the same and the grant is wrong, the fault is in the second step. The official rules repeat what the worker knows, and do not show what the page calculated. An average can show that a grant is unusual, but not where the fault starts. An explanation of the AI says what it means to do. Next time, show the value between two steps that a person can calculate again.",
+      "evidence": []
+    }
+  ]
+}

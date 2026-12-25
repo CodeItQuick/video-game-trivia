@@ -1,0 +1,7 @@
+{
+  "questionKey": "JFCL7R3vX0cs",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives are the diagnosis of a fault that moves between two parts after repairs. The blind one also names the cause, a conflict in shared code, which is the marked answer. The answers are causes and the question goes back from a symptom, so diagnosis fits. The setup names keys.js as the only changed file but does not say that the menu and the search both use it, so the player still makes the decisive inference.",
+  "flags": []
+}

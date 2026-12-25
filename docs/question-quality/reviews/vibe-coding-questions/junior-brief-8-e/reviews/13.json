@@ -1,0 +1,96 @@
+{
+  "questionKey": "kXFvn8LN3hAt",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A request leaves cousins out of a discount rule. A friend wants to translate the request exactly into English. The question asks which problem remains after that.",
+  "inferredObjective": "The player sees that a missing rule in a request stays missing in another language, and that the fix is to state the rule.",
+  "givenInformation": [
+    "The discount is for brothers, sisters, and cousins who share a home",
+    "The Portuguese request says only \"brothers and sisters\"",
+    "The writer found no short word for those cousins",
+    "Only the price of the cousins is wrong",
+    "The friend offers an exact English translation",
+    "The model scores slightly higher on coding tests in English"
+  ],
+  "explanationOnly": [
+    "A longer description in Portuguese, with no special word, also solves the problem"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "An exact translation carries over what the request says. The request does not mention cousins, so the English text does not either, and their price stays wrong.",
+  "confidence": 0.96,
+  "inferredConcept": "A change of form does not add a requirement that the request omits",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "says only \"brothers and sisters\"",
+    "Only their price is wrong",
+    "exact English translation"
+  ],
+  "assumedKnowledge": [
+    "An AI model builds the rule that the request states"
+  ],
+  "assumptions": [
+    {
+      "text": "The translation adds no cousins, because it is exact",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The rest of the discount works",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The model does not guess the cousins without a mention of them",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A person who does not program can lack the terms for a discount, and a plain translation does not supply them.",
+      "assumptions": ["The model did not understand what a discount is"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Only the price of the cousins is wrong, so the model already built the discount without such terms.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "After the translation, the app can still hold Portuguese names, so the model still has a mix of two languages.",
+      "assumptions": ["Portuguese names cause an error in the app"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "No error comes from names. The one wrong price comes from the group that the request omits.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The language changes, but the rule in the request covers the same two groups as before.",
+      "assumptions": ["The translation is exact"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It names the omission that causes the one wrong price, and the plan does not touch it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Examples help a model, and the translated request still has none.",
+      "assumptions": ["The model needs examples for all prices"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The other prices are correct without examples. Only the rule for the cousins is missing.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

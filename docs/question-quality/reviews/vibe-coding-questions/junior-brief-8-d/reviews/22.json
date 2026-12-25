@@ -1,0 +1,37 @@
+{
+  "questionKey": "SPEXxbS7YrqV",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A customer's scan fails in the app on my computer too, where another photo works. What new conclusion does that result give for a bug report?",
+  "inferredObjective": "The player can draw the correct and limited conclusion from a reproduction that changes the computer and keeps the file.",
+  "givenInformation": ["A phone photo works on my computer", "Two customers get an error with scans on their own computers", "Both scans come from one scanner model", "One scan opens normally on my computer", "The app on my computer gives the same error for that scan"],
+  "explanationOnly": ["The exact property of the scan that the app rejects"],
+  "selectedAnswer": "A",
+  "selectedReason": "The error followed the file to a different computer on which the app accepts another photo. That removes the customers' computers as the cause.",
+  "confidence": 0.93,
+  "inferredConcept": "Change one factor and keep the other to isolate the cause of a fault.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["On your computer, your app accepts a photo from your phone", "your app gives the same error"],
+  "assumedKnowledge": ["A reproduction on a second computer separates the file from the computer"],
+  "assumptions": [
+    { "text": "My computer does not share a fault with the customers' computers, because the app accepts a photo there", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A file that opens normally in other software is not shown to be broken", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for the pattern in all the reports, and not for the result of my own test", "answer": "B", "removedByText": true, "resolvedBy": "The words \"your own test with the scan\" limit it to the last result." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The same file fails on a computer that handles other photos, so the trigger travels with the file.", "assumptions": ["The app works on my computer in general"], "contradictsScenario": false, "standing": "defensible", "reason": "The test changed the computer and kept the file, and the error stayed.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Both failed scans come from one scanner model, so the scanner looks guilty.", "assumptions": ["The scanner writes damaged files"], "contradictsScenario": true, "standing": "wrong", "reason": "The scan opens normally on my computer, so the test does not clear the app. It points toward the way that the app handles the file.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Scans are often large, and an upload limit is a common cause.", "assumptions": ["The sizes were compared"], "contradictsScenario": false, "standing": "wrong", "reason": "No size appears in the text, and one failed file cannot separate size from type.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Each scan that was tried failed, so scans in general can fail.", "assumptions": ["A scan from another model was tried"], "contradictsScenario": false, "standing": "wrong", "reason": "Both scans come from one model, so the test says nothing about other models.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["the report for the AI"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    { "part": "question", "category": "comprehension", "severity": "minor", "explanation": "The question says \"the report for the AI\", but the setup names no report and no AI. The player must infer that an AI will repair the app.", "recommendation": "Add a short sentence to the setup which says that you write a report of the error for the AI." }
+  ],
+  "verdict": "keep"
+}

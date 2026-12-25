@@ -1,0 +1,40 @@
+{
+  "questionKey": "dvYc4AEtMFd7",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Three features go into a site, two of them depend on each other, and a check follows each change. Which grouping makes a failure easy to trace?",
+  "inferredObjective": "The player divides work into the smallest parts that can work and be checked alone.",
+  "givenInformation": [
+    "The items are a payment button, a confirmation page and a seating map.",
+    "The button and the map share the ticket page.",
+    "The button and the confirmation page need each other to work.",
+    "A check runs after each change."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The two payment items work only as a pair, so they form one change. The map is independent, so it gets its own change and its own check.",
+  "confidence": 0.96,
+  "inferredConcept": "Split work along dependencies, not along location, so that each part is testable.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["do not work without each other", "After each change, you run a check"],
+  "assumedKnowledge": ["A check of an incomplete feature fails even when its code is correct."],
+  "assumptions": [
+    { "text": "The button and the confirmation page depend on each other.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The check exercises the item that changed.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Each change is complete, so a failure points to the payment or to the map.", "assumptions": ["The map works without the payment."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the smallest division in which every check can pass.", "resolvedBy": "" },
+    { "answer": "B", "argument": "All parts are present, so nothing fails because a partner is absent.", "assumptions": ["One check can tell the items apart."], "contradictsScenario": true, "standing": "wrong", "reason": "A failure can come from any of three items, which is the most causes and not few.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The button and the map edit one page, so one change avoids two edits there.", "assumptions": ["A shared page is a stronger link than a shared function."], "contradictsScenario": true, "standing": "wrong", "reason": "The button lands without its confirmation page, and an unrelated map adds a further suspect.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The smallest changes normally leave the fewest suspects.", "assumptions": ["Each item can pass a check alone."], "contradictsScenario": true, "standing": "wrong", "reason": "The first payment item fails its check for want of the other, so that failure tells nothing about its code.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "few", "decidedBy": "The number of possible causes behind a failed check, given the stated dependency", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

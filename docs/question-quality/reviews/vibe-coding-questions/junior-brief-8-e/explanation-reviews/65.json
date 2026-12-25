@@ -1,0 +1,26 @@
+{
+  "explanationKey": "REfoVyOU/RmR",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When a goal is written down completely, anyone who can read and measure can do the comparison with it. The choice of the goal stays with its owner.",
+    "situation": "A support lead reads each outgoing reply herself. She now writes her full standard: an answer within one day, a ticket number and a link to the guide. She accepts each reply that has these three. A new assistant asks to do the review, and also asks to drop the link.",
+    "action": "Let the assistant do the review against the three points, and let the lead decide about the link.",
+    "difference": "The task is to divide review work between two people, and no tool measures a product. The deciding fact is that the standard for replies is complete.",
+    "stopsWhere": "It gives no advice when part of the goal cannot be written as a rule, such as a friendly tone. The comparison then still needs the judgment of the owner.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'The tool can read the list and measure a label, so it can find the wrong one' is the marked answer with its reason.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The acceptance by the owner, the missing reasons and the label of 38 mm are displayed facts.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why the list is sufficient: the owner accepts each label that meets it, 'so the list holds the whole goal for a label'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Against the idea that the owner alone knows good labels, it says that 'the knowledge of the owner is now on paper' and that the tool can find a wrong label as the owner can.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation uses only the scenario and no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "With no evidence there is no boundary to report.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The advice is usable: 'write the goal down completely when you want to hand over the comparison, and keep the choice of the goal'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the tool can measure, that the owner accepts each label on the list, and that the list has no reasons.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding occurs, so no cause is added to one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence joins the acceptance by the owner to the idea of a complete written goal, and the second adds the ability to read and measure.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The split between comparison and choice of the goal also decides what a support lead can hand to an assistant.", "suggestedFix": "" }
+  ]
+}

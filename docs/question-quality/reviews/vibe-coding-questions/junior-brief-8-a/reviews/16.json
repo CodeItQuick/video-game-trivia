@@ -1,0 +1,40 @@
+{
+  "questionKey": "JJEuWqrKbSFs",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Two people will reduce the same stock numbers from two phones tomorrow. Which single short test today tells the shop that this will work?",
+  "inferredObjective": "The player can design one acceptance check that copies the real use of an app, here changes from two devices to one shared count.",
+  "givenInformation": [
+    "An AI app builder made the stock app.",
+    "Each page looks finished.",
+    "Two employees will lower the same stock counts tomorrow, each on their own phone.",
+    "There is time for one check today."
+  ],
+  "explanationOnly": ["Each page looks finished."],
+  "selectedAnswer": "A",
+  "selectedReason": "Tomorrow both phones write to the same count. Only this check writes from both phones and verifies the combined result on both.",
+  "confidence": 0.96,
+  "inferredConcept": "An acceptance test must exercise the riskiest part of the real use, such as shared writes from more than one client.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["two employees will lower the same stock counts", "each on their own phone", "enough for one check"],
+  "assumedKnowledge": ["An app can look right on one device while its data is not shared with another device."],
+  "assumptions": [
+    { "text": "Both phones lower the same product in the check.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The work of tomorrow is to lower shared counts from two phones.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup describes the work of the two employees." }
+  ],
+  "otherReadings": [
+    { "reading": "The main risk is a count that the app forgets, so a reload on one phone is the best check.", "answer": "D", "removedByText": true, "resolvedBy": "The words \"each on their own phone\" make two devices part of the work." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It repeats the work of tomorrow in small form, and a lost or local change shows at once.", "assumptions": ["The two changes go to one product."], "contradictsScenario": false, "standing": "defensible", "reason": "A pass needs saved changes, shared data and a correct sum of two writers, which is what the employees need.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Ten products test more of the stock than one product does.", "assumptions": ["A number of products is the main risk."], "contradictsScenario": true, "standing": "wrong", "reason": "It passes even if each phone keeps its own separate counts.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It uses both phones and shows if they read the same number.", "assumptions": ["Equal start values prove shared changes."], "contradictsScenario": false, "standing": "wrong", "reason": "Nobody changes a count, so two phones with the same start data also pass.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A reload proves that the change is more than a number on the screen.", "assumptions": ["Persistence on one phone means that the other phone sees it."], "contradictsScenario": true, "standing": "wrong", "reason": "Data in the browser of one phone survives a reload, and the second employee still sees the old count.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

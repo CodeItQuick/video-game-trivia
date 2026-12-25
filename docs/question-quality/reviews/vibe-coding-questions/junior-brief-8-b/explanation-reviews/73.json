@@ -1,0 +1,26 @@
+{
+  "explanationKey": "M7ronWJLTJoo",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Agreement between two things that share one wrong idea proves nothing about the truth. Compare one of them with an independent source.",
+    "situation": "Two dashboards show the same revenue for November, so the manager trusts the number. Both dashboards read one table, and that table leaves out the refunds. The bank statement for November is available.",
+    "action": "Do not accept the match of the dashboards as proof. Compare the number with the bank statement before you report it.",
+    "difference": "The task is the approval of a financial report, with no code and no test. The deciding fact is one shared table behind two reports, and not an expected value in a test.",
+    "stopsWhere": "It gives no advice when no independent source exists, such as a new estimate that nobody can compare with a known value.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The test for 25 December expects 40 euros, and your rule says 80\" is the marked answer with its proof.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The date, the two prices, the Friday and the passed tests are in the setup, and no answer has a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that the function and the test \"hold the same wrong idea of the holiday rule, so they agree and the test passes\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For a player who suspects a missing case, it says \"The tests do cover a holiday on a weekday, because 25 December is a Friday here\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The argument comes from the price rule and the test, and no study is named.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so this check has nothing to ask for.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"write the expected price of one holiday yourself, from your price list, and compare it with the test\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The rule of 80 euros, the text of the test and the paid price are already in the setup. The price list in the advice is not a reason for the answer.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The shared wrong idea explains this scenario. No research result receives a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The conflict between 40 and 80 euros comes first. The idea that a shared error makes code and test agree comes second.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that agreement is not correctness decides the dashboard case, which contains no test and no function.", "suggestedFix": "" }
+  ]
+}

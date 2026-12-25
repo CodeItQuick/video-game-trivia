@@ -1,0 +1,33 @@
+{
+  "questionKey": "FvKBGL9igLAf",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "One of four checked AI bug reports was real. A colleague throws away the eight unchecked ones and wants to release. What is wrong with that?",
+  "inferredObjective": "The player can see that a source with many false alarms still needs each unchecked report examined.",
+  "givenInformation": ["The AI tester gave twelve reports", "Four were followed by hand", "One was real and is repaired", "Three do not happen", "The colleague deletes the other eight and wants to release today"],
+  "explanationOnly": ["The page is a sign-up page"],
+  "selectedAnswer": "C",
+  "selectedReason": "The tester found one real bug in four, so its unchecked reports can include another. To delete them unread is to release with that risk unknown.",
+  "confidence": 0.95,
+  "inferredConcept": "An unreliable source of warnings is not proof that its remaining warnings are false.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["One bug is real, and you repair it", "deletes the last eight reports", "wants to release today"],
+  "assumedKnowledge": ["False reports in one part of a list do not decide the truth of the other reports"],
+  "assumptions": [
+    { "text": "Nobody checked the last eight reports", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A real bug on a sign-up page matters for a release", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Four is a small sample, and a colleague who drops eight reports relies on it heavily.", "assumptions": ["One false report is not enough to show that the tester errs"], "contradictsScenario": true, "standing": "wrong", "reason": "Three reports were false, so it is already certain that the tester can be wrong.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The reports have no confirmation, and a second run of the tester can supply it.", "assumptions": ["A confirmation by the same tester is reliable"], "contradictsScenario": true, "standing": "wrong", "reason": "The tester gave false reports, so its own confirmation settles little. A check by hand is the absent step.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One in four reports was true, so an unread set of eight carries a real risk.", "assumptions": ["The last eight are similar in kind to the first four"], "contradictsScenario": false, "standing": "defensible", "reason": "It names the exact risk of the deletion and claims no more than the facts allow.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The false reports are used up, so the rest of the list must be better.", "assumptions": ["False reports make later reports more reliable"], "contradictsScenario": true, "standing": "wrong", "reason": "Earlier false reports give no reason to expect later true ones. The observed rate points the other way.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

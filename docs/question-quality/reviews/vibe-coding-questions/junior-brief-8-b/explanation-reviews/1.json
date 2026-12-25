@@ -1,0 +1,26 @@
+{
+  "explanationKey": "vw4lHGUwuSn/",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When the words of a rule allow two counts, each count is a correct result, so nobody can be sure of one until the rule names the count.",
+    "situation": "A tester files a bug: a shared file disappeared on day 30, and the tester expected day 31. The product page says only \"Files stay for 30 days\". The developer counted the day of the upload, and the tester did not.",
+    "action": "Do not call the code or the tester wrong. Ask the product owner if the day of the upload counts, write that on the page, and then correct the side that differs.",
+    "difference": "The task is to judge a bug report on finished software, not to predict a result before a first look. The deciding fact is an unstated start of a period, not a closed day inside it.",
+    "stopsWhere": "It gives no advice when the text has one reading and the result is still wrong, because then the fault is in the code and not in the words.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Both follow your words, so the app can charge 20 cents or 10 cents\" is the marked answer and its reason.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The closed Sunday, the Monday return and the two amounts are all in the displayed text. No answer is named by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows where the two amounts come from: one reader counts Sunday and Monday, and another counts only Monday, because the request does not say if Sunday adds to the fee.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked 20 cents reads that \"Neither single amount is certain, because each one picks a reading for you\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study sentence reports only that omitted key details were the most common reason for a failed prompt, which the claim says. The advice starts separately with \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names programming students and says that they \"solved course problems, and they did not build whole apps\". The name of the model does not change the advice to write the count.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to look for \"a day or an amount that two people can count differently\" and to write the count.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The due day, the return day, the rate and the closed day are all in the setup. The explanation adds no fact about the library.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause for the failed prompts is the omitted details, and the claim names this as the most common failure. It does not say why students omitted them.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the deciding gap about Sunday. Sentence two gives the idea that two readers can count the same words differently. The study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that two valid counts need a stated rule decides how to handle a disputed bug about a period of 30 days.", "suggestedFix": "" }
+  ]
+}

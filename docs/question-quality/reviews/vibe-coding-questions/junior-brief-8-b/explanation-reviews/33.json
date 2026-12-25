@@ -1,0 +1,26 @@
+{
+  "explanationKey": "4VkDyT+QW+sH",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When a list was carried out in full and something is still missing, the list is incomplete. The place where the list was made hides the gap, so test the list in a clean place.",
+    "situation": "An office manager wrote a checklist to prepare a laptop for a new employee. The new employee completed each line, but cannot open the shared calendar. The manager opens it each day.",
+    "action": "Look for a step that the manager did long ago and did not write down, add it, and let the next new employee follow only the checklist.",
+    "difference": "The list is a set of manual steps for a person and the gap is an access right. No install command, package or project file is involved.",
+    "stopsWhere": "It misleads when a step can fail without a message. Then the end of the list is not proof that each step worked, and the list can be complete.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So the list most likely does not name this package\" states the marked cause.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The error-free command, the nine loaded packages, the download, the folder and the older version are all displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It reasons from the evidence: the command \"handled the whole list without an error\" and a package is still absent, so the gap is in the list.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The failed download is excluded because it \"gives an error during the install\", and the command ended without one.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It cites no study, and it marks its own conclusion with \"most likely\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "Empty evidence leaves no limit to report.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to start the app \"in a place that never ran it\" and to add each missing package to the list.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The earlier install by the builder is a conclusion from the working laptop and the marked answer. The deciding facts, a full list and no error, are in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains a fault in the scenario and no research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the clean install and the missing package. The second gives the inference that a completed list can miss only what it does not name.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea finds the unwritten step in a checklist for new employees, which is a different task with a different kind of gap.", "suggestedFix": "" }
+  ]
+}

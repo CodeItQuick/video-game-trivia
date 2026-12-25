@@ -1,0 +1,7 @@
+{
+  "questionKey": "42gruT5ND2bX",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements ask what a clean build supports about an app that nobody used. The reviewer states the use of the two rates in more detail. The setup shows both rates, and the player must combine them to see that many apps built and still failed, so no result from outside the text is necessary. The question \"How much does the good build tell you\" fits evidence-interpretation.",
+  "flags": []
+}

@@ -1,0 +1,40 @@
+{
+  "questionKey": "jbNy2qFoPXMf",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Four chats, two of them not started yet, must follow one date format. Which one action reaches all of them?",
+  "inferredObjective": "The player puts a team rule in the place that every AI chat reads, and not in one chat or in messages between people.",
+  "givenInformation": [
+    "Each chat sees its own messages and the shared notes file only.",
+    "Mia gave the rule to her chat only.",
+    "Your pages show the month first.",
+    "Two more builders start tomorrow with new chats."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The shared notes file is the only source that all chats see, so one entry there reaches the present chats and the new ones.",
+  "confidence": 0.97,
+  "inferredConcept": "A shared rule belongs in the shared source that every participant reads.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["A chat sees its own messages and the shared notes file, and nothing else", "single step", "all four chats"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The chats of the new builders also see the notes file.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup states the rule for \"a chat\" in general." },
+    { "text": "A message to a builder does not enter the chat of that builder without another step.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The words \"and nothing else\"." }
+  ],
+  "otherReadings": [
+    { "reading": "It is enough that each person knows the rule, because each person then tells the AI.", "answer": "C", "removedByText": true, "resolvedBy": "The question asks for a \"single step\" that reaches the chats, and C needs a further step from each builder." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "One entry in the file is visible to every chat, today and tomorrow.", "assumptions": ["All four chats see the file."], "contradictsScenario": false, "standing": "defensible", "reason": "The setup names the file as the one thing that chats share.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Your chat makes the wrong dates now, so this repairs the visible fault.", "assumptions": ["Only your chat needs the rule."], "contradictsScenario": true, "standing": "wrong", "reason": "The two new chats do not see the messages of your chat.", "resolvedBy": "" },
+    { "answer": "C", "argument": "All the builders then know the rule and can pass it on.", "assumptions": ["Each builder repeats the rule to a chat."], "contradictsScenario": true, "standing": "wrong", "reason": "The rule reaches people and not chats, so three more steps are necessary.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Correct pages give a good example of the format.", "assumptions": ["The chats learn the format from the pages."], "contradictsScenario": true, "standing": "wrong", "reason": "The chats do not see the pages, and the next page has the same fault.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "hBnkdbjqRrW7",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A new attempt is a repeat only when it starts from the same facts. Continue when the last attempt taught you something, and change the method when it did not.",
+    "situation": "A recruiter sent the same job advertisement to three sites, and nobody applied. After the third, two readers wrote that the salary was missing. The manager wants to stop all advertisements.",
+    "action": "Publish again with the salary, because the last attempt gave a new fact. If that attempt also brings no reply and no comment, use another way to find people.",
+    "difference": "The decision is about a hiring campaign, and the new fact is a comment from readers. There is no error text, no code and no AI request.",
+    "stopsWhere": "It gives poor advice when each attempt is expensive or harmful, for example a repeated change to a live payment system. A new fact alone does not make another attempt safe.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"No earlier request held it\" says the same as the marked answer: the error text adds a fact that was absent.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the file name, the second repair and the count of failures from the colleague, which the player sees.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It defines the difference: \"A repeat starts from the same facts, and the third request does not\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who placed the origin of the fault in the file learns that \"another part can delete it or look in the wrong place\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No research appears, so facts and advice cannot be confused with a finding.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No claim with a boundary supports this question.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Ask what the last attempt taught you. If the answer is nothing, change the method\" is a rule that a player can apply.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the first failure gave no message and that the error text came after the second repair. The deleted file is only an example of a possibility.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no finding whose cause it could invent.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the late appearance of the file name, and sentence two gives the general test for a repeat.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The test for a repeat decides if a recruiter publishes again after a comment about the salary.", "suggestedFix": "" }
+  ]
+}

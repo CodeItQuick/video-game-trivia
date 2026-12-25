@@ -1,0 +1,96 @@
+{
+  "questionKey": "Eew3dGCDtapc",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "An owner exported from his app platform and then closed the account. Which of the two things, the app and the orders, does he still have to take elsewhere?",
+  "inferredObjective": "The player can tell what an export really contains and sees that everything outside it is lost when the hosted account closes.",
+  "givenInformation": [
+    "The platform keeps the code and the orders.",
+    "The platform deletes both when the account closes.",
+    "The export button saves the orders.",
+    "The owner clicked export and then closed the account.",
+    "The owner still owns the web address."
+  ],
+  "explanationOnly": [
+    "The price doubled.",
+    "The owner still owns the web address."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The export holds the orders only. The code existed on the platform, and the closure deleted it.",
+  "confidence": 0.97,
+  "inferredConcept": "An export protects only the data that it includes, so check its scope before you leave a vendor.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "it deletes both when an account closes",
+    "Its export button saves the orders",
+    "clicks export and closes the account"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "The export file is in the hands of the owner and not on the platform.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "An export normally downloads a file to the user."
+    },
+    {
+      "text": "The export does not include the code.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that the button saves the orders."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The orders left the platform through the export before the closure, and the code did not.",
+      "assumptions": ["The export file is with the owner."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It matches the stated content of the export and the stated deletion.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The owner exported before he left and he owns the address, so he took his whole business with him.",
+      "assumptions": ["The export includes the code."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The export saves the orders, and the platform deleted the code.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The owner built the app and has its address, while the platform held the order data.",
+      "assumptions": ["The address or the authorship gives him the code."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "An address holds no code, and the orders are the part that he exported.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The platform deletes both the code and the orders when the account closes, so nothing remains.",
+      "assumptions": ["The deletion also reaches the exported file."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "He exported the orders before the closure, so his copy remains.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"He still owns the web address\" does not help to decide between the answers. The address is also a thing that he can move, and no answer mentions it.",
+      "recommendation": "Delete the sentence about the web address."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "hBUruC7spg12",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "\"You are a programming student\" who asks an AI for a member list.",
+      "inEvidence": "917 introductory students in a prompt-centered course.",
+      "standing": "match",
+      "explanation": "The player takes the role of a learner who gets code from a prompt, which is the studied group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The app runs, but its order is not the expected one, because the prompt left out a detail.",
+      "inEvidence": "One of the two studied situations is \"a wrong program caused by the prompt\".",
+      "standing": "match",
+      "explanation": "The list by first name is a program that runs and does the wrong thing for the club, and its origin is the prompt.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The player identifies what is missing from the request.",
+      "inEvidence": "The study measured what learners do next, a code edit or a refined prompt, and how often the next attempt succeeds.",
+      "standing": "different",
+      "explanation": "The question asks \"Why does the list not have the order\", and the answer is a gap in the request. The claim has no result about how to recognize such a gap, or about how often a missing detail gives a wrong program. It reports the repair action, which the question never asks for.",
+      "suggestedFix": "Ask for the next step, with the correct answer \"Refine the request: sort by family name\"."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "An incomplete request leads to an order that the student did not want.",
+      "inEvidence": "The claim accepts that a prompt can cause a wrong program, and says that this leads learners to refine the prompt.",
+      "standing": "match",
+      "explanation": "The step from prompt to wrong program goes the same way in both. The question stops before the step from wrong program to repair.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A student, and no named AI model.",
+      "inEvidence": "Introductory students, injected bugs, \"Models not named\".",
+      "standing": "match",
+      "explanation": "The question stays with a student and makes no statement about professionals or about a model.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The request \"does not say which name to sort by\", stated as a fact.",
+      "inEvidence": "Moderate grade for a tendency of learners.",
+      "standing": "match",
+      "explanation": "The player can read the full request and see that the detail is absent. The certainty comes from the setup and is not a stronger form of the finding.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"2,636 sessions from 917 introductory students in a 2026 prompt-centered course\". The bugs were injected, but the text names no assignment of students to conditions"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The missing detail explains the unwanted order.",
+      "inEvidence": "The claim names wrong programs that the prompt caused, as a given category.",
+      "severity": "none",
+      "explanation": "The cause is visible in the words of the request and in the order of the three names. The question does not convert the association about learner behavior into a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One student has one ambiguous request.",
+      "inEvidence": "Tendencies across 917 students.",
+      "severity": "none",
+      "explanation": "The question does not predict what this student will do, so it moves no group result to one person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No frequency is stated or implied.",
+      "inEvidence": "Learners \"tend to\" act in a certain way.",
+      "severity": "none",
+      "explanation": "The question speaks only of this list and this request.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player says why one list has the wrong order.",
+      "inEvidence": "Session data about repairs, without a score that compares systems.",
+      "severity": "none",
+      "explanation": "The diagnosis uses the request and the shown names, and not a difference that a benchmark measured.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A programming student.",
+      "inEvidence": "Introductory programming students.",
+      "severity": "none",
+      "explanation": "The role in the setup keeps the question inside the studied group.",
+      "suggestedFix": ""
+    }
+  ]
+}

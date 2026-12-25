@@ -1,0 +1,52 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 11,
+      "questionKey": "xlWpWmaF9LqK",
+      "setup": "A shop owner who cannot program asks an AI tool for a list of late rentals. His shop closes at 6 pm, and he gives people one more hour. The app calls a rental late from midnight, so a missing drill appears the next day.",
+      "question": "Which sentence tells the AI tool when his shop calls a rental late?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Use the word late in the way that rental shops use it"
+        },
+        {
+          "label": "B",
+          "text": "Show a rental when it is at least one hour late"
+        },
+        {
+          "label": "C",
+          "text": "Show a rental one hour earlier than the list does now"
+        },
+        {
+          "label": "D",
+          "text": "A drill due Monday is late on Monday at 7 pm"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the sentence that states what a word means for the builder, when the app gives it another meaning.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "the AI sees only the request and the files that it receives"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can replace a vague business word with a concrete example that has a day and a time.",
+        "inferredConcept": "Define an ambiguous term of the business with a concrete example",
+        "selectedReason": "Closing time of 6 pm plus one hour is 7 pm on the due day. Only this sentence states that moment, and it leaves nothing for the tool to guess.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "His shop closes at 6 pm, and he gives people one more hour",
+          "The app calls a rental late from midnight"
+        ],
+        "assumedKnowledge": [
+          "An AI tool does not know a private rule that the request does not state"
+        ],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

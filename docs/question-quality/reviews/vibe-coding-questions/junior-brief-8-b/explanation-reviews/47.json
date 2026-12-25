@@ -1,0 +1,26 @@
+{
+  "explanationKey": "2kLX1wkAPg3Q",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A passed check proves a part only for the data that the check used. Test a part with what its real neighbor sends, and test the joined whole.",
+    "situation": "A sign-up form accepts names with accents, and its test passed. A badge printer was tested with the name \"Test User\" only. The first conference with guests from Spain and Poland is next week.",
+    "action": "Before the conference, print badges from real sign-up entries with accents, and do one full run from the form to the badge.",
+    "difference": "The person plans a test before a failure and does not interpret a failure. The deciding fact is the set of letters that the printer never got, and not a sort order.",
+    "stopsWhere": "It gives no advice when the real data has the same form as the test data and the joined parts still fail, for example because both need the same file at the same time.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"No check gave the chart a month name\" says the same as the marked answer about months as the import writes them.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the displayed import, chart, typed numbers and three months. The words \"joined page\" are loose, because the setup has two parts and no page, but the player still knows that the joined parts are meant.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the mechanism: the test used 01 to 12, the import sends names, and the three months are the first in the alphabet.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who blames a mixed order from the import reads that it \"is not the source of the order, because it lists January first\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It cites no study, and the general statement about test data stands as reasoning.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "Evidence is empty for this question, so the check has nothing to require.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"give the second part a real result of the first part, and check the joined app too\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That the import sends names follows from \"January to December\" and from the names on the chart. The alphabet is general knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The sort of names as words is how software works, and no research finding is explained.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": false, "reason": "The first two sentences give the numbers, the names and the alphabet, which are facts of this case only. The general idea, \"the checks prove the parts with their own test data\", comes near the end.", "suggestedFix": "Move the sentence \"So the checks prove the parts with their own test data\" to the second position, before the sentence about the alphabet." },
+    { "check": "transfers", "passes": true, "reason": "The idea that a check covers only its own data also tells a team to print badges from real names with accents.", "suggestedFix": "" }
+  ]
+}

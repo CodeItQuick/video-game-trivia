@@ -1,0 +1,7 @@
+{
+  "questionKey": "fMt+rMps/RYZ",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives use a kept version to decide if the latest change caused a fault. The question asks for the best explanation of a symptom, and its answers are four causes, so diagnosis fits. The separate data and the same fault in version 6 rule out the wrong causes by substance.",
+  "flags": []
+}

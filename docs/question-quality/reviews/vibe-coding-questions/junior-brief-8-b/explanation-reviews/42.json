@@ -1,0 +1,26 @@
+{
+  "explanationKey": "srM/1sjnag2w",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Separate what the person needs from the broken tool that normally delivers it. Under a deadline, use the simplest way that does not depend on the unknown fault, and find the cause later.",
+    "situation": "A trainer must show a new feature to a client in one hour. The test server refuses each login for an unknown reason. The feature also runs on the laptop of a developer in the same room.",
+    "action": "Show the feature on the laptop of the developer, and investigate the login of the server after the meeting.",
+    "difference": "The need is a live demonstration and not a set of data, and the alternative is a second working system. No manual copy of a small amount of data is possible or necessary.",
+    "stopsWhere": "It gives no usable plan when each way to the goal passes through the fault, or when manual work is too large, for example 30,000 sales for tonight.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It recommends to type the 30 sales over, because this \"does not depend on an unknown fault\", and to look for the cause later.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 30 sales, the page, the new export, the earlier version and the deadline message are in the question.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that the page \"already shows them\" and that the export is only one way to move them.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked another file type learns that a new export \"can fail for the same unknown reason\", with no time left after that.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The argument uses only the scenario and reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "With no evidence listed, no limit is owed to the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Ask what the reader needs, deliver that in the simplest way, and look for the cause later\" is useful at work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That the earlier version \"also made an empty file\" follows from \"since the day you built it\". The unknown cause and the visible sales are also given.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says that the cause of the empty file is unknown, and it has no finding to explain.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the need and the page that shows the sales. The second gives the idea that the export is \"only one way\" to reach the goal.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The split between the need and the broken tool gives a trainer a plan when the test server refuses logins.", "suggestedFix": "" }
+  ]
+}

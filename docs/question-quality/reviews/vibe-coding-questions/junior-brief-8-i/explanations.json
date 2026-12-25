@@ -1,0 +1,198 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 5,
+      "questionKey": "+qKy5PGZkvZQ",
+      "explanationKey": "cUYJltYqTfvS",
+      "setup": "In a sleep study, people rate each night from 1 to 5. An AI tool wrote the script that analyzes the ratings. It runs with no error, and its average of 4.1 for all people looks normal. You check one person. Two nights have a 5, and the third has no rating. The script shows 3.3 for this person.",
+      "question": "What does the script do with the missing rating of this person?",
+      "correctAnswer": "It counts the missing rating as a 0",
+      "wrongAnswers": {
+        "a": "It counts the missing rating as a 1",
+        "b": "It leaves the missing rating out of the average",
+        "e": "It fills the gap with the average of 4.1"
+      },
+      "explanation": "A small case that you can solve in your head shows a fault that a normal average hides. The script shows 3.3 for this person, and 5 plus 5 plus 0, divided by three, gives 3.3. A 1 for the missing rating gives 3.7. The average of all people in its place gives 4.7. Without the missing rating, the average is 5, and that is the average of the nights that this person rated. The average of 4.1 looked normal, and only a case that you can solve in your head showed the fault. Scientific code from an AI tool can run and still be wrong. A 2026 evaluation tested input scripts for a molecular simulation from eight AI models. The scripts passed the parser, a check of the format, 91 percent of the time. For the most complex prompt, only 1 of 80 scripts was fully correct. Next time, pick one small case with a gap in it, and work it out yourself.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-74",
+          "claim": "Generated code that runs can still be scientifically wrong: LAMMPS input scripts from eight LLMs passed the parser 91 percent of the time, yet only 1 of 80 scripts for the most complex prompt was fully correct",
+          "grade": "moderate",
+          "boundary": "One 2026 molecular dynamics evaluation of eight state-of-the-art models, a 2025 benchmark of open-source LLMs writing scientific analysis code that found frequent failures and misleading results, and a 2026 chart study in which many failures showed only after rendering. Domain-specific scientific code"
+        }
+      ]
+    },
+    {
+      "position": 14,
+      "questionKey": "3DTRh3WipM/R",
+      "explanationKey": "drZh1lJwHLCf",
+      "setup": "A cook who cannot program wants an app for large dinners. She takes a photo of a recipe and enters the number of guests. The app reads the amounts from the photo, changes them for the guests, and prints a shopping list.",
+      "question": "Which first request asks for one part whose result she can compare with the recipe?",
+      "correctAnswer": "Read the photo, and show each ingredient with its amount",
+      "wrongAnswers": {
+        "a": "Read the photo, and print the shopping list for ten guests",
+        "b": "Read the photo, and confirm that all amounts are correct",
+        "e": "Print a shopping list, and use invented amounts for now"
+      },
+      "explanation": "A first request is easy to check when it asks for one part, and when you have something to compare the result with. The app does three things: it reads the amounts, changes them for the guests, and prints a list. A request that only reads the photo and shows the ingredients takes one of these parts. The cook can compare its result with the recipe, and no programming is necessary. A list for ten guests needs all three parts, and its amounts are not the amounts in the recipe. A confirmation from the AI shows only its opinion, and the cook sees no amount. Invented amounts do not come from the recipe, so there is nothing to compare. Computational thinking includes the skill to break a task into parts. In a small 2023 experiment with ChatGPT, a score for it predicted who was able to develop software. The experiment did not study which part comes first or how to check a part, so that is our practical advice. Next time, write down the parts of your idea, and ask for one part with a result that you can compare.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-68",
+          "claim": "The ability to break a task into parts predicts success when building with an LLM: a computational thinking score predicted who could develop software with ChatGPT, and learners without programming knowledge could not turn a task into requests the model could act on",
+          "grade": "moderate",
+          "boundary": "A 2023 experiment with ChatGPT of that year, which its authors call limited, a 2024 quasi-experiment with 50 learners and ChatGPT, and a 2025 study of 36 non-major students in which technical expertise, not AI familiarity or communication skill, predicted success. Complements `-04`"
+        }
+      ]
+    },
+    {
+      "position": 29,
+      "questionKey": "4CG0zjwH/WJ3",
+      "explanationKey": "XWJg/Y9av1P3",
+      "setup": "One request to an AI tool made a spreadsheet for your club. It imports the payments, adds them for each member, and then adds all members. It shows one total of $840. You add the payments in the file by hand and get $900.",
+      "question": "What keeps you from seeing which step lost the $60?",
+      "correctAnswer": "The first two steps give no result that you can see",
+      "wrongAnswers": {
+        "a": "Your request did not include the correct total of $900",
+        "b": "You have no second spreadsheet to compare this one with",
+        "e": "The spreadsheet has too many steps for one AI request"
+      },
+      "explanation": "A fault in any hidden step can give the same last number, so the last number does not name the step. This spreadsheet has three steps, and you see only the number after the last one. The import can lose a payment, a member total can miss one, or the last sum can skip a member. Each fault gives the same $840. If you see the imported rows and the total for each member, you can compare them with the file and find the step. The correct total in the request, or a second spreadsheet, tells you again that $840 is wrong, and not where. Too many steps can be a reason for a mistake, but it does not hide the place. Next time, ask for a visible result after each step.",
+      "evidence": []
+    },
+    {
+      "position": 45,
+      "questionKey": "nPW1ZZdGweJe",
+      "explanationKey": "bllILopgG3fR",
+      "setup": "Your club has 2,000 members and a new sign-in page. Five friends tested the page while you sat beside them, and all five got in. Behind the page is only the training calendar. A member who cannot sign in phones you, and you can take ten calls in an evening.",
+      "question": "After this test, to whom do you open the page tonight?",
+      "correctAnswer": "Twenty members, because you can help the ones who fail",
+      "wrongAnswers": {
+        "a": "The 2,000 members, because each of the five testers got in",
+        "b": "The five testers alone, because five friends are too few",
+        "e": "The 2,000 members, because a member who fails can phone you"
+      },
+      "explanation": "You can take ten calls in an evening, so the number of people who can fail at the same time sets the limit. Five friends with help beside them show that the page can work, and they do not show how often strangers fail. With 2,000 members, a failure for only one in 100 already gives twenty calls. With twenty members, you can still help when half of them fail. A page for the five testers alone is too careful, because a failure costs one call and a look at a calendar. Next time, open a page to as many people as you can help, learn from them, and then open it to more.",
+      "evidence": []
+    },
+    {
+      "position": 49,
+      "questionKey": "JMltnAutwuGU",
+      "explanationKey": "Qi1uX8obyQ0V",
+      "setup": "An AI tool redraws a printed map as a web page. Two trials started from the same first version. In trial 1, the tool wrote each instruction in a second, and each round moved further from the print. In trial 2, you wrote each in five minutes, and each round came closer. An hour is left for trial 3.",
+      "question": "Who writes the instructions in trial 3 to bring the map closer to the print?",
+      "correctAnswer": "You, because your slow rounds go the correct way",
+      "wrongAnswers": {
+        "a": "The tool, because it finishes many more rounds in the hour",
+        "b": "The tool at first, because you can correct its map later",
+        "e": "Both in turns, because two sides notice more differences"
+      },
+      "explanation": "The direction of the rounds decides, and not their speed. Your rounds came closer to the print, and the rounds of the tool moved away from it. You need five minutes for an instruction, so an hour is enough for several rounds. The tool is faster, but more of its rounds can lead further away. If the tool starts, you spend your rounds on its drift. If you take turns, the rounds of the tool can undo the progress of yours. In 20 experiments from 2026 with 737 people, instructions from people also gave better results than instructions from an AI. The best mix let people give the instructions and let the AI judge the results. Your two trials do not show why the tool moved away. Next time, compare the direction of a few rounds, and then let the side that comes closer write the instructions.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-29",
+          "claim": "Human-led instruction beats AI-led instruction in vibe coding: AI-provided instructions often collapsed performance, and hybrids did best when humans gave the instructions and the AI evaluated",
+          "grade": "moderate",
+          "boundary": "20 experiments with 737 participants, 2026. Models not named in the abstract"
+        }
+      ]
+    },
+    {
+      "position": 68,
+      "questionKey": "DP65BFW5QaVE",
+      "explanationKey": "3iHTz8PiEb3D",
+      "setup": "Lena, a developer, and Omar, a beginner, each built a shop app with AI. Both rate their own app eight out of ten. Lena placed an order in hers and found two faults. Omar saw only his start page and found none. In a survey, the capacity to check such apps differed with the experience of the builder.",
+      "question": "Which missing fact do you need to compare how well the two apps work?",
+      "correctAnswer": "What Lena finds when she places an order in his app",
+      "wrongAnswers": {
+        "a": "How sure Omar is that his app deserves an eight",
+        "b": "How a third person rates the two start pages",
+        "e": "What Omar finds when he places an order in his app"
+      },
+      "explanation": "Two results compare only when the steps and the person are the same. Two things differ between the results: the steps of the check, and the person who did it. Lena followed an order, and Omar saw one page. Lena also has more experience, and in the survey the capacity to check such apps differed with experience. If Lena places an order in his app, the steps and the person are the same for both apps. If Omar places the order, the steps are equal, but he can miss a fault that Lena sees. His confidence is an opinion and not a check. A rating of two start pages says nothing about an order. The 2026 survey asked 162 people who build software with AI. Beginners and professionals saw its quality similarly, but their capacity to evaluate, debug and verify it differed. Next time, ask who checked an app, and how, before you use its rating.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-02",
+          "claim": "Non-coders, novices and professional developers perceive the quality of vibe-coded software similarly, but their capacity to evaluate, debug and verify it differs with experience",
+          "grade": "moderate",
+          "boundary": "A 2026 survey of 162 vibe coders, and a 2025 think-aloud study in which advanced students gave far more codebase context than introductory students on Replit"
+        }
+      ]
+    },
+    {
+      "position": 69,
+      "questionKey": "dvYc4AEtMFd7",
+      "explanationKey": "Yk1kVdhZ1+5S",
+      "setup": "You add three items to a theater site: a payment button, a page that confirms the payment, and a seating map. The button and the map go on the ticket page. The button and the confirmation page do not work without each other. After each change, you run a check.",
+      "question": "How do you divide the three items, so that a failed check leaves few possible causes?",
+      "correctAnswer": "Into two changes, with the two payment items together",
+      "wrongAnswers": {
+        "a": "Into three changes, with each item on its own",
+        "b": "Into one change, with all three items together",
+        "e": "Into two changes, with the two ticket page items together"
+      },
+      "explanation": "A small change helps only if it can pass a check. The button and the confirmation page work only together, so they form one change. The map works without them, so it is the other one. If each item is a change, the button goes in without its page, and that check fails also when the button is correct. If all three items go in together, a failed check has three possible causes. If the button and the map go in together, the button still waits for its confirmation page. Next time, look for the smallest group of items that can pass a check without the rest, and add that group.",
+      "evidence": []
+    },
+    {
+      "position": 78,
+      "questionKey": "X5gwbn8YRXJo",
+      "explanationKey": "h5BWeLN2/Sa6",
+      "setup": "Students repair six small programs, with a compiler message or with an AI explanation. The explanations make the errors clearer to them, but the repair is faster in only one program. Mia is one of the students. She plans her next repairs with AI explanations: \"I understand each error at once, so I need half the time.\"",
+      "question": "Which false belief is behind the plan that Mia makes?",
+      "correctAnswer": "An error that is easy to understand is quick to repair",
+      "wrongAnswers": {
+        "a": "An AI explanation of an error also changes the code",
+        "b": "An AI explanation is clearer than a message of the compiler",
+        "e": "Practice with the first programs makes later repairs quicker"
+      },
+      "explanation": "A clear error is not yet a quick repair. Mia goes from \"I understand it\" to \"I need half the time\". The students also found the errors clearer with an AI explanation, but they repaired only one of the six programs faster. Mia does not think that the explanation changes her code, because she still plans time for the repair. The belief that the explanations are clearer is not false here, because the students say the same. Practice can make a person quicker, but Mia does not give it as her reason. In a 2024 study of 106 students, explanations by GPT-4 led to faster repairs than compiler messages did in only 1 of 6 tasks. Next time an explanation feels clear, make the change, and repeat the input that failed before you say that the error is solved.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-27",
+          "claim": "An LLM's plain-language explanation of an error makes novices feel the error is clearer without making them fix it faster: GPT-4 explanations beat compiler messages in 1 of 6 tasks",
+          "grade": "moderate",
+          "boundary": "A 2024 within-subjects study of 106 students with GPT-4, and a 2026 crowdsourced study of 103 participants in which perceived gains did not reach objective debugging performance"
+        }
+      ]
+    },
+    {
+      "position": 84,
+      "questionKey": "DE/9JLmqz9CC",
+      "explanationKey": "5natEnSi/Us3",
+      "setup": "A chemist builds a web page with an AI tool. The page converts lab units and saves each sample. She gave the tool only the formulas. She worked out 50 samples by hand, and all results match. A month later, a stranger emails her a correct list of her saved samples.",
+      "question": "Which gap in her check explains the email from the stranger?",
+      "correctAnswer": "She did not check what other people can open on the page",
+      "wrongAnswers": {
+        "a": "She did not check if the page saves each sample correctly",
+        "b": "She did not check what the AI tool learned about her samples",
+        "e": "She did not check how long the page keeps each sample"
+      },
+      "explanation": "A check finds only the kind of fault that it looks for. The stranger has a correct list, so the numbers are right and the access is wrong. The chemist checked what she knows well, which is the conversion of units. She did not look at the page as a person from outside. A test of how the page saves a sample finds wrong or lost entries, and this list is correct. The time that the page keeps a sample does not say who can read it. The AI tool got only the formulas, so it had no samples to pass on. Next time, name a person for each kind of fault, and ask somebody who knows web pages to check who can open the data.",
+      "evidence": []
+    },
+    {
+      "position": 99,
+      "questionKey": "a9S1RRhs6PUB",
+      "explanationKey": "dAYV4OjjbKBP",
+      "setup": "An AI design tool made the screen of a delivery app. On white, it shows the order number in black and the address in light gray. Both are plain text in the same size. The testers read both. Some drivers can make out the order number but not the address.",
+      "question": "Which problem of this generated screen do these drivers meet?",
+      "correctAnswer": "The address and its background are too similar in color",
+      "wrongAnswers": {
+        "a": "The letters of the address are too small to read",
+        "b": "The address stands too close to the order number",
+        "e": "The address has no label that a screen reader can speak aloud"
+      },
+      "explanation": "A person can read a text only when its color differs enough from the color behind it. The two texts have the same size, and only the color is different. The drivers make out the black text and not the light gray one. So the problem is the small difference between the gray and the white. This difference is called contrast. Small letters or too little space between the texts also make the order number difficult to read. A missing label is a problem for a person who listens to the screen, and these drivers look at it. The testers did not find the problem, because they could read both. Evaluations of five AI design tools in 2025 and three AI website builders in 2024 found contrast problems too, together with small touch targets and screen reader problems. Before a release, check the contrast of each text, and do not rely only on testers who can read it.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-77",
+          "claim": "Websites built from prompts mostly ship with accessibility failures: 84 percent of ChatGPT-built sites from 88 developers had violations, and AI design tools and website builders produced contrast, target size and screen reader problems",
+          "grade": "moderate",
+          "boundary": "GPT-3.5 in 2024, five AI design tools with 50 UIs in 2025, three generative website builders tested with a screen reader in 2024, and the LLM-built sites of 20 professional developers in 2026 with consistent structural failures. `-19` holds one clinical app's accessibility failures"
+        }
+      ]
+    }
+  ]
+}
