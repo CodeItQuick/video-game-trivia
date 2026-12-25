@@ -755,6 +755,40 @@ describe('LessonPage findings', () => {
     expect(guess).toBe('You guessed 20 points. Up to 76 points.');
   });
 
+  // QUIZ-1331. A prediction in a lesson is safe: the server hears of the step only, and Next still opens the next page.
+  it('sends no result of a wrong verdict, and still opens the next step', async () => {
+    mockFetchJson(FINDINGS_LESSON);
+    const wrapper = await mountLesson(2);
+    const falseChoice = wrapper.findAll('.truth-choice')[1]!;
+    await falseChoice.trigger('click');
+    const truthResult = textAt(wrapper, '.truth-result');
+
+    const stepNext = wrapper.find('.lesson-step-next');
+    await stepNext.trigger('click', { button: 0 });
+    await flushPromises();
+
+    const heading = textAt(wrapper, 'h1');
+    const bodies = progressBodies();
+    expect(truthResult).toBe('Wrong. You said false. The statement is true.');
+    expect(heading).toBe('Second');
+    expect(bodies).toEqual(['{"completed":false,"step":2}', '{"completed":false,"step":3}']);
+  });
+
+  it('sends no result of a wrong guess, and still opens the next step', async () => {
+    mockFetchJson(GUESS_LESSON);
+    const wrapper = await mountLesson(2);
+    await guessOnStepTwo(wrapper, 20);
+
+    const stepNext = wrapper.find('.lesson-step-next');
+    await stepNext.trigger('click', { button: 0 });
+    await flushPromises();
+
+    const heading = textAt(wrapper, 'h1');
+    const bodies = progressBodies();
+    expect(heading).toBe('First');
+    expect(bodies).toEqual(['{"completed":false,"step":2}', '{"completed":false,"step":3}']);
+  });
+
   it('shows the new guess after the reader goes back and guesses again', async () => {
     mockFetchJson(GUESS_LESSON);
     const wrapper = await mountLesson(2);

@@ -28,6 +28,7 @@ const UNUSABLE = ['unsupported', 'retired'];
 const OBJECTIVE_TEXTS = ['id', 'category', 'action', 'principle', 'misconception', 'takeaway'];
 const OBJECTIVE_LISTS = ['prerequisites', 'limits'];
 const MAPPING_TEXTS = ['questionKey', 'version', 'file', 'objectiveId', 'scenarioId'];
+const LESSON_TEXTS = ['lessonId', 'exampleClaimId', 'objectiveId', 'scenarioId', 'questionKey'];
 const KEBAB = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 const isText = value => typeof value === 'string' && value.trim() !== '';
@@ -147,6 +148,46 @@ export function mappingProblems(mapping, catalogue, { area, bankKeys }) {
     ];
 }
 
+/**
+Every problem of the `lessons` list of one mapping, which is optional. QUIZ-1331. An entry joins the worked example
+of a lesson to a mapped question on the same objective, in a different situation.
+*/
+export function lessonProblems(mapping, catalogue, lessons) {
+    if (!isObject(mapping) || mapping.lessons === undefined) return [];
+    const objectives = objectsOf(catalogue?.objectives);
+    return [
+        ...listProblem(mapping.lessons, 'lessons'),
+        ...objectsOf(mapping.lessons).flatMap((entry, index) => {
+            const problems = missingTexts(entry, LESSON_TEXTS);
+            // A missing field has its own problem, so its reference is not checked.
+            if (problems.length === 0) problems.push(...lessonReferenceProblems(entry, mapping, objectives, lessons));
+            return problems.map(problem => `lesson ${index + 1}: ${problem}`);
+        }),
+    ];
+}
+
+function lessonReferenceProblems(entry, mapping, objectives, lessons) {
+    const problems = [];
+    const lesson = lessons.find(one => one.id === entry.lessonId);
+    const finding = lesson?.findings.find(one => one.claimId === entry.exampleClaimId);
+    if (!lesson) problems.push(`the area has no lesson ${entry.lessonId}`);
+    else if (!finding?.aside) problems.push(`${entry.lessonId} has no example in the aside of a finding on ${entry.exampleClaimId}`);
+
+    const objective = objectives.find(one => one.id === entry.objectiveId);
+    if (!objective) problems.push(`the catalogue has no objective ${entry.objectiveId}`);
+    else if (!objectsOf(objective.situations).some(one => one.id === entry.scenarioId)) {
+        problems.push(`${objective.id} has no situation ${entry.scenarioId}`);
+    }
+
+    const question = objectsOf(mapping.questions).find(one => one.questionKey === entry.questionKey);
+    if (!question) problems.push(`the mapping has no question ${entry.questionKey}`);
+    else if (question.objectiveId !== entry.objectiveId) problems.push(`the question ${entry.questionKey} has the objective ${question.objectiveId}`);
+    else if (question.scenarioId === entry.scenarioId) {
+        problems.push(`the lesson and the question ${entry.questionKey} use the same situation ${entry.scenarioId}`);
+    }
+    return problems;
+}
+
 /** The number of objectives in each category, then each finding that two or more objectives use. */
 export function coverageLines(catalogue, categories) {
     const { objectives } = catalogue;
@@ -187,6 +228,13 @@ async function readArea(area) {
     return { area, claims: parseLedger(text).claims, categories, banks: banks.map(bank => join(ROOT, bank)) };
 }
 
+/** The lessons of an area. The file name is the area in kebab-case, as the skill writing-a-lesson says. */
+async function readLessons(area) {
+    const file = join(ROOT, 'domain/src/lessons', `${area.replaceAll('_', '-')}.ts`);
+    if (!existsSync(file)) return [];
+    return Object.values(await import(pathToFileURL(file).href)).filter(value => isObject(value));
+}
+
 async function checkFile(file) {
     const context = await readArea(basename(file, '.json'));
     const catalogue = readJson(file);
@@ -196,7 +244,11 @@ async function checkFile(file) {
     const mappingFile = join(dirname(file), 'mappings', basename(file));
     if (!existsSync(mappingFile)) return problems;
     const bankKeys = Object.fromEntries(context.banks.map(bank => [basename(bank), readBankFile(bank).questions.map(raw => keyOf(raw))]));
-    const inMapping = mappingProblems(readJson(mappingFile), catalogue, { area: context.area, bankKeys });
+    const mapping = readJson(mappingFile);
+    const inMapping = [
+        ...mappingProblems(mapping, catalogue, { area: context.area, bankKeys }),
+        ...lessonProblems(mapping, catalogue, await readLessons(context.area)),
+    ];
     return [...problems, ...inMapping.map(problem => `${shown(mappingFile)}: ${problem}`)];
 }
 

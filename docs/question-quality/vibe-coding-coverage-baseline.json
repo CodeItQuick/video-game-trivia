@@ -2,13 +2,29 @@
   "vibe-coding-questions": {
     "area": "vibe_coding",
     "questions": 400,
-    "hasCatalogue": false,
-    "hasMapping": false,
+    "hasCatalogue": true,
+    "hasMapping": true,
     "dimensions": {
       "objective": {
         "of": 400,
-        "missing": 400,
-        "counts": {}
+        "missing": 399,
+        "counts": {
+          "vibe_coding.arrange-who-repairs-it-later": 0,
+          "vibe_coding.check-against-a-known-answer": 0,
+          "vibe_coding.check-the-data-behind-the-screen": 0,
+          "vibe_coding.get-a-check-that-is-independent": 0,
+          "vibe_coding.give-direction-to-the-one-with-the-facts": 0,
+          "vibe_coding.grow-from-a-version-that-works": 0,
+          "vibe_coding.list-what-production-adds": 0,
+          "vibe_coding.match-the-release-to-the-cost-of-a-fault": 0,
+          "vibe_coding.name-what-a-passed-check-did-not-see": 1,
+          "vibe_coding.repair-where-the-fault-started": 0,
+          "vibe_coding.report-the-fault-with-its-facts": 0,
+          "vibe_coding.say-what-the-ai-cannot-know": 0,
+          "vibe_coding.split-the-app-into-checkable-parts": 0,
+          "vibe_coding.start-the-app-on-a-clean-machine": 0,
+          "vibe_coding.stop-a-repair-loop": 0
+        }
       },
       "category": {
         "of": 400,
@@ -45,8 +61,26 @@
       },
       "scenarioPattern": {
         "of": 400,
-        "missing": 400,
-        "counts": {}
+        "missing": 399,
+        "counts": {
+          "choose-a-check": 0,
+          "choose-evidence": 0,
+          "compare-two-results": 0,
+          "continue-or-change": 0,
+          "diagnosis": 0,
+          "handover": 0,
+          "keep-or-retire": 0,
+          "method-choice": 0,
+          "missing-fact": 0,
+          "missing-requirement": 0,
+          "prediction": 0,
+          "release-decision": 0,
+          "rollout-plan": 0,
+          "sequence": 0,
+          "what-is-not-proved": 1,
+          "who-decides": 0,
+          "write-the-report": 0
+        }
       }
     },
     "withoutIntent": [
@@ -111,7 +145,6 @@
       "SKk+eTeO5bi8",
       "FZxFr9bMHUzI",
       "F4Sh/vVYzJ5/",
-      "vt6yoQqEpmRL",
       "7B6xvamVUsHz",
       "cTDgtlbxJ/qV",
       "oPzvTjdKS0g2",
@@ -478,7 +511,37 @@
     ],
     "changedAfterMapping": [],
     "mappedWithoutQuestion": [],
-    "unusedScenarios": [],
+    "unusedScenarios": [
+      "vibe_coding.say-what-the-ai-cannot-know.late-fee",
+      "vibe_coding.say-what-the-ai-cannot-know.two-invoices",
+      "vibe_coding.split-the-app-into-checkable-parts.recipe-scaler",
+      "vibe_coding.split-the-app-into-checkable-parts.club-report",
+      "vibe_coding.give-direction-to-the-one-with-the-facts.clinic-form",
+      "vibe_coding.give-direction-to-the-one-with-the-facts.map-colors",
+      "vibe_coding.check-the-data-behind-the-screen.booking-gone",
+      "vibe_coding.check-the-data-behind-the-screen.stock-count",
+      "vibe_coding.start-the-app-on-a-clean-machine.colleague-laptop",
+      "vibe_coding.start-the-app-on-a-clean-machine.contest-entry",
+      "vibe_coding.grow-from-a-version-that-works.quiz-night",
+      "vibe_coding.grow-from-a-version-that-works.broken-login",
+      "vibe_coding.check-against-a-known-answer.dose-table",
+      "vibe_coding.check-against-a-known-answer.average-rating",
+      "vibe_coding.name-what-a-passed-check-did-not-see.same-screenshot",
+      "vibe_coding.get-a-check-that-is-independent.export-done",
+      "vibe_coding.get-a-check-that-is-independent.bug-list",
+      "vibe_coding.report-the-fault-with-its-facts.empty-cart",
+      "vibe_coding.report-the-fault-with-its-facts.wrong-day",
+      "vibe_coding.stop-a-repair-loop.printer-label",
+      "vibe_coding.stop-a-repair-loop.failing-prompt",
+      "vibe_coding.repair-where-the-fault-started.wrong-label",
+      "vibe_coding.repair-where-the-fault-started.sorted-names",
+      "vibe_coding.list-what-production-adds.two-schools",
+      "vibe_coding.list-what-production-adds.slow-on-friday",
+      "vibe_coding.match-the-release-to-the-cost-of-a-fault.lunch-and-pay",
+      "vibe_coding.match-the-release-to-the-cost-of-a-fault.beside-the-old-tool",
+      "vibe_coding.arrange-who-repairs-it-later.volunteer-leaves",
+      "vibe_coding.arrange-who-repairs-it-later.keep-or-retire"
+    ],
     "warnings": {
       "repeatedTemplates": [
         {

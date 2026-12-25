@@ -294,6 +294,10 @@ rules:
   without, such as "near the worst case" or a token cost, goes in `aside`. An
   aside counts toward the 900 words and has at most five sentences. It is an
   object, `{ heading, text }`, not a string: the type check fails a string.
+- **A worked example goes in an aside.** Work one small case through to its
+  takeaway, as `silent-failures` does (QUIZ-1331). To join it to a scored
+  question on a different situation, use "Join a lesson to a fresh question"
+  in `designing-learning-objectives`.
 - **The table is the recap.** Put `show` after the findings, with its rows in
   the finding order. Give the table `claimIds`, one for each row, so that each
   row carries its badge.
