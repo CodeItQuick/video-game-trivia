@@ -606,8 +606,8 @@ Some of them change a file that an E106 story changes too. Correct those in that
 
 | Findings | When |
 |---|---|
-| G2, E5, F2, F3, H4 | In QUIZ-1339, QUIZ-1340 and QUIZ-1342, which change the same briefs, rubric and review rules |
-| B1, B2, B3 | Before QUIZ-1342, which trusts the comparison of the 13 cases |
+| G2, E5, F2, F3, H4 | Done in QUIZ-1342 on 2026-12-25 |
+| B1, B2, B3 | Done in QUIZ-1342 on 2026-12-25 |
 | H2, H3, H5 | In QUIZ-1346, which changes `questions:check` |
 | C1, D5, E3 | Before QUIZ-1347, which needs the baseline, two versions of one key and one rule for a `limits` claim |
 | A1, A2, C2, C4, D3, D4, E1, E2, E4, F1, F6, G3, G4, H6 | At any time |
@@ -4302,7 +4302,17 @@ the 20 as serious. It finds no unnatural words and no simple question in complic
 - The present rules and `reviewer-brief-8` run on the group one time. The ticket records what they miss
 
 ### QUIZ-1342 · Review the reading effort and the technical depth apart
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-25. `reviewer-brief-9` judges the reading effort and the technical depth apart, and `rubric-3` counts extra text and
+unnatural phrases. The reviewer names each sentence to remove, each unclear phrase, the difficulty, and who can find the answer.
+`results.json` holds the judgments and the measured numbers apart. A difference from the tier is advice.
+**Measured:** on the 20 defects of QUIZ-1341 it finds 13 as serious, and version 8 found 6. It rejects 4 of 12 good questions, and version 8
+rejected 7. On the held-out half alone, it finds 6 of 10 in place of 4. Each number is from one run. 6 of 20 defective questions still get `keep`.
+**Two decisions of the user on 2026-12-25:** one serious finding on the words or on extra text gives `reword`, whatever the score. The case
+`incidental-numbers` must now be blocked, because criterion 8.2 wins over E105. A 14th case, its repaired copy, must pass.
+**The fixed cases:** `cache-without-limit` was missed in 1 of 4 runs and `student-forecast` was rejected in 1 of 4. Version 8 missed the
+first one in 1 of 7 runs and never rejected the second one, so the stored run passes and a small loss is possible.
+**Also corrected,** from the E105 review: B1, B2, B3, E5, F2, F3, G2 and H4.
 **Depends on:** QUIZ-1340, QUIZ-1341
 **Covers:** 2.10, 3.2, 5.7, 6.3, 7.11, 9.14, 10.1 to 10.3, 11.1 to 11.12, 12.3, 12.7, 14.8
 **Discovered by:** the user on 2026-12-25. The blind review approved all 400 Vibe Coding questions, with a mean clarity of 18.9 of 20.
@@ -4637,7 +4647,7 @@ to correct.
 | QUIZ-1339 | Write a question in the words of a developer | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
 | QUIZ-1340 | Give each question a technical difficulty and the knowledge that it needs | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
 | QUIZ-1341 | Keep examples of long, shallow and unnatural questions as fixed tests | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
-| QUIZ-1342 | Review the reading effort and the technical depth apart | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
+| QUIZ-1342 | Review the reading effort and the technical depth apart | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
 | QUIZ-1343 | Find a key that is only the careful or the generic advice | E106 Reduce Reading Effort and Increase Technical Depth | P2 | Yes |
 | QUIZ-1344 | Show code and logs in a question | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
 | QUIZ-1345 | Show a table or an ordered list in a question | E106 Reduce Reading Effort and Increase Technical Depth | P2 | No |
