@@ -4042,6 +4042,23 @@ has a **Changed 2026-12-25** note. The documents that still hold an old rule hav
 - Exercise a ten-question sitting and review screen. Record cost, elapsed time and unresolved learner evidence. Recommend expand, revise or stop. Leave the other banks untouched. Run final integrated checks after merging the parallel branches.
 - Rewrite `docs/question-quality/remediation.md` for the next bank, so that it starts from objectives. QUIZ-1294 to QUIZ-1321 follow it.
 
+### QUIZ-1334 · Settle the two test questions where the new reviewer disagrees with the expected result
+**Type:** Bug | **Priority:** P1
+**Discovered by:** the first run of `reviewer-brief-8` on the QUIZ-1328 cases, on 2026-12-25. Two fresh agents read the 12 cases blind, one agent for each set. 10 of 12 had the expected result. The three cases that need a hidden result or miss a fact were blocked, and so was the style giveaway.
+
+**Value alone:** A maintainer can trust a miss on the fixed cases, because each expected result has a reason that a person accepted. QUIZ-1333 compares its old and new questions with this set, so do this ticket first.
+
+**The two misses:**
+- `panel-ambiguity`: a false pass. The set expects a block for `one-defensible-answer`. The reviewer gave `keep`, chose the key with confidence 0.9 and used `relevant-knowledge`. Its reason: the tool shows the script and the final numbers, but not the tables between the steps, and analysts normally check these tables. E105 permits such work knowledge. So the expected result, the question or the brief is wrong, and nobody decided which one.
+- `incidental-numbers`: a false rejection. The set expects a pass. The reviewer gave `reword` and chose the key with confidence 0.99, with one major finding, `distractor-quality`. The setup says that the host deletes all files of the app at each restart, and three answers clearly still lose the orders. An agent wrote this question for the set, so its wrong answers are possibly too weak. The irrelevant numbers, which the case tests, gave only a `minor` finding.
+
+**Acceptance Criteria:**
+- Run the 12 cases two more times with fresh agents before any change. Record for each run the version of the brief, the verdict and the serious findings in `docs/question-quality/transfer-cases.md`, with the first run.
+- The user decides the correct result of `panel-ambiguity`, from the question and the reviewer reasons. Change only the part that is wrong: the expected result, the question or the brief. Write the reason down. Never change an expected result only because a reviewer disagrees with it.
+- Give `incidental-numbers` two or more wrong answers that still tempt after the setup is read, and keep its numbers irrelevant. Freeze the new words with a new hash and a new reason.
+- If the brief changes, give it a new version and run all 12 cases again. The other ten results must not get worse.
+- `node domain/scripts/compare-transfer-cases.mjs <folder>` exits 0 on the last run, or the page names each miss that stays and says why.
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
@@ -4176,3 +4193,4 @@ has a **Changed 2026-12-25** note. The documents that still hold an old rule hav
 | QUIZ-1331 | Practise a lesson concept in a fresh quiz scenario | E105 Teach Transferable Concepts in Developer Quizzes | P2 | No |
 | QUIZ-1332 | Enforce the new review rules on changed questions | E105 Teach Transferable Concepts in Developer Quizzes | P1 | No |
 | QUIZ-1333 | Pilot the new approach on the Vibe Coding quiz | E105 Teach Transferable Concepts in Developer Quizzes | P1 | No |
+| QUIZ-1334 | Settle the two test questions where the new reviewer disagrees with the expected result | E105 Teach Transferable Concepts in Developer Quizzes | P1 | No |
