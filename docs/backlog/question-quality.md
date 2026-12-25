@@ -612,9 +612,10 @@ Some of them change a file that an E106 story changes too. Correct those in that
 | C1, D5, E3 | Before QUIZ-1347, which needs the baseline, two versions of one key and one rule for a `limits` claim |
 | A1, A2, C2, C4, D3, D4, E1, E2, E4, F1, F6, G3, G4, H6 | At any time |
 
-**Progress on 2026-12-25:** each finding of the table is corrected, except E3. The note names the commit of each one.
+**Progress on 2026-12-25:** each finding of the table is corrected. The user decided E3: a `limits` claim never keys an answer. The note names the commit of each one.
 Of the 21 findings that no refuter tested, 6 are corrected and 3 are dropped. 12 stay open with a reason, and 3 of those are not reproduced yet.
-**Open:** the user picks the rule for E3.
+**Open:** the 3 findings that nobody reproduced yet, and the 4 questions of E3. QUIZ-1347 corrects `mid.ts#56` and `mid.ts#71`, and QUIZ-1349
+decides on `staff.ts#56` and `staff.ts#71`.
 
 **Value alone:** the tools and the pages of E105 say and do the same thing.
 
@@ -624,7 +625,8 @@ Of the 21 findings that no refuter tested, 6 are corrected and 3 are dropped. 12
 - Someone reproduces each finding of the part "Minor findings that no refuter tested" first, and then corrects or drops it
 
 ### QUIZ-1354 · The shares of the wrong answers are too low when a question has two versions
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-25, commit `7a2be857`. `distractorsOf` counts only the answers that saw the same four choices as the last one.
 **Discovered by:** QUIZ-1351 on 2026-12-25. `distractorsOf` in `domain/src/question-metrics.ts` drops an old wrong answer whose words changed, and it
 still counts the old correct answers. The share of each present wrong answer is then too low. No shipped question has two versions of one key.
 QUIZ-1347 can make the first ones.
@@ -4690,5 +4692,5 @@ to correct.
 | QUIZ-1351 | Correct the minor findings of the E105 review | E101 Question Quality Regression Suite | P2 | No |
 | QUIZ-1352 | Stop two rules that flag correct text in the effort group | E106 Reduce Reading Effort and Increase Technical Depth | P3 | Yes |
 | QUIZ-1353 | Reword the 52 keys that a semicolon shows | E106 Reduce Reading Effort and Increase Technical Depth | P2 | No |
-| QUIZ-1354 | The shares of the wrong answers are too low when a question has two versions | E101 Question Quality Regression Suite | P2 | No |
+| QUIZ-1354 | The shares of the wrong answers are too low when a question has two versions | E101 Question Quality Regression Suite | P2 | Yes |
 | QUIZ-1355 | Two bank scripts fail on an unknown claim and on a backslash | E101 Question Quality Regression Suite | P3 | No |
