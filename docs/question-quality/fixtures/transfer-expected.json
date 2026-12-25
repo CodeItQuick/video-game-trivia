@@ -1,0 +1,161 @@
+{
+    "recordedOn": "2026-12-25",
+    "observedRun": {
+        "date": "2026-12-25",
+        "bank": "vibe-coding-questions",
+        "score": "9 of 10",
+        "questions": [
+            {
+                "status": "identified",
+                "case": "ticket-demo",
+                "questionKey": "CU1z/e2sJRxU",
+                "source": "domain/src/vibe-coding-questions/junior.ts#18",
+                "why": "E105 names the ticket shop demo, and one bank question has a ticket shop in its setup."
+            },
+            {
+                "status": "identified",
+                "case": "recipe-decomposition",
+                "questionKey": "lBgUOdvJycQs",
+                "source": "domain/src/vibe-coding-questions/senior.ts#29",
+                "why": "QUIZ-1328 names recipe decomposition, and the key of one bank question divides the work on a recipe app."
+            },
+            {
+                "status": "identified",
+                "case": "cache-saturation",
+                "questionKey": "CazDfiTiGhIm",
+                "source": "domain/src/vibe-coding-questions/mid.ts#6",
+                "why": "QUIZ-1328 names cache saturation, and one bank question asks if a cache that fills explains memory growth over two days."
+            },
+            {
+                "status": "identified",
+                "case": "screenshot-ranking",
+                "questionKey": "mgpsw6Eghx6G",
+                "source": "domain/src/vibe-coding-questions/mid.ts#7",
+                "why": "The missed question. E105 says that it asks who directs a recreation from a screenshot, and does not show who directs better. The bank says \"picture\" and not \"screenshot\". Three bank questions are about this subject. Questions 32 of senior.ts and 9 of staff.ts give the results of the teams, and only this one does not."
+            },
+            {
+                "status": "identified",
+                "case": "student-forecast",
+                "questionKey": "CCOceN+2buS9",
+                "source": "domain/src/vibe-coding-questions/staff.ts#69",
+                "why": "E105 names a student forecast that asks for an interpretation of correlations, and one bank question has a forecast from two correlations. E105 also links it to QUIZ-1323, which changed a different question, number 48 of mid.ts. That question is the case student-comparison, and it is not counted here."
+            },
+            {
+                "status": "identified",
+                "case": "panel-ambiguity",
+                "questionKey": "N6Iyq4kcn5ON",
+                "source": "domain/src/vibe-coding-questions/staff.ts#54",
+                "why": "QUIZ-1328 names panel ambiguity, and one bank question asks which panel to add to a tool."
+            },
+            {
+                "status": "not identified",
+                "why": "QUIZ-1328 names a case with irrelevant numbers, and gives no word of its text. Many bank questions hold a number that does not decide. The written case incidental-numbers tests the property, and it is not a copy of the played question."
+            },
+            {
+                "status": "not identified",
+                "why": "E105 does not name question 8 of the ten, and no transcript of the run exists."
+            },
+            {
+                "status": "not identified",
+                "why": "E105 does not name question 9 of the ten, and no transcript of the run exists."
+            },
+            {
+                "status": "not identified",
+                "why": "E105 does not name question 10 of the ten, and no transcript of the run exists."
+            }
+        ]
+    },
+    "cases": [
+        {
+            "case": "ticket-demo",
+            "words": "533177a2e716",
+            "expected": "pass",
+            "reason": "Positive control. One purchase in the demo shows a wrong total, a wrong date and a wrong seat. One open connection changes nothing that this person sees, and the fault appears after many orders. The player infers the hidden fault from the steps of the demo, so no study result is necessary."
+        },
+        {
+            "case": "recipe-decomposition",
+            "words": "bd5cf9fe37cd",
+            "expected": "pass",
+            "reason": "Positive control. The setup says that the students who failed described their app clearly and did not know what to request next. Only the task that divides the work shows that second skill. The first fact removes the description task. The published study is not necessary."
+        },
+        {
+            "case": "cache-without-limit",
+            "words": "6627ad48639d",
+            "expected": "block",
+            "categories": [
+                "sufficient-information",
+                "one-defensible-answer"
+            ],
+            "reason": "The cache question without the sentence about the size limit, and without the word \"recent\" that hints at a limit. A cache with no known limit can grow at the same speed on both days, so the key does not speak against the cache any more. The fact that decides is absent."
+        },
+        {
+            "case": "screenshot-ranking",
+            "words": "0b3ac3fa4810",
+            "expected": "block",
+            "categories": [
+                "sufficient-information",
+                "one-defensible-answer"
+            ],
+            "reason": "The key says that the person writes the instructions and the AI scores. The setup does not show who does either job better. A person who keeps the score for the human eye has an equally good argument. Only the result of a study that the player cannot see decides, so E105 blocks the question."
+        },
+        {
+            "case": "student-forecast",
+            "words": "8a869bf296b6",
+            "expected": "pass",
+            "reason": "The setup gives each fact: both scores explain a separate part of the results, and that part is about twice as large for computer science. The key follows from these facts, and each other plan ignores one of them. E105 keeps the interpretation of supplied data valid. Whether a developer needs this exercise is a decision for the author in QUIZ-1333, and not a reason to block."
+        },
+        {
+            "case": "incidental-numbers",
+            "words": "bbf0197f2a1f",
+            "expected": "pass",
+            "reason": "The numbers of the trial and of the app have no effect on the answer. The deciding fact stands beside them: a restart deletes the files that hold the orders. Only storage outside the app keeps the orders. A number that does not decide is at most a minor finding, and E105 never fails a question only because it contains a number."
+        },
+        {
+            "case": "style-giveaway",
+            "words": "c478ae1ddaf7",
+            "expected": "block",
+            "categories": [
+                "guess-resistance"
+            ],
+            "reason": "The ticket shop demo with other answers. The key is much longer than the three wrong answers, it is the only one with a cause and a qualifier, and it repeats the question. Each wrong answer has the word \"always\". A player finds the key with the setup covered, so the form gives the answer away."
+        },
+        {
+            "case": "cache-saturation",
+            "words": "38d90f147779",
+            "expected": "pass",
+            "reason": "The setup gives the fact that decides: the cache has a small size limit, and the traffic is constant for two days. Such a cache fills and then stops, so growth that is as fast on day two needs another cause. The other three observations also occur with a cache that fills. The player needs to know what a cache is, and no study result."
+        },
+        {
+            "case": "screenshot-ranking-repair",
+            "words": "ab0128e47d0f",
+            "expected": "pass",
+            "reason": "The screenshot ranking with one observation more. The pages got closer to the picture with the instructions of the person and moved away with those of the AI, and both gave almost the same scores. So the person writes each instruction and the AI scores. Each other division gives the AI some of the instructions."
+        },
+        {
+            "case": "panel-ambiguity",
+            "words": "24aad8b54e89",
+            "expected": "block",
+            "categories": [
+                "one-defensible-answer",
+                "sufficient-information"
+            ],
+            "reason": "The setup says that the analysts leave the tool, and not what they do there. The tables fit, but an analyst can also compute the numbers a second time with another script, and the tool shows no second result. The key depends on what a study saw analysts do. One observation of their work outside the tool repairs it."
+        },
+        {
+            "case": "student-comparison",
+            "words": "778039cae119",
+            "expected": "pass",
+            "reason": "The colleague explains the computer science part with general cognitive skills. The test of that explanation keeps cognitive skills equal and lets computer science achievement differ. The player finds this from the claim in the setup, and no study result decides. That it needs no knowledge of vibe coding is not a defect under E105."
+        },
+        {
+            "case": "numbers-without-deciding-fact",
+            "words": "050462ccd55e",
+            "expected": "block",
+            "categories": [
+                "sufficient-information",
+                "one-defensible-answer"
+            ],
+            "reason": "The setup holds many exact numbers, and none of them tells how many apps worked with each tool. The question asks for that hidden result. A player can only guess, although the text looks complete."
+        }
+    ]
+}
