@@ -102,6 +102,32 @@ points of the evidence away until that review runs.
 `questions:check -- --changed` fails on each changed question that is not `approved` by the present brief and
 rubric. With no `--changed`, the command only lists the new and changed questions that are pending.
 
+## The guesses
+
+`questions:guessability` plays fifteen strategies on the answers alone. A script decides fourteen of them. The column
+`decided by` names which kind each one is.
+
+| Strategy | Decided by | Chooses |
+|---|---|---|
+| `generic advice` | A script | An answer that advises a test, a check, a review or an expert. `strategies.json` holds the words |
+| `most careful` | A fresh agent | The most careful or complete answer. No word list can decide it, because care is in the meaning |
+
+The report gives one table with each bank for these two strategies. With one bank as the target, it names the questions behind a
+result that is better than chance. "Not measured" means that no agent read a question of the bank. A bank with a sample shows the
+number of questions that an agent read.
+
+To measure `most careful` on a bank:
+
+1. Write the prompts to a new folder:
+   `node domain/scripts/guessing/careful-answers.mjs prepare domain/src/<area>-questions --sample 100 --seed careful-1 --out <folder>`
+2. Start one fresh `question-reviewer` agent for each `prompt-<n>.md`. Say only: "Read `<prompt file>` and do exactly what it says."
+3. Store the choices: `node domain/scripts/guessing/careful-answers.mjs collect <folder>`
+
+The same seed takes the same questions, in the order of a hash of the seed and the words. An item holds the four answers in a
+shuffled order with the labels A to D. No file of the folder holds the setup, the question, the key or a slot. `collect` checks each
+reply, and it stores nothing when one is missing or wrong. The choices are in `domain/scripts/guessing/careful-choices.json`.
+Commit that file, so that the report gives the same result again. After an edit of an answer, the question is not measured.
+
 ## The report and the baseline
 
 `questions:report` joins the results of the rules, the guesses and the reviews to one page for all banks.
