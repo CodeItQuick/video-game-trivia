@@ -4397,9 +4397,13 @@ each screen that shows a question. The build fails on a block that it cannot rea
 - The `interface-review` skill ran on the change
 
 ### QUIZ-1345 · Show a table or an ordered list in a question
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-1344
 **Covers:** 7.7, 7.8, 7.12
+**Shipped:** 2026-12-25. A setup can hold a table (`| a | b |`) and an ordered list (`1. x`). `domain/src/setup-parts.ts` reads them, and the build fails on
+a malformed one. `QuestionSetup.vue` shows them on each screen that shows a question. A table that is too wide scrolls inside its own region, and
+each header has a scope. The cells have their own word count, and the steps count as prose. `penetration-tester.ts#87` uses a table,
+`api-developer.ts#10` uses a list, and both verdicts are `keep`. Rule 9 of `structure-rules.md` says when to use each one.
 **Discovered by:** the user on 2026-12-25. Some setups compare several values, or give the steps of an outage, in one paragraph.
 
 **Value alone:** a player compares values in a table and does not keep them in memory.
@@ -4681,7 +4685,7 @@ to correct.
 | QUIZ-1342 | Review the reading effort and the technical depth apart | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
 | QUIZ-1343 | Find a key that is only the careful or the generic advice | E106 Reduce Reading Effort and Increase Technical Depth | P2 | Yes |
 | QUIZ-1344 | Show code and logs in a question | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
-| QUIZ-1345 | Show a table or an ordered list in a question | E106 Reduce Reading Effort and Increase Technical Depth | P2 | No |
+| QUIZ-1345 | Show a table or an ordered list in a question | E106 Reduce Reading Effort and Increase Technical Depth | P2 | Yes |
 | QUIZ-1346 | Rank and gate questions by reading effort and technical depth | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
 | QUIZ-1347 | Rewrite one Vibe Coding file as the pilot | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
 | QUIZ-1348 | Let developers judge the rewritten questions | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |

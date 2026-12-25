@@ -1861,6 +1861,23 @@ one body in two places (`no-copied-helper`, two errors).
 
 ---
 
+### QUIZ-1360 · The mutation command of the domain fails its first test run
+**Type:** Bug | **Priority:** P3
+**Discovered by:** QUIZ-1345 on 2026-12-25.
+`npm run mutate -- src/setup-parts.ts` in `domain/` stops with
+`Something went wrong in the initial test run`. Stryker copies only `domain/` into
+`.stryker-tmp/`, and some tests import `../../.claude/skills/...`, which is not in
+the copy. The run then gives no score, and it leaves `.stryker-tmp/` behind.
+`npx stryker run --buildCommand "" --mutate <file> --testFiles <tests>` works.
+
+The cost: `verifying-tests` tells an agent to use this command, and the command fails for each file.
+
+**Value alone:** `npm run mutate -- <file>` gives a score for any file in `domain/src/`.
+
+**Acceptance Criteria:**
+- `npm run mutate -- src/setup-parts.ts` prints a score with no `--testFiles`
+- The tests that import a skill script still run in `npm test`
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                           | Priority | Complete? |
@@ -1935,3 +1952,4 @@ one body in two places (`no-copied-helper`, two errors).
 | QUIZ-949 | No test types an empty line into the console prompts | E67 Machine Checks for Agent Code              | P4 | No |
 | QUIZ-950 | Decide the one vue/no-v-html report in FlowGraphic | E67 Machine Checks for Agent Code              | P4 | No |
 | QUIZ-1271 | The server lint reports three errors in its test files | E67 Machine Checks for Agent Code | P3 | No |
+| QUIZ-1360 | The mutation command of the domain fails its first test run | E67 Machine Checks for Agent Code | P3 | No |
