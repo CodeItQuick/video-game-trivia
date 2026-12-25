@@ -1,0 +1,7 @@
+{
+  "questionKey": "+3+Kw0a9WaNj",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to separate what survives in the repository from what exists only on the platform. The written one looks at what remains after the account closes, and the blind one names the same split as committed files against database rows. The text tests it with \"What can you not restore from your clone?\". Prediction fits, because the player works out the result of a closed account from the stated start state.",
+  "flags": []
+}

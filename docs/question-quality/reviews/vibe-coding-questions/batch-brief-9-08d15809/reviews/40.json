@@ -1,0 +1,49 @@
+{
+  "questionKey": "JFCL7R3vX0cs",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Each fix of the menu breaks the search and the reverse, and each fix edits the same single file. What is the root cause?",
+  "inferredObjective": "The player can recognize shared code with conflicting requirements from fixes that alternate in one file.",
+  "inferredConcept": "Coupling: two features depend on shared code with conflicting requirements",
+  "givenInformation": [
+    "At first the menu fails and the search works",
+    "A repair of one part stops the other part at once",
+    "The pattern occurs three times",
+    "Each repair changed only keys.js"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A change in one file repairs one part and breaks the other each time. This fits shared code that each repair adapts to one of two conflicting needs.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "It repairs the search, and the menu stops at once",
+    "each repair changed only one file, and it was always keys.js"
+  ],
+  "assumedKnowledge": [
+    "Two features can depend on the same code, so a change for one affects the other"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The menu and the search both use the code in keys.js", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The repair is the only change between two versions", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The AI writes the file again from an old version, so each repair removes the one before it", "answer": "A", "removedByText": true, "resolvedBy": "\"The menu of your site does not open, and the search works\": the first repair broke a search that no earlier repair had touched" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "In a long chat, an AI tool loses earlier decisions and can undo its own repair.", "assumptions": ["Each break removes an earlier repair"], "contradictsScenario": true, "standing": "wrong", "reason": "The search worked before the first repair and broke with it, when there was no earlier repair to forget.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A cached script often makes a repair look as if it had no effect.", "assumptions": ["The browser loads old files"], "contradictsScenario": true, "standing": "wrong", "reason": "Each repair has a visible effect at once, so the browser does load the new version.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Two independent faults can exist at the same time in one site.", "assumptions": ["A repair in one place does not affect the other"], "contradictsScenario": true, "standing": "wrong", "reason": "With separate code, a repair of the menu leaves the search as it was.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The file serves both parts, and each repair fits it to one of them only.", "assumptions": ["keys.js serves both parts"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the alternation, the immediate effect and the single changed file.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

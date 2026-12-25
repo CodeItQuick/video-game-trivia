@@ -1,0 +1,86 @@
+{
+  "questionKey": "7onX4nFo0I3i",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A farmer who cannot read code wants to know if a feed calculator is right. Which of four checks gives the strongest evidence?",
+  "inferredObjective": "The player can choose a check that compares output with known correct results from an independent source.",
+  "inferredConcept": "A test needs an independent source of expected results (a test oracle)",
+  "givenInformation": [
+    "The page turns a goat's weight into a daily feed amount",
+    "The farmer cannot read code",
+    "Ten new goats have no reference amounts",
+    "The vet calculated last month's amounts by hand with the same rule"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The table holds amounts that a person calculated with the same rule, without the page. A difference between page and table shows an error in the exact amount.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "which the vet worked out by hand with the same feeding rule"
+  ],
+  "assumedKnowledge": [
+    "Agreement with an independent result is stronger evidence than repeatability or a plausible trend"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The table uses the same feeding rule as the page", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The table also holds the weights of last month's goats, so the farmer can enter them", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It tests real inputs against amounts that a competent person produced separately, and it needs no code.",
+      "assumptions": ["The vet's amounts are correct"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only check that compares each amount with a value known to be right from outside the tool.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The new goats are the ones that need feed today, and the tool can recalculate each amount and spot a slip.",
+      "assumptions": ["The tool can judge its own page reliably"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The tool that wrote the page can repeat its own misunderstanding of the rule, so the confirmation is not independent.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A wrong formula often breaks the trend, and this sanity check is fast.",
+      "assumptions": ["A wrong page breaks the order of the amounts"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A page that gives double the feed to every goat still passes. The exact amounts are available in the table, and this check does not use them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "If the two runs differ, the page is certainly unreliable.",
+      "assumptions": ["Errors of the page are random"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A wrong formula gives the same wrong amount two times, so equal sets say nothing about correctness.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "the most",
+      "decidedBy": "How well the check shows that the feed is calculated correctly",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

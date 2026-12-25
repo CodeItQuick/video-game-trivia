@@ -1,0 +1,72 @@
+{
+  "questionKey": "D1q9zgevodO6",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "In a study, 61 percent of prompts were debugging requests. What is 61 percent of 20 prompts?",
+  "inferredObjective": "The player calculates a percentage of a small number. The intended lesson is probably that a handover note must list open faults, but the answer does not need it.",
+  "inferredConcept": "Percentage of a total",
+  "givenInformation": [
+    "The note for Monday holds a rounding rule and lists no open faults",
+    "In a study, 61 percent of the prompts were debugging requests",
+    "Monday has 20 prompts and follows that share"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "61 percent of 20 is 12.2, so about 12 prompts.",
+  "confidence": 0.98,
+  "decisiveClues": ["61 percent of their prompts were debugging requests", "If Monday follows that share, how many of your 20 prompts"],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Beginner",
+  "assumptions": [
+    { "text": "Prompts about faults are the same as debugging requests", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Monday has the same share as the study", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "How many prompts are about other work than faults", "answer": "D", "removedByText": true, "resolvedBy": "The words \"are about faults\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "With a good note, only a few prompts go to faults.", "assumptions": ["The share is near 20 percent"], "contradictsScenario": true, "standing": "wrong", "reason": "The question fixes the share at 61 percent.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The note omits the faults, so more prompts than usual go to them.", "assumptions": ["The share rises above that of the study"], "contradictsScenario": true, "standing": "wrong", "reason": "Monday follows the share of the study, and 16 of 20 is 80 percent.", "resolvedBy": "" },
+    { "answer": "C", "argument": "0.61 times 20 is about 12.", "assumptions": ["Debugging requests are prompts about faults"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the result of the stated share and the stated total.", "resolvedBy": "" },
+    { "answer": "D", "argument": "39 percent of 20 is about 8.", "assumptions": ["The question asks for the other prompts"], "contradictsScenario": true, "standing": "wrong", "reason": "It is the number of prompts that are not about faults.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "You study programming and build an app on Replit, an AI app builder.", "reason": "The calculation does not use it." },
+    { "quote": "A new chat once rounded your prices in another way, so your note for Monday holds the rounding rule.", "reason": "The rounding rule has no role in the answer." },
+    { "quote": "It lists no open faults.", "reason": "The number of prompts stays the same with or without this fact." },
+    { "quote": "19 students built apps on Replit", "reason": "The share is enough." }
+  ],
+  "unclearPhrases": [
+    { "quote": "about faults, the part that your note omits", "developerSays": "for debugging" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"If Monday follows that share, how many of your 20 prompts\" asks only for 61 percent of 20. No knowledge of software work is needed, and no decision depends on the number 12. The useful point, what a note for a new chat must hold, is not asked.",
+      "recommendation": "Ask for the decision in place of the number: what to add to the note for Monday, when most prompts are debugging requests."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "major",
+      "explanation": "The rounding of the prices, the note and its missing faults look like the subject of a decision. The player weighs them and then finds that the calculation uses none of them.",
+      "recommendation": "Remove the sentences about the rounding and the note, or ask a question that uses them."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The setup says \"debugging requests\" and the question says \"about faults, the part that your note omits\". The added clause makes the player read the sentence twice to connect the two.",
+      "recommendation": "Use \"debugging requests\" in both places and remove the clause about the note."
+    }
+  ],
+  "verdict": "replace"
+}

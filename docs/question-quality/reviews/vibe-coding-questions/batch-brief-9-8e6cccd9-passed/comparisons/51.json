@@ -1,0 +1,7 @@
+{
+  "questionKey": "B7RG0470m9ue",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask how the person who runs the app supplies a setting that the code reads from the environment. The reviewer names os.environ and the Linux shell, which are this case of the wider written objective. The answers are instructions to the client, so practical-application fits. The player connects the failed line and the KeyError to a missing variable and then to export, and the author lists that knowledge.",
+  "flags": []
+}

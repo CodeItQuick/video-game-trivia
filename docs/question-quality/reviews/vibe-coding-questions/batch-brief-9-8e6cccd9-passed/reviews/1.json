@@ -1,0 +1,37 @@
+{
+  "questionKey": "dGC12JoXxMcm",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "One version stamps an order with the UTC date and the other with the local date in New York. At which local time do the two dates differ?",
+  "inferredObjective": "The player can find the local times at which a UTC date and a local date disagree.",
+  "inferredConcept": "A calendar date depends on the time zone in which an instant is read.",
+  "givenInformation": ["The server clock runs in UTC", "The other version reads the date in the customer's browser", "The customer is in New York", "The prompt does not name a time zone"],
+  "selectedAnswer": "A",
+  "selectedReason": "New York is four or five hours behind UTC, so 10 pm there is 2 or 3 am on the next day in UTC. The other three times fall on the same day in both zones.",
+  "confidence": 0.98,
+  "decisiveClues": ["which runs in UTC", "from the customer's browser", "for a customer in New York"],
+  "assumedKnowledge": ["New York is four or five hours behind UTC"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "New York is behind UTC by four or five hours", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The browser of the customer is set to New York time", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Late evening in New York is already past midnight in UTC, so the server writes the next date.", "assumptions": ["New York is behind UTC"], "contradictsScenario": false, "standing": "defensible", "reason": "10 pm plus four or five hours crosses midnight.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An afternoon order is several hours later in UTC, so it can seem close to the next day.", "assumptions": ["The offset is at least nine hours"], "contradictsScenario": true, "standing": "wrong", "reason": "3 pm in New York is 7 or 8 pm in UTC on the same date.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The clocks show different hours in the morning too.", "assumptions": ["A different hour means a different date"], "contradictsScenario": true, "standing": "wrong", "reason": "10 am in New York is 2 or 3 pm in UTC on the same date.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The order is close to midnight, where dates change, so the other zone can still be on the previous day.", "assumptions": ["UTC is behind New York"], "contradictsScenario": true, "standing": "wrong", "reason": "UTC is ahead, so 1 am in New York is 5 or 6 am in UTC on the same date.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

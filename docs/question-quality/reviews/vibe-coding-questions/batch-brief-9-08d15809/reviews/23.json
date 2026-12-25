@@ -1,0 +1,54 @@
+{
+  "questionKey": "PvOJrczbNBjV",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The AI has the code, the wrong total and the expected total. What else does it need to trace the calculation that gave 90?",
+  "inferredObjective": "The player knows that a bug report for a wrong calculation needs the input values.",
+  "inferredConcept": "A reproducible bug report holds the inputs together with the actual and the expected output",
+  "givenInformation": [
+    "The invoice shows 90 euros after you fill in a form",
+    "Your own calculation gives 100 euros",
+    "The AI has a picture of the total only, and the expected value",
+    "The AI can read the code"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The AI has the logic and the output. The form values are the missing input, and with them it can run the calculation step by step.",
+  "confidence": 0.97,
+  "decisiveClues": ["The picture shows no other part of the invoice.", "The AI can read the code.", "follow how the code reached 90 euros"],
+  "assumedKnowledge": ["You need the input values to trace a calculation through code"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The invoice total is calculated from the values in the form", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The AI does not have the form values yet", "kind": "stated", "changesAnswer": true, "resolvedBy": "The picture shows no other part of the invoice." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "With price, days and discount, the AI can put real values into the code and see which step gives 90.", "assumptions": ["These fields feed the total"], "contradictsScenario": false, "standing": "defensible", "reason": "Input is the one part of the trace that the AI lacks.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A pointer to the suspect function narrows the search.", "assumptions": ["Your suspicion is correct"], "contradictsScenario": false, "standing": "wrong", "reason": "The AI can already read that code. Without values it still cannot reproduce 90, and a wrong suspicion misleads it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Environment details are a standard part of a bug report.", "assumptions": ["The fault depends on the browser or the display"], "contradictsScenario": false, "standing": "wrong", "reason": "The fault is a wrong amount, and the browser and screen do not show how the code calculated it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "More failing cases can show a pattern, such as a constant ten percent.", "assumptions": ["The extra images also show their inputs"], "contradictsScenario": false, "standing": "wrong", "reason": "They are about other invoices and add more outputs, so the route to this 90 stays unknown.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "a picture of the 90 euros", "developerSays": "a screenshot of the 90 euro total" },
+    { "quote": "the time of the picture", "developerSays": "the time of the screenshot" },
+    { "quote": "The pictures of two more invoices with a wrong total", "developerSays": "Screenshots of two more invoices with a wrong total" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"A picture of the 90 euros\" reads first as a photo of money. The usual term is \"screenshot\", which the text never gives, and \"picture\" returns in the setup and in answers C and D, so the player translates it each time.",
+      "recommendation": "Write \"a screenshot of the 90 euro total\", and use \"screenshot\" in the rest of the setup and in answers C and D."
+    }
+  ],
+  "verdict": "reword"
+}

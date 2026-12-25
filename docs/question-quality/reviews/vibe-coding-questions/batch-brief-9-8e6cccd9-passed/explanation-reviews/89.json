@@ -1,0 +1,26 @@
+{
+  "explanationKey": "F/CpYO1X5572",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A match by position is correct only while both sides keep the same order, and a correct summary does not reveal a mismatch. Match by a name and look at single rows.",
+    "situation": "An import job reads a supplier's CSV file and writes column 2 to \"city\" and column 3 to \"country\". The supplier now sends these two columns in the opposite order. The job reports the expected number of imported rows.",
+    "action": "Read each column by its header name, and look at a few imported rows instead of the row count.",
+    "difference": "The task is to keep an import correct when an outside file changes, not to read the output of zip. The deciding fact is a changed column order in one file, and no two lists or average exist.",
+    "stopsWhere": "Data with no name or id, such as raw sensor samples from two channels. Position or time is then the only link, so the advice to join by a name cannot be followed.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"auth gets 90 ms and cart gets 10 ms\" is the exchange of timings that the marked answer describes, and the code gives this result.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The two services, the timings 90 and 10, and the average of 50 ms are the displayed values. The remark that no study is behind it treats nothing unseen as a part of the question.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains that zip \"pairs items by their position and does not compare names\" while the lists have a different order.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The correct average leads a player to believe that each service has its own timing. The text says that the average stays 50 ms \"because it uses the same two numbers\", so it proves no match.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It says openly that the result \"follows from the code, and no study is behind it\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, so nothing must be limited.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "Two usable steps close the text: \"print a few joined rows, and join by a name or an id\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The order of both lists and the correct average are visible in the setup. Only the behavior of zip is added.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The unchanged average is explained by arithmetic on the shown numbers, not by a story about a finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one states that a correct average can hide a wrong join. Sentence two gives the different order of the lists and the pairing by position.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The warning about position and the advice to use a name also decide how to import a file whose columns changed order.", "suggestedFix": "" }
+  ]
+}

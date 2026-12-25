@@ -1,0 +1,64 @@
+{
+  "questionKey": "ScwqhrNOV1x9",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A cafe owner who cannot program wants a first AI-built page this month. Which project, with which way to check it, is safe for her?",
+  "inferredObjective": "The player picks a first AI project whose output the user can verify with her own knowledge, and rejects a check that does not cover the risk.",
+  "inferredConcept": "Delegate to AI only the work whose result you can verify independently",
+  "givenInformation": [
+    "Rosa cannot program.",
+    "She wants to use the page this month.",
+    "She sets the opening hours herself.",
+    "The accountant, who works out the wages, is away all month.",
+    "New overtime rules start this month."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "She is the source of the opening hours, so she can see each error herself. Nobody available can verify the wages under the new rules, and an approval by the AI tool is not an independent check.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "She sets the opening hours herself.",
+    "is away all month",
+    "New rules for overtime pay start this month."
+  ],
+  "assumedKnowledge": [
+    "An AI tool that approves or explains its own output is not an independent check.",
+    "A test with old data does not cover a rule that is new."
+  ],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "Rosa cannot verify wages under the new overtime rules herself.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that the accountant works out the wages." },
+    { "text": "The AI tool can approve a page that has wrong hours.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The first project must have the largest value for the cafe, so wages come first.", "answer": "D", "removedByText": true, "resolvedBy": "\"use it this month\", the absent accountant and the new overtime rules make the wage page impossible to verify in time." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The project is small, and the person who knows the right hours checks them.", "assumptions": ["Her plan is correct"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only pair of project and check in which a person who knows the truth does the check.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An explanation of each line helps a person who cannot program to follow the calculation.", "assumptions": ["Rosa can find a wrong wage rule in an explanation"], "contradictsScenario": true, "standing": "wrong", "reason": "The explanation comes from the tool that wrote the code, and she does not know the wage rules.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The topic is harmless, and the approval saves her time.", "assumptions": ["The tool knows her real hours"], "contradictsScenario": false, "standing": "wrong", "reason": "The tool judges its own work, while Rosa can do a better check in a minute.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Last month has known correct wages, so a comparison is a real test.", "assumptions": ["The rules of last month still apply"], "contradictsScenario": true, "standing": "wrong", "reason": "The overtime rules change this month, so the old wages do not test them.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "first", "decidedBy": "The order of projects: the one that she can build, check and use this month", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "which she reads against her own plan", "developerSays": "which she compares with her own schedule" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"which she reads against her own plan\" is stiff. The usual verb for this check is \"compares\".",
+      "recommendation": "Write \"which she compares with her own schedule\"."
+    }
+  ],
+  "verdict": "keep"
+}

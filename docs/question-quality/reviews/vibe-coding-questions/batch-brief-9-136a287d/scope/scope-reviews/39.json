@@ -1,0 +1,97 @@
+{
+  "questionKey": "BNvFie7gcuDb",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A beginner with a code model from 2023.",
+      "inEvidence": "120 beginning coders with a code model of 2023, and CS1 students with GPT-4o mini.",
+      "standing": "match",
+      "explanation": "Both the person and the model year are the ones of the first study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The code is wrong, and each new prompt is the old prompt plus one more sentence.",
+      "inEvidence": "A generated program is wrong, and beginners 'kept extending a failing prompt'.",
+      "standing": "match",
+      "explanation": "The log ('Prompt 1 +', 'Prompt 2 +', 'Prompt 3 +') shows exactly the extension of a failing prompt. The signup endpoint is only an example.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The skipped step is a fresh start.",
+      "inEvidence": "Novices add detail 'instead of starting over or reading the code'.",
+      "standing": "match",
+      "explanation": "Starting over is one of the two skipped steps in the claim. The other one, to read the code, is not an option, so the answer stays unique.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A fresh prompt is the overlooked alternative to more detail.",
+      "inEvidence": "Extension continued 'even when a fresh one would have worked better'.",
+      "standing": "match",
+      "explanation": "The question and the claim both put the fresh prompt on the better side.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Names the 2023 model and a beginner.",
+      "inEvidence": "The fresh-prompt result comes from the 2023 code model. The choice by bug source is held in another claim.",
+      "standing": "match",
+      "explanation": "The setup keeps the model year, so the player does not learn a rule for every later model.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks what was overlooked, and does not promise that a fresh prompt repairs the endpoint.",
+      "inEvidence": "Moderate grade. A fresh prompt would have worked better in some cases.",
+      "standing": "match",
+      "explanation": "'Overlook' says that the step was available and not tried, which the log shows.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'120 beginning coders with a code model of 2023, whose prompting did not improve during the study', and what 'more than 900 CS1 students' did when prompts failed. No assigned conditions are named" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Does not say that the extension causes the wrong status.",
+      "inEvidence": "Observed behavior of novices.",
+      "severity": "none",
+      "explanation": "The question names a missing step and no effect of it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One beginner overlooked one step.",
+      "inEvidence": "A pattern across many novices.",
+      "severity": "none",
+      "explanation": "The log itself shows what this beginner did, so the group result is not projected onto the person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No statement that a restart always works.",
+      "inEvidence": "A fresh prompt would have worked better in cases that were seen.",
+      "severity": "none",
+      "explanation": "The correct answer names a step to try, not a guaranteed repair.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Asks about the behavior of the beginner, not why the model failed.",
+      "inEvidence": "No benchmark difference.",
+      "severity": "none",
+      "explanation": "The cause of the 200 response is left open.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'A beginner' and 'a code model from 2023'.",
+      "inEvidence": "Beginning coders and a code model of 2023.",
+      "severity": "none",
+      "explanation": "Neither professionals nor newer agents are brought in.",
+      "suggestedFix": ""
+    }
+  ]
+}

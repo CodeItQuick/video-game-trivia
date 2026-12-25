@@ -1,0 +1,48 @@
+{
+  "questionKey": "sz3H9A6LBTfo",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "To repeat a model trial with another model, which files are the fixed inputs, and which are outputs of the first run?",
+  "inferredObjective": "The player keeps the task and the tests constant and lets the new model produce its own code and results.",
+  "inferredConcept": "A fair comparison holds the task and the measure constant",
+  "givenInformation": [
+    "The paid model built an order API and scored 10 out of 10.",
+    "The folder holds prompt.md, orders.js, orders.spec.js and junit.xml.",
+    "The same trial must run with the free model."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The prompt gives the same task, and the spec file scores the new code in the same way. The other two files are the output and the result of the paid model.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "run the same trial with the free model",
+    "prompt.md, orders.js, orders.spec.js and junit.xml"
+  ],
+  "assumedKnowledge": [
+    "A .spec.js file holds tests.",
+    "junit.xml is a report of a past test run.",
+    "orders.js is the implementation that the model wrote."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "orders.js is the code that the paid model wrote.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The score came from the tests in orders.spec.js.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The prompt repeats the task, and the first solution serves as a reference for the new code.", "assumptions": ["You judge by a comparison of the two sources."], "contradictsScenario": true, "standing": "wrong", "reason": "The first trial gave a score, and the same trial needs the tests and not the code of the other model.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The prompt repeats the task, and the report holds the score to compare with.", "assumptions": ["A report can score new code."], "contradictsScenario": true, "standing": "wrong", "reason": "junit.xml records the run of the paid model and cannot test the code of the free model.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The same task and the same tests make the two scores comparable.", "assumptions": ["The spec file is the scorer."], "contradictsScenario": false, "standing": "defensible", "reason": "These are the only two inputs of the trial. The free model and the test runner produce the rest again.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The code and its tests are a working pair that you can run at once.", "assumptions": ["The existing code is the subject of the new trial."], "contradictsScenario": true, "standing": "wrong", "reason": "That run scores the paid model again, and the free model gets no task.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

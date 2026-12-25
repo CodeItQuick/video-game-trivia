@@ -1,0 +1,26 @@
+{
+  "explanationKey": "8+komthv9i3g",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "An aid that lets people see and correct the work of an AI removes some errors and not all, so expect a remainder and give the most important items a second check.",
+    "situation": "An AI reads end dates from supplier contracts and highlights the sentence that it used. A clerk corrects wrong dates. A few contracts renew for five years if the company misses the date, and the others renew for one month.",
+    "action": "Keep the highlights, and have a second person read the dates of the five-year contracts, because some wrong dates will pass the clerk.",
+    "difference": "The task is to place a second check, not to calculate a number of failures. The deciding fact is the unequal cost of a missed date, and no success rate is given.",
+    "stopsWhere": "It gives too little advice when each error is very expensive, such as a dose of medicine. A second check for only some items is not enough there.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"15 percent are wrong, and that is 30 of 200\" gives the marked number.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the explained steps, the 85 percent and the displayed values 2, 15 and 170. The rise from 48 percent is presented as a result of the study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the calculation from the share of right queries to the share of wrong ones and then to 200 queries.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who stopped at the 15 percent reads \"The 15 is a percentage\", next to the step that turns it into 30 of 200.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study gets only the measured rise \"from 48 to 85 percent\", which the claim holds. The estimate for the team and the second check are stated apart as advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names a 2024 user study and a research prototype, and it says \"Your team can differ, so 30 is a first estimate\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"show the steps, and keep a second check for the queries that matter most\" tells a team what to do.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The rate, the 200 queries and the assumption of the same rate are in the setup and the question. The name SQLucid and the 48 percent are research facts.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It links the rise to the \"interactive explanations of each step\", and the claim states the same link. It adds no other cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that visible steps help but \"some errors still remain\". The second applies the deciding 85 percent of the setup.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a remainder after human correction, with a second check where it matters most, decides which contract dates get another reader.", "suggestedFix": "" }
+  ]
+}

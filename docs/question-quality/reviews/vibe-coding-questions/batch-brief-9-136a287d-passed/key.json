@@ -1,0 +1,635 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "136a287d",
+  "questions": [
+    {
+      "position": 10,
+      "questionKey": "vVK+CvRSBuFO",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "Search Rules"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose two different results of one prompt as a choice that the prompt left open.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a junior developer",
+        "needsSoftwareKnowledge": true,
+        "reasoning": "apply",
+        "requiredKnowledge": [
+          "in SQL, = compares the whole value, and % in LIKE stands for any characters",
+          "DISTINCT removes duplicate rows, and LIMIT cuts the number of rows"
+        ],
+        "essentialContext": [
+          "Decisive clue: version A uses = and version B uses LIKE with % on both sides",
+          "both versions come from the same prompt",
+          "version B finds more customers for the same search"
+        ],
+        "misconceptionTested": "if two results of one request differ, one of the two versions has a bug",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A smaller result means that a query removed duplicates.",
+            "whyPlausible": "Several customers can be called Ann, and duplicates do inflate a result.",
+            "whyIncorrect": "Neither query has DISTINCT, so both keep every matching row.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "An unexpected extra row is a deleted customer that the query kept.",
+            "whyPlausible": "Many apps mark a customer as deleted and keep the row, and prompts often forget these rows.",
+            "whyIncorrect": "Neither query filters on a deleted mark, so both treat these customers in the same way.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A search that returns few rows shows only its first page.",
+            "whyPlausible": "Generated lists often do have pages.",
+            "whyIncorrect": "Neither query has a LIMIT, so both return every match.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 14,
+      "questionKey": "N7h3UJyR7qFY",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "First Part"
+      ],
+      "intent": {
+        "learningObjective": "Choose the request that breaks an app idea into a part that the AI can act on and the builder can check.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a junior developer",
+        "needsSoftwareKnowledge": true,
+        "reasoning": "apply",
+        "requiredKnowledge": [
+          "the parameters of a function show what it starts from, so a function that draws a chart from a raw file must also parse and sum",
+          "to parse CSV text means to turn it into data that the code can use"
+        ],
+        "essentialContext": [
+          "Decisive clue: the page must read a CSV file, sum the sales per month and draw a chart",
+          "the builder is new to programming and uses ChatGPT in 2023"
+        ],
+        "misconceptionTested": "a function with a short description is one part",
+        "evidenceClaimIds": [
+          "vibe_coding-68"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A function with one visible result does one step.",
+            "whyPlausible": "A chart is easy to look at, and its name suggests only the last step.",
+            "whyIncorrect": "It starts from the file, so it must also read the CSV and sum the sales.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "One function is one part, whatever it has to do.",
+            "whyPlausible": "The request names a single function, and many programs do have a main function.",
+            "whyIncorrect": "From the file to the finished page, it must read, sum and draw, which is the whole task.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A check of the whole report is a small part of it.",
+            "whyPlausible": "Some developers do write a test before the code.",
+            "whyIncorrect": "It judges the finished report, so it needs the result of all three steps.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 20,
+      "questionKey": "9Wueeg3QrGBI",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Checking Unread Code",
+        "Independent Source"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish the mistake in a shared prompt that two matching apps both repeat.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a junior developer",
+        "needsSoftwareKnowledge": true,
+        "reasoning": "recall",
+        "requiredKnowledge": [
+          "getMonth() counts the months from 0 in JavaScript"
+        ],
+        "essentialContext": [
+          "Decisive clue: the prompt takes the month number from getMonth()",
+          "both tools got the same prompt and followed each line"
+        ],
+        "misconceptionTested": "two apps that agree prove that the result is correct",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "getFullYear() does not return the calendar year.",
+            "whyPlausible": "The older method getYear() does return the year minus 1900.",
+            "whyIncorrect": "getFullYear() returns the year with all its digits.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "getDate() counts from 0 or returns the weekday.",
+            "whyPlausible": "getDay() has a similar name, and it does return the weekday from 0.",
+            "whyIncorrect": "getDate() returns the day of the month and starts at 1.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "getHours() returns the hour of a 12-hour clock.",
+            "whyPlausible": "Many pages do show the time with AM and PM.",
+            "whyIncorrect": "getHours() returns 0 to 23, as the prompt says.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 31,
+      "questionKey": "n/TnbeKgaWzW",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "When to Split"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish a change that needs a separate prompt and test from a change that one function and its tests can hold.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a junior developer",
+        "needsSoftwareKnowledge": true,
+        "reasoning": "apply",
+        "requiredKnowledge": [
+          "a function sees only its input, so a check for a unique value needs a lookup in the stored data"
+        ],
+        "essentialContext": [
+          "Decisive clue: the function makes the slug from the title alone",
+          "one prompt and one test file were enough for it"
+        ],
+        "misconceptionTested": "each new rule is a new part that needs its own request and check",
+        "evidenceClaimIds": [],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A limit on the length needs its own part.",
+            "whyPlausible": "A cut in the middle of a word does need some thought.",
+            "whyIncorrect": "The function can shorten the slug from the title alone, and one more test covers it.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A rule that covers many characters needs its own part.",
+            "whyPlausible": "Titles do contain accents, emoji and punctuation.",
+            "whyIncorrect": "The function can replace these characters without any other data.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Each edge case needs its own part.",
+            "whyPlausible": "A title that starts with a symbol is easy to forget.",
+            "whyIncorrect": "It is one more line in the same function, and one more test.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 39,
+      "questionKey": "BNvFie7gcuDb",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Iteration & Repair",
+        "Fresh Requests"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose which step is missing when a beginner only extends a failing prompt.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a junior developer who builds with an AI tool",
+        "needsSoftwareKnowledge": true,
+        "reasoning": "apply",
+        "requiredKnowledge": [
+          "a status from 400 to 499 is a client error, and a status from 200 to 299 means success"
+        ],
+        "essentialContext": [
+          "Decisive clue: prompts 2, 3 and 4 each contain the complete prompt before them",
+          "the prompts name the statuses 409 and 200 and the taken email",
+          "the user is a beginner with a code model from 2023"
+        ],
+        "misconceptionTested": "a failing prompt needs one more correction",
+        "evidenceClaimIds": [
+          "vibe_coding-88"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The prompts never ask for an error status of the correct kind.",
+            "whyPlausible": "The log does not contain the words \"client error\".",
+            "whyIncorrect": "Prompt 2 asks for 409, and each status from 400 to 499 is a client error.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The prompts give the wish and not the actual result.",
+            "whyPlausible": "Many bug reports do leave out the actual result.",
+            "whyIncorrect": "Prompt 3 reports the status 200, which means success.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A prompt that fails always lacks a detail about the failing case.",
+            "whyPlausible": "A missing input is a common gap in a request for help.",
+            "whyIncorrect": "Prompt 2 names the taken email, and the later prompts contain prompt 2.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 49,
+      "questionKey": "OWgj24tUV7y4",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "Steering by the Goal"
+      ],
+      "intent": {
+        "learningObjective": "Choose what the people of a team settle themselves before each one directs an agent.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a junior developer",
+        "needsSoftwareKnowledge": true,
+        "reasoning": "apply",
+        "requiredKnowledge": [
+          "an API contract is an agreement between the people who build the two sides of an API"
+        ],
+        "essentialContext": [
+          "Decisive clue: teamwork and communication counted more for the result than technical skill or access to AI",
+          "the team consists of students who build with generative AI at a hackathon",
+          "each member directs an agent"
+        ],
+        "misconceptionTested": "a stronger programmer, more AI or an agent that leads replaces an agreement between the people",
+        "evidenceClaimIds": [
+          "vibe_coding-94"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The skill of the best programmer decides the result of the team.",
+            "whyPlausible": "A strong programmer does finish a difficult feature sooner.",
+            "whyIncorrect": "This step relies on technical skill, which counted less than teamwork and communication.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "More use of the AI gives the team a better result.",
+            "whyPlausible": "An agent does stop when it reaches its token limit.",
+            "whyIncorrect": "A higher token limit is more access to AI, which counted less than teamwork.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "An agent can lead the work and give the instructions for the people.",
+            "whyPlausible": "One author for all prompts sounds consistent, and an agent writes them in seconds.",
+            "whyIncorrect": "The agent then replaces the talk between the members, and that communication counted most.",
+            "evidenceClaimId": "vibe_coding-29"
+          }
+        ]
+      }
+    },
+    {
+      "position": 57,
+      "questionKey": "2TTpdUXsS8SN",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Checking Unread Code",
+        "Export File"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish a message that leaves the check to the AI from one that shows you the code or the output.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a junior developer who builds with an AI tool",
+        "needsSoftwareKnowledge": true,
+        "reasoning": "apply",
+        "requiredKnowledge": [
+          "exit code 0 of a test command means that the tests passed",
+          "a git diff shows the changed code",
+          "the response body of an export endpoint holds the exported rows",
+          "npm ci installs packages and checks no feature"
+        ],
+        "essentialContext": [
+          "Decisive clue: the habit is to leave validation to the AI instead of checking code and output yourself",
+          "the agent just changed the CSV export"
+        ],
+        "misconceptionTested": "If the AI says that it tested the feature, a second look adds nothing.",
+        "evidenceClaimIds": [
+          "vibe_coding-46"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Each message to the agent leaves the check to the agent.",
+            "whyPlausible": "The agent does run the command and choose what it shows.",
+            "whyIncorrect": "The diff shows you the changed code, so you check the code yourself.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "An output that the agent fetches is a check by the agent.",
+            "whyPlausible": "The agent sends the request in your place.",
+            "whyIncorrect": "The response body holds the exported rows, and you read them yourself.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Any work that the agent does alone is validation.",
+            "whyPlausible": "You leave two steps to the agent and see no code and no output.",
+            "whyIncorrect": "An installation and a server start do not check the export, so no validation takes place.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 71,
+      "questionKey": "ZUBlnGhfCWO5",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Whole-App Generation",
+        "Benchmark Fit"
+      ],
+      "intent": {
+        "learningObjective": "Estimate the result for a whole app from a score on whole apps, and not from a score on single functions.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a junior developer who builds with an AI tool",
+        "needsSoftwareKnowledge": false,
+        "depthException": "The claim is about complete applications from one prompt, so the setup must name that kind of task and its upper limit. A careful reader can then match it to the booking system without the code.",
+        "reasoning": "apply",
+        "requiredKnowledge": [
+          "an assert on one call tests a single function, and not a complete application"
+        ],
+        "essentialContext": [
+          "Decisive clue: no model scored above 45% when the task was a complete application from one prompt",
+          "the test of the other benchmark calls one function",
+          "you want a complete booking system from one prompt"
+        ],
+        "misconceptionTested": "a tool with an almost perfect score on small functions builds an almost perfect app",
+        "evidenceClaimIds": [
+          "vibe_coding-43"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A score on small functions describes each kind of code.",
+            "whyPlausible": "A whole app does consist of many small functions.",
+            "whyIncorrect": "The 99% comes from tests that call one function, and a booking system is a complete application.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The average of two scores is the fairest estimate.",
+            "whyPlausible": "Both scores belong to the same model.",
+            "whyIncorrect": "Only the 45% comes from complete applications, so the 99% pulls the estimate too high.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A model that fails many app tests gets almost nothing right.",
+            "whyPlausible": "An app with many failed tests does feel completely broken.",
+            "whyIncorrect": "The question asks for the highest share, and the limit in the benchmark was 45%.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 85,
+      "questionKey": "OnaQ/MhYElFZ",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "Review Effort"
+      ],
+      "intent": {
+        "learningObjective": "Estimate how much close reading of expensive code a plan needs from the share of sessions with agent-written code.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a junior developer",
+        "needsSoftwareKnowledge": false,
+        "reasoning": "apply",
+        "depthException": "The claim measures only who wrote the committed code in a session. A software fact that decided the key would go past the ledger row, so the player applies the two measured shares to a review plan.",
+        "requiredKnowledge": [
+          "how to take a percentage of 100"
+        ],
+        "essentialContext": [
+          "Decisive clue: the rule covers each session where an agent wrote any of the code",
+          "a person wrote all committed code in 25% of the sessions",
+          "the agent wrote virtually all committed code in 41% of the sessions",
+          "the project expects the same shares"
+        ],
+        "misconceptionTested": "only a session where the agent wrote nearly everything contains agent-written code",
+        "evidenceClaimIds": [
+          "vibe_coding-40"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The share of the sessions by a person is the share that needs the second reader.",
+            "whyPlausible": "The number 25 stands directly beside the rule in the setup.",
+            "whyIncorrect": "In these sessions a person wrote all the code, so the rule does not include them.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Agent-written code exists only where the agent wrote nearly everything.",
+            "whyPlausible": "The 41% is the most visible number about code from an agent.",
+            "whyIncorrect": "The rule says \"any of it\", so it also includes the sessions where both wrote code.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The sessions outside the 41% are the ones that need a second reader.",
+            "whyPlausible": "The rest of 100% after 41% does give about 60.",
+            "whyIncorrect": "This count leaves out the sessions with the most agent-written code and includes those with none.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 90,
+      "questionKey": "il8O1USMrz5B",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Checking Unread Code",
+        "Steps in Sentences"
+      ],
+      "intent": {
+        "learningObjective": "Estimate how many wrong queries remain when people check explained steps.",
+        "assessmentType": "research-calibration",
+        "intendedAudience": "a junior developer who builds with an AI tool",
+        "needsSoftwareKnowledge": false,
+        "depthException": "The claim gives only the accuracy of people who saw explained steps. The objective is to turn that size into a plan, and a software fact would go past the claim.",
+        "reasoning": "apply",
+        "requiredKnowledge": [
+          "how to calculate a percentage of 200"
+        ],
+        "essentialContext": [
+          "Decisive clue: 85 percent of the final queries were right",
+          "the plan is for 200 queries"
+        ],
+        "misconceptionTested": "When a person can see each step, almost no error remains.",
+        "evidenceClaimIds": [
+          "vibe_coding-101"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Visible steps let a person find almost each error.",
+            "whyPlausible": "The team sees each step and can correct it.",
+            "whyIncorrect": "At 85 percent right, 15 percent of the queries are still wrong.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The percentage of wrong queries is also their number.",
+            "whyPlausible": "The share of wrong queries is 15 percent.",
+            "whyIncorrect": "The plan is for 200 queries and not for 100.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The 85 percent is the share of errors.",
+            "whyPlausible": "The number 170 is 85 percent of 200.",
+            "whyIncorrect": "The 85 percent counts the queries that were right.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 99,
+      "questionKey": "lWMUhx9fHSB2",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Prototype to Production",
+        "Color Contrast"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose the contrast problem of a generated screen from its styles.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a junior developer who builds apps with AI tools",
+        "needsSoftwareKnowledge": true,
+        "reasoning": "apply",
+        "requiredKnowledge": [
+          "in a hex color, 00 is the darkest value of a channel and ff is the lightest",
+          "pale text on a white background has low contrast",
+          "16px is a normal size for body text, and 48px is large enough for a touch target",
+          "a text color does not hide text from a screen reader"
+        ],
+        "essentialContext": [
+          "Decisive clue: the address has the color #cccccc on a card with the background #ffffff",
+          "the font size is 16px",
+          "the link is a block with a minimum height of 48px"
+        ],
+        "misconceptionTested": "a generated screen that looks finished is a screen that each user can read",
+        "evidenceClaimIds": [
+          "vibe_coding-77"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A font size of 16px is too small for body text.",
+            "whyPlausible": "Small text is a common reason why people cannot read a screen.",
+            "whyIncorrect": "The size of 16px is the usual browser default for body text.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A text link always has a small touch target.",
+            "whyPlausible": "AI design tools do produce targets that are too small, and an inline link is often one.",
+            "whyIncorrect": "This link is a block with a minimum height of 48px.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Text that is difficult to see is also missing for a screen reader.",
+            "whyPlausible": "Some styles, such as display: none, do hide text from a screen reader.",
+            "whyIncorrect": "A screen reader reads the text of the link, and its color changes nothing for it.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

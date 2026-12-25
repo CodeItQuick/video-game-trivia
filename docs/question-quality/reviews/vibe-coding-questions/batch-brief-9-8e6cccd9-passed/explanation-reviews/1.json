@@ -1,0 +1,26 @@
+{
+  "explanationKey": "8C+Ruc8Q8RLP",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When a request has a word with more than one correct reading, the tool can build any of them, so the writer must state the reading that is wanted.",
+    "situation": "You ask an agent to add a page that shows the number of active customers. Sales counts a customer with a paid contract as active. Support counts a customer who signed in during the last 30 days. The prompt says only \"active customers\".",
+    "action": "Write the wanted definition of \"active\" in the prompt before the agent builds the page, because both counts satisfy the present words.",
+    "difference": "The task is to define a business metric before the build, and the deciding fact is that two departments use one word differently. No clock, date or time zone is involved.",
+    "stopsWhere": "When both readings give the same result for every real case, the extra words change nothing. The principle also does not say which reading the business needs.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"At 10 pm there, the UTC server is already past midnight, so it saves the next date\" supports the marked order at 10 pm.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the UTC server, the browser of the customer, New York and the four displayed times, and it names no answer by letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the offset of \"four or five hours\" and shows that the server crossed midnight while the browser did not.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "1 am is near midnight and attracts a player who has the direction of the offset wrong. The text says that New York is behind UTC and that at 1 am \"both clocks still show the same date\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, so there is no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives an action for the next prompt: \"say which time zone decides when the day starts\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the UTC server, the browser and the customer in New York. The offset and the behavior of a browser are subject knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so no cause is given for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea of two correct readings. Sentence two gives the deciding fact, that \"today\" depends on a time zone that the prompt does not name.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a prompt with two correct readings can give either one also decides what to do with an undefined business term.", "suggestedFix": "" }
+  ]
+}

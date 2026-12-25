@@ -1,0 +1,103 @@
+{
+  "questionKey": "iLe2Xo3gXTxp",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The AI says that user is undefined but not why. What in the code makes it undefined?",
+  "inferredObjective": "The player goes from the symptom to the root cause: a strict comparison between a number and a string.",
+  "inferredConcept": "A correct description of a symptom is not yet its root cause.",
+  "givenInformation": [
+    "The array holds one object with id 7 as a number.",
+    "find compares u.id === '7', where '7' is a string.",
+    "The script crashes when it reads user.name.",
+    "The AI says that user is undefined."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "=== does not convert types, so 7 === '7' is false. find matches nothing and returns undefined.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "id: 7",
+    "u.id === '7'"
+  ],
+  "assumedKnowledge": [
+    "=== is false for values of different types.",
+    "find returns the first matching element, or undefined when none matches."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "Strict equality does not convert the string to a number.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "find returns undefined when no element matches.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Array searches such as filter return an array, and an array has no name property.",
+      "assumptions": ["find works like filter."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "find returns one element. An array also gives undefined for name and does not crash.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The stored id is a number and the search value is a string, so the strict comparison never succeeds.",
+      "assumptions": ["=== compares types too."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains why user is undefined although the user with id 7 exists.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "An undefined value often comes from data that is not loaded yet.",
+      "assumptions": ["The array gets its data asynchronously."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The array literal on the first line already contains the data.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The callback mentions only u.id, so the result possibly holds only that field.",
+      "assumptions": ["find returns the field that the callback reads."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "find returns the whole element. A returned number also gives undefined for name with no crash.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    {
+      "quote": "the clear explanation",
+      "developerSays": "the AI's explanation"
+    }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"the clear explanation\" is a stiff phrase. The word \"clear\" judges the text of the AI, and the player looks briefly for a second explanation that is not clear.",
+      "recommendation": "Write \"the AI's explanation\"."
+    }
+  ],
+  "verdict": "keep"
+}

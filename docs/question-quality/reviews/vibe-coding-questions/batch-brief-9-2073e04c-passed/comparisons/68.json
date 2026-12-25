@@ -1,0 +1,7 @@
+{
+  "questionKey": "Mq6muA85g6A0",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to give the developer the one task that needs developer experience, and both say that an equal rating or equal satisfaction does not show equal skill. The question \"Which task do you keep for the developer\" tests exactly that choice. Practical application fits, because the player assigns an hour of help. The player needs to know that a 500 is a server failure with a cause in the code or the log, which the written knowledge lists. The other tasks fall away on substance, because text and a color need no debugging, so the elimination is sound. No survey result is necessary for the answer.",
+  "flags": []
+}

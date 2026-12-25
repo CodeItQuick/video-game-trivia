@@ -1,0 +1,44 @@
+{
+  "questionKey": "BjozS2f8e2sU",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A page loads a complete log that grows by about 1,000 entries each week and is never trimmed. Which test looks most like one page load after ten years?",
+  "inferredObjective": "The player can find which dimension of load grows, estimate its size and choose a test with that size.",
+  "inferredConcept": "Test with the data volume that production will reach",
+  "givenInformation": [
+    "The page reads the whole log at each visit",
+    "The first week has 1,000 entries",
+    "Entries stay for ten years",
+    "The staff and the weekly entries stay the same"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "1,000 entries for about 520 weeks is about 500,000 entries, and the page reads them all. The number of users does not grow.",
+  "confidence": 0.98,
+  "decisiveClues": ["The page reads the whole log at each visit", "the clinic must keep each entry for ten years", "The number of staff and the entries per week stay the same."],
+  "assumedKnowledge": ["Load time depends on the number of entries that the page reads, not on the age or the real content of the entries"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The log grows by about 1,000 entries each week", "kind": "stated", "changesAnswer": true, "resolvedBy": "the 1,000 entries of the first week, and the entries per week stay the same" },
+    { "text": "Made-up names cost the same to read as real names", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Repeated use over a long time shows faults that build up.", "assumptions": ["The number of visits is what changes"], "contradictsScenario": true, "standing": "wrong", "reason": "The log in this test never grows, and the real one does.", "resolvedBy": "" },
+    { "answer": "B", "argument": "In year ten the log holds entries that are ten years old, and old dates can cause faults.", "assumptions": ["Age affects the page more than volume"], "contradictsScenario": false, "standing": "wrong", "reason": "It has the age but only one week of volume, and the page reads everything.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It has the size of the log in year ten, and made-up names keep patient or staff data out of a test.", "assumptions": ["The volume is about 520,000"], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the one quantity that grows and keeps one visitor.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Many users at the same moment is the usual form of a load test.", "assumptions": ["The number of users grows"], "contradictsScenario": true, "standing": "wrong", "reason": "The number of staff stays the same, and the log in this test is too small.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "closest", "decidedBy": "The similarity to one visit in year ten, that is, the amount of data that the page reads and the number of visitors", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

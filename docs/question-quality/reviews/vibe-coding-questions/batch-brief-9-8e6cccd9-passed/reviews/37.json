@@ -1,0 +1,52 @@
+{
+  "questionKey": "kg/ThF8AYq0P",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The sign-up code writes a new account object under the email as key. What is the effect if that email already has an account?",
+  "inferredObjective": "The player can read an unconditional write to a keyed object and predict the loss of the old value.",
+  "inferredConcept": "A write without an existence check overwrites the existing record.",
+  "givenInformation": [
+    "accounts is an object with the email as key.",
+    "Each sign-up assigns a new value with an empty orders list.",
+    "The object is then saved.",
+    "The object holds the paid orders."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The assignment replaces the value under the same key with an object whose orders list is empty, and saveAccounts stores that.",
+  "confidence": 0.98,
+  "decisiveClues": ["accounts[email] = { name, orders: [] };", "saveAccounts(accounts);", "The accounts object also holds the paid orders"],
+  "assumedKnowledge": ["An assignment to an existing key of a JavaScript object replaces the value without an error."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The orders of a customer are in the orders field of that account.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "accounts is a plain object, so an assignment to a key never fails for a duplicate.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A sign-up normally ignores or refuses an email that is taken.", "assumptions": ["The code looks for an existing account."], "contradictsScenario": true, "standing": "wrong", "reason": "The function has no condition before the assignment.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The same key gets a new object with empty orders, and the save makes the loss permanent.", "assumptions": ["The email string is identical."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the exact effect of the two lines.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Without a uniqueness check, a list or a table gets a duplicate row.", "assumptions": ["Accounts are appended to a list."], "contradictsScenario": true, "standing": "wrong", "reason": "An object holds one value for each key, so no second entry is possible.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A database with a unique key refuses the second insert.", "assumptions": ["The object enforces unique keys with an error."], "contradictsScenario": true, "standing": "wrong", "reason": "A JavaScript object accepts the assignment without an error.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "It passes ten tests, and each test uses a new email.", "reason": "The code alone decides the answer. The sentence only explains why nobody saw the defect." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"It passes ten tests, and each test uses a new email.\" does not help to find the answer or to reject a wrong one.",
+      "recommendation": "Delete the sentence, or keep it only as the reason why the tests did not find the defect."
+    }
+  ],
+  "verdict": "keep"
+}

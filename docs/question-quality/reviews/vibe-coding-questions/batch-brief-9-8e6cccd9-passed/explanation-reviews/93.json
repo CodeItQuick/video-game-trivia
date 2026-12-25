@@ -1,0 +1,26 @@
+{
+  "explanationKey": "2wYMWxemRbx8",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Someone who starts fresh knows only what reaches them, so put a decision in the place that they receive.",
+    "situation": "During an incident, two engineers agree in a phone call not to restart the payment worker, because a restart loses queued payments. The night engineer takes over in an hour and reads only the incident ticket.",
+    "action": "Write the decision and its reason in the incident ticket before the handover.",
+    "difference": "The task is a handover between people in an incident. The deciding fact is that the next engineer reads the ticket, and the contents of a git clone play no role.",
+    "stopsWhere": "The principle gives no advice about a secret. A password also has to reach the next session, but a committed file is the wrong place for it.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A fresh clone contains the files that were committed and pushed\" supports the committed and pushed file, and the last sentence repeats that advice.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats the fresh clone, .gitignore, the stash and the old chat, which are all displayed. The session counts come from a finding and are not presented as part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the content of a clone: committed and pushed files arrive in each session.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the ignored file it says \"Git leaves out a file that .gitignore lists\", so the clone does not have it.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The two findings match the claim: developers started new sessions and kept plans in files, and agents in one project lost coherence. The advice starts separately with \"Next time you make a decision\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the sample, the years 2025 to 2026, and \"In one large project\" for the single experience report. The names of the two tools do not change what a player does.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to write a decision from a chat in a committed file.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup states the deciding fact, \"a fresh clone of your GitHub repository\". The behavior of a stash and of .gitignore is git knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "\"To refresh the context\" and \"until the project knowledge was written down\" are both in the claim. No other cause is given.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"A new session knows only what it receives\", and the next sentence says what the fresh clone contains. The study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of the place that the receiver gets decides what to do in an incident handover.", "suggestedFix": "" }
+  ]
+}

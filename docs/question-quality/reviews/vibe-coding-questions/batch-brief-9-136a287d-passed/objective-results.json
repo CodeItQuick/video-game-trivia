@@ -1,0 +1,84 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 10,
+      "questionKey": "vVK+CvRSBuFO",
+      "sameConcept": true,
+      "reason": "Both objectives trace two different results of one prompt to a requirement that the prompt did not state. The reviewer adds the SQL match rule, which the author lists as required knowledge. The question asks for exactly that open choice, and the answers are possible causes, so diagnosis fits. The player compares = 'Ann' with LIKE '%Ann%' and can exclude the page limit, the deleted customers and the duplicates from the queries, which is sound reasoning.",
+      "flags": []
+    },
+    {
+      "position": 14,
+      "questionKey": "N7h3UJyR7qFY",
+      "sameConcept": true,
+      "reason": "The author asks for the request that breaks an app idea into a part that the AI can act on. The reviewer asks for a split into a function with one responsibility before the request goes to the model. This is one concept, decomposition of a request. The player picks a request for a given page with three steps, so practical application fits. The choice needs the insight that drawChart(file) starts from the raw file and hides two steps, and the year 2023 needs no study result.",
+      "flags": []
+    },
+    {
+      "position": 20,
+      "questionKey": "9Wueeg3QrGBI",
+      "sameConcept": true,
+      "reason": "Both objectives find the mistake in a prompt that each obedient tool repeats. The reviewer names the zero-based month, which is the author's required knowledge. The question \"Which line of the prompt makes both pages wrong?\" asks for that mistake. Diagnosis fits because the line is a cause. Conceptual understanding also fits, because the player must know how each date method works and where its value differs from the label. The knowledge is the behavior of a method and not the meaning of a term.",
+      "flags": []
+    },
+    {
+      "position": 31,
+      "questionKey": "n/TnbeKgaWzW",
+      "sameConcept": true,
+      "reason": "The author separates a change that needs its own prompt and test from a change that one function can hold. The reviewer draws the same line, between a rule on one string and a rule that depends on stored data. The answers are four rules, and the player shows where the present function stops, so conceptual understanding fits. The key needs the knowledge that a function on one title cannot see the other slugs. The setup does not state this limit, and the three other rules are plausible.",
+      "flags": []
+    },
+    {
+      "position": 39,
+      "questionKey": "BNvFie7gcuDb",
+      "sameConcept": true,
+      "reason": "Both objectives find the fresh start as the step that is missing when each prompt only extends the failed one. The player reads the log, matches 409, 200 and the taken email with three answers, and sees that no prompt starts again. This goes from a failed series to what is missing in it, so diagnosis fits. The elimination uses the stated prompts and the meaning of two status codes, which the author lists as required knowledge. No result of a study is necessary.",
+      "flags": []
+    },
+    {
+      "position": 49,
+      "questionKey": "OWgj24tUV7y4",
+      "sameConcept": true,
+      "reason": "The author asks what the people of a team settle before each one directs an agent. The reviewer asks for an agreement on shared interfaces before parallel work starts, which is the same decision. The player chooses a first step for a stated team, so practical application fits. The setup gives the finding, so no study result must be remembered. It does not name the key: the player must see that an API contract is an agreement between people, and that the other steps rely on skill, on access to AI or on one agent.",
+      "flags": []
+    },
+    {
+      "position": 57,
+      "questionKey": "2TTpdUXsS8SN",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to tell a message that leaves the check to the agent from one that shows evidence to the developer. The text tests this: only the npm test message lets the agent judge the work and commit it. The player shows where the idea applies, so conceptual-understanding fits. The player must know what each command shows, which the author lists as required knowledge.",
+      "flags": []
+    },
+    {
+      "position": 71,
+      "questionKey": "ZUBlnGhfCWO5",
+      "sameConcept": true,
+      "reason": "The author asks for an estimate from the score on whole apps and not from the score on single functions. The reviewer states the same idea more widely: use the benchmark that resembles the task. The setup gives both results, and the player turns the matching one into an expectation on a scale of four sizes, so research-calibration fits. The player must see that the assert tests one function, and the text does not say so.",
+      "flags": []
+    },
+    {
+      "position": 85,
+      "questionKey": "OnaQ/MhYElFZ",
+      "sameConcept": true,
+      "reason": "Both objectives turn the shares of agent-written sessions into an amount of review work. The reviewer names the necessary step, which is to count the mixed sessions, and the author names the plan that it serves. The setup gives the shares and the rule, and the answers are four amounts for a plan, so research-calibration fits. The words \"any of it\" are the substance of the rule and not a reading trap.",
+      "flags": []
+    },
+    {
+      "position": 90,
+      "questionKey": "il8O1USMrz5B",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the number of wrong queries that remain after people correct the explained steps. The player takes the 15 percent that is left and applies it to 200 queries, and the text gives each number. The answers are four amounts on one scale from a shown result, so research-calibration fits. The step is easy, but it is reasoning from stated facts and not a giveaway.",
+      "flags": []
+    },
+    {
+      "position": 99,
+      "questionKey": "lWMUhx9fHSB2",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to find the contrast fault of a generated screen in its CSS. The player reads #cccccc on #ffffff as light gray on white and rules out the font size and the target height by their values. The answers are four possible faults, and the styles separate them, so diagnosis fits. The study is only background, and no result of it is necessary.",
+      "flags": []
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Uml3ZJEc2LEj",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Fix now what your own knowledge can prove wrong, and list for the expert what only the expert can judge.",
+    "situation": "An agent translated the safety page of a product into Finnish. You do not read Finnish, and the translator is back next week. Two links on the page go to a 404, and one warning looks much shorter than the original.",
+    "action": "Repair the two links today. Write down the short warning as a question for the translator, and do not change it.",
+    "difference": "The work is a translated page with no code logic to trace. The deciding facts are links that anyone can test and a sentence that needs a language expert.",
+    "stopsWhere": "It gives weak advice when one fault needs both kinds of knowledge, such as a rounding rule that looks like a bug but is required by law. A repair with no question to the expert then does harm.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'So the line with the fee never runs, for a paid or an unpaid invoice' includes the marked fault.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The assignment to paidAt, the 25, its place in the total and the accountant are all in the setup. The operator === is background, not a claimed part of the code.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains the fault from the assignment and the falsy null, and it adds why no accountant is needed: 'You can see that with no knowledge of accounting'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who thought that the condition is always true learns that 'null counts as false', so a paid invoice gets no fee either.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The paragraph rests on JavaScript and advice, with no study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is nothing in the evidence to limit.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It asks the player to fix the faults that the code shows and to 'write down the rules that you need the expert to confirm'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The request for a fee on unpaid invoices and the expertise of the absent accountant come from the setup, and the explanation adds no rule about fees.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause given is why the branch does not run, which is language knowledge.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one separates the two kinds of knowledge. Sentence two gives the meaning of the single = that decides the condition in the code.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The split between provable faults and expert questions also orders the work on a translated page.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "questionKey": "lEPFMMVfgDNb",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Light gray text on a white card is not readable for some users. Which of four gray values repairs that best?",
+  "inferredObjective": "The player can read gray hex values as light or dark, and picks the one with the most contrast to the background.",
+  "inferredConcept": "Text is readable when its lightness differs enough from the background",
+  "givenInformation": [
+    "The background is white",
+    "The black order number is readable for all",
+    "The address in #cccccc is not readable for some users"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Lower hex values are darker. #4a4a4a is the darkest option and has a contrast of about 9:1 on white. #999999 has less than 3:1, and the other two are lighter than the present color.",
+  "confidence": 0.99,
+  "decisiveClues": ["white background", "The order number is black, and the address is #cccccc."],
+  "assumedKnowledge": ["A lower value in a hex color is darker", "Contrast with the background decides if text is readable"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The background stays white.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Low contrast is the reason that users cannot read the address.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It is nearest to the black that these users can read.", "assumptions": ["Darker text on white has more contrast"], "contradictsScenario": false, "standing": "defensible", "reason": "It has by far the highest contrast with white of the four.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It is a small change from the present color, so the design stays the same.", "assumptions": ["A higher hex value is stronger"], "contradictsScenario": true, "standing": "wrong", "reason": "It is lighter than #cccccc, so the address becomes less readable.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A bright color looks clear to somebody who thinks of dark screens.", "assumptions": ["The background is dark"], "contradictsScenario": true, "standing": "wrong", "reason": "It is almost white, and the card is white.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It is darker than the present gray and keeps the address secondary.", "assumptions": ["A small gain in contrast is enough"], "contradictsScenario": false, "standing": "wrong", "reason": "It improves the text, but its contrast of about 2.8:1 is below the 4.5:1 of WCAG and far below option A.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "easiest", "decidedBy": "The contrast with the white background, which the setup gives", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

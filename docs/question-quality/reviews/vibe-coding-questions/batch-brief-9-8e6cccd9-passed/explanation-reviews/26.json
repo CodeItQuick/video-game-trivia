@@ -1,0 +1,26 @@
+{
+  "explanationKey": "xwssN4feIpNm",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "An outside system can be unavailable in real use although it always answered in a demo, so decide in advance what the app does then.",
+    "situation": "A product page asks an outside service for a live exchange rate before it shows prices. The service never failed in the demo. A visitor cannot wait, and yesterday's rate is accurate enough to display.",
+    "action": "Plan for the outage: show prices with the last saved rate and its date when the service does not answer.",
+    "difference": "This is a read that a visitor waits for, not a write that must not get lost. The deciding fact is that an old value is acceptable now, so the action is a saved value and not a queue.",
+    "stopsWhere": "It does not say which plan to choose. When an old value is dangerous, such as a drug dose, the person needs a different rule to decide that the app must stop.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The app can store the order and send the same request later\" is the queue and the second send of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 503, the demo and the orders are displayed. The codes 400, 401, 422 and 202 are used as knowledge to judge the displayed answers, not as lines of the log.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "A 503 is a condition of the server \"at the moment\" and not a fault of the request, so the unchanged order can succeed later.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who treats the orders as accepted reads that such an API \"answers with a 202, and not with a 503\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It cites no research. The meanings of status codes are general knowledge.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "With no claim behind the question, no limit is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The task for work is to write down for each outside system what the app does when it is down.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The log shows the 503 answers, and the setup says that demo orders worked and that duplicates are ignored. The text adds no fact about this shop.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains status codes and no research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one is the general idea of an outage after a good demo, and sentence two gives the meaning of the 503 that decides the answer.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The need for a plan also applies to a live exchange rate, where the plan is a saved value and not a queue.", "suggestedFix": "" }
+  ]
+}

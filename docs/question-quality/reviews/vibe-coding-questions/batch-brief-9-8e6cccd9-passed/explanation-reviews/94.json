@@ -1,0 +1,26 @@
+{
+  "explanationKey": "uiX62ZoIGHS9",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A note that repeats a detail of a system goes wrong when the system changes, so change the note together with the system.",
+    "situation": "You move the invoice page of a web shop from the menu Account to the menu Billing. The support team has a saved reply that tells customers to open Account and then Invoices. The release is on Friday.",
+    "action": "Update the saved reply as part of the Friday release, because each customer who gets the old text looks in the wrong menu.",
+    "difference": "The task is to plan a release and prevent a fault, and not to read an error message. The deciding fact is a support text that names a menu, and no command or script is involved.",
+    "stopsWhere": "The principle does not help when the note is correct and the system broke by accident. An update of the note then makes the fault permanent.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"AGENTS.md most likely has the old name of a script\" is the other side of a script that got a different name.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It quotes the displayed message \"Missing script\" and covers the deleted file, the missing package and the failed test from the answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says how npm run finds a script by name in package.json, and that the message means the name is not there.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the deleted test file it says that npm still \"finds the script and starts it\", and that the error then comes from the test tool or the shell.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It contains subject knowledge and advice, and no reported study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no research claim, so no limit is owed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Next time you rename a script, update the project notes in the same commit\" is a concrete habit.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The unedited AGENTS.md, the start last week and the exact message are in the setup. The rename is presented as the likely conclusion.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only causes concern how npm behaves, which is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one names the old project note that misleads each session, which is the scenario. Sentence two gives the lookup by name that makes the message decisive. The quoted message follows at once.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a note ages when the system changes decides the content of a release that moves a menu.", "suggestedFix": "" }
+  ]
+}

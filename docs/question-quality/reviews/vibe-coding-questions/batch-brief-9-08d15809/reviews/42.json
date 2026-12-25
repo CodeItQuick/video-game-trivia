@@ -1,0 +1,106 @@
+{
+  "questionKey": "J3iEToFSXy1Y",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An export never worked and its cause is unknown, but the 30 rows are visible on a page. How do you deliver the report tonight with the smallest chance of failure?",
+  "inferredObjective": "The player chooses a manual workaround for a small, urgent need and separates it from the open-ended repair.",
+  "inferredConcept": "Separate the urgent delivery from the root-cause fix, and use a workaround that already works",
+  "givenInformation": [
+    "The page shows all 30 sales of the month",
+    "The export has produced an empty file since it was built",
+    "Five repairs changed nothing",
+    "The cause is unknown",
+    "The manager needs the 30 sales tonight"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The page is the one part that is known to show the data, and 30 rows are a few minutes of manual work. Each other plan depends on an export that never worked.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "Your app shows the 30 sales of the month on one page.",
+    "Its export has made an empty file since the day you built it.",
+    "you do not know the cause"
+  ],
+  "assumedKnowledge": [
+    "A fix with an unknown cause has no predictable finish time"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The sales on the page are correct and complete",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Manual entry of 30 sales takes little time, and its mistakes are easy to check",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The risk is a typing mistake in the figures, not a missing report",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "\"you do not know the cause\" and \"Five repairs did not change that\" make any new export uncertain, and 30 rows are easy to check against the page"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A fresh export in another format avoids the broken code path, and it removes manual typing mistakes.",
+      "assumptions": ["The fault is in the file type and not in the data that the export receives"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The cause is unknown, so the new export can also receive no data. The report then depends on untested code on the evening of the deadline.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The data is on one page, the volume is small, and the repair no longer has a deadline.",
+      "assumptions": ["Thirty rows can be entered and checked in one evening"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It uses only a part that works, and its remaining risk is a typo that a comparison with the page finds.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A repair is needed anyway, and one more attempt costs only a few minutes.",
+      "assumptions": ["The deadline gives the AI useful information"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A deadline says nothing about the cause, and five attempts without a known cause had no effect.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A return to an earlier version is a normal move after a series of failed fixes.",
+      "assumptions": ["The export worked before the five repairs"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The export was empty from the day it was built, so no earlier version has a working export.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "least risk",
+      "decidedBy": "The chance that the manager does not have the 30 sales tonight",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

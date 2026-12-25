@@ -1,0 +1,26 @@
+{
+  "explanationKey": "pZJ7p24DQaHG",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Passed tests cover only the cases that they tried. Find what all their inputs share, and test an input without that property.",
+    "situation": "A generated function splits a delivery cost between the items of an order. Its eight tests pass, and each order in them has two or more items with a price above zero. A promotion with free sample orders starts on Monday.",
+    "action": "Before Monday, test an order in which each item costs zero, because all the passed tests share a price above zero.",
+    "difference": "The task is to choose the next test before a release, not to predict what an assignment does. The deciding fact is a total of zero, which can break a division. No stored record is replaced.",
+    "stopsWhere": "It gives no advice when the fault depends on timing, such as two requests at the same moment. The inputs can then be varied fully, and the tests still pass.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'The second sign-up writes an account with an empty orders list over the old one, so the paid orders are gone' matches the erased orders.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The sign-up, the empty orders list and the paid orders are on the screen. The database with a unique constraint is a contrast for the duplicate key answer, and the text says that a plain object is different.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the rule that 'an assignment to an existing key replaces the value with no warning', together with the empty list in the new value.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expects two accounts reads that the object 'cannot hold two accounts under one key'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It refers to no study, so no advice can pass for a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "Nothing is listed in evidence, so the check has no boundary to compare.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "'ask which input your tests have in common, and test the opposite' is a method for the next test review.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the new email in each test, the paid orders in the object and the assignment itself. The explanation adds only the behavior of objects and databases.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains lost data through the language, and there is no finding that needs a cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the idea about a case that no test tried. The second gives the decisive behavior of the accounts object, one value per key.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The search for a shared property of the inputs leads to the order with a zero total, which is a different fault in a different task.", "suggestedFix": "" }
+  ]
+}

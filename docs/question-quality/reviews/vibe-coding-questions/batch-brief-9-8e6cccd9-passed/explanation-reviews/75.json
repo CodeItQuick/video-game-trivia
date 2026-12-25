@@ -1,0 +1,26 @@
+{
+  "explanationKey": "QAEUHYwdjFsM",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A check by example finds a fault only if one example reaches the condition that triggers it.",
+    "situation": "An agent built a shift planner that adds 24 hours to get the next day. A nurse manager will check three weeks of the plan against her paper plan. One week in the year contains the change to summer time.",
+    "action": "Include the week of the clock change in the three weeks, because an ordinary week cannot show the fault.",
+    "difference": "The task is to select weeks for the acceptance of a planner, not to predict the result of a discount expression. The deciding fact is a day of 23 hours, not a falsy value in JavaScript.",
+    "stopsWhere": "If nobody suspects where the fault is, the principle does not say which example triggers it. A broad set of examples is then necessary.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that '0 || 10 gives 10', so the app takes 10 percent off an order that must get no discount. That is the order with a discount of 0.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed expression, the colleague and the values 0, null, 10 and 100. The ?? operator is presented as a repair, not as part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism, that 0 is falsy, and the visible effect on the order.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose null reads that 'For null, the default of 10 is correct', so the hand calculation and the app agree.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research and states that the point 'follows from the language'.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "With no research claim behind the question, there is no limit to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to include 0 and empty values in a short check by an expert, and also which operator fits the rule.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The rule for missing discounts and the line of code are in the setup. That a stored 0 means no discount follows from them.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only causes concern JavaScript behavior, which is subject knowledge.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The opening says that a case must trigger the fault, and the next sentence shows that 0 does so in this expression.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The need for a triggering case also decides which weeks a manager must check in a shift planner.", "suggestedFix": "" }
+  ]
+}

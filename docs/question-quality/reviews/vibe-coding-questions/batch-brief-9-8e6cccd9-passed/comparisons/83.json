@@ -1,0 +1,7 @@
+{
+  "questionKey": "zm7fNPTG9KFb",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements ask for the change whose faults are visible to a person who only looks at the page. The written one speaks of a first task and its owner, and the blind one of a visual change against hidden security faults. The words \"safely accept by looking at the page\" test this directly. The player chooses a ticket for a colleague with a stated limit, so practical application fits. The security knowledge that rules out the other rows is part of the expected knowledge.",
+  "flags": []
+}

@@ -1,0 +1,45 @@
+{
+  "questionKey": "21f66vNphFYA",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An agent wants to delete the aria-label of an icon button as unused. Who notices the loss?",
+  "inferredObjective": "The player knows that aria-label gives a control its name for assistive technology, although no code of the project reads it.",
+  "inferredConcept": "Code without a reference in the repository can still have a consumer outside it.",
+  "givenInformation": [
+    "The attribute is aria-label=\"Delete invoice\"",
+    "The button shows only an icon",
+    "No CSS or JavaScript in the repository uses the attribute"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A screen reader announces the aria-label as the name of the button. An icon has no text, so without the label the user hears only \"button\".",
+  "confidence": 0.99,
+  "decisiveClues": ["aria-label=\"Delete invoice\"", "a button that shows only an icon"],
+  "assumedKnowledge": ["aria-label has no visible effect and is read by assistive technology such as screen readers"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The button has no other accessible name", "kind": "stated", "changesAnswer": false, "resolvedBy": "The setup says that the button \"shows only an icon\"" },
+    { "text": "Screen readers use aria-label as the name of a control", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The label is a fallback text for an icon that does not load", "answer": "D", "removedByText": true, "resolvedBy": "The attribute name aria-label, which browsers never show on the page" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Zoom is an accessibility need, and the attribute belongs to accessibility.", "assumptions": ["Zoom shows or uses the label"], "contradictsScenario": false, "standing": "wrong", "reason": "Zoom enlarges what is visible, and aria-label has no visible part.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The agent looked at scripts, so a person without scripts possibly depends on plain HTML attributes.", "assumptions": ["The browser shows the label when scripts are off"], "contradictsScenario": false, "standing": "wrong", "reason": "The page looks the same with or without the attribute when JavaScript is blocked.", "resolvedBy": "" },
+    { "answer": "C", "argument": "This person hears the label and gets a nameless button after the removal.", "assumptions": ["No other text names the button"], "contradictsScenario": false, "standing": "defensible", "reason": "The name for assistive technology is the purpose of the attribute.", "resolvedBy": "" },
+    { "answer": "D", "argument": "On a slow connection the icon arrives late, and a text label would help until then.", "assumptions": ["aria-label works like alt text on a missing image"], "contradictsScenario": false, "standing": "wrong", "reason": "The browser does not draw aria-label in place of a missing icon, so this person sees no difference.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "best", "decidedBy": "Which user meets the effect of the removed attribute directly. The knowledge of aria-label decides it, and only one user qualifies.", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

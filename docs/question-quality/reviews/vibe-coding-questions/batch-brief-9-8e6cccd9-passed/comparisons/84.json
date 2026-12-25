@@ -1,0 +1,7 @@
+{
+  "questionKey": "ijIFhkE6dNam",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author and the reviewer both name a server route with no login check behind a page that has one. The player goes from the leaked list back to the way in, so diagnosis fits. The code shows the open handler without a comment on it, and the player must see that the login of the page does not protect the route.",
+  "flags": []
+}

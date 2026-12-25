@@ -1,0 +1,26 @@
+{
+  "explanationKey": "enfxKB7BPdKd",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A score predicts results only for work that resembles the tasks behind the score, so inspect the tasks before you use the number.",
+    "situation": "A team chooses a speech-to-text service for calls from noisy building sites. The vendor reports 98% word accuracy, and its sample files are audiobooks that were read in a studio.",
+    "action": "Do not use the 98% for the decision. Listen to the sample files, see that they differ from the calls, and measure the service on some recorded calls.",
+    "difference": "The task is to select a service, not to forecast a pass rate. The deciding fact is the sound quality of the test audio, not the size of the generated program, and no second score exists that fits the work.",
+    "stopsWhere": "It gives no advice when the tasks look alike but the score is unsound for another reason, such as test answers that were in the training data of the model.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"No score there passed 45%, so plan with that limit\" leads to slightly under half.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The assert, the 99%, the 45% and the booking system are all in the setup. RAL-Bench is only the name of the study that the setup describes.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why the 45% applies: \"A booking system is a complete application, so the first benchmark is the closer match.\"", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who trusted the 99% learns that it \"is a score for single functions\", which is not the kind of work in the plan.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The benchmark result is \"No score there passed 45%\". \"so plan with that limit\" and \"Next time\" read as advice from the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the benchmark, the 16 models, the year and the prompt with no examples, and it adds \"Your own app can differ\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"read a few tasks of a benchmark before you trust its score\" is a practical habit and not a ranking.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives both scores, the sample test and the wish for a complete system from one prompt. The prompt without examples is a detail of the study and carries no reason.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It does not say why the models scored low on complete applications. It says only which kind of task each score measures.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the idea that a score guides only similar work. The second gives the deciding fact, that the assert \"calls one function with a list\".", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "\"A benchmark score is a guide only for work that looks like its tasks\" also decides how to treat a vendor's accuracy on studio audio.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "questionKey": "wkTdFE2yFAFp",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A web page that an AI tool built from a mockup.",
+      "inEvidence": "Web pages that GPT-4V, GPT-4o, Gemini and Claude models generated from screenshots or mockups.",
+      "standing": "match",
+      "explanation": "A shop page made from a mockup is one case of 'Turning a screenshot or mockup into a web page'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The page looks like the mockup, but it contains an interactive filter.",
+      "inEvidence": "Design-to-code tasks that include static layout and interactions, such as the 374 interactions of Interaction2Code.",
+      "standing": "match",
+      "explanation": "The setup has a generated page with a static part and an interactive part, and the studies scored both parts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The filter does nothing when the user selects a color.",
+      "inEvidence": "The quality of generated interactive behavior against the static page.",
+      "standing": "match",
+      "explanation": "A dropdown that does not change the list is a failure of 'interactive behavior'. The code in the setup shows the failure itself.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The appearance is right and the interaction is wrong.",
+      "inEvidence": "Models 'generate interactive behavior worse than the static page'.",
+      "standing": "match",
+      "explanation": "The example has the same order: the static page is better than the behavior.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Five pages of a trial and one shop page matched their mockups.",
+      "inEvidence": "Models of 2024 and 2025. The claim also says that visual elements often fail, and GPT-4V pages were fit to replace the original in 49 percent of cases.",
+      "standing": "match",
+      "explanation": "The matches are given facts of one trial, and the question does not say that AI pages usually match. A player learns to test the behavior too, which the limits do not change.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "This page has a filter that does not filter.",
+      "inEvidence": "Moderate grade for a general weakness in interaction.",
+      "standing": "match",
+      "explanation": "The certainty comes from 'This is all the code of the color filter', which has no script. It does not come from the general finding.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "'Design2Code, 484 real web pages with GPT-4V, GPT-4o, Gemini and Claude models' and 'Interaction2Code, 127 pages and 374 interactions'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "It asks which fault exists in the code.",
+      "inEvidence": "Scores of models on page generation tasks.",
+      "severity": "none",
+      "explanation": "The question names a fault and gives no cause for it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One shop page has a dead filter.",
+      "inEvidence": "Weaker interaction across many pages.",
+      "severity": "none",
+      "explanation": "The player reads the fault in the given code and does not derive it from an average.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The screenshots missed a fault on this page.",
+      "inEvidence": "Interaction fails more than layout.",
+      "severity": "none",
+      "explanation": "No word such as 'always' extends this page to all generated pages.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The visible code lacks the behavior.",
+      "inEvidence": "A difference between static and interactive scores across benchmarks.",
+      "severity": "none",
+      "explanation": "The question does not use the benchmark difference to explain why the tool failed. The code is the proof of the fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An AI tool with no name.",
+      "inEvidence": "Several models of 2024 and 2025 and several benchmarks.",
+      "severity": "none",
+      "explanation": "The question is about one tool and one page, and it makes no statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

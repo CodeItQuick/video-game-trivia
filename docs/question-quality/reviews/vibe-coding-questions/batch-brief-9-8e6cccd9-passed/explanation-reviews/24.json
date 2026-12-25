@@ -1,0 +1,26 @@
+{
+  "explanationKey": "4z+iYCeTZRS8",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A measurement shows a fault only when it includes the condition that causes the fault.",
+    "situation": "A checkout fails when two customers buy the last item at the same moment. A tester runs one purchase after another, 500 times, and reports no failure.",
+    "action": "Do not accept the 500 passes as proof. Run two purchases of the last item at the same time.",
+    "difference": "The task is to judge a test of correctness, not to predict a page time. The missing condition is simultaneous access, and not the execution of JavaScript.",
+    "stopsWhere": "It gives no direction when nobody knows the condition of the fault yet. The person must first collect observations to find it.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that curl does not run the JavaScript and that \"the nine seconds never occur\", which gives the short time of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses curl, the rows, the nine seconds and the spinner, all from the setup. The cache is in a displayed answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The mechanism is complete: curl gets the HTML and stops, so the slow fetch is never started.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who thinks that curl waits for the rows reads that \"nobody fetches the rows\", because the script does not run.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It contains no research result that advice can be confused with.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence belongs to this question, so there is no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to name the page, describe the spinner and ask for a measurement in a real browser.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the fast opening, the fetch by JavaScript and the use of curl. The behavior of curl is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no finding to explain. The cause of the short time is how curl works.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general idea about a measurement and its condition. The second says where curl stops, which decides the answer.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The same idea rejects 500 sequential purchases as a test of a fault that needs two buyers at once.", "suggestedFix": "" }
+  ]
+}

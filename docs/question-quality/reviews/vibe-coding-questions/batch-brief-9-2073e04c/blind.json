@@ -1,0 +1,55 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "2073e04c",
+  "questions": [
+    {
+      "position": 50,
+      "questionKey": "9u1ArjtXCr56",
+      "setup": "In 2025 and 2026 studies, student teams built with generative AI. Teamwork and communication counted more for the result than technical skill or AI access. At a hackathon, your student team uses agents and runs into four problems.",
+      "question": "Which problem comes from the factor that counted most in these studies?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Two feature branches each add a signup route"
+        },
+        {
+          "label": "B",
+          "text": "The signup route saves passwords as plain text"
+        },
+        {
+          "label": "C",
+          "text": "The search query reads a column with no index"
+        },
+        {
+          "label": "D",
+          "text": "An agent stops early at its token limit"
+        }
+      ]
+    },
+    {
+      "position": 68,
+      "questionKey": "Mq6muA85g6A0",
+      "setup": "You vibe code a web shop. A non-coder and a professional developer, who both vibe code too, try the shop. Both rate it 8/10, and each one offers you an hour of help.",
+      "question": "Which task do you keep for the developer, although both gave the same rating?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Trace the 500 on checkout to its cause"
+        },
+        {
+          "label": "B",
+          "text": "Write the alt text of the product photos"
+        },
+        {
+          "label": "C",
+          "text": "Pick the hex code of the brand color"
+        },
+        {
+          "label": "D",
+          "text": "Write the text of the 404 page"
+        }
+      ]
+    }
+  ]
+}

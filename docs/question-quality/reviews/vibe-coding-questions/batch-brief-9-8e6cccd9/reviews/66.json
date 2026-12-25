@@ -1,0 +1,53 @@
+{
+  "questionKey": "mdZUpiqXVHsn",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The function takes the first letter of the first two words of a name. Which name makes it throw?",
+  "inferredObjective": "The player can trace a string split and see that a name of one word leaves the second element undefined.",
+  "inferredConcept": "Code that fits only the examples at hand fails on an input that breaks their hidden shape.",
+  "givenInformation": [
+    "The function splits the name at spaces.",
+    "It reads the first character of parts[0] and of parts[1].",
+    "It works for Eva Berg and Tom Ito."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Sukarno has no space, so parts[1] is undefined, and the read of [0] on undefined throws a TypeError.",
+  "confidence": 0.99,
+  "decisiveClues": ["const parts = user.name.split(' ');", "return parts[0][0] + parts[1][0];"],
+  "assumedKnowledge": ["split returns one element when the separator is absent.", "An index past the end of an array gives undefined.", "A property read on undefined throws a TypeError."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The user object has the name exactly as the answer shows it.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "JavaScript throws when code reads an index of undefined.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for a name with wrong or incomplete initials, not for an exception.", "answer": "A", "removedByText": true, "resolvedBy": "The question says 'throw an error'." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The function expects two parts, and this name has three.", "assumptions": ["An extra part causes an exception."], "contradictsScenario": true, "standing": "wrong", "reason": "The code ignores the third part and returns AM without an exception.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The examples start with capitals, and this name does not.", "assumptions": ["The function checks the case of letters."], "contradictsScenario": true, "standing": "wrong", "reason": "The code has no case check and returns lw.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A character outside ASCII can cause trouble in string code.", "assumptions": ["The special character is one of the characters that the code reads."], "contradictsScenario": true, "standing": "wrong", "reason": "JavaScript strings hold ë without trouble, and the code reads only Z and N.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One word gives an array with one element, and the code reads the second one.", "assumptions": ["The second element is undefined."], "contradictsScenario": false, "standing": "defensible", "reason": "The expression parts[1][0] throws a TypeError for this name only.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "Your chat with an agent mentions two users, Eva Berg and Tom Ito.", "reason": "The code alone decides which name throws, so the chat and the two names change no step." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence 'Your chat with an agent mentions two users, Eva Berg and Tom Ito.' gives nothing that the trace of the code needs. The player drops it at once.",
+      "recommendation": "Shorten the introduction to 'An agent wrote this function, and it works for Eva Berg and Tom Ito:'."
+    }
+  ],
+  "verdict": "keep"
+}

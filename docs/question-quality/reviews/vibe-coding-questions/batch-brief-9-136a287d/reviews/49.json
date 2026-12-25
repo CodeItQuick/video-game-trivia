@@ -1,0 +1,63 @@
+{
+  "questionKey": "OWgj24tUV7y4",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Studies say that teamwork and communication mattered more for student teams than skill or AI access. Which opening move at a hackathon applies that, when each member directs an agent?",
+  "inferredObjective": "The player can turn a finding about teamwork into a concrete technical agreement that lets several people and their agents work in parallel.",
+  "inferredConcept": "Agree on shared interfaces before parallel work starts.",
+  "givenInformation": [
+    "Teamwork and communication counted more than technical skill or access to AI.",
+    "The team starts a web app at a hackathon.",
+    "Each member directs an agent."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "An API contract is an agreement between the members on how their parts connect, so it is communication before parallel work. The programmer option bets on skill, and the token option bets on access to AI.",
+  "confidence": 0.96,
+  "decisiveClues": ["Teamwork and communication counted more for the result than technical skill or access to AI.", "each member directs an agent"],
+  "assumedKnowledge": ["An API contract is a shared agreement that lets the frontend and the backend be built in parallel."],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "Teamwork and communication had the larger effect.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The members settle the contract together.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The members must talk and agree on the interface, and then their agents produce parts that fit together.", "assumptions": ["The app has parts that different members build."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only step in which the members coordinate with each other, which is the factor that the findings favor.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A division of work by strength is a form of teamwork, and it lowers the risk on the hardest part.", "assumptions": ["The skill of one person decides the result."], "contradictsScenario": true, "standing": "wrong", "reason": "It relies on technical skill, which the findings place below communication.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Agents that run out of tokens stop the work during a short event.", "assumptions": ["The token limit is the bottleneck."], "contradictsScenario": true, "standing": "wrong", "reason": "It improves access to AI, which the findings place below communication.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One source for all prompts keeps the work of the members consistent.", "assumptions": ["Consistent prompts replace an agreement between the members."], "contradictsScenario": false, "standing": "wrong", "reason": "It hands the coordination to an agent, so the members do not communicate, and nobody agreed on the interfaces that the prompts need.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "first", "decidedBy": "The start of the project, before the members build in parallel.", "isStated": true, "changesAnswer": false, "resolvedBy": "" },
+    { "word": "best", "decidedBy": "The fit with the finding that teamwork and communication count more than skill or access to AI.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [
+    { "quote": "In 2025 and 2026 studies", "reason": "The years do not affect the finding or the choice. \"In studies\" is enough." }
+  ],
+  "unclearPhrases": [
+    { "quote": "student teams built with generative AI", "developerSays": "student teams built software with generative AI" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"student teams built with generative AI\" has no object, so for a moment it reads as teams that were put together by AI.",
+      "recommendation": "Write \"student teams built software with generative AI\"."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The years in \"In 2025 and 2026 studies\" have no use in the decision.",
+      "recommendation": "Write \"In studies\"."
+    }
+  ],
+  "verdict": "keep"
+}

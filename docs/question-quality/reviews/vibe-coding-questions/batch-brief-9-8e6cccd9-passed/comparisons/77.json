@@ -1,0 +1,7 @@
+{
+  "questionKey": "Z5hdgnL2AZXI",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the command that shows, line by line, what a rewrite changed since the checked commit. The player must know what each command prints and apply it to an uncommitted file. The player chooses an action for a case, so practical-application fits.",
+  "flags": []
+}

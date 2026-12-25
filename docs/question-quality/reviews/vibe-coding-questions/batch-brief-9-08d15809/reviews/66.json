@@ -1,0 +1,39 @@
+{
+  "questionKey": "4D39hQiKPFhP",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The AI reviews its chart idea using only a chat that names three topics. Which drawback of the chart depends on something outside those topics?",
+  "inferredObjective": "The player can see that a review against a given context cannot find a conflict with a fact outside that context.",
+  "inferredConcept": "A check finds only the problems that its reference material describes",
+  "givenInformation": ["The chat covers the weekly sales email, the closed Mondays and the May prices only", "Ivo packs orders from a list on the start page", "The chart is proposed for the start page", "The AI checks the idea against the chat"],
+  "selectedAnswer": "C",
+  "selectedReason": "The work of Ivo with the order list is not in the chat. The three other problems each match one topic of the chat.",
+  "confidence": 0.97,
+  "decisiveClues": ["The chat covers only their weekly sales email, the closed Mondays and the new prices in May", "Ivo packs orders from a list on the start page", "It then checks its idea against the chat"],
+  "assumedKnowledge": ["An AI model does not know a circumstance that nobody gave it"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The use of the order list is not mentioned in the chat", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The check uses the chat and not the page itself", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Mixed prices are a subtle data problem that a quick review passes over.", "assumptions": ["The AI does not connect the prices with the chart"], "contradictsScenario": false, "standing": "wrong", "reason": "The new prices are in the chat, so the check has the fact that it needs.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Duplication is a question of value and not an error, so a review can ignore it.", "assumptions": ["The AI looks for errors only"], "contradictsScenario": false, "standing": "wrong", "reason": "The weekly email is a topic of the chat, and a comparison with it shows the overlap.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Nothing in the chat says that somebody works from a list on that page.", "assumptions": ["The chat is the only reference"], "contradictsScenario": false, "standing": "defensible", "reason": "The fact behind this problem is outside the material of the check.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An empty bar is visible only when the chart is drawn, not when the idea is reviewed.", "assumptions": ["The AI does not derive the empty bar from the closed day"], "contradictsScenario": false, "standing": "wrong", "reason": "The closed Mondays are in the chat, so the empty bars can be predicted.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "Whether the chat contains the fact that reveals the problem", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

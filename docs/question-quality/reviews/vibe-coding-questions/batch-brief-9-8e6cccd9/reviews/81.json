@@ -1,0 +1,50 @@
+{
+  "questionKey": "+3+Kw0a9WaNj",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The hosting account with the live database is gone and only a Git clone remains. Which item is lost?",
+  "inferredObjective": "The player can tell what a repository preserves (code, history, dependency versions, schema) from what lives only in the running database (rows).",
+  "inferredConcept": "Version control backs up code and schema, not runtime data",
+  "givenInformation": [
+    "The platform hosts the app and its database.",
+    "The repository has the source, the lockfile and the database migrations.",
+    "A clone exists on the laptop.",
+    "The platform account is closed after the clone."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Customer orders are rows in the hosted database. Migrations recreate the tables but not the rows, and no export is mentioned.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "Your Git repository has the source, the lockfile and the database migrations.",
+    "A platform hosts your generated app and its database."
+  ],
+  "assumedKnowledge": [
+    "A lockfile pins exact package versions.",
+    "Migrations define the table columns and do not hold customer rows.",
+    "A Git clone includes the earlier commits."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The live rows are in the platform database and not in the repository.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A normal clone brings the full commit history.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The migrations cover the whole schema.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Packages are not stored in Git, so a later install can fetch newer versions.", "assumptions": ["Nothing pins the versions."], "contradictsScenario": true, "standing": "wrong", "reason": "The repository has the lockfile, which records the exact versions.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The tables lived in the hosted database, which is gone.", "assumptions": ["The schema exists only in the database."], "contradictsScenario": true, "standing": "wrong", "reason": "The migrations are in the repository and recreate the columns on a new database.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Orders are runtime data written to the hosted database. No file in the repository holds them.", "assumptions": ["No separate export of the data is in the repository."], "contradictsScenario": false, "standing": "defensible", "reason": "The listed contents of the repository include no rows, and the only stated copy was on the closed platform.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A clone checks out the latest commit, so older code is not visible in the folder.", "assumptions": ["The clone is shallow."], "contradictsScenario": false, "standing": "wrong", "reason": "A normal clone copies the history, so each earlier commit can be checked out.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

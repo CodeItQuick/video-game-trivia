@@ -1,0 +1,7 @@
+{
+  "questionKey": "rBHGqr/cZUAy",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective asks which input explains the wrong output, and the blind one asks which string Number() cannot convert. The second is a narrower statement of the first. The player goes from the visible NaN back to the typed price that caused it, which is a diagnosis, and the necessary behavior of Number() is in the required knowledge.",
+  "flags": []
+}

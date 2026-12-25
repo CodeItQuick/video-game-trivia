@@ -1,0 +1,26 @@
+{
+  "explanationKey": "UrICG/k2UxUe",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A corrected instruction does not correct the output that was already made from it, so change both.",
+    "situation": "A team used an agent to write 40 customer emails from a brief, and the emails sit in a send queue as finished text. Legal then removes the word 'guarantee' from the brief. The queue sends tonight.",
+    "action": "Correct or regenerate the queued emails before the send, because the edit to the brief does not reach them.",
+    "difference": "The task is to stop a scheduled send of finished text, not to predict what a deployed server does. The deciding fact is that the queue holds finished copies, not that a server runs code.",
+    "stopsWhere": "It gives the wrong advice when the program reads the prompt file at run time, such as a chatbot that loads its system prompt on each start. There the edit alone changes the behavior.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'The API runs the generated code, and that code still has the old limit' means that a 17-year-old passes the limit of 16, as the marked answer says.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The prompt file, the generated code, the old limit, the build and the 500 are all in the setup or the answers. No answer is named by a letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: the prompt is 'a document for the agent, and the server does not run it', so the edit leaves the running limit alone.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who thought that the API loads the new limit reads 'The API does not read the file at startup, because generated code holds the limit itself'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to 'look for a change in the code in the same pull request' when a rule in a prompt changes.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The old limit in the code follows from the setup: the code came from the prompt last month, and only the prompt file changed today.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding. The reasons describe how a server and a build work.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea that the request and its code both need the correction. Sentence two says that the edited kind of file, a prompt, is not run by the server.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that output does not follow a later edit of its request also decides what to do with queued emails.", "suggestedFix": "" }
+  ]
+}

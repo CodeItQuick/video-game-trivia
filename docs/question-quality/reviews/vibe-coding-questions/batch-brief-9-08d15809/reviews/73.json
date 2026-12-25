@@ -1,0 +1,43 @@
+{
+  "questionKey": "+dTmkfkXQb+f",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The function charges 40 euros on a holiday when 80 is right, yet the test suite is green. Why did the suite not catch it?",
+  "inferredObjective": "The player sees that a green test can assert the same mistake as the code, because the expected value itself is wrong.",
+  "inferredConcept": "A test is only as correct as its expected value",
+  "givenInformation": [
+    "The price is 40 euros a day and 80 euros on a public holiday",
+    "An AI wrote the function and the tests",
+    "All tests pass",
+    "One test expects 40 euros for Friday 25 December",
+    "25 December is a public holiday, and a customer pays 40 euros"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The rule gives 80 euros for that day. The test expects 40 and the function gives 40, so the test passes on a wrong price.",
+  "confidence": 0.98,
+  "decisiveClues": ["80 euros on a public holiday", "Friday 25 December costs 40 euros.", "That day is a public holiday, and a customer pays 40 euros."],
+  "assumedKnowledge": ["A test passes when the result equals the expected value that the test states"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The holiday price applies on 25 December", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The quoted test compares the amount of the function with 40 euros", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Missing edge cases are the usual reason that a green suite hides a fault, and a weekday holiday is an edge case.", "assumptions": ["No test uses such a date"], "contradictsScenario": true, "standing": "wrong", "reason": "The quoted test uses Friday 25 December, a public holiday on a weekday.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A stale build can make tests pass while customers get other behavior.", "assumptions": ["The tested version differs from the live version"], "contradictsScenario": false, "standing": "wrong", "reason": "The test expects 40 and the live price is 40, so the two agree and a version difference explains nothing.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The author of the code repeated its wrong assumption in the test, so both agree on 40.", "assumptions": ["The rule of 80 euros is the right one"], "contradictsScenario": false, "standing": "defensible", "reason": "The stated test and the stated price show exactly this.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Generated tests often have weak assertions that check only that a value exists.", "assumptions": ["The tests do not compare the amount"], "contradictsScenario": true, "standing": "wrong", "reason": "The quoted test names the amount of 40 euros.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "uIxlKgSCWJO0",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "What a screen shows does not have to come from the data source that you expect. If that source is empty, the value was written somewhere else, often in the code.",
+    "situation": "A generated weather widget shows 21 degrees. You disconnect the network and clear all stored data, and after a restart the widget still shows 21 degrees. You must decide if the widget is ready for a demonstration with live weather.",
+    "action": "Do not accept the widget as live. Look for a fixed value in the code, and connect the widget to the weather service before the demonstration.",
+    "difference": "The person decides if a feature is ready, and the evidence is a value that stays without a network. There is no table, count or query, and the expected source is an external service.",
+    "stopsWhere": "It gives no advice when the source has data but the screen shows wrong data. A bad query or a render defect is then possible, and an empty source no longer excludes them.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It concludes that the customers are \"most likely example data, written into the frontend as an array\", which is the hard-coded array of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The empty table, the twelve customers, the WHERE clause, the JOIN and the loop all appear in the question. The benchmarks are background and not a fact of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It derives the answer: an empty table gives a query no rows, so the records must be in the code itself.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A JOIN is a familiar source of extra rows. The text says that it \"can repeat a row, but it needs a first row to repeat\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The conclusion about this app has \"most likely\", the finding has \"In two benchmarks of 2026\", and the advice comes after \"Next time\". The evidence calls the second source a study and not a benchmark, but the reported result does not exceed the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year and the fact that only two sources exist are given. The number of agents does not change where a player searches when the table is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a check for work: \"compare the screen with the table before you count a list as finished\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The count of 0 and the only database are in the setup. The example data is the conclusion and not a new input to it.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that projects failed in the data layer and gives no reason for that result.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "\"Data on a screen can come from the code itself\" is the idea, and \"The table is empty\" is the deciding fact. The benchmarks come near the end.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a displayed value can be written in the code decides the case of a weather widget that works without a network.", "suggestedFix": "" }
+  ]
+}

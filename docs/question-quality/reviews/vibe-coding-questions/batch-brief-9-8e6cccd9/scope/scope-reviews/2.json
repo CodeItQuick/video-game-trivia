@@ -1,0 +1,100 @@
+{
+  "questionKey": "Bsij0Jts79l/",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A person who compares two SQL queries that an AI tool offers.",
+      "inEvidence": "Non-programmers who chose between candidate SQL programs from Codex, and 18 users who checked LLM data-wrangling scripts.",
+      "standing": "match",
+      "explanation": "\"An AI tool offers two PostgreSQL queries\" is one case of \"candidate SQL programs\". The reader who judges them has the role that the study participants had.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The person runs both queries on a small table with a total that is known from a hand count, and adds one row.",
+      "inEvidence": "People saw the outputs of candidate programs \"on chosen inputs\".",
+      "standing": "match",
+      "explanation": "A small table with one selected extra row is a chosen concrete input. The person compares outputs, as in the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The row with NULL as phone makes one query return the right total and the other a wrong total.",
+      "inEvidence": "The choice between candidate programs by their outputs agreed with expert annotators at 75 percent accuracy.",
+      "standing": "match",
+      "explanation": "The question asks for the input that lets a person choose the right candidate, which is the activity that was measured. The claim does not give the fact that COUNT(phone) skips NULL. That fact is a detail of the example and not a research result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A well-selected input shows which query is right.",
+      "inEvidence": "\"Checking behavior on concrete inputs lets people judge programs\".",
+      "standing": "match",
+      "explanation": "Both go from a concrete input to a judgment about the program.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question gives no accuracy figure and does not say that such a test finds each error.",
+      "inEvidence": "One 2022 text-to-SQL study and one 2025 study of 18 users.",
+      "standing": "match",
+      "explanation": "The example stays with SQL and with a check by a person, so the small samples do not change the answer or its use.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One row separates these two queries.",
+      "inEvidence": "Moderate grade, with 75 percent accuracy for the judgments of people.",
+      "standing": "match",
+      "explanation": "The certain tone is about the output of two visible queries on one row. The question does not promise that people always judge correctly.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"non-programmers choosing between the outputs of candidate SQL programs on chosen inputs\" and \"a 2025 study of 18 users in which tests ... improved detection of issues\". The words show set tasks and a comparison, but they do not state a random assignment."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The added row makes the two outputs differ.",
+      "inEvidence": "Concrete inputs let people judge programs, and shown tests improved detection.",
+      "severity": "none",
+      "explanation": "\"Makes only one query return the right total\" describes how the queries run. It is not a causal statement about people.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One person tests two queries.",
+      "inEvidence": "A group accuracy of 75 percent.",
+      "severity": "none",
+      "explanation": "The question does not say that this person will judge correctly because the group did.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The NULL row separates the queries.",
+      "inEvidence": "The rate in the claim is about human choices.",
+      "severity": "none",
+      "explanation": "No rate becomes an \"always\". The result for the two given queries is fixed by their text.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question asks for a test row, not for the reason of a system failure.",
+      "inEvidence": "Agreement across a set of text-to-SQL tasks.",
+      "severity": "none",
+      "explanation": "No benchmark difference is used to explain a failure of the AI tool.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI tool and two PostgreSQL queries.",
+      "inEvidence": "Codex candidates in 2022 and LLM scripts in 2025.",
+      "severity": "none",
+      "explanation": "The question makes no statement about all tools. The tool only supplies the two candidates that the person tests.",
+      "suggestedFix": ""
+    }
+  ]
+}

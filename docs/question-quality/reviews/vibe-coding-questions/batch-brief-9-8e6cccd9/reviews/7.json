@@ -1,0 +1,37 @@
+{
+  "questionKey": "otLV7NJe/Ejl",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An Express route formats a Date into HTML text. Which machine or party supplies the time zone for that formatting?",
+  "inferredObjective": "The player can tell where date formatting runs, and so which time zone it uses.",
+  "inferredConcept": "Code uses the environment of the machine that runs it, so server rendering uses the settings of the server.",
+  "givenInformation": ["The Express route builds the HTML", "toLocaleDateString gets a locale and no time zone", "The response contains the finished day as text", "startsAt is a JavaScript Date", "Only evening talks show a wrong day"],
+  "selectedAnswer": "A",
+  "selectedReason": "The call to toLocaleDateString runs in Node, with no timeZone option, so it uses the time zone of the server process. The browser receives only finished text.",
+  "confidence": 0.97,
+  "decisiveClues": ["This Express code builds the page", ".toLocaleDateString('en-US')", "res.send(`<p>${day}</p>`)"],
+  "assumedKnowledge": ["Express code runs on the server", "toLocaleDateString uses the time zone of its runtime by default", "A JavaScript Date holds an instant and no time zone", "'en-US' sets the format and not the time zone"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "toLocaleDateString without a timeZone option uses the zone of the runtime", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "startsAt holds the correct instant", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The server turns the instant into a day before it sends the page.", "assumptions": ["The formatting uses the zone of the Node process"], "contradictsScenario": false, "standing": "defensible", "reason": "The code runs in Express and passes no other time zone.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The stored value can carry the zone of the database, and the page repeats it.", "assumptions": ["The value keeps a time zone after it is loaded"], "contradictsScenario": true, "standing": "wrong", "reason": "startsAt is a JavaScript Date, which holds only an instant.", "resolvedBy": "" },
+    { "answer": "C", "argument": "toLocaleDateString normally shows the local date of the user, and only some viewers see the problem.", "assumptions": ["The method runs in the browser"], "contradictsScenario": true, "standing": "wrong", "reason": "The method runs in the route, and the browser gets plain text.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The organizer entered the time in a local zone, so that zone can stay with the talk.", "assumptions": ["The talk stores the zone of its author and the code uses it"], "contradictsScenario": true, "standing": "wrong", "reason": "The code reads no zone from the talk or from an account.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

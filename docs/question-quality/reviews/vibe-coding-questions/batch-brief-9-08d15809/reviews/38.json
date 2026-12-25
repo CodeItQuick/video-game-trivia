@@ -1,0 +1,67 @@
+{
+  "questionKey": "E+VytPheEjGg",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Six turns of a dice game showed turns and addition, but nobody came near 20 points. Which test makes the untested rule run?",
+  "inferredObjective": "The player can find the requirement that no test reached, and can choose a start state that triggers it.",
+  "inferredConcept": "Set up the state at a boundary so that an untested rule runs",
+  "givenInformation": [
+    "Two players take turns",
+    "Each turn adds one dice roll",
+    "The first player with 20 or more points wins",
+    "The game starts, and the scores are added correctly over six turns",
+    "The best score so far is 11"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The rule for the win did not run, because no score reached 20. From 19 points, any roll reaches at least 20, so one turn shows if the game declares a winner.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "the first player with 20 or more points wins",
+    "the best score is 11"
+  ],
+  "assumedKnowledge": [
+    "A tester can set a start score to reach a rare state quickly"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "A dice roll adds at least one point", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The start score of the game can be changed for a test", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "One roll from 19 always crosses the limit, so the win must appear.", "assumptions": ["The tester can set the score"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only test that makes the rule for the win run.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A phone is a new environment, and the game was not seen there.", "assumptions": ["The device counts as a rule of the game"], "contradictsScenario": true, "standing": "wrong", "reason": "Three rolls for each player give at most 18 points, so no player can win, and the device is not a rule.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The list shows at once if the code contains a rule for the win.", "assumptions": ["The description of the tool agrees with the behavior"], "contradictsScenario": false, "standing": "wrong", "reason": "A list is a claim about the code, and it does not show the rule in action.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Written scores make a small error in the addition visible.", "assumptions": ["The addition is still in doubt"], "contradictsScenario": true, "standing": "wrong", "reason": "The addition is already checked, and six turns cannot reach 20 points for a player.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "The game starts with no error.", "reason": "The six played turns already show that the game starts." }
+  ],
+  "unclearPhrases": [
+    { "quote": "a rule that you have not seen at work", "developerSays": "a rule that you have not tested yet" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The words \"not seen at work\" can also mean \"not seen at your job\" for a moment, and they are not the usual words for an untested rule.",
+      "recommendation": "Write \"Which test checks a rule that your six turns did not reach?\""
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"The game starts with no error.\" adds nothing, because you then play six turns.",
+      "recommendation": "Delete the sentence."
+    }
+  ],
+  "verdict": "keep"
+}

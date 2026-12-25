@@ -1,0 +1,100 @@
+{
+  "questionKey": "Pc/UmwisAvZJ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A first-time builder and a software person who rate the same AI-generated app.",
+      "inEvidence": "Non-coders, novices and professional developers who vibe code.",
+      "standing": "match",
+      "explanation": "\"First-time builder\" is a novice, and the player stands for the experienced side of the comparison.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Both persons give 8/10, and the novice relies on one passing test.",
+      "inEvidence": "Groups perceive quality similarly, but verify it with different capacity.",
+      "standing": "match",
+      "explanation": "Equal ratings with a weak basis on the novice side are an example of the pattern in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A passing test with a mocked getTemp does not show that the app reads the real weather service.",
+      "inEvidence": "Perceived quality, and the capacity to evaluate, debug and verify software.",
+      "standing": "wider",
+      "explanation": "The equal ratings come from the finding, but the correct answer does not. The finding reports that the capacity to verify differs. It does not report what a test with a mock proves. The missing fact is that vi.fn() with mockResolvedValue replaces the real call.",
+      "suggestedFix": "Ask what the two equal ratings leave open about the two raters, with the answer that their capacity to verify the app can differ, or add a claim about tests that mock the dependency."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The rating of the less experienced person has the weaker check behind it.",
+      "inEvidence": "The capacity to verify \"differs with experience\", and advanced students gave far more context than introductory students.",
+      "standing": "match",
+      "explanation": "The novice has the gap in verification, which agrees with the direction of the student result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One pair of raters and one test, without a general rule about novices.",
+      "inEvidence": "A survey of 162 vibe coders and a think-aloud study with students on Replit.",
+      "standing": "match",
+      "explanation": "The answer does not change with the sample or the platform, and the question gives no rate that depends on them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The test \"leaves open\" one statement.",
+      "inEvidence": "Moderate grade for the difference between experience levels.",
+      "standing": "match",
+      "explanation": "\"Leave open\" does not say that the app fails to call the service. The certainty concerns the shown test and not the research result.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2026 survey of 162 vibe coders, and a 2025 think-aloud study\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The setup puts the novice and the weak test together, without a causal word.",
+      "inEvidence": "An association between experience and the capacity to verify.",
+      "severity": "none",
+      "explanation": "The question does not say that low experience caused the choice of the test.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One first-time builder rests a rating on a mocked test.",
+      "inEvidence": "Differences between groups of users.",
+      "severity": "none",
+      "explanation": "The behavior of the builder is a given fact of the scenario, not a prediction from the group result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No statement about how often novices rely on such tests.",
+      "inEvidence": "The claim gives no rate for this behavior.",
+      "severity": "none",
+      "explanation": "The word \"open\" also keeps the state of the app uncertain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question names a gap in a test, not the reason for a failure.",
+      "inEvidence": "No benchmark is used.",
+      "severity": "none",
+      "explanation": "The test passes and the app is not said to be broken.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A builder of a weather app with no named tool.",
+      "inEvidence": "Survey respondents with mixed experience, and students on Replit.",
+      "severity": "none",
+      "explanation": "The survey covers the comparison of novices and professionals, so the scene does not depend on the students alone.",
+      "suggestedFix": ""
+    }
+  ]
+}

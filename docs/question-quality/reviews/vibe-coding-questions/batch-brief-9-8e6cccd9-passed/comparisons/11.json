@@ -1,0 +1,7 @@
+{
+  "questionKey": "jfnHgVobA895",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to replace the unclear word \"empty\" with an exact rule that fits the intention of the developer. The reviewer adds the case that slipped through, which is the three spaces of the setup. The player chooses a sentence for the prompt, so practical-application fits. The knowledge of trim() and of string length serves that choice.",
+  "flags": []
+}

@@ -1,0 +1,97 @@
+{
+  "questionKey": "OnaQ/MhYElFZ",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Agents wrote almost everything in 41% of sessions, and people wrote everything in 25%. If any agent code in payment work triggers a second review, how many of 100 payment sessions need one?",
+  "inferredObjective": "The player applies a review rule to a distribution and counts the mixed sessions that the text does not name.",
+  "inferredConcept": "A rule on \"any\" covers the complement of \"none\", mixed cases included",
+  "givenInformation": [
+    "The agent wrote virtually all committed code in 41% of sessions.",
+    "A person wrote all of it in 25%.",
+    "The project expects the same shares.",
+    "Payment code gets a second reader if an agent wrote any of it."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Only the 25 sessions with purely human code escape the rule. The other 75 hold some agent code: 41 almost entirely and about 34 in part.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "A person wrote all of it in 25%.",
+    "if an agent wrote any of it"
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The project has the same shares as the dataset.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The shares of the project hold for its payment sessions too.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Each session that is not purely human has some committed agent code.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Only sessions in which the agent wrote the code count as agent sessions.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The rule says \"if an agent wrote any of it\", so mixed sessions count."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "100 minus the 25 sessions without agent code leaves 75 that meet the rule.",
+      "assumptions": ["Sessions divide into purely human, mixed and almost purely agent"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It includes the mixed sessions, which the word \"any\" requires.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The 25% is a stated share, and careful human work on payment code deserves a second look.",
+      "assumptions": ["The rule applies to human code"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Those are exactly the sessions that the rule leaves out.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The sessions outside the 41% are about 59, and a person worked in all of them.",
+      "assumptions": ["The rule targets sessions with human participation"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "This count drops the sessions with the most agent code and keeps the purely human ones.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The agent wrote the code in 41% of sessions, so about 40 need the extra review.",
+      "assumptions": ["Mixed sessions do not count"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The rule needs only some agent code, and about 34 more sessions have it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "In a 2026 dataset of open-source sessions with coding agents", "reason": "The year and the source of the shares play no part in the count, because the project adopts the shares." }
+  ],
+  "unclearPhrases": [
+    { "quote": "a second reader", "developerSays": "a second reviewer" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "Developers call the person who checks code a reviewer. \"Payment code gets a second reader\" is a stiff phrase for a second code review.",
+      "recommendation": "Write \"second reviewer\" in the setup and in the question."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,38 @@
+{
+  "questionKey": "5IWvk7gtIWZR",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A cart disappears now and then after a reload. From the cookie header, what must a person do before the reload to see the bug each time?",
+  "inferredObjective": "The player can read a cookie lifetime and turn an intermittent bug into exact steps.",
+  "inferredConcept": "State with a fixed lifetime disappears when it expires, so the elapsed time is a step of the reproduction.",
+  "givenInformation": ["The bug appears only sometimes", "The server finds the cart by its cookie", "The cookie is set once, with the first item", "The cookie has Max-Age=3600"],
+  "selectedAnswer": "D",
+  "selectedReason": "Max-Age is in seconds, so the cookie expires after one hour, and nothing renews it. A reload after that sends no cartId, and the server finds no cart.",
+  "confidence": 0.98,
+  "decisiveClues": ["Max-Age=3600", "which it sets once, with the first item"],
+  "assumedKnowledge": ["Max-Age is a number of seconds", "A cookie with Max-Age survives a browser restart", "Tabs of one browser share cookies"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "Max-Age counts seconds", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The server does not renew the cookie on later requests", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The browser is not in private mode and does not clear cookies at exit", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The lifetime is 3600, and many timers in JavaScript use milliseconds, so the cookie is gone after 3.6 seconds.", "assumptions": ["Max-Age is in milliseconds"], "contradictsScenario": true, "standing": "wrong", "reason": "The Max-Age attribute of a cookie is in seconds.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A new tab can start its own session, so the cart does not follow.", "assumptions": ["Cookies belong to one tab"], "contradictsScenario": true, "standing": "wrong", "reason": "Tabs of the same browser share cookies. Only sessionStorage belongs to a tab.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Signed-out visitors often lose session cookies when the browser closes.", "assumptions": ["The cookie is a session cookie, or the browser clears cookies at exit"], "contradictsScenario": true, "standing": "wrong", "reason": "The cookie has a Max-Age, so it persists across a restart until it expires.", "resolvedBy": "" },
+    { "answer": "D", "argument": "After an hour the browser drops the cookie, so each reload shows an empty cart.", "assumptions": ["Max-Age is in seconds", "The cookie is not renewed"], "contradictsScenario": false, "standing": "defensible", "reason": "The header and the single set of the cookie make the expiry certain.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

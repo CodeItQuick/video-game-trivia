@@ -1,0 +1,49 @@
+{
+  "questionKey": "WbTHg59FmMiq",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A person without coding skills owns four generated tools. From lifetime and type of code, decide which one most needs somebody who can repair it.",
+  "inferredObjective": "The player can judge the maintenance risk of a tool from its lifetime and its external dependencies, not from its size.",
+  "inferredConcept": "Software that depends on an external system for a long time needs maintenance even when nobody changes it.",
+  "givenInformation": [
+    "The owner cannot code.",
+    "All four tools work today.",
+    "The login prototype is in use only until Friday.",
+    "The help page is static HTML.",
+    "The stock dashboard is in use all year and calls a vendor API.",
+    "The unit converter is in use all year, has 900 lines and uses no network."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The dashboard runs all year and depends on an API that the vendor can change or stop, so it can break without a change on your side.",
+  "confidence": 0.96,
+  "decisiveClues": ["| Stock dashboard | All year | Calls a vendor API |", "900 lines, no network", "Until Friday"],
+  "assumedKnowledge": ["Vendor APIs change, expire keys and go down.", "Self-contained code with stable rules keeps its behavior."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The dashboard stays in use all year.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An external API can change during a year and break its client.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Conversion rules for units are stable, so the converter needs few changes.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The need for a maintainer follows from the amount of code.", "answer": "C", "removedByText": true, "resolvedBy": "The table says that the converter has no network and that it works today, so its size alone creates no work." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A login handles credentials, and twelve screens are many parts for a person who cannot code.", "assumptions": ["The prototype becomes a real login."], "contradictsScenario": true, "standing": "wrong", "reason": "It is a prototype that goes out of use on Friday, so there is almost no time in which it needs maintenance.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The page serves readers all year, and its text becomes outdated.", "assumptions": ["Text updates need a developer."], "contradictsScenario": false, "standing": "wrong", "reason": "Static HTML has no logic or dependency that fails, and a text edit is a small job.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Nine hundred generated lines that the owner cannot read are hard to repair when a bug appears.", "assumptions": ["The converter needs regular changes."], "contradictsScenario": false, "standing": "wrong", "reason": "The code works, uses no outside system and applies rules that rarely change, so a failure is less likely than at an API client.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The vendor controls half of the system and can change its format, its keys or its limits at any time in the year.", "assumptions": ["The API does not stay frozen."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only tool that has both a long life and a dependency outside the control of the owner.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most needs", "decidedBy": "The chance that the tool breaks during its use and then needs a code change. The table gives the evidence with its columns for lifetime and code.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

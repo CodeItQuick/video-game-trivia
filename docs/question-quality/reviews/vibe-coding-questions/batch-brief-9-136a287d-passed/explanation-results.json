@@ -1,0 +1,285 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "results": [
+    {
+      "position": 49,
+      "questionKey": "OWgj24tUV7y4",
+      "explanationKey": "hzA/iP4yAhmO",
+      "promptVersion": "explanation-brief-2",
+      "status": "revise",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "When several people work in parallel, they must first agree together on the decisions that all their parts depend on.",
+        "situation": "Three technical writers will each document one module of a product, and the guides become one handbook. Each writer has a different word for the same user role, and the release is in two weeks.",
+        "action": "Before anyone writes a page, meet and settle the shared terms and the page structure. Then let each writer work alone.",
+        "difference": "The task is to write a handbook, with no code, no interface and no agents. The deciding fact is that the terms conflict between the parts, not that two sides of a program must connect.",
+        "stopsWhere": "It gives no advice for a person who works alone, or for parts that share nothing. It gives the wrong advice when nobody knows enough yet to settle the decision, and a short trial must come first.",
+        "kind": "new-situation"
+      },
+      "failures": [
+        {
+          "check": "separates-inference",
+          "reason": "\"In 20 other experiments from 2026, instructions from an AI often made results worse\" is stated as a research result, but the only claim in the evidence is about teamwork against expertise and access to AI. It has no 20 experiments and nothing about instructions from an AI.",
+          "suggestedFix": "Add the claim that holds the 20 experiments to the evidence of the question. If no such claim exists, replace the sentence with the reason that one agent that writes all prompts takes the shared decisions away from the team."
+        }
+      ]
+    },
+    {
+      "position": 57,
+      "questionKey": "2TTpdUXsS8SN",
+      "explanationKey": "Poy8Y1VkRTqz",
+      "promptVersion": "explanation-brief-2",
+      "status": "revise",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "You hand validation to the AI when it judges the result and you see no evidence of your own, so look at a piece of the real result before a step that accepts the work.",
+        "situation": "An agent copied customer records to a new database. It offers to compare the two databases itself and to delete the old one if it finds them equal. The old database has no backup.",
+        "action": "Do not let the agent judge and delete. Ask it for some records from both databases, read them, and then decide on the deletion.",
+        "difference": "The task is to approve the deletion of data, not to recognize a message about a code change. The deciding fact is that the agent's own comparison triggers a step with no way back, not that a test command returns an exit code.",
+        "stopsWhere": "It gives no advice when a person cannot judge the evidence, such as the output of a cryptographic function. A look at the bytes shows nothing there, and an independent check is necessary.",
+        "kind": "new-situation"
+      },
+      "failures": [
+        {
+          "check": "starts-with-principle",
+          "reason": "The first sentence gives the general idea. The second, \"Exit code 0 means that a command succeeded\", is a definition. The deciding fact, that the agent \"runs the check, judges it and commits\", comes only in the third sentence.",
+          "suggestedFix": "Move the sentence about \"commit if it exits with 0\" to the second place, and put the meaning of exit code 0 after it."
+        }
+      ]
+    },
+    {
+      "position": 99,
+      "questionKey": "lWMUhx9fHSB2",
+      "explanationKey": "A26SuWEreMHL",
+      "promptVersion": "explanation-brief-2",
+      "status": "revise",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "Text is readable only when its color differs enough from what is behind it, so measure that difference before a release.",
+        "situation": "A team adds white captions to a product video. The captions are clear in the dark first scene, but later scenes show snow and a white office.",
+        "action": "Compare the captions with the brightest scenes, and put a dark box behind the text so that the difference stays large in each scene.",
+        "difference": "The task is to design captions for a video, not to find a fault in a stylesheet. The deciding fact is a background that changes during the video, and no color value is given.",
+        "stopsWhere": "It gives no advice when the contrast is high but the text is still hard to read, such as very small letters or a line that disappears after half a second.",
+        "kind": "new-situation"
+      },
+      "failures": [
+        {
+          "check": "starts-with-principle",
+          "reason": "The first sentence gives the general idea. The second explains hex notation (\"00 is the darkest value of a channel\"), which is not a fact of the scenario. The deciding fact, light gray text on a white card, comes only in the third sentence.",
+          "suggestedFix": "Put \"#cccccc is a light gray on a white card, and its contrast is too low\" in the second place, and move the sentence about hex values after it."
+        }
+      ]
+    },
+    {
+      "position": 99,
+      "questionKey": "lWMUhx9fHSB2",
+      "explanationKey": "ChEZRTYp+Q4B",
+      "promptVersion": "explanation-brief-2",
+      "status": "revise",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "Text is readable only if its color differs enough from what is behind it, so judge the pair of colors and not the text color alone.",
+        "situation": "A marketing page puts a white caption across a full-width photo. The left half of the photo is a dark forest, and the right half is a bright, almost white sky. The caption runs over both halves.",
+        "action": "Measure the caption against the bright sky too. Then move it to the forest side or put a dark band behind it, because white on the sky does not differ enough.",
+        "difference": "The task is to place a caption on an image, not to find the defect in a style sheet. The deciding fact is a background that changes under one text color, so no single pair of hex values gives the answer.",
+        "stopsWhere": "A form marks invalid fields only with a red border. The border can have strong contrast, but a color-blind person can still miss its meaning, and the principle says nothing about meaning carried by color alone.",
+        "kind": "new-situation"
+      },
+      "failures": [
+        {
+          "check": "separates-inference",
+          "reason": "It says that the 2025 evaluation of 50 interfaces from five design tools 'found contrast, target size and screen reader problems'. The claim gives these three problems to design tools and website builders together, and the boundary ties the screen reader test to three website builders in 2024. The evidence does not show that the 2025 evaluation found screen reader problems.",
+          "suggestedFix": "Change the end of the study sentence to 'found contrast and target size problems', or name the 2024 test of website builders as the source of the screen reader problems."
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "vVK+CvRSBuFO",
+      "explanationKey": "++0GPRZ8FsNP",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "When two results of one request differ, first look for a decision that the request did not make, and close it with an example on each side of the line.",
+        "situation": "Two testers get the ticket \"Reject files over the 5 MB limit\". One test suite reports a defect and the other passes on the same build. The first suite counts 5 MB as 5,000,000 bytes, and the second counts it as 5,242,880 bytes.",
+        "action": "Do not file a defect against the upload code yet. Decide which size the ticket means, and add one file that must pass and one that must be rejected.",
+        "difference": "The task is to settle a conflict between two test reports, not to read two search queries. The deciding fact is the unit of a limit, not the match rule of a text comparison.",
+        "stopsWhere": "It gives the wrong advice when the request did state the choice and one result ignores it. Then the difference is a real bug, and a clearer request does not repair it.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 14,
+      "questionKey": "N7h3UJyR7qFY",
+      "explanationKey": "WSkSDnsOOMNw",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Judge the size of a piece of work by what it starts from and what it delivers. The steps hidden between the two show if it is one part or the whole task.",
+        "situation": "A team lead assigns first tickets to a new colleague for an email alert feature. One ticket says \"from the raw server logs, send the weekly error email\". Another says \"from a list of error counts, produce the email text\".",
+        "action": "Give the second ticket first. Its input and output are one step apart, and the text can be compared with the counts. The first ticket hides the log parse, the count and the delivery.",
+        "difference": "The task is to assign work to a person, not to write a function request for a model. The deciding fact is the distance between raw logs and a sent email, and the small part is at the end of the chain, not at its start.",
+        "stopsWhere": "It gives no advice when the steps cannot be separated, such as a layout where each element depends on the others. A count of steps also does not show that one single step is very hard.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 20,
+      "questionKey": "9Wueeg3QrGBI",
+      "explanationKey": "StQ5Qvbu4PGQ",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "Agreement between two results proves little when both come from the same source. Check against something that did not use that source.",
+        "situation": "Two analysts report the same revenue for March. Both took the figures from one exported spreadsheet, and that export left out refunds. The finance lead wants to publish the number because the two reports match.",
+        "action": "Do not treat the match as proof. Compare the number with the bank statement or the payment provider, which did not come from the export.",
+        "difference": "The task is to approve a financial figure, not to find a wrong line in a prompt. The deciding fact is a shared export with missing refunds, not a method that counts from 0.",
+        "stopsWhere": "It gives no advice when no independent reference exists, such as a forecast. It also does not help when the two results differ, because then a shared mistake is not the first suspect.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 31,
+      "questionKey": "n/TnbeKgaWzW",
+      "explanationKey": "OzZJCPhnlS5v",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Keep a new rule in the existing unit while the data of that unit is enough to apply it. Split when the rule needs data from another place, because that access can fail on its own.",
+        "situation": "A checkout form has a component that validates a credit card number as the user types. The team wants two additions: a checksum on the digits, and a check that the card is not on the fraud list of the payment provider.",
+        "action": "Add the checksum to the present validator and its tests. Make the fraud check a separate task with its own tests, including a test for a provider that does not answer.",
+        "difference": "The task is to plan work on payment validation, not to extend a text conversion. The deciding fact is a call to an outside provider that can be down, not a clash between two titles on one site.",
+        "stopsWhere": "It gives the wrong advice when a rule needs no new data but is large, such as a parser for all address formats. That rule can deserve its own prompt although all its data is present.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 39,
+      "questionKey": "BNvFie7gcuDb",
+      "explanationKey": "BLPPMl6HRAPr",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "After several failed corrections that each keep all the earlier work, the option that people overlook is a new start from the present goal.",
+        "situation": "An analyst has a spreadsheet formula for shipping cost. Four times, a new exception was wrapped around the old formula, and the cost for islands is still wrong. The price rules now fit on five lines.",
+        "action": "Stop the next exception. Write a new formula from the five present rules, and compare its results with the known orders.",
+        "difference": "The task is to repair a calculation by hand, with no model and no prompt. The deciding fact is that the present rules are short enough to write again, not that a log shows a missing step.",
+        "stopsWhere": "It gives the wrong advice when the last correction almost worked or when the cause is outside the text, such as an old deployment. A new start then loses good work and repeats the fault.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 49,
+      "questionKey": "OWgj24tUV7y4",
+      "explanationKey": "ugxwvun/XHkm",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "When several people each direct their own agent, the people must first agree with each other on every decision that their parts share.",
+        "situation": "Two analysts each have an agent clean the sales file of one region. The totals will be added in one board report. One region counts a customer as active after 30 days, and the other after 90 days.",
+        "action": "The two analysts agree on one definition of an active customer before either of them prompts an agent to clean a file.",
+        "difference": "The task is a data report, not the start of an app, and there is no API or interface between two sides of code. The deciding fact is a business definition that conflicts between the two inputs.",
+        "stopsWhere": "One person builds a throwaway prototype alone with one agent. No other person shares a decision, so the principle gives no advice about the first step.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 57,
+      "questionKey": "2TTpdUXsS8SN",
+      "explanationKey": "gz40vZIdm+Kz",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "If the AI decides that its own work is right and you see none of the material behind that decision, you gave the validation away. Ask for the material and judge it yourself.",
+        "situation": "A product manager has an AI summarize 40 customer interviews for a public report. The planned message is: 'Check that the summary is accurate, then publish it.' No quotes from the interviews appear in the chat.",
+        "action": "Do not send that message. Ask for the quotes behind some statements, compare them with the summary, and publish after that.",
+        "difference": "The work is a text summary for the public, with no code, test command or commit. The deciding fact is that the source quotes are absent, not that an exit code triggers the next step.",
+        "stopsWhere": "The person cannot judge the material, for example a proof in a field that the person does not know. To see it does not validate it, and the principle does not say who must check instead.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 71,
+      "questionKey": "ZUBlnGhfCWO5",
+      "explanationKey": "enfxKB7BPdKd",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A score predicts results only for work that resembles the tasks behind the score, so inspect the tasks before you use the number.",
+        "situation": "A team chooses a speech-to-text service for calls from noisy building sites. The vendor reports 98% word accuracy, and its sample files are audiobooks that were read in a studio.",
+        "action": "Do not use the 98% for the decision. Listen to the sample files, see that they differ from the calls, and measure the service on some recorded calls.",
+        "difference": "The task is to select a service, not to forecast a pass rate. The deciding fact is the sound quality of the test audio, not the size of the generated program, and no second score exists that fits the work.",
+        "stopsWhere": "It gives no advice when the tasks look alike but the score is unsound for another reason, such as test answers that were in the training data of the model.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 85,
+      "questionKey": "OnaQ/MhYElFZ",
+      "explanationKey": "ooMQVSs3A7hC",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "Find out exactly which cases a rule includes. A rule about \"any\" also includes the mixed cases, and not only the extreme ones.",
+        "situation": "After a data leak, a company must notify each customer who lost any personal data. The incident report has a list of accounts that were copied completely and a list of accounts that were not touched. Other accounts were copied in part and are on neither list.",
+        "action": "Notify every customer who is not on the untouched list, so that the customers with a partial copy also get the message.",
+        "difference": "The task is to decide who gets a legal notice, not to estimate the work of reviewers from percentages. The deciding fact is that a partial copy is on no list, and no calculation is necessary.",
+        "stopsWhere": "It gives no advice when the rule itself is unclear, such as a rule for \"significant\" exposure. Then the mixed cases need a threshold that the principle does not supply.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 90,
+      "questionKey": "il8O1USMrz5B",
+      "explanationKey": "8+komthv9i3g",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "An aid that lets people see and correct the work of an AI removes some errors and not all, so expect a remainder and give the most important items a second check.",
+        "situation": "An AI reads end dates from supplier contracts and highlights the sentence that it used. A clerk corrects wrong dates. A few contracts renew for five years if the company misses the date, and the others renew for one month.",
+        "action": "Keep the highlights, and have a second person read the dates of the five-year contracts, because some wrong dates will pass the clerk.",
+        "difference": "The task is to place a second check, not to calculate a number of failures. The deciding fact is the unequal cost of a missed date, and no success rate is given.",
+        "stopsWhere": "It gives too little advice when each error is very expensive, such as a dose of medicine. A second check for only some items is not enough there.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 99,
+      "questionKey": "lWMUhx9fHSB2",
+      "explanationKey": "4YYJPA4dGlTm",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "Text is readable only when its color differs enough from the color behind it, so legibility depends on the pair of colors and must be measured.",
+        "situation": "A team adds a dark theme to a settings page that passed its contrast check. The change sets the page background from white to #121212. The body text keeps its fixed color #222222. A developer wants to skip the accessibility check because no text style changed.",
+        "action": "Do not skip the check. The text and the new background are both near black, so measure the pair again and give the text a light color in the dark theme.",
+        "difference": "The task is to decide if a theme change needs a new check, not to name the defect in a list of styles. The deciding fact is that the background changed while an accepted text color stayed the same. In the question, the text color itself is a pale gray on a fixed white card.",
+        "stopsWhere": "It gives no advice when color difference is not the problem, such as an icon button without an accessible name. A screen reader user cannot identify that button at any contrast.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

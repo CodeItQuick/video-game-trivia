@@ -1,0 +1,39 @@
+{
+  "questionKey": "DcPmKFT79KWf",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The same files and the same setup steps start the app on your machine but not on a new one. What is the probable cause?",
+  "inferredObjective": "The player can diagnose a \"works on my machine\" failure as an undocumented dependency of the environment.",
+  "inferredConcept": "Hidden environment dependencies show up only on a clean machine",
+  "givenInformation": ["She is the first other user of the notes", "She follows each step as written", "Her laptop is new", "The files and the steps are the same on both laptops", "The app starts on your laptop"],
+  "selectedAnswer": "C",
+  "selectedReason": "Files and steps are equal, so the difference is the machine. An old laptop holds installed software that a new one lacks, and the notes do not name it.",
+  "confidence": 0.97,
+  "decisiveClues": ["She does each step as you wrote it", "her new laptop", "With the same files and the same steps, it starts on yours"],
+  "assumedKnowledge": ["An app can need a runtime or another program that is installed apart from its files"],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "Her files are the same as yours", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A new laptop does not have the developer tools that yours collected", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A first-time user often slips on a step of long notes.", "assumptions": ["She deviates from the notes"], "contradictsScenario": true, "standing": "wrong", "reason": "You watch her, and she does each step as written.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Files that are not copied, such as a settings file, often break a first start.", "assumptions": ["Her copy is incomplete"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the files are the same.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The only remaining difference is what is installed on each machine.", "assumptions": ["The app needs a separate program"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains why equal files and steps give different results.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Generated code can hold a fault that shows only in some environments, such as a fixed path.", "assumptions": ["The fault depends on the machine"], "contradictsScenario": false, "standing": "wrong", "reason": "The same code starts on your laptop, so a missing dependency of the machine is the simpler and more frequent cause.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The evidence of equal files and steps on two different machines", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

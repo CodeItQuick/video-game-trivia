@@ -1,0 +1,26 @@
+{
+  "explanationKey": "0T5sGxs0duMJ",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A check by an expert covers only the subject of that expert, so each other kind of fault needs a reader who knows it. In this case, a control on the page does not protect the server.",
+    "situation": "An accountant built a payroll tool with an agent and confirmed each tax amount. The tool will run for five years and keeps its records on one disk. Nobody looked at the backups.",
+    "action": "Do not take the confirmed tax amounts as proof that the tool is ready. Ask a person who knows operations to check the backups and the restore.",
+    "difference": "The task is to choose a reviewer before release, and not to explain a leak. The deciding fact is an unchecked backup on one disk, and no route, login or stranger is involved.",
+    "stopsWhere": "The principle does not say which other subjects matter, or how many reviewers are enough. For a throwaway calculation on one laptop, a second reader can cost more than the fault.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"This route sends the samples to each request, and it never checks who asks. So the URL alone is enough\" states the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The login, the route, the HTML of the login page, the SQL code and the cookie are all in the displayed text. No answer is named by letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why the URL works: the handler has no check of the caller, and the login form is only on the page.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For SQL injection, it says that \"the route uses no input, so SQL code in a request changes nothing\", which the code confirms.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text reasons from the server code and reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "With no evidence listed, there is no research limit to give.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to ask a person who knows web servers to check who can call each route.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The missing check, the unused request input and the unread cookie are visible in the code. The load after the login is stated in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains a leak in the scenario from the code, and not a finding of a study.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the limit of one expert. The second, \"A login form on a page does not protect the server behind it\", joins the page login of the scenario to the idea that decides the answer.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The first sentence tells the owner of a payroll tool that correct tax amounts do not cover the backups, and that another reader is necessary.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,667 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 2,
+      "questionKey": "Bsij0Jts79l/",
+      "claimIds": [
+        "vibe_coding-75"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"non-programmers choosing between the outputs of candidate SQL programs on chosen inputs\" and \"a 2025 study of 18 users in which tests ... improved detection of issues\". The words show set tasks and a comparison, but they do not state a random assignment."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 4,
+      "questionKey": "lb3UX1g9UAYr",
+      "claimIds": [
+        "vibe_coding-52"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2026 experience report from one full-stack team on two systems, and the 2025 product team interviews\"."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 5,
+      "questionKey": "aVcPdkJhrB/H",
+      "claimIds": [
+        "vibe_coding-74"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"One 2026 molecular dynamics evaluation of eight state-of-the-art models, a 2025 benchmark of open-source LLMs writing scientific analysis code\"."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 14,
+      "questionKey": "vcXnOgNPFR1j",
+      "claimIds": [
+        "vibe_coding-68"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"A 2023 experiment with ChatGPT\", \"a 2024 quasi-experiment with 50 learners\" and \"a 2025 study of 36 non-major students in which technical expertise ... predicted success\"."
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "population",
+          "inQuestion": "A person who directs an agent and can name functions such as `parseCsv(text)`.",
+          "inEvidence": "Learners and non-major students who built software with ChatGPT.",
+          "standing": "wider",
+          "explanation": "The boundary names \"50 learners\" and \"36 non-major students\". The question speaks to software people without a limit, and the claim does not say that the result holds for them.",
+          "suggestedFix": "Make the person in the setup a beginner who builds the report page with an AI tool."
+        },
+        {
+          "aspect": "outcome",
+          "inQuestion": "The parser is the correct first request, because it can be checked before the next part.",
+          "inEvidence": "A computational thinking score predicted who could develop software. No order of the parts and no check of each part was measured.",
+          "standing": "wider",
+          "explanation": "The claim supports \"break a task into parts\". The setup already gives the three parts, and the question asks which part comes first. The missing fact is a finding that a start with the input step, or a check after each part, gives a better result.",
+          "suggestedFix": "Ask which request splits the task into a part that the agent can act on, and not which part comes first."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "Advice for any person who works with an agent.",
+          "inEvidence": "Learners and students with ChatGPT.",
+          "severity": "minor",
+          "explanation": "The setup moves from students with a chat tool to an unspecified user with an agent. A player who learns the exact finding also divides the task into parts, so the behavior stays the same.",
+          "suggestedFix": "Say in the setup that the person is new to programming."
+        }
+      ]
+    },
+    {
+      "position": 15,
+      "questionKey": "YDePu36Mp+cv",
+      "claimIds": [
+        "vibe_coding-44"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"FullStack-Bench with frontend, backend and database tests, 2026, and six app builder platforms in 2026\"."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 16,
+      "questionKey": "ATNEiIomg83I",
+      "claimIds": [
+        "vibe_coding-12"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Six platforms, three domains and 18 evaluation cells in 2026\", with scores for engineering quality."
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "A private window shows if the server stored the 7.",
+          "inEvidence": "Scores for engineering quality and the presence of a working backend. No method for a user to detect an absent backend was measured.",
+          "standing": "wider",
+          "explanation": "The claim gives the reason for the check, but it does not support the place to look. The missing fact is that a private window does not share the stored data of the normal window, while a reload, a new tab and a restart keep it.",
+          "suggestedFix": "Add a source for the separate storage of a private window, or ask what the shown 7 leaves unproven, with the answer that the server stored it."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 18,
+      "questionKey": "+vNrJOQOEeoy",
+      "claimIds": [
+        "vibe_coding-37"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"ProjDevBench with six agents in 2026\". The second source is a \"backend constraint study\" that names root causes, and the boundary does not describe its method further."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 21,
+      "questionKey": "WAElXnM7Eb61",
+      "claimIds": [
+        "vibe_coding-73"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2026 analysis of 300 LLM-generated UIs\" and a \"2025 evaluation of ChatGPT and Claude output in which expert review found semantic structure barriers\"."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 34,
+      "questionKey": "gmt7BwzSBk4u",
+      "claimIds": [
+        "vibe_coding-65"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"One 2026 study of 300 artifacts from three coding agents\", with a measured share that \"ran out of the box in a clean environment\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 36,
+      "questionKey": "a6oIrtYQTDLE",
+      "claimIds": [
+        "vibe_coding-100"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"VISTA, 14 coding systems in 2026 with a best joint score of 0.553\" is a benchmark, while \"FlowCheck, 23 failures across 4 apps\" and \"a 2026 study of 450 scripts\" count failures in generated work"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 38,
+      "questionKey": "6Onsz/oaW1lJ",
+      "claimIds": [
+        "vibe_coding-97"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Spec2Game, 14 LLMs and 3,330 generated projects\", \"GameXpert-Bench, 97 games across 11 genres\" and \"Boardwalk\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 39,
+      "questionKey": "sGxMpwxgNlPX",
+      "claimIds": [
+        "vibe_coding-88"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"Beginners kept extending a failing prompt\" and \"students whose prompts failed clarified their intent\" describe measured behavior, and no assigned condition is named"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "population",
+          "inQuestion": "\"You\", a person of any experience, with an unnamed current AI tool.",
+          "inEvidence": "120 beginning coders with a code model of 2023, and more than 900 CS1 students with GPT-4o mini.",
+          "standing": "wider",
+          "explanation": "The claim is about novices and two older or small models. The setup names neither a beginner nor a model, so the player applies the advice to each developer and each tool.",
+          "suggestedFix": "Start the setup with a beginner, for example \"A beginner's signup endpoint must return 409\"."
+        },
+        {
+          "aspect": "outcome",
+          "inQuestion": "Which next prompt gets the correct program.",
+          "inEvidence": "What novices do after a failure: they add detail \"even when a fresh one would have worked better\".",
+          "standing": "wider",
+          "explanation": "The finding is mainly about the behavior of the users. It says that a fresh prompt was better in some cases, but it gives no success rate for a fresh prompt against an extended one, or against a prompt with the test output.",
+          "suggestedFix": "Ask what the log shows about the user, for example \"Which option did this user overlook?\", with a new prompt as the answer."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "cause",
+          "inQuestion": "The change to a new prompt makes the 409 more likely.",
+          "inEvidence": "Observed habits of novices, with the remark that a fresh prompt would have worked better in some cases.",
+          "severity": "minor",
+          "explanation": "The question predicts the effect of a change, and the claim names no experiment that compared the two prompts. The claim still points to the same action, so the player does the same thing.",
+          "suggestedFix": "Ask which step beginners tend to miss at this point, and do not ask which prompt gets the 409."
+        },
+        {
+          "kind": "generalization",
+          "inQuestion": "Advice for each developer with each tool.",
+          "inEvidence": "Beginning coders and CS1 students with a code model of 2023 and GPT-4o mini.",
+          "severity": "minor",
+          "explanation": "The step from students to all users is not covered. The advice is a low-cost retry after repeated failures, so the wider belief changes little in what the player does.",
+          "suggestedFix": "Make the user in the setup a beginner."
+        }
+      ]
+    },
+    {
+      "position": 49,
+      "questionKey": "337zUG0kECGP",
+      "claimIds": [
+        "vibe_coding-94"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"A four-week student hackathon\" was observed, and the \"multi-institution study with team experiments of 47 students\" was experimental"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "Whether one type of integration error occurs again in the next feature.",
+          "inEvidence": "\"Hackathon success\" and the results of teams in experiments.",
+          "standing": "different",
+          "explanation": "The studies measured the total result of a team. The claim gives no measure of interface errors, and it does not say that an agreed response format prevents them. That missing fact is what the correct answer needs.",
+          "suggestedFix": "Ask about the result of the team, for example \"Which change is most likely to help the team at this hackathon?\", or link a claim about agreed interfaces."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "cause",
+          "inQuestion": "An agreed response format prevents the error.",
+          "inEvidence": "Success \"depended on team structure and communication\" at a hackathon, and \"strong teamwork beat AI access in team experiments\".",
+          "severity": "minor",
+          "explanation": "The question predicts the effect of a change that no study tested. The experiments support the general effect of teamwork, and a player who learns the exact finding also coordinates with the teammate first.",
+          "suggestedFix": "Ask which change fits what the research found about hackathon teams, and do not use \"prevent\"."
+        }
+      ]
+    },
+    {
+      "position": 50,
+      "questionKey": "MzcdTEjOE/3z",
+      "claimIds": [
+        "vibe_coding-94"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"A four-week student hackathon in 2025\" together with \"team experiments of 47 students\" and \"ten design teams of 40 students\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "population",
+          "inQuestion": "A hackathon team, with no word about AI.",
+          "inEvidence": "\"Teams that build with generative AI\".",
+          "standing": "wider",
+          "explanation": "The setup says that a teammate \"wrote the queries\" and another \"set up Postgres\". Nothing shows that the team used generative AI, so the statement covers all hackathon teams.",
+          "suggestedFix": "Say that an agent wrote the queries for one teammate."
+        },
+        {
+          "aspect": "outcome",
+          "inQuestion": "Which connection setting is missing when the log shows a refused connection to 127.0.0.1.",
+          "inEvidence": "The success of teams at a hackathon and in team experiments.",
+          "standing": "different",
+          "explanation": "The player learns to read a connection error, and the claim measured team results. The claim does not give the fact that the answer needs: a local address in the log means that the app does not have the host of the cloud database.",
+          "suggestedFix": "Link a claim about configuration errors in deployed apps, or ask what the team must do differently at its next handover."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "cause",
+          "inQuestion": "The question takes as given that a teammate who forgot to share a fact caused the failure.",
+          "inEvidence": "Communication and structure went with success at a hackathon, and teamwork beat AI access in experiments.",
+          "severity": "minor",
+          "explanation": "The evidence links communication to the total result, and not to a failed deployment. The player who learns this shares the connection details, which a player who knows the exact finding also does.",
+          "suggestedFix": "Ask \"Which setting does the deployed app most likely lack?\", without the teammate as the cause."
+        }
+      ]
+    },
+    {
+      "position": 52,
+      "questionKey": "iZsnfckNedTR",
+      "claimIds": [
+        "vibe_coding-98"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"AppForge in 2025\", \"SWE-Bench Mobile in 2026\" and \"OpenHarmony Bench in 2026 with eight LLMs\", with scores over fixed tasks"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 55,
+      "questionKey": "58fq7RRN4qOE",
+      "claimIds": [
+        "vibe_coding-16"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"The same 2026 ViBench study\", where the ease of two types of task is compared for a model. The name is the main sign, because the boundary gives no more detail"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 57,
+      "questionKey": "Htau72MEZgOM",
+      "claimIds": [
+        "vibe_coding-46"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"11,579 Cursor and GitHub Copilot sessions from 899 developers committed to public repositories\" and \"a 2025 grey literature review\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "The curl command without -I shows the exported rows, so it is the way to check the output.",
+          "inEvidence": "Who does the validation: developers delegate it \"rather than checking code and outputs themselves\".",
+          "standing": "different",
+          "explanation": "The finding measured a habit of developers. The answer is the behavior of a command. The claim does not give the fact that a plain curl request prints the response body and that -I prints only the headers, and it does not compare ways to check an output.",
+          "suggestedFix": "Ask about the habit that the finding describes, for example which step in a described session leaves the validation to the AI, or link the question to a source for the curl behavior."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 58,
+      "questionKey": "+os4hcdqN6F2",
+      "claimIds": [
+        "vibe_coding-76"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"A 2026 benchmark of 102 AI-generated web applications with mainstream vision-language models, and a 2025 agent-based tester on 120 human-built academic websites\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 63,
+      "questionKey": "WbTHg59FmMiq",
+      "claimIds": [
+        "vibe_coding-10"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2026 survey of 85 users with 39 interviews, a 2025 hackathon, and a 2026 first-person account from a health educator\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "conditions",
+          "inQuestion": "Of three tools that stay in use all year, the one that calls a vendor API needs a developer most.",
+          "inEvidence": "A contrast between throw-away prototypes and software that is deployed and maintained for a long time.",
+          "standing": "wider",
+          "explanation": "The finding separates the login prototype (\"Until Friday\") from the other three tools. It does not separate the dashboard from the help page and the unit converter, which are also in use \"All year\". The missing fact is that a dependency on an external API increases the need for maintenance more than static HTML or 900 lines without a network.",
+          "suggestedFix": "Make the dashboard the only tool with long-term use, and give the help page and the unit converter an end date in the same week."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 68,
+      "questionKey": "Pc/UmwisAvZJ",
+      "claimIds": [
+        "vibe_coding-02"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2026 survey of 162 vibe coders, and a 2025 think-aloud study\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "A passing test with a mocked getTemp does not show that the app reads the real weather service.",
+          "inEvidence": "Perceived quality, and the capacity to evaluate, debug and verify software.",
+          "standing": "wider",
+          "explanation": "The equal ratings come from the finding, but the correct answer does not. The finding reports that the capacity to verify differs. It does not report what a test with a mock proves. The missing fact is that vi.fn() with mockResolvedValue replaces the real call.",
+          "suggestedFix": "Ask what the two equal ratings leave open about the two raters, with the answer that their capacity to verify the app can differ, or add a claim about tests that mock the dependency."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 71,
+      "questionKey": "Kdm5u5a5YvAW",
+      "claimIds": [
+        "vibe_coding-43"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"RAL-Bench with 16 frontier models in 2026, zero-shot, and Web-Bench in 2025 against a HumanEval Pass@1 of 99.4 percent\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "limits",
+          "inQuestion": "45% is the score of \"an AI model\", so slightly under half reads as the usual result.",
+          "inEvidence": "\"No model of 16 exceeded a 45 percent functional score\", so 45 percent is the upper limit.",
+          "standing": "wider",
+          "explanation": "The setup does not say that 45% is at the top of the measured range. A player can take slightly under half as the expectation for any model, although the claim allows lower scores for the others.",
+          "suggestedFix": "Add to the setup that no other tested model scored higher than this one in benchmark B."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "An unnamed model has the score of 45%.",
+          "inEvidence": "45 percent is the ceiling of 16 models, and the 99.4 percent comes from a separate comparison with Web-Bench.",
+          "severity": "minor",
+          "explanation": "The top result stands for a typical model. A player still learns not to trust a function-level score and to expect many failed tests, so the behavior is the same as with the exact finding.",
+          "suggestedFix": "Say in the setup that 45% is the best score of the tested models in benchmark B."
+        }
+      ]
+    },
+    {
+      "position": 72,
+      "questionKey": "mmbWq0FptYpr",
+      "claimIds": [
+        "vibe_coding-42"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"BaxBench, 392 backend tasks in 2025 with OpenAI o1 best at 62 percent correct, and the 2026 constraint study in eight frameworks\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 79,
+      "questionKey": "uCK+le0l/agE",
+      "claimIds": [
+        "vibe_coding-92"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"19 students thinking aloud on Replit in 2025, and 11,579 Cursor and GitHub Copilot sessions from 2025 to 2026\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 85,
+      "questionKey": "ziuuxyrU6MW/",
+      "claimIds": [
+        "vibe_coding-40"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'Real coding agent use' and 'One 2026 dataset of almost 18,000 open-source sessions'"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "The name that git blame shows does not tell if an agent wrote the line, because agent commits can name Kim.",
+          "inEvidence": "The share of committed code that the agent or the human wrote in each session.",
+          "standing": "different",
+          "explanation": "The claim measured who wrote the code. It says nothing about the author name on a commit or about git blame. The correct answer needs a fact that the claim does not give: a commit of agent-written code can carry the name of the developer.",
+          "suggestedFix": "Add a claim about the author name on agent commits, or state in the setup that the agents commit under the name of the developer."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 86,
+      "questionKey": "wkTdFE2yFAFp",
+      "claimIds": [
+        "vibe_coding-96"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'Design2Code, 484 real web pages with GPT-4V, GPT-4o, Gemini and Claude models' and 'Interaction2Code, 127 pages and 374 interactions'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 90,
+      "questionKey": "uKHNWZoO9U8K",
+      "claimIds": [
+        "vibe_coding-101"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "'accuracy rose from 48 to 85 percent, against 56 and 67 percent for two earlier correction methods' in 'a 2024 user study', which compares assigned methods"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "limits",
+          "inQuestion": "The team plans its own number of wrong queries from the rate of the study.",
+          "inEvidence": "One 2024 user study of SQLucid, with models of that year. 'Research prototypes'.",
+          "standing": "wider",
+          "explanation": "The setup says 'a user study of such a tool', but it does not say that the tool was a research prototype. A player learns to carry the exact rate to a tool in daily work, where the rate was not measured.",
+          "suggestedFix": "Change the question to 'If your team gets the same rate, how many queries in every 200 are wrong?'"
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "The rate of the studied tool applies to the tool of a support team.",
+          "inEvidence": "The rate belongs to SQLucid, a research prototype with models of 2024.",
+          "severity": "minor",
+          "explanation": "The words 'such a tool' move the number of one prototype to a tool at work. The player still learns the useful point of the finding, that a clear share of corrected queries stays wrong, and plans to check them.",
+          "suggestedFix": "Write 'In a 2024 user study of a research prototype of this kind' in the setup."
+        }
+      ]
+    },
+    {
+      "position": 93,
+      "questionKey": "I7a7YSDMbqB2",
+      "claimIds": [
+        "vibe_coding-86"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'11,579 Cursor and GitHub Copilot sessions from 899 developers' and 'a 2026 experience report of 283 sessions'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 96,
+      "questionKey": "+MCxqRmvtRTD",
+      "claimIds": [
+        "vibe_coding-49"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'Production GitHub Copilot traces of 3.2 million users in June 2026, and 4,300 Claude Code and Codex sessions'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 97,
+      "questionKey": "fnzF02y8HUd/",
+      "claimIds": [
+        "vibe_coding-78"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "'Two 2025 evaluations against WCAG 2.1, of chat models and of AI design tools': the claim compares output with and without the accessibility request, and it also scores the output of tools"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 98,
+      "questionKey": "olwiYzO2w2hB",
+      "claimIds": [
+        "vibe_coding-73"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'A 2026 analysis of 300 LLM-generated UIs' and an 'evaluation of ChatGPT and Claude output' with 'expert review'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 99,
+      "questionKey": "lEPFMMVfgDNb",
+      "claimIds": [
+        "vibe_coding-77"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'84 percent of ChatGPT-built sites from 88 developers had violations', and tools and sites that were examined for problems"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "The text color that is easiest to read for users who cannot read the pale address.",
+          "inEvidence": "The presence of accessibility violations, contrast problems included.",
+          "standing": "wider",
+          "explanation": "The claim counts problems. It does not measure how well users read a color, and it does not test a repair. The correct answer needs a fact that the claim does not give: on white, a darker gray has more contrast and is easier to read.",
+          "suggestedFix": "Ask 'Which accessibility problem does the address have?' with the answer 'Its contrast with the background is too low'."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

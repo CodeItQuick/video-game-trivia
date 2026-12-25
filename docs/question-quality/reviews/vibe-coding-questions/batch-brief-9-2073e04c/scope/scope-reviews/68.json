@@ -1,0 +1,100 @@
+{
+  "questionKey": "Mq6muA85g6A0",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A non-coder and a professional developer, \"who both vibe code too\".",
+      "inEvidence": "\"Non-coders, novices and professional developers\", from a survey of 162 vibe coders.",
+      "standing": "match",
+      "explanation": "Both people belong to groups that the claim names, and the setup makes both of them vibe coders, as in the survey.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Both people try a vibe-coded web shop, rate it, and offer an hour of help.",
+      "inEvidence": "The groups judged \"the quality of vibe-coded software\", and their capacity to evaluate, debug and verify it was compared.",
+      "standing": "match",
+      "explanation": "The shop is one case of vibe-coded software. The claim does not say whose software the people judged, and it sets no condition that the shop of another person breaks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "An equal quality rating, and a task to find the cause of a 500 error.",
+      "inEvidence": "Similar perceived quality, and a different capacity to \"evaluate, debug and verify\".",
+      "standing": "match",
+      "explanation": "The 8/10 rating stands for perceived quality, and the trace of an error to its cause is debugging. These are the two measures that the claim separates.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The debugging task goes to the person with more experience.",
+      "inEvidence": "The capacity \"differs with experience\", and advanced students gave \"far more codebase context than introductory students\".",
+      "standing": "match",
+      "explanation": "The claim says \"differs\" and not \"increases\", but the boundary shows the advantage on the side of the more experienced group. The answer follows that side.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No study, sample or tool is named.",
+      "inEvidence": "One survey of 162 vibe coders, and a think-aloud study of students on Replit.",
+      "standing": "match",
+      "explanation": "The survey covers the two kinds of people in the setup. The student sample and the Replit tool do not change who gets the debugging task.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which task do you keep for the developer\" asks for the best use of one hour.",
+      "inEvidence": "Grade moderate, for a difference in capacity between groups.",
+      "standing": "match",
+      "explanation": "The question asks for a choice between four tasks. It does not promise that the developer finds the cause, or that the non-coder cannot.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2026 survey of 162 vibe coders, and a 2025 think-aloud study\" that compared advanced with introductory students."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The developer gets the debugging task, with no stated reason.",
+      "inEvidence": "Capacity \"differs with experience\", an association between groups.",
+      "severity": "none",
+      "explanation": "The choice needs only the association, that developers debug better as a group. No word in the question says that experience causes the skill.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One non-coder and one developer give the same rating, and one task goes to the developer.",
+      "inEvidence": "Differences and similarities between groups.",
+      "severity": "none",
+      "explanation": "The equal rating is a given fact of the scenario, not a prediction. The task goes to the person who is the better choice on the group evidence, without a claim that this one person will succeed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Although both gave the same rating\" describes this one case.",
+      "inEvidence": "The groups perceive quality \"similarly\".",
+      "severity": "none",
+      "explanation": "The question does not say that the two groups always give the same rating, or that a developer always finds the cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The checkout returns a 500, and its cause is still open.",
+      "inEvidence": "A survey and a think-aloud study, with no benchmark or corpus.",
+      "severity": "none",
+      "explanation": "The question gives no reason for the 500. It only asks who must look for the cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A professional developer and a non-coder help with a vibe-coded shop.",
+      "inEvidence": "The claim names professional developers and non-coders, and the student study on Replit is the second source.",
+      "severity": "none",
+      "explanation": "The claim itself covers professionals, so the question does not stretch a student result to them. It also names no tool or model.",
+      "suggestedFix": ""
+    }
+  ]
+}

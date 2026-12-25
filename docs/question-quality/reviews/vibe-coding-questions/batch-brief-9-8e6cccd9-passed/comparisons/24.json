@@ -1,0 +1,7 @@
+{
+  "questionKey": "lpWKUdCuipfF",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both say that a tool misses a delay that it does not trigger. The written objective states it generally, and the reviewer states it for curl and the browser. The player works out a result from the stated conditions, so prediction fits.",
+  "flags": []
+}

@@ -1,0 +1,44 @@
+{
+  "questionKey": "RriZfZA3kBf0",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "How do you change getTotal so that production traffic reveals errors in the rewritten calculation, while customers still pay the amount from the trusted one?",
+  "inferredObjective": "The player can design a parallel run of old and new code, where the old result stays in use and differences go to the log.",
+  "inferredConcept": "Shadow comparison: run the replacement beside the trusted version and compare the outputs before the switch.",
+  "givenInformation": [
+    "newTotal is a rewrite by an agent",
+    "oldTotal is correct and can stay one more week",
+    "The current code returns newTotal, and falls back to oldTotal only when newTotal throws",
+    "The change must reveal wrong totals on live orders and must not charge them"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A wrong number throws no error, so only a comparison with the correct total reveals it. The return of oldTotal keeps the charge correct.",
+  "confidence": 0.98,
+  "decisiveClues": ["oldTotal is correct", "without charging customers for them", "} catch (err) {"],
+  "assumedKnowledge": ["A catch block runs only on a thrown error, and a wrong value does not throw"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "oldTotal gives the right amount", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says \"oldTotal is correct\"" },
+    { "text": "Both functions only calculate, so a call to both has no side effect", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "A wrong new total means a crash of newTotal", "answer": "C", "removedByText": true, "resolvedBy": "The question says \"wrong new totals\", and the code already returns oldTotal after a crash" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Each live order becomes a test case with a known expected value, and the customer pays that value.", "assumptions": ["oldTotal is correct"], "contradictsScenario": false, "standing": "defensible", "reason": "It meets both conditions: differences become visible, and the new number is never charged.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The trusted function comes first, so customers pay the right amount.", "assumptions": ["newTotal still runs often enough to show errors"], "contradictsScenario": true, "standing": "wrong", "reason": "A correct oldTotal does not throw, so newTotal almost never runs and nothing is exposed.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The current catch hides failures of the rewrite, and an alert makes them visible.", "assumptions": ["Each wrong total throws an error"], "contradictsScenario": false, "standing": "wrong", "reason": "A wrong number returns normally. It passes the alert and the customer pays it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A check of the result stops NaN or undefined before a charge.", "assumptions": ["A wrong total is never a number"], "contradictsScenario": false, "standing": "wrong", "reason": "A total such as 90 instead of 100 is a number, so it passes the check and is charged.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

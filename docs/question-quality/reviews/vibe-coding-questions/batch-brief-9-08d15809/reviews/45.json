@@ -1,0 +1,113 @@
+{
+  "questionKey": "nPW1ZZdGweJe",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A sign-in page worked for five supervised friends. How large a group gets access tonight, when you can help only ten people by phone?",
+  "inferredObjective": "The player sizes the next step of a rollout by the number of failures that the support can handle.",
+  "inferredConcept": "Staged rollout with a group size that matches the support capacity",
+  "givenInformation": [
+    "The club has 2,000 members",
+    "Five friends signed in while the author sat beside them",
+    "The page protects only the training calendar",
+    "A member who cannot sign in phones the author",
+    "The author can take ten calls in an evening"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Five supervised friends are weak evidence for 2,000 members, and a failure rate above half a percent already exceeds ten calls. Twenty members give new evidence at a volume that one person can support.",
+  "confidence": 0.94,
+  "decisiveClues": [
+    "Five friends tested the page while you sat beside them",
+    "you can take ten calls in an evening",
+    "Behind the page is only the training calendar."
+  ],
+  "assumedKnowledge": [
+    "A small supervised test does not represent all users",
+    "A release goes to a small group first when its failure rate is unknown"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Expert",
+  "assumptions": [
+    {
+      "text": "The members who fail must get help the same evening",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Fewer than about half of the twenty members fail",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A fault on this page does little damage",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The aim is to give everybody access as soon as possible, because only a calendar is behind the page",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "\"you can take ten calls in an evening\" limits the number of failures that the author can handle"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The test had no failure, and the content behind the page is harmless.",
+      "assumptions": ["Five friends represent the 2,000 members"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The friends had the author beside them, so the test says little about members who are alone at home.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A failure costs a member only a phone call, so there is a safety net for a wide release.",
+      "assumptions": ["At most ten of the 2,000 members fail"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Ten calls cover a failure rate of only 0.5 percent, and the test cannot support such a low rate.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Five friends are really too few to prove that the page works, so a wider release is early.",
+      "assumptions": ["More evidence can come without more users"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The same five people give no new evidence, and the low stakes with ten free calls permit a larger group.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Twenty members sign in without supervision, and the phone can absorb the failures.",
+      "assumptions": ["Not more than ten of the twenty need a call"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only plan that gets new evidence and stays inside the support limit.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"to whom do you open the page tonight?\" states no aim. The player infers from the ten calls that each member who fails must get help.",
+      "recommendation": "Add the aim to the question, for example: \"You want to help each member who fails.\""
+    }
+  ],
+  "verdict": "keep"
+}

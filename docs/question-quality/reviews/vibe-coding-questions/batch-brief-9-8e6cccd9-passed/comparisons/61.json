@@ -1,0 +1,7 @@
+{
+  "questionKey": "j30ogwz+QmjS",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives separate an edit of the prompt from an edit of the running code. The text tests this, because the diff changes only docs/prompt.md and no agent runs. The player goes from a change to its result, so prediction fits.",
+  "flags": []
+}

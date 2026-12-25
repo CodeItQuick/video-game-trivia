@@ -1,0 +1,26 @@
+{
+  "explanationKey": "C9+hZ8ZJUhAr",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Elapsed time between two results contains idle time, so subtract the work time before you say what was slow.",
+    "situation": "Pull requests in your team take three days from opening to approval. The review tool records that a reviewer has each one open for about 20 minutes. A colleague wants to buy a tool that makes the reading of a diff faster.",
+    "action": "Do not buy the tool for this reason. Almost all of the three days is waiting, so agree on a time each day when reviews start.",
+    "difference": "The task is a decision about a purchase and a team process. The deciding fact is the active review time against days of elapsed time, and no log line or start time has to be calculated.",
+    "stopsWhere": "If many pieces of work run at the same time, the sum of their durations can be larger than the elapsed time, and a subtraction then does not show the idle time.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The agent had no request for the 29 minutes before that\" says that the agent waited for the second message.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 180 seconds, the start at 10:31 and the 29 minutes follow from the two displayed log lines. The Copilot records are a supporting finding and not a part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It calculates the start of the second request from its end and its duration, and shows that 29 of the 32 minutes had no request.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who blamed the work of the agent reads that this work \"fills only the last three minutes\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding about quick turns and idle users agrees with the claim, and the author marks the conclusion with \"Our advice\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names GitHub Copilot, 3.2 million users and June 2026, so the player sees the product and the date of the result.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to expect idle time between results and to note the next step before a break.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that a message starts a request and that the log is written when the agent finishes. The explanation only calculates from these facts.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "That the gaps were idle minutes of the user is the claim itself. The explanation does not say why users were idle.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general idea of idle time between results, and the second gives the three-minute duration that decides the answer. The research comes near the end.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The separation of elapsed time from work time decides whether a faster review tool helps.", "suggestedFix": "" }
+  ]
+}

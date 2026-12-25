@@ -1,0 +1,59 @@
+{
+  "questionKey": "n47t7cEs4Cmx",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Identical project folders behave differently on two computers, so the app needs something outside the folder. In which other case is that thing absent too?",
+  "inferredObjective": "The player can infer that the cause is in the environment and not in the files, and can predict where it returns.",
+  "inferredConcept": "Hidden dependency on the environment outside the project files",
+  "givenInformation": [
+    "Both computers have the same system",
+    "The two folders have no difference",
+    "The app does not start on the new computer",
+    "The app starts on the old computer after each power-on"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The files are equal, so the old computer has something outside the folder that the app needs. The laptop of the client gets only the folder, so it lacks the same thing. The other three starts are on the old computer, which has it.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "A comparison finds no difference between the two folders",
+    "On the old one, it still starts each morning after you switch the computer on"
+  ],
+  "assumedKnowledge": [
+    "An app can need software or settings that are installed outside its project folder"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The laptop of the client does not have the software or the setting that the app needs", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The needed thing survives a restart of the old computer", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The copy damaged the files, so each copy fails", "answer": "D", "removedByText": true, "resolvedBy": "\"A comparison finds no difference between the two folders\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Her laptop is one more computer that received the folder and nothing else.", "assumptions": ["Nobody installed the missing part on her laptop"], "contradictsScenario": false, "standing": "defensible", "reason": "It repeats the one condition that differs: a computer other than the old one.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An edit can break an app that worked before.", "assumptions": ["The edit adds an error"], "contradictsScenario": false, "standing": "wrong", "reason": "A broken edit is a different reason, and the old computer still has all that the app needs.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A restart stops a background program that the app possibly needs.", "assumptions": ["That program does not come back by itself"], "contradictsScenario": true, "standing": "wrong", "reason": "The app starts each morning after power-on, so a restart does not remove what it needs.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The folder on the new computer belongs to a start that failed, so its copy can fail too.", "assumptions": ["The fault is in the folder"], "contradictsScenario": true, "standing": "wrong", "reason": "The folders are equal, and the old computer runs that content.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "Which other start will probably fail for the same reason?", "developerSays": "In which case will the app probably fail to start for the same reason?" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In \"Which other start will probably fail\", the noun \"start\" is unusual, and a developer does not say it this way.",
+      "recommendation": "Write \"In which case will the app probably fail to start for the same reason?\""
+    }
+  ],
+  "verdict": "keep"
+}

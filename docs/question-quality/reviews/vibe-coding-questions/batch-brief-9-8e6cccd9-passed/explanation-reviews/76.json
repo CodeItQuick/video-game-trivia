@@ -1,0 +1,26 @@
+{
+  "explanationKey": "e7uDGwb1vqbH",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Follow the value from the input to the result. The fault starts at the first step whose output is wrong.",
+    "situation": "Profile photos appear sideways on a website. The photo is upright on the phone and in the upload that the server receives. It is sideways in the file that the resize service stores, and also in the browser.",
+    "action": "Investigate the resize service, because its output is the first wrong one. Leave the browser code alone.",
+    "difference": "The task is to select the service to investigate in a chain of systems, not to explain the result of one function. The deciding fact is the orientation of an image at each stage, not a comma in a string.",
+    "stopsWhere": "It fails when the values between the steps are not visible, or when a step is correct alone and fails only because of timing with another step.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that parseInt 'stops at the first character that is not a digit' and keeps only 1, which is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the logged text, the logged price and the addition of 50. The string \"1.200\" is clearly an extra example of the function.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reading rule of parseInt and applies it to \"1,200\", so the player sees where the 1 comes from.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The decimal point idea is answered by 'it knows no decimal point, so \"1.200\" also gives 1'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The paragraph contains no study and no claim about one.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so this check has nothing to require.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a method and a repair: log the value after each step, and remove thousands separators before the conversion.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Each value in the argument is already in the code comments, and the setup says that the imported price is correct.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains a function of the language and no research result.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the rule of the first wrong value. Sentence two applies it: the text is right and the price after parseInt is wrong.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule of the first wrong value also locates the faulty service for a photo that arrives sideways.", "suggestedFix": "" }
+  ]
+}

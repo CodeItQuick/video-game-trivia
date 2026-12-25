@@ -1,0 +1,47 @@
+{
+  "questionKey": "E7p0ghIia+96",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A developer without the nurse tests a list whose medical ranking rule came from the AI. Which fault is visible on the screen but not recognizable as a fault without clinical knowledge?",
+  "inferredObjective": "The player can separate technical faults, which a developer recognizes, from errors in a domain rule, which need a domain expert.",
+  "inferredConcept": "Validation of a domain rule needs a person who knows the domain",
+  "givenInformation": ["The request does not define risk", "The AI tool chose the rule", "The nurse is absent", "The developer reads the code and tests with invented patients"],
+  "selectedAnswer": "A",
+  "selectedReason": "The order follows the rule in the code, so nothing looks broken. Only somebody with clinical knowledge sees that fast breathing is the more urgent sign.",
+  "confidence": 0.96,
+  "decisiveClues": ["The AI tool chose the rule for risk", "The nurse is on leave", "still look correct to the developer"],
+  "assumedKnowledge": ["Unstable order, missing access control and lost updates are technical faults that a developer recognizes", "Fast breathing can be a more serious sign than a mild fever"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The developer has no clinical training", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Nobody confirmed the risk rule", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which fault does the test fail to trigger at all", "answer": "D", "removedByText": true, "resolvedBy": "The words \"can appear in this test and still look correct\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The list agrees with the coded rule, so the developer sees a consistent result.", "assumptions": ["The developer does not know the clinical order"], "contradictsScenario": false, "standing": "defensible", "reason": "It appears in the test data and needs the knowledge of the absent nurse to be seen as wrong.", "resolvedBy": "" },
+    { "answer": "B", "argument": "If two patients have equal risk, either order agrees with the request.", "assumptions": ["All moved patients have equal risk", "The developer ignores the change"], "contradictsScenario": false, "standing": "wrong", "reason": "The same data in a new order is a visible inconsistency that a developer questions without a nurse.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A test of the order does not include access without a login, so the leak stays unseen.", "assumptions": ["Nobody opens the page without a login"], "contradictsScenario": false, "standing": "wrong", "reason": "If it appears, no developer regards open patient names as correct.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One person who tests alone does not see a conflict of two saves.", "assumptions": ["The test has one user"], "contradictsScenario": false, "standing": "wrong", "reason": "If it appears, a lost entry is an obvious fault for a developer.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "The word \"mild\" already tells a person with no training that this patient is low risk, so a suspicious reader can say that the developer also notices the wrong order.",
+      "recommendation": "Remove \"mild\", so that the wrong order needs clinical knowledge."
+    }
+  ],
+  "verdict": "keep"
+}

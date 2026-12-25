@@ -1,0 +1,52 @@
+{
+  "questionKey": "4CG0zjwH/WJ3",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A three-step calculation shows only its final total, and the total is $60 too low. Why can you not tell which step is wrong?",
+  "inferredObjective": "The player knows that visible intermediate results are necessary to locate a fault in a chain of steps.",
+  "inferredConcept": "Observability of intermediate results in a pipeline",
+  "givenInformation": [
+    "One request made the complete spreadsheet",
+    "It imports payments, adds them for each member, then adds all members",
+    "It shows one total of $840",
+    "The sum by hand is $900"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Only the last step has a visible output. With the imported rows and the member totals visible, you can compare each with the file and find the first wrong one.",
+  "confidence": 0.95,
+  "decisiveClues": ["It shows one total of $840.", "It imports the payments, adds them for each member, and then adds all members."],
+  "assumedKnowledge": ["You locate a fault in a chain when you compare the output of each step with the expected value"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The spreadsheet shows nothing except the final total", "kind": "stated", "changesAnswer": true, "resolvedBy": "It shows one total of $840." },
+    { "text": "The sum by hand is correct", "kind": "stated", "changesAnswer": false, "resolvedBy": "The question says that a step lost the $60." }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks which mistake in your way of working led to the problem, that is, one request for everything", "answer": "A", "removedByText": true, "resolvedBy": "What keeps you from seeing which step lost the $60?" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Small requests with a check after each one normally make a fault easy to locate.", "assumptions": ["Three steps are too many for one request"], "contradictsScenario": false, "standing": "wrong", "reason": "The number of steps in the request does not hide the fault. The same request with visible intermediate results lets you find it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "You see the end of the chain only, so each of the three steps stays a suspect.", "assumptions": ["Import rows and member totals are not shown"], "contradictsScenario": false, "standing": "defensible", "reason": "It names exactly the information that is missing for a comparison of each step.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A second implementation is a known way to find differences.", "assumptions": ["The second spreadsheet shows its steps"], "contradictsScenario": false, "standing": "wrong", "reason": "You already have a correct reference by hand. A second total tells you again that $840 is wrong, and not where.", "resolvedBy": "" },
+    { "answer": "D", "argument": "With the expected total, the AI can check its own work.", "assumptions": ["The expected total locates the fault"], "contradictsScenario": false, "standing": "wrong", "reason": "The total shows that a fault exists. You know the total now and still do not know the step.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "A spreadsheet normally shows its imported rows and subtotals in cells. \"It shows one total of $840\" does not firmly say that nothing else is visible, so a suspicious reader can doubt answer B.",
+      "recommendation": "Write \"It shows only the final total, $840.\""
+    }
+  ],
+  "verdict": "keep"
+}

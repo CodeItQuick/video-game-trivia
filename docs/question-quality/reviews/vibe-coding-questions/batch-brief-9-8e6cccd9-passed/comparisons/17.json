@@ -1,0 +1,7 @@
+{
+  "questionKey": "Ckgd0My0CsAV",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to find the cause of a failed save from its status code. The author adds the symptom on the page, and the reviewer states only the reading of the 401, which is a narrower form of the same concept. The answers are causes, so diagnosis fits. The answer depends almost completely on the meaning of 401, but the written objective asks for a diagnosis \"from a status code\", so this is not an accident.",
+  "flags": []
+}

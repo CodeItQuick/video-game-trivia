@@ -1,0 +1,39 @@
+{
+  "questionKey": "V78TOqoZi1e2",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A page was built with a minimum age of 16, the rule later became 18, and nobody changed the page. Given that it refuses a 15-year-old and accepts a 17-year-old, what is true of the page?",
+  "inferredObjective": "The player can tell software that follows an outdated requirement from software that is broken.",
+  "inferredConcept": "Software keeps the requirement it was built for until somebody changes it",
+  "givenInformation": ["The page was requested in March with a minimum age of 16", "The club raised the limit to 18 in May", "The page is unchanged since March", "It refused a person of 15", "It accepted a person of 17"],
+  "selectedAnswer": "B",
+  "selectedReason": "Refusing 15 and accepting 17 is exactly the behavior of a minimum age of 16, which is the March request.",
+  "confidence": 0.98,
+  "decisiveClues": ["accepts people from age 16", "You have not changed the page since March", "it refused a girl of 15 and accepted a boy of 17"],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Beginner",
+  "assumptions": [
+    { "text": "The page was not changed after March", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A page does not learn about a new club rule by itself", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The page is judged against the limit of May, so the accepted boy looks like a calculation error", "answer": "A", "removedByText": true, "resolvedBy": "The words \"You have not changed the page since March\" and the request for age 16" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A boy of 17 is under the current limit and got in, so his age was perhaps calculated as 18.", "assumptions": ["The page applies the limit of 18"], "contradictsScenario": true, "standing": "wrong", "reason": "The page still has the limit of 16, and both results are correct for that limit.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Both results match a minimum age of 16.", "assumptions": ["The page is unchanged"], "contradictsScenario": false, "standing": "defensible", "reason": "15 is below 16 and 17 is above it, so both signups agree with the March request.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The page lets in somebody who must not join, so it was perhaps wrong from the start.", "assumptions": ["The March request excluded people of 17"], "contradictsScenario": true, "standing": "wrong", "reason": "The March request accepts a person of 17.", "resolvedBy": "" },
+    { "answer": "D", "argument": "After the limit moved, a minor got through, which looks like a missing check.", "assumptions": ["No age check runs now"], "contradictsScenario": true, "standing": "wrong", "reason": "The refusal of the girl of 15 proves that a check still runs.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

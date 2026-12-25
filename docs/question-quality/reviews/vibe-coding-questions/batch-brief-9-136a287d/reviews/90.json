@@ -1,0 +1,102 @@
+{
+  "questionKey": "il8O1USMrz5B",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "With 85 percent of final queries right, how many of 200 queries are wrong?",
+  "inferredObjective": "The player turns a success rate into the expected number of errors that remain after people correct the AI.",
+  "inferredConcept": "Residual error at volume: a good success rate still leaves a countable number of failures",
+  "givenInformation": [
+    "The tool explains each step and the team can correct a step.",
+    "In a study of a similar prototype, 85 percent of the final queries were right.",
+    "The team is assumed to get the same rate.",
+    "There are 200 queries."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "15 percent of the final queries are wrong, and 15 percent of 200 is 30.",
+  "confidence": 0.99,
+  "decisiveClues": [
+    "85 percent of the final queries were right",
+    "If your team gets the same rate, how many of 200 queries are wrong?"
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Beginner",
+  "assumptions": [
+    { "text": "The team gets the rate of the study.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The 85 percent already includes the corrections by the users.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The team corrects steps after the 85 percent, so almost no query stays wrong.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The words \"final queries\" and \"the same rate\" put the corrections before the measurement."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The error rate is 15 percent, which gives 30 of 200.",
+      "assumptions": ["The rate transfers to the team"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It follows directly from the stated rate and the stated volume.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The team sees each step and repairs it, so only a rare error survives.",
+      "assumptions": ["Corrections come on top of the 85 percent"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The rate describes the final queries, after the corrections.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "85 percent of 200 is 170.",
+      "assumptions": ["The question asks for the right queries"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "170 is the number of right queries, and the question asks for wrong ones.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "100 minus 85 is 15.",
+      "assumptions": ["The volume is 100 queries"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "15 is the percentage, and the volume is 200.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "It explains each step of a query, and the team can correct a step.", "reason": "The calculation uses only the rate and the volume." },
+    { "quote": "In a 2024 user study of a research prototype of this kind", "reason": "The year and the kind of study do not enter the calculation." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"how many of 200 queries are wrong\" asks only for 15 percent of 200. The player needs no knowledge of SQL, AI tools or review, and the text names no decision that uses the number.",
+      "recommendation": "Ask what the team must still do with the final queries at this rate, so that the player uses the number."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"2024 user study of a research prototype of this kind\" is source detail beside the one number that the question uses.",
+      "recommendation": "Shorten it to \"In a study of a similar tool\"."
+    }
+  ],
+  "verdict": "keep"
+}

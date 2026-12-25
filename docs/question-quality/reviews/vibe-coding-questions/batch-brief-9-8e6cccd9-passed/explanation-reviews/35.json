@@ -1,0 +1,26 @@
+{
+  "explanationKey": "Tg96XtcyWQ8t",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "The files of a project do not carry the behavior of the computer that runs them, so the same files can act differently on another system.",
+    "situation": "A generated report script groups orders by calendar day in the local time of the computer. On your laptop in Toronto, the totals agree with the shop. Tonight the same script moves to a server that is set to UTC.",
+    "action": "Expect the day limits to move, because the time zone does not travel with the script. Set the time zone in the code, and run the report on the server before you deliver it.",
+    "difference": "The task is to prevent wrong totals before a move, not to explain an error message. The deciding fact is a time zone setting. No file is missing and no name differs.",
+    "stopsWhere": "It gives no advice when the fault is in the code on each system, such as a wrong formula. Both computers then show the same wrong result.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'A Mac normally treats ordertotal and orderTotal as the same file name, and Linux treats them as two names' is the case sensitivity of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The two spellings, the './' and the two systems are in the displayed log. The Node version, the slash and the global package each match an answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It goes from the difference between the systems to the error: the code asks for ordertotal, 'so only Linux finds no file'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who suspects the path separator learns that 'Mac and Linux both use a slash in a path'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "There is no research in it, and it names the behavior of file systems as its source.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no evidence entry. The word 'normally' already covers a Mac with another file system setting.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives two habits: match the case of each file name, and 'start the app on Linux before you hand it over'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The file name orderTotal.js and the request for './ordertotal' are both visible in the log. The rule of each file system is technical knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The cause that it gives belongs to the error in the log and comes from how file systems work, not from a study result.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The opening idea is that a folder copy leaves out 'the behavior of the computer'. The next sentence gives the two spellings and how each system treats them.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that system behavior stays behind also predicts the moved day limits of a report on a UTC server.", "suggestedFix": "" }
+  ]
+}

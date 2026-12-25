@@ -1,0 +1,26 @@
+{
+  "explanationKey": "ij9N1+mWUy1v",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A check can find a fault only if its reference comes from a source other than the thing that it checks.",
+    "situation": "An AI model wrote summaries of 50 contracts. To measure their accuracy, a colleague wants the same model to extract the key dates from its own summaries and compare them with those summaries. A lawyer already listed the dates from the original contracts.",
+    "action": "Compare the summaries with the list of the lawyer, because the dates that the model takes from its own summaries repeat its errors.",
+    "difference": "The task is to measure the accuracy of written summaries, with no function, snapshot file or commit order. The deciding fact is who made the reference list, and not when a file was committed.",
+    "stopsWhere": "It gives the wrong advice when the behavior was changed on purpose. The old independent result then differs from a correct new result, and the difference is not a bug.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the file in 7c52ab9 \"holds totals from the trusted function\", which makes it the only independent reference.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The commit names, the script, the trusted function and the file on main are all displayed. The answers are named by their commits and descriptions, and not by a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason, that the code under test must not produce the expected results, and then shows from the commit order that only this file qualifies.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who takes the newest regenerated file reads that it \"came after the replacement, so the new function wrote it\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text is reasoning about a log and has no research in it.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No claim is attached to the question, so no limit is missing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"look at the commit order to see which code produced your expected results\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the script runs totals(), that the old function was trusted and that the history has this order. The text only combines these facts.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains no study result. \"a wrong total agrees with itself\" is logic about a comparison.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the idea of independent expected results. The second starts to read the deciding fact, the order of the log, and the third completes it. No study, number or history comes first.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The need for an independent reference also decides which list of dates can show errors in the summaries of a model.", "suggestedFix": "" }
+  ]
+}

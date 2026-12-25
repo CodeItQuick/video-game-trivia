@@ -1,0 +1,68 @@
+{
+  "questionKey": "spUc6iMa+GIU",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A page that makes random pairs from 24 names is small enough for one request, so six checked steps are too many. Which new requirement makes the page complex enough for the stepwise plan?",
+  "inferredObjective": "The player can tell when a task has enough separate parts to be worth a split into small, checked requests.",
+  "inferredConcept": "Match the size of the steps to the number of independent parts that can fail",
+  "givenInformation": [
+    "The page turns 24 names into random pairs",
+    "The names and the pairs are on one screen",
+    "The friend plans six requests with a check after each one",
+    "The purpose of the checks is that a mistake points to one part"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Pairs by average mark need stored marks, a calculation, a pairing rule and a changed display. These parts can fail separately, so a check after each one locates a fault. The other changes alter a number, a device or a text size.",
+  "confidence": 0.88,
+  "decisiveClues": [
+    "so that a mistake points to one part",
+    "The names and the pairs are on one screen"
+  ],
+  "assumedKnowledge": [
+    "A small page with one function is usually built in one request",
+    "New data and new calculation rules add parts that can fail separately"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The current page is too small for six requests", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The page has no marks yet, so the change adds input and calculation", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The page can already be opened through a link, so phones of other teachers need no new accounts or storage", "kind": "missing", "changesAnswer": false, "resolvedBy": "Say that the page is already online" }
+  ],
+  "otherReadings": [
+    { "reading": "The plan is already useful, and the question asks which change it handles best", "answer": "D", "removedByText": false, "resolvedBy": "Say in the setup that one request is enough for the page as it is now" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "More names give more pairs to check, so more checks help.", "assumptions": ["The number of names adds work to the code"], "contradictsScenario": false, "standing": "wrong", "reason": "The same shuffle handles 24 or 30 names, so no new part appears.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Many phones need hosting and a layout for small screens, which are two more things to check.", "assumptions": ["The page is not online yet", "The layout does not fit a phone"], "contradictsScenario": false, "standing": "wrong", "reason": "Hosting and layout for one small screen are little work, and the logic stays the same. The marks add data, a calculation and a rule.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A projector view needs a check in the real room.", "assumptions": ["Large text needs a separate view"], "contradictsScenario": false, "standing": "wrong", "reason": "Large text is one style change and gives one thing to check.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Marks must be entered, averaged, matched and shown, and each step can be wrong while the page still looks correct.", "assumptions": ["The marks are not in the page yet"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only change that adds several dependent parts, which is what the plan is for.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "Which change to the page makes the plan of your friend useful?", "developerSays": "Which new requirement makes it worth splitting the work into six steps?" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The question \"makes the plan of your friend useful\" presumes that the plan is not useful now, but the setup only gives a good reason for the plan: \"so that a mistake points to one part\". The player must read again to find the hidden premise that the page is too small for six steps.",
+      "recommendation": "State the premise in the setup, for example \"One request is enough for this page\", and ask which change makes six checked steps worth the effort."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The setup speaks of \"A teacher\" and \"A friend\", and the question then says \"your friend\". The role of the player is not clear.",
+      "recommendation": "Use one role: \"You want a page\" in the setup, or \"the plan of the friend\" in the question."
+    }
+  ],
+  "verdict": "reword"
+}

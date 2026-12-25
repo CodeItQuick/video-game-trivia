@@ -1,0 +1,26 @@
+{
+  "explanationKey": "u1CvIPSifcjj",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "An intermittent bug becomes reportable when you name the one condition that is present in the failing case and absent in the working case.",
+    "situation": "Photo uploads fail for some colleagues. You collect six attempts. The browsers, the networks and the file sizes are mixed in both groups, but each failed file has an accented letter in its name and no successful file has one.",
+    "action": "Report the accented letter in the file name as the condition, with one file name that fails, one that works, and the expected and actual results.",
+    "difference": "The person compares collected attempts to find the condition, and does not read a setting. The deciding fact is a character in a file name, and elapsed time has no part.",
+    "stopsWhere": "A race between two requests can fail and succeed under the same visible conditions, so no step separates the cases. Logs or repeated runs are then necessary.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that 3600 \"means one hour\" and that the browser then stops sending the cookie, so a wait of more than an hour produces the empty cart.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The value 3600, the four seconds, the second tab and the browser restart are all on the screen, and the cart depends on the cookie there too.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the unit of Max-Age to the loss of the cookie, and the loss of the cookie to a server that \"cannot find the cart\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expects a restart to delete the cookie learns that one with a Max-Age \"also survives a restart of the browser\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is mentioned, so no advice can read as a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no evidence entries, so no limit is owed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to write the waiting time, the expected result and the actual result, and to repeat the steps after the repair.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The header, the single moment when it is set and the lookup by cookie are in the setup. The unit of Max-Age is web knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only causes concern how a browser treats a cookie, which is subject knowledge and not a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "First comes the condition that separates a failing case from a working one, then the deciding fact that 3600 seconds is one hour.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The search for a separating condition also solves an upload fault that has nothing to do with cookies or expiry.", "suggestedFix": "" }
+  ]
+}

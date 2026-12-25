@@ -1,0 +1,7 @@
+{
+  "questionKey": "+vNrJOQOEeoy",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives start from records on a page that the database does not have, and both send the player to the code as their source. The question asks what to search for, so practical-application fits, although the choice includes a small diagnosis. The player excludes the query, the JOIN and the loop because zero rows stay zero. That is elimination on substance and not a giveaway.",
+  "flags": []
+}

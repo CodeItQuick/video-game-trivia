@@ -1,0 +1,7 @@
+{
+  "questionKey": "AY45DTHZjDq7",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both say that the code obeyed a prompt for name order, while the user wanted the order of the numbers. The reviewer puts the text comparison first and the prompt second, and the written objective does the reverse. The player goes from the displayed order back to its cause and needs both parts for the key.",
+  "flags": []
+}

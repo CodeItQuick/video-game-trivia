@@ -1,0 +1,26 @@
+{
+  "explanationKey": "ldbU9wprbd4T",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When the same uncertain work goes out through two channels, use the channel that is quick to correct first, and learn from it before the slow one.",
+    "situation": "A new installation guide goes on the documentation site and into a printed booklet in the product box. The print order can wait two weeks. Only one engineer tried the steps.",
+    "action": "Publish the guide on the site first, collect the problems of readers, correct the steps, and then order the print.",
+    "difference": "The work is a document and not a program. The deciding fact is that paper cannot change after the print, and no update by a user can repair it.",
+    "stopsWhere": "It gives no advice when both channels are equally slow to correct, or when the fast channel has no users who can report a fault.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So the website collects reports first, and the app ships with the corrections\" is the marked schedule.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the website, the app and the Monday and Friday schedules that the player sees. \"Untested code\" is a loose word for code with five checked prices, but no reason depends on it.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the speed of a correction: the site changes \"on the next page load\", and the app waits until the user installs an update.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For two releases on Monday, it says that \"a wrong price is on phones before the first report\", so early feedback alone is not enough.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It uses only knowledge of deployments, and it attributes nothing to a study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence is listed, so the check has no limit to look for.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"ask how a fix reaches the user before you choose the order\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The shared calculation, the deadline and the reports from users are in the setup. How a site and an app update is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No finding is reported, so the text cannot invent a cause for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one has the shared code and the rule \"start with the one that you can correct faster\". Sentence two shows that the website is that one.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule orders a web guide and a printed booklet, where the medium and the deciding fact are different.", "suggestedFix": "" }
+  ]
+}

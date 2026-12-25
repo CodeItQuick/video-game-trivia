@@ -1,0 +1,39 @@
+{
+  "questionKey": "+os4hcdqN6F2",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Four bug reports describe one HTML form. Which report is true for the code shown?",
+  "inferredObjective": "The player reads form markup, predicts what the browser does, and separates a true bug report from false ones.",
+  "inferredConcept": "Text next to a form control belongs to the control only when a label connects them, while other native behavior comes for free.",
+  "givenInformation": ["The email and password inputs are inside labels", "The checkbox is followed by plain text with no label", "The button has no type attribute", "The input types are email, password and checkbox"],
+  "selectedAnswer": "A",
+  "selectedReason": "\"Send news\" is plain text outside a label, so a click on it does nothing to the checkbox. The browser already handles the other three cases.",
+  "confidence": 0.98,
+  "decisiveClues": ["<input type=\"checkbox\" name=\"news\"> Send news"],
+  "assumedKnowledge": ["A click on a label activates its control, and a click on plain text does not", "type=\"email\" makes the browser validate the address on submit", "A button in a form submits by default", "type=\"password\" masks the characters"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "No script or other markup changes the form", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The browser applies its native form validation", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The form accepts a bad address because a direct POST request skips the browser check", "answer": "B", "removedByText": true, "resolvedBy": "The words \"in this sign-up form\" and \"The form accepts\" limit the report to the form, and the form has type=\"email\"." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Users expect to click the text of a checkbox, and here the text has no label.", "assumptions": ["\"Send news\" means the visible text"], "contradictsScenario": false, "standing": "defensible", "reason": "The markup shows the lack of a label, while the two other fields have one.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The markup shows no pattern attribute and no script, so nothing seems to check the address.", "assumptions": ["type=\"email\" does no validation"], "contradictsScenario": true, "standing": "wrong", "reason": "The browser blocks the submit of a non-empty email field without an @.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The button has no type=\"submit\" and no click handler, so it looks inactive.", "assumptions": ["A button needs a type to submit"], "contradictsScenario": true, "standing": "wrong", "reason": "The default type of a button in a form is submit.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The field is named pw and shows no explicit mask, so the text can seem visible.", "assumptions": ["type=\"password\" does not mask"], "contradictsScenario": true, "standing": "wrong", "reason": "type=\"password\" shows dots in place of the characters.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

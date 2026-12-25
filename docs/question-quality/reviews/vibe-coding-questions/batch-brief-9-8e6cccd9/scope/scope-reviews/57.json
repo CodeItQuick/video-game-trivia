@@ -1,0 +1,100 @@
+{
+  "questionKey": "Htau72MEZgOM",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A developer who works with an agent in the editor on an API.",
+      "inEvidence": "899 developers in Cursor and GitHub Copilot sessions committed to public repositories.",
+      "standing": "match",
+      "explanation": "\"An agent in your editor\" is a case of a \"real IDE chat session\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The agent changed the CSV export and reports that it works. The developer must accept the report or check the output.",
+      "inEvidence": "Sessions in which developers leave diagnosis, comprehension and validation to the AI.",
+      "standing": "match",
+      "explanation": "The moment after an agent's report is the moment at which validation is delegated or done by hand. The CSV export is only a detail of the example.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The curl command without -I shows the exported rows, so it is the way to check the output.",
+      "inEvidence": "Who does the validation: developers delegate it \"rather than checking code and outputs themselves\".",
+      "standing": "different",
+      "explanation": "The finding measured a habit of developers. The answer is the behavior of a command. The claim does not give the fact that a plain curl request prints the response body and that -I prints only the headers, and it does not compare ways to check an output.",
+      "suggestedFix": "Ask about the habit that the finding describes, for example which step in a described session leaves the validation to the AI, or link the question to a source for the curl behavior."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The developer wants to check \"instead of taking the agent's word\".",
+      "inEvidence": "Developers mostly delegate the check to the AI.",
+      "standing": "match",
+      "explanation": "The setup presents the check by hand as the alternative to delegation, which is the same contrast as in the claim. It does not say that most developers check by hand.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No statement about how common the habit is or where it was seen.",
+      "inEvidence": "Public repositories, two tools, 2025 to 2026.",
+      "standing": "match",
+      "explanation": "The limits concern the frequency of delegation. The question states no frequency, so a player cannot carry one to another setting.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One command \"lets you read the exported rows\".",
+      "inEvidence": "Moderate grade for the delegation habit.",
+      "standing": "match",
+      "explanation": "The firm tone belongs to a fact about a command, not to the research result. The question does not present the habit as more certain than the grade allows.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"11,579 Cursor and GitHub Copilot sessions from 899 developers committed to public repositories\" and \"a 2025 grey literature review\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause is stated. The developer selects a command.",
+      "inEvidence": "A description of what developers delegate.",
+      "severity": "none",
+      "explanation": "The text has no \"because\" and predicts no effect of the check on quality.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One developer decides to check the output.",
+      "inEvidence": "A pattern across many sessions.",
+      "severity": "none",
+      "explanation": "The setup does not say that this developer behaves as the group does.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No rate or frequency is given.",
+      "inEvidence": "Delegation is a pattern in the sessions, without a rate in the claim.",
+      "severity": "none",
+      "explanation": "Nothing in the question says that delegation always happens.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained.",
+      "inEvidence": "The sessions show delegation, not reasons for a defect.",
+      "severity": "none",
+      "explanation": "The export is not said to be broken, so there is no cause to name.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed agent in an editor.",
+      "inEvidence": "Cursor and GitHub Copilot sessions.",
+      "severity": "none",
+      "explanation": "The question applies no finding about these tools to other tools. It only uses an editor agent as the scene.",
+      "suggestedFix": ""
+    }
+  ]
+}

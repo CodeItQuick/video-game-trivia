@@ -1,0 +1,97 @@
+{
+  "questionKey": "pZN/30fy/Uqy",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A non-coder and a professional developer, who both vibe code.",
+      "inEvidence": "Non-coders, novices and professional developers among 162 vibe coders.",
+      "standing": "match",
+      "explanation": "The setup says 'who both vibe code too', so both people belong to the surveyed group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Both try a vibe-coded web shop, rate it and offer help.",
+      "inEvidence": "Groups judge the quality of vibe-coded software.",
+      "standing": "match",
+      "explanation": "The shop is one example of vibe-coded software that both groups judge.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "To trace a 500 to its cause needs the developer. To reproduce a 404, confirm the cart or list faulty fields does not.",
+      "inEvidence": "The capacity to 'evaluate, debug and verify' differs with experience, all three together.",
+      "standing": "wider",
+      "explanation": "The trace is debugging, so the claim supports the correct answer. But 'Confirm that the cart survives a reload' is verification, which the claim also puts among the abilities that differ. The question thus teaches that such checks can go to the non-coder. The missing fact is that checks in the browser need less experience than debugging.",
+      "suggestedFix": "Replace the wrong answers that are checks with tasks outside evaluation, debugging and verification, for example 'Write the text of the contact page'."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Equal ratings, but the more experienced person is better at debugging.",
+      "inEvidence": "Similar perception of quality, and capacity that 'differs with experience'.",
+      "standing": "match",
+      "explanation": "Same rating with unequal ability is the contrast that the claim makes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No source or sample is named.",
+      "inEvidence": "A survey of 162 vibe coders and a think-aloud study with students on Replit.",
+      "standing": "match",
+      "explanation": "The scenario stays with vibe coders, and the sample size does not change who gets the debugging task.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks which task to keep for the developer.",
+      "inEvidence": "Moderate grade for a difference with experience.",
+      "standing": "match",
+      "explanation": "It is a choice of who gets a task, and it does not say that the non-coder must fail.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'A 2026 survey of 162 vibe coders, and a 2025 think-aloud study'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Matches a task to a person by experience.",
+      "inEvidence": "Capacity differs with experience.",
+      "severity": "none",
+      "explanation": "The question uses the association to assign work and does not say what produces the ability.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One developer gets the debugging task over one non-coder.",
+      "inEvidence": "A difference between groups.",
+      "severity": "none",
+      "explanation": "The player makes the most sensible allocation with the known facts. No result is stated as certain for either person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No statement that only developers can find the cause.",
+      "inEvidence": "A difference in capacity.",
+      "severity": "none",
+      "explanation": "'Keep for the developer' is a priority, not an always or never.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The cause of the 500 stays open.",
+      "inEvidence": "No benchmark.",
+      "severity": "none",
+      "explanation": "The question hands over the diagnosis and does not make one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A professional developer and a non-coder who vibe code.",
+      "inEvidence": "The survey covers non-coders and professional developers.",
+      "severity": "none",
+      "explanation": "The two roles are in the survey, so the result does not rest on the student study alone.",
+      "suggestedFix": ""
+    }
+  ]
+}

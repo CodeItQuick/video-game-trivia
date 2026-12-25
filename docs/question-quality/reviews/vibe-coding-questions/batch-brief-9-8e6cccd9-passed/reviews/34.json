@@ -1,0 +1,47 @@
+{
+  "questionKey": "gmt7BwzSBk4u",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A client will clone and start my Node app on a machine that never ran it. Which test start gives me the best evidence that this will work?",
+  "inferredObjective": "The player can pick the test environment that shares the least hidden state with the developer machine.",
+  "inferredConcept": "A test predicts a result only as well as its environment matches the target environment.",
+  "givenInformation": [
+    "The app runs on my laptop.",
+    "The client clones the repository.",
+    "The client uses a new computer."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A GitHub-hosted runner is a fresh machine that gets the code from the repository, so uncommitted files, local environment variables and global packages of my laptop cannot help it.",
+  "confidence": 0.9,
+  "decisiveClues": ["clone the repository", "on a new computer"],
+  "assumedKnowledge": [
+    "A GitHub-hosted runner is a new virtual machine for each job.",
+    "A new clone on the same laptop still uses its global packages, environment variables and local services.",
+    "A staging server keeps configuration from earlier deployments."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The workflow checks out the repository, installs the dependencies and starts the app.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The operating system of the client is unknown.", "kind": "missing", "changesAnswer": false, "resolvedBy": "Name the operating system of the client. The fresh machine stays the best evidence without it." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The client also starts from a clone, and this start finds each file that I forgot to commit.", "assumptions": ["Missing files are the only risk."], "contradictsScenario": true, "standing": "wrong", "reason": "The client has a new computer, and my laptop still supplies its tools, global packages and variables.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Staging is a different computer, so it shows that the app does not depend on my laptop.", "assumptions": ["The server keeps no state from earlier deployments."], "contradictsScenario": true, "standing": "wrong", "reason": "A redeploy goes to a machine that is already configured, and the client's computer is not.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It is a clean machine that starts with only the repository, as the client does.", "assumptions": ["The workflow does the same steps as the client."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches both conditions of the client: a clone and a machine without the state of my laptop.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A restart removes running processes and shell variables that can hide a problem.", "assumptions": ["Only state in memory can hide a problem."], "contradictsScenario": true, "standing": "wrong", "reason": "The files and the installed tools of the laptop survive a restart.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "best predicts", "decidedBy": "The match with the client's situation: a clone on a computer that never ran the app.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

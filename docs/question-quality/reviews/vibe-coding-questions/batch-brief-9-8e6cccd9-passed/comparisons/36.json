@@ -1,0 +1,7 @@
+{
+  "questionKey": "a6oIrtYQTDLE",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective is wider: a fault that a test of the look cannot find. The inferred one names the fault of this case, a handler that changes only the local view. The text holds both, because the screenshot test passes and the entry returns after a reload. The question 'Why does the deleted entry come back?' goes from a symptom to a cause, so diagnosis fits. The code must be read to find the absent request, so the setup does not state the key.",
+  "flags": []
+}

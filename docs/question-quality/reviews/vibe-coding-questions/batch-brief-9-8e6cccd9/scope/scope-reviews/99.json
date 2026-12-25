@@ -1,0 +1,97 @@
+{
+  "questionKey": "lEPFMMVfgDNb",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An order card that an AI design tool generated.",
+      "inEvidence": "Five AI design tools with 50 UIs in 2025, and other generated sites.",
+      "standing": "match",
+      "explanation": "The setup names 'An AI design tool', which is one of the studied types of tool.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The generated card has pale gray text on a white background.",
+      "inEvidence": "AI design tools 'produced contrast, target size and screen reader problems'.",
+      "standing": "match",
+      "explanation": "#cccccc on white is an example of a contrast problem in generated output.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The text color that is easiest to read for users who cannot read the pale address.",
+      "inEvidence": "The presence of accessibility violations, contrast problems included.",
+      "standing": "wider",
+      "explanation": "The claim counts problems. It does not measure how well users read a color, and it does not test a repair. The correct answer needs a fact that the claim does not give: on white, a darker gray has more contrast and is easier to read.",
+      "suggestedFix": "Ask 'Which accessibility problem does the address have?' with the answer 'Its contrast with the background is too low'."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Low contrast is a barrier for some users.",
+      "inEvidence": "Contrast is in the list of accessibility failures.",
+      "standing": "match",
+      "explanation": "Both treat weak contrast as a problem, and the answer moves away from it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One card from a tool with no name and no year.",
+      "inEvidence": "Tools and models of 2024 to 2026, in small sets.",
+      "standing": "match",
+      "explanation": "The question gives no rate and does not say that all tools fail. The dates of the studies do not change the best color for this card.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One of four colors is the easiest to read.",
+      "inEvidence": "Moderate grade for the presence of failures.",
+      "standing": "match",
+      "explanation": "The question compares four given colors and makes no sure statement about how often tools fail.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'84 percent of ChatGPT-built sites from 88 developers had violations', and tools and sites that were examined for problems" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A darker color makes the address easier to read.",
+      "inEvidence": "Counts of violations, with no test of a color change.",
+      "severity": "none",
+      "explanation": "The question does not turn an association from the studies into a cause. The effect of the color is a separate fact, which the outcome check records as a gap.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "'Some users' cannot read the address on one card.",
+      "inEvidence": "Failure rates across sites and tools.",
+      "severity": "none",
+      "explanation": "The trouble of these users is a given fact of the setup and is not derived from a rate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "One generated card has weak contrast.",
+      "inEvidence": "Generated sites 'mostly' ship with failures.",
+      "severity": "none",
+      "explanation": "The question shows one card and does not say that generated cards always have this problem.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The hex values show the problem.",
+      "inEvidence": "Problems found across sets of generated UIs.",
+      "severity": "none",
+      "explanation": "No study result is used to say why this tool chose the pale color.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An AI design tool with no name.",
+      "inEvidence": "Five AI design tools, three website builders and chat models.",
+      "severity": "none",
+      "explanation": "The example is one output of a studied type of tool, and nothing is said about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "8I2ggpXR+RMk",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A check from the same author as the work can repeat the author's mistake, so the expected result must come from your own rule.",
+    "situation": "An analyst asks an AI for a monthly revenue report and for a control total that confirms it. Both amounts agree. Company policy says that refunds reduce revenue, and the AI counted refunds as sales in both places.",
+    "action": "Do not accept the match as proof. Calculate the expected total for a few orders from the refund policy, and compare it with the report.",
+    "difference": "The task is to accept a financial report, not to explain a passing access test. The deciding fact is the treatment of refunds in two totals, not a status code for a visitor without a login.",
+    "stopsWhere": "It gives no help when your own rule is wrong or unknown, because the expected value then has no reliable source.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the route lets the visitor in 'and the test expects exactly that', which is the marked answer: success is treated as correct.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The status 200, the await keyword, the request without a login and the call to app are all in the displayed test.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It contrasts what 200 means with what the rule requires: a visitor without a login 'must get a refusal, usually 401'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The idea that the test is logged in is refuted by 'The request carries no cookie or token, so no user is logged in'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research. It reasons only from the test and from HTTP knowledge.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty, so no research limit is owed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to take the expected value from the player's own rule and to compare it with the generated test.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that one agent wrote the route and the test, and that only logged-in users may read invoices. The rest is visible in the code.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding, so no cause is attached to one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the shared wrong idea of one author, then takes the displayed value 200 and says that it means success. That value is what the test wrongly expects.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The warning about one author for the work and its check also decides how to verify a revenue report with a control total from the same AI.", "suggestedFix": "" }
+  ]
+}

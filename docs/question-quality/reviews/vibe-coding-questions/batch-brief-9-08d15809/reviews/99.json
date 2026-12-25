@@ -1,0 +1,64 @@
+{
+  "questionKey": "a9S1RRhs6PUB",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Some drivers can read black text on white but not light gray text of equal size. What is wrong with the screen?",
+  "inferredObjective": "The player recognizes low color contrast as the cause when size and text type are equal.",
+  "inferredConcept": "Text needs enough contrast with its background",
+  "givenInformation": [
+    "The background is white",
+    "The order number is black and the address is light gray",
+    "Both are plain text in the same size",
+    "The testers read both",
+    "Some drivers read the order number only"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Color is the only stated difference between the text that the drivers read and the text that they do not. Light gray on white has low contrast.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "it shows the order number in black and the address in light gray",
+    "Both are plain text in the same size."
+  ],
+  "assumedKnowledge": ["Low contrast makes text hard to read for people with weaker sight or in bright light"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Beginner",
+  "assumptions": [
+    { "text": "The drivers look at the screen and do not listen to it.", "kind": "stated", "changesAnswer": true, "resolvedBy": "\"can make out the order number\"" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Light gray on white is a classic contrast failure, and the black text on the same background is readable.", "assumptions": ["Color is the relevant difference"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains why one text is readable and the other is not.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Small text is a frequent reason for complaints on a phone.", "assumptions": ["The address is smaller than the order number"], "contradictsScenario": true, "standing": "wrong", "reason": "Both texts have the same size, and the drivers read one of them.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Generated screens often miss accessible names.", "assumptions": ["The drivers use a screen reader"], "contradictsScenario": true, "standing": "wrong", "reason": "A screen reader speaks plain text with no extra label, and these drivers read with their eyes.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Text that is packed together is hard to separate.", "assumptions": ["The two texts almost touch"], "contradictsScenario": false, "standing": "wrong", "reason": "Too little space affects both texts, but the order number is readable. The setup states no spacing problem.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "The testers read both.", "reason": "The difference between the two texts for the drivers decides the answer, with or without the testers." }
+  ],
+  "unclearPhrases": [
+    { "quote": "Which problem of this generated screen do these drivers meet?", "developerSays": "Why can these drivers not read the address?" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Which problem of this generated screen do these drivers meet?\" is stiff. People do not \"meet\" a problem of a screen.",
+      "recommendation": "Write \"Why can these drivers not read the address?\""
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"The testers read both.\" rejects no answer and supports none.",
+      "recommendation": "Delete the sentence."
+    }
+  ],
+  "verdict": "keep"
+}

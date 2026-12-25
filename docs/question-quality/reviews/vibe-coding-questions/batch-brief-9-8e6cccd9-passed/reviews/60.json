@@ -1,0 +1,46 @@
+{
+  "questionKey": "AY45DTHZjDq7",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A sort by name puts release-10 before release-2. What causes this order?",
+  "inferredObjective": "The player knows that a text sort compares characters and not numbers, and sees that the code did what the prompt asked.",
+  "inferredConcept": "Numbers inside text sort character by character unless somebody asks for a numeric order.",
+  "givenInformation": ["The prompt asks for a sort by name", "The code uses localeCompare on the names", "The result is release-1, release-10, release-2", "The wanted order has release-2 before release-10"],
+  "selectedAnswer": "D",
+  "selectedReason": "localeCompare without the numeric option compares text. The character 1 of release-10 comes before the 2 of release-2, so the code gives the name order that the prompt asked for.",
+  "confidence": 0.97,
+  "decisiveClues": ["Sort the releases by name.", "a.name.localeCompare(b.name)", "release-1, release-10, release-2"],
+  "assumedKnowledge": ["Text comparison goes character by character, so \"10\" comes before \"2\"", "An arrow function without braces returns its expression", "a before b in a comparator gives ascending order"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "localeCompare uses its default options, with no numeric order", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The arrow function has no return keyword, so the comparator seems to give undefined and the list keeps its order.", "assumptions": ["An arrow function needs the return keyword"], "contradictsScenario": true, "standing": "wrong", "reason": "An arrow function with an expression body returns the expression, so the sort works.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A wrong order of the two parameters is a common error in comparators, and two items are in the opposite order.", "assumptions": ["a before b gives descending order"], "contradictsScenario": true, "standing": "wrong", "reason": "a before b gives ascending order, and a reversed list would start with release-2.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The prompt really names no direction, so the AI had to choose one.", "assumptions": ["The direction causes the problem"], "contradictsScenario": true, "standing": "wrong", "reason": "The list is ascending, as wanted. Neither direction of a text sort gives 1, 2, 10.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Names are text, and in text the 1 of 10 comes before 2.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that explains the exact order on the page.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "name order, which compares text", "developerSays": "a sort by name, which compares the names as text" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In \"name order, which compares text\", an order compares nothing. The sort compares the names, so the phrase is stiff.",
+      "recommendation": "Write \"The prompt asks for a sort by name, which compares text\"."
+    }
+  ],
+  "verdict": "keep"
+}

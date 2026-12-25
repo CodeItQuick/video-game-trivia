@@ -1,0 +1,7 @@
+{
+  "questionKey": "uCK+le0l/agE",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to select the context that serves a session of mostly debugging. The setup states the 61 percent, so no study result is hidden, and the player connects a stack trace with the repair of errors. The choice of one item for a limited note fits practical-application.",
+  "flags": []
+}

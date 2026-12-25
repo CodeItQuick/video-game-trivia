@@ -1,0 +1,514 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 10,
+      "questionKey": "vVK+CvRSBuFO",
+      "setup": "Two agents get the same prompt: \"Add a customer search by name.\" You search for Ann. Version A finds 2 customers, and version B finds 9. Their queries:\n```sql\n-- Version A\nSELECT * FROM customers\nWHERE name = 'Ann';\n\n-- Version B\nSELECT * FROM customers\nWHERE name LIKE '%Ann%';\n```",
+      "question": "Which choice that the prompt left open explains the different results?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Whether the results are limited to one page"
+        },
+        {
+          "label": "B",
+          "text": "Whether deleted customers count as customers"
+        },
+        {
+          "label": "C",
+          "text": "Whether part of a name counts as a match"
+        },
+        {
+          "label": "D",
+          "text": "Whether customers with the same name appear once"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose two different results of one prompt as a choice that the prompt left open.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "in SQL, = compares the whole value, and % in LIKE stands for any characters",
+          "DISTINCT removes duplicate rows, and LIMIT cuts the number of rows"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can read an exact match and a wildcard match in SQL and trace the difference to an unspecified requirement in the prompt.",
+        "inferredConcept": "An underspecified requirement lets each implementer choose a different behavior.",
+        "selectedReason": "The queries differ only in the WHERE condition. Equality accepts only the full name Ann, and LIKE with a wildcard on both sides also accepts names such as Joanna or Ann Lee.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "WHERE name = 'Ann';",
+          "WHERE name LIKE '%Ann%';"
+        ],
+        "assumedKnowledge": [
+          "In SQL, % in a LIKE pattern matches any run of characters, and = needs the whole value to match."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 14,
+      "questionKey": "N7h3UJyR7qFY",
+      "setup": "In 2023, someone new to programming builds a report page with ChatGPT. The page must read a CSV file, sum the sales per month and draw a chart.",
+      "question": "Which request breaks off one part that ChatGPT can act on?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "`parseCsv(text)`, which returns the rows as objects"
+        },
+        {
+          "label": "B",
+          "text": "`drawChart(file)`, which shows the monthly sales in a CSV file"
+        },
+        {
+          "label": "C",
+          "text": "`checkReport(file)`, which returns true for a correct report"
+        },
+        {
+          "label": "D",
+          "text": "`main(file)`, which turns a CSV file into the finished page"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the request that breaks an app idea into a part that the AI can act on and the builder can check.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "the parameters of a function show what it starts from, so a function that draws a chart from a raw file must also parse and sum",
+          "to parse CSV text means to turn it into data that the code can use"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can split a task into a function with one responsibility and a clear input and output before the request goes to a model.",
+        "inferredConcept": "Decomposition into units with one responsibility and a defined contract.",
+        "selectedReason": "parseCsv(text) covers only the first of the three jobs and has a clear input and output. drawChart(file) starts from the raw file, so it hides the read and the sum. main(file) is the whole page, and checkReport(file) does not define a correct report.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "read a CSV file, sum the sales per month and draw a chart",
+          "breaks off one part"
+        ],
+        "assumedKnowledge": [
+          "A function that takes the raw file must also parse and aggregate it before it can draw monthly totals."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 20,
+      "questionKey": "9Wueeg3QrGBI",
+      "setup": "You gave two AI tools this prompt for a page that shows the current date and time:\n```log\nYear number: now.getFullYear()\nMonth number: now.getMonth()\nDay of the month: now.getDate()\nHour, 0 to 23: now.getHours()\n```\nBoth tools followed each line.",
+      "question": "Which line of the prompt makes both pages wrong?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The line for the hour"
+        },
+        {
+          "label": "B",
+          "text": "The line for the day"
+        },
+        {
+          "label": "C",
+          "text": "The line for the month"
+        },
+        {
+          "label": "D",
+          "text": "The line for the year"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish the mistake in a shared prompt that two matching apps both repeat.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "getMonth() counts the months from 0 in JavaScript"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that getMonth() counts from 0 and sees that an error in the prompt reaches each tool that obeys it.",
+        "inferredConcept": "An error in the specification goes into each faithful implementation, here through a zero-based index.",
+        "selectedReason": "Date.prototype.getMonth() returns 0 to 11, so a page that shows it as the month number is one month behind. The other three methods return the value that their line describes.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "Month number: now.getMonth()"
+        ],
+        "assumedKnowledge": [
+          "getMonth() returns 0 for January.",
+          "getDate() returns the day of the month, getFullYear() the full year and getHours() 0 to 23."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 31,
+      "questionKey": "n/TnbeKgaWzW",
+      "setup": "An agent wrote a function that turns a post title into a URL slug: \"My First Post\" becomes \"my-first-post\". One prompt and one test file were enough. Now you add a rule for the slugs.",
+      "question": "Which rule needs a separate prompt with its own test?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A slug has 50 characters or fewer"
+        },
+        {
+          "label": "B",
+          "text": "A slug has only letters, digits and hyphens"
+        },
+        {
+          "label": "C",
+          "text": "A slug is unique across the whole site"
+        },
+        {
+          "label": "D",
+          "text": "A slug has no hyphen at the start or end"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a change that needs a separate prompt and test from a change that one function and its tests can hold.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "a function sees only its input, so a check for a unique value needs a lookup in the stored data"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can tell a rule on one string from a rule that depends on stored data, and splits the second one into its own task.",
+        "inferredConcept": "Split work where a pure transformation ends and a dependency on shared state begins.",
+        "selectedReason": "Length, characters and hyphens at the ends depend only on the title, so they extend the same pure function. Uniqueness needs the slugs of all other posts, so it needs a lookup or a database constraint and a test with existing data.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "a function that turns a post title into a URL slug",
+          "One prompt and one test file were enough."
+        ],
+        "assumedKnowledge": [
+          "A uniqueness check needs access to the existing records, and a pure string function has no such access."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 39,
+      "questionKey": "BNvFie7gcuDb",
+      "setup": "A beginner asks a code model from 2023 for a signup endpoint. After these four prompts, the endpoint still returns the wrong status for a taken email:\n```log\n1: Build a signup endpoint.\n2: Prompt 1 + \"Taken email: send 409.\"\n3: Prompt 2 + \"I still get 200.\"\n4: Prompt 3 + \"409, not 200!\"\n```",
+      "question": "Which step did the beginner overlook in these four prompts?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Ask for a client error status"
+        },
+        {
+          "label": "B",
+          "text": "Say that the request still succeeds"
+        },
+        {
+          "label": "C",
+          "text": "Name the input that causes the problem"
+        },
+        {
+          "label": "D",
+          "text": "Start over with a fresh prompt"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose which step is missing when a beginner only extends a failing prompt.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "a status from 400 to 499 is a client error, and a status from 200 to 299 means success"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player sees that the prompts already hold the input, the expected status and the actual status, and that a fresh prompt is the step left after repeated failed corrections.",
+        "inferredConcept": "After repeated failed corrections, restart from a clean context and do not add to the failed one.",
+        "selectedReason": "The prompts already ask for 409, report the 200 and name the taken email. Each prompt only extends the one before it, so the beginner never started again with a new prompt.",
+        "solutionMethod": "elimination",
+        "decisiveClues": [
+          "Prompt 1 + \"Taken email: send 409.\"",
+          "Prompt 2 + \"I still get 200.\"",
+          "Prompt 3 + \"409, not 200!\""
+        ],
+        "assumedKnowledge": [
+          "409 is a client error status, and 200 means success.",
+          "A new prompt often works better than one more correction on a failed one."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 49,
+      "questionKey": "OWgj24tUV7y4",
+      "setup": "In 2025 and 2026 studies, student teams built with generative AI. Teamwork and communication counted more for the result than technical skill or access to AI. Your student team starts a web app at a hackathon, and each member directs an agent.",
+      "question": "Which first step for your team fits these findings best?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Settle the API contract before anyone writes code"
+        },
+        {
+          "label": "B",
+          "text": "Give the hardest feature to the best programmer"
+        },
+        {
+          "label": "C",
+          "text": "Raise the token limit of each member's agent"
+        },
+        {
+          "label": "D",
+          "text": "Let one agent write the prompts for all members"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose what the people of a team settle themselves before each one directs an agent.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "an API contract is an agreement between the people who build the two sides of an API"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can turn a finding about teamwork into a concrete technical agreement that lets several people and their agents work in parallel.",
+        "inferredConcept": "Agree on shared interfaces before parallel work starts.",
+        "selectedReason": "An API contract is an agreement between the members on how their parts connect, so it is communication before parallel work. The programmer option bets on skill, and the token option bets on access to AI.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "Teamwork and communication counted more for the result than technical skill or access to AI.",
+          "each member directs an agent"
+        ],
+        "assumedKnowledge": [
+          "An API contract is a shared agreement that lets the frontend and the backend be built in parallel."
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 57,
+      "questionKey": "2TTpdUXsS8SN",
+      "setup": "In Cursor and GitHub Copilot sessions from 2025 and 2026, developers often left validation to the AI instead of checking code and output themselves. Your agent just changed the CSV export of your API. You send it one more message.",
+      "question": "Which message to the agent repeats this habit?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "\"Run npm test, and commit if it exits with 0\""
+        },
+        {
+          "label": "B",
+          "text": "\"Show me the git diff of export.js\""
+        },
+        {
+          "label": "C",
+          "text": "\"Show me the response body of GET /export.csv\""
+        },
+        {
+          "label": "D",
+          "text": "\"Run npm ci, and start the server on port 3000\""
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a message that leaves the check to the AI from one that shows you the code or the output.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "exit code 0 of a test command means that the tests passed",
+          "a git diff shows the changed code",
+          "the response body of an export endpoint holds the exported rows",
+          "npm ci installs packages and checks no feature"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can tell a prompt that delegates the acceptance decision to the agent from a prompt that brings evidence to the developer.",
+        "inferredConcept": "Delegated validation versus human verification of a change",
+        "selectedReason": "The agent runs the tests, judges the exit code and commits. The developer sees neither the code nor the CSV output before the commit.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "left validation to the AI instead of checking code and output themselves",
+          "You send it one more message."
+        ],
+        "assumedKnowledge": [
+          "npm test runs the test suite and exit code 0 means that it passed",
+          "A git diff shows the changed code, and a response body shows the output",
+          "npm ci installs dependencies and validates nothing about the change"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 71,
+      "questionKey": "ZUBlnGhfCWO5",
+      "setup": "A 2026 benchmark asked 16 AI models for complete applications, each from one prompt. None scored above 45% on the functional tests. Your model took part, and it scores 99% on another benchmark, with tests like this:\n```python\nassert median([3, 1, 2]) == 2\n```\nYou want a complete booking system from one prompt.",
+      "question": "What is the highest share of functional tests that you expect its first version to pass?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Nearly all of them"
+        },
+        {
+          "label": "B",
+          "text": "About three quarters"
+        },
+        {
+          "label": "C",
+          "text": "Slightly under half"
+        },
+        {
+          "label": "D",
+          "text": "Almost none of them"
+        }
+      ],
+      "written": {
+        "learningObjective": "Estimate the result for a whole app from a score on whole apps, and not from a score on single functions.",
+        "assessmentType": "research-calibration",
+        "requiredKnowledge": [
+          "an assert on one call tests a single function, and not a complete application"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player picks the benchmark that resembles the task and uses its score to set an expectation.",
+        "inferredConcept": "A benchmark score predicts only work that resembles the tasks of the benchmark",
+        "selectedReason": "The booking system matches the complete-application benchmark, where the ceiling was 45%. The 99% comes from single functions and does not transfer.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "None scored above 45% on the functional tests.",
+          "Your model took part",
+          "You want a complete booking system from one prompt."
+        ],
+        "assumedKnowledge": [
+          "The assert tests one small function, which is much easier than an application with connected parts"
+        ],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 85,
+      "questionKey": "OnaQ/MhYElFZ",
+      "setup": "In a 2026 dataset of open-source sessions with coding agents, the agent wrote virtually all committed code in 41% of sessions. A person wrote all of it in 25%. Your open-source project expects the same shares. Payment code gets a second reader if an agent wrote any of it.",
+      "question": "For how many of 100 payment sessions do you plan a second reader?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 75"
+        },
+        {
+          "label": "B",
+          "text": "About 25"
+        },
+        {
+          "label": "C",
+          "text": "About 60"
+        },
+        {
+          "label": "D",
+          "text": "About 40"
+        }
+      ],
+      "written": {
+        "learningObjective": "Estimate how much close reading of expensive code a plan needs from the share of sessions with agent-written code.",
+        "assessmentType": "research-calibration",
+        "requiredKnowledge": [
+          "how to take a percentage of 100"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player applies a review rule to a distribution and counts the mixed sessions that the text does not name.",
+        "inferredConcept": "A rule on \"any\" covers the complement of \"none\", mixed cases included",
+        "selectedReason": "Only the 25 sessions with purely human code escape the rule. The other 75 hold some agent code: 41 almost entirely and about 34 in part.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "A person wrote all of it in 25%.",
+          "if an agent wrote any of it"
+        ],
+        "assumedKnowledge": [],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 90,
+      "questionKey": "il8O1USMrz5B",
+      "setup": "An AI tool writes SQL for your support team. It explains each step of a query, and the team can correct a step. In a 2024 user study of a research prototype of this kind, 85 percent of the final queries were right.",
+      "question": "If your team gets the same rate, how many of 200 queries are wrong?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 30"
+        },
+        {
+          "label": "B",
+          "text": "About 2"
+        },
+        {
+          "label": "C",
+          "text": "About 170"
+        },
+        {
+          "label": "D",
+          "text": "About 15"
+        }
+      ],
+      "written": {
+        "learningObjective": "Estimate how many wrong queries remain when people check explained steps.",
+        "assessmentType": "research-calibration",
+        "requiredKnowledge": [
+          "how to calculate a percentage of 200"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player turns a success rate into the expected number of errors that remain after people correct the AI.",
+        "inferredConcept": "Residual error at volume: a good success rate still leaves a countable number of failures",
+        "selectedReason": "15 percent of the final queries are wrong, and 15 percent of 200 is 30.",
+        "solutionMethod": "stated-facts",
+        "decisiveClues": [
+          "85 percent of the final queries were right",
+          "If your team gets the same rate, how many of 200 queries are wrong?"
+        ],
+        "assumedKnowledge": [],
+        "giveaways": []
+      }
+    },
+    {
+      "position": 99,
+      "questionKey": "lWMUhx9fHSB2",
+      "setup": "In 2025, an AI design tool generated an order card. The delivery address is a text link with these styles:\n```css\n.card { background: #ffffff; }\n.address {\n  display: block;\n  min-height: 48px;\n  font-size: 16px;\n  color: #cccccc;\n}\n```",
+      "question": "Which accessibility problem does the address link have?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Its text is hidden from screen readers"
+        },
+        {
+          "label": "B",
+          "text": "Its font size is too small"
+        },
+        {
+          "label": "C",
+          "text": "Its color contrast is too low"
+        },
+        {
+          "label": "D",
+          "text": "Its touch target is too small"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose the contrast problem of a generated screen from its styles.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "in a hex color, 00 is the darkest value of a channel and ff is the lightest",
+          "pale text on a white background has low contrast",
+          "16px is a normal size for body text, and 48px is large enough for a touch target",
+          "a text color does not hide text from a screen reader"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can read generated CSS and detect a failure of text contrast, while size and target height pass.",
+        "inferredConcept": "Text needs sufficient contrast with its background to be readable",
+        "selectedReason": "Light gray #cccccc on white has a contrast ratio of about 1.6:1, far below the 4.5:1 that WCAG AA asks for normal text.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          ".card { background: #ffffff; }",
+          "color: #cccccc;"
+        ],
+        "assumedKnowledge": [
+          "#cccccc is light gray and #ffffff is white",
+          "WCAG AA asks for a contrast of 4.5:1 for normal text",
+          "16px is a normal body size, and a 48px target is large enough",
+          "None of these properties hides text from a screen reader"
+        ],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

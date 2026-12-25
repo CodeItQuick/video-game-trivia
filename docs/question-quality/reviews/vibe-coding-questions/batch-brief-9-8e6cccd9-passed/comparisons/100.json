@@ -1,0 +1,7 @@
+{
+  "questionKey": "tnYEHNPkVU7b",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author speaks of a tester whose difference exposes a fault, and the reviewer speaks of a valid input that the validation refuses. In this question the difference of the tester is the name, so the player does the same task in both. The player chooses a test input for one remaining place, which is a practical application.",
+  "flags": []
+}

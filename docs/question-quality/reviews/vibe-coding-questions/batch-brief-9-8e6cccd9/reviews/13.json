@@ -1,0 +1,41 @@
+{
+  "questionKey": "JpXsnzT/5CVu",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The prompt asks only for a login, and customers can open the invoices of others. An exact translation keeps the same content. Which requirement is absent in both languages?",
+  "inferredObjective": "The player separates a login check from an ownership check, and sees that a translation does not add an absent requirement.",
+  "inferredConcept": "Authentication does not give object-level authorization, and an unstated requirement stays unstated in any wording",
+  "givenInformation": [
+    "The Portuguese prompt says that invoice pages need a login.",
+    "A logged-in customer changes the number in the URL and sees another customer's invoice.",
+    "The proposed English prompt is an exact translation."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The app knows who the customer is but does not check that the invoice belongs to that customer. The prompt never asked for that check, so its translation does not either.",
+  "confidence": 0.97,
+  "decisiveClues": ["says that invoice pages need a login", "a logged-in customer", "sees another customer's invoice", "exact English translation"],
+  "assumedKnowledge": ["Authentication proves identity, and authorization decides what that identity can access"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The prompt has no rule about who can see which invoice.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup gives the login as what the prompt says about invoice pages." },
+    { "text": "A customer must see only their own invoices.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The leak is an insecure direct object reference, and a check of the invoice owner stops it.", "assumptions": ["Invoices are private to their customer"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the absent rule that explains the leak.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A stranger must not open an invoice, so each page needs an identity check.", "assumptions": ["The prompt did not ask for a login"], "contradictsScenario": true, "standing": "wrong", "reason": "The prompt already asks for the login, and the customer in the case is logged in.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Invoices are sensitive, and the prompt says nothing about encryption.", "assumptions": ["The data leaked in transit"], "contradictsScenario": true, "standing": "wrong", "reason": "The server itself sends the wrong invoice to a logged-in customer, which encryption does not stop.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The customer altered the number in the URL, and the app accepted it without a check.", "assumptions": ["8 is an invalid invoice number"], "contradictsScenario": true, "standing": "wrong", "reason": "8 is a valid number of a real invoice. Validation of its format lets it through.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

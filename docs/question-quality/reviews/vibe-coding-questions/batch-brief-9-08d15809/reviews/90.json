@@ -1,0 +1,73 @@
+{
+  "questionKey": "99aWZUdYKhye",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "With a tool that explains generated queries, people get 85 percent of them right. If that holds for 200 queries a month, how many are still wrong?",
+  "inferredObjective": "The player can turn a success rate into the number of errors that remain in the real workload.",
+  "inferredConcept": "Residual error: an improved success rate still leaves an absolute number of failures to plan for",
+  "givenInformation": [
+    "The worker cannot read query code.",
+    "The tool explains each step, and the worker can correct a step.",
+    "People got 85 percent right with the tool, and 48 percent before.",
+    "You expect the same result for 200 queries a month."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "15 percent of the queries stay wrong, and 15 percent of 200 is 30.",
+  "confidence": 0.99,
+  "decisiveClues": [
+    "people got 85 percent of the queries right",
+    "You expect the same result for 200 queries a month."
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Beginner",
+  "assumptions": [
+    { "text": "The rate of the study applies to these 200 queries.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The worker can correct each step, so almost no wrong query remains.", "assumptions": ["The corrections come on top of the 85 percent"], "contradictsScenario": true, "standing": "wrong", "reason": "The 85 percent already includes the corrections, so 15 percent stay wrong.", "resolvedBy": "" },
+    { "answer": "B", "argument": "52 percent of the queries are wrong, which is about 100.", "assumptions": ["The worker has no such tool"], "contradictsScenario": true, "standing": "wrong", "reason": "That is the rate without the tool, and the plan uses the tool.", "resolvedBy": "" },
+    { "answer": "C", "argument": "85 percent of 200 is 170.", "assumptions": ["The question asks for the right queries"], "contradictsScenario": true, "standing": "wrong", "reason": "170 is the number of right queries, and the question asks for the wrong ones.", "resolvedBy": "" },
+    { "answer": "D", "argument": "15 percent of 200 is 30.", "assumptions": ["The study rate holds"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows directly from the stated rate and the stated volume.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "Your office worker cannot read query code.", "reason": "The calculation does not use the skill of the worker." },
+    { "quote": ", up from 48 percent", "reason": "The rate without the tool is not part of the expected result." }
+  ],
+  "unclearPhrases": [
+    { "quote": "query code", "developerSays": "SQL" },
+    { "quote": "an AI query", "developerSays": "an AI-generated SQL query" },
+    { "quote": "does your plan still expect", "developerSays": "do you still expect" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"query code\" and \"an AI query\" stand in place of SQL, which the text never names. \"an AI query\" can also mean a question that somebody sends to an AI, so a developer must translate the text to know what is right or wrong.",
+      "recommendation": "Write \"cannot read SQL\" and \"each step of an AI-generated SQL query\"."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"does your plan still expect\" names a plan that the setup does not introduce.",
+      "recommendation": "Write \"How many wrong queries do you still expect each month?\""
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"Your office worker cannot read query code.\" and \", up from 48 percent\" do not take part in the calculation. The words \"up from\" let the player drop the old rate at once.",
+      "recommendation": "Remove the old rate, and join the fact about the worker to the sentence about the tool."
+    }
+  ],
+  "verdict": "reword"
+}

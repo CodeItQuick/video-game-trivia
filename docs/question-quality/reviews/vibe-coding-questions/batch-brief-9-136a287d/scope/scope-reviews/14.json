@@ -1,0 +1,97 @@
+{
+  "questionKey": "N7h3UJyR7qFY",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Someone new to programming who builds with ChatGPT in 2023.",
+      "inEvidence": "Learners without programming knowledge and non-major students, with ChatGPT of 2023 and 2024.",
+      "standing": "match",
+      "explanation": "'Someone new to programming' with ChatGPT is a direct example of 'learners without programming knowledge'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A report page with three jobs (read, sum, draw) must become requests to ChatGPT.",
+      "inEvidence": "People develop software with ChatGPT and must turn a task into requests that the model can act on.",
+      "standing": "match",
+      "explanation": "The setup is one concrete task that needs the studied step, from a task to requests. The CSV detail does not change the situation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The player recognizes a request that covers one part of the task.",
+      "inEvidence": "The ability to break a task into parts, and to form requests the model can act on, predicted success.",
+      "standing": "match",
+      "explanation": "The question exercises the ability that the claim names. `parseCsv(text)` covers only the read job, while `drawChart(file)` and `main(file)` take the raw file and so contain several jobs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A separate part is the thing to ask for.",
+      "inEvidence": "Better decomposition goes with more success.",
+      "standing": "match",
+      "explanation": "The question favors the smaller part, which is the same way as the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names 2023 and ChatGPT.",
+      "inEvidence": "Experiment that its authors call limited, a quasi-experiment with 50 learners, and a study of 36 students.",
+      "standing": "match",
+      "explanation": "The year and the tool are in the setup. The small samples do not change which request is one part.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One request is a part that ChatGPT 'can act on'. No success rate is promised.",
+      "inEvidence": "Moderate grade, and the ability 'predicts success'.",
+      "standing": "match",
+      "explanation": "'Can act on' repeats the words of the claim and does not say that the result will be correct.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "mixed", "basis": "'A 2023 experiment', 'a 2024 quasi-experiment with 50 learners', and a study in which 'technical expertise ... predicted success'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Asks only which request is one part.",
+      "inEvidence": "A score predicted success.",
+      "severity": "none",
+      "explanation": "The question does not say that a split into parts causes a better page.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One beginner is the actor.",
+      "inEvidence": "Group results about learners.",
+      "severity": "none",
+      "explanation": "No outcome is stated for this beginner.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The part is one that ChatGPT 'can act on'.",
+      "inEvidence": "Requests that 'the model could act on'.",
+      "severity": "none",
+      "explanation": "'Can' states a possibility, not a result that always happens.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is described.",
+      "inEvidence": "No benchmark is involved.",
+      "severity": "none",
+      "explanation": "There is no failed task to explain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A novice with ChatGPT in 2023.",
+      "inEvidence": "Learners with ChatGPT of that period.",
+      "severity": "none",
+      "explanation": "The question stays with the tool, the period and the kind of person that the studies used.",
+      "suggestedFix": ""
+    }
+  ]
+}

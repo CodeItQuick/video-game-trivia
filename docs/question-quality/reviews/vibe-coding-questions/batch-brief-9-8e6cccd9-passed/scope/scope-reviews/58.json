@@ -1,0 +1,100 @@
+{
+  "questionKey": "+os4hcdqN6F2",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI tester that reports bugs in a web sign-up form.",
+      "inEvidence": "Vision-language models on 102 AI-generated web apps, and an agent tester on 120 human-built academic websites.",
+      "standing": "match",
+      "explanation": "A sign-up form is a part of a website, and the reporter is an AI tester as in the claim. The setup does not say who built the form, and the evidence has both kinds of sites.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The tester delivered four bug reports, and a person compares each one with the code.",
+      "inEvidence": "Bug reports of an agent tester were judged as true or false positives.",
+      "standing": "match",
+      "explanation": "To sort the reports into real and false ones is the situation behind the \"85 percent false positives\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Three of the four reports are false, and only the report about the checkbox text is real.",
+      "inEvidence": "The share of false positives in an agent tester's bug reports.",
+      "standing": "match",
+      "explanation": "The example shows the measured outcome, a list in which most reports are false. The claim does not give the HTML fact that text outside a label does not toggle the checkbox. The player gets that part from the code in the setup and not from the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The reports of the AI tester are mostly wrong and need a check.",
+      "inEvidence": "The check by an AI testing agent \"is not yet reliable\".",
+      "standing": "match",
+      "explanation": "Both point to low trust in the reports of the tester.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One form and four reports, with no rate stated.",
+      "inEvidence": "The false positive rate comes from one agent on academic websites.",
+      "standing": "match",
+      "explanation": "The question quotes no rate for AI testers in general. The lesson to compare a report with the code stays safe outside academic sites.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which of the four reports describes a real bug?\" has one firm answer.",
+      "inEvidence": "A moderate grade for the unreliability of AI testers.",
+      "standing": "match",
+      "explanation": "The firm answer concerns the visible markup. The question makes no firm statement about how often AI testers are wrong.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"A 2026 benchmark of 102 AI-generated web applications with mainstream vision-language models, and a 2025 agent-based tester on 120 human-built academic websites\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No reason is given for the false reports.",
+      "inEvidence": "Scores and a false positive share, without a cause.",
+      "severity": "none",
+      "explanation": "The player only sorts reports, and the text does not say why the tester was wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One tester gives one real report out of four.",
+      "inEvidence": "85 percent false positives across 120 websites.",
+      "severity": "none",
+      "explanation": "The case is an invented example. It does not say that each run gives this ratio.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Some reports are false and one is real.",
+      "inEvidence": "Most reports, not all of them, were false.",
+      "severity": "none",
+      "explanation": "The question keeps a real bug in the list, so it does not teach that AI reports are always wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The real bug is identified from the markup.",
+      "inEvidence": "Rates across many sites.",
+      "severity": "none",
+      "explanation": "The benchmark result is not used to explain the checkbox bug or a false report.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An AI tester\" without a name.",
+      "inEvidence": "Several vision-language models and one agent-based tester.",
+      "severity": "none",
+      "explanation": "The question describes a single tester and draws no conclusion about all of them.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "questionKey": "Bsij0Jts79l/",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Which test row exposes the difference between COUNT(*) and COUNT(phone), so that one of them miscounts the users?",
+  "inferredObjective": "The player can choose test data that separates a row count from a count of one column.",
+  "inferredConcept": "SQL aggregates over a column skip NULL values, while COUNT(*) counts rows.",
+  "givenInformation": ["The goal is the total number of users", "One query uses COUNT(*)", "The other query uses COUNT(phone)", "The right total is known from a count by hand"],
+  "selectedAnswer": "C",
+  "selectedReason": "COUNT(phone) counts only rows whose phone is not NULL. COUNT(*) counts every row, so the NULL row makes the second query one too low.",
+  "confidence": 0.99,
+  "decisiveClues": ["SELECT COUNT(phone) FROM users;", "the total number of users"],
+  "assumedKnowledge": ["COUNT(column) ignores NULL", "In PostgreSQL an empty string is not NULL", "COUNT(column) keeps duplicates without DISTINCT"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "COUNT(column) skips NULL values", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The database is PostgreSQL, which keeps an empty string apart from NULL", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An empty phone holds no number, so a count of phones can leave it out.", "assumptions": ["The database treats an empty string as NULL, as Oracle does"], "contradictsScenario": true, "standing": "wrong", "reason": "PostgreSQL treats an empty string as a value, so both queries count the row.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Two users share one phone, so a count of phones can return one fewer.", "assumptions": ["COUNT(phone) counts distinct values"], "contradictsScenario": true, "standing": "wrong", "reason": "The query has no DISTINCT, so it counts both rows.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The row is a user, but its phone is NULL, so only COUNT(*) includes it.", "assumptions": ["COUNT(column) skips NULL"], "contradictsScenario": false, "standing": "defensible", "reason": "This is the defined behavior of COUNT, and no other row separates the queries.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Zero often counts as false or missing, so the count can skip it.", "assumptions": ["COUNT tests for truthy values"], "contradictsScenario": true, "standing": "wrong", "reason": "COUNT tests only for NULL, and \"0\" is a normal string.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

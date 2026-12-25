@@ -1,0 +1,58 @@
+{
+  "questionKey": "QDAVbnNdTIcU",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Two lists hold the same services in a different order. What pairs does zip make from them?",
+  "inferredObjective": "The player can trace zip and see that it pairs by position and not by name.",
+  "inferredConcept": "Positional pairing against a join on a key",
+  "givenInformation": [
+    "services is auth, then cart.",
+    "timings is cart with 90, then auth with 10.",
+    "The lists are joined with zip.",
+    "The report shows only the average of 50 ms."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "zip pairs auth with (\"cart\", 90) and cart with (\"auth\", 10), so each service sits beside the timing of the other one.",
+  "confidence": 0.99,
+  "decisiveClues": [
+    "services = [\"auth\", \"cart\"]",
+    "timings = [(\"cart\", 90), (\"auth\", 10)]",
+    "list(zip(services, timings))"
+  ],
+  "assumedKnowledge": [
+    "zip pairs elements by position and ignores their content."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "zip pairs by index.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The name inside each timing tells which service it belongs to.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The first items are auth and the cart timing, and the second items are cart and the auth timing.", "assumptions": ["zip works by index."], "contradictsScenario": false, "standing": "defensible", "reason": "A trace of the two lists gives exactly these crossed pairs.", "resolvedBy": "" },
+    { "answer": "B", "argument": "zip drops items without a partner, which is a known trap.", "assumptions": ["One list is shorter."], "contradictsScenario": true, "standing": "wrong", "reason": "Both lists have two items, so zip drops nothing.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An average that hides detail could come from one timing used two times.", "assumptions": ["zip repeats an item."], "contradictsScenario": true, "standing": "wrong", "reason": "zip uses each item one time, so 90 and 10 both appear.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The average is correct and both lists hold the same services, so the join looks right.", "assumptions": ["zip matches by name, or the order is the same."], "contradictsScenario": true, "standing": "wrong", "reason": "The lists have opposite orders, and zip does not look at the names.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "The report shows only the correct average, 50 ms.", "reason": "The trace of zip gives the answer and rejects the other three without the average." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"The report shows only the correct average, 50 ms.\" tells why nobody saw the fault, but the question asks only what zip did. The code alone decides that.",
+      "recommendation": "Delete the sentence about the report."
+    }
+  ],
+  "verdict": "keep"
+}

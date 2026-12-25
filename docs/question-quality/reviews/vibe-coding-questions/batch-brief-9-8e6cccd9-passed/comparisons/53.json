@@ -1,0 +1,7 @@
+{
+  "questionKey": "zfhlWqI+bfYo",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both say that the commit is the limit of a search with git bisect, and that a mixed commit makes the result coarse. The written objective speaks of a search for a fault in general, and the reviewer names the tool. The player must know how bisect works to say how far it narrows, which is the expected knowledge.",
+  "flags": []
+}

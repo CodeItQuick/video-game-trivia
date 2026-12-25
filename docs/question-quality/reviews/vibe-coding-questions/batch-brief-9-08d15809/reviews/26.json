@@ -1,0 +1,55 @@
+{
+  "questionKey": "ET8UZPTczJuw",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The service that gives delivery prices can be down for an hour. How must checkout behave then, so that the shop does not lose the sale and does not lose money on delivery?",
+  "inferredObjective": "The player can choose a fallback for an external service that fits the business limits.",
+  "inferredConcept": "Graceful degradation: accept the work now and finish the dependent step later",
+  "givenInformation": [
+    "The price of each parcel comes from an external service",
+    "That service is sometimes down for an hour",
+    "A delivery costs 4 to 90 euros, and the shop earns about 5 euros on an order",
+    "Buyers can wait a day for the goods",
+    "Few buyers come back to a cart that they left"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The stored order survives the outage, and the payment uses the real delivery price. The buyers accept a delay, so the later link costs little.",
+  "confidence": 0.96,
+  "decisiveClues": ["A delivery costs 4 to 90 euros, and the shop earns about 5 euros on each order.", "The buyers can wait a day for these goods, but few of them come back to a cart that they left."],
+  "assumedKnowledge": ["An app can store a request and complete it after an external service recovers"],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Expert",
+  "assumptions": [
+    { "text": "A buyer with a stored order and a payment link pays more often than a buyer who must start again", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A wrong delivery price can cost more than the profit of the order", "kind": "stated", "changesAnswer": true, "resolvedBy": "A delivery costs 4 to 90 euros, and the shop earns about 5 euros on each order." }
+  ],
+  "otherReadings": [
+    { "reading": "The average price evens out over many orders, so the profit is safe in total", "answer": "B", "removedByText": true, "resolvedBy": "A delivery costs 4 to 90 euros, and the shop earns about 5 euros on each order. The question also asks to protect the profit of the order." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A retry is the usual first response to a failed call, and the buyer stays in the checkout.", "assumptions": ["The outage lasts seconds"], "contradictsScenario": true, "standing": "wrong", "reason": "The outage lasts an hour, and a buyer does not wait on a page that long.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The sale closes at once, and an average can balance over many parcels.", "assumptions": ["Buyers accept the average for a cheap parcel, and the mix of parcels stays the same"], "contradictsScenario": false, "standing": "wrong", "reason": "With a range up to 90 euros and a profit of 5 euros, one expensive parcel removes the profit of many orders, and buyers of cheap parcels pay too much.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It is honest, and it never charges a wrong amount.", "assumptions": ["Buyers return the next day"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that few buyers come back, so the order is lost.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The order is safe in the database, and the amount is correct when the buyer pays.", "assumptions": ["Most buyers follow the link"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only plan that keeps the order and also uses the true price. The delay fits the stated patience of the buyers.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "In the demo, the company always answered.", "reason": "The outage in real use decides the answer. The demo changes no step and rejects no answer." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"In the demo, the company always answered.\" has no role in the decision.",
+      "recommendation": "Delete the sentence and start the next one with \"Its service is sometimes down for an hour.\""
+    }
+  ],
+  "verdict": "keep"
+}

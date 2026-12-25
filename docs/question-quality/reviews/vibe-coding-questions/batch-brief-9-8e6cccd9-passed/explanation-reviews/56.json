@@ -1,0 +1,26 @@
+{
+  "explanationKey": "XlUJyYpLMcAM",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Repeated checks under the same condition count as one check. A fault that depends on that condition appears only when somebody changes it.",
+    "situation": "Twelve testers approve a new invoice screen. All of them used the same demo account, which has three invoices. A real customer has 9,000 invoices.",
+    "action": "Do not count twelve approvals as strong support. Test again with an account that has thousands of invoices before the release.",
+    "difference": "The task is to judge if a test round is sufficient, and not to explain a refused connection. The deciding fact is the shared demo account with little data, and no computer or address is involved.",
+    "stopsWhere": "It gives no help when the fault is random, such as a race condition. There, many repeats on the same computer do add information.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"On her laptop, the browser looks for an API on her laptop\" is the marked answer with its reason.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The two laptops, port 3000, the refused connection and the eight good reports are all in the setup or its log.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the rule that localhost \"always means the computer that makes the request\", and applies it to both laptops.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who suspected the firewall reads that \"her request never reaches your firewall or your API\", because it stays on her laptop.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It contains no research result that advice can be confused with.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to \"open the app from a second computer before you call it ready\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "\"Nothing listens on port 3000\" on her laptop follows from the displayed ERR_CONNECTION_REFUSED for localhost, so it is not a new fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause is for the fault in the scenario, and it comes from how localhost works.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one says that many checks on one computer are one kind of check. Sentence two gives the meaning of localhost, which decides the case.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of repeated checks under one condition also shows the gap in twelve approvals with one small demo account.", "suggestedFix": "" }
+  ]
+}

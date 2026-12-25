@@ -1,0 +1,93 @@
+{
+  "questionKey": "lWMUhx9fHSB2",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Read the CSS of an address link on a white card and name the accessibility fault that it causes.",
+  "inferredObjective": "The player can read generated CSS and detect a failure of text contrast, while size and target height pass.",
+  "inferredConcept": "Text needs sufficient contrast with its background to be readable",
+  "givenInformation": [
+    "The card background is #ffffff.",
+    "The link text is #cccccc at 16px.",
+    "The link is a block with a minimum height of 48px.",
+    "The address is a text link."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Light gray #cccccc on white has a contrast ratio of about 1.6:1, far below the 4.5:1 that WCAG AA asks for normal text.",
+  "confidence": 0.99,
+  "decisiveClues": [
+    ".card { background: #ffffff; }",
+    "color: #cccccc;"
+  ],
+  "assumedKnowledge": [
+    "#cccccc is light gray and #ffffff is white",
+    "WCAG AA asks for a contrast of 4.5:1 for normal text",
+    "16px is a normal body size, and a 48px target is large enough",
+    "None of these properties hides text from a screen reader"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The link sits on the white background of the card.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "No other rule overrides the shown styles.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Light gray text on white fails the usual contrast threshold.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The markup is not shown, so the link can carry an attribute that hides it from assistive technology.",
+      "assumptions": ["The HTML has aria-hidden or a similar attribute"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The text calls it a text link, and none of the shown styles removes it from the accessibility tree.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "An address is important, and a larger size helps people with low vision.",
+      "assumptions": ["16px is below an accepted minimum"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "16px is the default body size of browsers and a common recommendation.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The ratio of #cccccc to #ffffff is about 1.6:1, so many users cannot read the address.",
+      "assumptions": ["The card background is behind the link"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only listed fault that the shown values cause.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Text links often have a target only as tall as the line, which is hard to tap.",
+      "assumptions": ["The link is inline and has no minimum height"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "display: block and min-height: 48px give a target that meets the common 44px and 48px guidelines.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "In 2025, an AI design tool generated an order card.", "reason": "The CSS alone decides the answer. The year in particular adds nothing, while the rest is a short introduction." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"In 2025,\" has no use in the question, because the contrast of the two colors does not depend on a date.",
+      "recommendation": "Delete \"In 2025,\"."
+    }
+  ],
+  "verdict": "keep"
+}

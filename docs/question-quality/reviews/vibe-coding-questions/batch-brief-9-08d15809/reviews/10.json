@@ -1,0 +1,80 @@
+{
+  "questionKey": "zZgvSHa/3sg/",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Two invoice pages from the same prompt differ by one cent on the same three lines. One taxes each line and the other taxes the sum. What causes the difference?",
+  "inferredObjective": "The player can trace a one-cent difference to rounding per line against rounding once, and to a request that left this open.",
+  "inferredConcept": "The point at which a calculation rounds changes the result, so a specification must state it",
+  "givenInformation": [
+    "Both requests are \"Make an invoice page with 10% tax.\"",
+    "Both users enter three lines of $1.16",
+    "One page adds $0.12 tax to each line",
+    "The other page adds $0.35 tax below the last line",
+    "The totals are $3.84 and $3.83"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "10% of $1.16 is $0.116, which rounds to $0.12, and three of these make $0.36. 10% of $3.48 is $0.348, which rounds to $0.35. The pages round at different points, and the request does not choose one.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "Your page adds $0.12 tax to each line.",
+    "His page adds $0.35 tax below the last line."
+  ],
+  "assumedKnowledge": [
+    "Money amounts are rounded to whole cents",
+    "A sum of rounded values can differ from the rounded sum"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "Both pages round to the nearest cent", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "$0.12 on $1.16 is about 10.3%, so the page appears to charge more than 10%.",
+      "assumptions": ["$0.12 is not a rounded amount"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "10% of $1.16 is $0.116, and $0.12 is its value in whole cents. The rate of 10% explains the amount with no second fault.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Floating-point numbers do cause small money errors in generated code.",
+      "assumptions": ["The binary error reaches a full cent"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "$3.48 plus three times $0.12 is exactly $3.84, so the addition is right. A floating-point error here is far smaller than a cent.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Both pages apply 10% correctly and differ only in the step where they round.",
+      "assumptions": [],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It reproduces both totals to the cent, and the quoted request has no rounding rule.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "His total is lower, and his page shows no tax beside the lines.",
+      "assumptions": ["One line has no tax in his total"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The tax of two lines is about $0.23. His page adds $0.35, which is the tax of all three.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

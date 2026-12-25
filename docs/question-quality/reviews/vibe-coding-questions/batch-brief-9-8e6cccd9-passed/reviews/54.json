@@ -1,0 +1,37 @@
+{
+  "questionKey": "2UescqquLn6V",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A rewritten SQL query returns fewer rows than the original on the same table. Which of its changes drops rows?",
+  "inferredObjective": "The player reads a SQL diff and knows that an inner join drops rows with no match in the other table.",
+  "inferredConcept": "An inner join also acts as a filter, while projection, aliases and sorting keep every row.",
+  "givenInformation": ["The diff of the query", "The table still holds 40 notes", "The old query returned 40 rows", "The new query returns 28 rows"],
+  "selectedAnswer": "B",
+  "selectedReason": "JOIN without a qualifier is an inner join. A note whose user_id is NULL or matches no user disappears, and no other change can drop a row.",
+  "confidence": 0.99,
+  "decisiveClues": ["+JOIN users ON users.id = notes.user_id", "The old query returned all 40, but the new one returns 28."],
+  "assumedKnowledge": ["JOIN means INNER JOIN and keeps only rows with a match", "A column list, an alias and ORDER BY do not change the number of rows"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "Twelve notes have no matching user", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "No notes were deleted between the two queries", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The new query asks for less than SELECT *, so it is natural that less comes back.", "assumptions": ["A column list limits rows"], "contradictsScenario": false, "standing": "wrong", "reason": "A column list without DISTINCT removes columns and never rows.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The join keeps a note only if its user exists, so orphan notes leave the result.", "assumptions": ["Some notes have no matching user"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only clause in the diff that can reduce the number of rows.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The page can expect created_at, so a new column name can break the display of notes.", "assumptions": ["The count is of displayed notes"], "contradictsScenario": true, "standing": "wrong", "reason": "The count is of rows that the query returns, and an alias only changes a label.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Notes with no title can seem to fall out of a sort by title.", "assumptions": ["ORDER BY skips NULL"], "contradictsScenario": false, "standing": "wrong", "reason": "ORDER BY puts NULL values first or last and keeps them all.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

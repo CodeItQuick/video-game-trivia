@@ -1,0 +1,58 @@
+{
+  "questionKey": "UO1Phfc3Hx5D",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A generated button has a typo in one known line, and a colleague reviews every changed line. What is the right way to fix the typo?",
+  "inferredObjective": "The player makes a small direct edit when the fault and its place are known, and does not generate the code again.",
+  "inferredConcept": "The smallest change that removes a known fault",
+  "givenInformation": [
+    "The request had the correct spelling",
+    "The button works and shows \"Save darft\"",
+    "The wrong text is in one line of one file",
+    "A colleague must read each changed line"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The fault is one word in one known line. A direct edit changes only that line, so the review is one line long and the working button stays.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "you find that text in one line of one file",
+    "A colleague must read each line that changes today."
+  ],
+  "assumedKnowledge": [
+    "A new generation can change lines that have nothing to do with the typo"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Beginner",
+  "assumptions": [
+    { "text": "The typo is in one line only", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A regenerated file can differ in more than the typo", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The AI made the error, and a rewrite also corrects other spelling errors in the file.", "assumptions": ["The rewrite changes nothing else"], "contradictsScenario": true, "standing": "wrong", "reason": "A rewrite can change many lines, and the colleague must read each one.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The output of an AI varies, so a second try probably spells the word correctly.", "assumptions": ["The new button works as well as the old one"], "contradictsScenario": false, "standing": "wrong", "reason": "It replaces a working button and leaves the result to chance.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One edit in the known line removes the fault and leaves one line to review.", "assumptions": ["You can edit the file"], "contradictsScenario": false, "standing": "defensible", "reason": "It is certain, and it has the smallest diff.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A better prompt repairs the cause and helps with later requests.", "assumptions": ["The request was unclear about the spelling"], "contradictsScenario": true, "standing": "wrong", "reason": "The request already had the correct text, and a new run can change working code.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "You learn to program.", "reason": "The experience of the player does not change the fix." },
+    { "quote": "today", "reason": "The day of the review does not matter." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"You learn to program.\" and the word \"today\" give no help with the decision. In \"each line that changes today\", the word also makes the sentence stiff.",
+      "recommendation": "Delete the first sentence, and write \"A colleague reviews each changed line.\""
+    }
+  ],
+  "verdict": "keep"
+}

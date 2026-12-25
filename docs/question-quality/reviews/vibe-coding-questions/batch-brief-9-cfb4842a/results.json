@@ -1,0 +1,86 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "cfb4842a",
+  "promptVersion": "reviewer-brief-9",
+  "date": "2026-12-25T22:00:51.149Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 50,
+      "questionKey": "N5tvcBwW63nH",
+      "tags": [
+        "Builders & Skills",
+        "Team Knowledge"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Which of the four problems does the most damage to the project?",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The words \"counted most in these studies\" tie the choice to the study result, which names communication."
+        }
+      ],
+      "inferredObjective": "The player can tell a symptom of poor team coordination from a security mistake, a performance mistake and a limit of the AI tool.",
+      "inferredConcept": "Duplicate work on parallel branches is a symptom of missing coordination, not of missing technical skill.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "communication counted more for the result than technical skill or AI access",
+        "Two feature branches each add a signup route"
+      ],
+      "assumedKnowledge": [
+        "Two feature branches with the same route usually mean that two people did the same work without an agreement on ownership.",
+        "Password hashing and column indexes are matters of technical skill.",
+        "A token limit is a limit on the use of the AI tool."
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [
+          {
+            "quote": "In 2025 and 2026",
+            "reason": "The years of the studies play no part in the steps to the answer."
+          }
+        ],
+        "unclearPhrases": [
+          {
+            "quote": "points to the weakness that counted most in these studies",
+            "developerSays": "is a sign of poor communication, the factor that mattered most in these studies"
+          }
+        ]
+      },
+      "measured": {
+        "setupWords": 38,
+        "questionWords": 12,
+        "answerWords": 33,
+        "totalWords": 83,
+        "removableWords": 4
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "brevity",
+        "comprehension"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

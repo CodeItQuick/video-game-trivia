@@ -1,0 +1,7 @@
+{
+  "questionKey": "QDAVbnNdTIcU",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements contrast a pairing by position with a pairing by name. The player must work out the rows that zip makes from the two lists, because the setup does not show them. The question can also be read as a prediction of the output, but it asks what zip does and does not do with the names, so conceptual-understanding fits too.",
+  "flags": []
+}

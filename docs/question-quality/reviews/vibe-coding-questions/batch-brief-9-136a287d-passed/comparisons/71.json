@@ -1,0 +1,7 @@
+{
+  "questionKey": "ZUBlnGhfCWO5",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author asks for an estimate from the score on whole apps and not from the score on single functions. The reviewer states the same idea more widely: use the benchmark that resembles the task. The setup gives both results, and the player turns the matching one into an expectation on a scale of four sizes, so research-calibration fits. The player must see that the assert tests one function, and the text does not say so.",
+  "flags": []
+}

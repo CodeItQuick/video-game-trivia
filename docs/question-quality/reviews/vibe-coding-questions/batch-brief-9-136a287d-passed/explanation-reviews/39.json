@@ -1,0 +1,26 @@
+{
+  "explanationKey": "BLPPMl6HRAPr",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "After several failed corrections that each keep all the earlier work, the option that people overlook is a new start from the present goal.",
+    "situation": "An analyst has a spreadsheet formula for shipping cost. Four times, a new exception was wrapped around the old formula, and the cost for islands is still wrong. The price rules now fit on five lines.",
+    "action": "Stop the next exception. Write a new formula from the five present rules, and compare its results with the known orders.",
+    "difference": "The task is to repair a calculation by hand, with no model and no prompt. The deciding fact is that the present rules are short enough to write again, not that a log shows a missing step.",
+    "stopsWhere": "It gives the wrong advice when the last correction almost worked or when the cause is outside the text, such as an old deployment. A new start then loses good work and repeats the fault.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Each prompt contains the whole previous one, so the beginner never started over\" supports the fresh prompt as the overlooked step.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The codes 409 and 200, prompt 3 and the taken email are all in the displayed log. The 120 coders belong to a finding, not to the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It proves the missing step from the structure of the log and shows that \"the other three steps are in the log\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who missed the meaning of the code learns that \"200 means success, so prompt 3 says that the request still succeeds\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"A study watched 120 beginning coders\" marks the finding, and its two sentences match the claim. The advice is apart, after \"Next time\", and says only to \"also try\" a new prompt.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the number, the experience level and the year of the model: \"120 beginning coders with a code model of 2023\". The 2026 study of CS1 students is not used.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to try \"a new prompt that states the current goal\" after repeated failed corrections.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That each prompt includes the one before it is visible in \"Prompt 1 +\", \"Prompt 2 +\" and \"Prompt 3 +\".", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says what the beginners did and that a fresh prompt would have worked better. It does not say why, so it adds no cause.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the general pattern, that a fresh start is overlooked after failed corrections. The second gives the deciding fact of the log. The study comes near the end.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The first sentence speaks of failed corrections in general, so it also decides what to do with a spreadsheet formula that only grows.", "suggestedFix": "" }
+  ]
+}

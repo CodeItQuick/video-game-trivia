@@ -1,0 +1,2095 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "8e6cccd9",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "dGC12JoXxMcm",
+      "setup": "Your prompt says: \"Save today's date with each order.\" One agent takes the date from the server, which runs in UTC. Another agent takes it from the customer's browser. You compare both versions for a customer in New York.",
+      "question": "Which order gets a different date in each version?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "One placed at 10 pm in New York"
+        },
+        {
+          "label": "B",
+          "text": "One placed at 3 pm in New York"
+        },
+        {
+          "label": "C",
+          "text": "One placed at 10 am in New York"
+        },
+        {
+          "label": "D",
+          "text": "One placed at 1 am in New York"
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "questionKey": "Bsij0Jts79l/",
+      "setup": "An AI tool offers two PostgreSQL queries for the total number of users. You test both on a small table that you counted by hand:\n```sql\nSELECT COUNT(*) FROM users;\nSELECT COUNT(phone) FROM users;\n```",
+      "question": "Which extra row makes only one query return the right total?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A user with an empty string as phone"
+        },
+        {
+          "label": "B",
+          "text": "A second user with the same phone number"
+        },
+        {
+          "label": "C",
+          "text": "A user with NULL as phone"
+        },
+        {
+          "label": "D",
+          "text": "A user with \"0\" as phone"
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "5IWvk7gtIWZR",
+      "setup": "A generated shop sometimes shows signed-out visitors an empty cart after a reload. The server finds a cart by its cookie, which it sets once, with the first item: \"Set-Cookie: cartId=8f2c; Max-Age=3600\".",
+      "question": "Which step before the reload makes your bug report reproducible?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Wait for at least four seconds"
+        },
+        {
+          "label": "B",
+          "text": "Open the shop in a second tab"
+        },
+        {
+          "label": "C",
+          "text": "Close the browser and reopen it"
+        },
+        {
+          "label": "D",
+          "text": "Wait for more than an hour"
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "questionKey": "lb3UX1g9UAYr",
+      "setup": "An agent built your invoicing app for one company. Now company B joins company A in the same database. The invoice page shows every row that this query returns:\n```sql\nSELECT number, total, due_date\nFROM invoices\nWHERE status = 'open'\nORDER BY due_date;\n```\nYou sign in as company A.",
+      "question": "Which check of the invoice page fails?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Every invoice shown belongs to company A"
+        },
+        {
+          "label": "B",
+          "text": "No paid invoice is shown"
+        },
+        {
+          "label": "C",
+          "text": "Every open invoice of company A is shown"
+        },
+        {
+          "label": "D",
+          "text": "The earliest due date is shown first"
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "aVcPdkJhrB/H",
+      "setup": "An AI tool wrote this script for a sleep study. This participant skipped the third night, so you expect an average of 5:\n```javascript\nconst ratings = [5, 5, null];\nlet sum = 0;\nfor (const rating of ratings) {\n  sum += rating;\n}\nconsole.log((sum / ratings.length).toFixed(2));\n```",
+      "question": "What does the script do with these ratings?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It prints 5.00"
+        },
+        {
+          "label": "B",
+          "text": "It prints 3.33"
+        },
+        {
+          "label": "C",
+          "text": "It stops with a TypeError"
+        },
+        {
+          "label": "D",
+          "text": "It prints NaN"
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "questionKey": "Kr07X7+HK9c7",
+      "setup": "Your spec allows usernames of 3 to 20 characters, including both limits. An AI tool wrote this check, and a name with 10 characters passes:\n```python\ndef is_valid(username):\n    return len(username) in range(3, 20)\n```",
+      "question": "Which username gets a result that breaks the spec?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "One with 3 characters"
+        },
+        {
+          "label": "B",
+          "text": "One with 21 characters"
+        },
+        {
+          "label": "C",
+          "text": "One with 2 characters"
+        },
+        {
+          "label": "D",
+          "text": "One with 20 characters"
+        }
+      ]
+    },
+    {
+      "position": 7,
+      "questionKey": "otLV7NJe/Ejl",
+      "setup": "Morning talks show the correct day, but some viewers see evening talks on the wrong day. This Express code builds the page:\n```javascript\napp.get('/talks/:id', async (req, res) => {\n  const talk = await findTalk(req.params.id);\n  const day = talk.startsAt\n    .toLocaleDateString('en-US');\n  res.send(`<p>${day}</p>`);\n});\n```\nThe startsAt value is a JavaScript Date.",
+      "question": "Whose time zone decides which day the viewer sees?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The server that sends the page"
+        },
+        {
+          "label": "B",
+          "text": "The database that stores the talk"
+        },
+        {
+          "label": "C",
+          "text": "The browser that shows the page"
+        },
+        {
+          "label": "D",
+          "text": "The account that created the talk"
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "kPbGhYHBUZgB",
+      "setup": "A generated Node service passes its tests. In production, its memory use climbs all week. This is its only route:\n```javascript\nconst recent = [];\n\napp.get('/departures', async (req, res) => {\n  const rows = await loadDepartures();\n  recent.push(rows);\n  res.json(rows);\n});\n```",
+      "question": "What most likely makes the memory use climb?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "rows is a new array per request"
+        },
+        {
+          "label": "B",
+          "text": "recent lives as long as the process"
+        },
+        {
+          "label": "C",
+          "text": "app.get adds a new route per request"
+        },
+        {
+          "label": "D",
+          "text": "res.json stores the responses it sends"
+        }
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "/e+vIN3f5pZN",
+      "setup": "When your booking page loads, it shows a Book button if the slot is free. The button only runs an INSERT into this table:\n```sql\nCREATE TABLE bookings (\n  id SERIAL PRIMARY KEY,\n  slot TIMESTAMP NOT NULL\n);\n```\nTwo users load the page for the same free slot. Both click Book, a minute apart.",
+      "question": "What happens in the database on the second click?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The NOT NULL constraint rejects the taken slot"
+        },
+        {
+          "label": "B",
+          "text": "The table stores a second row for the slot"
+        },
+        {
+          "label": "C",
+          "text": "The primary key rejects the duplicate slot"
+        },
+        {
+          "label": "D",
+          "text": "The INSERT replaces the first booking"
+        }
+      ]
+    },
+    {
+      "position": 11,
+      "questionKey": "jfnHgVobA895",
+      "setup": "You prompt an agent: \"Don't save a user with an empty name.\" It writes this:\n```javascript\nfunction submitUser(name) {\n  if (name === '') {\n    return showError('Enter a name');\n  }\n  saveUser({ name });\n}\n```\nLater, you find a saved name that is just three spaces.",
+      "question": "Which sentence tells the agent what you mean by \"empty\"?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Reject a name if its length after `trim()` is 0"
+        },
+        {
+          "label": "B",
+          "text": "Reject a name if its length is 0"
+        },
+        {
+          "label": "C",
+          "text": "Reject a name if it is null or undefined"
+        },
+        {
+          "label": "D",
+          "text": "Put the `required` attribute on the name input field"
+        }
+      ]
+    },
+    {
+      "position": 12,
+      "questionKey": "tnzMDNInYTqV",
+      "setup": "An agent wrote a script that imports customers from a partner's API. The import stops partway:\n```log\nGET /customers/117 200\nGET /customers/118 200\nGET /customers/119 429\nGET /customers/120 429\n```",
+      "question": "What do you ask the partner before you prompt for a fix?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "How many requests can we send per minute?"
+        },
+        {
+          "label": "B",
+          "text": "Which headers does each request need?"
+        },
+        {
+          "label": "C",
+          "text": "Which customers can our API key read?"
+        },
+        {
+          "label": "D",
+          "text": "Which customer IDs exist in your database?"
+        }
+      ]
+    },
+    {
+      "position": 13,
+      "questionKey": "JpXsnzT/5CVu",
+      "setup": "Your Portuguese prompt says that invoice pages need a login. In the generated app, a logged-in customer changes `/invoices/7` to `/invoices/8` in the URL and sees another customer's invoice. A colleague suggests an exact English translation of the prompt.",
+      "question": "Which requirement would the English prompt still lack?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Authorization for each invoice"
+        },
+        {
+          "label": "B",
+          "text": "Authentication on each invoice page"
+        },
+        {
+          "label": "C",
+          "text": "Encryption of the invoice pages"
+        },
+        {
+          "label": "D",
+          "text": "Input validation of the invoice number"
+        }
+      ]
+    },
+    {
+      "position": 15,
+      "questionKey": "YDePu36Mp+cv",
+      "setup": "An agent generated this submit handler for a booking form:\n```javascript\nfunction handleSubmit(event) {\n  event.preventDefault();\n  const booking = new FormData(event.target);\n  setMessage('Booking saved!');\n}\n```\nUsers see the message, but the bookings table stays empty.",
+      "question": "Why does no booking reach the table?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The code never sends the booking to the API"
+        },
+        {
+          "label": "B",
+          "text": "The message appears before the database commits the booking"
+        },
+        {
+          "label": "C",
+          "text": "The page reloads before the API receives the booking"
+        },
+        {
+          "label": "D",
+          "text": "The API receives the booking but rejects its format"
+        }
+      ]
+    },
+    {
+      "position": 16,
+      "questionKey": "ATNEiIomg83I",
+      "setup": "An AI app builder generated a stock app that needs no login. You lower a count from 8 to 7, and the page shows 7. You want to know if the server stored it, or only your browser.",
+      "question": "Where do you look for the 7 to find out?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "In a new tab of the same window"
+        },
+        {
+          "label": "B",
+          "text": "In a private window of the same browser"
+        },
+        {
+          "label": "C",
+          "text": "In the same tab, after a hard reload"
+        },
+        {
+          "label": "D",
+          "text": "In the same browser, after a restart"
+        }
+      ]
+    },
+    {
+      "position": 17,
+      "questionKey": "Ckgd0My0CsAV",
+      "setup": "You change your address in a generated app and click Save. The profile page shows the new address, but a reload brings the old one back. The server log has this line for the save: \"PATCH /api/profile 401\".",
+      "question": "What was wrong with the save request?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It used a URL that does not exist"
+        },
+        {
+          "label": "B",
+          "text": "It carried no valid login"
+        },
+        {
+          "label": "C",
+          "text": "It caused an exception on the server"
+        },
+        {
+          "label": "D",
+          "text": "It contained an invalid address"
+        }
+      ]
+    },
+    {
+      "position": 18,
+      "questionKey": "+vNrJOQOEeoy",
+      "setup": "An agent generated a dashboard that lists twelve customers. You connect to the app's only database and run \"SELECT COUNT(*) FROM customers\". It returns 0.",
+      "question": "What do you search the code for to explain the twelve customers?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A SELECT with no WHERE clause"
+        },
+        {
+          "label": "B",
+          "text": "A JOIN that duplicates rows"
+        },
+        {
+          "label": "C",
+          "text": "A loop that renders rows twice"
+        },
+        {
+          "label": "D",
+          "text": "A hard-coded array in a component"
+        }
+      ]
+    },
+    {
+      "position": 19,
+      "questionKey": "jOFR1apgf8PZ",
+      "setup": "A script runs totals() on a fixed orders.csv and writes expected.json. An AI agent replaced your trusted totals() function. This is the history of main:\n```log\n$ git log --oneline\nf3a9c21 Regenerate expected.json\nb81d0e4 Replace totals() with AI version\n7c52ab9 Regenerate expected.json\n```",
+      "question": "Which expected.json can reveal a bug in the new totals()?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The one committed in f3a9c21"
+        },
+        {
+          "label": "B",
+          "text": "The one on main now"
+        },
+        {
+          "label": "C",
+          "text": "The one committed in 7c52ab9"
+        },
+        {
+          "label": "D",
+          "text": "The one that the script writes today"
+        }
+      ]
+    },
+    {
+      "position": 21,
+      "questionKey": "WAElXnM7Eb61",
+      "setup": "An AI tool generated this product page, and it passes an automated accessibility check:\n```html\n<button>\n  <img src=\"cart-icon.svg\" alt=\"Open cart\">\n</button>\n<img src=\"divider.svg\" alt=\"\">\n<img src=\"lamp-photo.jpg\" alt=\"product image\">\n<img src=\"sale-banner.png\" alt=\"Sale: 20% off\">\n```",
+      "question": "Which image still needs a better alt text for screen reader users?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The sale banner"
+        },
+        {
+          "label": "B",
+          "text": "The cart icon"
+        },
+        {
+          "label": "C",
+          "text": "The divider"
+        },
+        {
+          "label": "D",
+          "text": "The lamp photo"
+        }
+      ]
+    },
+    {
+      "position": 22,
+      "questionKey": "MgjAmmNqB/F/",
+      "setup": "A generated upload form accepts your 3 KB test image. It rejects a customer's 2 MB photo, also on your laptop. The form runs this check:\n```javascript\nif (file.size > 5 * 1024) {\n  showError('Maximum size: 5 MB');\n}\n```",
+      "question": "Why does the check treat the two images differently?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "`file.size` includes the memory for a preview"
+        },
+        {
+          "label": "B",
+          "text": "`file.size` counts pixels, not kilobytes"
+        },
+        {
+          "label": "C",
+          "text": "`file.size` is empty until the upload ends"
+        },
+        {
+          "label": "D",
+          "text": "`file.size` counts bytes, not kilobytes"
+        }
+      ]
+    },
+    {
+      "position": 23,
+      "questionKey": "rBHGqr/cZUAy",
+      "setup": "You type a price into a text field of a generated invoice form, and the total shows NaN. The JavaScript code reads the price with Number(priceField.value). So far, the AI has the code and a screenshot of the total.",
+      "question": "Which typed price in your report would explain the NaN?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "1200.50, with a decimal point"
+        },
+        {
+          "label": "B",
+          "text": "1200, with a space at the end"
+        },
+        {
+          "label": "C",
+          "text": "-1200, with a minus sign"
+        },
+        {
+          "label": "D",
+          "text": "1,200, with a thousands separator"
+        }
+      ]
+    },
+    {
+      "position": 24,
+      "questionKey": "lpWKUdCuipfF",
+      "setup": "Your stock page opens at once, then shows a spinner for nine seconds while its JavaScript fetches the rows. You tell the AI only that \"a page is slow\", so it times each page with curl.",
+      "question": "Which time does the AI measure for the stock page?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "None, because curl cannot request a page"
+        },
+        {
+          "label": "B",
+          "text": "About nine seconds, because curl waits for the rows"
+        },
+        {
+          "label": "C",
+          "text": "Over nine seconds, because curl has no cache"
+        },
+        {
+          "label": "D",
+          "text": "Under a second, because curl runs no JavaScript"
+        }
+      ]
+    },
+    {
+      "position": 25,
+      "questionKey": "7dqtpxBrRmB3",
+      "setup": "You put a new payment URL in .env and deployed. Your laptop calls the new URL, but the production server still calls the old one. The AI rewrote the payment code four times, with no effect.",
+      "question": "What do you check before you ask for a fifth rewrite?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The cached files in the browser"
+        },
+        {
+          "label": "B",
+          "text": "The payment code in the repository"
+        },
+        {
+          "label": "C",
+          "text": "The package versions in the lockfile"
+        },
+        {
+          "label": "D",
+          "text": "The environment variables on the host"
+        }
+      ]
+    },
+    {
+      "position": 26,
+      "questionKey": "dwz5bgX9/vB1",
+      "setup": "Your shop sends each order to a shipping API. The API ignores duplicate orders. Every demo order worked, but today the log shows:\n```log\n10:02 POST /v1/shipments 201\n10:03 POST /v1/shipments 503\n10:04 POST /v1/shipments 503\n```",
+      "question": "How should the app handle the orders that got a 503?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Request a new API key, then send them again"
+        },
+        {
+          "label": "B",
+          "text": "Correct the order data, then send it again"
+        },
+        {
+          "label": "C",
+          "text": "Treat them as accepted, then ask for their status"
+        },
+        {
+          "label": "D",
+          "text": "Keep them in a queue, then send them again"
+        }
+      ]
+    },
+    {
+      "position": 27,
+      "questionKey": "JbXpJCtj0UPR",
+      "setup": "An agent wrote this route for your audit page. The table gains 1,000 rows a week, and you may never delete any.\n```javascript\napp.get('/audit', async (req, res) => {\n  const { rows } = await db.query(\n    'SELECT * FROM audit_log ORDER BY id'\n  );\n  res.json(rows.slice(-50));\n});\n```",
+      "question": "What grows for each visit as the table grows?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The number of queries that the server runs"
+        },
+        {
+          "label": "B",
+          "text": "The number of rows that the server loads"
+        },
+        {
+          "label": "C",
+          "text": "The number of requests that the browser sends"
+        },
+        {
+          "label": "D",
+          "text": "The number of rows that the browser receives"
+        }
+      ]
+    },
+    {
+      "position": 28,
+      "questionKey": "1yjyBO3SlpXq",
+      "setup": "Two generated scripts get their user ids from the same function and passed the same small test. Only your team reads the report.\n```javascript\n// report.js\nawait fetch(`${api}/users/${id}`, { method: 'GET' });\n\n// sync.js\nawait fetch(`${api}/users/${id}`, { method: 'PUT', body });\n```",
+      "question": "If the test missed a wrong id, why is report.js the safer release?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It overwrites no user record"
+        },
+        {
+          "label": "B",
+          "text": "It stops with a 404 error"
+        },
+        {
+          "label": "C",
+          "text": "It gets a wrong id less often"
+        },
+        {
+          "label": "D",
+          "text": "It takes less time to repair"
+        }
+      ]
+    },
+    {
+      "position": 29,
+      "questionKey": "ZHKWjmOimo6s",
+      "setup": "An agent generated this report script:\n```javascript\ntry {\n  const rows = parseFile(file);\n  const totals = sumByMonth(rows);\n  saveReport(totals);\n} catch (error) {\n  console.log('Report failed');\n}\n```\nYou run it, and the only output is \"Report failed\".",
+      "question": "Why can't you tell which of the three steps failed?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The script continued with the next step after the error"
+        },
+        {
+          "label": "B",
+          "text": "The later steps replaced the first error with their own"
+        },
+        {
+          "label": "C",
+          "text": "The console shows stack traces only for syntax errors"
+        },
+        {
+          "label": "D",
+          "text": "The catch block throws away the message and stack trace"
+        }
+      ]
+    },
+    {
+      "position": 30,
+      "questionKey": "Gkw69hLNV2CW",
+      "setup": "An agent built the notes page of your web app. You save one note, and it appears in the list. Next, the agent will build an export that reads the notes from the database.",
+      "question": "Which check of the notes page do you do before the export?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Edit the note, and look for the new text in the list"
+        },
+        {
+          "label": "B",
+          "text": "Save a second note, and look for both in the list"
+        },
+        {
+          "label": "C",
+          "text": "Open the browser console, and look for red errors"
+        },
+        {
+          "label": "D",
+          "text": "Reload the page, and look for the note in the list"
+        }
+      ]
+    },
+    {
+      "position": 32,
+      "questionKey": "+1iP9DaCr4PO",
+      "setup": "An agent generated this code for a contact form. sendMail is an async function that calls a mail service.\n```javascript\nfunction onSubmit(message) {\n  try {\n    sendMail(message);\n    showText('Thank you!');\n  } catch {\n    showText('Sending failed');\n  }\n}\n```\nThe mail service is down, so sendMail rejects.",
+      "question": "Which text does the visitor see after a click on Send?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Only \"Thank you!\""
+        },
+        {
+          "label": "B",
+          "text": "\"Thank you!\", then \"Sending failed\""
+        },
+        {
+          "label": "C",
+          "text": "Neither of the two texts"
+        },
+        {
+          "label": "D",
+          "text": "Only \"Sending failed\""
+        }
+      ]
+    },
+    {
+      "position": 33,
+      "questionKey": "/LJKF/zK0jxH",
+      "setup": "A generated Python app runs on your laptop. A colleague clones the repository and gets this:\n```log\n$ pip install -r requirements.txt\nSuccessfully installed python-dotenv-1.0.1\n$ python app.py\nModuleNotFoundError: No module named 'requests'\n```",
+      "question": "Which earlier action of yours best explains the error?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "You upgraded requests to a newer version"
+        },
+        {
+          "label": "B",
+          "text": "You listed requests without a version number"
+        },
+        {
+          "label": "C",
+          "text": "You installed requests by hand in the terminal"
+        },
+        {
+          "label": "D",
+          "text": "You pinned a version of requests that pip cannot find"
+        }
+      ]
+    },
+    {
+      "position": 34,
+      "questionKey": "gmt7BwzSBk4u",
+      "setup": "An agent generated a Node app, and it runs on your laptop. Tomorrow, a client will clone the repository and start the app on a new computer.",
+      "question": "Which successful start best predicts that the client's start will work?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "On your laptop, from a new clone"
+        },
+        {
+          "label": "B",
+          "text": "On your staging server, after a redeploy"
+        },
+        {
+          "label": "C",
+          "text": "On a GitHub-hosted runner, in a workflow"
+        },
+        {
+          "label": "D",
+          "text": "On your laptop, after a system restart"
+        }
+      ]
+    },
+    {
+      "position": 35,
+      "questionKey": "qENREFzv4mIv",
+      "setup": "A generated Node app starts on your Mac. You copy its complete folder to a Linux computer, and this happens there:\n```log\n$ ls\napp.js  orderTotal.js  package.json\n$ node app.js\nError: Cannot find module './ordertotal'\n```",
+      "question": "Which difference between the Mac and the Linux computer most likely explains the error?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The globally installed npm packages"
+        },
+        {
+          "label": "B",
+          "text": "The path separator of the system"
+        },
+        {
+          "label": "C",
+          "text": "The case sensitivity of file names"
+        },
+        {
+          "label": "D",
+          "text": "The installed version of Node"
+        }
+      ]
+    },
+    {
+      "position": 36,
+      "questionKey": "a6oIrtYQTDLE",
+      "setup": "An AI-generated React calendar loads its entries from an API. A screenshot test clicks Delete, and the page matches the design. After a reload, the entry is back. The click runs only this function:\n```javascript\nfunction deleteEntry(id) {\n  setEntries(\n    entries.filter((entry) => entry.id !== id)\n  );\n}\n```",
+      "question": "Why does the deleted entry come back?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The filter keeps the entry with this id"
+        },
+        {
+          "label": "B",
+          "text": "The function never tells the server to delete it"
+        },
+        {
+          "label": "C",
+          "text": "The browser shows a cached copy of the page"
+        },
+        {
+          "label": "D",
+          "text": "React saves the old state and restores it"
+        }
+      ]
+    },
+    {
+      "position": 37,
+      "questionKey": "kg/ThF8AYq0P",
+      "setup": "An AI tool wrote this sign-up code. It passes ten tests, and each test uses a new email. The accounts object also holds the paid orders:\n```javascript\nfunction signUp(email, name) {\n  accounts[email] = { name, orders: [] };\n  saveAccounts(accounts);\n}\n```",
+      "question": "What happens when a customer signs up again with the same email?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The old account stays, and nothing changes"
+        },
+        {
+          "label": "B",
+          "text": "The new account erases the saved orders"
+        },
+        {
+          "label": "C",
+          "text": "A second account with the same email appears"
+        },
+        {
+          "label": "D",
+          "text": "The assignment throws a duplicate key error"
+        }
+      ]
+    },
+    {
+      "position": 38,
+      "questionKey": "6Onsz/oaW1lJ",
+      "setup": "An AI tool built the dice game that you specified. It starts, and a few turns run without errors. Each roll comes from this line:\n```javascript\nconst roll = Math.floor(Math.random() * 6);\n```",
+      "question": "Which rule of your spec can never take effect?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A roll of three counts double"
+        },
+        {
+          "label": "B",
+          "text": "A roll of one ends the turn"
+        },
+        {
+          "label": "C",
+          "text": "Two equal rolls in a row cost a point"
+        },
+        {
+          "label": "D",
+          "text": "A roll of six wins a bonus turn"
+        }
+      ]
+    },
+    {
+      "position": 40,
+      "questionKey": "q/CbbLFDzrt+",
+      "setup": "The M key must open the menu, and the S key the search. After one generated repair, only M works. After the next one, only S works. The code is now:\n```javascript\ndocument.onkeydown = handleMenuKey;\ndocument.onkeydown = handleSearchKey;\n```",
+      "question": "Why does each repair break the other shortcut?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The second assignment replaces the first one"
+        },
+        {
+          "label": "B",
+          "text": "The browser allows one shortcut per page"
+        },
+        {
+          "label": "C",
+          "text": "Both functions react to the same key"
+        },
+        {
+          "label": "D",
+          "text": "The first function stops the event for the second"
+        }
+      ]
+    },
+    {
+      "position": 41,
+      "questionKey": "EypR9dH3crKH",
+      "setup": "Two generated repairs of your reminder job failed without a message. Now the line send(user.email) logs \"TypeError: Cannot read properties of undefined (reading 'email')\".",
+      "question": "Which new fact can your third request give the AI?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The value of user is undefined"
+        },
+        {
+          "label": "B",
+          "text": "The value of user.email is undefined"
+        },
+        {
+          "label": "C",
+          "text": "The value of user.email is an empty string"
+        },
+        {
+          "label": "D",
+          "text": "The value of send is undefined"
+        }
+      ]
+    },
+    {
+      "position": 42,
+      "questionKey": "NSNAGyz0luvi",
+      "setup": "Your CSV export has been empty since the first version, and five repairs failed. The app lists all orders on screen. Your manager needs them tonight, in any format. The server has these routes:\n```javascript\napp.get('/orders', async (req, res) => {\n  res.json(await getOrders());\n});\napp.get('/export', async (req, res) => {\n  res.send(joinRows(await getOrders()));\n});\n```",
+      "question": "How do you get the orders to your manager tonight?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Open /orders and save the response"
+        },
+        {
+          "label": "B",
+          "text": "Request /export with curl"
+        },
+        {
+          "label": "C",
+          "text": "Restore the version before the repairs"
+        },
+        {
+          "label": "D",
+          "text": "Call joinRows from a small script"
+        }
+      ]
+    },
+    {
+      "position": 43,
+      "questionKey": "RriZfZA3kBf0",
+      "setup": "An agent rewrote your order total. oldTotal is correct, and it can stay one more week.\n```javascript\nfunction getTotal(order) {\n  try {\n    return newTotal(order);\n  } catch (err) {\n    return oldTotal(order);\n  }\n}\n```",
+      "question": "Which change exposes wrong new totals on live orders without charging customers for them?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Call both, return oldTotal, and log any difference"
+        },
+        {
+          "label": "B",
+          "text": "Call oldTotal in the try block, and newTotal in the catch"
+        },
+        {
+          "label": "C",
+          "text": "Log err in the catch block, and alert the team"
+        },
+        {
+          "label": "D",
+          "text": "Return newTotal only if its result is a number"
+        }
+      ]
+    },
+    {
+      "position": 44,
+      "questionKey": "oxr3qFADwTrq",
+      "setup": "After a month with no import errors in the server log, a teammate wants to roll your import page out to everyone. The page contains this code:\n```javascript\nbutton.addEventListener('click', () => {\n  for (const row of rows) {\n    try {\n      items.push(parseRow(row));\n    } catch (err) {\n      console.error('Row skipped', err);\n    }\n  }\n});\n```",
+      "question": "Why can rows go missing while the server log stays clean?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The messages appear only in the user's console"
+        },
+        {
+          "label": "B",
+          "text": "The server drops the bad rows and returns a 200"
+        },
+        {
+          "label": "C",
+          "text": "The catch block discards the error before it is logged"
+        },
+        {
+          "label": "D",
+          "text": "The server writes console.error output to another file"
+        }
+      ]
+    },
+    {
+      "position": 45,
+      "questionKey": "f5IwqGDh+Y+p",
+      "setup": "Your new login page worked for five teammates. The app has 2,000 users, with ids from 1 to 2000. If the page fails for everyone who gets it, you can help 20 users today. A feature flag decides who gets the page.",
+      "question": "Which flag condition releases the page to as many users as you can help?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "user.id % 100 < 20"
+        },
+        {
+          "label": "B",
+          "text": "user.id % 100 === 0"
+        },
+        {
+          "label": "C",
+          "text": "user.id % 2000 > 20"
+        },
+        {
+          "label": "D",
+          "text": "user.id % 20 === 0"
+        }
+      ]
+    },
+    {
+      "position": 46,
+      "questionKey": "WJ0CadThnVPb",
+      "setup": "An agent rewrote the price calculation that ships inside both your website and your mobile app. You checked five prices. Both releases are due by Friday, and users of either one can report a wrong price.",
+      "question": "Which schedule gets early feedback and keeps a wrong price easy to correct?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Website and mobile app on Monday"
+        },
+        {
+          "label": "B",
+          "text": "Mobile app on Monday, website on Friday"
+        },
+        {
+          "label": "C",
+          "text": "Website on Monday, mobile app on Friday"
+        },
+        {
+          "label": "D",
+          "text": "Website and mobile app on Friday"
+        }
+      ]
+    },
+    {
+      "position": 47,
+      "questionKey": "asvNoZtWXhPT",
+      "setup": "You checked two generated functions separately, and both results looked right. Then you connected them:\n```javascript\n// Check 1: the user types 2\nreadQuantity(); // \"2\"\n\n// Check 2\naddFreeItem(2); // 3\n\n// Connected: the user types 2\naddFreeItem(readQuantity()); // \"21\"\n```",
+      "question": "What did the two separate checks miss?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "`readQuantity` reads the input before the user finishes"
+        },
+        {
+          "label": "B",
+          "text": "`addFreeItem` runs twice when it gets a function call"
+        },
+        {
+          "label": "C",
+          "text": "`addFreeItem` fails for each quantity with more than one digit"
+        },
+        {
+          "label": "D",
+          "text": "`addFreeItem` never got the type that `readQuantity` returns"
+        }
+      ]
+    },
+    {
+      "position": 48,
+      "questionKey": "21f66vNphFYA",
+      "setup": "An agent cleans up your page. It proposes to remove aria-label=\"Delete invoice\" from a button that shows only an icon, because no CSS or JavaScript in the repository uses the attribute.",
+      "question": "Which user can best tell you what this removal breaks?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A user who zooms the page to 200%"
+        },
+        {
+          "label": "B",
+          "text": "A user who blocks JavaScript in the browser"
+        },
+        {
+          "label": "C",
+          "text": "A user who works with a screen reader"
+        },
+        {
+          "label": "D",
+          "text": "A user who browses on a slow connection"
+        }
+      ]
+    },
+    {
+      "position": 51,
+      "questionKey": "B7RG0470m9ue",
+      "setup": "A client starts your app on Linux with their own maps key ready. The app stops at this line in app.py:\n```python\nmaps_key = os.environ['MAPS_KEY']\n```\nThe error is \"KeyError: 'MAPS_KEY'\".",
+      "question": "What do you tell the client to do before the next start?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Save their key in a file named MAPS_KEY"
+        },
+        {
+          "label": "B",
+          "text": "Run \"export MAPS_KEY=their-key\" in the terminal"
+        },
+        {
+          "label": "C",
+          "text": "Replace MAPS_KEY in the brackets with their key"
+        },
+        {
+          "label": "D",
+          "text": "Run \"pip install MAPS_KEY\" in the terminal"
+        }
+      ]
+    },
+    {
+      "position": 52,
+      "questionKey": "iZsnfckNedTR",
+      "setup": "An agent generated an Android app. Its Buy button calls the URL \"/api/tikets\", but the server has only the route \"/api/tickets\". You build the app, install it on a phone and start to use it.",
+      "question": "What is the first sign of the typo?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A compiler error for the unknown route"
+        },
+        {
+          "label": "B",
+          "text": "A build warning about the wrong URL"
+        },
+        {
+          "label": "C",
+          "text": "A crash when the app starts"
+        },
+        {
+          "label": "D",
+          "text": "A 404 response after a tap on Buy"
+        }
+      ]
+    },
+    {
+      "position": 53,
+      "questionKey": "zfhlWqI+bfYo",
+      "setup": "One commit from an agent adds three features and changes 300 lines in six files. A test fails on that commit and passes on the commit before it. You run git bisect to find the cause.",
+      "question": "What is the smallest thing that git bisect can blame for this failure?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A single file"
+        },
+        {
+          "label": "B",
+          "text": "A single commit"
+        },
+        {
+          "label": "C",
+          "text": "A single line"
+        },
+        {
+          "label": "D",
+          "text": "A single feature"
+        }
+      ]
+    },
+    {
+      "position": 54,
+      "questionKey": "2UescqquLn6V",
+      "setup": "An agent rewrote the query behind your notes page:\n```diff\n-SELECT * FROM notes\n+SELECT notes.id, notes.title,\n+  notes.created_at AS date\n+FROM notes\n+JOIN users ON users.id = notes.user_id\n+ORDER BY notes.title\n```\nThe table still holds 40 notes. The old query returned all 40, but the new one returns 28.",
+      "question": "Which part of the rewrite removed the 12 notes from the result?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Selecting columns by name"
+        },
+        {
+          "label": "B",
+          "text": "Joining the users table"
+        },
+        {
+          "label": "C",
+          "text": "Renaming the date column"
+        },
+        {
+          "label": "D",
+          "text": "Sorting by title"
+        }
+      ]
+    },
+    {
+      "position": 55,
+      "questionKey": "58fq7RRN4qOE",
+      "setup": "Your member list app is stable, and now it needs an event sign-up page. An AI agent will do the work in a sandbox that starts empty. You can give it one thing from the current app.",
+      "question": "What do you put into the sandbox to make the task easiest for the agent?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The package.json and its lock file"
+        },
+        {
+          "label": "B",
+          "text": "The database schema and its migrations"
+        },
+        {
+          "label": "C",
+          "text": "The production build of the app"
+        },
+        {
+          "label": "D",
+          "text": "A clone of the Git repository"
+        }
+      ]
+    },
+    {
+      "position": 56,
+      "questionKey": "FtVMbKRwZSaB",
+      "setup": "Your laptop runs a generated app and its API. Eight teammates try the app on your laptop, and the orders load. A ninth opens the page from her own laptop over the network. The page appears, but its console says:\n```log\nGET http://localhost:3000/api/orders\nnet::ERR_CONNECTION_REFUSED\n```",
+      "question": "Why do the orders fail to load only for the ninth teammate?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Your firewall blocks her request to the API"
+        },
+        {
+          "label": "B",
+          "text": "Your API accepts no more than eight users"
+        },
+        {
+          "label": "C",
+          "text": "Her browser looks for the API on her laptop"
+        },
+        {
+          "label": "D",
+          "text": "Her account has no permission to read orders"
+        }
+      ]
+    },
+    {
+      "position": 58,
+      "questionKey": "+os4hcdqN6F2",
+      "setup": "An AI tester reports four bugs in this sign-up form. You compare each report with the code:\n```html\n<form action=\"/signup\" method=\"post\">\n  <label>Email\n    <input type=\"email\" name=\"email\">\n  </label>\n  <label>Password\n    <input type=\"password\" name=\"pw\">\n  </label>\n  <input type=\"checkbox\" name=\"news\"> Send news\n  <button>Sign up</button>\n</form>\n```",
+      "question": "Which of the four reports describes a real bug?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A click on \"Send news\" does not tick the checkbox"
+        },
+        {
+          "label": "B",
+          "text": "The form accepts an email address without an @"
+        },
+        {
+          "label": "C",
+          "text": "A click on \"Sign up\" does not submit the form"
+        },
+        {
+          "label": "D",
+          "text": "The password is readable while the user is typing it"
+        }
+      ]
+    },
+    {
+      "position": 59,
+      "questionKey": "DoLygmrR2xPV",
+      "setup": "You prompted an AI: \"Make the text of the Cancel button red.\" It wrote this code, but the text stays black:\n```html\n<style>\n  .cancel { color: red; }\n</style>\n<button id=\"cancel\">Cancel</button>\n```",
+      "question": "What is the smallest edit that turns the text red?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Change .cancel to #cancel in the rule"
+        },
+        {
+          "label": "B",
+          "text": "Change color to font-color in the rule"
+        },
+        {
+          "label": "C",
+          "text": "Change red to #ff0000 in the rule"
+        },
+        {
+          "label": "D",
+          "text": "Ask for red text again, and regenerate the code"
+        }
+      ]
+    },
+    {
+      "position": 60,
+      "questionKey": "AY45DTHZjDq7",
+      "setup": "You prompted an AI: \"Sort the releases by name.\" It wrote this line:\n```javascript\nreleases.sort((a, b) => a.name.localeCompare(b.name));\n```\nThe page lists release-1, release-10, release-2. You wanted release-2 before release-10.",
+      "question": "Why does release-10 come before release-2?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The code returns nothing, so the list stays unsorted"
+        },
+        {
+          "label": "B",
+          "text": "The code swaps a and b, which reverses the list"
+        },
+        {
+          "label": "C",
+          "text": "The prompt gives no direction, so the sort picks one"
+        },
+        {
+          "label": "D",
+          "text": "The prompt asks for name order, which compares text"
+        }
+      ]
+    },
+    {
+      "position": 61,
+      "questionKey": "j30ogwz+QmjS",
+      "setup": "Last month, an agent generated your signup API from docs/prompt.md. Today you merge and deploy only this change, with no new agent run:\n```diff\n--- a/docs/prompt.md\n+++ b/docs/prompt.md\n@@ -4 +4 @@\n-Reject users under 16.\n+Reject users under 18.\n```",
+      "question": "What does the API most likely do when a 17-year-old signs up?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It rejects the user, because the build updates the code"
+        },
+        {
+          "label": "B",
+          "text": "It accepts the user, because its code did not change"
+        },
+        {
+          "label": "C",
+          "text": "It rejects the user, because it loads the new limit"
+        },
+        {
+          "label": "D",
+          "text": "It returns a 500, because the code and prompt disagree"
+        }
+      ]
+    },
+    {
+      "position": 62,
+      "questionKey": "SBi9AaXm8Xfn",
+      "setup": "A colleague deploys your web app from her laptop. She runs npm ci, npm test, npm run build and aws s3 sync. She leaves tomorrow, and you take over with a fresh clone of the repository.",
+      "question": "Which command is most important to try yourself while she is still here?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "npm run build"
+        },
+        {
+          "label": "B",
+          "text": "npm ci"
+        },
+        {
+          "label": "C",
+          "text": "aws s3 sync"
+        },
+        {
+          "label": "D",
+          "text": "npm test"
+        }
+      ]
+    },
+    {
+      "position": 63,
+      "questionKey": "WbTHg59FmMiq",
+      "setup": "A colleague who cannot code built four tools with an AI app builder. All four work today.\n| Tool | In use | Code |\n| --- | --- | --- |\n| Login prototype | Until Friday | 12 screens |\n| Help page | All year | Static HTML |\n| Stock dashboard | All year | Calls a vendor API |\n| Unit converter | All year | 900 lines, no network |",
+      "question": "Which tool most needs a developer who can maintain it?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The login prototype"
+        },
+        {
+          "label": "B",
+          "text": "The help page"
+        },
+        {
+          "label": "C",
+          "text": "The unit converter"
+        },
+        {
+          "label": "D",
+          "text": "The stock dashboard"
+        }
+      ]
+    },
+    {
+      "position": 64,
+      "questionKey": "V+RD8B6py3X7",
+      "setup": "A colleague follows your README on her laptop:\n```log\n$ npm ci\nadded 212 packages in 9s\n$ npm run build\n> tsc\nsh: tsc: command not found\n```\nOn your laptop, the same commit builds with the same two commands.",
+      "question": "What most likely makes the build work on your laptop?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Your tsconfig.json is different"
+        },
+        {
+          "label": "B",
+          "text": "Your npm version is newer"
+        },
+        {
+          "label": "C",
+          "text": "You installed TypeScript globally"
+        },
+        {
+          "label": "D",
+          "text": "Your dist folder has old output"
+        }
+      ]
+    },
+    {
+      "position": 65,
+      "questionKey": "f9xDVLqfonsq",
+      "setup": "The product owner accepts any orders API that meets the spec. Each response is JSON. An unknown order returns a client error, and a new order returns a success status. An agent tests the API against this spec.",
+      "question": "Which result can the agent report as a bug without asking the owner?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A new order returns a 201"
+        },
+        {
+          "label": "B",
+          "text": "An unknown order returns a 500"
+        },
+        {
+          "label": "C",
+          "text": "An unknown order returns a 404"
+        },
+        {
+          "label": "D",
+          "text": "A list of 500 orders takes two seconds"
+        }
+      ]
+    },
+    {
+      "position": 66,
+      "questionKey": "mdZUpiqXVHsn",
+      "setup": "Your chat with an agent mentions two users, Eva Berg and Tom Ito. The agent wrote this function, and it works for both:\n```javascript\nfunction initials(user) {\n  const parts = user.name.split(' ');\n  return parts[0][0] + parts[1][0];\n}\n```",
+      "question": "For which new user does this function throw an error?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A user named Ana Maria Silva"
+        },
+        {
+          "label": "B",
+          "text": "A user named li wei"
+        },
+        {
+          "label": "C",
+          "text": "A user named Zoë Ng"
+        },
+        {
+          "label": "D",
+          "text": "A user named Sukarno"
+        }
+      ]
+    },
+    {
+      "position": 67,
+      "questionKey": "fPaDC+BHtPTw",
+      "setup": "You asked an agent to charge a late fee on unpaid invoices. The accountant, who knows the fee rules, is on leave. The agent wrote:\n```javascript\nfunction addLateFee(invoice) {\n  if (invoice.paidAt = null) {\n    invoice.total += 25;\n  }\n}\n```",
+      "question": "Which fault can you confirm before the accountant returns?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The fee becomes part of the total"
+        },
+        {
+          "label": "B",
+          "text": "The fee is a fixed amount of 25"
+        },
+        {
+          "label": "C",
+          "text": "The fee also reaches paid invoices"
+        },
+        {
+          "label": "D",
+          "text": "The fee never reaches an unpaid invoice"
+        }
+      ]
+    },
+    {
+      "position": 69,
+      "questionKey": "b+V968vMi0m1",
+      "setup": "An agent proposes three edits: move formatPrice.js to another folder, fix a rounding bug in formatPrice.js, and update the imports in Cart.jsx. CI must pass on every pull request, and you want few suspects when it fails.",
+      "question": "How do you split the three edits into pull requests?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The move with the bug fix, then the imports"
+        },
+        {
+          "label": "B",
+          "text": "The move, then the bug fix, then the imports"
+        },
+        {
+          "label": "C",
+          "text": "The move with the imports, then the bug fix"
+        },
+        {
+          "label": "D",
+          "text": "The move, the bug fix and the imports together"
+        }
+      ]
+    },
+    {
+      "position": 70,
+      "questionKey": "aQ1JCDR0fbF2",
+      "setup": "You edit three tracked files to add a photo upload, and you commit nothing. Then a test for the delete button fails:\n```log\n$ npm test\nFAIL src/deleteItem.test.js\n$ git stash\nSaved working directory and index state\nWIP on main: 3f2a91c Add item list\n$ npm test\nFAIL src/deleteItem.test.js\n```",
+      "question": "Which code most likely causes the failing delete test?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Code that the stash restored"
+        },
+        {
+          "label": "B",
+          "text": "Code from an earlier commit"
+        },
+        {
+          "label": "C",
+          "text": "Your edit to a source file"
+        },
+        {
+          "label": "D",
+          "text": "Your edit to the test file"
+        }
+      ]
+    },
+    {
+      "position": 72,
+      "questionKey": "mmbWq0FptYpr",
+      "setup": "An AI model built a small Express API correctly. Your team wants to use it on four other backend services. In a benchmark, models failed more often in convention-heavy web frameworks than in minimal ones. You have time for one more trial.",
+      "question": "Which service is most likely to expose a weakness of the model?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The Gin service"
+        },
+        {
+          "label": "B",
+          "text": "The Rails service"
+        },
+        {
+          "label": "C",
+          "text": "The Flask service"
+        },
+        {
+          "label": "D",
+          "text": "The FastAPI service"
+        }
+      ]
+    },
+    {
+      "position": 73,
+      "questionKey": "wfG9L7xpwvtV",
+      "setup": "Only logged-in users may read invoices. An agent wrote the route and this test, which passes:\n```javascript\ntest('invoices without login', async () => {\n  const res = await request(app)\n    .get('/invoices');\n  expect(res.status).toBe(200);\n});\n```\nIn a private browser window, you can read every invoice.",
+      "question": "Why did the passing test not reveal this leak?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It calls a mock instead of the route"
+        },
+        {
+          "label": "B",
+          "text": "It ends before the response arrives"
+        },
+        {
+          "label": "C",
+          "text": "It treats a successful response as correct"
+        },
+        {
+          "label": "D",
+          "text": "It sends the request as a user who is logged in"
+        }
+      ]
+    },
+    {
+      "position": 74,
+      "questionKey": "Oop3F5u8p7I8",
+      "setup": "An agent insists that last night's backup worked, because the log says \"Backup complete\". The script ends like this:\n```python\ntry:\n    copy_database()\nexcept Exception:\n    pass\nprint(\"Backup complete\")\n```",
+      "question": "What does the log show if copy_database() raises an exception?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Nothing, because the script stops there"
+        },
+        {
+          "label": "B",
+          "text": "The exception with its stack trace"
+        },
+        {
+          "label": "C",
+          "text": "The same line as after a good backup"
+        },
+        {
+          "label": "D",
+          "text": "The same line, followed by the exception"
+        }
+      ]
+    },
+    {
+      "position": 75,
+      "questionKey": "ofYgzcNtziLF",
+      "setup": "Orders without a discount value get the default of 10 percent. An agent wrote `const percent = order.discount || 10;` in JavaScript. A sales colleague who cannot read code calculates some orders by hand and compares them with the app.",
+      "question": "Which order gives her a different result from the app?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "One with a discount of 10"
+        },
+        {
+          "label": "B",
+          "text": "One with a discount of null"
+        },
+        {
+          "label": "C",
+          "text": "One with a discount of 0"
+        },
+        {
+          "label": "D",
+          "text": "One with a discount of 100"
+        }
+      ]
+    },
+    {
+      "position": 76,
+      "questionKey": "F9TLD8WrPuMu",
+      "setup": "An agent wrote this price calculation. The comments show the value that you logged after each step:\n```javascript\nconst text = row.price;       // \"1,200\"\nconst price = parseInt(text); // 1\nconst total = price + 50;     // 51\n```\nThe price in the imported file is correct.",
+      "question": "Why is the total 51 instead of 1250?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "parseInt stops reading at the comma"
+        },
+        {
+          "label": "B",
+          "text": "parseInt treats the comma as a decimal point"
+        },
+        {
+          "label": "C",
+          "text": "parseInt rounds a large number down"
+        },
+        {
+          "label": "D",
+          "text": "The addition runs before parseInt finishes"
+        }
+      ]
+    },
+    {
+      "position": 77,
+      "questionKey": "Z5hdgnL2AZXI",
+      "setup": "You check the 50 prices in prices.ts by hand and commit the file. One price is wrong, so you ask an agent to correct it. The agent rewrites the whole file and does not commit it.",
+      "question": "Which command shows if the agent changed any other price?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "npx tsc --noEmit prices.ts"
+        },
+        {
+          "label": "B",
+          "text": "git diff prices.ts"
+        },
+        {
+          "label": "C",
+          "text": "git status prices.ts"
+        },
+        {
+          "label": "D",
+          "text": "git log prices.ts"
+        }
+      ]
+    },
+    {
+      "position": 78,
+      "questionKey": "iLe2Xo3gXTxp",
+      "setup": "This script crashes. An AI explains: \"user is undefined, so reading user.name fails.\"\n```javascript\nconst users = [{ id: 7, name: 'Ada' }];\nconst user = users.find((u) => u.id === '7');\nconsole.log(user.name);\n```",
+      "question": "Which cause does the clear explanation leave out?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The search returns an array and not one object"
+        },
+        {
+          "label": "B",
+          "text": "The search compares a number with a string"
+        },
+        {
+          "label": "C",
+          "text": "The search runs before the array has its data"
+        },
+        {
+          "label": "D",
+          "text": "The search returns only the id of the user"
+        }
+      ]
+    },
+    {
+      "position": 79,
+      "questionKey": "uCK+le0l/agE",
+      "setup": "You write a note for your next session with an AI app builder, and it has room for one more item. When students built apps on Replit, 61 percent of their prompts were debugging requests.",
+      "question": "Which item helps most if your next session follows that pattern?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The mockup of the next screen"
+        },
+        {
+          "label": "B",
+          "text": "The user stories for the next sprint"
+        },
+        {
+          "label": "C",
+          "text": "The stack trace from the last run"
+        },
+        {
+          "label": "D",
+          "text": "The release notes of the last version"
+        }
+      ]
+    },
+    {
+      "position": 80,
+      "questionKey": "ZBg/HOwFYDE6",
+      "setup": "An AI assistant wrote your ticket app, and nobody on the team read the code. The assistant is down today. You change the constant TICKET_PRICE from 20 to 25 and deploy. New orders are charged 25, but their receipts say 20.",
+      "question": "What did the team most likely not know about this code?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The mail provider caches the text of a receipt"
+        },
+        {
+          "label": "B",
+          "text": "A new price needs a database migration first"
+        },
+        {
+          "label": "C",
+          "text": "A const keeps the first value that it gets"
+        },
+        {
+          "label": "D",
+          "text": "The email template hard-codes the amount"
+        }
+      ]
+    },
+    {
+      "position": 81,
+      "questionKey": "+3+Kw0a9WaNj",
+      "setup": "A platform hosts your generated app and its database. Your Git repository has the source, the lockfile and the database migrations. You clone the repository to your laptop, and then you close the platform account.",
+      "question": "What can you not restore from your clone?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The exact versions of the packages"
+        },
+        {
+          "label": "B",
+          "text": "The columns of each database table"
+        },
+        {
+          "label": "C",
+          "text": "The orders that customers placed"
+        },
+        {
+          "label": "D",
+          "text": "The code before the last commit"
+        }
+      ]
+    },
+    {
+      "position": 82,
+      "questionKey": "IrkhKlleNCtQ",
+      "setup": "A native HTML button opens your generated date picker. Its only listener is for the mousedown event. A user who controls the page only with a keyboard cannot open the picker.",
+      "question": "Which event do you listen for instead, so that this user can open the picker?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "click"
+        },
+        {
+          "label": "B",
+          "text": "mouseup"
+        },
+        {
+          "label": "C",
+          "text": "input"
+        },
+        {
+          "label": "D",
+          "text": "pointerdown"
+        }
+      ]
+    },
+    {
+      "position": 83,
+      "questionKey": "zm7fNPTG9KFb",
+      "setup": "A colleague who cannot read code wants to own one ticket without your review. An agent wrote the changes:\n| Ticket | Change |\n| --- | --- |\n| Map | Frontend: MAP_SECRET='sk_7f3a' |\n| Login | localStorage.password=password |\n| Banner | .banner { background: gold; } |\n| Order page | 'SELECT * FROM orders WHERE id='+id |",
+      "question": "Which ticket can your colleague safely accept by looking at the page?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The order page ticket"
+        },
+        {
+          "label": "B",
+          "text": "The map ticket"
+        },
+        {
+          "label": "C",
+          "text": "The banner ticket"
+        },
+        {
+          "label": "D",
+          "text": "The login ticket"
+        }
+      ]
+    },
+    {
+      "position": 84,
+      "questionKey": "ijIFhkE6dNam",
+      "setup": "A chemist built a lab app with an agent and checked every calculation. The page asks for a login, then loads the samples from this server:\n```javascript\nconst app = express();\napp.get('/api/samples', async (req, res) => {\n  res.json(await db.allSamples());\n});\napp.listen(3000);\n```\nA stranger now has the full list.",
+      "question": "How did the stranger most likely get the samples?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "By copying the session cookie of the chemist"
+        },
+        {
+          "label": "B",
+          "text": "By reading them in the HTML of the login page"
+        },
+        {
+          "label": "C",
+          "text": "By sending SQL code to the samples route"
+        },
+        {
+          "label": "D",
+          "text": "By opening the URL of the samples route"
+        }
+      ]
+    },
+    {
+      "position": 86,
+      "questionKey": "wkTdFE2yFAFp",
+      "setup": "In a trial, an AI tool built five pages, and their screenshots matched the mockups. Now its shop page matches too. This is all the code of the color filter:\n```html\n<label for=\"color\">Color</label>\n<select id=\"color\">\n  <option>Red</option>\n  <option>Blue</option>\n</select>\n<ul id=\"products\">\n  <li>Red shirt</li>\n  <li>Blue mug</li>\n</ul>\n```",
+      "question": "Which fault of the shop page did the screenshots miss?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The dropdown has no selected color after a page load"
+        },
+        {
+          "label": "B",
+          "text": "A click on the label does not reach the dropdown"
+        },
+        {
+          "label": "C",
+          "text": "The dropdown returns an empty value for each color"
+        },
+        {
+          "label": "D",
+          "text": "A new color leaves the product list unchanged"
+        }
+      ]
+    },
+    {
+      "position": 87,
+      "questionKey": "sz3H9A6LBTfo",
+      "setup": "A colleague had a paid AI model build an order API, and it scored 10 out of 10. Her trial folder holds prompt.md, orders.js, orders.spec.js and junit.xml. You want to run the same trial with the free model.",
+      "question": "Which two files do you reuse to judge the free model?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "prompt.md and orders.js"
+        },
+        {
+          "label": "B",
+          "text": "prompt.md and junit.xml"
+        },
+        {
+          "label": "C",
+          "text": "prompt.md and orders.spec.js"
+        },
+        {
+          "label": "D",
+          "text": "orders.js and orders.spec.js"
+        }
+      ]
+    },
+    {
+      "position": 88,
+      "questionKey": "qzBVleAe0j1v",
+      "setup": "The script generate.sh has an AI agent build a new app from a fixed prompt. You want to know how often the app comes out broken, so you run this:\n```bash\n./generate.sh\nfor i in {1..10}; do\n  npm test\ndone\n```\nAll ten test runs pass.",
+      "question": "Which change makes the script measure how often the prompt fails?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Move the generate.sh call into the loop"
+        },
+        {
+          "label": "B",
+          "text": "Add a second npm test to each round"
+        },
+        {
+          "label": "C",
+          "text": "Stop the loop at the first failed test"
+        },
+        {
+          "label": "D",
+          "text": "Raise the loop from 10 to 100 rounds"
+        }
+      ]
+    },
+    {
+      "position": 89,
+      "questionKey": "QDAVbnNdTIcU",
+      "setup": "A generated Python script joins your services with their response times in ms:\n```python\nservices = [\"auth\", \"cart\"]\ntimings = [(\"cart\", 90), (\"auth\", 10)]\njoined = list(zip(services, timings))\n```\nThe report shows only the correct average, 50 ms. You print the joined list.",
+      "question": "What does the printed list show that zip did?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It gave each service the timing of the other"
+        },
+        {
+          "label": "B",
+          "text": "It left out a service that has no timing"
+        },
+        {
+          "label": "C",
+          "text": "It gave both services the same timing"
+        },
+        {
+          "label": "D",
+          "text": "It matched each service with its own timing"
+        }
+      ]
+    },
+    {
+      "position": 91,
+      "questionKey": "Cy+AwoxliD/d",
+      "setup": "A generated chart counts the rows of your `errors` table with `GROUP BY day`. The query returns Monday 12, Tuesday 10 and Thursday 8. The chart draws a smooth line, which passes through 9 on Wednesday.",
+      "question": "What does the errors table hold for Wednesday?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "No rows at all"
+        },
+        {
+          "label": "B",
+          "text": "About nine rows"
+        },
+        {
+          "label": "C",
+          "text": "One row with count 0"
+        },
+        {
+          "label": "D",
+          "text": "Rows that the query skipped"
+        }
+      ]
+    },
+    {
+      "position": 92,
+      "questionKey": "BPmYnJcu7IP2",
+      "setup": "A generated page shows a wrong order total. The server calculates the total and sends it to the browser, where JavaScript formats it. You know the correct total.",
+      "question": "What do you inspect to learn whether the server or the browser code is wrong?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The API response in the network tab"
+        },
+        {
+          "label": "B",
+          "text": "The order rows in the database"
+        },
+        {
+          "label": "C",
+          "text": "The error messages in the browser console"
+        },
+        {
+          "label": "D",
+          "text": "The total in the HTML of the page"
+        }
+      ]
+    },
+    {
+      "position": 93,
+      "questionKey": "I7a7YSDMbqB2",
+      "setup": "Your agent chat is very long, so you start a new session for each part of the project. Each session runs in the cloud on a fresh clone of your GitHub repository.",
+      "question": "Where do you keep the project plan so that each new session can read it?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "In a stash that you name \"plan\""
+        },
+        {
+          "label": "B",
+          "text": "In the first message of the long chat"
+        },
+        {
+          "label": "C",
+          "text": "In a file that you commit and push"
+        },
+        {
+          "label": "D",
+          "text": "In a file that .gitignore lists"
+        }
+      ]
+    },
+    {
+      "position": 94,
+      "questionKey": "2M6MGhVDTkTG",
+      "setup": "Each new agent session reads AGENTS.md, which nobody has edited for a year, and runs the test command from it. Since last week, the command prints: npm error Missing script: \"test:unit\".",
+      "question": "What most likely happened last week?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A test file that the script loads was deleted"
+        },
+        {
+          "label": "B",
+          "text": "A script in package.json got a different name"
+        },
+        {
+          "label": "C",
+          "text": "A unit test that the script runs started to fail"
+        },
+        {
+          "label": "D",
+          "text": "A package that the script needs was uninstalled"
+        }
+      ]
+    },
+    {
+      "position": 95,
+      "questionKey": "IB10tUF0bOej",
+      "setup": "A teammate pushes a new date format rule in AGENTS.md on the branch fix/dates. Tomorrow, four developers each create a branch from the latest main and start an agent there. Each agent reads AGENTS.md from its branch.",
+      "question": "Which step today gives all four agents the date rule?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Have all four run git fetch"
+        },
+        {
+          "label": "B",
+          "text": "Merge fix/dates into main"
+        },
+        {
+          "label": "C",
+          "text": "Tell the teammate's agent the rule"
+        },
+        {
+          "label": "D",
+          "text": "Merge main into fix/dates"
+        }
+      ]
+    },
+    {
+      "position": 96,
+      "questionKey": "+MCxqRmvtRTD",
+      "setup": "Each message that you send to your coding agent starts one request. When the agent finishes, the server logs the time and the duration:\n```log\n10:02:00 POST /agent/turns 200 120000ms\n10:34:00 POST /agent/turns 200 180000ms\n```",
+      "question": "What took most of the time between these two log lines?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The agent waited for your second message"
+        },
+        {
+          "label": "B",
+          "text": "The network delayed the first response"
+        },
+        {
+          "label": "C",
+          "text": "The agent worked on your second message"
+        },
+        {
+          "label": "D",
+          "text": "The server retried a failed request"
+        }
+      ]
+    },
+    {
+      "position": 97,
+      "questionKey": "fnzF02y8HUd/",
+      "setup": "You asked Claude for a sign-up form that works well with a screen reader. It generated this:\n```html\n<h1>Sign up</h1>\n<p>Email</p>\n<input type=\"email\" name=\"email\">\n<button>Create account</button>\n```",
+      "question": "Which barrier for screen reader users is still in this form?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The input has no tabindex"
+        },
+        {
+          "label": "B",
+          "text": "The heading has no aria-label"
+        },
+        {
+          "label": "C",
+          "text": "The button has no explicit role"
+        },
+        {
+          "label": "D",
+          "text": "The input has no label"
+        }
+      ]
+    },
+    {
+      "position": 98,
+      "questionKey": "olwiYzO2w2hB",
+      "setup": "An automated accessibility checker reports no violations for this generated toolbar:\n```html\n<button>Save draft</button>\n<button aria-label=\"Print\">\n  <svg aria-hidden=\"true\"></svg>\n</button>\n<button aria-label=\"Icon button\">\n  Delete draft\n</button>\n<a href=\"/help\">Help</a>\n```",
+      "question": "Which control most likely still fails a screen reader user?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Print, because aria-hidden hides the whole button"
+        },
+        {
+          "label": "B",
+          "text": "Help, because a link needs a title attribute"
+        },
+        {
+          "label": "C",
+          "text": "Delete draft, because its aria-label replaces its text"
+        },
+        {
+          "label": "D",
+          "text": "Save draft, because it has no aria-label"
+        }
+      ]
+    },
+    {
+      "position": 100,
+      "questionKey": "tnYEHNPkVU7b",
+      "setup": "Ten testers signed up without an error. Your generated form rejects each name that does not match this pattern:\n```javascript\nconst namePattern = /^[A-Za-z' -]+$/;\n```\nYou can add one more tester.",
+      "question": "Which name should the extra tester enter to expose a fault?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Zoë Martin"
+        },
+        {
+          "label": "B",
+          "text": "Bo Li"
+        },
+        {
+          "label": "C",
+          "text": "anna de vries"
+        },
+        {
+          "label": "D",
+          "text": "Mary-Jane O'Neil"
+        }
+      ]
+    }
+  ]
+}

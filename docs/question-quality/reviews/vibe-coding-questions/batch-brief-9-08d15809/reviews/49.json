@@ -1,0 +1,109 @@
+{
+  "questionKey": "JMltnAutwuGU",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Instructions from the tool made the map worse in each round, and instructions from you made it better. Who writes them in the last hour?",
+  "inferredObjective": "The player prefers slow feedback that converges over fast feedback that diverges.",
+  "inferredConcept": "The direction of an iteration matters more than its speed",
+  "givenInformation": [
+    "Both trials started from the same version",
+    "The tool wrote each instruction in a second, and the map moved away from the print",
+    "You wrote each instruction in five minutes, and the map came closer",
+    "One hour is left"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Only your instructions brought the map closer. An hour permits about twelve such rounds, while more rounds from the tool increase the distance.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "each round moved further from the print",
+    "each round came closer"
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Beginner",
+  "assumptions": [
+    {
+      "text": "Trial 3 behaves like the two earlier trials",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "An hour is enough for several rounds of five minutes",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Your rounds are slow, but each one improves the map, and the hour has room for about twelve.",
+      "assumptions": ["The trend of trial 2 continues"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only plan in which each round had a good result in the trials.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The tool makes a fast draft, and a person then corrects it, which is a common way to work.",
+      "assumptions": ["The early rounds of the tool give a useful base"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The rounds of the tool move away from the print, so you start your corrections from a worse map.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A second reviewer often finds differences that the first one missed.",
+      "assumptions": ["The instructions of the tool contain correct observations"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Each round of the tool alone made the map worse, so its turns undo a part of your progress.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The tool needs a second for an instruction, so it gets far more attempts in the hour.",
+      "assumptions": ["More rounds give a better map"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "More rounds in the wrong direction increase the distance from the print.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "closer",
+      "decidedBy": "The similarity of the web map to the printed map",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [
+    {
+      "kind": "leaked-key",
+      "explanation": "The setup says that you wrote the instructions in trial 2 and \"each round came closer\". The question asks who writes them \"to bring the map closer to the print\". The player matches the word \"closer\" and has the answer.",
+      "resolvedBy": "Replace the two stated trends with data for each round, such as the number of differences from the print, so that the player finds the trend"
+    }
+  ],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The setup already gives the conclusion: \"each round moved further from the print\" for the tool and \"each round came closer\" for you. The question then asks who brings the map \"closer to the print\", so the player only matches the words.",
+      "recommendation": "Show the trend as data and let the player read it. For example, count the differences from the print after each round: trial 1 has 20, 23, 27, and trial 2 has 20, 16, 13."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,44 @@
+{
+  "questionKey": "F70ryBKXqd+l",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A tool did well on an easy, popular stack. With one afternoon, which experiment best predicts how it does on backend code for stock in an obscure framework?",
+  "inferredObjective": "The player designs a small trial that keeps the conditions that matter in the real work.",
+  "inferredConcept": "Evaluate a tool on a small sample that represents the real task",
+  "givenInformation": [
+    "The demo was a photo blog in a popular framework",
+    "The real work is server code for warehouse stock in an old framework that few people know",
+    "AI models failed more often in less popular frameworks",
+    "The trial has one afternoon"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "It keeps the framework, the domain and the kind of work, and it fits in one afternoon.",
+  "confidence": 0.97,
+  "decisiveClues": ["in an old framework that few people know", "AI models failed more often in less popular frameworks", "You have one afternoon for a trial"],
+  "assumedKnowledge": ["To answer questions on a framework is a different task from code that works in it"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "A small service in the old framework fits in one afternoon", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The framework has a strong effect on the result of the tool", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The same app in a second framework shows if the good demo result carries over.", "assumptions": ["A second popular framework stands for the old one"], "contradictsScenario": true, "standing": "wrong", "reason": "The benchmark says that popularity matters, and this trial stays with popular frameworks and the wrong domain.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The whole service shows if the tool handles the real stock rules at real size.", "assumptions": ["The framework has little effect", "The whole service fits in an afternoon"], "contradictsScenario": true, "standing": "wrong", "reason": "It removes the old framework, which is the stated risk, and it is large for one afternoon.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Known answers give a quick and objective score of what the model knows about the old framework.", "assumptions": ["Correct answers predict correct code"], "contradictsScenario": false, "standing": "wrong", "reason": "It tests recall and not the server code that the team needs, so a small build is closer to the work.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A thin slice of the real work in the real framework shows the failures that the team will meet.", "assumptions": ["A small slice represents the work"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only trial that matches the framework, the domain and the activity.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most", "decidedBy": "How closely the trial matches the warehouse work, within one afternoon", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

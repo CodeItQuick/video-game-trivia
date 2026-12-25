@@ -1,0 +1,26 @@
+{
+  "explanationKey": "B4pvtQxujmxj",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "If a fault is present with your change removed, your change did not bring it, so look at what was there before.",
+    "situation": "Checkout conversions fell this week, and a manager wants to roll back Tuesday's new banner. The daily chart shows that the fall began on Sunday, two days before the banner.",
+    "action": "Do not start with the banner. Search for a cause that was active on Sunday, such as an earlier release or a payment problem.",
+    "difference": "The task is a rollback decision about a business number, with no test to run and no Git command. The deciding fact is a date on a chart, not a second run on a clean version.",
+    "stopsWhere": "It misleads when two separate faults give the same symptom. The old fault then hides a new one that your change did add, and the change looks innocent.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It concludes that 'the cause is most likely in code that somebody committed earlier', which has the same meaning as the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The stash, the second test run and the photo upload are in the log and the setup. git stash pop is named only as the command that did not run.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The second run 'used the code without the photo upload, and it failed too', so only committed code remains as the suspect.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who blamed the new source edit reads that these edits 'were not there in the second run'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It makes a deduction from a log and quotes no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "With no evidence entry, the check has nothing to demand.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The habit is clear: 'run the failing test on the last commit before you search your own edits'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the files are tracked and that nothing was committed, and the log shows both failures. The effect of the stash is knowledge of Git.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The cause concerns the failing test in the scenario, and there is no finding to explain.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The rule about a fault that appears without your change is first. The next sentence says that git stash removed the edits, which makes the second failure decisive.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The same reasoning clears a banner that arrived after the fall in conversions.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "questionKey": "Pc/UmwisAvZJ",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A passing unit test replaces the temperature lookup with a mock. Which claim about the app does the test not prove?",
+  "inferredObjective": "The player can say what a test with a mocked dependency proves and what it leaves unproven.",
+  "inferredConcept": "A test proves nothing about the real dependency that a mock replaces.",
+  "givenInformation": [
+    "getTemp is a vi.fn() mock that resolves to 21.",
+    "report receives 'Oslo' and the mock.",
+    "The test expects 'Oslo: 21 °C', and it passes.",
+    "Both people rate the app 8/10."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The value 21 comes from the mock, so the test never contacts a weather service. The expected string proves the other three claims.",
+  "confidence": 0.98,
+  "decisiveClues": ["const getTemp = vi.fn();", "getTemp.mockResolvedValue(21);", "expect(text).toBe('Oslo: 21 °C');"],
+  "assumedKnowledge": ["vi.fn() creates a mock function in Vitest.", "mockResolvedValue makes the mock return a promise.", "A promise in a string without await does not show its value."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The test passes.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A mock replaces the real call to the weather service.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "No assertion mentions the order of the steps or an await inside report.", "assumptions": ["The test also passes when report does not wait."], "contradictsScenario": true, "standing": "wrong", "reason": "The mock returns a promise, so without the wait the text does not contain 21 and the test fails.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The temperature in the test is a fixed value from the mock.", "assumptions": ["No other test covers the real call."], "contradictsScenario": false, "standing": "defensible", "reason": "The real lookup never runs here, so it can be broken or absent while the test passes.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The mock returns a bare number, so the unit has no visible source.", "assumptions": ["The test ignores the unit."], "contradictsScenario": true, "standing": "wrong", "reason": "The expected string has °C after 21, so the test proves that report adds it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Only one city is tested, so other cities can have another layout.", "assumptions": ["The layout depends on the city."], "contradictsScenario": false, "standing": "wrong", "reason": "The exact string starts with the city, so the test shows this order.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "You and a first-time builder both rate the builder's AI-generated weather app 8/10.", "reason": "The question is about the test only, and the two ratings change no step." },
+    { "quote": "The builder's rating rests on", "reason": "The reason for the rating is not used. The words 'this passing test' are enough." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The setup introduces two people and two equal ratings of '8/10', and the question then asks only what the test proves. The player drops the ratings when the question appears.",
+      "recommendation": "Replace the introduction with 'An AI-generated weather app has this passing test:'."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "1J9sooZti6mI",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A green build proves only what the compiler checks. A value that is plain text to the compiler is tested only when the code that uses it runs.",
+    "situation": "A nightly report job reads the column \"totl_price\" through a SQL string. The real column is \"total_price\". The job compiled and was deployed at noon, and its first run is at 02:00. The team wants to close the ticket at 12:05.",
+    "action": "Do not close the ticket on the successful build. Start the job by hand now, so that the query runs against the database before the night.",
+    "difference": "The task is to decide when a scheduled job is ready, and not to predict what a phone user sees. The deciding fact is that the SQL runs for the first time at 02:00, with no user action and no HTTP route.",
+    "stopsWhere": "It gives the wrong advice when a build step does check the string, such as a typed API client generated from the server routes or a query checked at compile time. There the build does find the typo.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The first request goes out after a tap on Buy, and the server answers 404\" is the marked answer, and no sentence supports another one.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the build, the start of the app, the URL and the tap on Buy, which the player sees. The benchmark is presented as outside research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: the URL is \"only text in a string\" for the compiler, and nothing calls it before the tap.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expected a build warning reads that the compiler \"does not ask the server if the route exists, so the build stays green with no warning about the URL\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study sentence starts with \"In a 2025 benchmark\" and matches the claim of 18.8 percent for the best of 12 models. The advice stands apart after \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year, the 101 Android apps and the 12 models are named. The other two benchmarks in the boundary are not used, so their limits change nothing.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"use the main function on a phone before you call a green build finished\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The wrong URL, the only server route and the Buy button are all in the setup. \"Nothing calls the URL yet\" follows from the button being the caller.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports the 18.8 percent with no reason for the low score. The causes that it gives are about how a compiler and a server work.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea that a build shows compilation and not function. Sentence two gives the deciding fact, that the URL is only text for the compiler.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea that a build does not test text values decides when a scheduled SQL job is ready, which is another task with another deciding fact.", "suggestedFix": "" }
+  ]
+}

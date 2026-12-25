@@ -1,0 +1,97 @@
+{
+  "questionKey": "+MCxqRmvtRTD",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A user and a coding agent that exchange messages.",
+      "inEvidence": "GitHub Copilot traces of 3.2 million users, and Claude Code and Codex sessions, all from 2026.",
+      "standing": "match",
+      "explanation": "'your coding agent' is the type of system in the traces.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Two agent turns, with a message from the user before each turn.",
+      "inEvidence": "'agent turns' and 'the gaps between turns' in agent workloads.",
+      "standing": "match",
+      "explanation": "The log shows one gap between two turns, which is the studied unit.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The time that the agent spends idle before the second message.",
+      "inEvidence": "The length of turns and of user idle periods.",
+      "standing": "match",
+      "explanation": "The log gives an end at 10:02 and a second turn of 3 minutes that ends at 10:34. The other 29 minutes are a user idle period.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The agent waits for the user.",
+      "inEvidence": "'the long waits sit at the user'.",
+      "standing": "match",
+      "explanation": "In both, the user side holds the long wait and the agent side is short.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The case is an agent with turns of 2 and 3 minutes.",
+      "inEvidence": "The finding covers agent workloads of 2026, and not the wait for the model in 2025 streamed chat sessions.",
+      "standing": "match",
+      "explanation": "The setup is about a coding agent and not about streamed chat, so it stays on the correct side of the boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The wait for the message took most of the time between these two lines.",
+      "inEvidence": "Moderate grade for the general pattern.",
+      "standing": "match",
+      "explanation": "The question is limited to 'these two log lines', and the logged durations prove the answer for them.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'Production GitHub Copilot traces of 3.2 million users in June 2026, and 4,300 Claude Code and Codex sessions'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "It divides a time interval into its parts.",
+      "inEvidence": "Measured turn times and idle times in traces.",
+      "severity": "none",
+      "explanation": "The question asks what 'took most of the time'. That is a measurement and not an effect of one factor on another.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One user left one gap of about 29 minutes.",
+      "inEvidence": "A pattern over many users.",
+      "severity": "none",
+      "explanation": "The result for this user comes from the timestamps in the log and not from the pattern of the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "This one interval was mostly idle.",
+      "inEvidence": "Gaps between turns are idle periods of minutes.",
+      "severity": "none",
+      "explanation": "The question does not say that each interval between turns is mostly idle.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The log itself explains the interval.",
+      "inEvidence": "Production traces and no benchmark.",
+      "severity": "none",
+      "explanation": "No system failed a task here, and no score difference is used as an explanation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A coding agent with no product name.",
+      "inEvidence": "Three coding agent products in real use.",
+      "severity": "none",
+      "explanation": "The answer applies to one log of a coding agent, and the evidence covers more than one such product.",
+      "suggestedFix": ""
+    }
+  ]
+}

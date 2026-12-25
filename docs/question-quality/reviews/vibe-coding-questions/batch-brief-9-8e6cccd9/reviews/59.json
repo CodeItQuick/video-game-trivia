@@ -1,0 +1,38 @@
+{
+  "questionKey": "DoLygmrR2xPV",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A CSS rule does not affect a button. Which small change makes the rule apply?",
+  "inferredObjective": "The player sees that a class selector does not match an element that has only an id, and corrects the selector.",
+  "inferredConcept": "A style rule takes effect only when its selector matches the element, so check the match before the declaration.",
+  "givenInformation": ["The rule is .cancel { color: red; }", "The button has id=\"cancel\" and no class", "The text stays black"],
+  "selectedAnswer": "A",
+  "selectedReason": "A dot selects a class and a hash selects an id. The button has only the id cancel, so #cancel makes the rule match.",
+  "confidence": 0.99,
+  "decisiveClues": [".cancel { color: red; }", "<button id=\"cancel\">Cancel</button>"],
+  "assumedKnowledge": ["In CSS, . selects a class and # selects an id", "color is the property for the color of text"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "No other style overrides the rule", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The selector looks for a class that the button does not have, and one character corrects it.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "After the edit the rule matches the button, and the declaration is already valid.", "resolvedBy": "" },
+    { "answer": "B", "argument": "CSS has font-size and font-weight, so font-color looks like the right name for the color of text.", "assumptions": ["font-color is a CSS property"], "contradictsScenario": false, "standing": "wrong", "reason": "font-color does not exist, and the rule still does not match the button.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A hex value is exact, and a browser can treat a color name differently.", "assumptions": ["The name red is not valid"], "contradictsScenario": false, "standing": "wrong", "reason": "red and #ff0000 are the same color, and the rule still does not match.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The AI made the mistake, so a second attempt can give code that works.", "assumptions": ["The new code has a matching selector"], "contradictsScenario": false, "standing": "wrong", "reason": "It replaces all the code with no certain result, so it is not the smallest edit.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "smallest", "decidedBy": "The amount of code that changes, among the edits that turn the text red", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

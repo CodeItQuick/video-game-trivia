@@ -1,0 +1,109 @@
+{
+  "questionKey": "ofYgzcNtziLF",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The code uses || to apply a default discount of 10. For which discount value does the code break the business rule?",
+  "inferredObjective": "The player finds the input for which the || operator replaces a valid value with the default.",
+  "inferredConcept": "A default based on truthiness also replaces valid falsy values, so zero is a boundary case to test.",
+  "givenInformation": [
+    "Orders without a discount value get 10 percent.",
+    "The code is const percent = order.discount || 10; in JavaScript.",
+    "A colleague calculates orders by hand from the rule and compares them with the app."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "0 is falsy in JavaScript, so the app uses 10 percent. The colleague sees an explicit discount of 0 and applies none.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "Orders without a discount value get the default of 10 percent.",
+    "order.discount || 10"
+  ],
+  "assumedKnowledge": [
+    "|| returns its right side for each falsy left side, and 0 is falsy.",
+    "null stands for a missing value."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "An order with a discount of 0 has a discount value, so the default does not apply.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "null means that the order has no discount value.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The colleague takes null as no discount at all and calculates with 0 percent.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The first sentence: \"Orders without a discount value get the default of 10 percent.\""
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The value equals the default, so the code possibly confuses the two cases.",
+      "assumptions": ["The code treats 10 in a special way."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "10 is truthy, so the app uses 10, and the hand calculation does the same.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "null is an unusual value, and a person can read it as no discount while the app uses 10.",
+      "assumptions": ["The colleague ignores the default rule."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The rule gives 10 percent to an order with no value, and the code gives 10 for null too.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "An explicit zero is a real value, but || discards it and applies 10.",
+      "assumptions": ["0 counts as a value."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only listed value for which the code and the rule give different percentages.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "100 percent makes the order free, which is an extreme case that code often handles badly.",
+      "assumptions": ["The app limits or rejects a full discount."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "100 is truthy and passes through the shown expression unchanged.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [
+    {
+      "quote": "who cannot read code",
+      "reason": "The answer depends on the hand calculation and not on the skill of the colleague."
+    }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The clause \"who cannot read code\" does not affect which order differs.",
+      "recommendation": "Delete the clause."
+    }
+  ],
+  "verdict": "keep"
+}

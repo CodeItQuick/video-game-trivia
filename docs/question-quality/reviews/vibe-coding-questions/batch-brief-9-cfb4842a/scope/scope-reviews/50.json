@@ -1,0 +1,100 @@
+{
+  "questionKey": "N5tvcBwW63nH",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Student teams that built with generative AI, and one student team at a hackathon.",
+      "inEvidence": "A student hackathon, team experiments of 47 students, and ten design teams of 40 students. \"Teams, not solo builders\".",
+      "standing": "match",
+      "explanation": "The setup says \"student teams\" for the studies and \"your student team\" for the case, which is the group in the boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A student team at a hackathon uses agents, and two of its feature branches each add a signup route.",
+      "inEvidence": "Teams that build with generative AI, which include a four-week student hackathon in 2025. The models are mostly not named.",
+      "standing": "match",
+      "explanation": "A hackathon team that builds with AI is the studied situation. The duplicate route is an added detail, and it is an example of a team that did not agree who does what. The claim does not name duplicate work, but \"team structure and communication\" covers it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Communication alone counted more for the result than both technical skill and AI access.",
+      "inEvidence": "Hackathon success depended on \"team structure and communication, not computational expertise\", and \"strong teamwork beat AI access in team experiments\".",
+      "standing": "wider",
+      "explanation": "The setup gives the whole effect to communication. The claim puts team structure beside communication for the hackathon, and it compares AI access with teamwork, not with communication. The correct answer still holds, because two people who build the same route show weak teamwork and weak communication.",
+      "suggestedFix": "In the setup, replace \"communication counted more\" with \"teamwork and communication counted more\"."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The way the team works together had more weight than technical skill or AI access.",
+      "inEvidence": "\"How the team works decides the result more than technical expertise or access to AI\".",
+      "standing": "match",
+      "explanation": "The order of the factors is the same in both, and the correct answer is the only option about how team members work together.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup gives the years, says that the teams were students, and asks only about \"these studies\".",
+      "inEvidence": "Small student samples in 2025 and 2026, teams and not solo builders, with models mostly not named.",
+      "standing": "match",
+      "explanation": "The limits that change the use of the result, students and teams, are in the setup. The small samples and the unnamed models do not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The setup reports in the past tense what counted more in the studies, and asks which problem \"points to\" that weakness.",
+      "inEvidence": "Grade moderate. The claim itself uses the words \"decides\" and \"depended on\".",
+      "standing": "match",
+      "explanation": "\"Counted more\" and \"in these studies\" are not stronger than the words of the claim, and the question makes no promise about other teams.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"team experiments of 47 students\" shows an experimental part. \"A four-week student hackathon\" and \"ten design teams\" that \"used AI for technical support\" read as measured events with no assigned condition named."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Communication \"counted more for the result\" in the studies.",
+      "inEvidence": "The claim says that how the team works \"decides the result\", and part of the evidence is team experiments.",
+      "severity": "none",
+      "explanation": "The setup reports a past finding with softer words than the claim, and it predicts no effect of a change.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team has four problems, and the player selects the one that is an example of the weakness.",
+      "inEvidence": "Results across groups of student teams.",
+      "severity": "none",
+      "explanation": "The question asks for the problem that \"points to the weakness that counted most in these studies\". It does not say that this team will lose because of it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Communication counted more in the named studies.",
+      "inEvidence": "Hackathon success \"depended on\" structure and communication, and strong teamwork \"beat\" AI access.",
+      "severity": "none",
+      "explanation": "The setup has no \"always\" and no rate that it turns into a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player matches a visible problem to a type of weakness.",
+      "inEvidence": "The evidence is about student teams and not about benchmark scores or a corpus.",
+      "severity": "none",
+      "explanation": "The question does not explain the failure of a system from a difference across many tasks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Studies of student teams, used for a student team at a hackathon.",
+      "inEvidence": "Three student studies, one of them a hackathon.",
+      "severity": "none",
+      "explanation": "The question keeps the result with students and says so two times. It makes no statement about professional teams.",
+      "suggestedFix": ""
+    }
+  ]
+}

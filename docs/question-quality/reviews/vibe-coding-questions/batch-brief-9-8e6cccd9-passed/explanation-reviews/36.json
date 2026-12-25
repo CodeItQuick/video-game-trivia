@@ -1,0 +1,26 @@
+{
+  "explanationKey": "EWMp91AaLRId",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A correct appearance does not show that the software does its job, so a test must look at the effect of the action.",
+    "situation": "A supplier delivers a generated booking form for meeting rooms and sends 30 screenshots that match the design. The contract says that the form must refuse a room that is already booked. You must decide if you accept the delivery.",
+    "action": "Do not accept the screenshots as proof. Book one room two times for the same hour, and see if the second booking is refused.",
+    "difference": "The task is an acceptance decision without code and without a known fault. The deciding fact is a business rule that no screenshot can show, not state that a reload removes.",
+    "stopsWhere": "It gives no advice when the appearance is the job, such as a print layout or a brand color. There the visual comparison is the correct test.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'The function sends no request, so the server keeps the entry' says the same as the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "setEntries, the filter, the reload and the server entry all come from the displayed scenario. The benchmark is outside support and is presented as such.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the full chain: only page state changes, the server still has the entry, 'and the reload loads it again'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "To a player who blames the cache it says 'An empty cache changes nothing, because the server still has the entry'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "'In a 2026 benchmark, 13 of 14 AI coding systems scored lower on behavior than on visual match' repeats the claim without an addition. The advice to reload in the test is a separate sentence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The sentence carries the year, the single benchmark and the 14 systems. The joint scores and the other studies of the boundary are not used, and they do not change the diagnosis.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "'let the test reload the page after the click' improves a test that the player can own.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that entries load from an API and that the click runs only this function, so the absent request is visible there.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports the benchmark scores and gives no reason for them. The other causes describe React and the server.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "'A page can look right and still not do its job' comes first, and the fact that setEntries changes only the open page follows at once.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The difference between look and job decides that screenshots cannot prove the rule about double bookings.", "suggestedFix": "" }
+  ]
+}

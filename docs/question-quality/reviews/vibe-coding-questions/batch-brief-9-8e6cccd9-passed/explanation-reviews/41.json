@@ -1,0 +1,26 @@
+{
+  "explanationKey": "pmdpf0AbRxlA",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Another attempt is worth making only when the last one taught you something new. If it taught nothing, change the method.",
+    "situation": "You restarted a slow database server two times. Each time it became slow again after an hour, and you recorded no measurements. A colleague proposes a third restart.",
+    "action": "Do not restart again with the same knowledge. Change the method: record the running queries during the slow hour, and act on what they show.",
+    "difference": "The task is operation of a server and not a request to an AI. The deciding fact is that no attempt produced any information, so the action is to change the method, where the question has a new error message to use.",
+    "stopsWhere": "It gives wrong advice for a random fault, such as a short network failure, where the same attempt can succeed with no new fact.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The part before the dot is user, so user is undefined\" is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses user, user.email, send and the earlier requests, which all appear in the setup or the answers. It names no letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It decodes the message: the code \"tried to read email from something that is undefined\", and the object before the dot is user.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who blamed user.email reads that \"JavaScript would read it with no error and pass it to send\", so that value cannot cause this message.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"ask what the last attempt showed you\" and to change the method if it showed nothing new.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "\"The earlier requests did not have this fact\" follows from the setup, where two repairs \"failed without a message\".", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains only how JavaScript reads a property, and it gives no cause for a research finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea of a new fact, and sentence two gives what the logged error means.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about a new fact or a new method decides the case of the repeated server restart.", "suggestedFix": "" }
+  ]
+}

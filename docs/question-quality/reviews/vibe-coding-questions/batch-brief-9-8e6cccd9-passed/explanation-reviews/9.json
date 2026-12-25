@@ -1,0 +1,26 @@
+{
+  "explanationKey": "YU89WVkTItlC",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Two people can act on the same page state, and a trial by one person does not show the result. Try it with two, and let the database refuse what must not occur.",
+    "situation": "Two editors open the same help article at 9:00. One saves a new price at 9:05. The other corrects a spelling error in the old text and saves the whole article at 9:10. The tool was tried only by its author.",
+    "action": "Open the article in two browsers, save different changes from both, and see if the price is lost. If it is, make the save refuse text that started from an older version.",
+    "difference": "The harm is a lost change in one existing row, and not an extra row. A unique constraint does not help, and the deciding fact is that each save replaces the whole article.",
+    "stopsWhere": "When each user adds independent items, such as comments, two actions on one page state do no harm. A refusal then only annoys the users.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The database accepts the same slot twice\" and \"an INSERT always adds a row\" both lead to the second row in the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The id column, SERIAL, NOT NULL, the INSERT and the two clicks are all displayed. The unique constraint appears only as advice for later.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows that no rule of the table stops the row: the id is new each time, and the slot is present.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who trusts the primary key learns that it \"only keeps its own column unique\" and that this column is id, not slot.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It uses database rules and a recommendation, with no reference to a study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No claim is attached to this question, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a test and a repair: book one slot from two browsers, and \"add a unique constraint on the slot\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The table, the button that only inserts and the two users with one free slot come from the setup. That both clicks send a slot follows from the two bookings of that slot.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It describes how constraints and INSERT work, and it has no research finding to explain.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence holds the deciding situation of two users on one page state. The second gives the rule for a primary key that lets the duplicate slot in.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of two users on the same page state exposes a lost edit in an article, which needs a different repair from a double booking.", "suggestedFix": "" }
+  ]
+}

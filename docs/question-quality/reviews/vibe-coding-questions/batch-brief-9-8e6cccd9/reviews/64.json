@@ -1,0 +1,43 @@
+{
+  "questionKey": "V+RD8B6py3X7",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "After a clean install, the build script cannot find tsc on one laptop but finds it on yours, at the same commit. What does your laptop have that explains it?",
+  "inferredObjective": "The player can trace a missing command to a tool that is installed globally on one machine and not declared in the project.",
+  "inferredConcept": "An undeclared dependency on the global environment of one machine makes a build that works only there.",
+  "givenInformation": [
+    "npm ci succeeds on the laptop of the colleague.",
+    "npm run build runs tsc and fails with 'command not found'.",
+    "Your laptop builds the same commit with the same two commands."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The install did not put tsc into node_modules/.bin, so the project does not declare TypeScript. Your shell then finds tsc on the PATH, which a global installation explains.",
+  "confidence": 0.98,
+  "decisiveClues": ["sh: tsc: command not found", "the same commit builds with the same two commands"],
+  "assumedKnowledge": ["tsc is the command of the TypeScript package.", "npm scripts search node_modules/.bin and then the PATH.", "npm ci installs exactly what the lockfile declares."],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "Both laptops use the same commit and the same commands.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "npm ci removes node_modules first, so a leftover local copy of TypeScript does not explain the difference.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The compiler reads tsconfig.json, and a different configuration often explains different build results.", "assumptions": ["The compiler starts on both laptops."], "contradictsScenario": true, "standing": "wrong", "reason": "The shell does not find the compiler at all, so no configuration is read, and the commit is the same.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Versions of npm differ in how they install packages, for example peer dependencies.", "assumptions": ["A newer npm adds TypeScript that the lockfile does not list for the older one."], "contradictsScenario": false, "standing": "edge-case", "reason": "npm ci follows the lockfile, and no usual npm version supplies tsc by itself.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A global tsc is on the PATH of your laptop, so the script works there although the project does not list the package.", "assumptions": ["TypeScript is missing in package.json."], "contradictsScenario": false, "standing": "defensible", "reason": "It explains both the missing command after a clean install and the success on your laptop.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Old output in dist can hide a broken build, because the app still starts.", "assumptions": ["The build command is skipped when output exists."], "contradictsScenario": true, "standing": "wrong", "reason": "The script calls tsc in every case, and old output does not supply the command.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The cause that explains the error in the log and the success on the other laptop.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

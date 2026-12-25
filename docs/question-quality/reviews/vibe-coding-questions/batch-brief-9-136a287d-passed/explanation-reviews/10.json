@@ -1,0 +1,26 @@
+{
+  "explanationKey": "++0GPRZ8FsNP",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When two results of one request differ, first look for a decision that the request did not make, and close it with an example on each side of the line.",
+    "situation": "Two testers get the ticket \"Reject files over the 5 MB limit\". One test suite reports a defect and the other passes on the same build. The first suite counts 5 MB as 5,000,000 bytes, and the second counts it as 5,242,880 bytes.",
+    "action": "Do not file a defect against the upload code yet. Decide which size the ticket means, and add one file that must pass and one that must be rejected.",
+    "difference": "The task is to settle a conflict between two test reports, not to read two search queries. The deciding fact is the unit of a limit, not the match rule of a text comparison.",
+    "stopsWhere": "It gives the wrong advice when the request did state the choice and one result ignores it. Then the difference is a real bug, and a clearer request does not repair it.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"= compares the whole value\" and \"% stands for any characters\" lead directly to the marked answer, that a part of a name can count as a match.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses version A, version B, = and LIKE, which the player sees. \"Annabel Lee\" is given as an example of a match (\"names such as\") and not as a row of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism of each operator and what each one finds, then says \"Both are a search by name\", so the prompt permits both.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the duplicates answer reads \"Neither query removes duplicates\", which shows that this choice cannot cause the difference.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research. It uses only SQL behavior and advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so there is no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Give one example that must match and one that must not\" is a step that a player can use in the next prompt.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The prompt, the queries and the search for Ann are all in the setup. The rest is knowledge of SQL.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no research finding to explain. The cause of the two counts is how = and LIKE work.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence gives the general idea, \"look for a choice that the prompt left open\". The second gives the deciding fact, that version A uses = and finds only the exact name.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of an open choice behind two different results also decides a conflict between two test reports about a size limit.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "il8O1USMrz5B",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the number of wrong queries that remain after people correct the explained steps. The player takes the 15 percent that is left and applies it to 200 queries, and the text gives each number. The answers are four amounts on one scale from a shown result, so research-calibration fits. The step is easy, but it is reasoning from stated facts and not a giveaway.",
+  "flags": []
+}

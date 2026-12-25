@@ -1,0 +1,7 @@
+{
+  "questionKey": "NSNAGyz0luvi",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements ask for a way around the part that five repairs did not correct. The reviewer adds that the other path is known to work, which is the same idea in more detail. The answers are actions under a deadline, so practical-application fits. The player compares the two routes and sees that only /export calls joinRows, and that is sound reasoning from the code.",
+  "flags": []
+}

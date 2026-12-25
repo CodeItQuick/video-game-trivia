@@ -1,0 +1,100 @@
+{
+  "questionKey": "lb3UX1g9UAYr",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An invoicing app that an agent built, and the person who checks it.",
+      "inEvidence": "Vibe-coded software: two systems of one full-stack team, and the product teams of the 2025 interviews.",
+      "standing": "match",
+      "explanation": "\"An agent built your invoicing app\" is a case of vibe-coded software that a team takes further.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The app served one company, and a second company now shares its database.",
+      "inEvidence": "The software moves \"toward production\", where constraints such as tenant isolation must be stated and audited.",
+      "standing": "match",
+      "explanation": "The arrival of company B is the moment when tenant isolation becomes a constraint of the live app. The setup does not say that somebody stated this constraint to the agent, and that agrees with a constraint that is still to be stated and audited.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The check that each shown invoice belongs to company A fails.",
+      "inEvidence": "The generator leaves out constraints \"such as tenant isolation\".",
+      "standing": "match",
+      "explanation": "The query filters on status only, so the missing constraint is exactly the tenant isolation that the claim names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The generated query has no company filter, and an audit shows it.",
+      "inEvidence": "The generator omits the constraint, and people must audit for it.",
+      "standing": "match",
+      "explanation": "In both, the gap is in the generated code and the person finds it with a check.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A functional check of which invoices the page shows.",
+      "inEvidence": "Small samples, and \"access control as a vulnerability belongs to `security`\".",
+      "standing": "match",
+      "explanation": "The question treats the rows as a failed product check and does not speak of an attack or a vulnerability. The small samples do not change what this query returns.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "This check fails for this page.",
+      "inEvidence": "Moderate grade from an experience report and interviews.",
+      "standing": "match",
+      "explanation": "The certainty comes from the visible query and the statement that both companies share the database. The question does not say how often agents omit the constraint.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2026 experience report from one full-stack team on two systems, and the 2025 product team interviews\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The page shows invoices of the wrong company with this query.",
+      "inEvidence": "A report that generated software lacks constraints such as tenant isolation.",
+      "severity": "none",
+      "explanation": "The question asks which check fails. It does not say that the use of an agent caused the gap.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One app has the gap.",
+      "inEvidence": "The experience of one team and a group of interviewed teams.",
+      "severity": "none",
+      "explanation": "The setup prints the query of this app, so the answer does not come from a group result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The question states no frequency.",
+      "inEvidence": "The claim gives no rate for missing tenant isolation.",
+      "severity": "none",
+      "explanation": "No word in the question says that agents always or usually leave the filter out.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The failure is read from the WHERE clause.",
+      "inEvidence": "No benchmark or corpus difference is in the claim.",
+      "severity": "none",
+      "explanation": "The code in the setup shows the defect, and no aggregate result is used to explain it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One invoicing app with two companies.",
+      "inEvidence": "Two systems of one team, plus interviews with product teams.",
+      "severity": "none",
+      "explanation": "The question keeps to one app and draws no rule for all generated software.",
+      "suggestedFix": ""
+    }
+  ]
+}

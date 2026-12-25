@@ -1,0 +1,39 @@
+{
+  "questionKey": "zfhlWqI+bfYo",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A large commit broke a test. How precisely can git bisect locate the cause?",
+  "inferredObjective": "The player knows that git bisect works on whole commits, so a large mixed commit limits what it can tell.",
+  "inferredConcept": "A search through history is only as precise as the units that were recorded, so small commits make faults easier to locate.",
+  "givenInformation": ["One commit holds three features, 300 lines and six files", "The test fails on that commit", "The test passes on the commit before it"],
+  "selectedAnswer": "B",
+  "selectedReason": "Bisect checks out commits and marks each one good or bad. Its result is the first bad commit, and it never looks inside that commit.",
+  "confidence": 0.98,
+  "decisiveClues": ["git bisect", "One commit from an agent adds three features and changes 300 lines in six files."],
+  "assumedKnowledge": ["git bisect does a binary search over commits and reports the first bad one"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Beginner",
+  "assumptions": [
+    { "text": "Bisect runs on the history as it is, with the commit not split", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Bisect tests complete commits only", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Git tracks files, and git bisect accepts a path, so it seems to narrow the cause to a file.", "assumptions": ["The path argument makes bisect test files one by one"], "contradictsScenario": false, "standing": "wrong", "reason": "A path only limits which commits bisect visits. The result is still a commit.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Each step of bisect is one checkout of one commit, so the commit is the unit of its result.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "This is how the tool works, and all 300 lines stay under suspicion.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Git shows changes line by line, and git blame names a commit for each line, so a bisect to one line sounds natural.", "assumptions": ["Bisect applies parts of a diff"], "contradictsScenario": false, "standing": "wrong", "reason": "Bisect never applies part of a commit, so it cannot separate one line from the other 299.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The commit has three separate features, and a binary search over them would find the bad one.", "assumptions": ["Git knows the features"], "contradictsScenario": true, "standing": "wrong", "reason": "The three features are in one commit, and Git records no border between them.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "smallest", "decidedBy": "The unit that git bisect reports", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

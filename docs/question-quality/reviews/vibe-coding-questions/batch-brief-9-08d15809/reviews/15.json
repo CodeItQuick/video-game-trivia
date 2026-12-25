@@ -1,0 +1,61 @@
+{
+  "questionKey": "akuTPvX+s0nk",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A booking got a success message, but a day later neither the owner's computer nor the customer's own phone shows it. Where did the booking go?",
+  "inferredObjective": "The player can use two observations from different devices to tell a fake success message from local storage, a stale view or a wrong owner of the record.",
+  "inferredConcept": "A success message in the interface is not evidence of persistence, and reads from different places locate the failure",
+  "givenInformation": [
+    "The phone showed a green confirmation",
+    "The owner's list of all bookings is empty on another computer the next day",
+    "\"My bookings\" is empty on the phone that made the booking",
+    "An AI agent built the site"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The empty list of all bookings speaks against a record on the server. The empty page on the same phone speaks against a copy in that browser. What remains is a message with no save behind it.",
+  "confidence": 0.93,
+  "decisiveClues": [
+    "the owner opens the list of all bookings on another computer, and it is empty",
+    "The customer opens \"My bookings\" on the same phone, and it is empty too."
+  ],
+  "assumedKnowledge": [
+    "Data in browser storage stays on the device and is still there the next day",
+    "A page can show a success message without a successful save"
+  ],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "\"My bookings\" reads from the place where the site keeps a booking", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The customer uses the same browser and did not clear its data", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The owner's list has no filter for one customer", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A cached list is a common reason for a missing new record.", "assumptions": ["The customer's page is also an old copy"], "contradictsScenario": true, "standing": "wrong", "reason": "It explains only the owner's side. The customer's own page is empty too, a day later.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A wrong user id on the record hides it from the customer.", "assumptions": ["The owner's list also hides it"], "contradictsScenario": true, "standing": "wrong", "reason": "The owner sees all bookings, so a record with a wrong name is still in that list.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Generated prototypes often use browser storage, and the owner on another computer then sees nothing.", "assumptions": ["\"My bookings\" does not read that storage, or the storage was cleared"], "contradictsScenario": false, "standing": "edge-case", "reason": "The same phone normally shows its own stored booking, and here the page is empty. Nothing suggests a page that writes to one place and reads from another.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One cause explains both empty lists and the green message.", "assumptions": ["The message does not depend on the result of a save"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits all three observations with no extra condition.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The evidence: the cause that explains both empty lists without an extra condition", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "The page showed a green text", "developerSays": "The page showed a success message" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"showed a green text\" is a stiff phrase, and the setup calls the same thing \"a green confirmation\".",
+      "recommendation": "Write \"The page showed a confirmation, but nothing saved the booking\"."
+    }
+  ],
+  "verdict": "keep"
+}

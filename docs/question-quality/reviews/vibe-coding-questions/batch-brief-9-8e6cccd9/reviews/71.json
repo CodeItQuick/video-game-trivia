@@ -1,0 +1,106 @@
+{
+  "questionKey": "Kdm5u5a5YvAW",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A model scores 99% on tests of small pure functions and 45% on tests of a stateful web API. Which score predicts how many functional tests a one-prompt booking system passes?",
+  "inferredObjective": "The player selects the benchmark whose tests resemble the real task and uses its score as the estimate.",
+  "inferredConcept": "A benchmark score transfers only to work that resembles the tasks of the benchmark.",
+  "givenInformation": [
+    "The model passes 99% of the tests in benchmark A and 45% in benchmark B.",
+    "A typical test of A checks the return value of one pure function.",
+    "A typical test of B posts a user to an API and reads it back.",
+    "The model must generate a complete booking system from one prompt."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A booking system stores data through requests and reads it back, as the test of benchmark B does. The 45% of B is thus the closer predictor, and that is slightly under half.",
+  "confidence": 0.88,
+  "decisiveClues": [
+    "45% in benchmark B",
+    "client.post(\"/users\", json=user)",
+    "complete booking system"
+  ],
+  "assumedKnowledge": [
+    "A booking system is a stateful application with endpoints and storage.",
+    "A benchmark predicts best for tasks that resemble its own tasks."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The functional tests of the booking system resemble the API test of benchmark B.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "In benchmark B the model also generates a whole application from one prompt, and not one endpoint in an existing application.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "One clause in the setup that says what the model generates in each task of benchmark B."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Benchmark B has small API tasks, so a complete booking system is much harder than B and its result falls far below 45%.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "A statement that each task of benchmark B is a complete application from one prompt."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The one visible test of B covers a simple create and read. A full booking system adds overlaps, payments and permissions, so one prompt gives far less than 45%.",
+      "assumptions": ["The tasks of benchmark B are much smaller than a booking system."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Many functional tests of a booking system are simple create and read checks, so a result near zero needs a gap in size that the text does not mention.",
+      "resolvedBy": "State that benchmark B asks for complete applications."
+    },
+    {
+      "answer": "B",
+      "argument": "A booking system mixes pure logic such as price calculation with API work, so the result lies between 45% and 99%.",
+      "assumptions": ["About half of the functional tests check isolated functions."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Functional tests exercise the running system through its interface, so they resemble B and not a mix of A and B.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The test of B sends data through an API and reads the stored state, which is what functional tests of a booking system do. Its 45% is the best available estimate.",
+      "assumptions": ["The tasks of benchmark B have a size similar to the booking system."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that rests on the measured result for the similar kind of test.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The model solves 99% of the coding tests in A, so it writes correct code nearly always.",
+      "assumptions": ["Skill with isolated functions transfers to complete applications."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The 45% in B shows that the skill does not transfer to stateful API work.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup shows \"a typical test from each\" but not what the model generates in benchmark B. If B has single endpoints, a \"complete booking system from one prompt\" is much harder, and a player with experience moves toward \"Almost none of them\".",
+      "recommendation": "Add one clause that says that each task of benchmark B asks for a complete backend from one prompt."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,43 @@
+{
+  "questionKey": "ZZzYD/MTr5ES",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A tax expert recalculates the tax of ten recent sales by hand and compares it with the page. Which kind of fault can that comparison reveal?",
+  "inferredObjective": "The player knows which faults a check of outputs on a given sample can reveal, and which ones stay out of its reach.",
+  "inferredConcept": "A black-box check finds only faults that change an output in the sample",
+  "givenInformation": [
+    "The bookkeeper knows the tax rules and cannot read code",
+    "She has ten paid sales of last week with the tax from the page",
+    "Some sales have a discount or a delivery fee",
+    "She calculates each tax on paper, in one hour"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The sample holds sales with a discount, so a wrong order of tax and discount gives an amount that differs from her own.",
+  "confidence": 0.97,
+  "decisiveClues": ["ten paid sales of last week, each with the tax from the page", "Some have a discount or a delivery fee", "cannot read code"],
+  "assumedKnowledge": ["A check of outputs shows neither the structure of the code nor the behavior for inputs outside the sample"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The tax rule applies to the price after the discount", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "She sees the price and the discount of each sale", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The sample has no returned items", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A rate fixed in the code is a real maintenance fault of a tax page.", "assumptions": ["Someone reads the code"], "contradictsScenario": true, "standing": "wrong", "reason": "She cannot read code, and the place of the rate does not change the amounts of last week.", "resolvedBy": "" },
+    { "answer": "B", "argument": "On a sale with a discount, her tax differs from the tax of the page.", "assumptions": ["The discount lowers the taxable amount"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only fault that changes an amount in the ten sales.", "resolvedBy": "" },
+    { "answer": "C", "argument": "She knows the tax rules, so she can think of a change of the rate.", "assumptions": ["The check covers future dates"], "contradictsScenario": true, "standing": "wrong", "reason": "All the sales are from last week, so the page uses the current rate for each.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It is a wrong amount of tax, which a bookkeeper can recalculate.", "assumptions": ["The sample holds a return"], "contradictsScenario": true, "standing": "wrong", "reason": "The sample holds paid sales with discounts and delivery fees, and no return.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

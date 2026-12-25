@@ -1,0 +1,42 @@
+{
+  "questionKey": "P80cEipa6SyD",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Four margin fixes did not stop labels from printing off the paper. Which step now shows the cause?",
+  "inferredObjective": "The player stops a series of failed fixes and checks the input on which all of them depend.",
+  "inferredConcept": "After repeated failed fixes, verify the shared assumption before the next fix",
+  "givenInformation": [
+    "The labels print past the edge of the paper",
+    "Four repairs each changed a different margin and did not help",
+    "The app measures margins from the paper size in its settings",
+    "The paper comes from a new supplier"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Each margin depends on the configured paper size. New paper can have another size, and a comparison confirms or rejects that cause directly.",
+  "confidence": 0.98,
+  "decisiveClues": ["The app measures margins from the paper size in its settings.", "The paper comes from a new supplier."],
+  "assumedKnowledge": ["A correct calculation on a wrong configuration value gives a wrong result"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "Paper from a new supplier can have another size", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Margin changes alone did not repair the print", "kind": "stated", "changesAnswer": true, "resolvedBy": "the labels still print past the edge" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The history of the changes gives the AI context and stops it from a repeat of the same fix.", "assumptions": ["The cause is in the margin values"], "contradictsScenario": false, "standing": "wrong", "reason": "All four margins were tried. The values do not tell anyone that the base size is wrong.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A smaller label can stop the overflow today.", "assumptions": ["A workaround is enough"], "contradictsScenario": true, "standing": "wrong", "reason": "The question asks for the cause, and a smaller label only hides it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A better model sometimes solves what a weaker one did not.", "assumptions": ["The earlier repairs failed through weak reasoning about margins"], "contradictsScenario": false, "standing": "wrong", "reason": "The stronger model works on the same margins and also does not know the size of the real paper.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One measurement tests the assumption under every margin.", "assumptions": ["The supplier change can change the size"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only step that checks the value from which the app measures, against the one thing that changed.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

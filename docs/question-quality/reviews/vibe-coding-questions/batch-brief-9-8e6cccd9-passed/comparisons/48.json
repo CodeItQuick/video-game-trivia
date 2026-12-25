@@ -1,0 +1,13 @@
+{
+  "questionKey": "21f66vNphFYA",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective is to find the person who has the fact that the agent did not find, and the inferred concept is a consumer outside the repository. These are one idea, and the question asks for that person. The choice of whom to ask is an action, so practical-application fits. But the choice depends on one association with the term aria-label.",
+  "flags": [
+    {
+      "kind": "vocabulary",
+      "explanation": "A player who knows that \"aria-label\" is for screen readers picks \"A user who works with a screen reader\" at once, without the icon, the search of the repository or the proposal of the agent. A player who does not know the term has no other route. The three other users have no relation to the attribute, so the meaning of the term is enough.",
+      "suggestedFix": "Replace the users with a slow connection and with blocked JavaScript by users of other accessibility settings, such as keyboard-only use or high contrast. Then the player must work out who loses the name of a button that shows only an icon."
+    }
+  ]
+}

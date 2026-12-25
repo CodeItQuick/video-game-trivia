@@ -1,0 +1,47 @@
+{
+  "questionKey": "Htau72MEZgOM",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An agent says that a CSV endpoint is fixed. Which command prints the CSV data that the running server returns?",
+  "inferredObjective": "The player can request an endpoint from the terminal and see its body, and separates that from source code, tests and headers.",
+  "inferredConcept": "To check a claim about behavior, look at the real output of the running system and not at a proxy for it.",
+  "givenInformation": ["The agent changed the CSV export of an API", "The local server runs", "The goal is to see the output"],
+  "selectedAnswer": "B",
+  "selectedReason": "curl with a URL sends a GET request and prints the response body, which is the CSV with its rows.",
+  "confidence": 0.98,
+  "decisiveClues": ["Your local server is running.", "read the exported rows yourself"],
+  "assumedKnowledge": ["curl prints the response body by default", "curl -I sends a HEAD request and prints only the headers", "cat prints the content of a file"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The export is at /export.csv on port 3000", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The running server uses the fixed code", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It shows the code that the agent changed, so you can review the fix with your own eyes.", "assumptions": ["Code is as good as output"], "contradictsScenario": true, "standing": "wrong", "reason": "It prints JavaScript source and not one exported row.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It calls the running endpoint and prints the CSV in the terminal.", "assumptions": ["The endpoint needs no login"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only command that prints the body of the export.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Tests run the export and check it without trust in the words of the agent.", "assumptions": ["A test covers the export and prints it"], "contradictsScenario": true, "standing": "wrong", "reason": "A test run reports pass or fail. It does not normally print the rows.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It calls the same endpoint and shows the real response of the server.", "assumptions": ["-I includes the body"], "contradictsScenario": true, "standing": "wrong", "reason": "-I fetches the headers only, so you see a status and a content type but no rows.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "You want to check the output instead of taking the agent's word.", "reason": "The question already asks for a way to read the exported rows yourself." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"You want to check the output instead of taking the agent's word.\" repeats the goal that the question gives with \"read the exported rows yourself\".",
+      "recommendation": "Delete the sentence."
+    }
+  ],
+  "verdict": "keep"
+}

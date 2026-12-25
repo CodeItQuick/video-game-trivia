@@ -1,0 +1,26 @@
+{
+  "explanationKey": "RwJTVLdEEcVa",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "Equal test results do not mean equal risk. Decide the release by what a missed fault would cost.",
+    "situation": "Two generated text templates passed the same spelling check. One is a hint inside an internal tool that can change at any time. The other is a letter that goes on paper to 40,000 customers with a payment deadline.",
+    "action": "Release the hint now. Let a person read the letter and check the deadline before it is printed.",
+    "difference": "The task is to choose the amount of review for texts. The deciding fact is that printed letters cannot be recalled, and no request method or stored record is involved.",
+    "stopsWhere": "It does not help when a missed fault costs the same in both programs. The likelihood of a fault must then decide.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that GET \"only reads\" and that sync.js \"overwrites the data of that user\", which supports the answer about no overwritten record.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the names of both scripts, their two methods, the shared function and the 404 of a displayed answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It compares the damage of one wrong id: a wrong line in a report against a replaced user record.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the repair time, it says that both scripts take the id from one function, so the fault is \"equally quick to repair\". It also makes clear that the lost data is the real difference.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No research is reported, so nothing can be mistaken for a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "There is no claim in the evidence, so no population or year is needed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Release the read-only part first\" is a step that a player can take at work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The shared function, the methods and the report are in the setup. The id of another user is an example of the wrong id in the question.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains the effects of GET and PUT, which is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The unequal cost of a missed fault comes first, and the read against the replacement of a record comes second.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The cost of a missed fault also separates an editable hint from a printed letter, with no code in the decision.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "questionKey": "ZBg/HOwFYDE6",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "After a change of the price constant, the charge is new but the receipt still shows the old price. Which unknown property of the code explains both?",
+  "inferredObjective": "The player infers from a partial effect of a change that the same value is written in a second place.",
+  "inferredConcept": "A duplicated value goes out of step when only one of its copies changes.",
+  "givenInformation": [
+    "Nobody on the team read the code that the assistant wrote.",
+    "TICKET_PRICE changed from 20 to 25 and the change was deployed.",
+    "New orders are charged 25.",
+    "The receipts of the new orders say 20."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The charge follows the constant, so the deploy worked. The receipt does not follow it, so the template holds its own copy of 20.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "New orders are charged 25, but their receipts say 20.",
+    "about this code"
+  ],
+  "assumedKnowledge": [
+    "A hard-coded value does not change with the constant.",
+    "A deploy starts the program again with the new value of a constant."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "The charge and the receipt take the price from different places.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A mail provider does not reuse the text of an old receipt for a new order.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A cache is a usual reason for an old value after a deploy, and only the receipts are old.",
+      "assumptions": ["The provider sends stored text for new orders."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Each receipt is a new message for a new order, so providers send the text that the app supplies. The question also asks about the code and not about a provider.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "If prices are also stored in a table, the receipt can read the old row until a migration runs.",
+      "assumptions": ["The receipt reads the price from the database."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The new price works for charges with no migration, and a changed value needs a data update and not a schema change.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A const cannot be assigned again, so a part of the app possibly keeps the 20.",
+      "assumptions": ["The old value survives the deploy."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The edit changed the source, and the charge of 25 shows that the constant has the new value.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A literal 20 in the template explains why the charge changed and the receipt did not.",
+      "assumptions": ["The template does not use TICKET_PRICE."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains both observations with one ordinary property of the code.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The answer must explain a new charge together with an old receipt.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "removableSentences": [
+    {
+      "quote": "The assistant is down today.",
+      "reason": "The state of the assistant does not affect the charge, the receipt or any answer."
+    }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"The assistant is down today.\" is background that the player drops at once.",
+      "recommendation": "Delete the sentence."
+    }
+  ],
+  "verdict": "keep"
+}

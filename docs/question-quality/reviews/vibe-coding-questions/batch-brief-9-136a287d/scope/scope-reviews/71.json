@@ -1,0 +1,97 @@
+{
+  "questionKey": "ZUBlnGhfCWO5",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One of the 16 models of the 2026 benchmark.",
+      "inEvidence": "RAL-Bench with 16 frontier models in 2026.",
+      "standing": "match",
+      "explanation": "'Your model took part' places the model inside the tested set.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A complete booking system from one prompt, judged on its first version.",
+      "inEvidence": "Application-level generation, zero-shot.",
+      "standing": "match",
+      "explanation": "One prompt and a first version correspond to 'zero-shot', and a booking system is an example of a whole application.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Share of functional tests that pass.",
+      "inEvidence": "'No model of 16 exceeded a 45 percent functional score'.",
+      "standing": "match",
+      "explanation": "The setup and the question both use the functional tests, and the 99% is kept apart as a function-level score.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A near-perfect small-function score goes with a far lower application score.",
+      "inEvidence": "'Near-saturated function-level scores do not carry over to whole applications'.",
+      "standing": "match",
+      "explanation": "The trap in the question, 99% on `median`, is the gap that the claim reports.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "States the year, the 16 models and the single prompt.",
+      "inEvidence": "Zero-shot in 2026. The 99.4 percent HumanEval figure is from the comparison with Web-Bench in 2025.",
+      "standing": "match",
+      "explanation": "The limits that affect use are present. The 99% belongs to a hypothetical model and is not credited to the 2026 benchmark, which the setup calls 'another benchmark'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'The highest share ... that you expect'.",
+      "inEvidence": "45 percent was the ceiling across models, moderate grade.",
+      "standing": "match",
+      "explanation": "The question asks for an expected upper value, and 'slightly under half' is a loose form of that ceiling.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "'RAL-Bench with 16 frontier models in 2026, zero-shot, and Web-Bench in 2025 against a HumanEval Pass@1'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Gives two scores and asks for an expectation.",
+      "inEvidence": "Scores on fixed tasks.",
+      "severity": "none",
+      "explanation": "No reason for the low application score is stated.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Expected ceiling for one booking system.",
+      "inEvidence": "A score of each model over the benchmark.",
+      "severity": "none",
+      "explanation": "One application can differ from the overall score, but 'that you expect' asks for the estimate that the evidence makes most likely.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "An expectation, not a fixed limit.",
+      "inEvidence": "None of 16 exceeded 45 percent.",
+      "severity": "none",
+      "explanation": "The question does not say that a higher share is impossible.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The system is not built yet.",
+      "inEvidence": "Benchmark differences across tasks.",
+      "severity": "none",
+      "explanation": "The benchmark serves a forecast and does not explain a failure that occurred.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A model that took part in the benchmark.",
+      "inEvidence": "All 16 tested models stayed at or below 45 percent.",
+      "severity": "none",
+      "explanation": "The result covers each participant, so nothing is extended to untested models.",
+      "suggestedFix": ""
+    }
+  ]
+}

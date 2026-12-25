@@ -1,0 +1,65 @@
+{
+  "questionKey": "8NGSoilyJBGx",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A screenshot test passes with the same screen size and data as the user, but the user cannot delete. Which defect does a screenshot not show?",
+  "inferredObjective": "The player knows that a visual comparison proves the look of a page and not its behavior.",
+  "inferredConcept": "A test detects only faults in the property that it observes",
+  "givenInformation": [
+    "The only test compares a picture of the page with the design",
+    "The design shows a delete button beside each entry",
+    "The test uses the screen size and the entries of Mia",
+    "The test passes",
+    "Mia cannot delete an entry"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A button with no action looks correct in a picture and does nothing for Mia. A button that is off the page, invisible or covered makes the picture differ from the design.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "takes a picture of the page and compares it with the design",
+    "It uses the screen size and the entries of Mia"
+  ],
+  "assumedKnowledge": [
+    "A button can be drawn on a page without any code behind it"
+  ],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The page of the test looks the same as the page of Mia", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The picture comparison notices a delete button that is not visible", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "On a small screen, a button can end up where the user cannot reach it.", "assumptions": ["The test uses a larger screen than Mia"], "contradictsScenario": true, "standing": "wrong", "reason": "The test uses her screen size, so the button is absent from the picture and the test fails.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The tool drew the button and never connected it to an action.", "assumptions": ["The test never presses the button"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the complaint and leaves the picture equal to the design.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A button without contrast is there, but Mia does not find it.", "assumptions": ["The comparison ignores color"], "contradictsScenario": true, "standing": "wrong", "reason": "The design shows the button, so a picture without a visible button differs from it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An element on top of the button catches the press, which is a common layout fault.", "assumptions": ["The covering part of the entry is transparent"], "contradictsScenario": false, "standing": "edge-case", "reason": "Only a transparent cover leaves the picture correct, and nothing in the setup suggests one. A visible entry hides the button and fails the test.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "A press on the delete button starts no code", "developerSays": "The delete button has no click handler" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The words \"starts no code\" are a stiff description of a button that is not connected to an action.",
+      "recommendation": "Write \"The delete button does nothing when you click it\"."
+    },
+    {
+      "part": "answer D",
+      "category": "one-defensible-answer",
+      "severity": "minor",
+      "explanation": "A suspicious reader can think of a transparent area of an entry that \"covers the delete button\" and blocks the click but does not change the picture.",
+      "recommendation": "Write \"An entry on the calendar hides the delete button\"."
+    }
+  ],
+  "verdict": "keep"
+}

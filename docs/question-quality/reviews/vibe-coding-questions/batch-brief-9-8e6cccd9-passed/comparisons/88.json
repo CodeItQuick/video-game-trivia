@@ -1,0 +1,7 @@
+{
+  "questionKey": "qzBVleAe0j1v",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives concern a trial that repeats the generation, so that it measures the failure rate of the prompt and not the state of one app. The blind one calls it the repeat of the random step. The text tests it, because the player must see that ten test runs examined one build and then pick the change. Practical application fits, because each answer is a change to the script for a stated goal.",
+  "flags": []
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "Oop3F5u8p7I8",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask if the success message also appears after a failure. The player traces the caught exception to the print line and learns that the message proves nothing. The question goes from a stated condition to its output, so prediction fits.",
+  "flags": []
+}

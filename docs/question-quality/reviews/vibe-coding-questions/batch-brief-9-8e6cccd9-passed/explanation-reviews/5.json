@@ -1,0 +1,26 @@
+{
+  "explanationKey": "qmztEBS02LT+",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "The absence of an error does not show that a result is correct. A small case with an answer that you know can show that it is wrong.",
+    "situation": "An agent wrote a formula sheet that converts recipe quantities for a bakery from ounces to grams. It opens with no error and fills all 400 rows. The kitchen starts to use it tomorrow.",
+    "action": "Enter one quantity whose conversion you know, such as 16 ounces, and compare the result with about 454 grams before the kitchen uses the sheet.",
+    "difference": "The task is to accept a spreadsheet before use, and not to trace a loop. The deciding fact is a known unit conversion, and there is no missing value or type conversion.",
+    "stopsWhere": "One easy case can pass while another kind of input fails, so a correct small result does not prove the whole tool. The principle gives no help when no case has a known answer.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It calculates a sum of 10 over three entries and says that \"the script prints 3.33 in place of 5.00\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The null, the three entries, the expected 5.00, NaN and the TypeError are all displayed. The model evaluation is clearly outside the sleep study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "Two facts produce the number: \"null becomes 0\" in arithmetic, and the array still has three entries.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The NaN choice comes from a mix of null and undefined. The text says that the addition gives NaN \"for undefined, but not for null\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The figures 91 percent and 1 of 80 match the claim and have a study label. The general idea and the final advice are not presented as results of the evaluation.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names 2026, eight models, simulation scripts and the most complex prompt. A player can see that these are not ordinary averaging scripts, and the exact scientific field changes no action here.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It asks the player to \"run a case with a gap that you can solve in your head\", which is useful without the study.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The code and the expected average are in the setup. Only the behavior of JavaScript is added, and that is subject knowledge.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The evaluation is reported by its two figures, with no story about why the scripts were wrong.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The opening says that running code can be wrong, and the next sentence gives the conversion of null to 0 that decides this output. The figures come after the solution.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "A known answer for a small case also tests a unit conversion sheet, where the null rule has no use.", "suggestedFix": "" }
+  ]
+}

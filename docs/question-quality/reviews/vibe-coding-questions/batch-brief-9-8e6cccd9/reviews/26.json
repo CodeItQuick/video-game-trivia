@@ -1,0 +1,52 @@
+{
+  "questionKey": "dwz5bgX9/vB1",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A shipping API answers some order requests with 503. What must the shop do with those orders so that they still ship?",
+  "inferredObjective": "The player can read a 503 as a temporary server failure and choose a safe retry that loses no order.",
+  "inferredConcept": "Retry a transient failure from durable storage when the operation is idempotent",
+  "givenInformation": [
+    "The shop sends each order to a shipping API",
+    "The API ignores duplicate orders",
+    "One request got a 201",
+    "The next two requests to the same path got a 503"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A 503 means that the service is unavailable for now, so the same request can work later. A queue keeps the orders until then, and the API ignores a duplicate if one request did get through.",
+  "confidence": 0.97,
+  "decisiveClues": ["The API ignores duplicate orders.", "POST /v1/shipments 503"],
+  "assumedKnowledge": ["503 is Service Unavailable, a temporary fault on the server side", "4xx codes report a problem with the request or the key"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "A 503 is temporary and does not depend on the order data or the key.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A second send of the same order creates no second shipment.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The calls worked and then stopped, which also happens when a key expires or reaches its quota.", "assumptions": ["The API reports a key problem as 503"], "contradictsScenario": false, "standing": "wrong", "reason": "A key problem gives a 401 or a 403, and a quota problem gives a 429. A new key does not bring the service back.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Demo orders worked and real ones fail, so real data may have a format that the API refuses.", "assumptions": ["The API reports invalid data as 503"], "contradictsScenario": false, "standing": "wrong", "reason": "Invalid data gives a 400 or a 422. A 503 says nothing against the content of the request.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The service may have stored the order before it failed, so a status request avoids a duplicate.", "assumptions": ["The API processes a request that it answers with 503"], "contradictsScenario": false, "standing": "wrong", "reason": "A 503 is a refusal and not a 202. An order treated as accepted can be lost, and the setup removes the risk of a duplicate.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The orders are safe during the outage and go out when the service returns.", "assumptions": ["The outage ends"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the meaning of the status code, and the stated duplicate handling makes the retry safe.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "Every demo order worked, but today", "reason": "The status codes in the log decide the answer. The success of the demo is only background." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The words \"Every demo order worked, but today\" are background. The log already shows one success and two failures.",
+      "recommendation": "Write \"Today the log shows:\"."
+    }
+  ],
+  "verdict": "keep"
+}

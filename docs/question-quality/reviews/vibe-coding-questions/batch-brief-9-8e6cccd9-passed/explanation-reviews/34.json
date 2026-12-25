@@ -1,0 +1,26 @@
+{
+  "explanationKey": "IZb6cfOBQTc6",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A successful run proves that the delivered files are complete only when nothing from earlier runs can help it.",
+    "situation": "Your team has 40 database migration files. They run without errors on the development database, where a developer added a table by hand last year. A new customer needs an empty database that the migrations fill.",
+    "action": "Run all the migrations on a new, empty database, and do not count the run on the development database as proof.",
+    "difference": "The object is a set of schema changes, not the start of an app. The deciding fact is a table that remained in a database. The same computer can do the correct test, so the choice is not between machines.",
+    "stopsWhere": "It gives the wrong advice when the target is an existing system with old data. An upgrade must be tested with those leftovers, because an empty system hides the conflicts.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'A GitHub-hosted runner is a new virtual machine for each job' makes it the option nearest to the new computer of the client.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats the runner, the new clone, the restart and the staging server, which are the four answers. The 300 artifacts are a supporting finding, not a part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that 'your own packages and settings are not there', so a start on the runner cannot depend on them.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It grants what a new clone finds, uncommitted files, and then gives its weakness: 'your laptop still supplies its settings and tools'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study has its own sentences with '68.3 percent' and 'half of the failures', which match the claim. The advice about a CI job starts separately with 'Next time'.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year, the 300 artifacts and the three agents, and 'a 2026 study' shows that it is one study. The languages and the lower Java rate do not change the choice of the start.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "'let a CI job start the app before you hand it over' is a step for a real delivery.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The clone and the new computer are in the setup. What a hosted runner, a laptop and a staging server keep is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The one cause for the finding is missing dependencies and configuration for half of the failures, and the claim states exactly that.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with the rule about 'a machine with nothing left from earlier runs', then says that the runner is such a machine. The study comes later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about leftovers also decides that migrations need a run on an empty database.", "suggestedFix": "" }
+  ]
+}

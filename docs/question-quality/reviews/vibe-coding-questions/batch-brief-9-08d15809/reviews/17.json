@@ -1,0 +1,69 @@
+{
+  "questionKey": "TYjvDW4MoQT4",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An offline phone shows a changed address immediately, and a reload the next day brings the old one back. Where did the new address exist at the moment she saw it?",
+  "inferredObjective": "The player can tell apart state in the open page, a queue on the device, a request to the server and a stored record.",
+  "inferredConcept": "What the interface shows can be temporary client state that was never persisted",
+  "givenInformation": [
+    "The phone had no connection when she typed the address",
+    "The profile showed the new address at once",
+    "The phone was online the next day",
+    "A reload brought the old address back"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Without a connection the address cannot reach the server or the database. A queue on the phone would send it when the phone is online again, but the old address returned. So only the open page had it.",
+  "confidence": 0.9,
+  "decisiveClues": [
+    "Her phone has no connection at that moment",
+    "The next day, the phone is online. She reloads the profile, and the old address is back."
+  ],
+  "assumedKnowledge": [
+    "A page can update its view before the server confirms a change",
+    "A reload discards the memory of the page and gets the stored data",
+    "An offline queue sends its entries when the connection returns"
+  ],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "A queue for later sending works when the phone is online again", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The reload shows the address that the server has", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The phone had no connection when the address first appeared", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The app had an offline queue, and the queue failed to send",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "\"The next day, the phone is online\" gives a queue the chance to send, and no sentence mentions a failed or waiting change"
+    }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The view changed at once without a network, and a reload removed the change.", "assumptions": ["The app does not keep unsent changes"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the display, the missing connection and the loss after the reload.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Apps with offline support show the change at once and keep it for a later send.", "assumptions": ["The queue was lost or its send failed"], "contradictsScenario": false, "standing": "edge-case", "reason": "A queue that works sends the address when the phone is online, and the new address then stays. Only an unmentioned second failure saves this answer.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The profile showed the address, so it looks as if it was stored and then overwritten.", "assumptions": ["The phone reached the database", "A reload writes data"], "contradictsScenario": true, "standing": "wrong", "reason": "There was no connection, and a reload reads the profile and does not replace a record.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A server can accept a change and lose it before it writes it.", "assumptions": ["The request reached the server"], "contradictsScenario": true, "standing": "wrong", "reason": "A phone with no connection sends no request to the server.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "first", "decidedBy": "The time order: the moment of the entry, before the reload", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "How far had the new address come", "developerSays": "Where was the new address stored" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"How far had the new address come\" is an unusual way to ask for a location. The answers make the meaning clear.",
+      "recommendation": "Write \"Where was the new address when she first saw it in the profile?\" and start the answers with \"In\" or \"On\"."
+    }
+  ],
+  "verdict": "keep"
+}

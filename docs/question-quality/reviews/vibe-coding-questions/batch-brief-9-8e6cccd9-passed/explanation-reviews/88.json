@@ -1,0 +1,26 @@
+{
+  "explanationKey": "0W2jxmJOaCBn",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "To measure how a process varies, repeat the process that varies. Repeated checks of one result describe only that result.",
+    "situation": "Users complain about a slow first request after a server start. An engineer starts the server one time, sends 500 requests and reports a low average time. Only the first request after a start loads the cache.",
+    "action": "Restart the server before each measured request, and collect the time of the first request from many starts.",
+    "difference": "The task is to measure a delay, not a failure rate, and no agent or generated code is involved. The deciding fact is that the cache stays full after the first request, so the sample has only one cold start.",
+    "stopsWhere": "A process that always gives the same output, with a check that is unstable. There the check must be repeated, and a repeat of the process adds nothing.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"With the generate.sh call inside the loop, each round builds a new app and tests it\" describes the marked change and its effect.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The one build before the loop, the ten passes and the lines between do and done all match the displayed script.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows that the present loop tests \"that same app ten times\" and that an agent can write different code from the same prompt, so the build must repeat.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who wants a larger sample reads that more rounds \"still examine a single app\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It cites no research. The variation of agent output is worded as \"can write different code\", which is not a measured result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No claim stands behind the question, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"look at what your loop really repeats before you trust its result\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The script shows where generate.sh runs, and the setup says that it builds a new app from a fixed prompt. The loop rule is knowledge of Bash.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The reasons concern the shell loop and the agent in general, and no finding is explained.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with \"repeat the thing itself and not only its check\", followed by the fact that one app is built before the loop starts.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The difference between a repeat of the thing and a repeat of its check also corrects a measurement of cold starts.", "suggestedFix": "" }
+  ]
+}

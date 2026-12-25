@@ -1,0 +1,26 @@
+{
+  "explanationKey": "VVtwww+16lCL",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A repository keeps what people commit, and not the data that a running system saves, so that data needs its own export and a tested restore.",
+    "situation": "A team runs a wiki in a container on a server that will be wiped tonight. The Dockerfile and the configuration are in Git. Employees wrote 300 wiki pages and uploaded images through the browser.",
+    "action": "Export the wiki pages and the uploaded images before the wipe, and restore the export on another machine to test it. The Dockerfile and the configuration need no extra copy.",
+    "difference": "The task is to decide what to back up before a server wipe, and not to name what a clone lacks. The deciding fact is that users wrote content and files through the running wiki, with no database rows or migrations in the facts.",
+    "stopsWhere": "A static site generator keeps its articles as committed Markdown files. The content is then in the repository, so the export step adds nothing.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The orders are rows in the database of the platform, so they go when the account closes\" supports the customer orders as the lost item.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the orders, the older code, the migrations, the lockfile and the account, and the player sees all of them. It names no answer by letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason: a repository holds committed files, and the orders are data that the running app saved in the database.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The table columns are the closest wrong answer. The text says that \"the migrations create the tables and their columns again, but the new tables are empty\", which separates structure from rows.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives an action: export the database and restore the export on another computer before the account closes.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the hosted database, the lockfile, the migrations and the closed account. The rest is knowledge of Git and databases.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding appears, so no cause is given for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one gives the idea of committed files against saved data. Sentence two gives the deciding fact that the orders are rows in the platform database.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The split between committed files and data from a running app decides what to export before a wiki server is wiped.", "suggestedFix": "" }
+  ]
+}

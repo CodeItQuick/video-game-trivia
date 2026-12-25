@@ -1,0 +1,51 @@
+{
+  "questionKey": "tnYEHNPkVU7b",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A form accepts only names that match a regular expression. Which of four real names does it wrongly reject?",
+  "inferredObjective": "The player can read a character class, and picks a valid input that the validation refuses.",
+  "inferredConcept": "A good test input is a valid value outside the set that the code accepts",
+  "givenInformation": [
+    "The form rejects a name that does not match /^[A-Za-z' -]+$/",
+    "The class holds the letters A to Z in both cases, an apostrophe, a space and a hyphen",
+    "Ten testers had no error"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The letter ë is outside A-Z and a-z, so the form rejects a real name. The other three names have only characters of the class.",
+  "confidence": 0.99,
+  "decisiveClues": ["const namePattern = /^[A-Za-z' -]+$/;", "rejects each name that does not match this pattern"],
+  "assumedKnowledge": ["The range A-Za-z holds only the unaccented letters", "A hyphen at the end of a character class is a literal hyphen", "The anchors and the plus sign demand that each character matches"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "A-Za-z does not match an accented letter.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A real name that the form rejects is a fault.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Zoë is a real name, and the pattern refuses the letter ë.", "assumptions": ["The form must accept real names"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only name of the four that does not match.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Very short names often break a minimum length.", "assumptions": ["The form has a length rule"], "contradictsScenario": true, "standing": "wrong", "reason": "The plus sign needs one character only, and the space is in the class.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A name without capitals and with two spaces is unusual input.", "assumptions": ["The pattern demands a capital or only one space"], "contradictsScenario": true, "standing": "wrong", "reason": "The class holds a-z and the space, and any number of each is allowed.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Hyphens and apostrophes are typical characters that a name check refuses.", "assumptions": ["The class lacks one of them"], "contradictsScenario": true, "standing": "wrong", "reason": "The class ends with an apostrophe, a space and a literal hyphen, so the name matches.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "Ten testers signed up without an error.", "reason": "The pattern alone decides the answer. The sentence only gives the scene, and the player drops it at once." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"Ten testers signed up without an error.\" changes no step to the answer and rejects no wrong answer.",
+      "recommendation": "Delete the sentence, and ask \"Which name should a tester enter to expose a fault?\" without the last sentence of the setup."
+    }
+  ],
+  "verdict": "keep"
+}

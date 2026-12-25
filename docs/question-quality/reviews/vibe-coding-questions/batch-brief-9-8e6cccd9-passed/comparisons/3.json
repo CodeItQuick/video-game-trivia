@@ -1,0 +1,7 @@
+{
+  "questionKey": "5IWvk7gtIWZR",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author asks for the condition that separates the failing reload, and the reviewer asks for exact steps from a cookie lifetime. Both lead to the same act: choose the wait that makes the fault repeat. The answers are actions with the goal of a reproducible report, so practical application fits.",
+  "flags": []
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "2UescqquLn6V",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective is to find which of several simultaneous changes explains a fault. The reviewer states the same task more narrowly, as the change in a SQL diff that drops rows. The question asks \"Which part of the rewrite removed the 12 notes\", and the player must judge the effect of each change on the row count.",
+  "flags": []
+}

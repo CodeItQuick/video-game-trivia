@@ -1,0 +1,7 @@
+{
+  "questionKey": "/LJKF/zK0jxH",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives trace a missing module to a package that is on one machine and not in the project files. The player goes from the log back to an earlier action, so diagnosis fits. The successful install without requests rules out the listed and the pinned package, and this needs only the knowledge of pip that the author names.",
+  "flags": []
+}

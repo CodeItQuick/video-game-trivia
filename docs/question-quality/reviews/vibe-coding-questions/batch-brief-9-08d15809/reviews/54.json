@@ -1,0 +1,52 @@
+{
+  "questionKey": "B8crCP/IeGe5",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "After an update with three changes, old orders vanish from the list although they are still stored. Which change fits the difference between old and new orders?",
+  "inferredObjective": "The player can use the difference between working and failing records to find the change that caused a regression.",
+  "inferredConcept": "Diagnosis by the attribute that separates the failing cases from the working ones",
+  "givenInformation": [
+    "Version 4 passed its checks",
+    "Version 5 added a login, a color theme and a new date format",
+    "The list shows new orders and no old ones",
+    "Old and new orders are in the same storage file",
+    "The dates of both kinds are written in the same way",
+    "Only the new orders name a customer"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The only stated difference between the two kinds is the customer name. A login that filters the list by person drops each order that has no customer.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "Only the new orders name a customer.",
+    "Both kinds are in the same storage file, and their dates are written in the same way."
+  ],
+  "assumedKnowledge": [
+    "A login often comes with a filter that shows only the records of the signed-in user",
+    "A record with an empty owner does not match such a filter"
+  ],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The customer name is the only relevant difference between old and new orders", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A login can filter a list by the owner of each record", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A theme can give text the color of the background, and the rows then look missing.", "assumptions": ["The theme styles old and new orders differently"], "contradictsScenario": false, "standing": "wrong", "reason": "A theme applies to all rows, and nothing in the text gives old orders their own style.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A changed date format is a classic cause of old records that the code cannot parse.", "assumptions": ["Old dates are stored in another format than new dates"], "contradictsScenario": true, "standing": "wrong", "reason": "The dates of both kinds are written in the same way, so the new orders would fail too.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The list now asks for the orders of a person, and the old orders have no person.", "assumptions": ["The login came with a filter on the customer"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only change that uses the one field in which the two kinds differ.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An update that points to a new storage place shows only the data written after the update.", "assumptions": ["New orders are stored in another place"], "contradictsScenario": true, "standing": "wrong", "reason": "Both kinds are in the same storage file, and the list shows orders from it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "best", "decidedBy": "The change that fits all stated facts about old and new orders", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

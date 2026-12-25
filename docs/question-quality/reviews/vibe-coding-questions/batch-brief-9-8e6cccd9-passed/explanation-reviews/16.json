@@ -1,0 +1,26 @@
+{
+  "explanationKey": "e6nIFrWVxssI",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "To learn if a value is really shared, observe it from a place that has no access to your own local copy.",
+    "situation": "A library builds without errors on your laptop, where an old version of a dependency is in the local package cache. You want to know if a new colleague can install it from the public registry.",
+    "action": "Install it in a clean container with an empty cache, and do not repeat the install on the laptop.",
+    "difference": "The task is to verify that a package can be installed, not that a changed number was stored. The deciding fact is a package cache on a laptop, and no browser storage or server write is involved.",
+    "stopsWhere": "It gives no clear answer when the clean place cannot reach the shared data for another reason, such as a login that it does not have. A missing value there does not prove that nothing was stored.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A private window starts with empty storage. If it shows 7, the number came from the server\" supports the marked place directly.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the 7, the private window, the hard reload, the restart and the normal tabs, which are all displayed. The second device is an extra option in the advice, not a claimed answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why the private window separates the two cases: it cannot read the localStorage of the normal profile.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Many people trust a hard reload to show the server state. \"That data survives a hard reload and a browser restart\" says why it does not separate the cases.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It contains browser knowledge and advice, and it cites no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "Nothing is listed under evidence, so this check has nothing to ask for.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It ends with a check that a player can do in seconds: change a value and look for it \"in a private window or on a second device\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "\"can keep data in localStorage\" is a possibility of web apps and not a claim about this app. The setup already raises the choice between the server and the browser.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No finding of a study needs a cause here. The statements about localStorage describe how browsers work.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general idea, and it names the deciding point, a possible local copy. The second says where that copy can be.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "To read from a place without the local copy is also the right test for a package that a laptop has in its cache.", "suggestedFix": "" }
+  ]
+}

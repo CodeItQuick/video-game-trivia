@@ -1,0 +1,54 @@
+{
+  "questionKey": "9RsCKOXVhtnp",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Two AI tools got the same prompt and calculate the same fare. Which error can make both results wrong in the same way?",
+  "inferredObjective": "The player sees that two results from one shared input are not independent, so their agreement does not prove that they are correct.",
+  "inferredConcept": "Common-cause error: agreement between two checks proves little when both use the same faulty source",
+  "givenInformation": [
+    "The fare is a start fee plus a price for each kilometer",
+    "Both tools got one and the same request",
+    "Both pages show 36 euros for the same trip"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The request is the only thing that both tools share. An old price in it goes into both pages, so they agree on a wrong fare. An error of one tool makes the pages differ.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "You send one request to two AI tools",
+    "both pages show 36 euros"
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The price for each kilometer changed since last year", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Both tools use the price that the request gives", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A mix of units is a classic cause of a wrong fare.", "assumptions": ["The first page has another error of exactly the same size"], "contradictsScenario": true, "standing": "wrong", "reason": "Only the second page changes, so the two fares differ.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A fee that is added twice gives a fare that looks normal.", "assumptions": ["The second page adds the same extra amount for another reason"], "contradictsScenario": true, "standing": "wrong", "reason": "Only the first page becomes too high, and the pages do not agree.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Both tools take the same old price from the same request.", "assumptions": ["The old price is not the current price"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only error in the shared input, so it moves both results equally.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The cause is in the shared request, and an unclear request misleads tools.", "assumptions": ["The other tool guesses the same wrong fee"], "contradictsScenario": true, "standing": "wrong", "reason": "The answer says that one tool guesses wrong, so the other page shows another fare.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "A colleague says that two tools cannot agree on a wrong fare.", "reason": "The question already asks for a mistake that both pages share, so the claim adds no fact." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"A colleague says that two tools cannot agree on a wrong fare.\" gives a motive but no fact. The question already contains the contrast with \"although both pages agree\".",
+      "recommendation": "Delete the sentence."
+    }
+  ],
+  "verdict": "keep"
+}

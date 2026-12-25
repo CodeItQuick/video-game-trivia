@@ -1,0 +1,63 @@
+{
+  "questionKey": "JbXpJCtj0UPR",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A route selects a whole table and returns its last 50 rows. Which cost of one page visit increases when the table gets larger?",
+  "inferredObjective": "The player can trace a request and see that a limit in application code does not limit what the database returns.",
+  "inferredConcept": "Filter data at its source, or the cost follows the total size and not the result size",
+  "givenInformation": [
+    "The table gains 1,000 rows a week and loses none",
+    "The query selects all rows with no LIMIT",
+    "The route returns rows.slice(-50)",
+    "One visit runs one query"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The query has no LIMIT, so the server loads the full table into memory for each visit. The slice then cuts the response to 50 rows.",
+  "confidence": 0.98,
+  "decisiveClues": ["SELECT * FROM audit_log ORDER BY id", "rows.slice(-50)"],
+  "assumedKnowledge": ["A query with no LIMIT returns each row to the application", "slice(-50) keeps the last 50 elements of an array already in memory"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "db.query loads the complete result before it returns.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The table has more than 50 rows.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Something increases with each new visit, and not with the size of the table.", "answer": "B", "removedByText": true, "resolvedBy": "The words \"as the table grows\" name the size of the table as the cause." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "More data often means more database work, for example when code runs one query for each row.", "assumptions": ["The route queries in a loop"], "contradictsScenario": true, "standing": "wrong", "reason": "The code shows exactly one query for each request.", "resolvedBy": "" },
+    { "answer": "B", "argument": "SELECT * without a LIMIT brings the complete table to the server each time.", "assumptions": ["The driver returns all rows"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only quantity in the code that depends on the size of the table.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A larger log could need more pages, and so more requests.", "assumptions": ["The page uses pagination"], "contradictsScenario": true, "standing": "wrong", "reason": "The route has no page parameter and always answers with one block of 50 rows.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The query selects everything, so the browser could get everything.", "assumptions": ["The route sends all rows"], "contradictsScenario": true, "standing": "wrong", "reason": "slice(-50) runs before the response, so the browser gets at most 50 rows.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": ", and you may never delete any", "reason": "The question already says that the table grows, and no answer proposes to delete rows." }
+  ],
+  "unclearPhrases": [
+    { "quote": "What grows for each visit as the table grows?", "developerSays": "Which cost of a page visit increases as the table grows?" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"What grows for each visit as the table grows?\" uses \"grows\" two times, and \"grows for each visit\" can sound like an increase with every visit. The answers make the meaning clear.",
+      "recommendation": "Ask \"Which cost of one visit increases as the table grows?\""
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The clause \", and you may never delete any\" excludes a cleanup of the table, but no answer offers a cleanup.",
+      "recommendation": "Delete the clause."
+    }
+  ],
+  "verdict": "keep"
+}

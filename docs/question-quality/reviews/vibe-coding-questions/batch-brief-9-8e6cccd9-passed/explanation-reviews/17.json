@@ -1,0 +1,26 @@
+{
+  "explanationKey": "w9biZNyx+uA+",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "The screen shows only what the client believes. The response of the server says what really happened to the request.",
+    "situation": "A support tool marks a refund as \"Refunded\" as soon as an employee clicks the button. The payment service answered the request with 202 Accepted, which means that the work is accepted but not finished. The employee must now write to the customer.",
+    "action": "Follow the response and not the label: tell the customer that the refund is in progress, and do not say that the money was returned.",
+    "difference": "The person decides what to promise a customer, and does not look for the defect of a failed save. The deciding fact is an accepted request that is not finished, and not a refused one.",
+    "stopsWhere": "It misleads when a server returns 200 and puts an error in the body, or fails after it answers. The status then does not show what the server did.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Status 401 means that the request had no valid authentication\" is the marked answer in more technical words.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The address, the reload and the 401 are in the setup, and the other codes explain the displayed answers. The remark that no study is behind the question adds nothing, but it does not claim a displayed fact.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the meaning of 401 and then the chain to the symptom: the server refused the change, \"so the old address was still the stored one at the reload\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who blames the address itself reads that a failed validation \"usually gives 400 or 422\", which is not the code in the log.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no research and says so: \"no study is behind this question\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no evidence, so no boundary applies.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player where to look first when a change disappears after a reload: \"read the status of the save request\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The forgotten token is introduced with \"for example\", so it is one possible cause and not a new fact. The answer rests on the 401 in the setup.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "There is no finding to explain. The refused save as the cause of the old address is a matter of how the app works.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence contrasts what the page shows with what the status code shows, and the second reads the deciding 401.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The contrast between the screen and the server response decides what an employee can promise about a refund with status 202.", "suggestedFix": "" }
+  ]
+}

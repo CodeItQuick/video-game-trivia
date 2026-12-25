@@ -1,0 +1,52 @@
+{
+  "questionKey": "RxHFSQ39Ejnt",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Twelve product pictures all carry the alt text \"image\". An automatic check only confirms that alt text exists. What is still broken for a person who uses a screen reader?",
+  "inferredObjective": "The player knows that alt text must describe the picture, and that an automatic check can confirm its presence but not its meaning.",
+  "inferredConcept": "A check for presence does not prove that the content is useful",
+  "givenInformation": [
+    "The page shows twelve lamps as pictures and has no other text",
+    "A screen reader reads the text label of each picture aloud",
+    "The check passes because each picture has a label",
+    "Every label is the word \"image\""
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The visitor hears the same word twelve times, and no other text names a lamp, so nothing separates one product from the next.",
+  "confidence": 0.98,
+  "decisiveClues": ["Every label is the word \"image\".", "with no other text"],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Beginner",
+  "assumptions": [
+    { "text": "The label is the only information about a lamp that the visitor gets", "kind": "stated", "changesAnswer": true, "resolvedBy": "with no other text" },
+    { "text": "A screen reader can move between images that have alt text", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A visitor who does not see the page can miss that it is made of pictures.", "assumptions": ["The screen reader says nothing about the pictures"], "contradictsScenario": true, "standing": "wrong", "reason": "The program says \"image\" for each picture, so the visitor does learn that pictures are there.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Bad markup can stop a screen reader from finding a label.", "assumptions": ["The labels are not exposed to the program"], "contradictsScenario": true, "standing": "wrong", "reason": "Each picture has a label, and the program reads it aloud. The content is the problem.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Poor keyboard support is a common accessibility fault that a check for labels does not find.", "assumptions": ["The page blocks navigation between images"], "contradictsScenario": false, "standing": "wrong", "reason": "Nothing in the setup points to a navigation fault, and labeled images are normal stops for a screen reader.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Twelve identical labels give the visitor no way to know which lamp is which.", "assumptions": ["No other text describes the lamps"], "contradictsScenario": false, "standing": "defensible", "reason": "Identical labels and the absence of other text lead directly to this effect.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "the text label of each picture", "developerSays": "the alt text of each image" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The setup says \"the text label of each picture\" and then \"label\" three more times. Developers call this alt text, and the text never gives that term. \"Label\" also has another meaning in accessibility work, such as a form label or an aria-label, so the player must translate.",
+      "recommendation": "Name the term one time: \"a program that reads the alt text of each picture aloud\", and use \"alt text\" in place of \"label\" after that."
+    }
+  ],
+  "verdict": "reword"
+}

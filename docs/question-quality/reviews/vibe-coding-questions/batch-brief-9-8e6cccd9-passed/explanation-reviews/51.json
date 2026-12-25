@@ -1,0 +1,26 @@
+{
+  "explanationKey": "ml28W4z8zlqA",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "A setting that is not in the code does not travel with the code. Each new machine needs it again, so write down what must be set.",
+    "situation": "You move an app to a new server by a copy of its repository. The app starts, but the nightly backup no longer runs. Its schedule was typed directly into the scheduler of the old server.",
+    "action": "Create the schedule on the new server, and add it to the list of setup steps in the README.",
+    "difference": "The task is a move to a new server and not help for a client at the first start. The deciding fact is a schedule outside the repository, and no error message or environment variable points to it.",
+    "stopsWhere": "It gives no advice when the setting is already correct on the machine but the program starts in another context that does not receive it, such as a service that does not read the terminal variables.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The export command sets it for programs that start from the same terminal\" supports the marked instruction.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The brackets, pip and the file idea are the displayed answers. The README and \"your own key\" occur only in the advice for next time.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that os.environ holds environment variables, that MAPS_KEY is the name of one, and that export sets it. This connects the failed line to the command.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The confusion of a name with its value is corrected: with the key in the brackets, \"Python looks for a variable of that name, so the error returns\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It says openly that \"no study is behind it\", so no advice can read as a finding.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "Evidence is empty. The practical limit of export, \"the same terminal\", is stated in any case.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to list each variable name in the README and to keep the own key private.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Linux, the client's own key, the failed line and the KeyError are in the setup, and the answer needs no other fact of the case.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It gives the behavior of Python and the shell as the cause of the error, and it reports no finding.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The rule about a setting outside the code is first, and the fact that MAPS_KEY is an environment variable is second.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule finds the missing schedule after a server move, which is a different task with a different missing setting.", "suggestedFix": "" }
+  ]
+}

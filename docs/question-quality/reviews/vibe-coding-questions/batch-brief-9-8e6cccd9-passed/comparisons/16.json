@@ -1,0 +1,7 @@
+{
+  "questionKey": "ATNEiIomg83I",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author asks for a check that shows if a value is stored for all devices or in one browser. The reviewer asks for a check that separates server persistence from browser storage, which is the same task. The player chooses where to look, so practical-application fits. All four places are plausible, and only knowledge of what each one shares with the first tab separates them.",
+  "flags": []
+}

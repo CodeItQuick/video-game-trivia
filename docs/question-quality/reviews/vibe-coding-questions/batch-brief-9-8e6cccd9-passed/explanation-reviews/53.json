@@ -1,0 +1,26 @@
+{
+  "explanationKey": "1qLDU2Vhhwpn",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A search cannot give a finer answer than the units that were recorded. Record small units if you want a precise answer later.",
+    "situation": "A shop sees slow checkouts and wants to know which of four steps is slow: stock, tax, payment or email. The service writes one duration for the whole checkout request.",
+    "action": "Do not expect the present logs to name the slow step. Record a duration for each step, and then compare the four.",
+    "difference": "The task is to measure live performance, and not to search a commit history. The deciding fact is that only one total duration is recorded for four steps.",
+    "stopsWhere": "It gives no advice about how small a unit must be. Commits that are so small that they do not build make bisect harder, because such a commit cannot be marked good or bad.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"It then names the first bad commit\" supports the single commit, and the text denies the three smaller or different units.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed facts, such as \"the commit holds three features\", and names the feature, file and line by their words.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the way the tool works: it checks out commits, gets a good or bad mark for each, and \"does not look inside that commit\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who thought of a line, perhaps from git blame, reads that bisect does not look inside a commit, \"so it cannot name a feature, a file or a line\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research. It describes the behavior of git.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence is empty, so there is no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives a working habit: \"let the agent add one feature, run the tests, and commit before the next one\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The three features in one commit and the use of git bisect are in the setup. The case of one commit for each feature is clearly a contrast.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding appears, so no cause is given for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"only as precise as the commits in it\". The next sentence says that git bisect works on commits, which is the fact that decides the answer.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The limit set by the recorded unit also decides what to log for a slow checkout, where no commit is involved.", "suggestedFix": "" }
+  ]
+}

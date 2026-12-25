@@ -1,0 +1,26 @@
+{
+  "explanationKey": "5jZbdvezAkQ5",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A wrong output alone does not explain a fault. The person who repairs it needs the exact input, character for character, and the expected output.",
+    "situation": "A search box finds nothing for one customer. The support ticket has a picture of the empty result page and says \"search is broken\". The customer copied the product code from a PDF.",
+    "action": "Ask for the copied code exactly as it was pasted, and for the product that the customer expected, before anybody changes the search code.",
+    "difference": "The task is to complete a support ticket about a search, not to predict a number conversion. The deciding fact is a possible hidden character from a PDF, and the rules of Number do not matter.",
+    "stopsWhere": "It is not enough when the fault depends on state and not on the input, such as an expired session. The exact input then gives the correct result on another machine.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It states that Number(\"1,200\") gives NaN, and that the other three formats convert.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The screenshot of the total, the Number call and the four kinds of typed price are all on the screen of the player.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The rule is that the complete text must have the format of a JavaScript number, and \"a comma is not part of that format\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The space at the end is the tempting one, and the text says that Number ignores it, \"so \\\"1200 \\\" gives 1200\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is mentioned. The statements are language rules and one piece of advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The habit is clear: copy the input exactly as typed into the report, and add the expected total.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the AI has only the code and a screenshot, and that Number reads the field. Nothing new is added about the form.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The only cause given is the conversion rule of JavaScript, which is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one says that the exact input is missing from the report, and sentence two gives the strict conversion rule that decides between the prices.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The need for the exact input decides what to request for a failed search, where number formats play no part.", "suggestedFix": "" }
+  ]
+}

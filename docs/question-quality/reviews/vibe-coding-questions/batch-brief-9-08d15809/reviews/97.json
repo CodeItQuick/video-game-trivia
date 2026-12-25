@@ -1,0 +1,65 @@
+{
+  "questionKey": "iYZBRbOFycuj",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Asking the AI for accessibility helps but leaves some screen reader barriers. What do you do with the untested shop page?",
+  "inferredObjective": "The player keeps a prompt that helps and still tests the real task with a screen reader before release.",
+  "inferredConcept": "A partial improvement does not replace a test of the real use",
+  "givenInformation": [
+    "You asked for a page that blind customers can use",
+    "The page has labels, and nobody tried it",
+    "In a study, such requests lowered the number of accessibility faults",
+    "Some screen reader barriers stayed"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The request lowers faults, so it stays. Some barriers remain, so a person must complete a purchase with a screen reader before the page goes live.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "lowered the number of accessibility faults",
+    "Some barriers for screen readers, the programs that read a page aloud, stayed.",
+    "nobody tried it yet"
+  ],
+  "assumedKnowledge": ["A test of the complete task with a screen reader finds barriers that the presence of labels does not exclude"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The remaining barriers can also be on your page.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that some barriers stayed after such requests" },
+    { "text": "\"by ear\" means with a screen reader and without the screen.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Manual labels are under your control, and the AI left barriers.", "assumptions": ["The request has no benefit"], "contradictsScenario": true, "standing": "wrong", "reason": "The study reports fewer faults with the request, and the page already has labels.", "resolvedBy": "" },
+    { "answer": "B", "argument": "If one request lowers the faults, a second pass can lower them again.", "assumptions": ["A second pass removes the remaining barriers"], "contradictsScenario": false, "standing": "wrong", "reason": "The study says nothing about a repeat, and the page still goes live with no test.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It keeps the measured benefit and checks for the barriers that are known to remain.", "assumptions": ["The purchase is the main task of the page"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only plan that uses both halves of the result.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The request worked in the study, and the labels show that it worked here.", "assumptions": ["Labels are enough for a blind customer"], "contradictsScenario": true, "standing": "wrong", "reason": "Barriers stayed in the study, and nobody tried this page.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "2025", "reason": "The year does not affect the choice of a plan." }
+  ],
+  "unclearPhrases": [
+    { "quote": "try to buy something by ear", "developerSays": "test a purchase with a screen reader" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"buy something by ear\" is not what a developer says, and the idiom \"by ear\" also means to improvise. The setup introduces screen readers, so the player recovers the sense.",
+      "recommendation": "Write \"Keep the request, and test a purchase with a screen reader\"."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The year in \"In a 2025 study\" plays no part in the decision.",
+      "recommendation": "Write \"In a study\"."
+    }
+  ],
+  "verdict": "keep"
+}

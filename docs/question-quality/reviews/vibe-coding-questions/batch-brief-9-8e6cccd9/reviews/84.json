@@ -1,0 +1,61 @@
+{
+  "questionKey": "ijIFhkE6dNam",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The page has a login, but the server code is shown and data leaked. Which path to the data does this code leave open?",
+  "inferredObjective": "The player sees that an API route has no authentication check and that a login on the page does not protect it.",
+  "inferredConcept": "Access control must be enforced on the server, not in the client",
+  "givenInformation": [
+    "The page asks for a login and then loads the samples.",
+    "The route /api/samples returns all samples.",
+    "The route has no check of the caller and reads no request input.",
+    "A stranger has the full list."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The handler answers each GET request with all samples and never checks a session. A direct request to the URL is enough.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "app.get('/api/samples', async (req, res) => {",
+    "res.json(await db.allSamples());",
+    "The page asks for a login, then loads the samples from this server"
+  ],
+  "assumedKnowledge": [
+    "An Express route is public unless middleware or the handler checks the caller.",
+    "SQL injection needs input that reaches a query."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The shown code is the relevant part of the server, with no authentication middleware left out.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The stranger can reach the server over the network.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A stolen session cookie gives a stranger the access of the chemist.", "assumptions": ["The server checks a session cookie."], "contradictsScenario": true, "standing": "wrong", "reason": "The route checks no cookie, so nobody needs to steal one.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Generated apps sometimes ship the data inside the page and only hide it.", "assumptions": ["The samples are embedded in the HTML."], "contradictsScenario": true, "standing": "wrong", "reason": "The page loads the samples from the server after the login, so the login HTML does not hold them.", "resolvedBy": "" },
+    { "answer": "C", "argument": "SQL injection is a common way to dump a full table.", "assumptions": ["Request input reaches a query."], "contradictsScenario": true, "standing": "wrong", "reason": "The handler never uses req, so injected text goes nowhere.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The route returns the full list to any caller, so a browser and the URL are enough.", "assumptions": ["No other layer blocks the request."], "contradictsScenario": false, "standing": "defensible", "reason": "The code has no authentication check, and its response is exactly the leaked full list.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The path that the shown server code leaves open with the fewest extra conditions.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [
+    { "quote": "and checked every calculation", "reason": "The calculations play no part in how the data leaked or in the rejection of an answer." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The clause \"and checked every calculation\" has no effect on the answer. The player drops it at once.",
+      "recommendation": "Delete the clause \"and checked every calculation\"."
+    }
+  ],
+  "verdict": "keep"
+}

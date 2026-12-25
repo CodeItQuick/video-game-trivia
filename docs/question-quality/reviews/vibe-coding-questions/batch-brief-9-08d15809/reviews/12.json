@@ -1,0 +1,62 @@
+{
+  "questionKey": "YyAZuh9bTQcf",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The leader corrected a generated seat plan by hand and did not explain why. What do you ask him so that the next prompt contains the reason behind the correction?",
+  "inferredObjective": "The player can turn a manual correction by an expert into a reusable requirement when he asks for the reason behind it.",
+  "inferredConcept": "Elicit the underlying need behind a correction, because the need transfers to a new situation and the single fix does not",
+  "givenInformation": [
+    "The plan came from voices and heights only",
+    "Ana moved along the back row to the chair by the door",
+    "The leader only said that she needs that chair",
+    "The next concert is in a different hall"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The list has no field for the reason of the move. The need of Ana, such as quick access to the exit, is a rule that also works in a hall with other chairs.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "He said only: \"She needs that one.\"",
+    "The next concert is in another hall."
+  ],
+  "assumedKnowledge": [
+    "A requirement states the reason, so that the tool can apply it to a different layout"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The leader has a lasting reason that concerns Ana", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The other hall has a different arrangement of chairs", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The plan was wrong because the input data for Ana was wrong",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "\"moved Ana along the back row\" keeps her in the same row, and \"She needs that one\" names a need"
+    }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The tool used heights, so a wrong height gives a wrong seat.", "assumptions": ["The leader moved Ana because of her height"], "contradictsScenario": true, "standing": "wrong", "reason": "She stays in the back row, so the move does not correct a height, and the leader spoke of a need.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It asks for the criterion that the list of voices and heights does not hold.", "assumptions": ["The leader can state the need"], "contradictsScenario": false, "standing": "defensible", "reason": "The reply is a condition that the next prompt can carry to any hall.", "resolvedBy": "" },
+    { "answer": "C", "argument": "If Ana always has one fixed chair, its number is an exact instruction.", "assumptions": ["The chair numbers mean the same place in each hall"], "contradictsScenario": true, "standing": "wrong", "reason": "The concert moves to another hall, so an old chair number does not say where she must sit.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A list of expected moves lets you put the corrections into the prompt.", "assumptions": ["The leader knows the moves before he sees the plan"], "contradictsScenario": false, "standing": "wrong", "reason": "It gives names and no reason, so the tool still does not know which seat fits.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The quote \"She needs that one\" and the answer \"What does Ana need from her seat?\" share the word \"need\", and no other answer has it. The setup does not state the answer, but a word match points to it.",
+      "recommendation": "Change the quote to \"She must sit there.\""
+    }
+  ],
+  "verdict": "keep"
+}

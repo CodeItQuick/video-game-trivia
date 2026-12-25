@@ -1,0 +1,7 @@
+{
+  "questionKey": "mmbWq0FptYpr",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to spend the one trial on the framework where the model is most likely to fail. The setup gives the benchmark pattern, and the player supplies the knowledge that Rails is convention-heavy. The choice of a trial under a limit fits practical-application.",
+  "flags": []
+}

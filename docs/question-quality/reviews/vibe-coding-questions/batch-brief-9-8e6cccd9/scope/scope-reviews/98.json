@@ -1,0 +1,97 @@
+{
+  "questionKey": "olwiYzO2w2hB",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A generated toolbar with three buttons and a link.",
+      "inEvidence": "300 UIs from three commercial models, and ChatGPT and Claude output.",
+      "standing": "match",
+      "explanation": "The setup says 'this generated toolbar', which is a small generated interface.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An automated checker 'reports no violations'.",
+      "inEvidence": "An interface that 'can pass automated accessibility checks'.",
+      "standing": "match",
+      "explanation": "The toolbar passed the automated check before the player looks at it, as in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The label 'Icon button' hides the purpose of the delete control from a screen reader user.",
+      "inEvidence": "Semantic violations, 'such as meaningless alt text'.",
+      "standing": "match",
+      "explanation": "A meaningless aria-label is the same type of fault as meaningless alt text: the attribute exists, but its words do not help. That aria-label replaces the text is a fact of the markup that the claim does not give.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A clean report and a real failure exist together.",
+      "inEvidence": "An interface can pass and 'still fail screen reader users'.",
+      "standing": "match",
+      "explanation": "The checker misses the fault in both, because the fault is in the meaning and not in the syntax.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One checker and one toolbar, with no model name.",
+      "inEvidence": "Models of 2025 to 2026, and checkers that are syntactic.",
+      "standing": "match",
+      "explanation": "The fault in the example is one of meaning, which is the limit of a syntactic checker. The age of the models does not change how a player uses the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Which control 'most likely' fails.",
+      "inEvidence": "Moderate grade, and the claim says 'can pass' and 'still fail'.",
+      "standing": "match",
+      "explanation": "'most likely' is as careful as the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'A 2026 analysis of 300 LLM-generated UIs' and an 'evaluation of ChatGPT and Claude output' with 'expert review'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The control fails 'because its aria-label replaces its text'.",
+      "inEvidence": "Counts of semantic violations that checkers do not see.",
+      "severity": "none",
+      "explanation": "The word 'because' refers to how the given markup works. It does not make a correlation of the study into a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One control of one toolbar most likely fails.",
+      "inEvidence": "541 violations over 300 UIs.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely control, and the markup shows which one it is.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'most likely still fails'.",
+      "inEvidence": "An interface can pass and still fail.",
+      "severity": "none",
+      "explanation": "The question does not say that a clean report always hides a fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The aria-label in the code explains the fault.",
+      "inEvidence": "A count of violations across a set of UIs.",
+      "severity": "none",
+      "explanation": "The explanation comes from the attribute in the setup and not from the count across the set.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A generated toolbar and an automated checker.",
+      "inEvidence": "Three commercial models, and syntactic checkers as a type.",
+      "severity": "none",
+      "explanation": "The question describes one result of one checker and does not extend it to all checkers or all models.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "questionKey": "N/i7c/aBqqpu",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "You tried a cart signed in and signed out, with two products and two browsers. Which observation do you add to the bug report so that the AI can locate the fault?",
+  "inferredObjective": "The player can pick, from several true observations, the condition that separates the failing case from the working case.",
+  "inferredConcept": "Isolate the variable that makes a bug appear, and report it",
+  "givenInformation": [
+    "Signed in, the lamp survives a reload",
+    "Signed out, the cart is empty after a reload",
+    "The signed-out failure occurs with a lamp and with a chair",
+    "The signed-out failure occurs in two browsers",
+    "The current message only says that the cart loses items"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The sign-in state is the only condition where the result changes. It sends the AI to the code that stores a guest's cart.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "Signed in, you add a lamp and reload the page, and the lamp stays.",
+    "The cart is empty each time."
+  ],
+  "assumedKnowledge": [
+    "A condition that switches a bug on and off narrows the search more than a condition that has no effect"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The cart works after a reload while the user is signed in", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An app often stores the cart of a guest and of a signed-in user in different places", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It rules out a browser-specific fault, which is useful in a report about a web page.",
+      "assumptions": ["The browser is the main suspect"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It removes one suspect but hides that the cart works for a signed-in user, so the AI still searches the whole cart.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "It shows that the fault is not in the data of one product.",
+      "assumptions": ["Product data is a likely suspect"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Read alone it even suggests that the cart always fails, while the signed-in lamp stayed. It does not point to where the fault is.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "It gives the exact condition of the failure and implies the working case.",
+      "assumptions": [],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Among the varied conditions, only the sign-in state changes the result.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A cart that is held only in page memory does vanish on a reload, so this names a common mechanism.",
+      "assumptions": ["The user confirmed the mechanism"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It is a guess and not an observation. It also fails to explain why the signed-in cart survives the same reload.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

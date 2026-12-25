@@ -1,0 +1,41 @@
+{
+  "questionKey": "IB10tUF0bOej",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A rule in AGENTS.md exists only on one feature branch. What must happen today so that branches made from main tomorrow contain it?",
+  "inferredObjective": "The player can follow a file change through branches, and knows the merge direction that shares it.",
+  "inferredConcept": "A new branch contains only what its base branch contains at that moment",
+  "givenInformation": [
+    "The rule is on the pushed branch fix/dates",
+    "Four developers branch from the latest main tomorrow",
+    "Each agent reads AGENTS.md from its own branch"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The four branches start from the latest main. The rule reaches them only if main contains it, and a merge of fix/dates into main puts it there.",
+  "confidence": 0.98,
+  "decisiveClues": ["create a branch from the latest main", "Each agent reads AGENTS.md from its branch."],
+  "assumedKnowledge": ["git fetch does not change main or the working files", "A merge changes only the branch that receives it"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "All four branches start from the latest main.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A merge of X into Y puts the commits of X on Y.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The rule is pushed, so a fetch brings it to each computer.", "assumptions": ["The developers then branch from fix/dates"], "contradictsScenario": true, "standing": "wrong", "reason": "The fetch updates only the remote-tracking branch origin/fix/dates. The new branches come from main, which still lacks the rule.", "resolvedBy": "" },
+    { "answer": "B", "argument": "After the merge, main has the rule, and each branch of tomorrow inherits it.", "assumptions": ["The merge finishes today"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only step that changes the starting point of the four branches.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An agent follows a rule that it hears directly in the chat.", "assumptions": ["Agents share what one of them hears"], "contradictsScenario": true, "standing": "wrong", "reason": "It reaches one other agent, and the four agents read their own file.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A merge between the two branches brings them together.", "assumptions": ["A merge updates both branches"], "contradictsScenario": true, "standing": "wrong", "reason": "This direction changes only fix/dates, and main stays without the rule.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

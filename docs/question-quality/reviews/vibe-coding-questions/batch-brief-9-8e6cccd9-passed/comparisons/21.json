@@ -1,0 +1,7 @@
+{
+  "questionKey": "WAElXnM7Eb61",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives separate an alt text that exists from one that is useful. The text tests this: all four images pass the check, and only \"product image\" says nothing. The type fits, because the player shows what a passed check does not cover.",
+  "flags": []
+}

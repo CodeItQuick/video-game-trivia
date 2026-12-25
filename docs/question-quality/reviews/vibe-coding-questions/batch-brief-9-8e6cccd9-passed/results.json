@@ -1,0 +1,5385 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "8e6cccd9",
+  "promptVersion": "reviewer-brief-9",
+  "date": "2026-12-25T21:56:34.509Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 1,
+      "questionKey": "dGC12JoXxMcm",
+      "tags": [
+        "Builders & Skills",
+        "Missing Details"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can find the local times at which a UTC date and a local date disagree.",
+      "inferredConcept": "A calendar date depends on the time zone in which an instant is read.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "which runs in UTC",
+        "from the customer's browser",
+        "for a customer in New York"
+      ],
+      "assumedKnowledge": [
+        "New York is four or five hours behind UTC"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": true,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 39,
+        "questionWords": 9,
+        "answerWords": 32,
+        "totalWords": 80,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        },
+        {
+          "about": "knowledge",
+          "explanation": "The intent has needsSoftwareKnowledge true, and the reviewer says that a reader with no software knowledge finds the answer.",
+          "recommendation": "Make the answer depend on the requiredKnowledge of the intent, or correct the intent."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 2,
+      "questionKey": "Bsij0Jts79l/",
+      "tags": [
+        "Checking Unread Code",
+        "Paper Record"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.99,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can choose test data that separates a row count from a count of one column.",
+      "inferredConcept": "SQL aggregates over a column skip NULL values, while COUNT(*) counts rows.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "SELECT COUNT(phone) FROM users;",
+        "the total number of users"
+      ],
+      "assumedKnowledge": [
+        "COUNT(column) ignores NULL",
+        "In PostgreSQL an empty string is not NULL",
+        "COUNT(column) keeps duplicates without DISTINCT"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 25,
+        "questionWords": 11,
+        "answerWords": 28,
+        "totalWords": 64,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 3,
+      "questionKey": "5IWvk7gtIWZR",
+      "tags": [
+        "Iteration & Repair",
+        "Fault Reports"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can read a cookie lifetime and turn an intermittent bug into exact steps.",
+      "inferredConcept": "State with a fixed lifetime disappears when it expires, so the elapsed time is a step of the reproduction.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "Max-Age=3600",
+        "which it sets once, with the first item"
+      ],
+      "assumedKnowledge": [
+        "Max-Age is a number of seconds",
+        "A cookie with Max-Age survives a browser restart",
+        "Tabs of one browser share cookies"
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 32,
+        "questionWords": 10,
+        "answerWords": 25,
+        "totalWords": 67,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 4,
+      "questionKey": "lb3UX1g9UAYr",
+      "tags": [
+        "Prototype to Production",
+        "Separate Customers"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can see that a query without a tenant filter shows the data of another customer.",
+      "inferredConcept": "In a shared database, each query must limit its rows to the current tenant.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "Now company B joins company A in the same database",
+        "WHERE status = 'open'",
+        "The invoice page shows every row that this query returns"
+      ],
+      "assumedKnowledge": [
+        "How WHERE and ORDER BY act, with ascending order as the default"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": true,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 35,
+        "questionWords": 7,
+        "answerWords": 27,
+        "totalWords": 69,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        },
+        {
+          "about": "knowledge",
+          "explanation": "The intent has needsSoftwareKnowledge true, and the reviewer says that a reader with no software knowledge finds the answer.",
+          "recommendation": "Make the answer depend on the requiredKnowledge of the intent, or correct the intent."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 5,
+      "questionKey": "aVcPdkJhrB/H",
+      "tags": [
+        "Checking Unread Code",
+        "Missing Values"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.99,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can trace how a missing value silently changes an average in JavaScript.",
+      "inferredConcept": "Implicit coercion turns a missing value into zero, so a calculation gives a wrong result with no error.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "const ratings = [5, 5, null];",
+        "sum += rating;",
+        "ratings.length"
+      ],
+      "assumedKnowledge": [
+        "null becomes 0 in a numeric addition",
+        "undefined, not null, gives NaN",
+        "The length of an array includes null elements"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 23,
+        "questionWords": 8,
+        "answerWords": 14,
+        "totalWords": 45,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 6,
+      "questionKey": "Kr07X7+HK9c7",
+      "tags": [
+        "Checking Unread Code",
+        "Limit of a Rule"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.99,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can find the boundary value at which a Python range check disagrees with an inclusive spec.",
+      "inferredConcept": "Half-open intervals exclude their upper bound, so tests must cover the boundary values.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "including both limits",
+        "range(3, 20)"
+      ],
+      "assumedKnowledge": [
+        "The end of a Python range is excluded and its start is included"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [
+          {
+            "quote": ", and a name with 10 characters passes",
+            "reason": "The result for 10 characters follows from the code, and no answer uses it."
+          }
+        ],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 25,
+        "questionWords": 9,
+        "answerWords": 16,
+        "totalWords": 50,
+        "removableWords": 8
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 7,
+      "questionKey": "otLV7NJe/Ejl",
+      "tags": [
+        "Iteration & Repair",
+        "Time Zones"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can tell where date formatting runs, and so which time zone it uses.",
+      "inferredConcept": "Code uses the environment of the machine that runs it, so server rendering uses the settings of the server.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "This Express code builds the page",
+        ".toLocaleDateString('en-US')",
+        "res.send(`<p>${day}</p>`)"
+      ],
+      "assumedKnowledge": [
+        "Express code runs on the server",
+        "toLocaleDateString uses the time zone of its runtime by default",
+        "A JavaScript Date holds an instant and no time zone",
+        "'en-US' sets the format and not the time zone"
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 29,
+        "questionWords": 9,
+        "answerWords": 24,
+        "totalWords": 62,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 8,
+      "questionKey": "kPbGhYHBUZgB",
+      "tags": [
+        "Prototype to Production",
+        "Long Running Apps"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can find a memory leak in a module-level collection that only grows.",
+      "inferredConcept": "Garbage collection cannot free objects that a long-lived reference still reaches.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "const recent = [];",
+        "recent.push(rows);",
+        "its memory use climbs all week"
+      ],
+      "assumedKnowledge": [
+        "A module-level variable lives until the process ends",
+        "The garbage collector frees only objects that nothing references",
+        "res.json does not keep the data after it sends the response"
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 20,
+        "questionWords": 8,
+        "answerWords": 27,
+        "totalWords": 55,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 9,
+      "questionKey": "/e+vIN3f5pZN",
+      "tags": [
+        "Prototype to Production",
+        "Many Users at Once"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can see that a table without a unique constraint accepts a double booking.",
+      "inferredConcept": "A check in the interface becomes stale, so the database must enforce uniqueness itself.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "The button only runs an INSERT into this table",
+        "id SERIAL PRIMARY KEY",
+        "slot TIMESTAMP NOT NULL"
+      ],
+      "assumedKnowledge": [
+        "A primary key makes only its own column unique",
+        "SERIAL gives each row a new id",
+        "NOT NULL rejects only missing values",
+        "INSERT never overwrites a row by itself"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 40,
+        "questionWords": 9,
+        "answerWords": 30,
+        "totalWords": 79,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 11,
+      "questionKey": "jfnHgVobA895",
+      "tags": [
+        "Builders & Skills",
+        "Word Meanings"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can turn a vague word in a prompt into a precise, checkable rule that covers the case that slipped through.",
+      "inferredConcept": "Replace an ambiguous term in a requirement with an exact condition that covers the edge cases",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "a saved name that is just three spaces",
+        "if (name === '')"
+      ],
+      "assumedKnowledge": [
+        "trim() removes whitespace at both ends of a string",
+        "A string of three spaces has length 3"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 26,
+        "questionWords": 10,
+        "answerWords": 36,
+        "totalWords": 72,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 12,
+      "questionKey": "tnzMDNInYTqV",
+      "tags": [
+        "Builders & Skills",
+        "Hidden Rules"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player reads 429 as rate limiting and knows that the limit itself is the input that a throttling fix needs.",
+      "inferredConcept": "Diagnose the failure from the status code, then get the external constraint before you request a fix",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "GET /customers/119 429"
+      ],
+      "assumedKnowledge": [
+        "HTTP 429 means Too Many Requests",
+        "Missing credentials, forbidden records and unknown IDs give 401, 403 and 404"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 16,
+        "questionWords": 12,
+        "answerWords": 28,
+        "totalWords": 56,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 13,
+      "questionKey": "JpXsnzT/5CVu",
+      "tags": [
+        "Builders & Skills",
+        "Second Language"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player separates a login check from an ownership check, and sees that a translation does not add an absent requirement.",
+      "inferredConcept": "Authentication does not give object-level authorization, and an unstated requirement stays unstated in any wording",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "says that invoice pages need a login",
+        "a logged-in customer",
+        "sees another customer's invoice",
+        "exact English translation"
+      ],
+      "assumedKnowledge": [
+        "Authentication proves identity, and authorization decides what that identity can access"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 39,
+        "questionWords": 8,
+        "answerWords": 20,
+        "totalWords": 67,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 15,
+      "questionKey": "YDePu36Mp+cv",
+      "tags": [
+        "Whole-App Generation",
+        "Missing Storage"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player reads generated code and sees that the success message has no save operation behind it.",
+      "inferredConcept": "A success message is not evidence that the operation ran, so trace the code path of the effect",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "event.preventDefault();",
+        "const booking = new FormData(event.target);",
+        "setMessage('Booking saved!');"
+      ],
+      "assumedKnowledge": [
+        "preventDefault() stops the native form submit and the page load",
+        "new FormData() only collects the values and sends nothing"
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 20,
+        "questionWords": 7,
+        "answerWords": 36,
+        "totalWords": 63,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 16,
+      "questionKey": "ATNEiIomg83I",
+      "tags": [
+        "Whole-App Generation",
+        "Shared Data"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can design a check that separates server persistence from local browser storage.",
+      "inferredConcept": "Test persistence from a client that shares no local state with the one that made the change",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "if the server stored it, or only your browser",
+        "needs no login"
+      ],
+      "assumedKnowledge": [
+        "localStorage survives a hard reload, a new tab and a browser restart",
+        "A private window has separate storage"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 38,
+        "questionWords": 10,
+        "answerWords": 31,
+        "totalWords": 79,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 17,
+      "questionKey": "Ckgd0My0CsAV",
+      "tags": [
+        "Whole-App Generation",
+        "Display and Storage"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player reads a 401 in a server log as a failed authentication and not as a routing, validation or server error.",
+      "inferredConcept": "HTTP status codes identify the class of a failure",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "PATCH /api/profile 401"
+      ],
+      "assumedKnowledge": [
+        "401 means missing or invalid authentication",
+        "404, 500 and 400 or 422 stand for the other three causes"
+      ],
+      "judged": {
+        "difficulty": "Beginner",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [
+          {
+            "quote": "The profile page shows the new address, but a reload brings the old one back.",
+            "reason": "The status code alone decides the answer and rejects the other three. Each wrong answer also fits this symptom."
+          }
+        ],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 38,
+        "questionWords": 7,
+        "answerWords": 25,
+        "totalWords": 70,
+        "removableWords": 15
+      },
+      "intentFindings": [],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 18,
+      "questionKey": "+vNrJOQOEeoy",
+      "tags": [
+        "Whole-App Generation",
+        "Example Data"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player concludes that displayed data with no stored rows must come from the code, and looks for mock data.",
+      "inferredConcept": "Trace displayed data to its source, because generated interfaces can contain placeholder data",
+      "solutionMethod": "elimination",
+      "decisiveClues": [
+        "the app's only database",
+        "It returns 0"
+      ],
+      "assumedKnowledge": [
+        "A SELECT or an inner or left JOIN from an empty table gives no customer rows",
+        "Agents often fill a generated interface with sample data"
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 25,
+        "questionWords": 12,
+        "answerWords": 23,
+        "totalWords": 60,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 19,
+      "questionKey": "jOFR1apgf8PZ",
+      "tags": [
+        "Checking Unread Code",
+        "Trusted Record"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Which file contains the output of the new function, so that a bug is visible in it?",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The words \"trusted\" and \"expected.json\" show that the file is a reference. Under this reading A, B and D are also equal, so no single answer remains."
+        }
+      ],
+      "inferredObjective": "The player knows that a snapshot made by the code under test cannot expose its bugs, and finds the last snapshot from the trusted code.",
+      "inferredConcept": "A test oracle must be independent of the code that it checks",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "replaced your trusted totals() function",
+        "b81d0e4 Replace totals() with AI version",
+        "7c52ab9 Regenerate expected.json"
+      ],
+      "assumedKnowledge": [
+        "git log shows the newest commit first",
+        "A snapshot from the code under test repeats its bugs"
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "medium",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": [
+          {
+            "quote": "a fixed orders.csv",
+            "developerSays": "an orders.csv that never changes"
+          },
+          {
+            "quote": "Which expected.json can reveal a bug in the new totals()?",
+            "developerSays": "Which version of expected.json do you compare the new output with to find a bug in totals()?"
+          }
+        ]
+      },
+      "measured": {
+        "setupWords": 25,
+        "questionWords": 10,
+        "answerWords": 22,
+        "totalWords": 57,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 21,
+      "questionKey": "WAElXnM7Eb61",
+      "tags": [
+        "Checking Unread Code",
+        "Picture Labels"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "An empty alt is a missing description, so the divider needs text.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The file name divider.svg shows a decorative image, and an empty alt is the standard mark for one."
+        }
+      ],
+      "inferredObjective": "The player can judge the quality of alt text by hand, where an automated check only sees that the attribute exists.",
+      "inferredConcept": "An automated check proves that a value is present, not that the value is meaningful",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "alt=\"product image\"",
+        "lamp-photo.jpg"
+      ],
+      "assumedKnowledge": [
+        "An empty alt is correct for a decorative image, because a screen reader skips it",
+        "The alt text of an icon in a button names the action"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": true,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 14,
+        "questionWords": 12,
+        "answerWords": 11,
+        "totalWords": 37,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        },
+        {
+          "about": "knowledge",
+          "explanation": "The intent has needsSoftwareKnowledge true, and the reviewer says that a reader with no software knowledge finds the answer.",
+          "recommendation": "Make the answer depend on the requiredKnowledge of the intent, or correct the intent."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 22,
+      "questionKey": "MgjAmmNqB/F/",
+      "tags": [
+        "Iteration & Repair",
+        "Comparing Cases"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can find a unit error in a size limit by comparing the computed limit with the sizes of the two files.",
+      "inferredConcept": "A limit and the measured value must use the same unit",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "file.size > 5 * 1024",
+        "Maximum size: 5 MB",
+        "3 KB test image",
+        "2 MB photo"
+      ],
+      "assumedKnowledge": [
+        "The size property of a File object is a number of bytes"
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [
+          {
+            "quote": ", also on your laptop",
+            "reason": "It excludes a difference between machines, but no answer names one. The code alone explains the result."
+          }
+        ],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 26,
+        "questionWords": 9,
+        "answerWords": 24,
+        "totalWords": 59,
+        "removableWords": 5
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 23,
+      "questionKey": "rBHGqr/cZUAy",
+      "tags": [
+        "Iteration & Repair",
+        "Input Values"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can predict which input strings Number() cannot convert, and so knows which input value to report with the bug.",
+      "inferredConcept": "Strict string-to-number conversion rejects human number formatting",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "Number(priceField.value)",
+        "the total shows NaN"
+      ],
+      "assumedKnowledge": [
+        "Number() returns NaN for a string with a comma",
+        "Number() ignores spaces at the start and the end of a string"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [
+          {
+            "quote": "So far, the AI has the code and a screenshot of the total.",
+            "reason": "What the AI already has does not change which string gives NaN."
+          }
+        ],
+        "unclearPhrases": [
+          {
+            "quote": "Which typed price in your report would explain the NaN?",
+            "developerSays": "Which typed price causes the NaN?"
+          }
+        ]
+      },
+      "measured": {
+        "setupWords": 39,
+        "questionWords": 10,
+        "answerWords": 22,
+        "totalWords": 71,
+        "removableWords": 13
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "brevity",
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 24,
+      "questionKey": "lpWKUdCuipfF",
+      "tags": [
+        "Iteration & Repair",
+        "Slow Pages"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The AI times the data endpoint behind the page, which takes nine seconds.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup says that it \"times each page with curl\", and the AI does not know about the rows."
+        }
+      ],
+      "inferredObjective": "The player knows that curl times one HTTP response and misses the work that a browser does after it.",
+      "inferredConcept": "A measuring tool sees only the part of the process that it executes",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "opens at once",
+        "while its JavaScript fetches the rows",
+        "times each page with curl"
+      ],
+      "assumedKnowledge": [
+        "curl downloads the response of a URL and does not execute scripts in it"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [
+          {
+            "quote": "You tell the AI only that \"a page is slow\", so it",
+            "reason": "It explains why the AI picks a poor measurement. The time that curl reports is the same without it."
+          }
+        ],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 36,
+        "questionWords": 10,
+        "answerWords": 32,
+        "totalWords": 78,
+        "removableWords": 12
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 25,
+      "questionKey": "7dqtpxBrRmB3",
+      "tags": [
+        "Iteration & Repair",
+        "Hidden Settings"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can place a fault in the production configuration when the same code behaves correctly on a laptop.",
+      "inferredConcept": "Configuration belongs to each environment and does not travel with the code",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "You put a new payment URL in .env",
+        "Your laptop calls the new URL",
+        "the production server still calls the old one"
+      ],
+      "assumedKnowledge": [
+        "A .env file is usually not committed or deployed, and the host has its own environment variables"
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 36,
+        "questionWords": 11,
+        "answerWords": 24,
+        "totalWords": 71,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 26,
+      "questionKey": "dwz5bgX9/vB1",
+      "tags": [
+        "Prototype to Production",
+        "Failure of Another System"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can read a 503 as a temporary server failure and choose a safe retry that loses no order.",
+      "inferredConcept": "Retry a transient failure from durable storage when the operation is idempotent",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "The API ignores duplicate orders.",
+        "POST /v1/shipments 503"
+      ],
+      "assumedKnowledge": [
+        "503 is Service Unavailable, a temporary fault on the server side",
+        "4xx codes report a problem with the request or the key"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [
+          {
+            "quote": "Every demo order worked, but today",
+            "reason": "The status codes in the log decide the answer. The success of the demo is only background."
+          }
+        ],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 23,
+        "questionWords": 11,
+        "answerWords": 35,
+        "totalWords": 69,
+        "removableWords": 6
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 27,
+      "questionKey": "JbXpJCtj0UPR",
+      "tags": [
+        "Prototype to Production",
+        "Growing Data"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Something increases with each new visit, and not with the size of the table.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The words \"as the table grows\" name the size of the table as the cause."
+        }
+      ],
+      "inferredObjective": "The player can trace a request and see that a limit in application code does not limit what the database returns.",
+      "inferredConcept": "Filter data at its source, or the cost follows the total size and not the result size",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "SELECT * FROM audit_log ORDER BY id",
+        "rows.slice(-50)"
+      ],
+      "assumedKnowledge": [
+        "A query with no LIMIT returns each row to the application",
+        "slice(-50) keeps the last 50 elements of an array already in memory"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [
+          {
+            "quote": ", and you may never delete any",
+            "reason": "The question already says that the table grows, and no answer proposes to delete rows."
+          }
+        ],
+        "unclearPhrases": [
+          {
+            "quote": "What grows for each visit as the table grows?",
+            "developerSays": "Which cost of a page visit increases as the table grows?"
+          }
+        ]
+      },
+      "measured": {
+        "setupWords": 22,
+        "questionWords": 9,
+        "answerWords": 32,
+        "totalWords": 63,
+        "removableWords": 7
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "brevity",
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 28,
+      "questionKey": "1yjyBO3SlpXq",
+      "tags": [
+        "Prototype to Production",
+        "Cost of a Fault"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "A wrong id is an id that does not exist, so the request fails.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The question asks for a difference between the scripts, and the shared url path gives a missing id the same chance of a 404 in both."
+        }
+      ],
+      "inferredObjective": "The player can compare the damage of the same bug in a read and in a write, and set the amount of testing by that damage.",
+      "inferredConcept": "The risk of a change depends on the damage that an undetected fault causes, and a write causes more than a read",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "method: 'GET'",
+        "method: 'PUT', body",
+        "get their user ids from the same function"
+      ],
+      "assumedKnowledge": [
+        "GET reads a resource, and PUT replaces it"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "medium",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 23,
+        "questionWords": 13,
+        "answerWords": 24,
+        "totalWords": 60,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 29,
+      "questionKey": "ZHKWjmOimo6s",
+      "tags": [
+        "Builders & Skills",
+        "Visible Results"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can see that a catch block that ignores its error object removes the information needed to find the fault.",
+      "inferredConcept": "An error handler must keep the details of the original error",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "catch (error)",
+        "console.log('Report failed');"
+      ],
+      "assumedKnowledge": [
+        "An Error object has a message and a stack trace that names the failed call",
+        "An exception jumps directly to the catch block"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 16,
+        "questionWords": 10,
+        "answerWords": 39,
+        "totalWords": 65,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 30,
+      "questionKey": "Gkw69hLNV2CW",
+      "tags": [
+        "Builders & Skills",
+        "Order of Parts"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The check must cover more features of the notes page in general.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the next step \"reads the notes from the database\", so storage is the property to check."
+        }
+      ],
+      "inferredObjective": "The player can choose a test that separates data held in the page from data that was saved.",
+      "inferredConcept": "Verify persistence with a fresh read, because the current view can show state that was never stored",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "it appears in the list",
+        "reads the notes from the database"
+      ],
+      "assumedKnowledge": [
+        "A page can add an item to its list in memory without a save on the server",
+        "A reload clears the state in memory and loads the data again"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 34,
+        "questionWords": 12,
+        "answerWords": 43,
+        "totalWords": 89,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 32,
+      "questionKey": "+1iP9DaCr4PO",
+      "tags": [
+        "Whole-App Generation",
+        "Hidden Failures"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can predict that try/catch does not catch the rejection of a promise that nobody awaits, so the success text appears.",
+      "inferredConcept": "An error of an asynchronous operation reaches the caller only if the caller waits for the result.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "sendMail is an async function",
+        "sendMail(message);",
+        "sendMail rejects"
+      ],
+      "assumedKnowledge": [
+        "try/catch catches a promise rejection only when the promise is awaited."
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 27,
+        "questionWords": 11,
+        "answerWords": 16,
+        "totalWords": 54,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 33,
+      "questionKey": "/LJKF/zK0jxH",
+      "tags": [
+        "Whole-App Generation",
+        "Missing Packages"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can read an install log and trace a missing module to a dependency that was installed locally but never recorded.",
+      "inferredConcept": "A dependency that exists only on one machine and not in the manifest breaks each other installation.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "runs on your laptop",
+        "Successfully installed python-dotenv-1.0.1",
+        "No module named 'requests'"
+      ],
+      "assumedKnowledge": [
+        "pip install -r installs what the file lists, and a manual pip install does not change the file.",
+        "pip stops with an error when it cannot find a pinned version."
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 16,
+        "questionWords": 9,
+        "answerWords": 32,
+        "totalWords": 57,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 34,
+      "questionKey": "gmt7BwzSBk4u",
+      "tags": [
+        "Whole-App Generation",
+        "Clean Start"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.9,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The operating system of the client is unknown.",
+          "resolvedBy": "Name the operating system of the client. The fresh machine stays the best evidence without it."
+        }
+      ],
+      "otherReadings": [],
+      "inferredObjective": "The player can pick the test environment that shares the least hidden state with the developer machine.",
+      "inferredConcept": "A test predicts a result only as well as its environment matches the target environment.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "clone the repository",
+        "on a new computer"
+      ],
+      "assumedKnowledge": [
+        "A GitHub-hosted runner is a new virtual machine for each job.",
+        "A new clone on the same laptop still uses its global packages, environment variables and local services.",
+        "A staging server keeps configuration from earlier deployments."
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 27,
+        "questionWords": 11,
+        "answerWords": 28,
+        "totalWords": 66,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 35,
+      "questionKey": "qENREFzv4mIv",
+      "tags": [
+        "Whole-App Generation",
+        "Hidden Requirements"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.99,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can compare the requested module name with the file list and find a letter-case mismatch that macOS hides.",
+      "inferredConcept": "A tolerant environment can hide a defect that a stricter environment shows.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "orderTotal.js",
+        "Cannot find module './ordertotal'"
+      ],
+      "assumedKnowledge": [
+        "The default macOS file system ignores the case of file names, and Linux file systems normally do not."
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": true,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 21,
+        "questionWords": 14,
+        "answerWords": 22,
+        "totalWords": 57,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        },
+        {
+          "about": "knowledge",
+          "explanation": "The intent has needsSoftwareKnowledge true, and the reviewer says that a reader with no software knowledge finds the answer.",
+          "recommendation": "Make the answer depend on the requiredKnowledge of the intent, or correct the intent."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 36,
+      "questionKey": "a6oIrtYQTDLE",
+      "tags": [
+        "Checking Unread Code",
+        "Screenshot Test"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can see that a handler changes only client state and never the stored data.",
+      "inferredConcept": "A change of the local view is not a change of the source of truth.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "loads its entries from an API",
+        "The click runs only this function",
+        "setEntries("
+      ],
+      "assumedKnowledge": [
+        "React state exists only in the memory of the page, and a reload discards it."
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 34,
+        "questionWords": 7,
+        "answerWords": 34,
+        "totalWords": 75,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 37,
+      "questionKey": "kg/ThF8AYq0P",
+      "tags": [
+        "Checking Unread Code",
+        "Untested Path"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can read an unconditional write to a keyed object and predict the loss of the old value.",
+      "inferredConcept": "A write without an existence check overwrites the existing record.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "accounts[email] = { name, orders: [] };",
+        "saveAccounts(accounts);",
+        "The accounts object also holds the paid orders"
+      ],
+      "assumedKnowledge": [
+        "An assignment to an existing key of a JavaScript object replaces the value without an error."
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [
+          {
+            "quote": "It passes ten tests, and each test uses a new email.",
+            "reason": "The code alone decides the answer. The sentence only explains why nobody saw the defect."
+          }
+        ],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 26,
+        "questionWords": 12,
+        "answerWords": 29,
+        "totalWords": 67,
+        "removableWords": 11
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 38,
+      "questionKey": "6Onsz/oaW1lJ",
+      "tags": [
+        "Checking Unread Code",
+        "Game Rules"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.99,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can find the range of a random integer expression and see the off-by-one error against a six-sided die.",
+      "inferredConcept": "Compare the range of values that code can produce with the range that the requirement needs.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "Math.floor(Math.random() * 6)",
+        "Each roll comes from this line"
+      ],
+      "assumedKnowledge": [
+        "Math.random() never returns 1, and Math.floor rounds down."
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [
+          {
+            "quote": "It starts, and a few turns run without errors.",
+            "reason": "The range of the expression decides the answer with or without this sentence."
+          }
+        ],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 25,
+        "questionWords": 9,
+        "answerWords": 30,
+        "totalWords": 64,
+        "removableWords": 9
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 40,
+      "questionKey": "q/CbbLFDzrt+",
+      "tags": [
+        "Iteration & Repair",
+        "Shared Code"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.99,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can see that an event handler property holds one function, so a second assignment removes the first handler.",
+      "inferredConcept": "A slot that holds one value loses the old value at each new assignment.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "document.onkeydown = handleMenuKey;",
+        "document.onkeydown = handleSearchKey;",
+        "only S works"
+      ],
+      "assumedKnowledge": [
+        "An on-event property keeps one handler, and addEventListener can register several."
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 31,
+        "questionWords": 8,
+        "answerWords": 30,
+        "totalWords": 69,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 41,
+      "questionKey": "EypR9dH3crKH",
+      "tags": [
+        "Iteration & Repair",
+        "New Information"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The error says that the email itself is undefined",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The words \"properties of undefined (reading 'email')\" put undefined before the property read"
+        }
+      ],
+      "inferredObjective": "The player can read a JavaScript TypeError and name the value that is undefined.",
+      "inferredConcept": "An error about reading a property names the property, and the undefined value is the object before the dot.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "Cannot read properties of undefined (reading 'email')",
+        "send(user.email)"
+      ],
+      "assumedKnowledge": [
+        "In this error, the word in parentheses is the property that was read, and undefined is the object that it was read from"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 24,
+        "questionWords": 10,
+        "answerWords": 26,
+        "totalWords": 60,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 42,
+      "questionKey": "NSNAGyz0luvi",
+      "tags": [
+        "Iteration & Repair",
+        "Change of Goal"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The task is to deliver a working CSV file tonight",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The words \"in any format\" drop the need for CSV"
+        }
+      ],
+      "inferredObjective": "The player can see which code path is known to work and use it instead of one more repair of the broken path.",
+      "inferredConcept": "When a deadline is near, meet the real need through a part that already works and go around the broken part.",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "The app lists all orders on screen",
+        "in any format",
+        "has been empty since the first version",
+        "res.json(await getOrders());"
+      ],
+      "assumedKnowledge": [
+        "A GET route that returns JSON can be opened in a browser and saved",
+        "A different client does not change what the server computes"
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "medium",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 34,
+        "questionWords": 10,
+        "answerWords": 22,
+        "totalWords": 66,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 43,
+      "questionKey": "RriZfZA3kBf0",
+      "tags": [
+        "Prototype to Production",
+        "Old and New Side by Side"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "A wrong new total means a crash of newTotal",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The question says \"wrong new totals\", and the code already returns oldTotal after a crash"
+        }
+      ],
+      "inferredObjective": "The player can design a parallel run of old and new code, where the old result stays in use and differences go to the log.",
+      "inferredConcept": "Shadow comparison: run the replacement beside the trusted version and compare the outputs before the switch.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "oldTotal is correct",
+        "without charging customers for them",
+        "} catch (err) {"
+      ],
+      "assumedKnowledge": [
+        "A catch block runs only on a thrown error, and a wrong value does not throw"
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 16,
+        "questionWords": 14,
+        "answerWords": 38,
+        "totalWords": 68,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 44,
+      "questionKey": "oxr3qFADwTrq",
+      "tags": [
+        "Prototype to Production",
+        "Hidden Faults"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The rows get lost later, when the server handles the import",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The code shows the skip in the catch block of the page, before any server is involved"
+        }
+      ],
+      "inferredObjective": "The player can tell that code in a click handler runs in the browser, so its console output stays on the machine of the user.",
+      "inferredConcept": "A log shows only the errors of the place where the code runs, so an empty log is no proof of success elsewhere.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "The page contains this code",
+        "button.addEventListener('click'",
+        "console.error('Row skipped', err);"
+      ],
+      "assumedKnowledge": [
+        "DOM event handlers run in the browser",
+        "console.error in a browser writes to the local developer console and not to the server"
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [
+          {
+            "quote": "a teammate wants to roll your import page out to everyone",
+            "reason": "The question is about the missing log entries, and the rollout plan changes no step to the answer"
+          }
+        ],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 27,
+        "questionWords": 11,
+        "answerWords": 36,
+        "totalWords": 74,
+        "removableWords": 11
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 45,
+      "questionKey": "f5IwqGDh+Y+p",
+      "tags": [
+        "Prototype to Production",
+        "Step by Step Release"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Release to 20 percent of the users",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The words \"you can help 20 users today\" give a count and not a percentage"
+        }
+      ],
+      "inferredObjective": "The player can size a gradual rollout by the support capacity and check which users a modulo condition selects.",
+      "inferredConcept": "Limit the reach of a release to the number of failures that you can handle, and verify the size of the selected group.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "2,000 users, with ids from 1 to 2000",
+        "you can help 20 users today",
+        "as many users as you can help"
+      ],
+      "assumedKnowledge": [
+        "The remainder operator %, and how large a share of ids a condition on it selects"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "medium",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [
+          {
+            "quote": "Your new login page worked for five teammates.",
+            "reason": "The size of the group follows from the capacity and the ids, and the test by teammates is not used"
+          }
+        ],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 42,
+        "questionWords": 14,
+        "answerWords": 20,
+        "totalWords": 76,
+        "removableWords": 8
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 46,
+      "questionKey": "WJ0CadThnVPb",
+      "tags": [
+        "Prototype to Production",
+        "No Way Back"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The most feedback as early as possible is the only goal",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The question also asks that a wrong price stays \"easy to correct\""
+        }
+      ],
+      "inferredObjective": "The player can order releases by how fast each platform can be corrected.",
+      "inferredConcept": "Release first where a change is quick to reverse, and use what you learn before the release that is hard to reverse.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "ships inside both your website and your mobile app",
+        "early feedback",
+        "easy to correct"
+      ],
+      "assumedKnowledge": [
+        "A deployed website is corrected for all users at once",
+        "A released mobile app stays on phones until a store release and an update by the user"
+      ],
+      "judged": {
+        "difficulty": "Expert",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 36,
+        "questionWords": 13,
+        "answerWords": 26,
+        "totalWords": 75,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Expert, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 47,
+      "questionKey": "asvNoZtWXhPT",
+      "tags": [
+        "Builders & Skills",
+        "Joined Parts"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The result is the number 21, so the function goes wrong on larger quantities",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The user types 2, a single digit, and the result \"21\" has quotes"
+        }
+      ],
+      "inferredObjective": "The player can see from call results that one function returns a string and the other was tried only with a number.",
+      "inferredConcept": "Separate checks prove little about a connection when the test input differs from the real output of the other part.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "readQuantity(); // \"2\"",
+        "addFreeItem(2); // 3",
+        "addFreeItem(readQuantity()); // \"21\""
+      ],
+      "assumedKnowledge": [
+        "In JavaScript, + between a string and a number joins them as text"
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 15,
+        "questionWords": 7,
+        "answerWords": 35,
+        "totalWords": 57,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 48,
+      "questionKey": "21f66vNphFYA",
+      "tags": [
+        "Builders & Skills",
+        "Asking the User"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.99,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The label is a fallback text for an icon that does not load",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The attribute name aria-label, which browsers never show on the page"
+        }
+      ],
+      "inferredObjective": "The player knows that aria-label gives a control its name for assistive technology, although no code of the project reads it.",
+      "inferredConcept": "Code without a reference in the repository can still have a consumer outside it.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "aria-label=\"Delete invoice\"",
+        "a button that shows only an icon"
+      ],
+      "assumedKnowledge": [
+        "aria-label has no visible effect and is read by assistive technology such as screen readers"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 31,
+        "questionWords": 10,
+        "answerWords": 32,
+        "totalWords": 73,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 51,
+      "questionKey": "B7RG0470m9ue",
+      "tags": [
+        "Whole-App Generation",
+        "Missing Settings"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player recognizes that os.environ reads an environment variable and knows how to set one in a Linux shell.",
+      "inferredConcept": "A program takes configuration and secrets from the environment of its process, so the person who runs it must set them there.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "os.environ['MAPS_KEY']",
+        "KeyError: 'MAPS_KEY'",
+        "on Linux"
+      ],
+      "assumedKnowledge": [
+        "os.environ maps the names of environment variables to their values",
+        "export sets an environment variable for child processes of a shell"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 26,
+        "questionWords": 12,
+        "answerWords": 29,
+        "totalWords": 67,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 52,
+      "questionKey": "iZsnfckNedTR",
+      "tags": [
+        "Whole-App Generation",
+        "Build Results"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that a wrong URL in a client passes the build and fails only when the request is sent.",
+      "inferredConcept": "A compiler does not check a string against an external system, so such an error appears only at run time on the path that uses it.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "Its Buy button calls the URL \"/api/tikets\"",
+        "the server has only the route \"/api/tickets\""
+      ],
+      "assumedKnowledge": [
+        "A compiler does not compare URL strings with the routes of a server",
+        "A server returns 404 for a path with no route"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 35,
+        "questionWords": 8,
+        "answerWords": 28,
+        "totalWords": 71,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 53,
+      "questionKey": "zfhlWqI+bfYo",
+      "tags": [
+        "Whole-App Generation",
+        "One Change at a Time"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that git bisect works on whole commits, so a large mixed commit limits what it can tell.",
+      "inferredConcept": "A search through history is only as precise as the units that were recorded, so small commits make faults easier to locate.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "git bisect",
+        "One commit from an agent adds three features and changes 300 lines in six files."
+      ],
+      "assumedKnowledge": [
+        "git bisect does a binary search over commits and reports the first bad one"
+      ],
+      "judged": {
+        "difficulty": "Beginner",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 36,
+        "questionWords": 13,
+        "answerWords": 12,
+        "totalWords": 61,
+        "removableWords": 0
+      },
+      "intentFindings": [],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 54,
+      "questionKey": "2UescqquLn6V",
+      "tags": [
+        "Whole-App Generation",
+        "Tracing a Fault"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.99,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player reads a SQL diff and knows that an inner join drops rows with no match in the other table.",
+      "inferredConcept": "An inner join also acts as a filter, while projection, aliases and sorting keep every row.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "+JOIN users ON users.id = notes.user_id",
+        "The old query returned all 40, but the new one returns 28."
+      ],
+      "assumedKnowledge": [
+        "JOIN means INNER JOIN and keeps only rows with a match",
+        "A column list, an alias and ORDER BY do not change the number of rows"
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 27,
+        "questionWords": 12,
+        "answerWords": 15,
+        "totalWords": 54,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 55,
+      "questionKey": "58fq7RRN4qOE",
+      "tags": [
+        "Whole-App Generation",
+        "Extend or Rebuild"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The page is a separate small app that only shares the member data",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The words \"now it needs an event sign-up page\" make the page a part of the member list app."
+        }
+      ],
+      "inferredObjective": "The player knows that an agent needs the source code of the project to extend it, and that a clone brings the related files too.",
+      "inferredConcept": "Someone who extends an existing system works best from its complete source, which shows the patterns, the dependencies and the data model together.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "now it needs an event sign-up page",
+        "a sandbox that starts empty",
+        "You can give it one thing from the current app."
+      ],
+      "assumedKnowledge": [
+        "A repository normally holds the source, the package manifest and the migrations",
+        "A production build is bundled output that is hard to edit"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [
+          {
+            "quote": "is stable, and now it",
+            "reason": "The stability of the app changes no step to the answer."
+          }
+        ],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 37,
+        "questionWords": 15,
+        "answerWords": 24,
+        "totalWords": 76,
+        "removableWords": 5
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 56,
+      "questionKey": "FtVMbKRwZSaB",
+      "tags": [
+        "Checking Unread Code",
+        "Same Device"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The first eight also connected from their own devices, so the number of users is the difference",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The words \"from her own laptop over the network\" contrast with \"on your laptop\", and the log shows a request to localhost."
+        }
+      ],
+      "inferredObjective": "The player finds a hard-coded localhost address as the cause of a failure that only remote visitors see.",
+      "inferredConcept": "localhost always means the machine that makes the request, so an address that works on the host fails on any other device.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "A ninth opens the page from her own laptop over the network.",
+        "GET http://localhost:3000/api/orders",
+        "net::ERR_CONNECTION_REFUSED"
+      ],
+      "assumedKnowledge": [
+        "localhost resolves to the machine that makes the request",
+        "Frontend code runs in the browser of the visitor"
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 40,
+        "questionWords": 12,
+        "answerWords": 33,
+        "totalWords": 85,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 58,
+      "questionKey": "+os4hcdqN6F2",
+      "tags": [
+        "Checking Unread Code",
+        "AI Bug Reports"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The form accepts a bad address because a direct POST request skips the browser check",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The words \"in this sign-up form\" and \"The form accepts\" limit the report to the form, and the form has type=\"email\"."
+        }
+      ],
+      "inferredObjective": "The player reads form markup, predicts what the browser does, and separates a true bug report from false ones.",
+      "inferredConcept": "Text next to a form control belongs to the control only when a label connects them, while other native behavior comes for free.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "<input type=\"checkbox\" name=\"news\"> Send news"
+      ],
+      "assumedKnowledge": [
+        "A click on a label activates its control, and a click on plain text does not",
+        "type=\"email\" makes the browser validate the address on submit",
+        "A button in a form submits by default",
+        "type=\"password\" masks the characters"
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "medium",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 17,
+        "questionWords": 9,
+        "answerWords": 39,
+        "totalWords": 65,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 59,
+      "questionKey": "DoLygmrR2xPV",
+      "tags": [
+        "Iteration & Repair",
+        "Small Text Fix"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.99,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player sees that a class selector does not match an element that has only an id, and corrects the selector.",
+      "inferredConcept": "A style rule takes effect only when its selector matches the element, so check the match before the declaration.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        ".cancel { color: red; }",
+        "<button id=\"cancel\">Cancel</button>"
+      ],
+      "assumedKnowledge": [
+        "In CSS, . selects a class and # selects an id",
+        "color is the property for the color of text"
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 21,
+        "questionWords": 10,
+        "answerWords": 30,
+        "totalWords": 61,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 60,
+      "questionKey": "AY45DTHZjDq7",
+      "tags": [
+        "Iteration & Repair",
+        "Unclear Sort Rule"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that a text sort compares characters and not numbers, and sees that the code did what the prompt asked.",
+      "inferredConcept": "Numbers inside text sort character by character unless somebody asks for a numeric order.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "Sort the releases by name.",
+        "a.name.localeCompare(b.name)",
+        "release-1, release-10, release-2"
+      ],
+      "assumedKnowledge": [
+        "Text comparison goes character by character, so \"10\" comes before \"2\"",
+        "An arrow function without braces returns its expression",
+        "a before b in a comparator gives ascending order"
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": [
+          {
+            "quote": "name order, which compares text",
+            "developerSays": "a sort by name, which compares the names as text"
+          }
+        ]
+      },
+      "measured": {
+        "setupWords": 24,
+        "questionWords": 6,
+        "answerWords": 38,
+        "totalWords": 68,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 61,
+      "questionKey": "j30ogwz+QmjS",
+      "tags": [
+        "Iteration & Repair",
+        "Changed Rules"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The API sends docs/prompt.md to a model for each signup, so the new text applies at once.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup says that an agent generated the API from the file, so the file is an input of the generation."
+        }
+      ],
+      "inferredObjective": "The player knows that an edit to a generation prompt does not change the running behavior until somebody regenerates or edits the code.",
+      "inferredConcept": "A change to the source of a generated artifact has no effect until the artifact is generated again.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "merge and deploy only this change, with no new agent run",
+        "-Reject users under 16."
+      ],
+      "assumedKnowledge": [
+        "A normal build compiles the code and does not regenerate it from a prompt document.",
+        "An API does not read its generation prompt at run time."
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 23,
+        "questionWords": 12,
+        "answerWords": 40,
+        "totalWords": 75,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 62,
+      "questionKey": "SBi9AaXm8Xfn",
+      "tags": [
+        "Prototype to Production",
+        "Handover"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The build also reads an uncommitted .env file on her laptop, so the build is the step at risk.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The setup mentions no such file, but it names an AWS command that always needs access from outside the clone."
+        }
+      ],
+      "inferredObjective": "The player sees that the upload needs AWS credentials and permissions that a clone does not contain.",
+      "inferredConcept": "In a handover, first test the step that depends on access outside the repository, while the owner can still help.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "from her laptop",
+        "She leaves tomorrow",
+        "a fresh clone of the repository"
+      ],
+      "assumedKnowledge": [
+        "aws s3 sync needs AWS credentials with rights on the bucket.",
+        "Credentials are not kept in a repository.",
+        "npm ci, npm test and npm run build normally need only the repository and the package registry."
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 36,
+        "questionWords": 13,
+        "answerWords": 10,
+        "totalWords": 59,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 63,
+      "questionKey": "WbTHg59FmMiq",
+      "tags": [
+        "Prototype to Production",
+        "Upkeep"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The need for a maintainer follows from the amount of code.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The table says that the converter has no network and that it works today, so its size alone creates no work."
+        }
+      ],
+      "inferredObjective": "The player can judge the maintenance risk of a tool from its lifetime and its external dependencies, not from its size.",
+      "inferredConcept": "Software that depends on an external system for a long time needs maintenance even when nobody changes it.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "| Stock dashboard | All year | Calls a vendor API |",
+        "900 lines, no network",
+        "Until Friday"
+      ],
+      "assumedKnowledge": [
+        "Vendor APIs change, expire keys and go down.",
+        "Self-contained code with stable rules keeps its behavior."
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 17,
+        "questionWords": 10,
+        "answerWords": 12,
+        "totalWords": 39,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 64,
+      "questionKey": "V+RD8B6py3X7",
+      "tags": [
+        "Prototype to Production",
+        "Handover Notes"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can trace a missing command to a tool that is installed globally on one machine and not declared in the project.",
+      "inferredConcept": "An undeclared dependency on the global environment of one machine makes a build that works only there.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "sh: tsc: command not found",
+        "the same commit builds with the same two commands"
+      ],
+      "assumedKnowledge": [
+        "tsc is the command of the TypeScript package.",
+        "npm scripts search node_modules/.bin and then the PATH.",
+        "npm ci installs exactly what the lockfile declares."
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 20,
+        "questionWords": 10,
+        "answerWords": 19,
+        "totalWords": 49,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 65,
+      "questionKey": "f9xDVLqfonsq",
+      "tags": [
+        "Builders & Skills",
+        "Written Goals"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Any behavior that annoys users is a bug, also when the spec does not mention it.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the owner accepts any API that meets the spec, and the spec has no time limit."
+        }
+      ],
+      "inferredObjective": "The player can map status codes to their classes and compare a result with a written spec.",
+      "inferredConcept": "A tester can call a result a defect only when it contradicts a stated requirement.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "An unknown order returns a client error",
+        "The product owner accepts any orders API that meets the spec."
+      ],
+      "assumedKnowledge": [
+        "4xx codes are client errors, 5xx codes are server errors and 2xx codes are success."
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 38,
+        "questionWords": 13,
+        "answerWords": 26,
+        "totalWords": 77,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 66,
+      "questionKey": "mdZUpiqXVHsn",
+      "tags": [
+        "Builders & Skills",
+        "Missing Voices"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.99,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks for a name with wrong or incomplete initials, not for an exception.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The question says 'throw an error'."
+        }
+      ],
+      "inferredObjective": "The player can trace a string split and see that a name of one word leaves the second element undefined.",
+      "inferredConcept": "Code that fits only the examples at hand fails on an input that breaks their hidden shape.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "const parts = user.name.split(' ');",
+        "return parts[0][0] + parts[1][0];"
+      ],
+      "assumedKnowledge": [
+        "split returns one element when the separator is absent.",
+        "An index past the end of an array gives undefined.",
+        "A property read on undefined throws a TypeError."
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [
+          {
+            "quote": "Your chat with an agent mentions two users, Eva Berg and Tom Ito.",
+            "reason": "The code alone decides which name throws, so the chat and the two names change no step."
+          }
+        ],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 23,
+        "questionWords": 10,
+        "answerWords": 20,
+        "totalWords": 53,
+        "removableWords": 13
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 67,
+      "questionKey": "fPaDC+BHtPTw",
+      "tags": [
+        "Builders & Skills",
+        "Subject Knowledge"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks for any statement that is true of the code, also when it is not certain to be a fault.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The question says 'fault', and the setup says that only the accountant knows the fee rules."
+        }
+      ],
+      "inferredObjective": "The player spots an assignment in a condition, works out its effect, and separates a code bug from an open business rule.",
+      "inferredConcept": "A logic error is provable from the code and the stated intent, but a business rule needs the domain expert.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "if (invoice.paidAt = null) {",
+        "charge a late fee on unpaid invoices",
+        "The accountant, who knows the fee rules, is on leave."
+      ],
+      "assumedKnowledge": [
+        "A single equals sign assigns in JavaScript.",
+        "An assignment expression returns the assigned value.",
+        "null is falsy."
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 25,
+        "questionWords": 9,
+        "answerWords": 28,
+        "totalWords": 62,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 69,
+      "questionKey": "b+V968vMi0m1",
+      "tags": [
+        "Whole-App Generation",
+        "Size of a Change"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The smallest possible pull requests are always best.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup says that CI must pass on every pull request, and the move alone breaks Cart.jsx."
+        }
+      ],
+      "inferredObjective": "The player can split work into the smallest pull requests that each leave the project in a working state.",
+      "inferredConcept": "Keep edits that depend on each other in one change, and separate a behavior change from a structural change.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "CI must pass on every pull request",
+        "you want few suspects when it fails",
+        "update the imports in Cart.jsx"
+      ],
+      "assumedKnowledge": [
+        "A moved file breaks each import that uses the old path.",
+        "CI finds a broken import in the build or the tests."
+      ],
+      "judged": {
+        "difficulty": "Expert",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 37,
+        "questionWords": 10,
+        "answerWords": 36,
+        "totalWords": 83,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Expert, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 70,
+      "questionKey": "aQ1JCDR0fbF2",
+      "tags": [
+        "Whole-App Generation",
+        "New or Old Fault"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "'Code that the stash restored' means the committed version of the three files, which git stash puts back.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The log shows the same failure before the stash, so the cause did not arrive with the stash. The fault can also be in a committed file that you did not edit."
+        }
+      ],
+      "inferredObjective": "The player knows that git stash takes uncommitted edits out of the working tree, and uses that to clear the edits of blame.",
+      "inferredConcept": "If a failure stays after you remove a change, that change is not the cause.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "You edit three tracked files",
+        "you commit nothing",
+        "$ git stash",
+        "FAIL src/deleteItem.test.js"
+      ],
+      "assumedKnowledge": [
+        "git stash saves uncommitted changes of tracked files and resets those files to HEAD."
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": [
+          {
+            "quote": "Code that the stash restored",
+            "developerSays": "Code that git stash added"
+          }
+        ]
+      },
+      "measured": {
+        "setupWords": 22,
+        "questionWords": 9,
+        "answerWords": 22,
+        "totalWords": 53,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 72,
+      "questionKey": "mmbWq0FptYpr",
+      "tags": [
+        "Whole-App Generation",
+        "Trial on Your Stack"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The language that differs most from JavaScript, or has the least training data, exposes the weakness.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The setup names the conventions of the framework as the factor: \"convention-heavy web frameworks\"."
+        }
+      ],
+      "inferredObjective": "The player recognizes which web framework relies most on conventions and picks it as the trial that carries the most information.",
+      "inferredConcept": "Test a tool where failure is most probable, not where it resembles a case that already passed.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "models failed more often in convention-heavy web frameworks than in minimal ones"
+      ],
+      "assumedKnowledge": [
+        "Rails depends on naming, folder and database conventions.",
+        "Gin, Flask and FastAPI leave the structure mostly to the developer."
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [
+          {
+            "quote": "You have time for one more trial.",
+            "reason": "The question already asks for one service, so the steps to the answer stay the same."
+          }
+        ],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 42,
+        "questionWords": 12,
+        "answerWords": 12,
+        "totalWords": 66,
+        "removableWords": 7
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 73,
+      "questionKey": "wfG9L7xpwvtV",
+      "tags": [
+        "Checking Unread Code",
+        "Tests by the Author"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player reads a test, compares its expected value with the requirement, and sees that the test asserts the faulty behavior.",
+      "inferredConcept": "A green test proves only that the code matches the assertion, and the assertion itself can contradict the requirement.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "Only logged-in users may read invoices.",
+        "invoices without login",
+        "expect(res.status).toBe(200);"
+      ],
+      "assumedKnowledge": [
+        "Status 200 means success, and a refused anonymous request returns 401, 403 or a redirect.",
+        "A supertest request carries no login unless the test adds one."
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 26,
+        "questionWords": 9,
+        "answerWords": 32,
+        "totalWords": 67,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 74,
+      "questionKey": "Oop3F5u8p7I8",
+      "tags": [
+        "Checking Unread Code",
+        "Backup Check"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player traces a swallowed exception and sees that the success message proves nothing.",
+      "inferredConcept": "A handler that swallows errors makes failure look the same as success.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "except Exception:\n    pass",
+        "print(\"Backup complete\")"
+      ],
+      "assumedKnowledge": [
+        "pass does nothing, and execution continues after a handled exception.",
+        "Python prints a stack trace only for an exception that nobody handles, unless code logs it."
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 19,
+        "questionWords": 10,
+        "answerWords": 27,
+        "totalWords": 56,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 75,
+      "questionKey": "ofYgzcNtziLF",
+      "tags": [
+        "Checking Unread Code",
+        "Expert Check"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The colleague takes null as no discount at all and calculates with 0 percent.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The first sentence: \"Orders without a discount value get the default of 10 percent.\""
+        }
+      ],
+      "inferredObjective": "The player finds the input for which the || operator replaces a valid value with the default.",
+      "inferredConcept": "A default based on truthiness also replaces valid falsy values, so zero is a boundary case to test.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "Orders without a discount value get the default of 10 percent.",
+        "order.discount || 10"
+      ],
+      "assumedKnowledge": [
+        "|| returns its right side for each falsy left side, and 0 is falsy.",
+        "null stands for a missing value."
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [
+          {
+            "quote": "who cannot read code",
+            "reason": "The answer depends on the hand calculation and not on the skill of the colleague."
+          }
+        ],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 40,
+        "questionWords": 10,
+        "answerWords": 24,
+        "totalWords": 74,
+        "removableWords": 4
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 76,
+      "questionKey": "F9TLD8WrPuMu",
+      "tags": [
+        "Checking Unread Code",
+        "First Wrong Step"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player explains how parseInt handles a character that is not a digit and so finds the cause of a wrong total.",
+      "inferredConcept": "A lenient parser returns the valid prefix of its input and drops the rest with no error.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "// \"1,200\"",
+        "// 1"
+      ],
+      "assumedKnowledge": [
+        "parseInt parses the leading digits and ignores the rest of the string.",
+        "parseInt knows no thousands separator and no decimal separator."
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [
+          {
+            "quote": "The price in the imported file is correct.",
+            "reason": "The question gives 1250 as the correct total, which already shows that 1200 is the right price."
+          }
+        ],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 25,
+        "questionWords": 8,
+        "answerWords": 26,
+        "totalWords": 59,
+        "removableWords": 8
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 77,
+      "questionKey": "Z5hdgnL2AZXI",
+      "tags": [
+        "Iteration & Repair",
+        "One Wrong Line"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The agent did not stage the file with git add, because a plain git diff hides staged changes.",
+          "resolvedBy": "The words \"does not stage or commit it\". No other listed command shows the prices in either case."
+        }
+      ],
+      "otherReadings": [],
+      "inferredObjective": "The player selects the Git command that compares the working copy with the committed version line by line.",
+      "inferredConcept": "Compare a change against a trusted baseline to see everything that changed, not only what was requested.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "commit the file",
+        "does not commit it",
+        "changed any other price"
+      ],
+      "assumedKnowledge": [
+        "git diff shows the content of uncommitted changes.",
+        "git status names changed files only, git log lists commits, and tsc checks types."
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 36,
+        "questionWords": 10,
+        "answerWords": 13,
+        "totalWords": 59,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 78,
+      "questionKey": "iLe2Xo3gXTxp",
+      "tags": [
+        "Iteration & Repair",
+        "Error Explanations"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player goes from the symptom to the root cause: a strict comparison between a number and a string.",
+      "inferredConcept": "A correct description of a symptom is not yet its root cause.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "id: 7",
+        "u.id === '7'"
+      ],
+      "assumedKnowledge": [
+        "=== is false for values of different types.",
+        "find returns the first matching element, or undefined when none matches."
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": [
+          {
+            "quote": "the clear explanation",
+            "developerSays": "the AI's explanation"
+          }
+        ]
+      },
+      "measured": {
+        "setupWords": 13,
+        "questionWords": 8,
+        "answerWords": 35,
+        "totalWords": 56,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 79,
+      "questionKey": "uCK+le0l/agE",
+      "tags": [
+        "Iteration & Repair",
+        "Session Notes"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player selects the context that supports debugging, which is the expected main activity of the session.",
+      "inferredConcept": "Give a tool the context that fits the work that you expect to do most.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "61 percent of their prompts were debugging requests",
+        "follows that pattern"
+      ],
+      "assumedKnowledge": [
+        "A stack trace shows the error and the calls that led to it, so it is direct evidence for debugging."
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [
+          {
+            "quote": "When students built apps on Replit",
+            "reason": "The answer needs only the fact that most prompts are debugging requests, not who sent them or on which product."
+          }
+        ],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 35,
+        "questionWords": 11,
+        "answerWords": 27,
+        "totalWords": 73,
+        "removableWords": 6
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 80,
+      "questionKey": "ZBg/HOwFYDE6",
+      "tags": [
+        "Prototype to Production",
+        "Work Without the AI"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player infers from a partial effect of a change that the same value is written in a second place.",
+      "inferredConcept": "A duplicated value goes out of step when only one of its copies changes.",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "New orders are charged 25, but their receipts say 20.",
+        "about this code"
+      ],
+      "assumedKnowledge": [
+        "A hard-coded value does not change with the constant.",
+        "A deploy starts the program again with the new value of a constant."
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [
+          {
+            "quote": "The assistant is down today.",
+            "reason": "The state of the assistant does not affect the charge, the receipt or any answer."
+          }
+        ],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 41,
+        "questionWords": 11,
+        "answerWords": 32,
+        "totalWords": 84,
+        "removableWords": 5
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 81,
+      "questionKey": "+3+Kw0a9WaNj",
+      "tags": [
+        "Prototype to Production",
+        "Platform Dependence"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can tell what a repository preserves (code, history, dependency versions, schema) from what lives only in the running database (rows).",
+      "inferredConcept": "Version control backs up code and schema, not runtime data",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "Your Git repository has the source, the lockfile and the database migrations.",
+        "A platform hosts your generated app and its database."
+      ],
+      "assumedKnowledge": [
+        "A lockfile pins exact package versions.",
+        "Migrations define the table columns and do not hold customer rows.",
+        "A Git clone includes the earlier commits."
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": true,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 35,
+        "questionWords": 8,
+        "answerWords": 23,
+        "totalWords": 66,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        },
+        {
+          "about": "knowledge",
+          "explanation": "The intent has needsSoftwareKnowledge true, and the reviewer says that a reader with no software knowledge finds the answer.",
+          "recommendation": "Make the answer depend on the requiredKnowledge of the intent, or correct the intent."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 82,
+      "questionKey": "IrkhKlleNCtQ",
+      "tags": [
+        "Prototype to Production",
+        "Keyboard Use"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.99,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that a native button fires click for keyboard activation as well as for a mouse.",
+      "inferredConcept": "Device-independent activation events for keyboard accessibility",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "A native HTML button",
+        "controls the page only with a keyboard"
+      ],
+      "assumedKnowledge": [
+        "Enter and Space on a focused native button fire a click event.",
+        "Mouse and pointer events do not fire from the keyboard."
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 31,
+        "questionWords": 15,
+        "answerWords": 4,
+        "totalWords": 50,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 83,
+      "questionKey": "zm7fNPTG9KFb",
+      "tags": [
+        "Builders & Skills",
+        "First Project"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can separate a purely visual change from changes with a security fault that the page does not show.",
+      "inferredConcept": "Match the verification method to where the risk of a change is visible",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "by looking at the page",
+        ".banner { background: gold; }",
+        "cannot read code"
+      ],
+      "assumedKnowledge": [
+        "A secret in frontend code is readable by each visitor.",
+        "A password in localStorage is readable by any script on the page.",
+        "String concatenation in SQL permits injection."
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": true,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 19,
+        "questionWords": 12,
+        "answerWords": 13,
+        "totalWords": 44,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        },
+        {
+          "about": "knowledge",
+          "explanation": "The intent has needsSoftwareKnowledge true, and the reviewer says that a reader with no software knowledge finds the answer.",
+          "recommendation": "Make the answer depend on the requiredKnowledge of the intent, or correct the intent."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 84,
+      "questionKey": "ijIFhkE6dNam",
+      "tags": [
+        "Builders & Skills",
+        "Limits of Expertise"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player sees that an API route has no authentication check and that a login on the page does not protect it.",
+      "inferredConcept": "Access control must be enforced on the server, not in the client",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "app.get('/api/samples', async (req, res) => {",
+        "res.json(await db.allSamples());",
+        "The page asks for a login, then loads the samples from this server"
+      ],
+      "assumedKnowledge": [
+        "An Express route is public unless middleware or the handler checks the caller.",
+        "SQL injection needs input that reaches a query."
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [
+          {
+            "quote": "and checked every calculation",
+            "reason": "The calculations play no part in how the data leaked or in the rejection of an answer."
+          }
+        ],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 33,
+        "questionWords": 9,
+        "answerWords": 34,
+        "totalWords": 76,
+        "removableWords": 4
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 86,
+      "questionKey": "wkTdFE2yFAFp",
+      "tags": [
+        "Whole-App Generation",
+        "What a Trial Measures"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "\"A new color\" means a color option that a developer adds, and not a color that the user picks.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The words \"color filter\" and the select show that the user picks a color. The answer is the same in both readings."
+        }
+      ],
+      "inferredObjective": "The player reads the markup and sees that nothing connects the dropdown to the list, a fault that a static image cannot show.",
+      "inferredConcept": "A visual match does not verify interactive behavior",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "This is all the code of the color filter",
+        "<select id=\"color\">",
+        "<ul id=\"products\">"
+      ],
+      "assumedKnowledge": [
+        "A select does not filter other elements without a script or a server request.",
+        "A single select preselects its first option.",
+        "An option without a value attribute uses its text as the value.",
+        "The for attribute links a label to the control with that id."
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [
+          {
+            "quote": "In a trial, an AI tool built five pages, and their screenshots matched the mockups.",
+            "reason": "The fault follows from the code of the shop page. The five earlier pages decide nothing."
+          }
+        ],
+        "unclearPhrases": [
+          {
+            "quote": "A new color leaves the product list unchanged",
+            "developerSays": "Selecting a color does not filter the product list"
+          }
+        ]
+      },
+      "measured": {
+        "setupWords": 30,
+        "questionWords": 10,
+        "answerWords": 37,
+        "totalWords": 77,
+        "removableWords": 15
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "brevity",
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 87,
+      "questionKey": "sz3H9A6LBTfo",
+      "tags": [
+        "Whole-App Generation",
+        "Comparing Versions"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player keeps the task and the tests constant and lets the new model produce its own code and results.",
+      "inferredConcept": "A fair comparison holds the task and the measure constant",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "run the same trial with the free model",
+        "prompt.md, orders.js, orders.spec.js and junit.xml"
+      ],
+      "assumedKnowledge": [
+        "A .spec.js file holds tests.",
+        "junit.xml is a report of a past test run.",
+        "orders.js is the implementation that the model wrote."
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 38,
+        "questionWords": 11,
+        "answerWords": 12,
+        "totalWords": 61,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 88,
+      "questionKey": "qzBVleAe0j1v",
+      "tags": [
+        "Whole-App Generation",
+        "Repeated Trials"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.99,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "\"The script\" in the question means generate.sh, which the setup calls a script, and not the shown loop.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "Each answer is about the loop or its commands, which are in the shown code only."
+        }
+      ],
+      "inferredObjective": "The player sees that the random step is the generation, so the generation must repeat in each round.",
+      "inferredConcept": "Repeat the variable step, not only the measurement, to estimate a failure rate",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "has an AI agent build a new app from a fixed prompt",
+        "how often the app comes out broken",
+        "./generate.sh\nfor i in {1..10}; do"
+      ],
+      "assumedKnowledge": [
+        "An AI agent can give different code for the same prompt.",
+        "A command before a shell loop runs one time."
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": [
+          {
+            "quote": "makes the script measure",
+            "developerSays": "makes this loop measure"
+          }
+        ]
+      },
+      "measured": {
+        "setupWords": 35,
+        "questionWords": 11,
+        "answerWords": 31,
+        "totalWords": 77,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 89,
+      "questionKey": "QDAVbnNdTIcU",
+      "tags": [
+        "Checking Unread Code",
+        "Joined Lists"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.99,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can trace zip and see that it pairs by position and not by name.",
+      "inferredConcept": "Positional pairing against a join on a key",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "services = [\"auth\", \"cart\"]",
+        "timings = [(\"cart\", 90), (\"auth\", 10)]",
+        "list(zip(services, timings))"
+      ],
+      "assumedKnowledge": [
+        "zip pairs elements by position and ignores their content."
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [
+          {
+            "quote": "The report shows only the correct average, 50 ms.",
+            "reason": "The trace of zip gives the answer and rejects the other three without the average."
+          }
+        ],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 27,
+        "questionWords": 9,
+        "answerWords": 33,
+        "totalWords": 69,
+        "removableWords": 9
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 91,
+      "questionKey": "Cy+AwoxliD/d",
+      "tags": [
+        "Checking Unread Code",
+        "Filled Gaps"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that GROUP BY returns no group for a day without rows, and that a chart line between two points is not data.",
+      "inferredConcept": "A missing group in an aggregate means zero source rows, and interpolation hides that gap",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "The query returns Monday 12, Tuesday 10 and Thursday 8.",
+        "GROUP BY day"
+      ],
+      "assumedKnowledge": [
+        "GROUP BY returns no row for a group that has no source rows",
+        "A line chart interpolates between its data points"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 36,
+        "questionWords": 8,
+        "answerWords": 17,
+        "totalWords": 61,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 92,
+      "questionKey": "BPmYnJcu7IP2",
+      "tags": [
+        "Checking Unread Code",
+        "One Extra Line"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can locate a bug on one side of the client-server boundary with a look at the data that crosses it.",
+      "inferredConcept": "Inspect the value at the boundary between two components to find which one is at fault",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "The server calculates the total and sends it to the browser, where JavaScript formats it.",
+        "You know the correct total."
+      ],
+      "assumedKnowledge": [
+        "The network tab shows the raw response of the server",
+        "The page HTML after JavaScript runs shows the formatted value"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 28,
+        "questionWords": 15,
+        "answerWords": 28,
+        "totalWords": 71,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "one-defensible-answer"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 93,
+      "questionKey": "I7a7YSDMbqB2",
+      "tags": [
+        "Iteration & Repair",
+        "Fresh Chat"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The file goes to a branch that the clone does not check out.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The question asks for a place that \"each new session can read\", and a clone also fetches the other branches."
+        }
+      ],
+      "inferredObjective": "The player knows which project state a fresh clone contains, and puts shared context there.",
+      "inferredConcept": "Only committed and pushed content travels to a fresh clone",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "Each session runs in the cloud on a fresh clone of your GitHub repository."
+      ],
+      "assumedKnowledge": [
+        "A stash stays in the local repository",
+        "Git does not add an ignored file to a commit by default",
+        "A new agent session does not see an earlier chat"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 32,
+        "questionWords": 15,
+        "answerWords": 29,
+        "totalWords": 76,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 94,
+      "questionKey": "2M6MGhVDTkTG",
+      "tags": [
+        "Iteration & Repair",
+        "Outdated Notes"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can read the npm error, and sees that the instruction file is out of date against package.json.",
+      "inferredConcept": "Documentation that repeats a name breaks when the source of that name changes",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "npm error Missing script: \"test:unit\"",
+        "which nobody has edited for a year"
+      ],
+      "assumedKnowledge": [
+        "npm looks up script names in package.json",
+        "A missing script means that npm started nothing"
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 31,
+        "questionWords": 6,
+        "answerWords": 35,
+        "totalWords": 72,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 95,
+      "questionKey": "IB10tUF0bOej",
+      "tags": [
+        "Iteration & Repair",
+        "Shared Decisions"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can follow a file change through branches, and knows the merge direction that shares it.",
+      "inferredConcept": "A new branch contains only what its base branch contains at that moment",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "create a branch from the latest main",
+        "Each agent reads AGENTS.md from its branch."
+      ],
+      "assumedKnowledge": [
+        "git fetch does not change main or the working files",
+        "A merge changes only the branch that receives it"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 37,
+        "questionWords": 10,
+        "answerWords": 20,
+        "totalWords": 67,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 96,
+      "questionKey": "+MCxqRmvtRTD",
+      "tags": [
+        "Iteration & Repair",
+        "Return to Work"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The logged time is the start of the request.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The words \"When the agent finishes, the server logs the time and the duration\"."
+        }
+      ],
+      "inferredObjective": "The player can calculate the start of a request from its end time and duration, and separates work time from idle time.",
+      "inferredConcept": "The gap between two completion log entries is the idle time plus the duration of the later request",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "Each message that you send to your coding agent starts one request.",
+        "When the agent finishes, the server logs the time and the duration:",
+        "10:34:00 POST /agent/turns 200 180000ms"
+      ],
+      "assumedKnowledge": [
+        "180000ms is 3 minutes",
+        "The status 200 means success"
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "medium",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": true,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 24,
+        "questionWords": 11,
+        "answerWords": 26,
+        "totalWords": 61,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        },
+        {
+          "about": "knowledge",
+          "explanation": "The intent has needsSoftwareKnowledge true, and the reviewer says that a reader with no software knowledge finds the answer.",
+          "recommendation": "Make the answer depend on the requiredKnowledge of the intent, or correct the intent."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 97,
+      "questionKey": "fnzF02y8HUd/",
+      "tags": [
+        "Prototype to Production",
+        "Accessibility Requests"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player sees that text next to an input is not its label, and knows which native elements need no extra attributes.",
+      "inferredConcept": "A form control needs a name that the code connects to it, and visible text nearby is not enough",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "<p>Email</p>",
+        "<input type=\"email\" name=\"email\">"
+      ],
+      "assumedKnowledge": [
+        "A p element does not name an input",
+        "Native inputs get the keyboard focus without tabindex",
+        "Native headings and buttons have a role and take their name from their text"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 17,
+        "questionWords": 11,
+        "answerWords": 21,
+        "totalWords": 49,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 98,
+      "questionKey": "olwiYzO2w2hB",
+      "tags": [
+        "Prototype to Production",
+        "Picture Descriptions"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can work out the name that a screen reader speaks for each control, and finds a bad name that a tool accepts.",
+      "inferredConcept": "An automated check proves that a name exists, not that the name is meaningful",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "<button aria-label=\"Icon button\">",
+        "Delete draft"
+      ],
+      "assumedKnowledge": [
+        "aria-label overrides the text content in the accessible name",
+        "aria-hidden applies to its element and the children, not to the parent",
+        "Visible text is enough to name a button or a link"
+      ],
+      "judged": {
+        "difficulty": "Advanced",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 11,
+        "questionWords": 10,
+        "answerWords": 30,
+        "totalWords": 51,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Advanced, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 100,
+      "questionKey": "tnYEHNPkVU7b",
+      "tags": [
+        "Prototype to Production",
+        "Choice of Testers"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.99,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can read a character class, and picks a valid input that the validation refuses.",
+      "inferredConcept": "A good test input is a valid value outside the set that the code accepts",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "const namePattern = /^[A-Za-z' -]+$/;",
+        "rejects each name that does not match this pattern"
+      ],
+      "assumedKnowledge": [
+        "The range A-Za-z holds only the unaccented letters",
+        "A hyphen at the end of a character class is a literal hyphen",
+        "The anchors and the plus sign demand that each character matches"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [
+          {
+            "quote": "Ten testers signed up without an error.",
+            "reason": "The pattern alone decides the answer. The sentence only gives the scene, and the player drops it at once."
+          }
+        ],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 25,
+        "questionWords": 11,
+        "answerWords": 9,
+        "totalWords": 45,
+        "removableWords": 7
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

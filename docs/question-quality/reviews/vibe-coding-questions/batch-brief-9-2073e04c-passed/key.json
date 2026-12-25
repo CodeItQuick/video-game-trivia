@@ -1,0 +1,121 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "2073e04c",
+  "questions": [
+    {
+      "position": 50,
+      "questionKey": "9u1ArjtXCr56",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "Team Knowledge"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose which problem comes from a fact that the members of a team did not share.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a junior developer",
+        "needsSoftwareKnowledge": true,
+        "reasoning": "apply",
+        "requiredKnowledge": [
+          "a feature branch holds one separate piece of work, so the same route in two branches is the same work done twice"
+        ],
+        "essentialContext": [
+          "Decisive clue: teamwork and communication counted more for the result than technical skill or AI access",
+          "two feature branches each add a signup route",
+          "the team consists of students who build with generative AI at a hackathon"
+        ],
+        "misconceptionTested": "a problem in the repository always shows a lack of technical skill",
+        "evidenceClaimIds": [
+          "vibe_coding-94"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A slow part of the app is the main weakness of a team.",
+            "whyPlausible": "A search with no index does get slow when the table grows.",
+            "whyIncorrect": "A missing index is a gap in technical skill, which counted less than teamwork.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A team that builds with AI is as good as its access to the AI.",
+            "whyPlausible": "The work of an agent does stop when it reaches the limit.",
+            "whyIncorrect": "A token limit is a limit of AI access, which counted less than teamwork.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The most serious bug shows the factor that decides the result of the team.",
+            "whyPlausible": "Passwords in plain text are a serious security fault.",
+            "whyIncorrect": "The question asks for the factor in the studies, and this fault is a gap in technical skill.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 68,
+      "questionKey": "Mq6muA85g6A0",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "Self-Rating"
+      ],
+      "intent": {
+        "learningObjective": "Choose the task that needs the experience of a developer when two people rate an app the same.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a junior developer",
+        "needsSoftwareKnowledge": true,
+        "reasoning": "apply",
+        "requiredKnowledge": [
+          "a 500 says that the server code failed, and its cause is in the server log and the code, not on the page"
+        ],
+        "essentialContext": [
+          "Decisive clue: one helper is a non-coder, and the other one is a professional developer",
+          "both rate the app 8/10",
+          "each helper has one hour"
+        ],
+        "misconceptionTested": "two people who rate an app the same can also check and debug it equally well",
+        "evidenceClaimIds": [
+          "vibe_coding-02"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Each task with an HTTP error code needs a developer.",
+            "whyPlausible": "A 404 is a technical code, and the repair of a broken link can need a developer.",
+            "whyIncorrect": "The task is a short text for a visitor, and it needs no search for a fault.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Alt text is a part of the program code.",
+            "whyPlausible": "Alt text is an attribute in the HTML.",
+            "whyIncorrect": "Alt text describes a photo in words, and each person who sees the photo can write it.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A value in code notation needs a person who can program.",
+            "whyPlausible": "A hex code such as #1e90ff looks like code.",
+            "whyIncorrect": "A color picker shows the hex code of each color, so the task is a choice of design.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

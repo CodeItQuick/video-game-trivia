@@ -1,0 +1,7 @@
+{
+  "questionKey": "qENREFzv4mIv",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the difference between two systems that explains why the same files start on one and fail on the other. The reviewer names the letter case, which is the specific cause in this case. The player must compare the file list with the error and know how each system treats case, so the answer is a cause and diagnosis fits.",
+  "flags": []
+}

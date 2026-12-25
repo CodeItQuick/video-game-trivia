@@ -1,0 +1,7 @@
+{
+  "questionKey": "dwz5bgX9/vB1",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both ask the player to choose what the app does while an outside service is temporarily unavailable. The reviewer adds that the ignored duplicates make the retry safe, which is a detail of the same choice. The four answers are actions, so the written type fits. The meaning of 503 alone is not enough, because the player must still turn it into an action.",
+  "flags": []
+}

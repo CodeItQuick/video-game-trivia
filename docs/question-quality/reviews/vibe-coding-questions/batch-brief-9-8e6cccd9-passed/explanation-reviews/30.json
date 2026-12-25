@@ -1,0 +1,26 @@
+{
+  "explanationKey": "MY9KpOzVpeHB",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Before you build on a part, find what the next part takes from it, and check that thing directly.",
+    "situation": "A generated import script turns supplier spreadsheets into product rows, and its log says '500 rows imported'. The next task is an invoice job that multiplies the price column by the quantity column.",
+    "action": "Before the invoice job starts, look at the price and quantity columns of some imported rows, and make sure that they hold correct numbers. The row count is not what the invoice job reads.",
+    "difference": "The question is about whether data was stored. Here the rows are stored, and the deciding fact is the type and the value of two columns that a calculation reads. No page, memory or reload is involved.",
+    "stopsWhere": "It gives no advice when no next part exists, for example for the last screen of a product. There a check must come from what the user needs.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'a reload empties that memory. If the note is gone after a reload, it was never saved' supports the reload as the check.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the export, the database, the open page, a second note, an edited note and errors. All of these are in the setup or the answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: the page can hold the note only in memory, and a reload removes that memory, so only a saved note stays.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The edit of the note looks like a deeper test, and 'A second note or an edited one can also live only in memory' says why it proves nothing about the database.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The explanation reports no research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The evidence list is empty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "'find what the next part reads, and check that first' is an action that a player can do at work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the note appears in the list and that the export reads the database. The memory of a page is knowledge of the subject.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No research finding is present, so no cause is given for one.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one is the idea, 'check the result that it depends on'. Sentence two is the deciding fact, that the export needs the database and the note was seen only in the open page.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The idea of a check on what the next part reads also decides which columns to inspect before an invoice job.", "suggestedFix": "" }
+  ]
+}

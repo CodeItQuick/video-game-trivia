@@ -1,0 +1,41 @@
+{
+  "questionKey": "+vNrJOQOEeoy",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The dashboard shows twelve customers although the customers table has no rows. Which code pattern can be the source of them?",
+  "inferredObjective": "The player concludes that displayed data with no stored rows must come from the code, and looks for mock data.",
+  "inferredConcept": "Trace displayed data to its source, because generated interfaces can contain placeholder data",
+  "givenInformation": [
+    "The dashboard lists twelve customers.",
+    "The app has only one database.",
+    "The count of rows in customers is 0."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "With zero rows, no query, join or render loop can produce twelve customers. Only data written into the code can.",
+  "confidence": 0.98,
+  "decisiveClues": ["the app's only database", "It returns 0"],
+  "assumedKnowledge": ["A SELECT or an inner or left JOIN from an empty table gives no customer rows", "Agents often fill a generated interface with sample data"],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The customers do not come from a second database.", "kind": "stated", "changesAnswer": false, "resolvedBy": "\"the app's only database\"" },
+    { "text": "Queries and loops cannot make customers from zero rows.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Without a filter the query returns more customers than the dashboard must show.", "assumptions": ["The table has rows"], "contradictsScenario": true, "standing": "wrong", "reason": "An unfiltered SELECT on an empty table returns nothing.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A join to orders repeats a customer for each order and raises the number of rows.", "assumptions": ["At least one customer row exists"], "contradictsScenario": true, "standing": "wrong", "reason": "A join has no customer row to repeat.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A render bug can show more entries than the data holds.", "assumptions": ["The data holds at least one customer"], "contradictsScenario": true, "standing": "wrong", "reason": "Two times zero rows is still zero.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The agent put sample customers into the component and never connected it to the table.", "assumptions": ["The list does not read the table"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only pattern that needs no stored row.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

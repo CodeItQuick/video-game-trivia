@@ -1,0 +1,26 @@
+{
+  "explanationKey": "OzZJCPhnlS5v",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "Keep a new rule in the existing unit while the data of that unit is enough to apply it. Split when the rule needs data from another place, because that access can fail on its own.",
+    "situation": "A checkout form has a component that validates a credit card number as the user types. The team wants two additions: a checksum on the digits, and a check that the card is not on the fraud list of the payment provider.",
+    "action": "Add the checksum to the present validator and its tests. Make the fraud check a separate task with its own tests, including a test for a provider that does not answer.",
+    "difference": "The task is to plan work on payment validation, not to extend a text conversion. The deciding fact is a call to an outside provider that can be down, not a clash between two titles on one site.",
+    "stopsWhere": "It gives the wrong advice when a rule needs no new data but is large, such as a parser for all address formats. That rule can deserve its own prompt although all its data is present.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A unique slug is another matter\" and \"it gets its own prompt and test\" name the marked rule as the one to split off.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The length limit, the permitted characters, the trimmed hyphen and the unique slug are the four displayed rules.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that two posts can have the same title, so the app needs a lookup, and that the lookup \"can fail on its own\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the limit of 50 characters learns that it follows \"from the title alone\", so the same function and the same tests can hold it.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text cites no study. It argues from the data that each rule needs.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no research claim, and thus no boundary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Ask if the new rule needs data from somewhere else\" is a question that a player can use before any change.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the function gets a post title, and the answer says \"across the whole site\". That stored slugs are in a database and that titles can repeat is general knowledge of such an app.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "No finding is reported. The reasons describe how a function and a lookup work.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It starts with the rule to split \"when a new step needs something that the first step does not have\". The second sentence gives the deciding fact, that three of the rules follow from the title alone.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The test for data from another place also separates a checksum from a fraud list check in a payment form.", "suggestedFix": "" }
+  ]
+}

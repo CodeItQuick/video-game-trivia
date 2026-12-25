@@ -1,0 +1,7 @@
+{
+  "questionKey": "+os4hcdqN6F2",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to separate a true bug report from false ones by reading the form code. The reviewer adds the browser behavior that this needs, and the author lists the same facts as required knowledge. Each answer is a report that the displayed markup supports or contradicts, so the written type also fits.",
+  "flags": []
+}

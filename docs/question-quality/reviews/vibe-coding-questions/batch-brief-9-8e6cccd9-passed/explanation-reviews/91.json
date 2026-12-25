@@ -1,0 +1,26 @@
+{
+  "explanationKey": "BRhrptZRxux3",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "A grouped query reports only the values that occur in the rows, so something with no rows is absent and not zero. A picture of the result can hide this absence.",
+    "situation": "A sales manager wants to phone each store that sold nothing last week. An analyst runs a count of the orders table with GROUP BY store and looks for stores with 0. The list has no 0, and a separate stores table exists.",
+    "action": "Do not conclude that each store sold something. Start from the stores table and find the stores that have no group in the result.",
+    "difference": "The task is to find the inactive stores for a call list, not to explain a point on a chart. The deciding fact is a full list of stores to compare with, and no line or estimated value is involved.",
+    "stopsWhere": "A gap that comes from a failed logger. The rows are absent, but events occurred, so the advice to fill the gap with 0 records a false zero.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It concludes that \"the table holds nothing for Wednesday\", which is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The chart line, GROUP BY, Wednesday and the 9 are all in the setup, and the 0 is in a displayed answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "Because GROUP BY makes \"one group for each value that occurs in the rows\", a day without a group has no rows.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expects a stored zero reads that \"The table holds single errors, and only the query calculates counts\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It describes SQL and a drawn line, and attributes nothing to research.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No evidence is attached to this question, so the check has nothing to require.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"look at the rows of the query before the chart, and fill each missing day with 0\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the query counts rows by day, returns three days and that the line passes through 9. The explanation adds only the rule of GROUP BY.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The origin of the 9 is explained by how a chart draws a line, and no study result is present.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence deals with the drawn line of the scenario, \"a drawing, and not data\". The second gives the rule for its GROUP BY query. The missing Wednesday follows only in the third sentence, but the first two already hold the two ideas that decide the answer.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule that a group exists only for a value that occurs also shows why a search for stores with a count of 0 finds none.", "suggestedFix": "" }
+  ]
+}

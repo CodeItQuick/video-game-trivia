@@ -1,0 +1,47 @@
+{
+  "questionKey": "I9iO2EC+xrV5",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A layout fault shows only at the largest text size. Why does a test with more people at the normal size not find similar faults?",
+  "inferredObjective": "The player sees that test coverage comes from different conditions, not from more testers with the same settings.",
+  "inferredConcept": "Variety of test conditions matters more than the number of testers",
+  "givenInformation": [
+    "Four students found no fault",
+    "The Share button is off the screen on the grandmother's phone",
+    "She uses the largest text size, and the students use the normal size",
+    "The ten new students also use the normal size"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The fault depends on the text size. Ten more people with the normal size get the layout that already passed, so a fault at a large size stays invisible.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "She uses the largest text size, and the students use the normal size.",
+    "who also use the normal size"
+  ],
+  "assumedKnowledge": ["A larger text size moves elements and can push a button off the screen"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The text size caused the missing button.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The new testers keep the normal text size during the test.", "kind": "stated", "changesAnswer": true, "resolvedBy": "\"who also use the normal size\"" }
+  ],
+  "otherReadings": [
+    { "reading": "The fault is a rare random event, so the size of the sample decides.", "answer": "C", "removedByText": true, "resolvedBy": "The setup ties the fault to \"the largest text size\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Same text size means same layout, so the new group repeats the old test.", "assumptions": ["Text size drives the layout fault"], "contradictsScenario": false, "standing": "defensible", "reason": "It names the one condition that the larger group does not change.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Without a list, testers can skip a screen that has a fault.", "assumptions": ["The first test missed the fault because nobody opened the screen"], "contradictsScenario": false, "standing": "wrong", "reason": "With a list, the testers still see each screen at the normal size, where the button is visible.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A small sample often misses an uncommon fault.", "assumptions": ["Each tester has some chance to see the fault"], "contradictsScenario": true, "standing": "wrong", "reason": "At the normal size the chance does not grow with the number of testers. The fault appears by setting, not by luck.", "resolvedBy": "" },
+    { "answer": "D", "argument": "More time lets testers explore more of the app.", "assumptions": ["The fault is reachable at the normal size"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup gives no time limit, and extra time does not change the text size.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

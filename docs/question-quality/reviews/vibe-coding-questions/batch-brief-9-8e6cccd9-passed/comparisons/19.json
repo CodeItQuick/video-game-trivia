@@ -1,0 +1,7 @@
+{
+  "questionKey": "jOFR1apgf8PZ",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author asks for expected results that did not come from the code under test, and the reviewer names the same idea as an independent test oracle. The player chooses a file to compare with, so practical-application fits. The order of the log is necessary, but it only helps to apply the idea: the player must still see why a file from the new function cannot show its bugs. The setup does not state that reason.",
+  "flags": []
+}

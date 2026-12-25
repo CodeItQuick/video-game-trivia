@@ -1,0 +1,26 @@
+{
+  "explanationKey": "ugxwvun/XHkm",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "When several people each direct their own agent, the people must first agree with each other on every decision that their parts share.",
+    "situation": "Two analysts each have an agent clean the sales file of one region. The totals will be added in one board report. One region counts a customer as active after 30 days, and the other after 90 days.",
+    "action": "The two analysts agree on one definition of an active customer before either of them prompts an agent to clean a file.",
+    "difference": "The task is a data report, not the start of an app, and there is no API or interface between two sides of code. The deciding fact is a business definition that conflicts between the two inputs.",
+    "stopsWhere": "One person builds a throwaway prototype alone with one agent. No other person shares a decision, so the principle gives no advice about the first step.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says to 'settle the shared decisions before each member writes a prompt', and it calls an API contract such an agreement. That supports the contract as the first step.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the API contract, the best programmer, the token limit and the one agent that writes prompts. All four are displayed answers, and none is named by letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the contract to teamwork: the contract is 'an agreement between the people who build the two sides of an API', and 'The team settles it by talking'. That is why it fits a finding about communication.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The single prompt writer looks like coordination, so it attracts most. The text answers it: it 'takes the place of the talk between the members'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The results are tied to 'a student hackathon in 2025' and 'team experiments', and both match the claim. The contract advice stands in separate sentences and is not presented as a tested result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The explanation names a student hackathon and its year, and the setup already limits the studies to student teams in 2025 and 2026. The exact team counts do not change the choice of a first step.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "'Next time, settle the shared decisions before each member writes a prompt' is an action that a team can do at work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the team, the web app and one agent for each member. The description of an API contract is subject knowledge, not a new scenario fact.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports that success 'depended on team structure and communication', which is the wording of the claim, and it does not say why teamwork beat access to AI.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence holds both parts: people who direct agents (the scenario fact) must agree on 'the decisions that all parts share' (the idea). The studies come later.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about shared decisions also tells two analysts to agree on a metric definition before their agents clean data, which is a different task with a different deciding fact.", "suggestedFix": "" }
+  ]
+}

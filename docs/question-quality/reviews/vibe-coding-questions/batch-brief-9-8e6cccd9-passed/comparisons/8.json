@@ -1,0 +1,7 @@
+{
+  "questionKey": "kPbGhYHBUZgB",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author describes a fault that needs a long run to appear, and the reviewer names it: a collection outside the handler that only grows. The reviewer is narrower, but the player does the same thing. The path goes from a memory symptom to its cause in the code, so diagnosis fits.",
+  "flags": []
+}

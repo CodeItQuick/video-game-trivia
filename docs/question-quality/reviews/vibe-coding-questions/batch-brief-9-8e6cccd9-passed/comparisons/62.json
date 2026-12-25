@@ -1,0 +1,7 @@
+{
+  "questionKey": "SBi9AaXm8Xfn",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements ask the player to find the release step that a new person possibly cannot do without the builder. The reviewer names the reason, access outside the repository, which the author lists as required knowledge. The player chooses an action before a deadline, so practical application fits. The key is the only command that is not npm, but that difference is the substance of the question: the upload needs an account and the others do not.",
+  "flags": []
+}

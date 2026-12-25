@@ -1,0 +1,41 @@
+{
+  "questionKey": "ATNEiIomg83I",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A changed count shows on the page. Which place to open the app tells you if the value is on the server and not only in browser storage?",
+  "inferredObjective": "The player can design a check that separates server persistence from local browser storage.",
+  "inferredConcept": "Test persistence from a client that shares no local state with the one that made the change",
+  "givenInformation": [
+    "The app needs no login.",
+    "You changed a count from 8 to 7, and the page shows 7.",
+    "The value is either on the server or only in your browser."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A private window does not see the localStorage of the normal profile, so a 7 there must come from the server. The other three places share that storage and can show 7 in both cases.",
+  "confidence": 0.96,
+  "decisiveClues": ["if the server stored it, or only your browser", "needs no login"],
+  "assumedKnowledge": ["localStorage survives a hard reload, a new tab and a browser restart", "A private window has separate storage"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "A private window starts without the storage of the normal window.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Every visitor sees the same stock counts.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A new tab loads the app again, so a value that lived only in page memory is gone.", "assumptions": ["The browser keeps the value only in memory"], "contradictsScenario": false, "standing": "wrong", "reason": "The new tab shares localStorage, so a 7 there does not prove a save on the server.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It is a clean client with no local copy, and the app opens there without a login.", "assumptions": ["Private windows have separate storage"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only place where the two cases give different results for each type of browser storage.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A hard reload skips the cache and gets the page from the server again.", "assumptions": ["A hard reload also clears localStorage"], "contradictsScenario": false, "standing": "wrong", "reason": "A hard reload skips the HTTP cache only. localStorage stays and can supply the 7.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A restart ends each tab and clears the memory of the page.", "assumptions": ["A restart clears localStorage"], "contradictsScenario": false, "standing": "wrong", "reason": "localStorage is on disk and survives the restart.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,58 @@
+{
+  "questionKey": "f51e4hc+FLAv",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A two-step calculation sometimes gives a wrong result. Which extra output lets a person who knows the rules tell which step failed?",
+  "inferredObjective": "The player can expose the value between two steps so that each step can be checked alone.",
+  "inferredConcept": "Show intermediate results to locate a fault in a multi-step calculation",
+  "givenInformation": [
+    "Step one subtracts an amount from the income for each child",
+    "Step two multiplies the rest by the rate of the region",
+    "Some grants are wrong",
+    "The worker knows both rules and sees the entries and the final grant",
+    "There is room for one more line"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The worker can calculate the remaining income by hand and compare it. If it is wrong, step one failed. If it is right and the grant is wrong, step two failed.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "The office worker knows both rules, and sees the entries and the grant.",
+    "Which line helps the worker see which of the two steps is wrong?"
+  ],
+  "assumedKnowledge": ["A value between two steps splits a fault search into two halves"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The worker knows the amount for each child and the rate of the region.", "kind": "stated", "changesAnswer": true, "resolvedBy": "\"The office worker knows both rules\"" },
+    { "text": "An explanation that an AI writes does not have to match what the page code calculated.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The worker needs the rules in view to calculate the grant again.", "answer": "A", "removedByText": true, "resolvedBy": "\"The office worker knows both rules\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "With the official amount and rate on the page, the worker can recalculate the correct grant.", "assumptions": ["The worker does not know the rules by heart"], "contradictsScenario": true, "standing": "wrong", "reason": "The worker knows the rules already. A recalculation shows that the grant is wrong, and not where it went wrong.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An explanation can walk through both steps and name the numbers it used.", "assumptions": ["The explanation reports the real values of the calculation"], "contradictsScenario": false, "standing": "wrong", "reason": "Generated text can sound correct and differ from the code. A real intermediate value is direct evidence.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The income after the subtraction is the exact boundary between the two steps, so it tests each one alone.", "assumptions": ["The line shows the value that the page really uses"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only line that gives information from inside the calculation.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A large distance from the average flags a suspicious grant.", "assumptions": ["Similar families get similar grants"], "contradictsScenario": false, "standing": "wrong", "reason": "It can flag a wrong result, but it says nothing about which step caused it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "sees the entries and the grant", "developerSays": "sees the input values and the final grant" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"the entries\" has no earlier referent. The player has to work out that it means the income, the children and the region that somebody typed in.",
+      "recommendation": "Write \"sees the input values and the grant\"."
+    }
+  ],
+  "verdict": "keep"
+}

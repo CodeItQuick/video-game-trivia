@@ -1,0 +1,1293 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "rubricVersion": "rubric-3",
+  "promptVersion": "reviewer-brief-9",
+  "verdicts": [
+    {
+      "position": 1,
+      "questionKey": "dGC12JoXxMcm",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier.",
+        "Against the intent, knowledge: The intent has needsSoftwareKnowledge true, and the reviewer says that a reader with no software knowledge finds the answer. Fix: Make the answer depend on the requiredKnowledge of the intent, or correct the intent."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 2,
+      "questionKey": "Bsij0Jts79l/",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 3,
+      "questionKey": "5IWvk7gtIWZR",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 4,
+      "questionKey": "lb3UX1g9UAYr",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier.",
+        "Against the intent, knowledge: The intent has needsSoftwareKnowledge true, and the reviewer says that a reader with no software knowledge finds the answer. Fix: Make the answer depend on the requiredKnowledge of the intent, or correct the intent."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 5,
+      "questionKey": "aVcPdkJhrB/H",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 6,
+      "questionKey": "Kr07X7+HK9c7",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The clause \", and a name with 10 characters passes\" does not help to find the answer or to reject another one. The player drops it at once. Fix: Delete the clause, so that the sentence ends with \"An AI tool wrote this check:\".",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 7,
+      "questionKey": "otLV7NJe/Ejl",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "kPbGhYHBUZgB",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "/e+vIN3f5pZN",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 11,
+      "questionKey": "jfnHgVobA895",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 12,
+      "questionKey": "tnzMDNInYTqV",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 13,
+      "questionKey": "JpXsnzT/5CVu",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 15,
+      "questionKey": "YDePu36Mp+cv",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 16,
+      "questionKey": "ATNEiIomg83I",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 17,
+      "questionKey": "Ckgd0My0CsAV",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The sentence \"The profile page shows the new address, but a reload brings the old one back.\" does not help to pick or reject an answer. The log line with 401 decides alone. Fix: Shorten the symptom to \"The new address is gone after a reload.\"",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 18,
+      "questionKey": "+vNrJOQOEeoy",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 19,
+      "questionKey": "jOFR1apgf8PZ",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: In \"a fixed orders.csv\", the word \"fixed\" can also mean repaired, next to a question about a bug. Fix: Write \"an orders.csv that never changes\".",
+        "Question clarity: minor: question: \"Which expected.json can reveal a bug\" does not say that the file is compared with the new output. A reader can take it for a moment as the file in which the bug is visible. Fix: Name the comparison: \"Which expected.json do you compare the new output with to find a bug in totals()?\"",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 21,
+      "questionKey": "WAElXnM7Eb61",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier.",
+        "Against the intent, knowledge: The intent has needsSoftwareKnowledge true, and the reviewer says that a reader with no software knowledge finds the answer. Fix: Make the answer depend on the requiredKnowledge of the intent, or correct the intent."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 22,
+      "questionKey": "MgjAmmNqB/F/",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The clause \", also on your laptop\" excludes a cause in the environment that no answer offers. The player drops it at once. Fix: Delete \", also on your laptop\".",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 23,
+      "questionKey": "rBHGqr/cZUAy",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The sentence \"So far, the AI has the code and a screenshot of the total.\" does not help to pick or reject an answer. The player only needs the call to Number() and the NaN. Fix: Delete the sentence.",
+        "Question clarity: minor: question: The words \"in your report\" refer to a bug report that the setup never mentions, on an invoice form where \"report\" can also suggest a document. Fix: Ask \"Which typed price causes the NaN?\"",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 24,
+      "questionKey": "lpWKUdCuipfF",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The clause \"You tell the AI only that \"a page is slow\", so it\" gives the reason for the measurement, and no answer depends on that reason. Fix: Shorten the sentence to \"The AI times each page with curl.\"",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 25,
+      "questionKey": "7dqtpxBrRmB3",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 26,
+      "questionKey": "dwz5bgX9/vB1",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The words \"Every demo order worked, but today\" are background. The log already shows one success and two failures. Fix: Write \"Today the log shows:\".",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 27,
+      "questionKey": "JbXpJCtj0UPR",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: question: \"What grows for each visit as the table grows?\" uses \"grows\" two times, and \"grows for each visit\" can sound like an increase with every visit. The answers make the meaning clear. Fix: Ask \"Which cost of one visit increases as the table grows?\"",
+        "Question clarity: minor: setup: The clause \", and you may never delete any\" excludes a cleanup of the table, but no answer offers a cleanup. Fix: Delete the clause.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 28,
+      "questionKey": "1yjyBO3SlpXq",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 29,
+      "questionKey": "ZHKWjmOimo6s",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 30,
+      "questionKey": "Gkw69hLNV2CW",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 32,
+      "questionKey": "+1iP9DaCr4PO",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 33,
+      "questionKey": "/LJKF/zK0jxH",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 34,
+      "questionKey": "gmt7BwzSBk4u",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 35,
+      "questionKey": "qENREFzv4mIv",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier.",
+        "Against the intent, knowledge: The intent has needsSoftwareKnowledge true, and the reviewer says that a reader with no software knowledge finds the answer. Fix: Make the answer depend on the requiredKnowledge of the intent, or correct the intent."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 36,
+      "questionKey": "a6oIrtYQTDLE",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 37,
+      "questionKey": "kg/ThF8AYq0P",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: \"It passes ten tests, and each test uses a new email.\" does not help to find the answer or to reject a wrong one. Fix: Delete the sentence, or keep it only as the reason why the tests did not find the defect.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 38,
+      "questionKey": "6Onsz/oaW1lJ",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: \"It starts, and a few turns run without errors.\" has no effect on the answer or on a wrong answer. Fix: Delete the sentence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 40,
+      "questionKey": "q/CbbLFDzrt+",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 41,
+      "questionKey": "EypR9dH3crKH",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 42,
+      "questionKey": "NSNAGyz0luvi",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 43,
+      "questionKey": "RriZfZA3kBf0",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 44,
+      "questionKey": "oxr3qFADwTrq",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The clause \"a teammate wants to roll your import page out to everyone\" is not used. The question asks for the cause of the clean log and not for a rollout decision. Fix: Shorten the first sentence to: \"The server log shows no import errors for a month.\" Then introduce the code of the import page.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 45,
+      "questionKey": "f5IwqGDh+Y+p",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: \"worked for five teammates\" adds a number that no step uses, beside the numbers that the player needs. Fix: Start with \"You release a new login page to an app with 2,000 users, with ids from 1 to 2000.\"",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 46,
+      "questionKey": "WJ0CadThnVPb",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Expert, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 47,
+      "questionKey": "asvNoZtWXhPT",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 48,
+      "questionKey": "21f66vNphFYA",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 51,
+      "questionKey": "B7RG0470m9ue",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 52,
+      "questionKey": "iZsnfckNedTR",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 53,
+      "questionKey": "zfhlWqI+bfYo",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 54,
+      "questionKey": "2UescqquLn6V",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 55,
+      "questionKey": "58fq7RRN4qOE",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The words \"is stable, and now it\" add a fact that no answer uses. Fix: Write \"Your member list app needs an event sign-up page.\"",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 56,
+      "questionKey": "FtVMbKRwZSaB",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 58,
+      "questionKey": "+os4hcdqN6F2",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 59,
+      "questionKey": "DoLygmrR2xPV",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 60,
+      "questionKey": "AY45DTHZjDq7",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: answer D: In \"name order, which compares text\", an order compares nothing. The sort compares the names, so the phrase is stiff. Fix: Write \"The prompt asks for a sort by name, which compares text\".",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 61,
+      "questionKey": "j30ogwz+QmjS",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 62,
+      "questionKey": "SBi9AaXm8Xfn",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 63,
+      "questionKey": "WbTHg59FmMiq",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 64,
+      "questionKey": "V+RD8B6py3X7",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 65,
+      "questionKey": "f9xDVLqfonsq",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 66,
+      "questionKey": "mdZUpiqXVHsn",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The sentence 'Your chat with an agent mentions two users, Eva Berg and Tom Ito.' gives nothing that the trace of the code needs. The player drops it at once. Fix: Shorten the introduction to 'An agent wrote this function, and it works for Eva Berg and Tom Ito:'.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 67,
+      "questionKey": "fPaDC+BHtPTw",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 69,
+      "questionKey": "b+V968vMi0m1",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Expert, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 70,
+      "questionKey": "aQ1JCDR0fbF2",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: answer A: 'Code that the stash restored' has a second meaning. git stash puts the committed version of the edited files back, so a suspicious reader sees an overlap with 'Code from an earlier commit'. The failure before the stash still makes answer B better. Fix: Change answer A to 'Code that git stash added'.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 72,
+      "questionKey": "mmbWq0FptYpr",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: \"You have time for one more trial.\" explains why one service is chosen, but the answer does not need it. Fix: Delete the sentence, or move the word \"trial\" into the question.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 73,
+      "questionKey": "wfG9L7xpwvtV",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 74,
+      "questionKey": "Oop3F5u8p7I8",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 75,
+      "questionKey": "ofYgzcNtziLF",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The clause \"who cannot read code\" does not affect which order differs. Fix: Delete the clause.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 76,
+      "questionKey": "F9TLD8WrPuMu",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: \"The price in the imported file is correct.\" repeats what \"instead of 1250\" implies, and no answer blames the file. Fix: Delete the sentence.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 77,
+      "questionKey": "Z5hdgnL2AZXI",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 78,
+      "questionKey": "iLe2Xo3gXTxp",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: question: \"the clear explanation\" is a stiff phrase. The word \"clear\" judges the text of the AI, and the player looks briefly for a second explanation that is not clear. Fix: Write \"the AI's explanation\".",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 79,
+      "questionKey": "uCK+le0l/agE",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The source \"When students built apps on Replit\" stands beside the useful fact, and the player drops it at once. Fix: Shorten it to a statement that most prompts in such sessions are debugging requests.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 80,
+      "questionKey": "ZBg/HOwFYDE6",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: \"The assistant is down today.\" is background that the player drops at once. Fix: Delete the sentence.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 81,
+      "questionKey": "+3+Kw0a9WaNj",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier.",
+        "Against the intent, knowledge: The intent has needsSoftwareKnowledge true, and the reviewer says that a reader with no software knowledge finds the answer. Fix: Make the answer depend on the requiredKnowledge of the intent, or correct the intent."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 82,
+      "questionKey": "IrkhKlleNCtQ",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 83,
+      "questionKey": "zm7fNPTG9KFb",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier.",
+        "Against the intent, knowledge: The intent has needsSoftwareKnowledge true, and the reviewer says that a reader with no software knowledge finds the answer. Fix: Make the answer depend on the requiredKnowledge of the intent, or correct the intent."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 84,
+      "questionKey": "ijIFhkE6dNam",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The clause \"and checked every calculation\" has no effect on the answer. The player drops it at once. Fix: Delete the clause \"and checked every calculation\".",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 86,
+      "questionKey": "wkTdFE2yFAFp",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The sentence \"In a trial, an AI tool built five pages, and their screenshots matched the mockups.\" is about other pages. The player drops it when the code appears. Fix: Start with \"The screenshot of a generated shop page matches the mockup.\" and delete the trial.",
+        "Question clarity: minor: answer D: \"A new color\" can also mean a color that somebody adds to the options. The context points to a color that the user picks. Fix: Write \"Picking another color leaves the product list unchanged\".",
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 87,
+      "questionKey": "sz3H9A6LBTfo",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 88,
+      "questionKey": "qzBVleAe0j1v",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: question: The setup uses the word script only for generate.sh (\"The script generate.sh\"), but \"makes the script measure\" is about the shown loop. The answers settle it quickly. Fix: In the question, write \"your test script\", or start the setup with \"generate.sh has an AI agent build\".",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 89,
+      "questionKey": "QDAVbnNdTIcU",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: \"The report shows only the correct average, 50 ms.\" tells why nobody saw the fault, but the question asks only what zip did. The code alone decides that. Fix: Delete the sentence about the report.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 91,
+      "questionKey": "Cy+AwoxliD/d",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 92,
+      "questionKey": "BPmYnJcu7IP2",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Exactly one defensible answer: minor: answer D: \"The total in the HTML of the page\" has a second meaning for a suspicious reader: the original page source, which can hold the unformatted total of the server. The setup does not say that the total arrives through an API. Fix: Write \"sends it to the browser as JSON\" in the setup.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 93,
+      "questionKey": "I7a7YSDMbqB2",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 94,
+      "questionKey": "2M6MGhVDTkTG",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 95,
+      "questionKey": "IB10tUF0bOej",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    },
+    {
+      "position": 96,
+      "questionKey": "+MCxqRmvtRTD",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier.",
+        "Against the intent, knowledge: The intent has needsSoftwareKnowledge true, and the reviewer says that a reader with no software knowledge finds the answer. Fix: Make the answer depend on the requiredKnowledge of the intent, or correct the intent."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 97,
+      "questionKey": "fnzF02y8HUd/",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 98,
+      "questionKey": "olwiYzO2w2hB",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Against the intent, difficulty: The reviewer judged Advanced, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 100,
+      "questionKey": "tnYEHNPkVU7b",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: \"Ten testers signed up without an error.\" changes no step to the answer and rejects no wrong answer. Fix: Delete the sentence, and ask \"Which name should a tester enter to expose a fault?\" without the last sentence of the setup.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": [
+        "evidence"
+      ]
+    }
+  ]
+}

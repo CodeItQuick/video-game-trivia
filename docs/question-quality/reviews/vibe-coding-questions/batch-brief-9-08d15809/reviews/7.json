@@ -1,0 +1,103 @@
+{
+  "questionKey": "UugQZMfqPjgT",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Talks are entered in one time zone and viewed in a zone four hours ahead. Early talks show the right day and late-evening talks show the day before. What does the app do wrong?",
+  "inferredObjective": "The player can trace a date that is wrong only near midnight to a missing time zone conversion.",
+  "inferredConcept": "A calendar day depends on the time zone in which it is calculated",
+  "givenInformation": [
+    "Organizers enter talks in their local time",
+    "The viewers' clock is four hours ahead",
+    "Morning talks show the correct day for viewers",
+    "Talks after eight in the evening show one day early"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A talk after 20:00 in the organizers' city is after midnight for the viewers. An app that shows the organizers' day is then one day early, while a morning talk has the same day in both cities.",
+  "confidence": 0.95,
+  "decisiveClues": [
+    "The viewers live in a city where the clock is four hours ahead.",
+    "Talks after eight in the evening are listed one day early."
+  ],
+  "assumedKnowledge": [
+    "Four hours added to a time after 20:00 crosses midnight into the next day"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    {
+      "text": "\"after eight in the evening\" is the time in the organizers' city",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "Say whose clock shows eight in the evening"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Eight in the evening is on the viewers' clock, because the sentence before it starts with \"For the viewers\". Such a talk starts after 16:00 for the organizers, on the same day, so no answer explains the error fully. The player falls back on the time zone answer.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "Add \"in the organizers' city\" after \"eight in the evening\""
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Both cities share the date for most of the day and differ only when the four hours cross midnight, which starts at 20:00 for the organizers.",
+      "assumptions": ["The eight o'clock limit is in organizers' time"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It predicts correct morning talks and a day that is one too early from exactly 20:00.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "An off-by-one error in a day index does give a day that is one too low.",
+      "assumptions": ["The error touches only evening talks"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Such an error shifts every talk, and the morning talks are correct.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A double conversion is a common time zone bug, and it also leaves morning talks correct.",
+      "assumptions": ["Too many added hours make the day early"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Four extra hours push a talk to a later day, so talks would be listed one day late and not early.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A stale cache can show an old date for some talks and a right date for others.",
+      "assumptions": ["All evening talks were moved by one day"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Nothing says that talks moved, and a stale copy has no link to the hour of the talk.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    {
+      "quote": "Talks after eight in the evening are listed one day early.",
+      "developerSays": "Talks that start after 20:00 organizer time are listed one day early."
+    }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Talks after eight in the evening\" does not say whose clock it means, in a question about two clocks. The sentence before it starts with \"For the viewers\", so the viewers' clock is a likely reading. On that clock the talk is on the same day in both cities, and the symptom does not fit any cause. The player must go back and try the other clock.",
+      "recommendation": "Write \"Talks after eight in the evening in the organizers' city are listed one day early.\""
+    }
+  ],
+  "verdict": "reword"
+}

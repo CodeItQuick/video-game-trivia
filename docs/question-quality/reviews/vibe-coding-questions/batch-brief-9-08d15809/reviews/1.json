@@ -1,0 +1,92 @@
+{
+  "questionKey": "5Y9zSvoFYQjq",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Given a two-sentence request for a late-fee app, what fee can you expect for a book that is due on Saturday and returned on Monday, when the library is closed on the Sunday between?",
+  "inferredObjective": "The player sees that a request can state two facts without saying how they combine, so the output of the generated app is not determined.",
+  "inferredConcept": "An ambiguous requirement permits more than one valid implementation",
+  "givenInformation": [
+    "The fee is 10 cents for each day that a book is late",
+    "The library is closed on Sunday",
+    "The book is due on Saturday and comes back on Monday",
+    "The request does not say if a closed day counts as a late day"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Sunday and Monday are after the due date, so a literal count gives 20 cents. The remark about Sunday can also mean that Sunday is not charged, which gives 10 cents. The request never links the two sentences, so either result follows from it.",
+  "confidence": 0.88,
+  "decisiveClues": [
+    "Charge 10 cents for each day that a book is late. We are closed on Sunday."
+  ],
+  "assumedKnowledge": [
+    "An AI tool fills a gap in a request with its own interpretation"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The request does not say whether Sunday counts as a late day", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The app was generated from this request only, with no follow-up about Sunday", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the fee that the library wants, not for the fee that the app shows",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The words \"do you predict for this book before you open the app\" ask about the output of the app"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The only charging rule is per late day, and Sunday and Monday are both after the due date. The second sentence gives no exception.",
+      "assumptions": ["The app treats the Sunday sentence as background"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It ignores that the owner put the closing day in a request about fees, where it can well be an exception. The prediction of one fixed fee is stronger than the text supports."
+    , "resolvedBy": "" },
+    {
+      "answer": "B",
+      "argument": "One reading counts two late days and the other skips the closed day. Nothing in the request selects one.",
+      "assumptions": ["The Sunday sentence is not linked to the charging rule"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Both counts agree with every word of the request, so this is the only prediction that the text supports.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Nobody mentions a closing day in a fee request without a purpose, so Sunday must be free.",
+      "assumptions": ["The app infers an exemption that the request does not state"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The request says that Sunday is closed, and it does not say that Sunday is free of charge. The exemption is an inference."
+    , "resolvedBy": "" },
+    {
+      "answer": "D",
+      "argument": "Generated date code does have off-by-one errors, so the result can differ from the expected one.",
+      "assumptions": ["The uncertainty comes from a calculation error"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Two correct counts exist before any error occurs, so the cause that this answer names is not the one in the scenario. A miscount is also not limited to these two amounts."
+    , "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "For a programming course, ", "reason": "The course has no effect on the fee or on the wrong answers." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"For a programming course, \" adds a second background beside the library, and no step of the answer uses it.",
+      "recommendation": "Start with \"You build a fee app for the library where you volunteer.\""
+    }
+  ],
+  "verdict": "keep"
+}

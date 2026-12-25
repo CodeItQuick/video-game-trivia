@@ -1,0 +1,56 @@
+{
+  "questionKey": "BNvFie7gcuDb",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A beginner adds correction after correction to the same prompt and still gets 200 for a taken email. Which useful step is absent from the four prompts?",
+  "inferredObjective": "The player sees that the prompts already hold the input, the expected status and the actual status, and that a fresh prompt is the step left after repeated failed corrections.",
+  "inferredConcept": "After repeated failed corrections, restart from a clean context and do not add to the failed one.",
+  "givenInformation": [
+    "A code model from 2023 writes a signup endpoint.",
+    "Prompt 2 asks for 409 for a taken email.",
+    "Prompt 3 reports that the result is still 200.",
+    "Prompt 4 repeats that the status must be 409 and not 200.",
+    "Each prompt contains the prompt before it.",
+    "The status is still wrong after prompt 4."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The prompts already ask for 409, report the 200 and name the taken email. Each prompt only extends the one before it, so the beginner never started again with a new prompt.",
+  "confidence": 0.93,
+  "decisiveClues": ["Prompt 1 + \"Taken email: send 409.\"", "Prompt 2 + \"I still get 200.\"", "Prompt 3 + \"409, not 200!\""],
+  "assumedKnowledge": ["409 is a client error status, and 200 means success.", "A new prompt often works better than one more correction on a failed one."],
+  "solutionMethod": "elimination",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "409 belongs to the 4xx client errors, and 200 is a success status.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Each prompt extends the previous text.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The plus sign means that the beginner sends the longer text as a new prompt each time, so each try is already a restart.", "answer": "D", "removedByText": true, "resolvedBy": "The notation shows that the old text stays in each prompt, so no prompt is fresh, and the other three steps are visible in the log." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The beginner gives only a bare number and never says that the response is an error.", "assumptions": ["The number 409 does not identify the kind of status."], "contradictsScenario": true, "standing": "wrong", "reason": "409 Conflict is a client error status, and prompts 2 and 4 ask for it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The beginner does not explain in words that the signup goes through.", "assumptions": ["\"I still get 200.\" does not report a success."], "contradictsScenario": true, "standing": "wrong", "reason": "200 is the success status, and prompt 3 reports it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The beginner gives no concrete request body or example address.", "assumptions": ["Only a literal value names an input."], "contradictsScenario": true, "standing": "wrong", "reason": "Prompt 2 names the taken email as the case, and each later prompt contains it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Three corrections on the same text failed, so a clean and complete prompt is the next sound step, and none of the four prompts is one.", "assumptions": ["Each prompt only extends the last one."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only step of the four that the log does not show, and it is a usual remedy after repeated corrections.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "from 2023", "reason": "The answer follows from the four prompts with a model of any year." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"from 2023\" dates the model, and no answer depends on that date.",
+      "recommendation": "Delete \"from 2023\"."
+    }
+  ],
+  "verdict": "keep"
+}

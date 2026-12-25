@@ -1,0 +1,98 @@
+{
+  "questionKey": "2TTpdUXsS8SN",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Developers often let the AI validate its own work. After an agent changes a CSV export, which follow-up message hands the check to the agent instead of giving the developer something to check?",
+  "inferredObjective": "The player can tell a prompt that delegates the acceptance decision to the agent from a prompt that brings evidence to the developer.",
+  "inferredConcept": "Delegated validation versus human verification of a change",
+  "givenInformation": [
+    "The habit is to leave validation to the AI instead of checking code and output yourself.",
+    "The agent just changed the CSV export of the API.",
+    "The developer sends one more message."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The agent runs the tests, judges the exit code and commits. The developer sees neither the code nor the CSV output before the commit.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "left validation to the AI instead of checking code and output themselves",
+    "You send it one more message."
+  ],
+  "assumedKnowledge": [
+    "npm test runs the test suite and exit code 0 means that it passed",
+    "A git diff shows the changed code, and a response body shows the output",
+    "npm ci installs dependencies and validates nothing about the change"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The habit is the handover of validation to the AI.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A developer who asks for a diff or a response body reads it.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "A commit on exit code 0 means that no person looks at the change first.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Any message that lets the agent run a command instead of the developer repeats the habit, so the server start counts too.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The words \"left validation to the AI\" limit the habit to validation, and an install plus a server start validates nothing."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The agent runs the check, interprets the result and commits with no look from the developer at code or output.",
+      "assumptions": ["The developer does not review before the commit"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only message in which the agent decides that the change is good.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The developer asks the agent for the diff instead of opening it, so the agent stays in control of what is shown.",
+      "assumptions": ["The agent misreports the diff"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The diff puts the code before the developer, which is the check that the habit skips.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The agent makes the request, so the developer trusts the agent to exercise the endpoint.",
+      "assumptions": ["The developer does not read the body"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The message asks for the raw output, and the developer judges it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The developer hands off work and looks at neither code nor output in this message.",
+      "assumptions": ["A server start counts as validation"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It only prepares an environment, in which the developer can then try the export. No validation is delegated.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "In Cursor and GitHub Copilot sessions from 2025 and 2026", "reason": "The tools and the years change nothing in the answer. The habit itself is enough." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"In Cursor and GitHub Copilot sessions from 2025 and 2026\" is source detail that the player drops at once.",
+      "recommendation": "Start with \"Developers often leave validation to the AI instead of checking code and output themselves.\""
+    }
+  ],
+  "verdict": "keep"
+}

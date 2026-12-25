@@ -1,0 +1,58 @@
+{
+  "questionKey": "JVyqv8LD2BMX",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "One fixed prompt produces a new app for each customer, and two runs gave one good and one broken app. What data estimates the failure rate of that prompt?",
+  "inferredObjective": "The player knows that the output of an AI tool varies between runs, and that repeated runs of the real prompt estimate its failure rate.",
+  "inferredConcept": "Estimate the reliability of a nondeterministic process by repeated trials under the real conditions",
+  "givenInformation": [
+    "Each school gets a new app from the same request.",
+    "One run passed the check.",
+    "A second run with the same request and tool lost the recipes after a restart."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The unknown is the failure rate of this one request. Only more runs of the same request sample it.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "always from the same request",
+    "how often a school will get a broken app"
+  ],
+  "assumedKnowledge": [
+    "A rate needs several samples from the same process."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The check of the ten runs includes a restart of the app.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The tool and its model stay the same for the schools.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A public test has many tasks, so its score has less noise than ten runs.", "assumptions": ["The public tasks fail as often as this request"], "contradictsScenario": false, "standing": "wrong", "reason": "It gives an average over other apps, not the rate for this recipe request.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Each run copies what a school gets, so the share of failures estimates the rate.", "assumptions": ["Each result is checked for the known fault"], "contradictsScenario": false, "standing": "defensible", "reason": "It samples the same request that each school uses.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A diff can show why one app keeps the recipes and the other loses them.", "assumptions": ["The question asks for the cause"], "contradictsScenario": true, "standing": "wrong", "reason": "The question asks how often it occurs, and two apps cannot show a rate.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Ten different requests show the strength of the tool in more situations.", "assumptions": ["Schools send different requests"], "contradictsScenario": true, "standing": "wrong", "reason": "Each school app comes from the same request, and one run for each request hides the variation.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How directly the evidence measures the share of broken apps from this request", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "Her app lost each recipe after a restart.", "developerSays": "Her app lost all recipes after a restart." }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"lost each recipe\" is stiff. A developer says that the app lost all recipes.",
+      "recommendation": "Write \"Her app lost all recipes after a restart.\""
+    }
+  ],
+  "verdict": "keep"
+}

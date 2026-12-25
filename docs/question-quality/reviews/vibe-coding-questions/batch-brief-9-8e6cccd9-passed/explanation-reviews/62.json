@@ -1,0 +1,26 @@
+{
+  "explanationKey": "gySOZvLkyYIm",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "Before the previous owner goes, do each step that needs access yourself, because only that owner can still help with missing rights.",
+    "situation": "A freelancer who manages the company domain ends her contract on Friday. She gave you a written guide to edit DNS records and a guide to write the monthly traffic report from a shared spreadsheet. You have time to practice one of them with her.",
+    "action": "Log in to the registrar and change one harmless DNS record while she is available. Practice the report later, because the spreadsheet is already shared with you.",
+    "difference": "The work is the administration of a domain, with no repository and no deployment commands. The deciding fact is who holds the registrar account, against a report whose input you already have.",
+    "stopsWhere": "It gives no advice when every step already works with your own account and the hard part is undocumented judgment, such as which customer complaints to escalate. Access is then not the scarce thing.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It singles out aws s3 sync as the step that 'needs AWS credentials with permission to write to the bucket', which is the marked command.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the four displayed commands, the clone and the colleague who leaves, and it uses no letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is complete: the credentials are not in a clone, and 'If yours are missing, your colleague can still help today'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who feared a build failure learns that the npm commands work with repository files and packages, 'so you can repair a problem there later without her'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "No study is mentioned, so no advice can read as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The question has no evidence and so no boundary to state.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "'Deploy one small change yourself before the builder leaves' is a concrete action for a handover.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The laptop, the fresh clone and the departure are in the setup. The words 'public packages' describe the normal behavior of npm, and the answer does not depend on them, because the upload needs account access in each case.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains no finding. The need for credentials is knowledge of AWS.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence is the general idea about steps that need access. The second applies it to aws s3 sync, which needs AWS credentials.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The rule about access also selects the DNS practice in a handover that has no code.", "suggestedFix": "" }
+  ]
+}

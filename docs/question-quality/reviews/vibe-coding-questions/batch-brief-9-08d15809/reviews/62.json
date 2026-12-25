@@ -1,0 +1,51 @@
+{
+  "questionKey": "0j7n9S04XKNP",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Omar already fixed a bug locally, but the departing volunteer released it. Which last practice session closes the gap that stops him from fixing the live app alone?",
+  "inferredObjective": "The player can find the step of a handover that the successor has not yet done alone, and choose practice of that step.",
+  "inferredConcept": "A handover is proven when the successor does the whole path to production while the expert is still available",
+  "givenInformation": ["The builder leaves in two weeks", "Forty people use the app daily", "Omar has the same AI tool and her notes", "Omar repaired a fault on his laptop", "She put that repair online", "Time remains for one exercise"],
+  "selectedAnswer": "B",
+  "selectedReason": "Omar showed that he can repair locally. The release is the one step that she did for him, and users get no repair without it.",
+  "confidence": 0.95,
+  "decisiveClues": ["he repaired a fault on his laptop, and then she put his repair online", "without her"],
+  "assumedKnowledge": ["A repair on a laptop does not reach users until somebody releases it", "A release needs its own access and steps"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "Omar has not released a change himself", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Release steps and access are a common point of failure in a handover", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The exercise must raise his skill in finding faults", "answer": "D", "removedByText": true, "resolvedBy": "The words \"for the forty users without her\" together with \"she put his repair online\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The requests show how the app came to be and help him to prompt the same tool.", "assumptions": ["History is what he lacks"], "contradictsScenario": false, "standing": "wrong", "reason": "He watches and does nothing himself, and he already made a repair without the requests.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It trains the only step that he has not done, while she can still help.", "assumptions": ["He did not release before"], "contradictsScenario": false, "standing": "defensible", "reason": "The release is the missing link between his repair and the users.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Notes stay after she leaves, and more detail answers later questions.", "assumptions": ["The present notes are too thin"], "contradictsScenario": true, "standing": "wrong", "reason": "The present notes were enough for a repair, and her writing gives Omar no practice.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Future faults will be harder, so he must practice on a hard one while she is there.", "assumptions": ["He can already release a repair"], "contradictsScenario": true, "standing": "wrong", "reason": "However hard the fault, the repair stays on the laptop, and she did the release the last time.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "best", "decidedBy": "Whether Omar can then deliver a repair to the users with no help", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [
+    { "quote": "she put his repair online", "developerSays": "she deployed his fix" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"she put his repair online\" describes a deployment without the usual word. The meaning is clear, but the phrase is stiff.",
+      "recommendation": "Write \"she deployed his fix\", and use \"deploys\" in answer B."
+    }
+  ],
+  "verdict": "keep"
+}

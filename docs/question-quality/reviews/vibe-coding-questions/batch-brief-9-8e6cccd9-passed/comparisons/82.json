@@ -1,0 +1,7 @@
+{
+  "questionKey": "IrkhKlleNCtQ",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The written objective is to choose the event that fits the control method of a left-out user. The blind objective is the narrower form of it: click also comes from the keyboard on a native button. The player must match the event to a keyboard user in both. Practical application fits, because the player selects a listener for a stated goal. The answer needs knowledge of event behavior, and not only the meaning of a term.",
+  "flags": []
+}

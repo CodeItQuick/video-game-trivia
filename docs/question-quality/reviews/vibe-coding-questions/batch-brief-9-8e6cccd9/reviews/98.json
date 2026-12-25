@@ -1,0 +1,45 @@
+{
+  "questionKey": "olwiYzO2w2hB",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A toolbar passes an automatic accessibility check. Which of its four controls is still a problem with a screen reader, and why?",
+  "inferredObjective": "The player can work out the name that a screen reader speaks for each control, and finds a bad name that a tool accepts.",
+  "inferredConcept": "An automated check proves that a name exists, not that the name is meaningful",
+  "givenInformation": [
+    "The checker reports no violations",
+    "Save draft is a button with text",
+    "Print is a button with an aria-label and a hidden svg",
+    "Delete draft is a button with the aria-label Icon button",
+    "Help is a link with text"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The aria-label has priority over the content of a button. The screen reader speaks \"Icon button\", so the user does not learn that the control deletes the draft.",
+  "confidence": 0.98,
+  "decisiveClues": ["<button aria-label=\"Icon button\">", "Delete draft"],
+  "assumedKnowledge": ["aria-label overrides the text content in the accessible name", "aria-hidden applies to its element and the children, not to the parent", "Visible text is enough to name a button or a link"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "aria-label wins over the text inside the button.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Automated checkers can accept a label that has no useful meaning.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The code has aria-hidden inside the Print button, and hidden content is not spoken.", "assumptions": ["aria-hidden on a child also hides the parent"], "contradictsScenario": true, "standing": "wrong", "reason": "Only the svg is hidden. The button keeps the name Print from its aria-label.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A title gives a link more description.", "assumptions": ["Link text alone is not a name"], "contradictsScenario": true, "standing": "wrong", "reason": "The text Help names the link, and no rule demands a title.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The spoken name is Icon button, which hides a destructive action.", "assumptions": ["The label has priority over the text"], "contradictsScenario": false, "standing": "defensible", "reason": "The stated mechanism is right, and it takes the purpose of the control away.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Other buttons here have an aria-label, so this one looks incomplete.", "assumptions": ["Each button needs an aria-label"], "contradictsScenario": true, "standing": "wrong", "reason": "The button takes its name from its text, Save draft.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The name and the role that the markup gives to each control", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

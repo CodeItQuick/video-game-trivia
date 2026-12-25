@@ -1,0 +1,73 @@
+{
+  "questionKey": "wkTdFE2yFAFp",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The filter page looks right in a screenshot. From its complete code, which behavior is broken?",
+  "inferredObjective": "The player reads the markup and sees that nothing connects the dropdown to the list, a fault that a static image cannot show.",
+  "inferredConcept": "A visual match does not verify interactive behavior",
+  "givenInformation": [
+    "The page matches its mockup.",
+    "The shown HTML is all the code of the color filter.",
+    "The label has for=\"color\" and the select has id=\"color\".",
+    "The options have text and no value attribute.",
+    "There is no script and no form."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "No script handles a change of the select, so the list always shows both products.",
+  "confidence": 0.98,
+  "decisiveClues": [
+    "This is all the code of the color filter",
+    "<select id=\"color\">",
+    "<ul id=\"products\">"
+  ],
+  "assumedKnowledge": [
+    "A select does not filter other elements without a script or a server request.",
+    "A single select preselects its first option.",
+    "An option without a value attribute uses its text as the value.",
+    "The for attribute links a label to the control with that id."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "No other script acts on the filter.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A color filter must change the product list.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "\"A new color\" means a color option that a developer adds, and not a color that the user picks.", "answer": "D", "removedByText": true, "resolvedBy": "The words \"color filter\" and the select show that the user picks a color. The answer is the same in both readings." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "No option has the selected attribute, so the dropdown looks unset.", "assumptions": ["A select without a selected attribute starts empty."], "contradictsScenario": true, "standing": "wrong", "reason": "The browser selects the first option, Red, in a single select.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The label does not wrap the select, so a click on it could do nothing.", "assumptions": ["A label works only when it wraps its control."], "contradictsScenario": true, "standing": "wrong", "reason": "The for value matches the id of the select, so the click focuses the dropdown.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The options have no value attribute, so the value looks empty.", "assumptions": ["A missing value attribute gives an empty string."], "contradictsScenario": true, "standing": "wrong", "reason": "The value of such an option is its text, so the select returns Red or Blue.", "resolvedBy": "" },
+    { "answer": "D", "argument": "There is no change handler and no form, so a choice has no effect on the list.", "assumptions": ["The shown code is complete."], "contradictsScenario": false, "standing": "defensible", "reason": "The setup says that this is all the code, and plain HTML does not filter a list.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "In a trial, an AI tool built five pages, and their screenshots matched the mockups.", "reason": "The fault follows from the code of the shop page. The five earlier pages decide nothing." }
+  ],
+  "unclearPhrases": [
+    { "quote": "A new color leaves the product list unchanged", "developerSays": "Selecting a color does not filter the product list" }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"In a trial, an AI tool built five pages, and their screenshots matched the mockups.\" is about other pages. The player drops it when the code appears.",
+      "recommendation": "Start with \"The screenshot of a generated shop page matches the mockup.\" and delete the trial."
+    },
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"A new color\" can also mean a color that somebody adds to the options. The context points to a color that the user picks.",
+      "recommendation": "Write \"Picking another color leaves the product list unchanged\"."
+    }
+  ],
+  "verdict": "keep"
+}

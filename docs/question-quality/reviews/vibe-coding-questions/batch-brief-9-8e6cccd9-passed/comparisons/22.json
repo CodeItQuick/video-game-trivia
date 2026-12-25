@@ -1,0 +1,7 @@
+{
+  "questionKey": "MgjAmmNqB/F/",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both ask the player to explain why the 3 KB file passes and the 2 MB file fails. The reviewer names the unit error, which is a narrower statement of the same diagnosis. The answers are causes of a symptom, so the type is diagnosis.",
+  "flags": []
+}

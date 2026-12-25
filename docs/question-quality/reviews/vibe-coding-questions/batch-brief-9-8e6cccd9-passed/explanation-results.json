@@ -1,0 +1,1646 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "results": [
+    {
+      "position": 45,
+      "questionKey": "f5IwqGDh+Y+p",
+      "explanationKey": "EBBsLBpce/kA",
+      "promptVersion": "explanation-brief-2",
+      "status": "revise",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Set the size of a first step by the number of failures that you can handle, and count what your selection includes before you start.",
+        "situation": "An agent can convert 400 configuration files in one run. No automatic undo exists. Before the freeze this afternoon, you have time to repair about 15 files by hand.",
+        "action": "Let the agent convert at most 15 files first. Count the files that the file pattern matches before the run.",
+        "difference": "The task is a bulk edit of files and not a release to users. The deciding fact is the time for manual repair without an undo, and no remainder calculation is necessary.",
+        "stopsWhere": "It gives wrong advice when one failure is already unacceptable, such as lost medical data, because a capacity to help does not make that failure acceptable.",
+        "kind": "new-situation"
+      },
+      "failures": [
+        {
+          "check": "starts-with-principle",
+          "reason": "The first sentence gives the general idea, but the second is a definition: \"The % operator gives the remainder of a division\". The deciding fact, that you can help 20 users today, is not in the first two sentences, and no later sentence says that 20 is the capacity.",
+          "suggestedFix": "After the first sentence, add that you can help 20 users today, and then explain the operator."
+        }
+      ]
+    },
+    {
+      "position": 58,
+      "questionKey": "+os4hcdqN6F2",
+      "explanationKey": "yUAhdi7JvvPF",
+      "promptVersion": "explanation-brief-2",
+      "status": "revise",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A report from an automatic tester is a lead. Confirm it against the real thing before you act on it.",
+        "situation": "An AI security scanner says that a library in your service has a critical hole, and it proposes an upgrade that breaks two APIs. The advisory says that only the XML parser is affected. Your service imports only the JSON part.",
+        "action": "Do not start the breaking upgrade on the report alone. Compare the advisory with the imports, and record that the affected part is not in use.",
+        "difference": "The task is to decide on a costly dependency upgrade, and not to find the true report about a form. The deciding fact is which part of the library the service imports, and not what HTML elements do.",
+        "stopsWhere": "It gives poor advice when a delay is dangerous, such as a report of a live data leak. Then a person must contain the leak first and confirm the report later.",
+        "kind": "new-situation"
+      },
+      "failures": [
+        {
+          "check": "starts-with-principle",
+          "reason": "The first two sentences give the general idea and the rule about labels. The fact of the scenario that decides the answer, \"Send news\" stands outside a label, comes only in the third sentence.",
+          "suggestedFix": "Put the fact into the second sentence, for example by a join of sentences two and three: \"Send news\" stands outside a label, and only a label connects text to its input."
+        }
+      ]
+    },
+    {
+      "position": 80,
+      "questionKey": "ZBg/HOwFYDE6",
+      "explanationKey": "CbKEdRzWBPpU",
+      "promptVersion": "explanation-brief-2",
+      "status": "revise",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "You can change generated code safely only when you know each place that holds the value.",
+        "situation": "A customer asks a company to delete her personal data. An AI wrote the app, and nobody read it. A developer deletes her row in the users table and wants to confirm the deletion to her.",
+        "action": "Do not confirm yet. Search the code for each place that stores her email address, such as logs, exports and the mail list, and delete those copies too.",
+        "difference": "The task is to complete a privacy request, not to explain a wrong receipt after a price change. The deciding fact is that personal data can remain in other stores, not that one output kept an old amount.",
+        "stopsWhere": "It does not help when the value has one source and the fault is in the logic that uses it, because a search for copies then finds nothing.",
+        "kind": "new-situation"
+      },
+      "failures": [
+        {
+          "check": "starts-with-principle",
+          "reason": "The first two sentences are both general: a team must know where values are, and 'A constant changes only the code that reads it'. The deciding fact, that the charge followed the change and the receipt did not, is absent from them.",
+          "suggestedFix": "Put the fact in the second sentence: say that the charge followed TICKET_PRICE and the receipt did not."
+        }
+      ]
+    },
+    {
+      "position": 82,
+      "questionKey": "IrkhKlleNCtQ",
+      "explanationKey": "H6Cy/cMRO9WT",
+      "promptVersion": "explanation-brief-2",
+      "status": "revise",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Attach behavior to what the user wants to do, and not to the input device that one group of users has.",
+        "situation": "A text field must check a coupon code when its value changes. The code runs on keyup. Users who paste with the mouse menu or dictate the code get no check.",
+        "action": "Listen for the event that reports the changed value, and not for a key. Then test the field with paste and with dictation.",
+        "difference": "The task is to react to a new value in a text field, and not to the activation of a button. The deciding fact is that text arrives without any key press, so here the keyboard event is the one that leaves users out.",
+        "stopsWhere": "A drawing canvas needs the position and the pressure of the pen. The device data is the purpose there, so an event without device details is the wrong choice.",
+        "kind": "new-situation"
+      },
+      "failures": [
+        {
+          "check": "starts-with-principle",
+          "reason": "The first sentence gives the general idea, \"reacts to the activation and not to one device\". The second is a remark on the name of click. The deciding fact, a user who has only a keyboard on a native button, first appears in sentence three.",
+          "suggestedFix": "Move the sentence about Enter or Space on a native button to the second place, and put the remark about the name of click after it."
+        }
+      ]
+    },
+    {
+      "position": 88,
+      "questionKey": "qzBVleAe0j1v",
+      "explanationKey": "NQ6w3xcrBXw4",
+      "promptVersion": "explanation-brief-2",
+      "status": "revise",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "To estimate how often a process fails, repeat the process that varies, and not only the check of one result.",
+        "situation": "A team wants to know how often its database backup is unusable. Each night a job makes a new backup. An engineer restored the backup of Monday five times, and each restore worked.",
+        "action": "Restore the backups of many different nights one time each, and count the ones that fail.",
+        "difference": "The task is to choose which backups to sample, and not to move a line in a shell loop. The deciding fact is that five restores used the backup of one night, and no AI agent or prompt is involved.",
+        "stopsWhere": "If the check itself is unreliable, such as a flaky test on fixed code, the repeat of the check is the correct experiment. The principle then points at the wrong step.",
+        "kind": "new-situation"
+      },
+      "failures": [
+        {
+          "check": "starts-with-principle",
+          "reason": "The first sentence gives the general idea well. The second, \"A loop repeats only the lines between do and done\", is shell knowledge. The deciding fact, that the agent builds one app before the loop starts, comes only in sentence three.",
+          "suggestedFix": "Exchange sentences two and three, so that the one app that is built before the loop comes directly after the principle."
+        }
+      ]
+    },
+    {
+      "position": 89,
+      "questionKey": "QDAVbnNdTIcU",
+      "explanationKey": "ZDP96uGWDJtc",
+      "promptVersion": "explanation-brief-2",
+      "status": "revise",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A correct total can hide rows that are matched wrongly, so look at some rows, and match by an identifier and not by position.",
+        "situation": "A payroll import moves salaries from a spreadsheet to a new system. The sum of all salaries is the same before and after. The spreadsheet was sorted by salary, and the staff list was sorted by name.",
+        "action": "Do not accept the import because the sum agrees. Compare the salary of a few named employees in both systems, and match the records by employee number.",
+        "difference": "The task is to decide whether to accept a data migration, and not to trace one Python call. The deciding facts are an equal sum and two sort orders, with no code to read.",
+        "stopsWhere": "If two lists come from one source in one fixed order and have no shared id, a join by position is correct. The advice to join by a name also fails when two rows have the same name.",
+        "kind": "new-situation"
+      },
+      "failures": [
+        {
+          "check": "starts-with-principle",
+          "reason": "The first two sentences give two general ideas: an average can hide a wrong join, and zip pairs by position. The deciding fact, that the two lists have a different order, comes only in sentence three with \"the first timing belongs to cart\".",
+          "suggestedFix": "Add to the second sentence that the two lists here have a different order."
+        }
+      ]
+    },
+    {
+      "position": 91,
+      "questionKey": "Cy+AwoxliD/d",
+      "explanationKey": "jWn8mGlh7zie",
+      "promptVersion": "explanation-brief-2",
+      "status": "blocked",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A grouped query lists only the values that occur in the rows, so an absent group means no rows, and a display can hide that gap.",
+        "situation": "A manager wants the average number of closed tickets per support agent. Six agents work in the team. The query groups the closed tickets by agent and returns five lines, and Ana is not in the result.",
+        "action": "Read the missing line as zero closed tickets for Ana, add her with 0, and divide the total by six and not by five.",
+        "difference": "The task is to calculate a correct average and not to read a chart. The deciding fact is the known size of the team against the number of returned groups, and no drawn line is involved.",
+        "stopsWhere": "If the collection of the data failed for a period, the missing group does not mean that nothing happened. A fill with 0 then hides an outage.",
+        "kind": "new-situation"
+      },
+      "failures": [
+        {
+          "check": "adds-no-premise",
+          "reason": "\"The query has no filter, so it skips no row\" is a fact about this query, and the explanation uses it as the reason against the skipped rows. The setup shows only \"GROUP BY day\" and never says that the query has no filter or counts all rows.",
+          "suggestedFix": "Change the setup to say that the chart counts all rows of the `errors` table, or that the query has no filter."
+        }
+      ]
+    },
+    {
+      "position": 1,
+      "questionKey": "dGC12JoXxMcm",
+      "explanationKey": "8C+Ruc8Q8RLP",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "When a request has a word with more than one correct reading, the tool can build any of them, so the writer must state the reading that is wanted.",
+        "situation": "You ask an agent to add a page that shows the number of active customers. Sales counts a customer with a paid contract as active. Support counts a customer who signed in during the last 30 days. The prompt says only \"active customers\".",
+        "action": "Write the wanted definition of \"active\" in the prompt before the agent builds the page, because both counts satisfy the present words.",
+        "difference": "The task is to define a business metric before the build, and the deciding fact is that two departments use one word differently. No clock, date or time zone is involved.",
+        "stopsWhere": "When both readings give the same result for every real case, the extra words change nothing. The principle also does not say which reading the business needs.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 2,
+      "questionKey": "Bsij0Jts79l/",
+      "explanationKey": "CE6E3hFxe0r6",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "To choose between candidates, use a case on which they disagree and for which you know the correct result.",
+        "situation": "Two tools read the totals from 100 scanned receipts. They give the same total on 88 receipts and different totals on 12. You have time to read about a dozen receipts yourself before you buy one tool.",
+        "action": "Read the 12 receipts with different totals by hand, and compare each tool with your reading. The 88 others cannot tell you which tool is better.",
+        "difference": "The task is to spend limited checking time in a purchase decision, not to design a table row. The deciding fact is the observed disagreement between two tools, and no SQL or NULL rule helps.",
+        "stopsWhere": "When both candidates make the same mistake, they agree, so the principle points away from the fault. It also gives no advice when nobody can find the correct result.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 3,
+      "questionKey": "5IWvk7gtIWZR",
+      "explanationKey": "u1CvIPSifcjj",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "An intermittent bug becomes reportable when you name the one condition that is present in the failing case and absent in the working case.",
+        "situation": "Photo uploads fail for some colleagues. You collect six attempts. The browsers, the networks and the file sizes are mixed in both groups, but each failed file has an accented letter in its name and no successful file has one.",
+        "action": "Report the accented letter in the file name as the condition, with one file name that fails, one that works, and the expected and actual results.",
+        "difference": "The person compares collected attempts to find the condition, and does not read a setting. The deciding fact is a character in a file name, and elapsed time has no part.",
+        "stopsWhere": "A race between two requests can fail and succeed under the same visible conditions, so no step separates the cases. Logs or repeated runs are then necessary.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 4,
+      "questionKey": "lb3UX1g9UAYr",
+      "explanationKey": "Q09RoxpVpgX1",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "Software that worked for one customer can depend on something that was true only because there was one. A second customer makes that hidden rule necessary, and the code does not apply it by itself.",
+        "situation": "A generated payroll tool served one employer in one state, and its tax rate is a constant in the code. An employer from a state with a different rate signs up next week.",
+        "action": "Before the new employer starts, run a payslip for it and compare the tax with the rate of its state. Make the rate depend on the employer.",
+        "difference": "The fault is a wrong calculation from a constant, and not a leak of rows. The task is a preparation before a customer joins, and the deciding fact is a tax rate that differs by state.",
+        "stopsWhere": "When each customer gets a separate copy with its own settings and database, a second customer adds no shared rule. The principle also does not find faults that one customer already meets.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 5,
+      "questionKey": "aVcPdkJhrB/H",
+      "explanationKey": "qmztEBS02LT+",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "The absence of an error does not show that a result is correct. A small case with an answer that you know can show that it is wrong.",
+        "situation": "An agent wrote a formula sheet that converts recipe quantities for a bakery from ounces to grams. It opens with no error and fills all 400 rows. The kitchen starts to use it tomorrow.",
+        "action": "Enter one quantity whose conversion you know, such as 16 ounces, and compare the result with about 454 grams before the kitchen uses the sheet.",
+        "difference": "The task is to accept a spreadsheet before use, and not to trace a loop. The deciding fact is a known unit conversion, and there is no missing value or type conversion.",
+        "stopsWhere": "One easy case can pass while another kind of input fails, so a correct small result does not prove the whole tool. The principle gives no help when no case has a known answer.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 6,
+      "questionKey": "Kr07X7+HK9c7",
+      "explanationKey": "p7vvogzz97e4",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A mistake about whether a limit is included shows only at the limit, so examine the exact limit and take the expected result from the rule.",
+        "situation": "The finance team says that the June sales report is a little too low. The report must include all of June. Its filter ends at \"2026-06-30 00:00\". Totals for the first three weeks agree with the bank.",
+        "action": "Compare the sales of June 30 with the bank first, because that is the last day that the rule includes. Then correct the end of the filter.",
+        "difference": "The task is to find the cause of a wrong total in existing data, and not to choose an input for a validator. The deciding fact is a timestamp at the start of the last day.",
+        "stopsWhere": "A fault inside the interval, such as a currency error on some sales, does not show at the limits. Tests at the limits then pass while the result is wrong.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 7,
+      "questionKey": "otLV7NJe/Ejl",
+      "explanationKey": "0e6D+ZuGcVen",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Date formatting takes its time zone from the computer that runs the code, unless the code names a zone. So first find where the code runs.",
+        "situation": "A test formats a fixed moment and compares it with \"March 4\". It passes on the laptop of each developer in Sydney and fails on the build machine, which runs in UTC. The code under test names no time zone.",
+        "action": "Do not change the expected text to fit one machine. Name the intended time zone in the formatting code, so that each computer gives the same day.",
+        "difference": "The task is to repair a test that disagrees between two computers, and not to identify the source of a day on a page. The deciding fact is that the same code runs in two places, and there is no viewer or browser.",
+        "stopsWhere": "When the text of the date was already stored as plain text, no formatting occurs, so the zone of the present computer changes nothing. The principle also does not say which zone the users want.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 8,
+      "questionKey": "kPbGhYHBUZgB",
+      "explanationKey": "fjp5lyFdbAT1",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Something that grows with each use and that nothing removes becomes a fault only after a long time, so ask what removes the items and do not trust a short test.",
+        "situation": "A generated tool writes one temporary PDF to disk for each quote that it sends. The trial of ten quotes went well. The company sends 3,000 quotes each day, and no code deletes the files.",
+        "action": "Before the launch, add a rule that deletes each file after it is sent or after a fixed time. Do not accept the trial as proof that the disk is large enough.",
+        "difference": "The task is a decision before a launch, and not the diagnosis of a running fault. The deciding fact is that files on a disk have no cleanup, and they stay even after the process stops.",
+        "stopsWhere": "Some data must grow, such as an accounting record that the law requires. To remove its items is wrong there, and the need is more storage.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 9,
+      "questionKey": "/e+vIN3f5pZN",
+      "explanationKey": "YU89WVkTItlC",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Two people can act on the same page state, and a trial by one person does not show the result. Try it with two, and let the database refuse what must not occur.",
+        "situation": "Two editors open the same help article at 9:00. One saves a new price at 9:05. The other corrects a spelling error in the old text and saves the whole article at 9:10. The tool was tried only by its author.",
+        "action": "Open the article in two browsers, save different changes from both, and see if the price is lost. If it is, make the save refuse text that started from an older version.",
+        "difference": "The harm is a lost change in one existing row, and not an extra row. A unique constraint does not help, and the deciding fact is that each save replaces the whole article.",
+        "stopsWhere": "When each user adds independent items, such as comments, two actions on one page state do no harm. A refusal then only annoys the users.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 11,
+      "questionKey": "jfnHgVobA895",
+      "explanationKey": "GxHqr8KKBkel",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "Code gives a word its own literal meaning until the prompt defines the word, so state your meaning and add an example input that must fall under it.",
+        "situation": "You ask an agent for a report of \"active\" customers. The generated query counts everyone whose account is not closed. The sales team means customers who placed an order in the last 90 days, and the report lists people who did not buy for two years.",
+        "action": "Define \"active\" in the prompt as an order in the last 90 days, and add a sample customer with an old order who must not appear.",
+        "difference": "The task is a report query and not the validation of an input. The deciding fact is a business definition with a time window, and not how a string check treats whitespace.",
+        "stopsWhere": "It gives no advice when the prompt already defines the word exactly and the code implements the definition wrongly. The defect is then in the code, and a clearer word does not repair it.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 12,
+      "questionKey": "tnzMDNInYTqV",
+      "explanationKey": "x5yGHJN/wz16",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "When a fix depends on a rule that only another person holds, get the rule from that person and put it in the prompt, so that the AI does not guess it.",
+        "situation": "An agent must write the rounding of sales tax on invoices. The code can round each line or only the total, and the two ways differ by some cents. The accountant of the company knows which way the tax filing uses, and no document in the repository says it.",
+        "action": "Ask the accountant which rounding the filing uses, then write that rule in the prompt.",
+        "difference": "Nothing fails and no status code points to the missing rule. The task is to specify a calculation, and the deciding fact is an accounting policy inside the company, not the request limit of an external API.",
+        "stopsWhere": "It gives no advice when nobody holds the rule, for example when the team must still choose a policy. A question to another person then returns no answer, and a decision is necessary.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 13,
+      "questionKey": "JpXsnzT/5CVu",
+      "explanationKey": "TcbQs4eleRAM",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A faithful change of the form of a text keeps its content, so it cannot supply a requirement that the text never stated. Find the missing requirement and write it.",
+        "situation": "A generated file upload accepts files of 2 GB and fills the disk. The prompt says only \"let users upload a photo\". A teammate wants to reformat the same sentence as a structured template with headings, and to change nothing else.",
+        "action": "Do not expect the template to help. Add the missing requirement, a maximum file size, to the prompt.",
+        "difference": "The change is a new layout and not a translation, and the missing requirement is a resource limit and not an access rule. The person must decide between a reformat and an added limit, and no knowledge of authentication and authorization decides it.",
+        "stopsWhere": "It gives the wrong advice when the prompt states the requirement but the model misreads the wording. A clearer version or another language can then help, although no content is added.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 15,
+      "questionKey": "YDePu36Mp+cv",
+      "explanationKey": "tSIJWuIJJWlJ",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "A message that reports success is only output. It proves nothing until you find the step that does the work.",
+        "situation": "A nightly backup script ends with the line \"Backup complete\" in its log each day. Before a risky migration, a teammate wants to rely on last night's backup. In the script, the copy command is commented out and the echo of the message is not.",
+        "action": "Do not accept the log line. Look in the script for the command that copies the data, see that it does not run, and make a real backup before the migration.",
+        "difference": "The person decides if a migration can start, and does not diagnose an empty table. The deciding fact is a disabled copy command in a scheduled script, with no form, browser or API.",
+        "stopsWhere": "It gives no advice when the line that does the work is present but fails, for example when a copy writes a damaged file. The person must then examine the result and not only the code.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 16,
+      "questionKey": "ATNEiIomg83I",
+      "explanationKey": "e6nIFrWVxssI",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "To learn if a value is really shared, observe it from a place that has no access to your own local copy.",
+        "situation": "A library builds without errors on your laptop, where an old version of a dependency is in the local package cache. You want to know if a new colleague can install it from the public registry.",
+        "action": "Install it in a clean container with an empty cache, and do not repeat the install on the laptop.",
+        "difference": "The task is to verify that a package can be installed, not that a changed number was stored. The deciding fact is a package cache on a laptop, and no browser storage or server write is involved.",
+        "stopsWhere": "It gives no clear answer when the clean place cannot reach the shared data for another reason, such as a login that it does not have. A missing value there does not prove that nothing was stored.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 17,
+      "questionKey": "Ckgd0My0CsAV",
+      "explanationKey": "w9biZNyx+uA+",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "The screen shows only what the client believes. The response of the server says what really happened to the request.",
+        "situation": "A support tool marks a refund as \"Refunded\" as soon as an employee clicks the button. The payment service answered the request with 202 Accepted, which means that the work is accepted but not finished. The employee must now write to the customer.",
+        "action": "Follow the response and not the label: tell the customer that the refund is in progress, and do not say that the money was returned.",
+        "difference": "The person decides what to promise a customer, and does not look for the defect of a failed save. The deciding fact is an accepted request that is not finished, and not a refused one.",
+        "stopsWhere": "It misleads when a server returns 200 and puts an error in the body, or fails after it answers. The status then does not show what the server did.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 18,
+      "questionKey": "+vNrJOQOEeoy",
+      "explanationKey": "uIxlKgSCWJO0",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "What a screen shows does not have to come from the data source that you expect. If that source is empty, the value was written somewhere else, often in the code.",
+        "situation": "A generated weather widget shows 21 degrees. You disconnect the network and clear all stored data, and after a restart the widget still shows 21 degrees. You must decide if the widget is ready for a demonstration with live weather.",
+        "action": "Do not accept the widget as live. Look for a fixed value in the code, and connect the widget to the weather service before the demonstration.",
+        "difference": "The person decides if a feature is ready, and the evidence is a value that stays without a network. There is no table, count or query, and the expected source is an external service.",
+        "stopsWhere": "It gives no advice when the source has data but the screen shows wrong data. A bad query or a render defect is then possible, and an empty source no longer excludes them.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 19,
+      "questionKey": "jOFR1apgf8PZ",
+      "explanationKey": "ij9N1+mWUy1v",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A check can find a fault only if its reference comes from a source other than the thing that it checks.",
+        "situation": "An AI model wrote summaries of 50 contracts. To measure their accuracy, a colleague wants the same model to extract the key dates from its own summaries and compare them with those summaries. A lawyer already listed the dates from the original contracts.",
+        "action": "Compare the summaries with the list of the lawyer, because the dates that the model takes from its own summaries repeat its errors.",
+        "difference": "The task is to measure the accuracy of written summaries, with no function, snapshot file or commit order. The deciding fact is who made the reference list, and not when a file was committed.",
+        "stopsWhere": "It gives the wrong advice when the behavior was changed on purpose. The old independent result then differs from a correct new result, and the difference is not a bug.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 21,
+      "questionKey": "WAElXnM7Eb61",
+      "explanationKey": "Ti005gn9Lp6b",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "An automated check proves that a value is present, and not that it is useful to a person, so a person must read the content.",
+        "situation": "A linter requires a description on each field of a public API schema. A generated schema passes, and the field `status_2` has the description \"the status field\". Partner developers must choose a value for it.",
+        "action": "Read each description as a partner would, and rewrite the one for `status_2` so that it says what the values mean, although the linter passes.",
+        "difference": "The task is a review of API documentation for developers, not of images for screen reader users. The deciding fact is a description that repeats the field name, and no rule about decorative images or buttons applies.",
+        "stopsWhere": "It gives no advice when the check measures the needed property completely, such as a check that a file parses as JSON. A manual read adds nothing there.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 22,
+      "questionKey": "MgjAmmNqB/F/",
+      "explanationKey": "FV8SEb6ozn2V",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "When one input works and another fails, put both inputs into the condition in the code and see where they part.",
+        "situation": "A signup form accepts the name \"Maria\" and rejects \"O'Neil\". The code tests the name against the pattern /^[A-Za-z]+$/.",
+        "action": "Hold both names against the pattern. The apostrophe is the only part that the pattern does not allow, so change the pattern and leave the rest of the form alone.",
+        "difference": "The deciding fact is a character that a text pattern excludes. No unit, size or number is involved, and the repair is a wider pattern and not a corrected limit.",
+        "stopsWhere": "It gives no advice when the same input sometimes works and sometimes fails, as with a race between two requests. The two inputs then have no difference to compare.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 23,
+      "questionKey": "rBHGqr/cZUAy",
+      "explanationKey": "5jZbdvezAkQ5",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "A wrong output alone does not explain a fault. The person who repairs it needs the exact input, character for character, and the expected output.",
+        "situation": "A search box finds nothing for one customer. The support ticket has a picture of the empty result page and says \"search is broken\". The customer copied the product code from a PDF.",
+        "action": "Ask for the copied code exactly as it was pasted, and for the product that the customer expected, before anybody changes the search code.",
+        "difference": "The task is to complete a support ticket about a search, not to predict a number conversion. The deciding fact is a possible hidden character from a PDF, and the rules of Number do not matter.",
+        "stopsWhere": "It is not enough when the fault depends on state and not on the input, such as an expired session. The exact input then gives the correct result on another machine.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 24,
+      "questionKey": "lpWKUdCuipfF",
+      "explanationKey": "4z+iYCeTZRS8",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A measurement shows a fault only when it includes the condition that causes the fault.",
+        "situation": "A checkout fails when two customers buy the last item at the same moment. A tester runs one purchase after another, 500 times, and reports no failure.",
+        "action": "Do not accept the 500 passes as proof. Run two purchases of the last item at the same time.",
+        "difference": "The task is to judge a test of correctness, not to predict a page time. The missing condition is simultaneous access, and not the execution of JavaScript.",
+        "stopsWhere": "It gives no direction when nobody knows the condition of the fault yet. The person must first collect observations to find it.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 25,
+      "questionKey": "7dqtpxBrRmB3",
+      "explanationKey": "H3rM1XFukb0y",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "When repeated repairs of one part have no effect, stop and test the assumption that all the repairs shared.",
+        "situation": "A team rewrites a slow SQL query three times, and the report still takes 40 seconds. Each rewrite assumed that the query takes the time. Nobody measured the step that builds the PDF.",
+        "action": "Stop the rewrites and time the query and the PDF step separately.",
+        "difference": "The task is to find the slow step of a report on one machine. The deciding fact is an unmeasured second step, and no environment, deploy or setting is involved.",
+        "stopsWhere": "It gives weak advice when each repair changes the result a little. The part is then correct, and more work on it can be the right action.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 26,
+      "questionKey": "dwz5bgX9/vB1",
+      "explanationKey": "xwssN4feIpNm",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "An outside system can be unavailable in real use although it always answered in a demo, so decide in advance what the app does then.",
+        "situation": "A product page asks an outside service for a live exchange rate before it shows prices. The service never failed in the demo. A visitor cannot wait, and yesterday's rate is accurate enough to display.",
+        "action": "Plan for the outage: show prices with the last saved rate and its date when the service does not answer.",
+        "difference": "This is a read that a visitor waits for, not a write that must not get lost. The deciding fact is that an old value is acceptable now, so the action is a saved value and not a queue.",
+        "stopsWhere": "It does not say which plan to choose. When an old value is dangerous, such as a drug dose, the person needs a different rule to decide that the app must stop.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 27,
+      "questionKey": "JbXpJCtj0UPR",
+      "explanationKey": "JjZ/nHPcwSF3",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Code that is fast now can become slow only because its data grows, so find the work that follows the data and test with a realistic future amount.",
+        "situation": "A nightly job compares each new contact with every stored contact to find duplicates. It takes two minutes with 5,000 contacts. The company imports 20,000 contacts each month, and the job must end before 6:00.",
+        "action": "Estimate the contacts after a year, run the job with that amount, and change the comparison before the import if it does not end in time.",
+        "difference": "The task is to plan the run time of a batch job against a deadline. The deciding fact is the number of comparisons in the application, not a query that loads rows which a later line discards.",
+        "stopsWhere": "It gives no useful advice when the data has a fixed small size, such as a list of countries. A test with a year of growth then finds nothing.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 28,
+      "questionKey": "1yjyBO3SlpXq",
+      "explanationKey": "RwJTVLdEEcVa",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "Equal test results do not mean equal risk. Decide the release by what a missed fault would cost.",
+        "situation": "Two generated text templates passed the same spelling check. One is a hint inside an internal tool that can change at any time. The other is a letter that goes on paper to 40,000 customers with a payment deadline.",
+        "action": "Release the hint now. Let a person read the letter and check the deadline before it is printed.",
+        "difference": "The task is to choose the amount of review for texts. The deciding fact is that printed letters cannot be recalled, and no request method or stored record is involved.",
+        "stopsWhere": "It does not help when a missed fault costs the same in both programs. The likelihood of a fault must then decide.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 29,
+      "questionKey": "ZHKWjmOimo6s",
+      "explanationKey": "HqaCN5LGuoUt",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "When several steps end in one shared result, the result must keep the information about the step that produced it.",
+        "situation": "Three suppliers send stock counts, and a job adds them into one number per product. The number for one product is far too high, and the table stores only the sum.",
+        "action": "Store the count of each supplier beside the sum, so that a wrong number points to its source.",
+        "difference": "The task is to design stored data for a wrong value, and no error occurs. The deciding fact is a sum without its sources, and not a catch block that ignores an error object.",
+        "stopsWhere": "It is wrong advice for a message to an outside user, such as a failed login. There the result must not say which step failed, because that helps an attacker.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 30,
+      "questionKey": "Gkw69hLNV2CW",
+      "explanationKey": "MY9KpOzVpeHB",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "Before you build on a part, find what the next part takes from it, and check that thing directly.",
+        "situation": "A generated import script turns supplier spreadsheets into product rows, and its log says '500 rows imported'. The next task is an invoice job that multiplies the price column by the quantity column.",
+        "action": "Before the invoice job starts, look at the price and quantity columns of some imported rows, and make sure that they hold correct numbers. The row count is not what the invoice job reads.",
+        "difference": "The question is about whether data was stored. Here the rows are stored, and the deciding fact is the type and the value of two columns that a calculation reads. No page, memory or reload is involved.",
+        "stopsWhere": "It gives no advice when no next part exists, for example for the last screen of a product. There a check must come from what the user needs.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 32,
+      "questionKey": "+1iP9DaCr4PO",
+      "explanationKey": "kLUEjD8lqs0k",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Code that does not await an async call continues before the result is known, so it cannot react to a failure of that call.",
+        "situation": "A pull request adds a unit test. The test calls an async helper that rejects when the total is wrong, but the test function has no await and returns nothing. The test is green, and a reviewer must decide if it protects the total.",
+        "action": "Do not accept the green result. Ask for an await on the helper, then break the total on purpose and see the test fail.",
+        "difference": "The task is to judge the worth of a passed test, not to predict a text on a page. The deciding fact is that the test function ends before its assertion settles, and there is no try block.",
+        "stopsWhere": "It gives no advice when the service accepts the message and loses it later. The promise then resolves, so an await reports success although the work failed.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 33,
+      "questionKey": "/LJKF/zK0jxH",
+      "explanationKey": "SPIXd9zMh+8z",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "An install command changes only the environment of one machine. The project gets the package only through the file that lists it.",
+        "situation": "A security notice names a package that your service uses. You run 'pip install --upgrade' on your laptop, and the scan of the laptop is clean. Production builds from requirements.txt, which still pins the old version. Your manager asks if the fix can be reported as shipped.",
+        "action": "Say no. Change the pin in requirements.txt, build production again, and then report the fix.",
+        "difference": "The task is to decide if a security fix reached production. Nothing is missing and no error appears. The deciding fact is an old pin in the file, not an absent entry.",
+        "stopsWhere": "It gives no advice when the tool writes the file itself, as 'npm install' does with package.json. There the install does change the project.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 34,
+      "questionKey": "gmt7BwzSBk4u",
+      "explanationKey": "IZb6cfOBQTc6",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A successful run proves that the delivered files are complete only when nothing from earlier runs can help it.",
+        "situation": "Your team has 40 database migration files. They run without errors on the development database, where a developer added a table by hand last year. A new customer needs an empty database that the migrations fill.",
+        "action": "Run all the migrations on a new, empty database, and do not count the run on the development database as proof.",
+        "difference": "The object is a set of schema changes, not the start of an app. The deciding fact is a table that remained in a database. The same computer can do the correct test, so the choice is not between machines.",
+        "stopsWhere": "It gives the wrong advice when the target is an existing system with old data. An upgrade must be tested with those leftovers, because an empty system hides the conflicts.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 35,
+      "questionKey": "qENREFzv4mIv",
+      "explanationKey": "Tg96XtcyWQ8t",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "The files of a project do not carry the behavior of the computer that runs them, so the same files can act differently on another system.",
+        "situation": "A generated report script groups orders by calendar day in the local time of the computer. On your laptop in Toronto, the totals agree with the shop. Tonight the same script moves to a server that is set to UTC.",
+        "action": "Expect the day limits to move, because the time zone does not travel with the script. Set the time zone in the code, and run the report on the server before you deliver it.",
+        "difference": "The task is to prevent wrong totals before a move, not to explain an error message. The deciding fact is a time zone setting. No file is missing and no name differs.",
+        "stopsWhere": "It gives no advice when the fault is in the code on each system, such as a wrong formula. Both computers then show the same wrong result.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 36,
+      "questionKey": "a6oIrtYQTDLE",
+      "explanationKey": "EWMp91AaLRId",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A correct appearance does not show that the software does its job, so a test must look at the effect of the action.",
+        "situation": "A supplier delivers a generated booking form for meeting rooms and sends 30 screenshots that match the design. The contract says that the form must refuse a room that is already booked. You must decide if you accept the delivery.",
+        "action": "Do not accept the screenshots as proof. Book one room two times for the same hour, and see if the second booking is refused.",
+        "difference": "The task is an acceptance decision without code and without a known fault. The deciding fact is a business rule that no screenshot can show, not state that a reload removes.",
+        "stopsWhere": "It gives no advice when the appearance is the job, such as a print layout or a brand color. There the visual comparison is the correct test.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 37,
+      "questionKey": "kg/ThF8AYq0P",
+      "explanationKey": "pZJ7p24DQaHG",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Passed tests cover only the cases that they tried. Find what all their inputs share, and test an input without that property.",
+        "situation": "A generated function splits a delivery cost between the items of an order. Its eight tests pass, and each order in them has two or more items with a price above zero. A promotion with free sample orders starts on Monday.",
+        "action": "Before Monday, test an order in which each item costs zero, because all the passed tests share a price above zero.",
+        "difference": "The task is to choose the next test before a release, not to predict what an assignment does. The deciding fact is a total of zero, which can break a division. No stored record is replaced.",
+        "stopsWhere": "It gives no advice when the fault depends on timing, such as two requests at the same moment. The inputs can then be varied fully, and the tests still pass.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 38,
+      "questionKey": "6Onsz/oaW1lJ",
+      "explanationKey": "NdMytc0upe/1",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Software that runs without errors does not prove that it follows the specification. Compare it with the specification rule by rule, and count only the rules that you saw work.",
+        "situation": "A generated payroll job finishes each night with no errors. Its specification has six rules, and one of them pays double for work on a public holiday. The two test months had no public holiday. The team wants to use the job for December.",
+        "action": "Mark the holiday rule as not seen. Run the job with a month that has a public holiday, and compare the pay before the team uses it.",
+        "difference": "The task is a decision about release, and no code is shown. The deciding fact is that the test data never reached a rule. The question asks for the range of an expression that makes a rule impossible.",
+        "stopsWhere": "It gives no advice when the specification itself is wrong or silent. Each rule can then be seen at work, and the product is still not what the user needs.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 40,
+      "questionKey": "q/CbbLFDzrt+",
+      "explanationKey": "XspHQ7+roGT0",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "When a change that helps one part harms another, find the thing that both parts share, and make one change that serves both.",
+        "situation": "Your team gives the web app more database connections, and the nightly reports begin to time out. The team then gives the reports more connections, and the web app becomes slow. The database permits 100 connections in total.",
+        "action": "Stop the separate increases. Treat the limit of 100 connections as the shared part, and plan one division of it for the web app and the reports.",
+        "difference": "The task is to divide capacity between two systems, not to read event code. The deciding fact is a fixed total that both systems use up. No value is replaced by an assignment.",
+        "stopsWhere": "It gives no advice when the second fault only occurs at the same time by chance, such as an expired certificate. The two parts then share nothing that explains it.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 41,
+      "questionKey": "EypR9dH3crKH",
+      "explanationKey": "pmdpf0AbRxlA",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Another attempt is worth making only when the last one taught you something new. If it taught nothing, change the method.",
+        "situation": "You restarted a slow database server two times. Each time it became slow again after an hour, and you recorded no measurements. A colleague proposes a third restart.",
+        "action": "Do not restart again with the same knowledge. Change the method: record the running queries during the slow hour, and act on what they show.",
+        "difference": "The task is operation of a server and not a request to an AI. The deciding fact is that no attempt produced any information, so the action is to change the method, where the question has a new error message to use.",
+        "stopsWhere": "It gives wrong advice for a random fault, such as a short network failure, where the same attempt can succeed with no new fact.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 42,
+      "questionKey": "NSNAGyz0luvi",
+      "explanationKey": "RzY1808nd1XO",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "Under a deadline, deliver what the person needs by a path that avoids the broken part, and repair that part later.",
+        "situation": "A customer demo starts in one hour. The sign-up form rejects every new account, and nobody knows why. The demo is about the reporting screens, and an existing test account can open them.",
+        "action": "Sign in with the existing account and show the reports. Look for the fault of the sign-up form after the demo.",
+        "difference": "The task is a live demo and not a delivery of data. The deciding fact is that the audience needs the reports and not the sign-up, where the question turns on two routes that share a function.",
+        "stopsWhere": "It gives no advice when the broken part is itself the goal, for example when the customer comes to see the sign-up form.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 43,
+      "questionKey": "RriZfZA3kBf0",
+      "explanationKey": "9oc32gix/Kf/",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "While a trusted old version is available, run the replacement beside it on real work, use the old result, and compare before you switch.",
+        "situation": "A team wants an AI model to sort support tickets into queues. The person who sorts them now is accurate and stays until the end of the month. A ticket in the wrong queue looks like any other ticket.",
+        "action": "Let the model label each ticket while the person still decides the queue. Compare the two labels, and switch only after the differences are acceptable.",
+        "difference": "The trusted version is a person and the task is classification of tickets. The deciding fact is the time that the person still works there, and no exception handling is involved.",
+        "stopsWhere": "It gives wrong advice when the new version has effects of its own, such as a second payment, because a run beside the old version then does harm.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 44,
+      "questionKey": "oxr3qFADwTrq",
+      "explanationKey": "H99xik2Ls0sq",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "The absence of reports proves something only if a fault would produce a report in the place that you watch.",
+        "situation": "A company closes its feedback mailbox review with the result that no customer complained about the new invoices. The invoices are sent from a no-reply address and give no contact address.",
+        "action": "Do not count the empty mailbox as approval. Give customers a way to answer, or call some of them, before the invoices go to more customers.",
+        "difference": "The channel is contact with customers and not a program log. The deciding fact is a missing reply address, where the question turns on the computer that runs the code.",
+        "stopsWhere": "It gives no advice when the channel does work and is still silent, because the principle does not say how much silence is enough.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 45,
+      "questionKey": "f5IwqGDh+Y+p",
+      "explanationKey": "ENEYwbyGelfz",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Size the first exposure to a risky change by the number of failures that you can repair, and count what the selection really covers before you start.",
+        "situation": "A script will move customer accounts to a new billing system. A failed move needs a manual repair of 30 minutes, and two colleagues have three free hours each today. The script takes a list of accounts.",
+        "action": "Give the script at most 12 accounts today, because the team can repair 12 failures. Count the accounts in the list before the start.",
+        "difference": "The task is to set the batch size of a data move, and no flag condition or remainder is involved. The deciding fact is repair time per failure, from which the person must first derive the capacity.",
+        "stopsWhere": "A failure that nobody can repair, such as a leak of private data. The capacity to help is then zero for each user, and the principle does not say how to test the change at all.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 46,
+      "questionKey": "WJ0CadThnVPb",
+      "explanationKey": "ldbU9wprbd4T",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "When the same uncertain work goes out through two channels, use the channel that is quick to correct first, and learn from it before the slow one.",
+        "situation": "A new installation guide goes on the documentation site and into a printed booklet in the product box. The print order can wait two weeks. Only one engineer tried the steps.",
+        "action": "Publish the guide on the site first, collect the problems of readers, correct the steps, and then order the print.",
+        "difference": "The work is a document and not a program. The deciding fact is that paper cannot change after the print, and no update by a user can repair it.",
+        "stopsWhere": "It gives no advice when both channels are equally slow to correct, or when the fast channel has no users who can report a fault.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 47,
+      "questionKey": "asvNoZtWXhPT",
+      "explanationKey": "6onOI+ldGLF5",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "Separate checks do not prove a connection, because each one uses an input that the tester chose. Check the second part with the real output of the first.",
+        "situation": "One team tested a nightly export that writes dates as day/month/year. Another team tested the report loader with a sample file that it typed itself, with month/day/year. Both teams report success, and the launch is tomorrow.",
+        "action": "Before the launch, load a file that the export really produced, and compare some dates in the report with the source.",
+        "difference": "The parts are two systems of two teams that exchange a file. The deciding fact is a sample file typed by hand with another date order, and no JavaScript type conversion occurs.",
+        "stopsWhere": "It gives no help when the parts exchange correct data but fail for another reason, such as two jobs that run at the same time.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 48,
+      "questionKey": "21f66vNphFYA",
+      "explanationKey": "YISRddHEG1YZ",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A search of the repository cannot show users outside it, so ask who depends on a thing before you remove it.",
+        "situation": "A database column has no reader in the application code, and an agent proposes to drop it. The finance department has its own spreadsheet that connects to the database each month.",
+        "action": "Keep the column until you ask the finance department, and check which connections read the table.",
+        "difference": "The object is stored data and not an attribute of a page. The deciding fact is a direct database connection of another department, and accessibility has no part in it.",
+        "stopsWhere": "It gives no advice when nobody can know all the outside users, such as for a public API. There, a notice period or a usage log is necessary.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 51,
+      "questionKey": "B7RG0470m9ue",
+      "explanationKey": "ml28W4z8zlqA",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A setting that is not in the code does not travel with the code. Each new machine needs it again, so write down what must be set.",
+        "situation": "You move an app to a new server by a copy of its repository. The app starts, but the nightly backup no longer runs. Its schedule was typed directly into the scheduler of the old server.",
+        "action": "Create the schedule on the new server, and add it to the list of setup steps in the README.",
+        "difference": "The task is a move to a new server and not help for a client at the first start. The deciding fact is a schedule outside the repository, and no error message or environment variable points to it.",
+        "stopsWhere": "It gives no advice when the setting is already correct on the machine but the program starts in another context that does not receive it, such as a service that does not read the terminal variables.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 52,
+      "questionKey": "iZsnfckNedTR",
+      "explanationKey": "1J9sooZti6mI",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A green build proves only what the compiler checks. A value that is plain text to the compiler is tested only when the code that uses it runs.",
+        "situation": "A nightly report job reads the column \"totl_price\" through a SQL string. The real column is \"total_price\". The job compiled and was deployed at noon, and its first run is at 02:00. The team wants to close the ticket at 12:05.",
+        "action": "Do not close the ticket on the successful build. Start the job by hand now, so that the query runs against the database before the night.",
+        "difference": "The task is to decide when a scheduled job is ready, and not to predict what a phone user sees. The deciding fact is that the SQL runs for the first time at 02:00, with no user action and no HTTP route.",
+        "stopsWhere": "It gives the wrong advice when a build step does check the string, such as a typed API client generated from the server routes or a query checked at compile time. There the build does find the typo.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 53,
+      "questionKey": "zfhlWqI+bfYo",
+      "explanationKey": "1qLDU2Vhhwpn",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "A search cannot give a finer answer than the units that were recorded. Record small units if you want a precise answer later.",
+        "situation": "A shop sees slow checkouts and wants to know which of four steps is slow: stock, tax, payment or email. The service writes one duration for the whole checkout request.",
+        "action": "Do not expect the present logs to name the slow step. Record a duration for each step, and then compare the four.",
+        "difference": "The task is to measure live performance, and not to search a commit history. The deciding fact is that only one total duration is recorded for four steps.",
+        "stopsWhere": "It gives no advice about how small a unit must be. Commits that are so small that they do not build make bisect harder, because such a commit cannot be marked good or bad.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 54,
+      "questionKey": "2UescqquLn6V",
+      "explanationKey": "dpC4mdUpGAxR",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "When many changes land at once, first remove each change that cannot produce the symptom. Look at what is left.",
+        "situation": "After a release, users in one country see prices with the wrong currency sign. The release has a new font, a larger image cache and a new function that formats numbers by locale.",
+        "action": "Set the font and the image cache aside, because neither selects a currency sign. Examine the locale function first.",
+        "difference": "The task is to find the cause of a wrong display after a release, and not of missing rows in a query. The deciding fact is that only one of the changes handles the locale.",
+        "stopsWhere": "It gives no answer when two of the changes can each cause the symptom, or when they cause it only together. Then the person must undo the changes one at a time.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 55,
+      "questionKey": "58fq7RRN4qOE",
+      "explanationKey": "t6KWV5NhnwG0",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "To extend software, you need its source code. Output or a description of the software forces you to write the existing part again.",
+        "situation": "A manager wants an agent to add a filter inside a purchased chart component this week. The vendor delivers only a minified bundle, and sells access to the source as an option.",
+        "action": "Do not plan the change as a small extension of the bundle. Buy the source access first, or plan the larger cost of a replacement component.",
+        "difference": "The task is to estimate and plan a change to a product of another company, and not to select a file for a sandbox. The deciding fact is that the vendor does not deliver the source by default.",
+        "stopsWhere": "It gives the wrong advice when the software has a plugin interface or a public API. Then a person can add a function without the source code.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 56,
+      "questionKey": "FtVMbKRwZSaB",
+      "explanationKey": "XlUJyYpLMcAM",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "Repeated checks under the same condition count as one check. A fault that depends on that condition appears only when somebody changes it.",
+        "situation": "Twelve testers approve a new invoice screen. All of them used the same demo account, which has three invoices. A real customer has 9,000 invoices.",
+        "action": "Do not count twelve approvals as strong support. Test again with an account that has thousands of invoices before the release.",
+        "difference": "The task is to judge if a test round is sufficient, and not to explain a refused connection. The deciding fact is the shared demo account with little data, and no computer or address is involved.",
+        "stopsWhere": "It gives no help when the fault is random, such as a race condition. There, many repeats on the same computer do add information.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 58,
+      "questionKey": "+os4hcdqN6F2",
+      "explanationKey": "jjidOIQX4GNR",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A finding from an automated tester is a pointer to a place, and it becomes a fact only after you compare it with the thing itself.",
+        "situation": "An AI log analyzer says that last night's outage came from an expired database password. The on-call engineer wants to rotate the password now, which restarts three services. The log of successful database connections during the outage is available.",
+        "action": "Read the connection log first. If connections succeeded during the outage, reject the claim and do not rotate the password.",
+        "difference": "The task is to find the cause of an outage and to decide on a disruptive action, not to sort bug reports for a form. The deciding fact is a runtime log, not HTML semantics.",
+        "stopsWhere": "A report of an active leak of customer data. The check can take longer than the damage allows, so a reversible protection must come before the comparison.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 59,
+      "questionKey": "DoLygmrR2xPV",
+      "explanationKey": "5wwbWdmB2GGi",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Find out if the request or the result is wrong, and change only that one. If the request is right and the fault is in one known place, repair that place.",
+        "situation": "You asked an AI for a deployment guide for Linux servers in a company that uses only Windows servers. The guide is correct for Linux, and each of its 30 commands fails on your server.",
+        "action": "Do not repair the 30 commands one by one. The request named the wrong system, so correct the request and ask again.",
+        "difference": "The task is to get a usable document, and the correct action is the opposite one: a new request and not a direct repair. The deciding fact is that the request is wrong, while the output follows it.",
+        "stopsWhere": "It gives no clear advice when the request is right but the faults are many or their place is not known. A new attempt can then cost less than a search for each fault.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 60,
+      "questionKey": "AY45DTHZjDq7",
+      "explanationKey": "8H3LBCXIzU2w",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "An unwanted result can be a correct answer to the words of the request. Compare the result with those words before you look for a fault in the code.",
+        "situation": "You asked an AI for a script that deletes log files older than 30 days. The disk is still full, because one log file from yesterday has 80 GB. The script deleted each old file.",
+        "action": "Do not debug the script. It did what the request said, so change the request to a limit on the total size of the logs.",
+        "difference": "The task is to free disk space, and not to order a list. The deciding fact is that the large file is new, so a limit on age does not touch it.",
+        "stopsWhere": "It gives no help when the request was exact and the code breaks it, such as a sort by name that compares another field. Then the code is the part to repair.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 61,
+      "questionKey": "j30ogwz+QmjS",
+      "explanationKey": "UrICG/k2UxUe",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A corrected instruction does not correct the output that was already made from it, so change both.",
+        "situation": "A team used an agent to write 40 customer emails from a brief, and the emails sit in a send queue as finished text. Legal then removes the word 'guarantee' from the brief. The queue sends tonight.",
+        "action": "Correct or regenerate the queued emails before the send, because the edit to the brief does not reach them.",
+        "difference": "The task is to stop a scheduled send of finished text, not to predict what a deployed server does. The deciding fact is that the queue holds finished copies, not that a server runs code.",
+        "stopsWhere": "It gives the wrong advice when the program reads the prompt file at run time, such as a chatbot that loads its system prompt on each start. There the edit alone changes the behavior.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 62,
+      "questionKey": "SBi9AaXm8Xfn",
+      "explanationKey": "gySOZvLkyYIm",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "Before the previous owner goes, do each step that needs access yourself, because only that owner can still help with missing rights.",
+        "situation": "A freelancer who manages the company domain ends her contract on Friday. She gave you a written guide to edit DNS records and a guide to write the monthly traffic report from a shared spreadsheet. You have time to practice one of them with her.",
+        "action": "Log in to the registrar and change one harmless DNS record while she is available. Practice the report later, because the spreadsheet is already shared with you.",
+        "difference": "The work is the administration of a domain, with no repository and no deployment commands. The deciding fact is who holds the registrar account, against a report whose input you already have.",
+        "stopsWhere": "It gives no advice when every step already works with your own account and the hard part is undocumented judgment, such as which customer complaints to escalate. Access is then not the scarce thing.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 63,
+      "questionKey": "WbTHg59FmMiq",
+      "explanationKey": "RztKPpplxCQL",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "Upkeep comes from how long something stays in use and from outside parts that others can change, not from its size.",
+        "situation": "You choose how to show a map on a store page that stays online for three years. One option embeds a live map from a provider. The other is an exported image of the map. The store does not move, and nobody has time for repairs.",
+        "action": "Use the exported image, because the provider can change its embed or its terms during the three years, and the image depends on nobody.",
+        "difference": "This is a design choice before anything is built, not the assignment of a developer to finished tools. The deciding fact is that nobody can do repairs, so the choice must remove the dependency.",
+        "stopsWhere": "It misleads when the rules inside the code change, such as a tax calculator with no network calls. It has no outside service, but it needs an edit each year.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 64,
+      "questionKey": "V+RD8B6py3X7",
+      "explanationKey": "x/MUtogKLiJW",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "Instructions that only their author tried can omit something that the author already has, so a second person must try them on a clean setup.",
+        "situation": "A support lead writes steps for a refund in the admin panel and tests them with her own account. New agents start on Monday with a basic role. She wants to publish the steps today.",
+        "action": "Ask a person with a basic account to follow the steps before Monday, and add each permission that this person lacks to the steps.",
+        "difference": "The task is to test a procedure before its release, not to explain a build error. The deciding fact is a permission of the author's account, not a program on a computer.",
+        "stopsWhere": "It gives no help when the second person has the same hidden advantage, such as another admin. The trial then passes and the gap stays.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 65,
+      "questionKey": "f9xDVLqfonsq",
+      "explanationKey": "NbUO9YuDluhS",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "Anyone can judge a result against a written goal, but a matter that the goal does not mention goes to the person who owns the goal.",
+        "situation": "An agent screens photos for a catalog. The written guide asks for a white background and a width of at least 1000 pixels. One photo is 800 pixels wide. Another meets both rules but shows the product from behind.",
+        "action": "Let the agent reject the narrow photo. Send the photo from behind to the catalog manager, because the guide says nothing about the angle.",
+        "difference": "The task is to sort images into reject and ask, not to find a bug in an API. The deciding facts are a minimum width and a silent guide, and HTTP knowledge has no role.",
+        "stopsWhere": "It gives the wrong advice when the written goal is itself out of date or wrong. A correct comparison then rejects good work, and the owner must see it although the goal has an answer.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 66,
+      "questionKey": "mdZUpiqXVHsn",
+      "explanationKey": "Kjxft48ZdboD",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "An agent fits its work to the users in your description, so describe the users who differ from your examples before it starts.",
+        "situation": "You ask an agent to design a booking form for a clinic. Your request describes only patients who book for themselves with a mouse. You know that parents book for children and that some patients use only a keyboard.",
+        "action": "Add the parents and the keyboard users to the request before the agent builds the form.",
+        "difference": "The task is to complete a request before a design, not to trace a function for a failing input. The deciding fact is what you know about patients, and no string or array is involved.",
+        "stopsWhere": "It gives no advice when you do not know who differs from your examples. You then need real data or real users first, because you cannot describe them.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 67,
+      "questionKey": "fPaDC+BHtPTw",
+      "explanationKey": "Uml3ZJEc2LEj",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "Fix now what your own knowledge can prove wrong, and list for the expert what only the expert can judge.",
+        "situation": "An agent translated the safety page of a product into Finnish. You do not read Finnish, and the translator is back next week. Two links on the page go to a 404, and one warning looks much shorter than the original.",
+        "action": "Repair the two links today. Write down the short warning as a question for the translator, and do not change it.",
+        "difference": "The work is a translated page with no code logic to trace. The deciding facts are links that anyone can test and a sentence that needs a language expert.",
+        "stopsWhere": "It gives weak advice when one fault needs both kinds of knowledge, such as a rounding rule that looks like a bug but is required by law. A repair with no question to the expert then does harm.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 69,
+      "questionKey": "b+V968vMi0m1",
+      "explanationKey": "48JmK0ibu4pk",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "Group only the edits that cannot work without each other, and let every independent edit go alone.",
+        "situation": "You plan releases for a mobile app and its server. A new server version requires a token that only the new app version sends. A new icon set for the app is also ready. The server and the app can go live at the same hour.",
+        "action": "Release the server change and the app change that sends the token together. Release the icons separately.",
+        "difference": "The task is to schedule releases of two running systems, not to divide file edits for CI. The deciding fact is a token that one system demands from the other, not the path in an import.",
+        "stopsWhere": "It gives poor advice when the dependent parts cannot go live at one moment, such as apps that users update over weeks. The server must then accept both versions first, which is an extra step and not a group.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 70,
+      "questionKey": "aQ1JCDR0fbF2",
+      "explanationKey": "B4pvtQxujmxj",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "If a fault is present with your change removed, your change did not bring it, so look at what was there before.",
+        "situation": "Checkout conversions fell this week, and a manager wants to roll back Tuesday's new banner. The daily chart shows that the fall began on Sunday, two days before the banner.",
+        "action": "Do not start with the banner. Search for a cause that was active on Sunday, such as an earlier release or a payment problem.",
+        "difference": "The task is a rollback decision about a business number, with no test to run and no Git command. The deciding fact is a date on a chart, not a second run on a clean version.",
+        "stopsWhere": "It misleads when two separate faults give the same symptom. The old fault then hides a new one that your change did add, and the change looks innocent.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 72,
+      "questionKey": "mmbWq0FptYpr",
+      "explanationKey": "uFjMQow7xiao",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "Spend a scarce trial on the case where the tool is most likely to fail, not on a case that resembles an earlier success.",
+        "situation": "A support team wants to buy a speech-to-text tool. The demo used one clear speaker in a quiet room. Most real calls are similar, but some have two people who talk at once on a bad line. The team can test one recording before it signs.",
+        "action": "Test a recording with two speakers and a bad line, because a failure is most likely there.",
+        "difference": "The task is the purchase of an audio tool, not the use of a model on backend code. The deciding fact is the quality of the recording and the overlap of voices, not the conventions of a web framework.",
+        "stopsWhere": "If the team must estimate the average error rate over all calls, the hardest case gives a wrong picture. A representative sample is then the better choice.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 73,
+      "questionKey": "wfG9L7xpwvtV",
+      "explanationKey": "8I2ggpXR+RMk",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A check from the same author as the work can repeat the author's mistake, so the expected result must come from your own rule.",
+        "situation": "An analyst asks an AI for a monthly revenue report and for a control total that confirms it. Both amounts agree. Company policy says that refunds reduce revenue, and the AI counted refunds as sales in both places.",
+        "action": "Do not accept the match as proof. Calculate the expected total for a few orders from the refund policy, and compare it with the report.",
+        "difference": "The task is to accept a financial report, not to explain a passing access test. The deciding fact is the treatment of refunds in two totals, not a status code for a visitor without a login.",
+        "stopsWhere": "It gives no help when your own rule is wrong or unknown, because the expected value then has no reliable source.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 74,
+      "questionKey": "Oop3F5u8p7I8",
+      "explanationKey": "ZSuZHYIeRF1q",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A signal proves success only if it changes when the thing fails.",
+        "situation": "A team must choose one dashboard signal for a worker that processes queued orders. One candidate is a green light that checks only the web server. The other is the age of the oldest order in the queue.",
+        "action": "Choose the age of the oldest order, because it rises when the worker stops. The green light stays the same.",
+        "difference": "The task is to select a monitoring signal, not to trace the output of a script. The deciding fact is which component the signal measures, not a swallowed exception.",
+        "stopsWhere": "It does not help when both signals change after a failure. The choice then depends on speed, cost or detail.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 75,
+      "questionKey": "ofYgzcNtziLF",
+      "explanationKey": "QAEUHYwdjFsM",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A check by example finds a fault only if one example reaches the condition that triggers it.",
+        "situation": "An agent built a shift planner that adds 24 hours to get the next day. A nurse manager will check three weeks of the plan against her paper plan. One week in the year contains the change to summer time.",
+        "action": "Include the week of the clock change in the three weeks, because an ordinary week cannot show the fault.",
+        "difference": "The task is to select weeks for the acceptance of a planner, not to predict the result of a discount expression. The deciding fact is a day of 23 hours, not a falsy value in JavaScript.",
+        "stopsWhere": "If nobody suspects where the fault is, the principle does not say which example triggers it. A broad set of examples is then necessary.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 76,
+      "questionKey": "F9TLD8WrPuMu",
+      "explanationKey": "e7uDGwb1vqbH",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "Follow the value from the input to the result. The fault starts at the first step whose output is wrong.",
+        "situation": "Profile photos appear sideways on a website. The photo is upright on the phone and in the upload that the server receives. It is sideways in the file that the resize service stores, and also in the browser.",
+        "action": "Investigate the resize service, because its output is the first wrong one. Leave the browser code alone.",
+        "difference": "The task is to select the service to investigate in a chain of systems, not to explain the result of one function. The deciding fact is the orientation of an image at each stage, not a comma in a string.",
+        "stopsWhere": "It fails when the values between the steps are not visible, or when a step is correct alone and fails only because of timing with another step.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 77,
+      "questionKey": "Z5hdgnL2AZXI",
+      "explanationKey": "DsCg7T2ROVxN",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A small requested repair can bring other edits, so compare the result with the version that you checked and look at every change.",
+        "situation": "An administrator will let an agent change one access rule in a cloud console. The console keeps no history, and the 80 present rules passed an audit last week.",
+        "action": "Export the rules before the agent starts. Export them again afterwards, and examine each difference between the two exports.",
+        "difference": "The task is to prepare a change in a system without history, not to select a Git command. The deciding fact is that no earlier version exists, so the person must create one first.",
+        "stopsWhere": "It gives little help when nobody checked the earlier version, because an unchanged line can then still be wrong.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 78,
+      "questionKey": "iLe2Xo3gXTxp",
+      "explanationKey": "oFZ4X0OdpfZH",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A correct description of a symptom is not its cause, so ask why the bad state exists.",
+        "situation": "A database stops at night. An AI reports that the disk was full, so the database could not write. A colleague proposes a larger disk. The disk use grows by the same amount each day, and old log files are never deleted.",
+        "action": "Do not stop at the full disk. Ask why it is full, and correct the deletion of old logs before you buy more space.",
+        "difference": "The task is to choose a lasting repair for an outage, not to read a comparison in a script. The deciding fact is the growth of log files, not the types of two values.",
+        "stopsWhere": "During an active outage, the first need is to restore the service. The principle does not say when to stop the search for deeper causes.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 79,
+      "questionKey": "uCK+le0l/agE",
+      "explanationKey": "Ls/oTsXSms0Z",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "Prepare for the work that will most likely occur, and not for the work that you planned or finished.",
+        "situation": "A manager can put one specialist on call for the weekend after a release. A frontend developer built most of the release. After the last six releases, most incidents were database locks.",
+        "action": "Put the database specialist on call, because the weekend will most likely hold that type of work.",
+        "difference": "The task is to assign a person, not to write context for an AI tool. The deciding fact is the history of incidents after releases, not a share of debugging prompts.",
+        "stopsWhere": "It gives the wrong advice when a rare event is much more harmful than the usual work, such as a security incident that only one person can handle.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 80,
+      "questionKey": "ZBg/HOwFYDE6",
+      "explanationKey": "9JN187CUS75/",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "You can change code that you did not read only after you know each place that holds the value, because a change at one place does not reach a separate copy.",
+        "situation": "A webhook secret leaked from a generated integration. The team wants to revoke the old secret at once. Nobody knows which jobs read it from the configuration and which have it in their own source.",
+        "action": "Search the code and the job settings for each copy of the old secret, replace all of them, and then revoke it.",
+        "difference": "The task is a security rotation where the order of the steps matters, not the diagnosis of a wrong receipt. The deciding fact is that a missed copy stops a job after the revocation, and no symptom exists yet.",
+        "stopsWhere": "A value that the code calculates or builds from parts. A search for the literal finds no copy, so the principle gives a false sense of safety.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 81,
+      "questionKey": "+3+Kw0a9WaNj",
+      "explanationKey": "VVtwww+16lCL",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A repository keeps what people commit, and not the data that a running system saves, so that data needs its own export and a tested restore.",
+        "situation": "A team runs a wiki in a container on a server that will be wiped tonight. The Dockerfile and the configuration are in Git. Employees wrote 300 wiki pages and uploaded images through the browser.",
+        "action": "Export the wiki pages and the uploaded images before the wipe, and restore the export on another machine to test it. The Dockerfile and the configuration need no extra copy.",
+        "difference": "The task is to decide what to back up before a server wipe, and not to name what a clone lacks. The deciding fact is that users wrote content and files through the running wiki, with no database rows or migrations in the facts.",
+        "stopsWhere": "A static site generator keeps its articles as committed Markdown files. The content is then in the repository, so the export step adds nothing.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 82,
+      "questionKey": "IrkhKlleNCtQ",
+      "explanationKey": "PNfiS4KbZw9b",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Tie a function to what the user wants to activate, and not to the movement of one input device.",
+        "situation": "A generated task board lets a user change the order of cards only by a drag. Some users work with a keyboard or a voice tool and cannot drag. The board must go live this week.",
+        "action": "Offer the move itself as an action, such as \"Move up\" and \"Move down\" buttons on each card, and keep the drag as one more way to do it.",
+        "difference": "The task is to design a second way to do an operation, not to choose an event name for a button. The deciding fact is that a drag has no built-in keyboard activation, so a change of listener does not solve it.",
+        "stopsWhere": "A function whose content is the device movement, such as a freehand signature or a drawing with pen pressure. No device-neutral activation gives the same result there.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 83,
+      "questionKey": "zm7fNPTG9KFb",
+      "explanationKey": "z9Pk0dRljivd",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "Give a person sole ownership of work only when that person can notice its mistakes.",
+        "situation": "A manager who speaks only English must sign off AI output without help. One output is a shortened English product text. The other is a Japanese translation of the safety instructions.",
+        "action": "Let the manager sign off the English text, and give the Japanese translation to a person who reads Japanese.",
+        "difference": "The work is text and not code, and no security fault is involved. The deciding fact is the language that the reviewer reads, and not whether a code change shows on a page.",
+        "stopsWhere": "A visible mistake can still do harm before anybody sees it, such as a wrong price in an email to all customers. The principle looks at visibility and not at the cost or the undo.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 84,
+      "questionKey": "ijIFhkE6dNam",
+      "explanationKey": "0T5sGxs0duMJ",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A check by an expert covers only the subject of that expert, so each other kind of fault needs a reader who knows it. In this case, a control on the page does not protect the server.",
+        "situation": "An accountant built a payroll tool with an agent and confirmed each tax amount. The tool will run for five years and keeps its records on one disk. Nobody looked at the backups.",
+        "action": "Do not take the confirmed tax amounts as proof that the tool is ready. Ask a person who knows operations to check the backups and the restore.",
+        "difference": "The task is to choose a reviewer before release, and not to explain a leak. The deciding fact is an unchecked backup on one disk, and no route, login or stranger is involved.",
+        "stopsWhere": "The principle does not say which other subjects matter, or how many reviewers are enough. For a throwaway calculation on one laptop, a second reader can cost more than the fault.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 86,
+      "questionKey": "wkTdFE2yFAFp",
+      "explanationKey": "VaGci08ZjS91",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A trial can show only the kind of fault that its measurement can detect, so add a measurement for each quality that matters.",
+        "situation": "A team tests a new search service with one user at a time, and each response takes 80 ms. On the sale day, 2,000 people will search at the same moment.",
+        "action": "Do not use the single-user times as proof for the sale day. Add a run with many users at the same time before the decision.",
+        "difference": "The task is to plan a load test for a service, and not to find a dead control in HTML. The deciding fact is the number of users at one time, and no page, screenshot or script is involved.",
+        "stopsWhere": "The principle does not say which unmeasured quality deserves the effort. A team with one hour must choose by risk, and the explanation gives no order.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 87,
+      "questionKey": "sz3H9A6LBTfo",
+      "explanationKey": "qGoEd08YCncI",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "To judge a new candidate, keep the task and the checks the same, and let the candidate make its own result. The result of the earlier candidate says nothing about it.",
+        "situation": "A company compares two translation agencies. Agency one received a source text, and an editor graded its translation with a written checklist. Agency two is next.",
+        "action": "Send agency two the same source text and grade its translation with the same checklist. Do not send it the translation or the grade of agency one.",
+        "difference": "The candidates are companies and the check is a checklist for a human editor. The person must decide what to send and what to hold back, and no file type or test report gives the answer.",
+        "stopsWhere": "If the task or the checks are weak, the reuse repeats the weakness. If candidate two has already seen the task and the checks, the same trial no longer measures it fairly.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 88,
+      "questionKey": "qzBVleAe0j1v",
+      "explanationKey": "0W2jxmJOaCBn",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "To measure how a process varies, repeat the process that varies. Repeated checks of one result describe only that result.",
+        "situation": "Users complain about a slow first request after a server start. An engineer starts the server one time, sends 500 requests and reports a low average time. Only the first request after a start loads the cache.",
+        "action": "Restart the server before each measured request, and collect the time of the first request from many starts.",
+        "difference": "The task is to measure a delay, not a failure rate, and no agent or generated code is involved. The deciding fact is that the cache stays full after the first request, so the sample has only one cold start.",
+        "stopsWhere": "A process that always gives the same output, with a check that is unstable. There the check must be repeated, and a repeat of the process adds nothing.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 89,
+      "questionKey": "QDAVbnNdTIcU",
+      "explanationKey": "F/CpYO1X5572",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A match by position is correct only while both sides keep the same order, and a correct summary does not reveal a mismatch. Match by a name and look at single rows.",
+        "situation": "An import job reads a supplier's CSV file and writes column 2 to \"city\" and column 3 to \"country\". The supplier now sends these two columns in the opposite order. The job reports the expected number of imported rows.",
+        "action": "Read each column by its header name, and look at a few imported rows instead of the row count.",
+        "difference": "The task is to keep an import correct when an outside file changes, not to read the output of zip. The deciding fact is a changed column order in one file, and no two lists or average exist.",
+        "stopsWhere": "Data with no name or id, such as raw sensor samples from two channels. Position or time is then the only link, so the advice to join by a name cannot be followed.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 91,
+      "questionKey": "Cy+AwoxliD/d",
+      "explanationKey": "BRhrptZRxux3",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "A grouped query reports only the values that occur in the rows, so something with no rows is absent and not zero. A picture of the result can hide this absence.",
+        "situation": "A sales manager wants to phone each store that sold nothing last week. An analyst runs a count of the orders table with GROUP BY store and looks for stores with 0. The list has no 0, and a separate stores table exists.",
+        "action": "Do not conclude that each store sold something. Start from the stores table and find the stores that have no group in the result.",
+        "difference": "The task is to find the inactive stores for a call list, not to explain a point on a chart. The deciding fact is a full list of stores to compare with, and no line or estimated value is involved.",
+        "stopsWhere": "A gap that comes from a failed logger. The rows are absent, but events occurred, so the advice to fill the gap with 0 records a false zero.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 92,
+      "questionKey": "BPmYnJcu7IP2",
+      "explanationKey": "XgMSGIrxzLtY",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "To find which of two steps is at fault, look at the value that the first step hands to the second.",
+        "situation": "A support bot searches the help articles and then a language model writes an answer from the articles found. It told a customer that refunds take 60 days, but the correct article says 30 days. The team must decide whether to spend the sprint on the search or on the prompt.",
+        "action": "Read the articles that the search passed to the model for that chat. If the 30-day article is there, work on the prompt. If it is not there, work on the search.",
+        "difference": "The task is to choose where to invest work in a search and generation pipeline. The deciding fact is the presence of a document in the input of a model, and not a number in an HTTP response.",
+        "stopsWhere": "If both steps are wrong, or if the fault occurs only through their timing, one look at the middle value finds at most one side of the problem.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 93,
+      "questionKey": "I7a7YSDMbqB2",
+      "explanationKey": "2wYMWxemRbx8",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "Someone who starts fresh knows only what reaches them, so put a decision in the place that they receive.",
+        "situation": "During an incident, two engineers agree in a phone call not to restart the payment worker, because a restart loses queued payments. The night engineer takes over in an hour and reads only the incident ticket.",
+        "action": "Write the decision and its reason in the incident ticket before the handover.",
+        "difference": "The task is a handover between people in an incident. The deciding fact is that the next engineer reads the ticket, and the contents of a git clone play no role.",
+        "stopsWhere": "The principle gives no advice about a secret. A password also has to reach the next session, but a committed file is the wrong place for it.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 94,
+      "questionKey": "2M6MGhVDTkTG",
+      "explanationKey": "uiX62ZoIGHS9",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A note that repeats a detail of a system goes wrong when the system changes, so change the note together with the system.",
+        "situation": "You move the invoice page of a web shop from the menu Account to the menu Billing. The support team has a saved reply that tells customers to open Account and then Invoices. The release is on Friday.",
+        "action": "Update the saved reply as part of the Friday release, because each customer who gets the old text looks in the wrong menu.",
+        "difference": "The task is to plan a release and prevent a fault, and not to read an error message. The deciding fact is a support text that names a menu, and no command or script is involved.",
+        "stopsWhere": "The principle does not help when the note is correct and the system broke by accident. An update of the note then makes the fault permanent.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 95,
+      "questionKey": "IB10tUF0bOej",
+      "explanationKey": "O4QjDU0f+zRZ",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A shared rule works only for those whose own version contains it, so bring it into the version that they use.",
+        "situation": "Your team publishes version 2 of a shared lint package, which forbids a dangerous date function. Three services have version 1 fixed in their lock files, and their builds install exactly that version.",
+        "action": "Update the dependency in each of the three services, because the published package alone changes none of their builds.",
+        "difference": "The task is to roll out a package to services. The deciding fact is a fixed version in a lock file, and there is no branch from main and no merge direction to choose.",
+        "stopsWhere": "The principle says nothing when each session already reads the rule and does not obey it. The rule then needs a test or a check, and not a wider distribution.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 96,
+      "questionKey": "+MCxqRmvtRTD",
+      "explanationKey": "C9+hZ8ZJUhAr",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "Elapsed time between two results contains idle time, so subtract the work time before you say what was slow.",
+        "situation": "Pull requests in your team take three days from opening to approval. The review tool records that a reviewer has each one open for about 20 minutes. A colleague wants to buy a tool that makes the reading of a diff faster.",
+        "action": "Do not buy the tool for this reason. Almost all of the three days is waiting, so agree on a time each day when reviews start.",
+        "difference": "The task is a decision about a purchase and a team process. The deciding fact is the active review time against days of elapsed time, and no log line or start time has to be calculated.",
+        "stopsWhere": "If many pieces of work run at the same time, the sum of their durations can be larger than the elapsed time, and a subtraction then does not show the idle time.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 97,
+      "questionKey": "fnzF02y8HUd/",
+      "explanationKey": "sLYISSCQr7FM",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "A quality that you asked for in a prompt is not proven by the request, so read the output for it.",
+        "situation": "You ask an agent for a search endpoint that is safe against SQL injection. The code that it returns joins the search text of the user into the SQL string with a plus sign. A colleague wants to merge it, because the prompt asked for safe code.",
+        "action": "Do not accept the request as proof. Read the query, see the joined string, and ask for a parameterized query before the merge.",
+        "difference": "The task is a merge decision about the security of a server endpoint. The deciding fact is user text joined into a SQL string, and not a missing connection between a text and a form field.",
+        "stopsWhere": "The principle tells a person to read the output, but it does not help with a quality that the code does not show, such as the speed under real load. That needs a measurement.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 98,
+      "questionKey": "olwiYzO2w2hB",
+      "explanationKey": "RcpNXIRfnKlS",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "transfer": {
+        "principle": "An automatic check can prove that a value is present, but a person must judge whether the value is meaningful.",
+        "situation": "A model extracts the due date from scanned invoices into JSON. A schema check passes for all files, because each has a date in the correct format. In one invoice, the extracted date is the print date, and payments start tomorrow.",
+        "action": "Do not start the payments on the schema result alone. Compare a sample of the extracted dates with the scanned invoices first.",
+        "difference": "The task is a release of payments from extracted data. The deciding fact is a date of the correct format with the wrong meaning, and no screen reader or accessible name is involved.",
+        "stopsWhere": "For a rule that is fully formal, such as a unique id or valid syntax, the automatic check is sufficient, and a manual review adds only cost.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    },
+    {
+      "position": 100,
+      "questionKey": "tnYEHNPkVU7b",
+      "explanationKey": "3BjyRpxvBzNd",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "transfer": {
+        "principle": "A tester who differs from the earlier testers in a way that real users differ shows more than another similar tester.",
+        "situation": "Eight colleagues tested the photo upload of your app on the fast office network, and all uploads worked. Many customers are field workers with a weak mobile connection. You have time for one more test before the release.",
+        "action": "Test the upload on a weak mobile connection, and do not ask a ninth colleague in the office.",
+        "difference": "The task is to choose a test condition for an upload. The deciding fact is the network of the real users, and there is no pattern to read and no input text to choose.",
+        "stopsWhere": "If the goal is to measure how often a fault occurs, one unusual tester gives no rate. That needs many typical users.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

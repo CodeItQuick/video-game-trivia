@@ -1,0 +1,45 @@
+{
+  "questionKey": "vcXnOgNPFR1j",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "You build a CSV report with an agent, one verifiable part at a time. Which function is the right one to start with?",
+  "inferredObjective": "The player can split a feature into small steps and start with one that has no unbuilt dependency and an output that can be checked.",
+  "inferredConcept": "Incremental delivery in small parts that are verifiable alone, in dependency order",
+  "givenInformation": [
+    "The page reads a CSV file, sums the sales per month and draws a chart.",
+    "An agent builds it in parts.",
+    "You want to check each part before the next one."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "parseCsv does one step, needs none of the others, and returns rows that you can compare with a sample. The other three depend on the whole pipeline.",
+  "confidence": 0.95,
+  "decisiveClues": ["build it in parts", "check each part before the next one"],
+  "assumedKnowledge": ["A function that calls unbuilt functions cannot be checked for real behavior", "A function with data in and data out is easy to test"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "Each part must be checkable when it is delivered.", "kind": "stated", "changesAnswer": true, "resolvedBy": "\"you want to check each part before the next one\"" },
+    { "text": "The sum and the chart need the parsed rows.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Work top-down and request the skeleton with stubs first.", "answer": "C", "removedByText": true, "resolvedBy": "The words \"check each part before the next one\" remove it, because main has no real result until the three steps exist." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The chart is the visible result, so you can see at once if the sales look right.", "assumptions": ["One function that reads, sums and draws counts as a part"], "contradictsScenario": true, "standing": "wrong", "reason": "It takes the file and shows monthly sales, so it contains all three steps and leaves no smaller part to check.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A check that comes first gives you a test for all the later work.", "assumptions": ["The rules for a correct report are already in code form"], "contradictsScenario": true, "standing": "wrong", "reason": "It judges the finished report, which does not exist yet, and it cannot check a single part.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The outline fixes the interfaces of the three steps before the details.", "assumptions": ["Stubs are acceptable as a checked part"], "contradictsScenario": true, "standing": "wrong", "reason": "The three steps that it calls do not exist, so you cannot check its result.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It is the first step of the data flow, and you can compare its rows with a small CSV.", "assumptions": ["The later steps use its rows"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only single step with no unbuilt dependency.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "first", "decidedBy": "The order in which each part can be checked before the next one starts", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

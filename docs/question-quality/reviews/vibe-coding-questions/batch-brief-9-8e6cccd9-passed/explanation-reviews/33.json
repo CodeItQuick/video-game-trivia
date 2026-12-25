@@ -1,0 +1,26 @@
+{
+  "explanationKey": "SPIXd9zMh+8z",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "An install command changes only the environment of one machine. The project gets the package only through the file that lists it.",
+    "situation": "A security notice names a package that your service uses. You run 'pip install --upgrade' on your laptop, and the scan of the laptop is clean. Production builds from requirements.txt, which still pins the old version. Your manager asks if the fix can be reported as shipped.",
+    "action": "Say no. Change the pin in requirements.txt, build production again, and then report the fix.",
+    "difference": "The task is to decide if a security fix reached production. Nothing is missing and no error appears. The deciding fact is an old pin in the file, not an absent entry.",
+    "stopsWhere": "It gives no advice when the tool writes the file itself, as 'npm install' does with package.json. There the install does change the project.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'\"pip install requests\" changes your Python environment and not requirements.txt' is the manual install of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Each case that it treats is an answer on the screen: the manual install, the pinned version, the missing version number and the upgrade.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the action to both symptoms: 'your app starts, and the colleague never gets the package'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For a pin that pip cannot find, 'the install would stop with an error', and the log shows an install that succeeded.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It gives only the behavior of pip and states that no study is behind it.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "No research claim is listed for this question, so no limit is due.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns a habit: 'add each package to requirements.txt when you install it'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The laptop that runs the app and the log without requests are in the setup. The rest is knowledge of pip.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It explains an error message through the behavior of pip. It does not explain a measured result.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "The first sentence says that a local install does not become a part of the project. The second gives the deciding fact about requests and requirements.txt.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The split between the environment and the listed file decides whether a local security upgrade reached production.", "suggestedFix": "" }
+  ]
+}

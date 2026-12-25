@@ -1,0 +1,7 @@
+{
+  "questionKey": "Kr07X7+HK9c7",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "\"Misread limit\" and \"boundary value\" name one concept, and both objectives ask for the input on which the code and the spec disagree. The player runs the check mentally for each length, so prediction fits. The setup states the inclusive spec but not the excluded end of the range.",
+  "flags": []
+}

@@ -1,0 +1,44 @@
+{
+  "questionKey": "sGxMpwxgNlPX",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "My prompt grew with fixes, and the endpoint still returns 200 instead of 409. What do I send next to get the correct status?",
+  "inferredObjective": "The player can find two instructions that contradict each other in a grown prompt and restart without the bad one.",
+  "inferredConcept": "Remove a conflicting instruction instead of adding emphasis on top of it.",
+  "givenInformation": [
+    "The endpoint must return 409 for a taken email and returns 200.",
+    "The prompt says never to return a 4xx status.",
+    "The prompt also says to return 409.",
+    "A repeated demand for 409 did not help."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "409 is a 4xx status, so the first fix forbids what the second demands. Only D leaves out the first fix.",
+  "confidence": 0.96,
+  "decisiveClues": ["Fix: never return a 4xx status.", "Fix: return 409 for a taken email."],
+  "assumedKnowledge": ["409 belongs to the 4xx class.", "A model follows contradictory instructions unreliably."],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "The rule against 4xx is not a real requirement, because the endpoint must return 409.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "\"The old prompt\" is the full text of the log, with all fixes.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A clean restart removes the noise of the conversation and loses no requirement.", "assumptions": ["The three fixes agree with each other."], "contradictsScenario": true, "standing": "wrong", "reason": "The three fixes include the ban on 4xx, so the contradiction moves to the new prompt.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A failing test is concrete evidence and usually helps an agent more than a repeated order.", "assumptions": ["The model lacks information about the failure."], "contradictsScenario": true, "standing": "wrong", "reason": "The prompt already says that the status is 200 and not 409. The ban on 4xx stays in place.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A stricter rule can outweigh the older ban.", "assumptions": ["The 409 rule was not clear enough."], "contradictsScenario": true, "standing": "wrong", "reason": "The last fix was already a stricter 409 rule, and it did not work.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It keeps the goal and the necessary rule, and drops the instruction that forbids the result.", "assumptions": ["No other part of the old prompt is needed."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only option without the contradiction.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "Whether the prompt still holds the instruction that forbids a 409.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "olwiYzO2w2hB",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both statements ask for a fault that a screen reader user meets and that an automated checker accepts. The reviewer adds how the player finds it, from the spoken name of each control. The answers pair a control with a cause, which agrees with the written type, diagnosis.",
+  "flags": []
+}

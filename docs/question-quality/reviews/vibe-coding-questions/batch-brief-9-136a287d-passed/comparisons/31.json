@@ -1,0 +1,7 @@
+{
+  "questionKey": "n/TnbeKgaWzW",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "The author separates a change that needs its own prompt and test from a change that one function can hold. The reviewer draws the same line, between a rule on one string and a rule that depends on stored data. The answers are four rules, and the player shows where the present function stops, so conceptual understanding fits. The key needs the knowledge that a function on one title cannot see the other slugs. The setup does not state this limit, and the three other rules are plausible.",
+  "flags": []
+}

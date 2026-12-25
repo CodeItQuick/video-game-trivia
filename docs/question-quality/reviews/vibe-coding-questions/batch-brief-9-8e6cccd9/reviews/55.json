@@ -1,0 +1,51 @@
+{
+  "questionKey": "58fq7RRN4qOE",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "An agent must add a page to an existing app from an empty sandbox. Which single item from the app helps it most?",
+  "inferredObjective": "The player knows that an agent needs the source code of the project to extend it, and that a clone brings the related files too.",
+  "inferredConcept": "Someone who extends an existing system works best from its complete source, which shows the patterns, the dependencies and the data model together.",
+  "givenInformation": ["The app exists and needs one more page", "The sandbox starts empty", "Only one thing from the app can go in"],
+  "selectedAnswer": "D",
+  "selectedReason": "The page must fit into the existing code. A clone gives the source to edit, and normally the manifest, the lock file and the migrations with it.",
+  "confidence": 0.97,
+  "decisiveClues": ["now it needs an event sign-up page", "a sandbox that starts empty", "You can give it one thing from the current app."],
+  "assumedKnowledge": ["A repository normally holds the source, the package manifest and the migrations", "A production build is bundled output that is hard to edit"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The repository holds the source of the current app", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The new page is a part of the current app", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The page is a separate small app that only shares the member data", "answer": "B", "removedByText": true, "resolvedBy": "The words \"now it needs an event sign-up page\" make the page a part of the member list app." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "These files let the agent install the exact dependencies, so its code runs on the same versions.", "assumptions": ["The agent does not need the existing code"], "contradictsScenario": true, "standing": "wrong", "reason": "The agent sees the libraries but not the routes, the components or the style that the page must join.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A sign-up page stores data about members, so the agent must know the tables.", "assumptions": ["The data model is the main unknown"], "contradictsScenario": true, "standing": "wrong", "reason": "The agent still has no app to add the page to, and a clone normally includes the migrations.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The build is the version that runs in production, so the agent sees the real app and can start it.", "assumptions": ["Built output is suitable for editing"], "contradictsScenario": false, "standing": "wrong", "reason": "A build is bundled or minified output. A change belongs in the source.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The clone holds the code to extend, examples of existing pages and the history.", "assumptions": ["The project is in Git"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only item that the agent can extend directly, and it normally contains A and B.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "easiest", "decidedBy": "How much of the work the item supports: the addition of a page to the current app", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [
+    { "quote": "is stable, and now it", "reason": "The stability of the app changes no step to the answer." }
+  ],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The words \"is stable, and now it\" add a fact that no answer uses.",
+      "recommendation": "Write \"Your member list app needs an event sign-up page.\""
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,26 @@
+{
+  "explanationKey": "H3rM1XFukb0y",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "When repeated repairs of one part have no effect, stop and test the assumption that all the repairs shared.",
+    "situation": "A team rewrites a slow SQL query three times, and the report still takes 40 seconds. Each rewrite assumed that the query takes the time. Nobody measured the step that builds the PDF.",
+    "action": "Stop the rewrites and time the query and the PDF step separately.",
+    "difference": "The task is to find the slow step of a report on one machine. The deciding fact is an unmeasured second step, and no environment, deploy or setting is involved.",
+    "stopsWhere": "It gives weak advice when each repair changes the result a little. The part is then correct, and more work on it can be the right action.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It sends the player to the host, which \"keeps its own environment variables\", and away from the code.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The .env file, the laptop, the old URL and the rewrites are in the setup, and the lockfile and browser topics are in the answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the chain: .env stays out of Git, the deploy does not carry it, so the host still has its own old value.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the payment code, it says that the code \"already works on your laptop, so the repository is not the place to look\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports no study. The stop after two repairs is plainly advice of the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "Evidence is empty here, so the check has nothing to require.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives an action for work: stop after two repairs with no effect and compare the settings of the two environments.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That the old URL is still set on the host is a conclusion from \"the production server still calls the old one\", and not a new fact that the answer needs.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "The causes concern .env files and hosts, which is how software works. No finding is explained.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with \"check what all of them took for granted\" and then names that assumption: production has the new URL.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The search for the shared assumption also redirects three useless query rewrites to an unmeasured PDF step.", "suggestedFix": "" }
+  ]
+}

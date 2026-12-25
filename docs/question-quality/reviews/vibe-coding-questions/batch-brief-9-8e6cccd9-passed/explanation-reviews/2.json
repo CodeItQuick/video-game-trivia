@@ -1,0 +1,26 @@
+{
+  "explanationKey": "CE6E3hFxe0r6",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "To choose between candidates, use a case on which they disagree and for which you know the correct result.",
+    "situation": "Two tools read the totals from 100 scanned receipts. They give the same total on 88 receipts and different totals on 12. You have time to read about a dozen receipts yourself before you buy one tool.",
+    "action": "Read the 12 receipts with different totals by hand, and compare each tool with your reading. The 88 others cannot tell you which tool is better.",
+    "difference": "The task is to spend limited checking time in a purchase decision, not to design a table row. The deciding fact is the observed disagreement between two tools, and no SQL or NULL rule helps.",
+    "stopsWhere": "When both candidates make the same mistake, they agree, so the principle points away from the fault. It also gives no advice when nobody can find the correct result.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"With a NULL phone, your hand count matches COUNT(*), and the other query is one short\" is exactly the marked row.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the two displayed queries, the hand count and the displayed phone values. The 2022 study appears as support and not as part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: COUNT(*) counts rows, and COUNT(phone) counts \"only the rows where phone is not NULL\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who treats an empty string as missing reads that it is a value, \"so both queries count\" it.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study result has its own sentences and agrees with the claim, including the 75 percent. The words \"so the method helps but is no proof\" show a conclusion, and the advice starts with \"Next time\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the population of people who cannot program and the subject of generated SQL queries. The model name in the boundary does not change which row a player adds.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"add a row with a missing value to your test table\", which is a concrete habit.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The queries, the wanted total and the known count are all in the setup. The treatment of NULL is knowledge of SQL.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It reports the 75 percent result and does not say why people reached it.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It opens with the rule for a useful test input, then states the difference between the two displayed queries that makes the rule decide.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The first sentence is general enough to choose which cases to check by hand when two unrelated tools differ.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "questionKey": "WJ0CadThnVPb",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The same rewritten price code goes into a website and a mobile app this week. In which order do you release them, so that users find errors soon and you can still fix them without much trouble?",
+  "inferredObjective": "The player can order releases by how fast each platform can be corrected.",
+  "inferredConcept": "Release first where a change is quick to reverse, and use what you learn before the release that is hard to reverse.",
+  "givenInformation": [
+    "The price code ships inside both products",
+    "Only five prices were checked",
+    "Both releases are due by Friday",
+    "Users of either product can report a wrong price"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A website is corrected with one deployment. A mobile app needs a new build, often a store review, and an update on each phone. Website first gives reports from Monday on, and the correction goes into the app before Friday.",
+  "confidence": 0.96,
+  "decisiveClues": ["ships inside both your website and your mobile app", "early feedback", "easy to correct"],
+  "assumedKnowledge": ["A deployed website is corrected for all users at once", "A released mobile app stays on phones until a store release and an update by the user"],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Expert",
+  "assumptions": [
+    { "text": "A price correction in the app needs a new app release", "kind": "stated", "changesAnswer": true, "resolvedBy": "The setup says that the calculation \"ships inside\" the app" },
+    { "text": "A new app release reaches users slower than a website deployment", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The most feedback as early as possible is the only goal", "answer": "A", "removedByText": true, "resolvedBy": "The question also asks that a wrong price stays \"easy to correct\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Both groups of users report errors from Monday, and four days remain for corrections.", "assumptions": ["An app correction is as easy as a website correction"], "contradictsScenario": false, "standing": "wrong", "reason": "A wrong price is then already on phones, where a correction needs a second release and an update by each user.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The app needs more time for corrections, so an early start gives it the longest period.", "assumptions": ["The slow platform is a good place to find the first errors"], "contradictsScenario": false, "standing": "wrong", "reason": "The first errors then appear exactly where they are slow to correct, and the website gives the same feedback.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The website finds errors in the shared code for four days, and the app ships with the corrections.", "assumptions": ["Website users report wrong prices"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only order with early reports and with the first exposure on the platform that is quick to correct.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The team uses the whole week for more checks and still meets the deadline.", "assumptions": ["Internal checks replace feedback from users"], "contradictsScenario": true, "standing": "wrong", "reason": "No user sees a price before Friday, so there is no early feedback.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

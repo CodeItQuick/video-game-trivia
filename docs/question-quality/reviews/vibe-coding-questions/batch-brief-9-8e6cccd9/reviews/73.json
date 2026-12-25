@@ -1,0 +1,91 @@
+{
+  "questionKey": "wfG9L7xpwvtV",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Anonymous visitors can read invoices, which is forbidden. The test of the anonymous request is green. Why did it not catch the problem?",
+  "inferredObjective": "The player reads a test, compares its expected value with the requirement, and sees that the test asserts the faulty behavior.",
+  "inferredConcept": "A green test proves only that the code matches the assertion, and the assertion itself can contradict the requirement.",
+  "givenInformation": [
+    "Only logged-in users may read invoices.",
+    "The test sends GET /invoices to the app with no credentials.",
+    "The test expects status 200 and passes.",
+    "A private browser window shows every invoice."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A request without login must get 401 or a similar rejection. The test expects 200, so it confirms the leak as the wanted result.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "Only logged-in users may read invoices.",
+    "invoices without login",
+    "expect(res.status).toBe(200);"
+  ],
+  "assumedKnowledge": [
+    "Status 200 means success, and a refused anonymous request returns 401, 403 or a redirect.",
+    "A supertest request carries no login unless the test adds one."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "The route must refuse an anonymous request.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "request(app) calls the real route of the application.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Generated tests often replace the real code with a mock, and a mock that returns 200 hides a missing check.",
+      "assumptions": ["app is a mock."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The test passes app to request and no mock appears. The browser also shows that the real route answers the same way.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "An async test without a wait can pass before its assertion runs.",
+      "assumptions": ["The request is not awaited."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The code has await before the request, so the assertion sees the response.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The assertion wants 200 for an anonymous request, so the exposed route satisfies it.",
+      "assumptions": ["200 is the wrong result for this request."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The requirement forbids this success, and the assertion demands it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "If the test had a session, 200 is correct and the anonymous case is never tested.",
+      "assumptions": ["The request carries a session or a token."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The code sets no cookie and no header, and the test name says that there is no login.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

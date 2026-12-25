@@ -1,0 +1,93 @@
+{
+  "questionKey": "SR+Fj77ii6Ao",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A long-running service uses more memory every day until somebody restarts it. What explains both the growth and the drop?",
+  "inferredObjective": "The player recognizes a memory leak from its pattern: growth with uptime and a reset on restart.",
+  "inferredConcept": "Memory leak in a long-running process",
+  "givenInformation": [
+    "The service passes functional tests after a restart",
+    "It runs all week and answers requests",
+    "Memory use rises each day",
+    "A restart on any day brings the memory down"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Data that the process keeps in memory adds up while it runs, and it disappears when the process ends. That matches the growth and the reset on any day.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "it uses more memory each day",
+    "A restart of the service on any day brings the memory down again."
+  ],
+  "assumedKnowledge": [
+    "The memory of a process is freed when the process stops",
+    "A file on disk survives a restart and is loaded again"
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "A restart brings the memory down on any day", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A saved file keeps its size when the service restarts", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A small machine shows memory problems first in production, where the service runs all week.",
+      "assumptions": ["The size of the machine affects how much the service uses"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The size of the memory decides when it runs out. It does not make the use of the service rise each day.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Each day adds departures that stay referenced, and only the end of the process frees them.",
+      "assumptions": [],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only cause that depends on the time since the last start.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A growing log or data file that is held in memory also raises the use a little each day.",
+      "assumptions": ["The file is emptied at a restart"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "After a restart the service loads the same large file again, so the memory does not come down.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "More trains mean more data, so the use follows the timetable of the week.",
+      "assumptions": ["The number of trains rises each day"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A restart late in the week does not change the timetable, but it does bring the memory down.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [
+    {
+      "quote": "never lets go of old departures",
+      "developerSays": "never frees old departures from memory"
+    }
+  ],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"never lets go of old departures\" is a figure of speech, and a developer says that the service does not free them or keeps them in memory.",
+      "recommendation": "Write \"The service keeps old departures in memory while it runs\"."
+    }
+  ],
+  "verdict": "keep"
+}

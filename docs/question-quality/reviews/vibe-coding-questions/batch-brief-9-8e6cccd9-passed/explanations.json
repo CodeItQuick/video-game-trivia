@@ -1,0 +1,1444 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "dGC12JoXxMcm",
+      "explanationKey": "8C+Ruc8Q8RLP",
+      "setup": "Your prompt says: \"Save today's date with each order.\" One agent takes the date from the server, which runs in UTC. Another agent takes it from the customer's browser. You compare both versions for a customer in New York.",
+      "question": "Which order gets a different date in each version?",
+      "correctAnswer": "One placed at 10 pm in New York",
+      "wrongAnswers": {
+        "a": "One placed at 1 am in New York",
+        "b": "One placed at 10 am in New York",
+        "e": "One placed at 3 pm in New York"
+      },
+      "explanation": "A prompt with two correct readings can give you either one. \"Today\" depends on the time zone, and the prompt names none. New York is four or five hours behind UTC. At 10 pm there, the UTC server is already past midnight, so it saves the next date. The browser uses the local time zone of the customer and saves the current date. At 1 am, 10 am and 3 pm in New York, both clocks still show the same date. Next time a prompt mentions a day, say which time zone decides when the day starts.",
+      "evidence": []
+    },
+    {
+      "position": 2,
+      "questionKey": "Bsij0Jts79l/",
+      "explanationKey": "CE6E3hFxe0r6",
+      "setup": "An AI tool offers two PostgreSQL queries for the total number of users. You test both on a small table that you counted by hand:\n```sql\nSELECT COUNT(*) FROM users;\nSELECT COUNT(phone) FROM users;\n```",
+      "question": "Which extra row makes only one query return the right total?",
+      "correctAnswer": "A user with NULL as phone",
+      "wrongAnswers": {
+        "a": "A second user with the same phone number",
+        "b": "A user with an empty string as phone",
+        "e": "A user with \"0\" as phone"
+      },
+      "explanation": "A test input is useful when you know the right result and the candidates disagree on it. COUNT(*) counts rows, and COUNT(phone) counts only the rows where phone is not NULL. With a NULL phone, your hand count matches COUNT(*), and the other query is one short. COUNT(phone) keeps duplicates. An empty string and \"0\" are values, so both queries count them. In a 2022 study, people who cannot program judged generated SQL queries by their results on selected inputs. They matched expert annotators at 75 percent accuracy, so the method helps but is no proof. Next time, add a row with a missing value to your test table.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-75",
+          "claim": "Checking behavior on concrete inputs lets people judge programs they cannot read: non-programmers choosing between the outputs of candidate SQL programs on chosen inputs matched expert annotators at 75 percent accuracy",
+          "grade": "moderate",
+          "boundary": "A 2022 text-to-SQL study with Codex candidates, and a 2025 study of 18 users in which tests generated from prompt constraints and shown visually improved detection of issues in LLM data-wrangling scripts"
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "5IWvk7gtIWZR",
+      "explanationKey": "u1CvIPSifcjj",
+      "setup": "A generated shop sometimes shows signed-out visitors an empty cart after a reload. The server finds a cart by its cookie, which it sets once, with the first item: \"Set-Cookie: cartId=8f2c; Max-Age=3600\".",
+      "question": "Which step before the reload makes your bug report reproducible?",
+      "correctAnswer": "Wait for more than an hour",
+      "wrongAnswers": {
+        "a": "Wait for at least four seconds",
+        "b": "Open the shop in a second tab",
+        "e": "Close the browser and reopen it"
+      },
+      "explanation": "A useful bug report names the condition that separates a failing case from a working one. Max-Age gives the life of a cookie in seconds, so 3600 means one hour. After that, the browser no longer sends the cookie, and the server cannot find the cart. Four seconds would be correct only if the number were in milliseconds. A second tab sends the same cookie. A cookie with a Max-Age also survives a restart of the browser. Next time, write the steps with the waiting time, the expected result and the actual result. Then repeat the same steps after the repair.",
+      "evidence": []
+    },
+    {
+      "position": 4,
+      "questionKey": "lb3UX1g9UAYr",
+      "explanationKey": "Q09RoxpVpgX1",
+      "setup": "An agent built your invoicing app for one company. Now company B joins company A in the same database. The invoice page shows every row that this query returns:\n```sql\nSELECT number, total, due_date\nFROM invoices\nWHERE status = 'open'\nORDER BY due_date;\n```\nYou sign in as company A.",
+      "question": "Which check of the invoice page fails?",
+      "correctAnswer": "Every invoice shown belongs to company A",
+      "wrongAnswers": {
+        "a": "No paid invoice is shown",
+        "b": "Every open invoice of company A is shown",
+        "e": "The earliest due date is shown first"
+      },
+      "explanation": "A second customer adds a rule that a demo with one customer never needed. A query returns every row that matches its WHERE clause, and it does not know who is signed in. This clause checks only the status, so company A also sees the open invoices of company B. The status filter keeps paid invoices out, no open invoice of company A is missing, and ORDER BY puts the earliest date first. In a 2026 report on two generated systems, effort moved to constraints that the generator left out, such as tenant isolation. Next time, sign in as one customer and look for the data of another.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-52",
+          "claim": "Taking vibe-coded software toward production moves the effort from writing code to stating and auditing constraints the generator leaves out, such as tenant isolation, background processing and integration",
+          "grade": "moderate",
+          "boundary": "A 2026 experience report from one full-stack team on two systems, and the 2025 product team interviews. Small samples, and access control as a vulnerability belongs to `security`"
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "aVcPdkJhrB/H",
+      "explanationKey": "qmztEBS02LT+",
+      "setup": "An AI tool wrote this script for a sleep study. This participant skipped the third night, so you expect an average of 5:\n```javascript\nconst ratings = [5, 5, null];\nlet sum = 0;\nfor (const rating of ratings) {\n  sum += rating;\n}\nconsole.log((sum / ratings.length).toFixed(2));\n```",
+      "question": "What does the script do with these ratings?",
+      "correctAnswer": "It prints 3.33",
+      "wrongAnswers": {
+        "a": "It prints NaN",
+        "b": "It prints 5.00",
+        "e": "It stops with a TypeError"
+      },
+      "explanation": "Code that runs can still give a wrong result, and one small case with a known answer shows it. In JavaScript arithmetic, null becomes 0. The sum is 10, the array has three entries, and the script prints 3.33 in place of 5.00. The addition gives NaN for undefined, but not for null. It throws no TypeError, and the loop skips nothing. In a 2026 evaluation of eight AI models, 91 percent of the simulation scripts passed the parser. For the most complex prompt, only 1 of 80 was fully correct. Next time, run a case with a gap that you can solve in your head.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-74",
+          "claim": "Generated code that runs can still be scientifically wrong: LAMMPS input scripts from eight LLMs passed the parser 91 percent of the time, yet only 1 of 80 scripts for the most complex prompt was fully correct",
+          "grade": "moderate",
+          "boundary": "One 2026 molecular dynamics evaluation of eight state-of-the-art models, a 2025 benchmark of open-source LLMs writing scientific analysis code that found frequent failures and misleading results, and a 2026 chart study in which many failures showed only after rendering. Domain-specific scientific code"
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "questionKey": "Kr07X7+HK9c7",
+      "explanationKey": "p7vvogzz97e4",
+      "setup": "Your spec allows usernames of 3 to 20 characters, including both limits. An AI tool wrote this check, and a name with 10 characters passes:\n```python\ndef is_valid(username):\n    return len(username) in range(3, 20)\n```",
+      "question": "Which username gets a result that breaks the spec?",
+      "correctAnswer": "One with 20 characters",
+      "wrongAnswers": {
+        "a": "One with 2 characters",
+        "b": "One with 3 characters",
+        "e": "One with 21 characters"
+      },
+      "explanation": "A misread limit gives a wrong result only at the limit, so test the exact number that the rule names. In Python, range(3, 20) starts at 3 and stops before 20, so its last number is 19. The code rejects a name with 20 characters, and the spec allows it. The range includes its start, so 3 characters pass. The code rejects 2 and 21 characters, as the spec says. The name with 10 characters could not show the fault, because it is far from both limits. Next time, take the expected result from the spec, and test the values at both limits.",
+      "evidence": []
+    },
+    {
+      "position": 7,
+      "questionKey": "otLV7NJe/Ejl",
+      "explanationKey": "0e6D+ZuGcVen",
+      "setup": "Morning talks show the correct day, but some viewers see evening talks on the wrong day. This Express code builds the page:\n```javascript\napp.get('/talks/:id', async (req, res) => {\n  const talk = await findTalk(req.params.id);\n  const day = talk.startsAt\n    .toLocaleDateString('en-US');\n  res.send(`<p>${day}</p>`);\n});\n```\nThe startsAt value is a JavaScript Date.",
+      "question": "Whose time zone decides which day the viewer sees?",
+      "correctAnswer": "The server that sends the page",
+      "wrongAnswers": {
+        "a": "The browser that shows the page",
+        "b": "The account that created the talk",
+        "e": "The database that stores the talk"
+      },
+      "explanation": "Code that formats a date uses the time zone of the computer that runs it, unless you name another one. An Express route runs on the server, so toLocaleDateString gives the day at the server. Near midnight, that day can differ from the day at the viewer. The browser receives finished text, so it can no longer convert the date. A JavaScript Date holds a moment and no time zone, so neither the organizer's account nor the database decides the day. Next time a date is wrong only at some hours, tell the AI which hours fail, and where the code runs.",
+      "evidence": []
+    },
+    {
+      "position": 8,
+      "questionKey": "kPbGhYHBUZgB",
+      "explanationKey": "fjp5lyFdbAT1",
+      "setup": "A generated Node service passes its tests. In production, its memory use climbs all week. This is its only route:\n```javascript\nconst recent = [];\n\napp.get('/departures', async (req, res) => {\n  const rows = await loadDepartures();\n  recent.push(rows);\n  res.json(rows);\n});\n```",
+      "question": "What most likely makes the memory use climb?",
+      "correctAnswer": "recent lives as long as the process",
+      "wrongAnswers": {
+        "a": "rows is a new array per request",
+        "b": "res.json stores the responses it sends",
+        "e": "app.get adds a new route per request"
+      },
+      "explanation": "A short test cannot show a fault that needs days to grow. A variable outside the handler is created once and stays in memory until the process ends. Each request pushes its rows into recent, and nothing removes them, so the array grows all week. The variable rows is new in each request, but alone it does no harm, because Node frees an array that nothing refers to. Express sends a response and does not store it. The call to app.get runs once at startup, and only the handler runs for each request. Next time, look for collections outside a handler, and ask what removes their items.",
+      "evidence": []
+    },
+    {
+      "position": 9,
+      "questionKey": "/e+vIN3f5pZN",
+      "explanationKey": "YU89WVkTItlC",
+      "setup": "When your booking page loads, it shows a Book button if the slot is free. The button only runs an INSERT into this table:\n```sql\nCREATE TABLE bookings (\n  id SERIAL PRIMARY KEY,\n  slot TIMESTAMP NOT NULL\n);\n```\nTwo users load the page for the same free slot. Both click Book, a minute apart.",
+      "question": "What happens in the database on the second click?",
+      "correctAnswer": "The table stores a second row for the slot",
+      "wrongAnswers": {
+        "a": "The primary key rejects the duplicate slot",
+        "b": "The INSERT replaces the first booking",
+        "e": "The NOT NULL constraint rejects the taken slot"
+      },
+      "explanation": "A demo with one user never shows what happens when two users act on the same page state. A primary key only keeps its own column unique. Here that column is id, and SERIAL gives each new row a new number, so the database accepts the same slot twice. An INSERT always adds a row, and only an UPDATE changes an existing one. NOT NULL only refuses a missing value, and both clicks send a slot. Next time, open the page in two browsers, book the same slot in both, and add a unique constraint on the slot.",
+      "evidence": []
+    },
+    {
+      "position": 11,
+      "questionKey": "jfnHgVobA895",
+      "explanationKey": "GxHqr8KKBkel",
+      "setup": "You prompt an agent: \"Don't save a user with an empty name.\" It writes this:\n```javascript\nfunction submitUser(name) {\n  if (name === '') {\n    return showError('Enter a name');\n  }\n  saveUser({ name });\n}\n```\nLater, you find a saved name that is just three spaces.",
+      "question": "Which sentence tells the agent what you mean by \"empty\"?",
+      "correctAnswer": "Reject a name if its length after `trim()` is 0",
+      "wrongAnswers": {
+        "a": "Reject a name if its length is 0",
+        "b": "Reject a name if it is null or undefined",
+        "e": "Put the `required` attribute on the name input field"
+      },
+      "explanation": "Code uses its own meaning of a word until your prompt states yours. For the generated check, empty means a string with no characters. A space is a character, so three spaces pass. trim() removes the spaces at both ends, and then nothing is left to save. A length of 0 is the same check as the present one. Three spaces are a string, so they are not null or undefined. The required attribute also accepts spaces, because the input has a value. Next time you write a word such as empty, add an input that must count as empty.",
+      "evidence": []
+    },
+    {
+      "position": 12,
+      "questionKey": "tnzMDNInYTqV",
+      "explanationKey": "x5yGHJN/wz16",
+      "setup": "An agent wrote a script that imports customers from a partner's API. The import stops partway:\n```log\nGET /customers/117 200\nGET /customers/118 200\nGET /customers/119 429\nGET /customers/120 429\n```",
+      "question": "What do you ask the partner before you prompt for a fix?",
+      "correctAnswer": "How many requests can we send per minute?",
+      "wrongAnswers": {
+        "a": "Which customers can our API key read?",
+        "b": "Which customer IDs exist in your database?",
+        "e": "Which headers does each request need?"
+      },
+      "explanation": "Some rules are known only to another person, so ask for the rule before you ask the AI for a fix. Status 429 means \"Too Many Requests\": the API refuses calls because the script sends them too fast. The log does not show the limit, so without the partner the agent has to guess a delay. A key without access usually gives 403, a missing customer gives 404, and a missing header usually gives 400 or 401. Next time an outside system refuses your calls, read the status, ask for the rule behind it, and put that rule in the prompt.",
+      "evidence": []
+    },
+    {
+      "position": 13,
+      "questionKey": "JpXsnzT/5CVu",
+      "explanationKey": "TcbQs4eleRAM",
+      "setup": "Your Portuguese prompt says that invoice pages need a login. In the generated app, a logged-in customer changes `/invoices/7` to `/invoices/8` in the URL and sees another customer's invoice. A colleague suggests an exact English translation of the prompt.",
+      "question": "Which requirement would the English prompt still lack?",
+      "correctAnswer": "Authorization for each invoice",
+      "wrongAnswers": {
+        "a": "Authentication on each invoice page",
+        "b": "Input validation of the invoice number",
+        "e": "Encryption of the invoice pages"
+      },
+      "explanation": "An exact translation carries over what a prompt says, and it adds no missing requirement. The prompt asks for a login, which is authentication: the app knows who the user is. It never says which invoices that user can open, which is authorization. So the gap is the same in Portuguese and in English. Input validation does not help, because 8 is a valid invoice number. Encryption protects data on its way, and the app would still send the wrong invoice. Next time you ask for a login, also write who can see each record.",
+      "evidence": []
+    },
+    {
+      "position": 15,
+      "questionKey": "YDePu36Mp+cv",
+      "explanationKey": "tSIJWuIJJWlJ",
+      "setup": "An agent generated this submit handler for a booking form:\n```javascript\nfunction handleSubmit(event) {\n  event.preventDefault();\n  const booking = new FormData(event.target);\n  setMessage('Booking saved!');\n}\n```\nUsers see the message, but the bookings table stays empty.",
+      "question": "Why does no booking reach the table?",
+      "correctAnswer": "The code never sends the booking to the API",
+      "wrongAnswers": {
+        "a": "The page reloads before the API receives the booking",
+        "b": "The API receives the booking but rejects its format",
+        "e": "The message appears before the database commits the booking"
+      },
+      "explanation": "A success message is only text, and it proves no save. This handler reads the form into a variable and then changes the message on the page. preventDefault stops the submission that the browser normally does, and no other line sends a request. So the API and the database never hear of the booking. preventDefault also stops the page reload. In tests of 2026, AI agents that built websites tended to generate only the frontend. Visual effects hid missing data processing and storage. Next time, look for the line that sends the data before you trust the message.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-44",
+          "claim": "Agents asked to build a website tend to generate the frontend only, and fancy visual effects mask missing data processing and storage",
+          "grade": "moderate",
+          "boundary": "FullStack-Bench with frontend, backend and database tests, 2026, and six app builder platforms in 2026. Models of 2026"
+        }
+      ]
+    },
+    {
+      "position": 16,
+      "questionKey": "ATNEiIomg83I",
+      "explanationKey": "e6nIFrWVxssI",
+      "setup": "An AI app builder generated a stock app that needs no login. You lower a count from 8 to 7, and the page shows 7. You want to know if the server stored it, or only your browser.",
+      "question": "Where do you look for the 7 to find out?",
+      "correctAnswer": "In a private window of the same browser",
+      "wrongAnswers": {
+        "a": "In the same tab, after a hard reload",
+        "b": "In a new tab of the same window",
+        "e": "In the same browser, after a restart"
+      },
+      "explanation": "To test a shared value, read it from a place that cannot see your local copy. A web app can keep data in localStorage, which belongs to one browser profile. That data survives a hard reload and a browser restart, and each normal tab reads it. A private window starts with empty storage. If it shows 7, the number came from the server. Next time, change a value and look for it in a private window or on a second device.",
+      "evidence": []
+    },
+    {
+      "position": 17,
+      "questionKey": "Ckgd0My0CsAV",
+      "explanationKey": "w9biZNyx+uA+",
+      "setup": "You change your address in a generated app and click Save. The profile page shows the new address, but a reload brings the old one back. The server log has this line for the save: \"PATCH /api/profile 401\".",
+      "question": "What was wrong with the save request?",
+      "correctAnswer": "It carried no valid login",
+      "wrongAnswers": {
+        "a": "It used a URL that does not exist",
+        "b": "It contained an invalid address",
+        "e": "It caused an exception on the server"
+      },
+      "explanation": "The page shows what the frontend knows, and the status code shows what the server did. Status 401 means that the request had no valid authentication, for example because the code forgot to send the token. The server refused the change, so the old address was still the stored one at the reload. An unknown URL gives 404. An address that fails validation usually gives 400 or 422. An exception on the server gives 500. These are the standard meanings of the codes, and no study is behind this question. Next time a change disappears after a reload, read the status of the save request first.",
+      "evidence": []
+    },
+    {
+      "position": 18,
+      "questionKey": "+vNrJOQOEeoy",
+      "explanationKey": "uIxlKgSCWJO0",
+      "setup": "An agent generated a dashboard that lists twelve customers. You connect to the app's only database and run \"SELECT COUNT(*) FROM customers\". It returns 0.",
+      "question": "What do you search the code for to explain the twelve customers?",
+      "correctAnswer": "A hard-coded array in a component",
+      "wrongAnswers": {
+        "a": "A SELECT with no WHERE clause",
+        "b": "A JOIN that duplicates rows",
+        "e": "A loop that renders rows twice"
+      },
+      "explanation": "Data on a screen can come from the code itself and not from the database. The table is empty, so a query on it returns no rows. A missing WHERE clause returns all rows, and all rows are still zero. A JOIN or a loop can repeat a row, but it needs a first row to repeat. So the twelve customers are most likely example data, written into the frontend as an array. In two benchmarks of 2026, projects from AI agents passed basic functionality and failed in areas such as the data layer. Next time, compare the screen with the table before you count a list as finished.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-37",
+          "claim": "Generated projects pass basic functionality and fail on system design, the data layer and resource management",
+          "grade": "moderate",
+          "boundary": "ProjDevBench with six agents in 2026, and the 2026 backend constraint study naming data-layer defects the leading root cause"
+        }
+      ]
+    },
+    {
+      "position": 19,
+      "questionKey": "jOFR1apgf8PZ",
+      "explanationKey": "ij9N1+mWUy1v",
+      "setup": "A script runs totals() on a fixed orders.csv and writes expected.json. An AI agent replaced your trusted totals() function. This is the history of main:\n```log\n$ git log --oneline\nf3a9c21 Regenerate expected.json\nb81d0e4 Replace totals() with AI version\n7c52ab9 Regenerate expected.json\n```",
+      "question": "Which expected.json can reveal a bug in the new totals()?",
+      "correctAnswer": "The one committed in 7c52ab9",
+      "wrongAnswers": {
+        "a": "The one committed in f3a9c21",
+        "b": "The one that the script writes today",
+        "e": "The one on main now"
+      },
+      "explanation": "Expected results can reveal a bug only if the code under test did not produce them. git log lists the newest commit first. So 7c52ab9 is the oldest commit here, and its file holds totals from the trusted function. The file in f3a9c21 came after the replacement, so the new function wrote it. That file is also the one on main now. If the script runs today, it uses the new function again. Each of these three compares the new code with its own output, and a wrong total agrees with itself. Next time, look at the commit order to see which code produced your expected results.",
+      "evidence": []
+    },
+    {
+      "position": 21,
+      "questionKey": "WAElXnM7Eb61",
+      "explanationKey": "Ti005gn9Lp6b",
+      "setup": "An AI tool generated this product page, and it passes an automated accessibility check:\n```html\n<button>\n  <img src=\"cart-icon.svg\" alt=\"Open cart\">\n</button>\n<img src=\"divider.svg\" alt=\"\">\n<img src=\"lamp-photo.jpg\" alt=\"product image\">\n<img src=\"sale-banner.png\" alt=\"Sale: 20% off\">\n```",
+      "question": "Which image still needs a better alt text for screen reader users?",
+      "correctAnswer": "The lamp photo",
+      "wrongAnswers": {
+        "a": "The cart icon",
+        "b": "The divider",
+        "e": "The sale banner"
+      },
+      "explanation": "An automated check can see that an alt text is there, but not that it helps anybody. The words \"product image\" tell a screen reader user nothing about the lamp. The empty alt of the divider is correct, because it marks a decorative image, and the screen reader skips it. For an icon in a button, the alt text names the action, so \"Open cart\" works. The alt text of the banner gives its message. A 2026 analysis of 300 AI-generated interfaces found 541 faults of meaning, such as useless alt text, that syntax checkers cannot see. Next time, read each alt text yourself.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-73",
+          "claim": "A generated interface can pass automated accessibility checks and still fail screen reader users: 300 UIs from three commercial models held 541 semantic violations, such as meaningless alt text, that syntactic checkers cannot see",
+          "grade": "moderate",
+          "boundary": "A 2026 analysis of 300 LLM-generated UIs, and a 2025 evaluation of ChatGPT and Claude output in which expert review found semantic structure barriers that persisted. Models of 2025 to 2026"
+        }
+      ]
+    },
+    {
+      "position": 22,
+      "questionKey": "MgjAmmNqB/F/",
+      "explanationKey": "FV8SEb6ozn2V",
+      "setup": "A generated upload form accepts your 3 KB test image. It rejects a customer's 2 MB photo, also on your laptop. The form runs this check:\n```javascript\nif (file.size > 5 * 1024) {\n  showError('Maximum size: 5 MB');\n}\n```",
+      "question": "Why does the check treat the two images differently?",
+      "correctAnswer": "`file.size` counts bytes, not kilobytes",
+      "wrongAnswers": {
+        "a": "`file.size` counts pixels, not kilobytes",
+        "b": "`file.size` is empty until the upload ends",
+        "e": "`file.size` includes the memory for a preview"
+      },
+      "explanation": "When one input works and another one fails, compare the two inputs with the condition in the code. The size of a file in JavaScript is a number of bytes. So 5 * 1024 is a limit of 5 KB, and not of 5 MB. The test image of 3 KB passes, and the photo of 2 MB does not. The size says nothing about pixels or about the memory for a preview. The browser also knows the size before the upload starts. Next time, send the AI a file that works and a file that fails, with the size of each one.",
+      "evidence": []
+    },
+    {
+      "position": 23,
+      "questionKey": "rBHGqr/cZUAy",
+      "explanationKey": "5jZbdvezAkQ5",
+      "setup": "You type a price into a text field of a generated invoice form, and the total shows NaN. The JavaScript code reads the price with Number(priceField.value). So far, the AI has the code and a screenshot of the total.",
+      "question": "Which typed price in your report would explain the NaN?",
+      "correctAnswer": "1,200, with a thousands separator",
+      "wrongAnswers": {
+        "a": "1200.50, with a decimal point",
+        "b": "-1200, with a minus sign",
+        "e": "1200, with a space at the end"
+      },
+      "explanation": "To explain a wrong result, the AI needs the exact input, and a screenshot of the total shows only the output. Number converts text to a number only if the complete text has the format of a JavaScript number. A comma is not part of that format, so Number(\"1,200\") gives NaN, which means \"not a number\". A decimal point and a minus sign are part of the format. Number ignores a space at the end, so \"1200 \" gives 1200. Next time, copy the input into the report exactly as you typed it, and add the total that you expected.",
+      "evidence": []
+    },
+    {
+      "position": 24,
+      "questionKey": "lpWKUdCuipfF",
+      "explanationKey": "4z+iYCeTZRS8",
+      "setup": "Your stock page opens at once, then shows a spinner for nine seconds while its JavaScript fetches the rows. You tell the AI only that \"a page is slow\", so it times each page with curl.",
+      "question": "Which time does the AI measure for the stock page?",
+      "correctAnswer": "Under a second, because curl runs no JavaScript",
+      "wrongAnswers": {
+        "a": "About nine seconds, because curl waits for the rows",
+        "b": "Over nine seconds, because curl has no cache",
+        "e": "None, because curl cannot request a page"
+      },
+      "explanation": "A measurement can show a fault only if it contains the condition that causes the fault. The command curl downloads the HTML of the page and stops there. It does not run the JavaScript, so nobody fetches the rows, and the nine seconds never occur. An empty cache does not matter for the same reason. A page is a normal URL, so curl can request it. The AI now sees a fast page and can search in the wrong place. Next time, name the page and say what you see, such as the spinner. Then ask for a measurement in a real browser.",
+      "evidence": []
+    },
+    {
+      "position": 25,
+      "questionKey": "7dqtpxBrRmB3",
+      "explanationKey": "H3rM1XFukb0y",
+      "setup": "You put a new payment URL in .env and deployed. Your laptop calls the new URL, but the production server still calls the old one. The AI rewrote the payment code four times, with no effect.",
+      "question": "What do you check before you ask for a fifth rewrite?",
+      "correctAnswer": "The environment variables on the host",
+      "wrongAnswers": {
+        "a": "The package versions in the lockfile",
+        "b": "The cached files in the browser",
+        "e": "The payment code in the repository"
+      },
+      "explanation": "When several repairs of the same part change nothing, check what all of them took for granted. Each rewrite assumed that production has the new URL. A .env file normally stays out of Git, so a deploy does not carry it. The host keeps its own environment variables, and there the old URL is still set. The payment code already works on your laptop, so the repository is not the place to look. Package versions hold no URL. The browser cache plays no part, because the server makes the call. Next time, stop after two such repairs, and compare the settings of the two environments.",
+      "evidence": []
+    },
+    {
+      "position": 26,
+      "questionKey": "dwz5bgX9/vB1",
+      "explanationKey": "xwssN4feIpNm",
+      "setup": "Your shop sends each order to a shipping API. The API ignores duplicate orders. Every demo order worked, but today the log shows:\n```log\n10:02 POST /v1/shipments 201\n10:03 POST /v1/shipments 503\n10:04 POST /v1/shipments 503\n```",
+      "question": "How should the app handle the orders that got a 503?",
+      "correctAnswer": "Keep them in a queue, then send them again",
+      "wrongAnswers": {
+        "a": "Correct the order data, then send it again",
+        "b": "Request a new API key, then send them again",
+        "e": "Treat them as accepted, then ask for their status"
+      },
+      "explanation": "An outside system that always answered in the demo can be unavailable in real use, so the app needs a plan for that. A 503 says that the server cannot handle requests at the moment. It does not say that something is wrong with the request, so the app can store the order and send the same request later. Wrong order data usually gives a 400 or a 422, and a bad API key gives a 401. An API that accepts work for later answers with a 202, and not with a 503. Next time, write down for each outside system what your app does when it is down.",
+      "evidence": []
+    },
+    {
+      "position": 27,
+      "questionKey": "JbXpJCtj0UPR",
+      "explanationKey": "JjZ/nHPcwSF3",
+      "setup": "An agent wrote this route for your audit page. The table gains 1,000 rows a week, and you may never delete any.\n```javascript\napp.get('/audit', async (req, res) => {\n  const { rows } = await db.query(\n    'SELECT * FROM audit_log ORDER BY id'\n  );\n  res.json(rows.slice(-50));\n});\n```",
+      "question": "What grows for each visit as the table grows?",
+      "correctAnswer": "The number of rows that the server loads",
+      "wrongAnswers": {
+        "a": "The number of rows that the browser receives",
+        "b": "The number of queries that the server runs",
+        "e": "The number of requests that the browser sends"
+      },
+      "explanation": "Code that is fast with the data of the first week can slow down only because the data grows. This query has no LIMIT, so the database sends the whole table to the server on every visit. The slice call runs after that, and it only cuts the array that is already in memory. The browser therefore always receives 50 rows, and the slow part stays invisible on the page. One visit is still one request and one query, whatever the size of the table. Next time, estimate how many rows a year of real use adds, and test the page with that many.",
+      "evidence": []
+    },
+    {
+      "position": 28,
+      "questionKey": "1yjyBO3SlpXq",
+      "explanationKey": "RwJTVLdEEcVa",
+      "setup": "Two generated scripts get their user ids from the same function and passed the same small test. Only your team reads the report.\n```javascript\n// report.js\nawait fetch(`${api}/users/${id}`, { method: 'GET' });\n\n// sync.js\nawait fetch(`${api}/users/${id}`, { method: 'PUT', body });\n```",
+      "question": "If the test missed a wrong id, why is report.js the safer release?",
+      "correctAnswer": "It overwrites no user record",
+      "wrongAnswers": {
+        "a": "It gets a wrong id less often",
+        "b": "It takes less time to repair",
+        "e": "It stops with a 404 error"
+      },
+      "explanation": "Two programs with the same tests can need different releases, because a missed fault does not cost the same in each. A GET request only reads, and a PUT request replaces the stored record. With the id of another user, report.js puts a wrong line in a report, and sync.js overwrites the data of that user. Both scripts take the id from one function, so a wrong id is equally likely and equally quick to repair. A 404 appears only when no user has the id, and the id of another user works in both scripts. Next time, release the read-only part first.",
+      "evidence": []
+    },
+    {
+      "position": 29,
+      "questionKey": "ZHKWjmOimo6s",
+      "explanationKey": "HqaCN5LGuoUt",
+      "setup": "An agent generated this report script:\n```javascript\ntry {\n  const rows = parseFile(file);\n  const totals = sumByMonth(rows);\n  saveReport(totals);\n} catch (error) {\n  console.log('Report failed');\n}\n```\nYou run it, and the only output is \"Report failed\".",
+      "question": "Why can't you tell which of the three steps failed?",
+      "correctAnswer": "The catch block throws away the message and stack trace",
+      "wrongAnswers": {
+        "a": "The later steps replaced the first error with their own",
+        "b": "The script continued with the next step after the error",
+        "e": "The console shows stack traces only for syntax errors"
+      },
+      "explanation": "If several steps share one result, that result must say which step it came from. An error object holds a message and a stack trace, and the stack trace names the file and the line. This catch block receives the error but prints only its own fixed text, so all three steps fail with the same output. The later steps did not run, because an error jumps straight to the catch block. The console prints the stack trace of any error that you log. Next time, log the error itself, and ask for a visible result after each step.",
+      "evidence": []
+    },
+    {
+      "position": 30,
+      "questionKey": "Gkw69hLNV2CW",
+      "explanationKey": "MY9KpOzVpeHB",
+      "setup": "An agent built the notes page of your web app. You save one note, and it appears in the list. Next, the agent will build an export that reads the notes from the database.",
+      "question": "Which check of the notes page do you do before the export?",
+      "correctAnswer": "Reload the page, and look for the note in the list",
+      "wrongAnswers": {
+        "a": "Save a second note, and look for both in the list",
+        "b": "Open the browser console, and look for red errors",
+        "e": "Edit the note, and look for the new text in the list"
+      },
+      "explanation": "Before you build the next part, check the result that it depends on. The export needs notes in the database, and you saw a note only in the open page. A page can keep a new note in memory, and a reload empties that memory. If the note is gone after a reload, it was never saved. A second note or an edited one can also live only in memory. A page that never sends the note to the server can show no error at all. Next time, find what the next part reads, and check that first.",
+      "evidence": []
+    },
+    {
+      "position": 32,
+      "questionKey": "+1iP9DaCr4PO",
+      "explanationKey": "kLUEjD8lqs0k",
+      "setup": "An agent generated this code for a contact form. sendMail is an async function that calls a mail service.\n```javascript\nfunction onSubmit(message) {\n  try {\n    sendMail(message);\n    showText('Thank you!');\n  } catch {\n    showText('Sending failed');\n  }\n}\n```\nThe mail service is down, so sendMail rejects.",
+      "question": "Which text does the visitor see after a click on Send?",
+      "correctAnswer": "Only \"Thank you!\"",
+      "wrongAnswers": {
+        "a": "Only \"Sending failed\"",
+        "b": "\"Thank you!\", then \"Sending failed\"",
+        "e": "Neither of the two texts"
+      },
+      "explanation": "A try block catches the failure of an async call only if the code awaits that call. sendMail returns a promise at once, and this function does not wait for the result. So the next line shows \"Thank you!\". The promise rejects later, when the function has already ended, and the catch block never runs. The browser only reports an unhandled rejection in the console. With await before sendMail, the visitor sees \"Sending failed\". This follows from how JavaScript works, and no study is behind it. Next time, make the mail service fail on purpose, and look at what the page says.",
+      "evidence": []
+    },
+    {
+      "position": 33,
+      "questionKey": "/LJKF/zK0jxH",
+      "explanationKey": "SPIXd9zMh+8z",
+      "setup": "A generated Python app runs on your laptop. A colleague clones the repository and gets this:\n```log\n$ pip install -r requirements.txt\nSuccessfully installed python-dotenv-1.0.1\n$ python app.py\nModuleNotFoundError: No module named 'requests'\n```",
+      "question": "Which earlier action of yours best explains the error?",
+      "correctAnswer": "You installed requests by hand in the terminal",
+      "wrongAnswers": {
+        "a": "You pinned a version of requests that pip cannot find",
+        "b": "You upgraded requests to a newer version",
+        "e": "You listed requests without a version number"
+      },
+      "explanation": "A package that you install on your machine does not become a part of the project by itself. \"pip install requests\" changes your Python environment and not requirements.txt. So your app starts, and the colleague never gets the package. If the file pinned a version that pip cannot find, the install would stop with an error. A listed package with no version gets the newest one. An upgrade changes the version, but the colleague has no version at all. This is how pip works, and no study is behind it. Next time, add each package to requirements.txt when you install it.",
+      "evidence": []
+    },
+    {
+      "position": 34,
+      "questionKey": "gmt7BwzSBk4u",
+      "explanationKey": "IZb6cfOBQTc6",
+      "setup": "An agent generated a Node app, and it runs on your laptop. Tomorrow, a client will clone the repository and start the app on a new computer.",
+      "question": "Which successful start best predicts that the client's start will work?",
+      "correctAnswer": "On a GitHub-hosted runner, in a workflow",
+      "wrongAnswers": {
+        "a": "On your laptop, from a new clone",
+        "b": "On your laptop, after a system restart",
+        "e": "On your staging server, after a redeploy"
+      },
+      "explanation": "A start proves that the repository is complete only on a machine with nothing left from earlier runs. A GitHub-hosted runner is a new virtual machine for each job, so your own packages and settings are not there. A new clone finds uncommitted files, but your laptop still supplies its settings and tools. A restart removes neither. A staging server also keeps its settings from earlier deploys. In a 2026 study of 300 artifacts from three coding agents, 68.3 percent ran in a clean environment without changes. Missing dependencies and configuration caused half of the failures. Next time, let a CI job start the app before you hand it over.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-65",
+          "claim": "A complete app generated by a coding agent often does not run on another machine: 68.3 percent of artifacts ran out of the box in a clean environment, and half of the failures were missing dependencies and configuration rather than faulty code",
+          "grade": "moderate",
+          "boundary": "One 2026 study of 300 artifacts from three coding agents across Python, JavaScript and Java. Java ran at 44 percent"
+        }
+      ]
+    },
+    {
+      "position": 35,
+      "questionKey": "qENREFzv4mIv",
+      "explanationKey": "Tg96XtcyWQ8t",
+      "setup": "A generated Node app starts on your Mac. You copy its complete folder to a Linux computer, and this happens there:\n```log\n$ ls\napp.js  orderTotal.js  package.json\n$ node app.js\nError: Cannot find module './ordertotal'\n```",
+      "question": "Which difference between the Mac and the Linux computer most likely explains the error?",
+      "correctAnswer": "The case sensitivity of file names",
+      "wrongAnswers": {
+        "a": "The installed version of Node",
+        "b": "The path separator of the system",
+        "e": "The globally installed npm packages"
+      },
+      "explanation": "A copy of a project folder does not include the behavior of the computer. A Mac normally treats ordertotal and orderTotal as the same file name, and Linux treats them as two names. The code asks for ordertotal, so only Linux finds no file. Another Node version finds the same file names. Mac and Linux both use a slash in a path. The \"./\" means a project file, so a global package plays no part. This is how the file systems work, and no study is behind it. Next time, match the case of each file name exactly, and start the app on Linux before you hand it over.",
+      "evidence": []
+    },
+    {
+      "position": 36,
+      "questionKey": "a6oIrtYQTDLE",
+      "explanationKey": "EWMp91AaLRId",
+      "setup": "An AI-generated React calendar loads its entries from an API. A screenshot test clicks Delete, and the page matches the design. After a reload, the entry is back. The click runs only this function:\n```javascript\nfunction deleteEntry(id) {\n  setEntries(\n    entries.filter((entry) => entry.id !== id)\n  );\n}\n```",
+      "question": "Why does the deleted entry come back?",
+      "correctAnswer": "The function never tells the server to delete it",
+      "wrongAnswers": {
+        "a": "The filter keeps the entry with this id",
+        "b": "The browser shows a cached copy of the page",
+        "e": "React saves the old state and restores it"
+      },
+      "explanation": "A page can look right and still not do its job. React state lives in the memory of the open page, so setEntries changes only what this page shows. The function sends no request, so the server keeps the entry, and the reload loads it again. The filter does remove the entry from the page. React does not save state across a reload. An empty cache changes nothing, because the server still has the entry. In a 2026 benchmark, 13 of 14 AI coding systems scored lower on behavior than on visual match. Next time, let the test reload the page after the click.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-100",
+          "claim": "A generated web app can look right and still fail in behavior: 13 of 14 systems scored lower on behavior than on visual match, audited deliveries had unresponsive controls 90.1 percent of the time, and every app in a four-app study held a silent failure",
+          "grade": "moderate",
+          "boundary": "VISTA, 14 coding systems in 2026 with a best joint score of 0.553 on web and 0.378 on mobile. FlowCheck, 23 failures across 4 apps from 3 vibe coding systems in 2026. A 2026 study of 450 scripts from Claude 3.5 Haiku, GPT-4o-mini and Gemini 2.5 Flash, where about 85 percent ran and about 45 percent of those failed silently. Extends `-19` with rates"
+        }
+      ]
+    },
+    {
+      "position": 37,
+      "questionKey": "kg/ThF8AYq0P",
+      "explanationKey": "pZJ7p24DQaHG",
+      "setup": "An AI tool wrote this sign-up code. It passes ten tests, and each test uses a new email. The accounts object also holds the paid orders:\n```javascript\nfunction signUp(email, name) {\n  accounts[email] = { name, orders: [] };\n  saveAccounts(accounts);\n}\n```",
+      "question": "What happens when a customer signs up again with the same email?",
+      "correctAnswer": "The new account erases the saved orders",
+      "wrongAnswers": {
+        "a": "A second account with the same email appears",
+        "b": "The assignment throws a duplicate key error",
+        "e": "The old account stays, and nothing changes"
+      },
+      "explanation": "Passed tests say nothing about a case that none of them tried. A JavaScript object holds one value per key, and an assignment to an existing key replaces the value with no warning. The second sign-up writes an account with an empty orders list over the old one, so the paid orders are gone. A database with a unique constraint refuses a duplicate, but a plain object does not. It also cannot hold two accounts under one key, and it does not keep the first one. Next time, ask which input your tests have in common, and test the opposite.",
+      "evidence": []
+    },
+    {
+      "position": 38,
+      "questionKey": "6Onsz/oaW1lJ",
+      "explanationKey": "NdMytc0upe/1",
+      "setup": "An AI tool built the dice game that you specified. It starts, and a few turns run without errors. Each roll comes from this line:\n```javascript\nconst roll = Math.floor(Math.random() * 6);\n```",
+      "question": "Which rule of your spec can never take effect?",
+      "correctAnswer": "A roll of six wins a bonus turn",
+      "wrongAnswers": {
+        "a": "A roll of one ends the turn",
+        "b": "A roll of three counts double",
+        "e": "Two equal rolls in a row cost a point"
+      },
+      "explanation": "A game that runs is not always the game that you asked for. Math.random() returns a number from 0 up to, but not including, 1. Multiplied by 6 and rounded down, it gives 0 to 5, so no roll is ever 6. Rolls of 1 and 3 do occur, and random numbers can repeat, so the other rules can take effect. The usual fix adds 1 to the result. A 2026 benchmark of 14 AI models and 3,330 generated projects found that games ran far more often than they met their specification. Next time, go through your spec, and mark each rule that you saw in play.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-97",
+          "claim": "A generated game that runs is often not the game that was asked for: whether the project executes runs well ahead of whether it meets the specification, and game rules and ending conditions are the hardest parts",
+          "grade": "moderate",
+          "boundary": "Spec2Game, 14 LLMs and 3,330 generated projects in 2026. GameXpert-Bench, 97 games across 11 genres in 2026, where coding agents built playable foundations better than they verified runtime behavior. Boardwalk, where Claude 3.7 Sonnet produced 55.6 percent of board games with no errors in 2025"
+        }
+      ]
+    },
+    {
+      "position": 40,
+      "questionKey": "q/CbbLFDzrt+",
+      "explanationKey": "XspHQ7+roGT0",
+      "setup": "The M key must open the menu, and the S key the search. After one generated repair, only M works. After the next one, only S works. The code is now:\n```javascript\ndocument.onkeydown = handleMenuKey;\ndocument.onkeydown = handleSearchKey;\n```",
+      "question": "Why does each repair break the other shortcut?",
+      "correctAnswer": "The second assignment replaces the first one",
+      "wrongAnswers": {
+        "a": "Both functions react to the same key",
+        "b": "The browser allows one shortcut per page",
+        "e": "The first function stops the event for the second"
+      },
+      "explanation": "When a repair of one part breaks another part, look for what the two parts share. Here both shortcuts use document.onkeydown. A property holds one value, so the second assignment replaces the first function, and M does nothing. If the lines change places, S does nothing. If both functions reacted to the same key, one key would do two things. A page can have many shortcuts, because addEventListener adds a function and keeps the others. The first function cannot stop an event that it never receives. Next time a fault moves back and forth, stop the requests, and ask for one repair that names both parts.",
+      "evidence": []
+    },
+    {
+      "position": 41,
+      "questionKey": "EypR9dH3crKH",
+      "explanationKey": "pmdpf0AbRxlA",
+      "setup": "Two generated repairs of your reminder job failed without a message. Now the line send(user.email) logs \"TypeError: Cannot read properties of undefined (reading 'email')\".",
+      "question": "Which new fact can your third request give the AI?",
+      "correctAnswer": "The value of user is undefined",
+      "wrongAnswers": {
+        "a": "The value of user.email is undefined",
+        "b": "The value of user.email is an empty string",
+        "e": "The value of send is undefined"
+      },
+      "explanation": "A new request is not a repeat when it starts from a new fact. This error means that the code tried to read email from something that is undefined. The part before the dot is user, so user is undefined. If only user.email were undefined or empty, JavaScript would read it with no error and pass it to send. If send were undefined, the message would say \"send is not a function\". The earlier requests did not have this fact, so a third request is useful. Next time, ask what the last attempt showed you. If it showed nothing new, change the method.",
+      "evidence": []
+    },
+    {
+      "position": 42,
+      "questionKey": "NSNAGyz0luvi",
+      "explanationKey": "RzY1808nd1XO",
+      "setup": "Your CSV export has been empty since the first version, and five repairs failed. The app lists all orders on screen. Your manager needs them tonight, in any format. The server has these routes:\n```javascript\napp.get('/orders', async (req, res) => {\n  res.json(await getOrders());\n});\napp.get('/export', async (req, res) => {\n  res.send(joinRows(await getOrders()));\n});\n```",
+      "question": "How do you get the orders to your manager tonight?",
+      "correctAnswer": "Open /orders and save the response",
+      "wrongAnswers": {
+        "a": "Request /export with curl",
+        "b": "Restore the version before the repairs",
+        "e": "Call joinRows from a small script"
+      },
+      "explanation": "When a repair blocks a deadline, look for a way to the goal that skips the broken part. Both routes call getOrders, but only the second one also calls joinRows. The first route sends the orders as JSON, and you can open its URL in a browser and save the result. With curl, the server still runs the same export code. A script that calls joinRows runs the suspected function again. The version before the repairs had the empty export too. Next time, ask what the reader needs, deliver that in the simplest way, and look for the cause of the fault later.",
+      "evidence": []
+    },
+    {
+      "position": 43,
+      "questionKey": "RriZfZA3kBf0",
+      "explanationKey": "9oc32gix/Kf/",
+      "setup": "An agent rewrote your order total. oldTotal is correct, and it can stay one more week.\n```javascript\nfunction getTotal(order) {\n  try {\n    return newTotal(order);\n  } catch (err) {\n    return oldTotal(order);\n  }\n}\n```",
+      "question": "Which change exposes wrong new totals on live orders without charging customers for them?",
+      "correctAnswer": "Call both, return oldTotal, and log any difference",
+      "wrongAnswers": {
+        "a": "Log err in the catch block, and alert the team",
+        "b": "Call oldTotal in the try block, and newTotal in the catch",
+        "e": "Return newTotal only if its result is a number"
+      },
+      "explanation": "While a correct old version still exists, you can run the new one beside it on real work at little risk. A catch block runs only when the code throws. A wrong total is a normal return value, so this fallback never notices it and the customer pays it. With both calls, each live order compares the two totals, and the customer still gets the correct one. A log in the catch block records crashes only. With the calls swapped, newTotal runs only if oldTotal throws. A wrong total is also a number, so a type check lets it pass. Next time, compare before you switch.",
+      "evidence": []
+    },
+    {
+      "position": 44,
+      "questionKey": "oxr3qFADwTrq",
+      "explanationKey": "H99xik2Ls0sq",
+      "setup": "After a month with no import errors in the server log, a teammate wants to roll your import page out to everyone. The page contains this code:\n```javascript\nbutton.addEventListener('click', () => {\n  for (const row of rows) {\n    try {\n      items.push(parseRow(row));\n    } catch (err) {\n      console.error('Row skipped', err);\n    }\n  }\n});\n```",
+      "question": "Why can rows go missing while the server log stays clean?",
+      "correctAnswer": "The messages appear only in the user's console",
+      "wrongAnswers": {
+        "a": "The catch block discards the error before it is logged",
+        "b": "The server drops the bad rows and returns a 200",
+        "e": "The server writes console.error output to another file"
+      },
+      "explanation": "Silence is evidence only if a fault can reach the place where you look. A click handler runs in the browser, so console.error prints to the developer tools of that user. No message goes to your server. The catch block does log the error, but on the user's computer. The bad rows are skipped in the browser, before a server can drop them. A server can send its own console.error output to a separate file, but this code does not run there. Next time, before you widen a release, ask who sees each fault, and send skipped rows to a log that you read.",
+      "evidence": []
+    },
+    {
+      "position": 45,
+      "questionKey": "f5IwqGDh+Y+p",
+      "explanationKey": "ENEYwbyGelfz",
+      "setup": "Your new login page worked for five teammates. The app has 2,000 users, with ids from 1 to 2000. If the page fails for everyone who gets it, you can help 20 users today. A feature flag decides who gets the page.",
+      "question": "Which flag condition releases the page to as many users as you can help?",
+      "correctAnswer": "user.id % 100 === 0",
+      "wrongAnswers": {
+        "a": "user.id % 20 === 0",
+        "b": "user.id % 100 < 20",
+        "e": "user.id % 2000 > 20"
+      },
+      "explanation": "A first release can be as wide as the number of failures that you can handle. You can help 20 users today, so the condition must select 20. The % operator gives the remainder of a division. A remainder of 0 after a division by 100 occurs for the ids 100, 200 and so on up to 2000, which is 20 users. A division by 20 has the remainder 0 for every twentieth id, which is 100 users. A remainder below 20 occurs for 20 of every 100 ids, which is 400 users. The last condition leaves out only the first 20 ids and the id 2000. Next time, count the users that a flag selects before you turn it on.",
+      "evidence": []
+    },
+    {
+      "position": 46,
+      "questionKey": "WJ0CadThnVPb",
+      "explanationKey": "ldbU9wprbd4T",
+      "setup": "An agent rewrote the price calculation that ships inside both your website and your mobile app. You checked five prices. Both releases are due by Friday, and users of either one can report a wrong price.",
+      "question": "Which schedule gets early feedback and keeps a wrong price easy to correct?",
+      "correctAnswer": "Website on Monday, mobile app on Friday",
+      "wrongAnswers": {
+        "a": "Website and mobile app on Monday",
+        "b": "Website and mobile app on Friday",
+        "e": "Mobile app on Monday, website on Friday"
+      },
+      "explanation": "When two releases share the same untested code, start with the one that you can correct faster. After a new deploy, a website serves the corrected code on the next page load. An installed app keeps its old code until the user installs an update. So the website collects reports first, and the app ships with the corrections. With both on Monday, a wrong price is on phones before the first report. With both on Friday, no early report arrives. With the app first, the slow correction comes first. Next time, ask how a fix reaches the user before you choose the order.",
+      "evidence": []
+    },
+    {
+      "position": 47,
+      "questionKey": "asvNoZtWXhPT",
+      "explanationKey": "6onOI+ldGLF5",
+      "setup": "You checked two generated functions separately, and both results looked right. Then you connected them:\n```javascript\n// Check 1: the user types 2\nreadQuantity(); // \"2\"\n\n// Check 2\naddFreeItem(2); // 3\n\n// Connected: the user types 2\naddFreeItem(readQuantity()); // \"21\"\n```",
+      "question": "What did the two separate checks miss?",
+      "correctAnswer": "`addFreeItem` never got the type that `readQuantity` returns",
+      "wrongAnswers": {
+        "a": "`readQuantity` reads the input before the user finishes",
+        "b": "`addFreeItem` runs twice when it gets a function call",
+        "e": "`addFreeItem` fails for each quantity with more than one digit"
+      },
+      "explanation": "Two parts that pass alone can still fail together, because each check uses its own input. readQuantity returns the string \"2\", and the second check used the number 2. In JavaScript, + adds two numbers, but it joins text when one side is a string. So \"2\" + 1 gives \"21\". The input was complete, because the result starts with the 2 that the user typed. The inner call runs first, and addFreeItem then runs one time with its result. The quantity is 2 in both cases, so its size is not the cause. Next time, check the second part with a real result of the first part.",
+      "evidence": []
+    },
+    {
+      "position": 48,
+      "questionKey": "21f66vNphFYA",
+      "explanationKey": "YISRddHEG1YZ",
+      "setup": "An agent cleans up your page. It proposes to remove aria-label=\"Delete invoice\" from a button that shows only an icon, because no CSS or JavaScript in the repository uses the attribute.",
+      "question": "Which user can best tell you what this removal breaks?",
+      "correctAnswer": "A user who works with a screen reader",
+      "wrongAnswers": {
+        "a": "A user who browses on a slow connection",
+        "b": "A user who zooms the page to 200%",
+        "e": "A user who blocks JavaScript in the browser"
+      },
+      "explanation": "Code that looks unused in a repository can still matter to a person outside it. A screen reader announces the aria-label as the name of the button. This button has only an icon, so without the attribute the user hears just \"button\". The agent searched the CSS and the JavaScript, and that search cannot show this use. The attribute is a few bytes, so a slow connection does not matter. Zoom does not matter, because the label is never visible. The attribute is plain HTML, so it also works with JavaScript off. Next time, ask who depends on a thing before an agent removes it.",
+      "evidence": []
+    },
+    {
+      "position": 51,
+      "questionKey": "B7RG0470m9ue",
+      "explanationKey": "ml28W4z8zlqA",
+      "setup": "A client starts your app on Linux with their own maps key ready. The app stops at this line in app.py:\n```python\nmaps_key = os.environ['MAPS_KEY']\n```\nThe error is \"KeyError: 'MAPS_KEY'\".",
+      "question": "What do you tell the client to do before the next start?",
+      "correctAnswer": "Run \"export MAPS_KEY=their-key\" in the terminal",
+      "wrongAnswers": {
+        "a": "Replace MAPS_KEY in the brackets with their key",
+        "b": "Run \"pip install MAPS_KEY\" in the terminal",
+        "e": "Save their key in a file named MAPS_KEY"
+      },
+      "explanation": "A setting that lives outside the code must be set again on each new machine. os.environ holds the environment variables of the process, and MAPS_KEY is the name of one. The export command sets it for programs that start from the same terminal. With the key in the brackets, Python looks for a variable of that name, so the error returns. pip installs packages and no settings. os.environ does not read files. This is how Python works, and no study is behind it. Next time, list the name of each environment variable in the README, and never send your own key.",
+      "evidence": []
+    },
+    {
+      "position": 52,
+      "questionKey": "iZsnfckNedTR",
+      "explanationKey": "1J9sooZti6mI",
+      "setup": "An agent generated an Android app. Its Buy button calls the URL \"/api/tikets\", but the server has only the route \"/api/tickets\". You build the app, install it on a phone and start to use it.",
+      "question": "What is the first sign of the typo?",
+      "correctAnswer": "A 404 response after a tap on Buy",
+      "wrongAnswers": {
+        "a": "A compiler error for the unknown route",
+        "b": "A build warning about the wrong URL",
+        "e": "A crash when the app starts"
+      },
+      "explanation": "A successful build shows that the code compiles, and not that the app works. For the compiler, a URL is only text in a string. It does not ask the server if the route exists, so the build stays green with no warning about the URL. The app also starts, because nothing calls the URL yet. The first request goes out after a tap on Buy, and the server answers 404. In a 2025 benchmark of 101 Android apps, the best of 12 AI models made only 18.8 percent of them functionally correct. Next time, use the main function on a phone before you call a green build finished.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-98",
+          "claim": "A successful build hides whether a generated mobile app works: the best of 12 LLMs made 18.8 percent of 101 Android apps functionally correct, and OpenHarmony apps built in 95 to 100 percent of tasks while only 48 to 58 percent completed the task",
+          "grade": "moderate",
+          "boundary": "AppForge in 2025, where GPT-5 was the best model. SWE-Bench Mobile in 2026, 22 agent and model configurations with a best of 12 percent and up to a sixfold gap from agent design. OpenHarmony Bench in 2026 with eight LLMs"
+        }
+      ]
+    },
+    {
+      "position": 53,
+      "questionKey": "zfhlWqI+bfYo",
+      "explanationKey": "1qLDU2Vhhwpn",
+      "setup": "One commit from an agent adds three features and changes 300 lines in six files. A test fails on that commit and passes on the commit before it. You run git bisect to find the cause.",
+      "question": "What is the smallest thing that git bisect can blame for this failure?",
+      "correctAnswer": "A single commit",
+      "wrongAnswers": {
+        "a": "A single feature",
+        "b": "A single file",
+        "e": "A single line"
+      },
+      "explanation": "A search through the history is only as precise as the commits in it. git bisect checks out commits, and you or a script mark each one as good or bad. It then names the first bad commit. It does not look inside that commit, so it cannot name a feature, a file or a line. Here the commit holds three features, and you still have to find out which one broke the test. With one commit for each feature, the same search would name the feature too. Next time, let the agent add one feature, run the tests, and commit before the next one.",
+      "evidence": []
+    },
+    {
+      "position": 54,
+      "questionKey": "2UescqquLn6V",
+      "explanationKey": "dpC4mdUpGAxR",
+      "setup": "An agent rewrote the query behind your notes page:\n```diff\n-SELECT * FROM notes\n+SELECT notes.id, notes.title,\n+  notes.created_at AS date\n+FROM notes\n+JOIN users ON users.id = notes.user_id\n+ORDER BY notes.title\n```\nThe table still holds 40 notes. The old query returned all 40, but the new one returns 28.",
+      "question": "Which part of the rewrite removed the 12 notes from the result?",
+      "correctAnswer": "Joining the users table",
+      "wrongAnswers": {
+        "a": "Sorting by title",
+        "b": "Renaming the date column",
+        "e": "Selecting columns by name"
+      },
+      "explanation": "When several changes arrive together, ask which of them can cause the symptom at all. A plain JOIN is an inner join: it keeps a row only if it finds a match in the other table. A note with no user_id, or with the ID of a deleted user, has no match and disappears. ORDER BY changes the order of the rows, an alias changes the name of a column, and a column list decides which fields you get. None of them removes a row. Next time, ask the agent for one change to the query, and compare the row count.",
+      "evidence": []
+    },
+    {
+      "position": 55,
+      "questionKey": "58fq7RRN4qOE",
+      "explanationKey": "t6KWV5NhnwG0",
+      "setup": "Your member list app is stable, and now it needs an event sign-up page. An AI agent will do the work in a sandbox that starts empty. You can give it one thing from the current app.",
+      "question": "What do you put into the sandbox to make the task easiest for the agent?",
+      "correctAnswer": "A clone of the Git repository",
+      "wrongAnswers": {
+        "a": "The production build of the app",
+        "b": "The package.json and its lock file",
+        "e": "The database schema and its migrations"
+      },
+      "explanation": "An agent can extend an app only if it has the source code of the app. A clone holds that source code. A production build is usually bundled and minified, which makes it a poor base for changes. A package.json and its lock file name the dependencies, and a schema describes the tables. From these, the agent must write the list again. In ViBench, a 2026 benchmark, models found it easier to extend a stable reference codebase than to build the same app from zero. That result does not cover every old app. Next time, start the agent from the repository that works.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-16",
+          "claim": "Extending a stable reference codebase is easier for a model than building the same application from zero",
+          "grade": "moderate",
+          "boundary": "The same 2026 ViBench study as `-15`"
+        }
+      ]
+    },
+    {
+      "position": 56,
+      "questionKey": "FtVMbKRwZSaB",
+      "explanationKey": "XlUJyYpLMcAM",
+      "setup": "Your laptop runs a generated app and its API. Eight teammates try the app on your laptop, and the orders load. A ninth opens the page from her own laptop over the network. The page appears, but its console says:\n```log\nGET http://localhost:3000/api/orders\nnet::ERR_CONNECTION_REFUSED\n```",
+      "question": "Why do the orders fail to load only for the ninth teammate?",
+      "correctAnswer": "Her browser looks for the API on her laptop",
+      "wrongAnswers": {
+        "a": "Your API accepts no more than eight users",
+        "b": "Your firewall blocks her request to the API",
+        "e": "Her account has no permission to read orders"
+      },
+      "explanation": "Many passed checks on one computer count as one kind of check. The name localhost always means the computer that makes the request. On your laptop, the page finds your API there. On her laptop, the browser looks for an API on her laptop, where nothing listens on port 3000. So her request never reaches your firewall or your API, and no user limit plays a role. A missing permission gives a response such as 403, and not a refused connection. The eight good reports could not show this, because they all used your laptop. Next time, open the app from a second computer before you call it ready.",
+      "evidence": []
+    },
+    {
+      "position": 58,
+      "questionKey": "+os4hcdqN6F2",
+      "explanationKey": "jjidOIQX4GNR",
+      "setup": "An AI tester reports four bugs in this sign-up form. You compare each report with the code:\n```html\n<form action=\"/signup\" method=\"post\">\n  <label>Email\n    <input type=\"email\" name=\"email\">\n  </label>\n  <label>Password\n    <input type=\"password\" name=\"pw\">\n  </label>\n  <input type=\"checkbox\" name=\"news\"> Send news\n  <button>Sign up</button>\n</form>\n```",
+      "question": "Which of the four reports describes a real bug?",
+      "correctAnswer": "A click on \"Send news\" does not tick the checkbox",
+      "wrongAnswers": {
+        "a": "A click on \"Sign up\" does not submit the form",
+        "b": "The form accepts an email address without an @",
+        "e": "The password is readable while the user is typing it"
+      },
+      "explanation": "A bug report from an AI tester is a place to look, and not yet a bug. \"Send news\" stands outside a label, and only a label connects text to its input, so that a click on the text ticks the box. The other three reports are false. A button in a form submits it by default, type=\"email\" makes the browser ask for an @, and type=\"password\" hides the characters. In a 2025 test on 120 academic websites, 85 percent of the bug reports of one AI tester were false. Next time, compare each report with the code or the page before you fix or delete it.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-76",
+          "claim": "Handing the check of a generated web app to an AI testing agent is not yet reliable: every vision-language model tested performed poorly at finding the annotated bugs in 102 AI-generated web apps, and an agent tester's bug reports on 120 websites were 85 percent false positives",
+          "grade": "moderate",
+          "boundary": "A 2026 benchmark of 102 AI-generated web applications with mainstream vision-language models, and a 2025 agent-based tester on 120 human-built academic websites. The builder's delegation of a check stays here; model self-verification belongs to `llm_fundamentals`"
+        }
+      ]
+    },
+    {
+      "position": 59,
+      "questionKey": "DoLygmrR2xPV",
+      "explanationKey": "5wwbWdmB2GGi",
+      "setup": "You prompted an AI: \"Make the text of the Cancel button red.\" It wrote this code, but the text stays black:\n```html\n<style>\n  .cancel { color: red; }\n</style>\n<button id=\"cancel\">Cancel</button>\n```",
+      "question": "What is the smallest edit that turns the text red?",
+      "correctAnswer": "Change .cancel to #cancel in the rule",
+      "wrongAnswers": {
+        "a": "Change color to font-color in the rule",
+        "b": "Change red to #ff0000 in the rule",
+        "e": "Ask for red text again, and regenerate the code"
+      },
+      "explanation": "If the request was right and you can find the faulty line, repair the line. The prompt already asked for red text on this button, so the fault is in the code. In CSS, a dot selects a class and a # selects an id. The button has the id cancel and no class, so the rule matches nothing. CSS has no property named font-color, and color is the correct one. The value #ff0000 is the same red. New code can also work, but it replaces more than one character. Next time, compare the prompt with the result first, and then change the one that is wrong.",
+      "evidence": []
+    },
+    {
+      "position": 60,
+      "questionKey": "AY45DTHZjDq7",
+      "explanationKey": "8H3LBCXIzU2w",
+      "setup": "You prompted an AI: \"Sort the releases by name.\" It wrote this line:\n```javascript\nreleases.sort((a, b) => a.name.localeCompare(b.name));\n```\nThe page lists release-1, release-10, release-2. You wanted release-2 before release-10.",
+      "question": "Why does release-10 come before release-2?",
+      "correctAnswer": "The prompt asks for name order, which compares text",
+      "wrongAnswers": {
+        "a": "The prompt gives no direction, so the sort picks one",
+        "b": "The code swaps a and b, which reverses the list",
+        "e": "The code returns nothing, so the list stays unsorted"
+      },
+      "explanation": "Before you blame the code, ask if the result is what the request said. A name is text, and a text sort compares one character at a time. The character 1 comes before 2, so release-10 comes before release-2. The code did sort by name, and the prompt never asked for the order of the numbers. A direction does not help, because the list already runs in ascending order. The code compares a with b, which is ascending too. An arrow function without braces returns its expression, so the sort gets a result. Next time, compare the output with the exact words of your prompt.",
+      "evidence": []
+    },
+    {
+      "position": 61,
+      "questionKey": "j30ogwz+QmjS",
+      "explanationKey": "UrICG/k2UxUe",
+      "setup": "Last month, an agent generated your signup API from docs/prompt.md. Today you merge and deploy only this change, with no new agent run:\n```diff\n--- a/docs/prompt.md\n+++ b/docs/prompt.md\n@@ -4 +4 @@\n-Reject users under 16.\n+Reject users under 18.\n```",
+      "question": "What does the API most likely do when a 17-year-old signs up?",
+      "correctAnswer": "It accepts the user, because its code did not change",
+      "wrongAnswers": {
+        "a": "It rejects the user, because it loads the new limit",
+        "b": "It rejects the user, because the build updates the code",
+        "e": "It returns a 500, because the code and prompt disagree"
+      },
+      "explanation": "When a rule changes, correct the request and also the code that came from it. A prompt file is a document for the agent, and the server does not run it. The API runs the generated code, and that code still has the old limit. The API does not read the file at startup, because generated code holds the limit itself. A build uses the code that exists. A 500 reports a server error, and no part of the server compares the code with the document. Next time you change a rule in a prompt, look for a change in the code in the same pull request.",
+      "evidence": []
+    },
+    {
+      "position": 62,
+      "questionKey": "SBi9AaXm8Xfn",
+      "explanationKey": "gySOZvLkyYIm",
+      "setup": "A colleague deploys your web app from her laptop. She runs npm ci, npm test, npm run build and aws s3 sync. She leaves tomorrow, and you take over with a fresh clone of the repository.",
+      "question": "Which command is most important to try yourself while she is still here?",
+      "correctAnswer": "aws s3 sync",
+      "wrongAnswers": {
+        "a": "npm ci",
+        "b": "npm test",
+        "e": "npm run build"
+      },
+      "explanation": "A handover is complete only when the next person did each step that needs access. The command aws s3 sync uploads files to a cloud account, so it needs AWS credentials with permission to write to the bucket. Those credentials belong to a person or a role, and a clone does not contain them. If yours are missing, your colleague can still help today. The three npm commands work with the files of the repository and with public packages, so you can repair a problem there later without her. Next time, deploy one small change yourself before the builder leaves.",
+      "evidence": []
+    },
+    {
+      "position": 63,
+      "questionKey": "WbTHg59FmMiq",
+      "explanationKey": "RztKPpplxCQL",
+      "setup": "A colleague who cannot code built four tools with an AI app builder. All four work today.\n| Tool | In use | Code |\n| --- | --- | --- |\n| Login prototype | Until Friday | 12 screens |\n| Help page | All year | Static HTML |\n| Stock dashboard | All year | Calls a vendor API |\n| Unit converter | All year | 900 lines, no network |",
+      "question": "Which tool most needs a developer who can maintain it?",
+      "correctAnswer": "The stock dashboard",
+      "wrongAnswers": {
+        "a": "The login prototype",
+        "b": "The help page",
+        "e": "The unit converter"
+      },
+      "explanation": "Code can break without an edit when it depends on something that another company changes. The vendor can rename a field or retire a version of its API, and then the dashboard needs a repair. Static HTML and a converter with no network calls have no such dependency, whatever their size. The prototype has many screens, but nobody uses it after Friday. Before you arrange upkeep, ask how long a tool stays in use and which outside services it calls.",
+      "evidence": []
+    },
+    {
+      "position": 64,
+      "questionKey": "V+RD8B6py3X7",
+      "explanationKey": "x/MUtogKLiJW",
+      "setup": "A colleague follows your README on her laptop:\n```log\n$ npm ci\nadded 212 packages in 9s\n$ npm run build\n> tsc\nsh: tsc: command not found\n```\nOn your laptop, the same commit builds with the same two commands.",
+      "question": "What most likely makes the build work on your laptop?",
+      "correctAnswer": "You installed TypeScript globally",
+      "wrongAnswers": {
+        "a": "Your tsconfig.json is different",
+        "b": "Your dist folder has old output",
+        "e": "Your npm version is newer"
+      },
+      "explanation": "Setup notes that only their author tried can miss a tool that the author installed long ago. The command tsc is the TypeScript compiler. A global install puts it on one computer, and package.json does not record it, so npm ci cannot install it for your colleague. A setting in tsconfig.json matters only after tsc starts. An earlier build in dist does not help the shell to find tsc, and no version of npm includes the compiler. Add typescript to devDependencies, and let a second person try the README on another computer.",
+      "evidence": []
+    },
+    {
+      "position": 65,
+      "questionKey": "f9xDVLqfonsq",
+      "explanationKey": "NbUO9YuDluhS",
+      "setup": "The product owner accepts any orders API that meets the spec. Each response is JSON. An unknown order returns a client error, and a new order returns a success status. An agent tests the API against this spec.",
+      "question": "Which result can the agent report as a bug without asking the owner?",
+      "correctAnswer": "An unknown order returns a 500",
+      "wrongAnswers": {
+        "a": "An unknown order returns a 404",
+        "b": "A list of 500 orders takes two seconds",
+        "e": "A new order returns a 201"
+      },
+      "explanation": "When a goal is written down, anyone who can read it can compare a result with it. HTTP status codes from 400 to 499 are client errors, and codes from 500 to 599 are server errors. The spec asks for a client error for an unknown order, so a 500 breaks it. A 404 is a client error, and a 201 is a success status, so both results meet the spec. The spec has no speed limit, so only the owner can judge two seconds. Next time, let the agent compare results with the written goal, and take each question that the goal does not answer to its owner.",
+      "evidence": []
+    },
+    {
+      "position": 66,
+      "questionKey": "mdZUpiqXVHsn",
+      "explanationKey": "Kjxft48ZdboD",
+      "setup": "Your chat with an agent mentions two users, Eva Berg and Tom Ito. The agent wrote this function, and it works for both:\n```javascript\nfunction initials(user) {\n  const parts = user.name.split(' ');\n  return parts[0][0] + parts[1][0];\n}\n```",
+      "question": "For which new user does this function throw an error?",
+      "correctAnswer": "A user named Sukarno",
+      "wrongAnswers": {
+        "a": "A user named Ana Maria Silva",
+        "b": "A user named li wei",
+        "e": "A user named Zoë Ng"
+      },
+      "explanation": "An agent builds for the users that you describe, and it cannot check for a user that nobody mentions. The name Sukarno has no space, so split returns an array with one element. Then parts[1] is undefined, and reading [0] of undefined throws a TypeError. The name with three parts gives the first two letters, AM, with no error. That result is possibly not what you want, but the function runs. Lowercase letters and the letter ë are normal characters in a string. Next time, tell the agent about the users who differ from your examples before it writes the code.",
+      "evidence": []
+    },
+    {
+      "position": 67,
+      "questionKey": "fPaDC+BHtPTw",
+      "explanationKey": "Uml3ZJEc2LEj",
+      "setup": "You asked an agent to charge a late fee on unpaid invoices. The accountant, who knows the fee rules, is on leave. The agent wrote:\n```javascript\nfunction addLateFee(invoice) {\n  if (invoice.paidAt = null) {\n    invoice.total += 25;\n  }\n}\n```",
+      "question": "Which fault can you confirm before the accountant returns?",
+      "correctAnswer": "The fee never reaches an unpaid invoice",
+      "wrongAnswers": {
+        "a": "The fee is a fixed amount of 25",
+        "b": "The fee becomes part of the total",
+        "e": "The fee also reaches paid invoices"
+      },
+      "explanation": "Knowledge of software and knowledge of the subject find different faults. A single = assigns a value, and === compares two values. The condition sets paidAt to null, and null counts as false. So the line with the fee never runs, for a paid or an unpaid invoice. You can see that with no knowledge of accounting. The amount of 25 and its place in the total are possibly correct. Only the accountant knows the rules for them. Next time, fix the faults that the code itself shows, and write down the rules that you need the expert to confirm.",
+      "evidence": []
+    },
+    {
+      "position": 69,
+      "questionKey": "b+V968vMi0m1",
+      "explanationKey": "48JmK0ibu4pk",
+      "setup": "An agent proposes three edits: move formatPrice.js to another folder, fix a rounding bug in formatPrice.js, and update the imports in Cart.jsx. CI must pass on every pull request, and you want few suspects when it fails.",
+      "question": "How do you split the three edits into pull requests?",
+      "correctAnswer": "The move with the imports, then the bug fix",
+      "wrongAnswers": {
+        "a": "The move with the bug fix, then the imports",
+        "b": "The move, then the bug fix, then the imports",
+        "e": "The move, the bug fix and the imports together"
+      },
+      "explanation": "The best size for a change is the smallest group of edits that works without the rest. An import names the path of a file. If the file moves and the import stays, the build cannot find the module, so CI fails. These two edits belong in one pull request. The bug fix works in either folder, so it gets its own. The move and the bug fix touch the same file, but they do not need each other. One pull request for everything can pass, but a failure then has an extra suspect. Next time, ask which edits break the build when they go in alone.",
+      "evidence": []
+    },
+    {
+      "position": 70,
+      "questionKey": "aQ1JCDR0fbF2",
+      "explanationKey": "B4pvtQxujmxj",
+      "setup": "You edit three tracked files to add a photo upload, and you commit nothing. Then a test for the delete button fails:\n```log\n$ npm test\nFAIL src/deleteItem.test.js\n$ git stash\nSaved working directory and index state\nWIP on main: 3f2a91c Add item list\n$ npm test\nFAIL src/deleteItem.test.js\n```",
+      "question": "Which code most likely causes the failing delete test?",
+      "correctAnswer": "Code from an earlier commit",
+      "wrongAnswers": {
+        "a": "Your edit to a source file",
+        "b": "Your edit to the test file",
+        "e": "Code that the stash restored"
+      },
+      "explanation": "A fault that also appears without your change is older than your change. git stash puts your uncommitted edits aside and returns the tracked files to the last commit. The second test run therefore used the code without the photo upload, and it failed too. So the cause is most likely in code that somebody committed earlier. Your edits to a source file or to the test were not there in the second run. The stash also brings nothing back until you run git stash pop. Next time, run the failing test on the last commit before you search your own edits.",
+      "evidence": []
+    },
+    {
+      "position": 72,
+      "questionKey": "mmbWq0FptYpr",
+      "explanationKey": "uFjMQow7xiao",
+      "setup": "An AI model built a small Express API correctly. Your team wants to use it on four other backend services. In a benchmark, models failed more often in convention-heavy web frameworks than in minimal ones. You have time for one more trial.",
+      "question": "Which service is most likely to expose a weakness of the model?",
+      "correctAnswer": "The Rails service",
+      "wrongAnswers": {
+        "a": "The Flask service",
+        "b": "The FastAPI service",
+        "e": "The Gin service"
+      },
+      "explanation": "A good trial uses the part of your stack where the tool is most likely to fail. Rails is the convention-heavy framework here: file names, class names and table names must follow its rules, and the framework connects them without explicit code. Flask, FastAPI and Gin are small, and the code states its routes directly, much like Express. In BaxBench, with 392 backend tasks in 2025, models failed more in less popular or convention-heavy frameworks than in minimal ones. One trial does not prove the whole service. Next time, run the trial in the framework that differs most from the demo.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-42",
+          "claim": "Generated backends fail more in less popular or convention-heavy frameworks than in minimal ones",
+          "grade": "moderate",
+          "boundary": "BaxBench, 392 backend tasks in 2025 with OpenAI o1 best at 62 percent correct, and the 2026 constraint study in eight frameworks. BaxBench's exploit rates belong to `security`"
+        }
+      ]
+    },
+    {
+      "position": 73,
+      "questionKey": "wfG9L7xpwvtV",
+      "explanationKey": "8I2ggpXR+RMk",
+      "setup": "Only logged-in users may read invoices. An agent wrote the route and this test, which passes:\n```javascript\ntest('invoices without login', async () => {\n  const res = await request(app)\n    .get('/invoices');\n  expect(res.status).toBe(200);\n});\n```\nIn a private browser window, you can read every invoice.",
+      "question": "Why did the passing test not reveal this leak?",
+      "correctAnswer": "It treats a successful response as correct",
+      "wrongAnswers": {
+        "a": "It sends the request as a user who is logged in",
+        "b": "It ends before the response arrives",
+        "e": "It calls a mock instead of the route"
+      },
+      "explanation": "If one author writes the code and the test, both can hold the same wrong idea. Status 200 means that the request succeeded. A visitor without a login must get a refusal, usually 401. Here the route lets the visitor in, and the test expects exactly that. The request carries no cookie or token, so no user is logged in. The await keyword makes the test wait for the response. The test calls the real app, and nothing in it is a mock. Next time, take the expected value from your own rule, and compare it with the value in the generated test.",
+      "evidence": []
+    },
+    {
+      "position": 74,
+      "questionKey": "Oop3F5u8p7I8",
+      "explanationKey": "ZSuZHYIeRF1q",
+      "setup": "An agent insists that last night's backup worked, because the log says \"Backup complete\". The script ends like this:\n```python\ntry:\n    copy_database()\nexcept Exception:\n    pass\nprint(\"Backup complete\")\n```",
+      "question": "What does the log show if copy_database() raises an exception?",
+      "correctAnswer": "The same line as after a good backup",
+      "wrongAnswers": {
+        "a": "The exception with its stack trace",
+        "b": "Nothing, because the script stops there",
+        "e": "The same line, followed by the exception"
+      },
+      "explanation": "A message is evidence only if it looks different after a failure. The except block catches the exception, and pass does nothing with it. The script then continues with print, so the log says \"Backup complete\" with or without a copy. Python prints a stack trace and stops only if nothing catches the exception. A caught exception also does not appear later. So the agent can repeat its yes with full confidence, and the log still does not show that a backup exists. This follows from the code, and no study is behind it. Next time, restore one table from the backup yourself, and let the script fail loudly.",
+      "evidence": []
+    },
+    {
+      "position": 75,
+      "questionKey": "ofYgzcNtziLF",
+      "explanationKey": "QAEUHYwdjFsM",
+      "setup": "Orders without a discount value get the default of 10 percent. An agent wrote `const percent = order.discount || 10;` in JavaScript. A sales colleague who cannot read code calculates some orders by hand and compares them with the app.",
+      "question": "Which order gives her a different result from the app?",
+      "correctAnswer": "One with a discount of 0",
+      "wrongAnswers": {
+        "a": "One with a discount of null",
+        "b": "One with a discount of 10",
+        "e": "One with a discount of 100"
+      },
+      "explanation": "A check by hand finds a fault only if one of the cases triggers it. In JavaScript, 0 is falsy, so 0 || 10 gives 10. The app takes 10 percent off an order that must get no discount, and your colleague sees it without reading any code. For null, the default of 10 is correct. The values 10 and 100 are truthy, so the app keeps them. The operator ?? replaces only null and undefined, so it fits this rule. This follows from the language, and no study is behind it. Next time you ask an expert for a short check, include the values 0 and empty.",
+      "evidence": []
+    },
+    {
+      "position": 76,
+      "questionKey": "F9TLD8WrPuMu",
+      "explanationKey": "e7uDGwb1vqbH",
+      "setup": "An agent wrote this price calculation. The comments show the value that you logged after each step:\n```javascript\nconst text = row.price;       // \"1,200\"\nconst price = parseInt(text); // 1\nconst total = price + 50;     // 51\n```\nThe price in the imported file is correct.",
+      "question": "Why is the total 51 instead of 1250?",
+      "correctAnswer": "parseInt stops reading at the comma",
+      "wrongAnswers": {
+        "a": "parseInt rounds a large number down",
+        "b": "parseInt treats the comma as a decimal point",
+        "e": "The addition runs before parseInt finishes"
+      },
+      "explanation": "The first wrong value between the input and the result shows where a fault starts. The text is right, and the price after parseInt is wrong, so the fault is in the second step. parseInt reads digits from the left and stops at the first character that is not a digit. From \"1,200\" it keeps only 1. It does not round, and it knows no decimal point, so \"1.200\" also gives 1. It is a normal function, so the addition waits for its result. The last step adds 50 correctly. Next time, log the value after each step, and remove the thousands separators before you convert text to a number.",
+      "evidence": []
+    },
+    {
+      "position": 77,
+      "questionKey": "Z5hdgnL2AZXI",
+      "explanationKey": "DsCg7T2ROVxN",
+      "setup": "You check the 50 prices in prices.ts by hand and commit the file. One price is wrong, so you ask an agent to correct it. The agent rewrites the whole file and does not commit it.",
+      "question": "Which command shows if the agent changed any other price?",
+      "correctAnswer": "git diff prices.ts",
+      "wrongAnswers": {
+        "a": "npx tsc --noEmit prices.ts",
+        "b": "git status prices.ts",
+        "e": "git log prices.ts"
+      },
+      "explanation": "A small repair can come with other edits, so look at each line that changed. By default, git diff compares your working files with the staged or last committed version, and it prints each changed line. If it shows one price, the other 49 are still the ones that you checked. The TypeScript compiler checks types, and a wrong number is still a number. With git status, you see that the file changed, but not which lines. With git log, you see the commits, and the rewrite is not in a commit yet. Next time an agent rewrites a file for one fix, read the diff before you commit.",
+      "evidence": []
+    },
+    {
+      "position": 78,
+      "questionKey": "iLe2Xo3gXTxp",
+      "explanationKey": "oFZ4X0OdpfZH",
+      "setup": "This script crashes. An AI explains: \"user is undefined, so reading user.name fails.\"\n```javascript\nconst users = [{ id: 7, name: 'Ada' }];\nconst user = users.find((u) => u.id === '7');\nconsole.log(user.name);\n```",
+      "question": "Which cause does the clear explanation leave out?",
+      "correctAnswer": "The search compares a number with a string",
+      "wrongAnswers": {
+        "a": "The search runs before the array has its data",
+        "b": "The search returns an array and not one object",
+        "e": "The search returns only the id of the user"
+      },
+      "explanation": "A clear explanation of an error can name the symptom and still leave the cause open. The AI is right that user is undefined, but it does not say why. The operator === is true only for the same type and the same value, so the number 7 does not equal the string '7'. The search finds nothing, and find then returns undefined. The array already has its data. The find method returns the first matching object, and not an array or an id. With a match, user.name works. Next time an explanation sounds complete, ask why the value is wrong.",
+      "evidence": []
+    },
+    {
+      "position": 79,
+      "questionKey": "uCK+le0l/agE",
+      "explanationKey": "Ls/oTsXSms0Z",
+      "setup": "You write a note for your next session with an AI app builder, and it has room for one more item. When students built apps on Replit, 61 percent of their prompts were debugging requests.",
+      "question": "Which item helps most if your next session follows that pattern?",
+      "correctAnswer": "The stack trace from the last run",
+      "wrongAnswers": {
+        "a": "The mockup of the next screen",
+        "b": "The user stories for the next sprint",
+        "e": "The release notes of the last version"
+      },
+      "explanation": "A note for the next session must cover the work that the session will most likely hold. A stack trace names the error and the file and line where it occurred, so it is the item for debugging. A mockup and user stories describe new features. Release notes describe finished work, and they do not show where the code fails now. In a 2025 study, 19 students built apps on Replit while they thought aloud, and 61 percent of their prompts were debugging requests. The group is small, and the study did not test notes. As our advice, save the open errors beside your decisions.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-92",
+          "claim": "Most prompting in a vibe coding session is repair, not new features: 61 percent of students' prompts on Replit were debugging requests, and in IDE chat sessions modification and debugging persisted across consecutive turns once the opening turns had framed the task",
+          "grade": "moderate",
+          "boundary": "19 students thinking aloud on Replit in 2025, and 11,579 Cursor and GitHub Copilot sessions from 2025 to 2026. Models not named"
+        }
+      ]
+    },
+    {
+      "position": 80,
+      "questionKey": "ZBg/HOwFYDE6",
+      "explanationKey": "9JN187CUS75/",
+      "setup": "An AI assistant wrote your ticket app, and nobody on the team read the code. The assistant is down today. You change the constant TICKET_PRICE from 20 to 25 and deploy. New orders are charged 25, but their receipts say 20.",
+      "question": "What did the team most likely not know about this code?",
+      "correctAnswer": "The email template hard-codes the amount",
+      "wrongAnswers": {
+        "a": "A const keeps the first value that it gets",
+        "b": "The mail provider caches the text of a receipt",
+        "e": "A new price needs a database migration first"
+      },
+      "explanation": "A team can change generated code safely only when it knows where the code keeps each value. Here the charge followed the change of TICKET_PRICE, and the receipt did not. A constant changes only the code that reads it. The email template most likely has its own literal 20, and no error points to it. The charge of 25 shows that the new const value works after a deploy. A mail provider sends the text that your app gives it. A migration changes the tables of a database, and not a number in the code. Before you depend on generated code, make one small change without the assistant, and search for each copy of the value.",
+      "evidence": []
+    },
+    {
+      "position": 81,
+      "questionKey": "+3+Kw0a9WaNj",
+      "explanationKey": "VVtwww+16lCL",
+      "setup": "A platform hosts your generated app and its database. Your Git repository has the source, the lockfile and the database migrations. You clone the repository to your laptop, and then you close the platform account.",
+      "question": "What can you not restore from your clone?",
+      "correctAnswer": "The orders that customers placed",
+      "wrongAnswers": {
+        "a": "The code before the last commit",
+        "b": "The columns of each database table",
+        "e": "The exact versions of the packages"
+      },
+      "explanation": "A repository holds the files that people commit, and not the data that a running app saves. The orders are rows in the database of the platform, so they go when the account closes. A normal clone includes the history, so you can go back to older code. The migrations create the tables and their columns again, but the new tables are empty. The lockfile records the exact package versions. Before you close a hosting account, export the database and restore the export on another computer.",
+      "evidence": []
+    },
+    {
+      "position": 82,
+      "questionKey": "IrkhKlleNCtQ",
+      "explanationKey": "PNfiS4KbZw9b",
+      "setup": "A native HTML button opens your generated date picker. Its only listener is for the mousedown event. A user who controls the page only with a keyboard cannot open the picker.",
+      "question": "Which event do you listen for instead, so that this user can open the picker?",
+      "correctAnswer": "click",
+      "wrongAnswers": {
+        "a": "pointerdown",
+        "b": "mouseup",
+        "e": "input"
+      },
+      "explanation": "A control works for more people when its code reacts to the activation and not to one device. A browser fires click on a native button also when a keyboard user presses Enter or Space. In spite of its name, click is not only a mouse event. The mouseup event needs a mouse. The pointerdown event covers a mouse, a pen and a finger, but no key. The input event reports a new value in a field, and a button has no such value. Before a release, put the mouse away and try the main task with the keyboard.",
+      "evidence": []
+    },
+    {
+      "position": 83,
+      "questionKey": "zm7fNPTG9KFb",
+      "explanationKey": "z9Pk0dRljivd",
+      "setup": "A colleague who cannot read code wants to own one ticket without your review. An agent wrote the changes:\n| Ticket | Change |\n| --- | --- |\n| Map | Frontend: MAP_SECRET='sk_7f3a' |\n| Login | localStorage.password=password |\n| Banner | .banner { background: gold; } |\n| Order page | 'SELECT * FROM orders WHERE id='+id |",
+      "question": "Which ticket can your colleague safely accept by looking at the page?",
+      "correctAnswer": "The banner ticket",
+      "wrongAnswers": {
+        "a": "The map ticket",
+        "b": "The login ticket",
+        "e": "The order page ticket"
+      },
+      "explanation": "A person can safely own a change when that person can see that it is wrong. A CSS rule changes only how the page looks, so a wrong color is visible at once. The other three pages look correct and still have a security fault. Each visitor can read a secret in frontend code. A password in localStorage is readable for any script on the page. A query that joins the input to the SQL text allows SQL injection. Next time, give a person without code knowledge a task whose mistakes show on the screen, and review the other tasks yourself.",
+      "evidence": []
+    },
+    {
+      "position": 84,
+      "questionKey": "ijIFhkE6dNam",
+      "explanationKey": "0T5sGxs0duMJ",
+      "setup": "A chemist built a lab app with an agent and checked every calculation. The page asks for a login, then loads the samples from this server:\n```javascript\nconst app = express();\napp.get('/api/samples', async (req, res) => {\n  res.json(await db.allSamples());\n});\napp.listen(3000);\n```\nA stranger now has the full list.",
+      "question": "How did the stranger most likely get the samples?",
+      "correctAnswer": "By opening the URL of the samples route",
+      "wrongAnswers": {
+        "a": "By reading them in the HTML of the login page",
+        "b": "By sending SQL code to the samples route",
+        "e": "By copying the session cookie of the chemist"
+      },
+      "explanation": "An expert finds the faults of one subject, and other faults need another reader. A login form on a page does not protect the server behind it. This route sends the samples to each request, and it never checks who asks. So the URL alone is enough. The page loads the samples only after the login, so the HTML of the login page does not contain them. The route uses no input, so SQL code in a request changes nothing. The route reads no cookie, so nobody has to steal one. Next time, ask a person who knows web servers to check who can call each route.",
+      "evidence": []
+    },
+    {
+      "position": 86,
+      "questionKey": "wkTdFE2yFAFp",
+      "explanationKey": "VaGci08ZjS91",
+      "setup": "In a trial, an AI tool built five pages, and their screenshots matched the mockups. Now its shop page matches too. This is all the code of the color filter:\n```html\n<label for=\"color\">Color</label>\n<select id=\"color\">\n  <option>Red</option>\n  <option>Blue</option>\n</select>\n<ul id=\"products\">\n  <li>Red shirt</li>\n  <li>Blue mug</li>\n</ul>\n```",
+      "question": "Which fault of the shop page did the screenshots miss?",
+      "correctAnswer": "A new color leaves the product list unchanged",
+      "wrongAnswers": {
+        "a": "A click on the label does not reach the dropdown",
+        "b": "The dropdown returns an empty value for each color",
+        "e": "The dropdown has no selected color after a page load"
+      },
+      "explanation": "A trial finds only the kind of fault that it measures. A screenshot shows how a page looks, and not what it does after a click. HTML describes the content, but a script or a form must react to a choice. This filter has neither, so a new color changes nothing in the list. The for attribute connects the label to the dropdown. An option without a value attribute uses its text, and the browser selects the first option on load. In Interaction2Code, a 2025 benchmark of 127 pages, models built interactive behavior worse than the static page. Next time, use each control in the trial too.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-96",
+          "claim": "Turning a screenshot or mockup into a web page fails mostly on the visual elements themselves, and interaction fails more than layout: models omit, distort and misplace elements, and generate interactive behavior worse than the static page",
+          "grade": "moderate",
+          "boundary": "Design2Code, 484 real web pages with GPT-4V, GPT-4o, Gemini and Claude models of 2024, where judges found GPT-4V pages fit to replace the original in 49 percent of cases. A 2024 study of GPT-4o element omission, distortion and misarrangement. Interaction2Code, 127 pages and 374 interactions in 2025. FullFront, the whole front-end workflow in 2025"
+        }
+      ]
+    },
+    {
+      "position": 87,
+      "questionKey": "sz3H9A6LBTfo",
+      "explanationKey": "qGoEd08YCncI",
+      "setup": "A colleague had a paid AI model build an order API, and it scored 10 out of 10. Her trial folder holds prompt.md, orders.js, orders.spec.js and junit.xml. You want to run the same trial with the free model.",
+      "question": "Which two files do you reuse to judge the free model?",
+      "correctAnswer": "prompt.md and orders.spec.js",
+      "wrongAnswers": {
+        "a": "prompt.md and orders.js",
+        "b": "prompt.md and junit.xml",
+        "e": "orders.js and orders.spec.js"
+      },
+      "explanation": "The task and the checks of a trial carry over to another model, and its results do not. The prompt is the task. A file that ends in .spec.js holds tests by convention, so it is the check. The free model then writes its own API and faces the same tests. The file orders.js is the code that the paid model wrote. Tests on it score the paid model again. The file junit.xml is a test report, so it holds the old score. Next time, keep the prompt and the tests of a trial, and run them on the exact model that your team will use.",
+      "evidence": []
+    },
+    {
+      "position": 88,
+      "questionKey": "qzBVleAe0j1v",
+      "explanationKey": "0W2jxmJOaCBn",
+      "setup": "The script generate.sh has an AI agent build a new app from a fixed prompt. You want to know how often the app comes out broken, so you run this:\n```bash\n./generate.sh\nfor i in {1..10}; do\n  npm test\ndone\n```\nAll ten test runs pass.",
+      "question": "Which change makes the script measure how often the prompt fails?",
+      "correctAnswer": "Move the generate.sh call into the loop",
+      "wrongAnswers": {
+        "a": "Raise the loop from 10 to 100 rounds",
+        "b": "Stop the loop at the first failed test",
+        "e": "Add a second npm test to each round"
+      },
+      "explanation": "To learn how often something fails, repeat the thing itself and not only its check. Here the agent builds one app before the loop starts, and the loop tests that same app ten times. A loop repeats only the lines between do and done. Ten passes say nothing about the next app, because an agent can write different code from the same prompt. With the generate.sh call inside the loop, each round builds a new app and tests it. More rounds, a second test or an early stop still examine a single app. Next time, look at what your loop really repeats before you trust its result.",
+      "evidence": []
+    },
+    {
+      "position": 89,
+      "questionKey": "QDAVbnNdTIcU",
+      "explanationKey": "F/CpYO1X5572",
+      "setup": "A generated Python script joins your services with their response times in ms:\n```python\nservices = [\"auth\", \"cart\"]\ntimings = [(\"cart\", 90), (\"auth\", 10)]\njoined = list(zip(services, timings))\n```\nThe report shows only the correct average, 50 ms. You print the joined list.",
+      "question": "What does the printed list show that zip did?",
+      "correctAnswer": "It gave each service the timing of the other",
+      "wrongAnswers": {
+        "a": "It left out a service that has no timing",
+        "b": "It matched each service with its own timing",
+        "e": "It gave both services the same timing"
+      },
+      "explanation": "A correct average can hide a wrong join, and the joined rows show it. The two lists have a different order, and zip pairs items by their position and does not compare names. The first service is auth and the first timing belongs to cart, so auth gets 90 ms and cart gets 10 ms. The average stays 50 ms, because it uses the same two numbers. Both lists have two items, so zip leaves nothing out. It also uses each item one time, so the services do not share a timing. This follows from the code, and no study is behind it. Next time, print a few joined rows, and join by a name or an id.",
+      "evidence": []
+    },
+    {
+      "position": 91,
+      "questionKey": "Cy+AwoxliD/d",
+      "explanationKey": "BRhrptZRxux3",
+      "setup": "A generated chart counts the rows of your `errors` table with `GROUP BY day`. The query returns Monday 12, Tuesday 10 and Thursday 8. The chart draws a smooth line, which passes through 9 on Wednesday.",
+      "question": "What does the errors table hold for Wednesday?",
+      "correctAnswer": "No rows at all",
+      "wrongAnswers": {
+        "a": "About nine rows",
+        "b": "One row with count 0",
+        "e": "Rows that the query skipped"
+      },
+      "explanation": "A line between two points of a chart is a drawing, and not data. GROUP BY makes one group for each value that occurs in the rows. If no row has Wednesday as its day, no group exists, and the result has no line with a 0. So the table holds nothing for Wednesday, and the chart library invented the 9. GROUP BY puts each row in a group, so it skips no row. The table holds single errors, and only the query calculates counts. Next time, look at the rows of the query before the chart, and fill each missing day with 0.",
+      "evidence": []
+    },
+    {
+      "position": 92,
+      "questionKey": "BPmYnJcu7IP2",
+      "explanationKey": "XgMSGIrxzLtY",
+      "setup": "A generated page shows a wrong order total. The server calculates the total and sends it to the browser, where JavaScript formats it. You know the correct total.",
+      "question": "What do you inspect to learn whether the server or the browser code is wrong?",
+      "correctAnswer": "The API response in the network tab",
+      "wrongAnswers": {
+        "a": "The total in the HTML of the page",
+        "b": "The error messages in the browser console",
+        "e": "The order rows in the database"
+      },
+      "explanation": "A value between two steps shows on which side of it a fault lies. The network tab of the browser shows what the server sent, before the JavaScript of the page changes it. If the total is wrong there, the server is wrong. If it is right there, the browser code is wrong. The HTML shows the total after both steps, and you know already that it is wrong. The console shows errors, but a wrong calculation usually throws none. The database rows are the input of the server, before both steps. Next time, look first at the value that passes from one part to the next.",
+      "evidence": []
+    },
+    {
+      "position": 93,
+      "questionKey": "I7a7YSDMbqB2",
+      "explanationKey": "2wYMWxemRbx8",
+      "setup": "Your agent chat is very long, so you start a new session for each part of the project. Each session runs in the cloud on a fresh clone of your GitHub repository.",
+      "question": "Where do you keep the project plan so that each new session can read it?",
+      "correctAnswer": "In a file that you commit and push",
+      "wrongAnswers": {
+        "a": "In a stash that you name \"plan\"",
+        "b": "In a file that .gitignore lists",
+        "e": "In the first message of the long chat"
+      },
+      "explanation": "A new session knows only what it receives, so keep the plan in a place that each session gets. A fresh clone contains the files that were committed and pushed. Git leaves out a file that .gitignore lists, and a stash stays on your computer. A new session does not receive the old chat. In 11,579 chat sessions from 899 developers, 2025 to 2026, developers started new sessions to refresh the context and kept plans in files. In one large project, the agents lost coherence between sessions until the project knowledge was written down. Next time you make a decision in a chat, write it in a committed file.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-86",
+          "claim": "As a project grows, builders manage the model's context on purpose: developers in real IDE chat sessions start new sessions to refresh context and keep plans in persistent files, and in one 108,000-line build agents lost coherence across sessions until project knowledge was written down",
+          "grade": "moderate",
+          "boundary": "11,579 Cursor and GitHub Copilot sessions from 899 developers, 2025 to 2026, and a 2026 experience report of 283 sessions over 70 days of part-time work by one developer. How to write the plan file belongs to `agent_specs`, and drift within one conversation belongs to `prompting`"
+        }
+      ]
+    },
+    {
+      "position": 94,
+      "questionKey": "2M6MGhVDTkTG",
+      "explanationKey": "uiX62ZoIGHS9",
+      "setup": "Each new agent session reads AGENTS.md, which nobody has edited for a year, and runs the test command from it. Since last week, the command prints: npm error Missing script: \"test:unit\".",
+      "question": "What most likely happened last week?",
+      "correctAnswer": "A script in package.json got a different name",
+      "wrongAnswers": {
+        "a": "A test file that the script loads was deleted",
+        "b": "A package that the script needs was uninstalled",
+        "e": "A unit test that the script runs started to fail"
+      },
+      "explanation": "A project note that was correct once can mislead each new session after the project changes. The command npm run looks for a name under scripts in package.json. \"Missing script\" says that this name is not there, so AGENTS.md most likely has the old name of a script. With a deleted test file, a missing package or a failed test, npm finds the script and starts it. The error then comes from the test tool or the shell. Next time you rename a script, update the project notes in the same commit.",
+      "evidence": []
+    },
+    {
+      "position": 95,
+      "questionKey": "IB10tUF0bOej",
+      "explanationKey": "O4QjDU0f+zRZ",
+      "setup": "A teammate pushes a new date format rule in AGENTS.md on the branch fix/dates. Tomorrow, four developers each create a branch from the latest main and start an agent there. Each agent reads AGENTS.md from its branch.",
+      "question": "Which step today gives all four agents the date rule?",
+      "correctAnswer": "Merge fix/dates into main",
+      "wrongAnswers": {
+        "a": "Merge main into fix/dates",
+        "b": "Have all four run git fetch",
+        "e": "Tell the teammate's agent the rule"
+      },
+      "explanation": "A shared decision helps each session only if it is in the version of the files that the session reads. A commit on one branch does not change another branch until a merge. When fix/dates is merged into main, each new branch from main has the rule. A merge of main into fix/dates goes in the other direction, and main stays without the rule. The command git fetch downloads the commits, but it changes no local branch and no file. The agent of the teammate shares its chat with no other agent. Next time you write a rule for all, make sure that it reaches main.",
+      "evidence": []
+    },
+    {
+      "position": 96,
+      "questionKey": "+MCxqRmvtRTD",
+      "explanationKey": "C9+hZ8ZJUhAr",
+      "setup": "Each message that you send to your coding agent starts one request. When the agent finishes, the server logs the time and the duration:\n```log\n10:02:00 POST /agent/turns 200 120000ms\n10:34:00 POST /agent/turns 200 180000ms\n```",
+      "question": "What took most of the time between these two log lines?",
+      "correctAnswer": "The agent waited for your second message",
+      "wrongAnswers": {
+        "a": "The agent worked on your second message",
+        "b": "The server retried a failed request",
+        "e": "The network delayed the first response"
+      },
+      "explanation": "The time between two results includes the time in which nobody asked for anything. The duration is in milliseconds, so the second request took 180 seconds, or three minutes. It started at 10:31, and the agent had no request for the 29 minutes before that. Work on the second message fills only the last three minutes. The status 200 means success, so the log shows no failed request. The first request ended at 10:02. In GitHub Copilot records of 3.2 million users from June 2026, agent turns were also quick, and the gaps between turns were idle minutes of the user. Our advice: note the next step before you leave.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-49",
+          "claim": "In 2026 agent workloads the long waits sit at the user: agent turns complete quickly, and the gaps between turns are user idle periods of minutes",
+          "grade": "moderate",
+          "boundary": "Production GitHub Copilot traces of 3.2 million users in June 2026, and 4,300 Claude Code and Codex sessions in 2026. Bounds `-07`, which measured waiting for the model in 2025 streamed chat sessions"
+        }
+      ]
+    },
+    {
+      "position": 97,
+      "questionKey": "fnzF02y8HUd/",
+      "explanationKey": "sLYISSCQr7FM",
+      "setup": "You asked Claude for a sign-up form that works well with a screen reader. It generated this:\n```html\n<h1>Sign up</h1>\n<p>Email</p>\n<input type=\"email\" name=\"email\">\n<button>Create account</button>\n```",
+      "question": "Which barrier for screen reader users is still in this form?",
+      "correctAnswer": "The input has no label",
+      "wrongAnswers": {
+        "a": "The input has no tabindex",
+        "b": "The button has no explicit role",
+        "e": "The heading has no aria-label"
+      },
+      "explanation": "A request for accessible code does not show that the result is accessible. The word Email is near the input on the screen, but a paragraph has no link to a field. A screen reader can then announce an edit field with no name. A label element with a matching for attribute fixes this. The browser already puts an input in the tab order, gives a button its role, and reads the text of a heading. In two 2025 evaluations, requests to ChatGPT and Claude lowered the number of violations, but semantic barriers stayed, and five AI design tools did not improve. Keep the request, and read the markup too.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-78",
+          "claim": "Asking for accessibility in the prompt does not make a generated site accessible: with ChatGPT and Claude it reduced violations but semantic barriers persisted, and across five AI design tools it did not improve compliance",
+          "grade": "moderate",
+          "boundary": "Two 2025 evaluations against WCAG 2.1, of chat models and of AI design tools of that year"
+        }
+      ]
+    },
+    {
+      "position": 98,
+      "questionKey": "olwiYzO2w2hB",
+      "explanationKey": "RcpNXIRfnKlS",
+      "setup": "An automated accessibility checker reports no violations for this generated toolbar:\n```html\n<button>Save draft</button>\n<button aria-label=\"Print\">\n  <svg aria-hidden=\"true\"></svg>\n</button>\n<button aria-label=\"Icon button\">\n  Delete draft\n</button>\n<a href=\"/help\">Help</a>\n```",
+      "question": "Which control most likely still fails a screen reader user?",
+      "correctAnswer": "Delete draft, because its aria-label replaces its text",
+      "wrongAnswers": {
+        "a": "Save draft, because it has no aria-label",
+        "b": "Print, because aria-hidden hides the whole button",
+        "e": "Help, because a link needs a title attribute"
+      },
+      "explanation": "An automated checker sees that a name exists, and not that the name makes sense. An aria-label replaces the text inside a button, so a screen reader announces \"Icon button\" and never says that it deletes a draft. Save draft and Help get their names from their text. The aria-hidden attribute hides only the icon, and the label still names the Print button. A 2026 analysis of 300 generated interfaces from three commercial models found 541 semantic violations, such as meaningless alt text, that syntactic checkers cannot see. After a clean report, listen to the name of each control with a screen reader.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-73",
+          "claim": "A generated interface can pass automated accessibility checks and still fail screen reader users: 300 UIs from three commercial models held 541 semantic violations, such as meaningless alt text, that syntactic checkers cannot see",
+          "grade": "moderate",
+          "boundary": "A 2026 analysis of 300 LLM-generated UIs, and a 2025 evaluation of ChatGPT and Claude output in which expert review found semantic structure barriers that persisted. Models of 2025 to 2026"
+        }
+      ]
+    },
+    {
+      "position": 100,
+      "questionKey": "tnYEHNPkVU7b",
+      "explanationKey": "3BjyRpxvBzNd",
+      "setup": "Ten testers signed up without an error. Your generated form rejects each name that does not match this pattern:\n```javascript\nconst namePattern = /^[A-Za-z' -]+$/;\n```\nYou can add one more tester.",
+      "question": "Which name should the extra tester enter to expose a fault?",
+      "correctAnswer": "Zoë Martin",
+      "wrongAnswers": {
+        "a": "Bo Li",
+        "b": "anna de vries",
+        "e": "Mary-Jane O'Neil"
+      },
+      "explanation": "One tester who differs from the first group can show more than many testers who are like it. In a regular expression, A-Z and a-z cover only the 26 basic Latin letters. The letter ë is outside both ranges, so the form rejects a real name. The pattern sets no minimum length, so the short name passes. It accepts lowercase letters, and it also lists the space, the hyphen and the apostrophe, so the other two names pass. Before a release, list how the real users differ from your testers, and try the main task with one of those differences.",
+      "evidence": []
+    }
+  ]
+}

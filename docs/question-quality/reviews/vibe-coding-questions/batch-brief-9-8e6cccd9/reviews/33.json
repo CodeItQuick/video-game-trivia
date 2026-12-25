@@ -1,0 +1,47 @@
+{
+  "questionKey": "/LJKF/zK0jxH",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The app works for me, but a colleague who installs from requirements.txt lacks the requests package. What did I do earlier that caused this?",
+  "inferredObjective": "The player can read an install log and trace a missing module to a dependency that was installed locally but never recorded.",
+  "inferredConcept": "A dependency that exists only on one machine and not in the manifest breaks each other installation.",
+  "givenInformation": [
+    "The app runs on my laptop.",
+    "The install from requirements.txt succeeded.",
+    "It installed only python-dotenv.",
+    "The app then fails because the module requests is absent."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The install succeeded and did not include requests, so the file does not list it. The app still runs on my laptop, so requests was installed there directly.",
+  "confidence": 0.97,
+  "decisiveClues": ["runs on your laptop", "Successfully installed python-dotenv-1.0.1", "No module named 'requests'"],
+  "assumedKnowledge": [
+    "pip install -r installs what the file lists, and a manual pip install does not change the file.",
+    "pip stops with an error when it cannot find a pinned version."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Advanced",
+  "assumptions": [
+    { "text": "requests is absent from requirements.txt, because the successful install does not name it.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A manual pip install does not write to requirements.txt.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An upgrade on my laptop makes the two environments differ.", "assumptions": ["The colleague has some older version of requests."], "contradictsScenario": true, "standing": "wrong", "reason": "The colleague has no version of requests at all, and a version difference does not give this error.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An entry with no version is a known cause of differences between machines.", "assumptions": ["pip skips an entry without a version."], "contradictsScenario": true, "standing": "wrong", "reason": "pip installs the latest version of such an entry, so the log would name requests.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A direct install makes the import work for me, and nothing records it for the colleague.", "assumptions": ["I did not add the package to the file."], "contradictsScenario": false, "standing": "defensible", "reason": "It explains both the working laptop and an install log without requests.", "resolvedBy": "" },
+    { "answer": "D", "argument": "If pip cannot find the version, the package stays absent and the import fails.", "assumptions": ["pip goes on after a version that it cannot find."], "contradictsScenario": true, "standing": "wrong", "reason": "pip reports \"No matching distribution found\" and installs nothing, but the log shows success.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "best explains", "decidedBy": "The action that agrees with the working laptop, the successful install and the missing module.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

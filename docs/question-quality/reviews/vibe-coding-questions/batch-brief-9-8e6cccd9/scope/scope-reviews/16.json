@@ -1,0 +1,100 @@
+{
+  "questionKey": "ATNEiIomg83I",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A stock app from an AI app builder.",
+      "inEvidence": "Apps from six AI app builder platforms in three domains.",
+      "standing": "match",
+      "explanation": "The setup uses the same product type, \"AI app builder\", and a stock app is one possible case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The page shows the new count, and it is not known if a server stored it.",
+      "inEvidence": "Polished interfaces over \"absent or broken backends\".",
+      "standing": "match",
+      "explanation": "The doubt in the setup is the studied situation: the interface looks right, and the backend behind it is possibly absent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A private window shows if the server stored the 7.",
+      "inEvidence": "Scores for engineering quality and the presence of a working backend. No method for a user to detect an absent backend was measured.",
+      "standing": "wider",
+      "explanation": "The claim gives the reason for the check, but it does not support the place to look. The missing fact is that a private window does not share the stored data of the normal window, while a reload, a new tab and a restart keep it.",
+      "suggestedFix": "Add a source for the separate storage of a private window, or ask what the shown 7 leaves unproven, with the answer that the server stored it."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A correct page is not proof of a stored value.",
+      "inEvidence": "The interface is polished while the backend is absent or broken.",
+      "standing": "match",
+      "explanation": "Both separate what the page shows from what the backend does, and both put the possible gap in the backend.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The app is a case to test, with no score and no comparison of platforms.",
+      "inEvidence": "18 evaluation cells, which the authors call descriptive of the sample.",
+      "standing": "match",
+      "explanation": "The player learns to test an app and not to assume a result, so a descriptive sample is sufficient for this use.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question leaves open if the server stored the count.",
+      "inEvidence": "Moderate grade from a small sample.",
+      "standing": "match",
+      "explanation": "\"You want to know if the server stored it, or only your browser\" keeps both results possible. The question does not say that the backend is absent.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Six platforms, three domains and 18 evaluation cells in 2026\", with scores for engineering quality."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question asks where to look.",
+      "inEvidence": "Descriptive scores of platforms.",
+      "severity": "none",
+      "explanation": "No cause for a lost or a stored count is given.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The state of the backend of this app is unknown.",
+      "inEvidence": "Results for a group of six platforms.",
+      "severity": "none",
+      "explanation": "The person tests the app, so the group result is not applied to it as a fact.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Storage in the server or only in the browser are both possible.",
+      "inEvidence": "Frequent backend problems in the sample.",
+      "severity": "none",
+      "explanation": "The words \"or only your browser\" name a possibility and not a usual result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The setup reports no failure.",
+      "inEvidence": "Quality scores across 18 cells.",
+      "severity": "none",
+      "explanation": "There is no failed task that the scores are used to explain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One app from an unnamed app builder.",
+      "inEvidence": "Six named platforms of 2026.",
+      "severity": "none",
+      "explanation": "The question does not say that all app builders omit the backend. It only makes the check useful for one app.",
+      "suggestedFix": ""
+    }
+  ]
+}

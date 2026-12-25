@@ -1,0 +1,48 @@
+{
+  "questionKey": "U6CrWzZmM2Ti",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "Three timed AI turns lie in a period of 94 minutes. Which claim follows from the times alone, with no guess about causes?",
+  "inferredObjective": "The player reads durations and gaps from a log, and rejects causal stories that the timestamps do not prove.",
+  "inferredConcept": "A log of times proves durations, not causes",
+  "givenInformation": [
+    "A turn runs from your message until the AI is done",
+    "The turns last 2, 3 and 4 minutes",
+    "The whole period is 10:00 to 11:34",
+    "Each turn made a different change",
+    "The second message asks which page was still to test"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The tool worked 9 of 94 minutes, so it was idle for about 85 minutes. The claims about memory and about chat length name causes that the times cannot show.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "10:00 to 10:02, 11:05 to 11:08, and 11:30 to 11:34",
+    "Which conclusion do the times in this log support?"
+  ],
+  "assumedKnowledge": ["Two things that grow together do not prove that one causes the other"],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The tool does no work between two turns.", "kind": "stated", "changesAnswer": true, "resolvedBy": "\"ends when the AI is done\"" },
+    { "text": "The log shows all turns of the period.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The whole log, with the message text, counts as evidence, and the message shows forgetting after the break.", "answer": "A", "removedByText": true, "resolvedBy": "The question limits the evidence to \"the times in this log\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "After a gap of 63 minutes, the message asks what was still to test, which fits a lost train of thought.", "assumptions": ["The break is the cause of the forgetting"], "contradictsScenario": false, "standing": "wrong", "reason": "The times show the break only. The forgetting comes from the message, and its cause is not in the log.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The sum of the turns is 9 minutes in a window of 94 minutes.", "assumptions": ["The tool is idle between turns"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows by addition from the listed times.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The turns take 2, 3 and 4 minutes while the chat grows.", "assumptions": ["The three changes need equal work"], "contradictsScenario": true, "standing": "wrong", "reason": "Each turn made a different change, so the size of the work explains the times equally well.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The session ran for an hour and a half, and the tool was in use throughout.", "assumptions": ["The gaps count as work of the tool"], "contradictsScenario": true, "standing": "wrong", "reason": "A turn ends when the AI is done, so the long gaps are not work.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

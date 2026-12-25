@@ -1,0 +1,160 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "2073e04c",
+  "promptVersion": "reviewer-brief-9",
+  "date": "2026-12-25T22:02:59.743Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 50,
+      "questionKey": "9u1ArjtXCr56",
+      "tags": [
+        "Builders & Skills",
+        "Team Knowledge"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The duplicate routes come from two agents of one person, so the cause is the use of the AI and not the team",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The words \"your student team uses agents\" describe team work, and the division of tasks between agents is still coordination"
+        }
+      ],
+      "inferredObjective": "The player can recognize duplicate work on two branches as a coordination failure, and separate it from a security defect, a performance defect and an AI resource limit.",
+      "inferredConcept": "Duplicate parallel work is a symptom of missing coordination, not of missing technical skill",
+      "solutionMethod": "stated-facts",
+      "decisiveClues": [
+        "Teamwork and communication counted more for the result than technical skill or AI access",
+        "Two feature branches each add a signup route"
+      ],
+      "assumedKnowledge": [
+        "Separate feature branches usually hold the parallel work of different people or agents",
+        "Plain-text password storage and a missing index are technical defects",
+        "A token limit belongs to the AI tool or its plan"
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": true,
+        "removableSentences": [
+          {
+            "quote": "In 2025 and 2026 studies",
+            "reason": "The years do not help to sort the four problems. Only the ranking of the factors is used."
+          }
+        ],
+        "unclearPhrases": [
+          {
+            "quote": "comes from the factor that counted most in these studies",
+            "developerSays": "is a teamwork problem, or: comes from a lack of what counted most"
+          }
+        ]
+      },
+      "measured": {
+        "setupWords": 38,
+        "questionWords": 12,
+        "answerWords": 33,
+        "totalWords": 83,
+        "removableWords": 5
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        },
+        {
+          "about": "knowledge",
+          "explanation": "The intent has needsSoftwareKnowledge true, and the reviewer says that a reader with no software knowledge finds the answer.",
+          "recommendation": "Make the answer depend on the requiredKnowledge of the intent, or correct the intent."
+        }
+      ],
+      "categories": [
+        "brevity",
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 68,
+      "questionKey": "Mq6muA85g6A0",
+      "tags": [
+        "Builders & Skills",
+        "Self-Rating"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can assign the scarce time of a developer to the task that needs debugging skill, and see that content and design tasks do not need it.",
+      "inferredConcept": "Give expert time to the work that needs the expertise, and do not read equal satisfaction as equal skill",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "A non-coder and a professional developer",
+        "Trace the 500 on checkout to its cause"
+      ],
+      "assumedKnowledge": [
+        "A 500 is a server-side error whose cause is in the code, the configuration or a dependency",
+        "Alt text and the text of a 404 page are copy, and a hex code only names a color"
+      ],
+      "judged": {
+        "difficulty": "Beginner",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": true,
+        "removableSentences": [
+          {
+            "quote": ", although both gave the same rating",
+            "reason": "The setup already gives the equal rating, and the choice of the task depends only on the skill of the helpers."
+          }
+        ],
+        "unclearPhrases": [
+          {
+            "quote": "A non-coder and a professional developer, who both vibe code too, try the shop.",
+            "developerSays": "A non-coder and a professional developer try the shop. Both also vibe code."
+          }
+        ]
+      },
+      "measured": {
+        "setupWords": 33,
+        "questionWords": 14,
+        "answerWords": 31,
+        "totalWords": 78,
+        "removableWords": 7
+      },
+      "intentFindings": [
+        {
+          "about": "knowledge",
+          "explanation": "The intent has needsSoftwareKnowledge true, and the reviewer says that a reader with no software knowledge finds the answer.",
+          "recommendation": "Make the answer depend on the requiredKnowledge of the intent, or correct the intent."
+        }
+      ],
+      "categories": [
+        "brevity",
+        "comprehension"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

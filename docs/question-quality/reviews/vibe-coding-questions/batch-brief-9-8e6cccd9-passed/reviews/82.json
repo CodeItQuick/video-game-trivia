@@ -1,0 +1,47 @@
+{
+  "questionKey": "IrkhKlleNCtQ",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A button reacts only to a mouse press. Which event must it listen for so that Enter or Space on the button also opens the picker?",
+  "inferredObjective": "The player knows that a native button fires click for keyboard activation as well as for a mouse.",
+  "inferredConcept": "Device-independent activation events for keyboard accessibility",
+  "givenInformation": [
+    "The control is a native HTML button.",
+    "The only listener is for mousedown.",
+    "A keyboard-only user cannot open the picker."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The browser dispatches click on a focused native button when the user presses Enter or Space. The other three events do not fire from that key press.",
+  "confidence": 0.99,
+  "decisiveClues": [
+    "A native HTML button",
+    "controls the page only with a keyboard"
+  ],
+  "assumedKnowledge": [
+    "Enter and Space on a focused native button fire a click event.",
+    "Mouse and pointer events do not fire from the keyboard."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "The element is a real button, so the browser turns a key press into a click.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The button can get the keyboard focus, as a native button does by default.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Click is the activation event of a button for mouse, touch and keyboard.", "assumptions": ["The button is native."], "contradictsScenario": false, "standing": "defensible", "reason": "The setup says that the button is native, and browsers fire click on it for Enter and Space.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A press ends with a release, so mouseup looks like the completed action.", "assumptions": ["A key release fires mouseup."], "contradictsScenario": true, "standing": "wrong", "reason": "Mouseup comes from a mouse button, so the keyboard user still gets nothing.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The name suggests any user input, whatever the device.", "assumptions": ["Input fires when a button is activated."], "contradictsScenario": true, "standing": "wrong", "reason": "Input fires when the value of an editable control changes, and not when a button is activated.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Pointer events unify several devices, so pointerdown looks device-independent.", "assumptions": ["The keyboard counts as a pointer."], "contradictsScenario": true, "standing": "wrong", "reason": "Pointer events cover mouse, pen and touch, and not the keyboard.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

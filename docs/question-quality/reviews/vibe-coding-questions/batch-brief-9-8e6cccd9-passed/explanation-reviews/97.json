@@ -1,0 +1,26 @@
+{
+  "explanationKey": "sLYISSCQr7FM",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "e",
+  "transfer": {
+    "principle": "A quality that you asked for in a prompt is not proven by the request, so read the output for it.",
+    "situation": "You ask an agent for a search endpoint that is safe against SQL injection. The code that it returns joins the search text of the user into the SQL string with a plus sign. A colleague wants to merge it, because the prompt asked for safe code.",
+    "action": "Do not accept the request as proof. Read the query, see the joined string, and ask for a parameterized query before the merge.",
+    "difference": "The task is a merge decision about the security of a server endpoint. The deciding fact is user text joined into a SQL string, and not a missing connection between a text and a form field.",
+    "stopsWhere": "The principle tells a person to read the output, but it does not help with a quality that the code does not show, such as the speed under real load. That needs a measurement.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A paragraph has no link to a field\" and the fix with a label element both support the missing label.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the word Email, the paragraph, the input, the button and the heading of the displayed markup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the consequence for the user: a screen reader \"can then announce an edit field with no name\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the heading it says that the browser \"reads the text of a heading\", so an aria-label is not necessary. The same sentence covers the tab order and the role.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The results are tied to \"two 2025 evaluations\" and match the claim. \"Keep the request, and read the markup too\" is clearly an instruction of the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year 2025, the number of evaluations, the two chat models and the five design tools. The version of WCAG does not change what the player does.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to ask for accessibility and still read the markup, and learns how to connect a label.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The full markup and the request to Claude are in the setup. The remaining statements are knowledge of HTML.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "It says that semantic barriers stayed and gives no reason for that result.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "It begins with the idea that a request does not show the result, and then gives the deciding fact, that the paragraph near the input has no link to it.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The gap between a request and its result decides a merge of code that was requested as safe.", "suggestedFix": "" }
+  ]
+}

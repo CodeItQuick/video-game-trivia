@@ -1,0 +1,97 @@
+{
+  "questionKey": "OWgj24tUV7y4",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Student teams, and 'your student team'.",
+      "inEvidence": "A student hackathon, team experiments of 47 students and ten design teams of 40 students.",
+      "standing": "match",
+      "explanation": "The scenario keeps the word 'student' and is about a team, as the boundary requires ('Teams, not solo builders').",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A hackathon web app where each member directs an agent.",
+      "inEvidence": "Teams that build with generative AI, one of them in a four-week student hackathon.",
+      "standing": "match",
+      "explanation": "A hackathon with AI help is a studied setting. One agent for each member is an added detail that leaves the finding applicable.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Teamwork and communication count most for the result, so the team first agrees on the API contract.",
+      "inEvidence": "Hackathon success depended on team structure and communication.",
+      "standing": "match",
+      "explanation": "The API contract itself was not measured, but it is an agreement between members and thus an example of communication. The other options rest on skill, on AI capacity or on one agent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Teamwork above technical skill and above access to AI.",
+      "inEvidence": "'How the team works decides the result more than technical expertise or access to AI'.",
+      "standing": "match",
+      "explanation": "The setup gives the same order of the three factors.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Gives the years and says that the teams were student teams.",
+      "inEvidence": "Small student samples, models mostly not named.",
+      "standing": "match",
+      "explanation": "The limit that matters most for use, students in teams, is in the setup and in the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks which step 'fits these findings best'.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The wording asks for the best fit and does not promise that the team wins.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "mixed", "basis": "'team experiments of 47 students' beside 'a four-week student hackathon in 2025' and 'ten design teams of 40 students'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Teamwork 'counted more for the result'.",
+      "inEvidence": "The claim says that teamwork 'decides the result more', partly from team experiments.",
+      "severity": "none",
+      "explanation": "The setup reports the finding in the past tense and with weaker words than the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Your team picks a first step.",
+      "inEvidence": "Results across teams.",
+      "severity": "none",
+      "explanation": "The question asks for the step that fits, and predicts no result for this one team.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No outcome is called certain.",
+      "inEvidence": "A relative weight of factors.",
+      "severity": "none",
+      "explanation": "'Fits best' is a comparison, not a guarantee.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained.",
+      "inEvidence": "No benchmark or corpus.",
+      "severity": "none",
+      "explanation": "The team has only started, so there is nothing to diagnose.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The advice is for a student team at a hackathon.",
+      "inEvidence": "Student teams.",
+      "severity": "none",
+      "explanation": "The question does not move the result to professional teams.",
+      "suggestedFix": ""
+    }
+  ]
+}

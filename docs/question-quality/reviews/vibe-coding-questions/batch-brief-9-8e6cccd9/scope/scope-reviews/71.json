@@ -1,0 +1,100 @@
+{
+  "questionKey": "Kdm5u5a5YvAW",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI model that generates a complete booking system.",
+      "inEvidence": "16 frontier models on application-level generation.",
+      "standing": "match",
+      "explanation": "A booking system is a whole application, and the model has scores in the range that the claim reports.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Generation \"from one prompt\", with a test of the \"first version\".",
+      "inEvidence": "RAL-Bench, \"zero-shot\".",
+      "standing": "match",
+      "explanation": "One prompt without a repair round is the zero-shot situation of the benchmark.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of functional tests that the first version passes.",
+      "inEvidence": "A functional score on application-level generation, against function-level Pass@1.",
+      "standing": "match",
+      "explanation": "The question asks about functional tests and uses the application-level score for the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The high score in the function benchmark does not predict the result for the system. The lower application score does.",
+      "inEvidence": "\"Near-saturated function-level scores do not carry over to whole applications\".",
+      "standing": "match",
+      "explanation": "The wrong answer \"Nearly all of them\" is the transfer that the claim rejects.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "45% is the score of \"an AI model\", so slightly under half reads as the usual result.",
+      "inEvidence": "\"No model of 16 exceeded a 45 percent functional score\", so 45 percent is the upper limit.",
+      "standing": "wider",
+      "explanation": "The setup does not say that 45% is at the top of the measured range. A player can take slightly under half as the expectation for any model, although the claim allows lower scores for the others.",
+      "suggestedFix": "Add to the setup that no other tested model scored higher than this one in benchmark B."
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What share ... do you expect\" with the approximate answer \"Slightly under half\".",
+      "inEvidence": "Moderate grade, from benchmark scores.",
+      "standing": "match",
+      "explanation": "The question asks for an expectation and the answer is a rough share, not an exact result.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"RAL-Bench with 16 frontier models in 2026, zero-shot, and Web-Bench in 2025 against a HumanEval Pass@1 of 99.4 percent\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The type of the test shows which benchmark is the better guide.",
+      "inEvidence": "A gap between function-level and application-level scores.",
+      "severity": "none",
+      "explanation": "The question gives no reason for the gap and predicts no effect of a change.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One booking system gets an expected share from the benchmark score.",
+      "inEvidence": "A score across many applications.",
+      "severity": "none",
+      "explanation": "The words \"do you expect\" ask for the most likely value and do not promise it for this system.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "An expected share for a first version.",
+      "inEvidence": "No tested model was above 45 percent.",
+      "severity": "none",
+      "explanation": "The answer stays an expectation, and nothing says that the share is always the same.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question looks forward to a result.",
+      "inEvidence": "Scores across tasks, without reasons for one failure.",
+      "severity": "none",
+      "explanation": "No failed task is explained with the benchmark.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed model has the score of 45%.",
+      "inEvidence": "45 percent is the ceiling of 16 models, and the 99.4 percent comes from a separate comparison with Web-Bench.",
+      "severity": "minor",
+      "explanation": "The top result stands for a typical model. A player still learns not to trust a function-level score and to expect many failed tests, so the behavior is the same as with the exact finding.",
+      "suggestedFix": "Say in the setup that 45% is the best score of the tested models in benchmark B."
+    }
+  ]
+}

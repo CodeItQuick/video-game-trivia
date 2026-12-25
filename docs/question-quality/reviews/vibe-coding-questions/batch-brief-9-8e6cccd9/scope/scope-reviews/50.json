@@ -1,0 +1,100 @@
+{
+  "questionKey": "MzcdTEjOE/3z",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A hackathon team, with no word about AI.",
+      "inEvidence": "\"Teams that build with generative AI\".",
+      "standing": "wider",
+      "explanation": "The setup says that a teammate \"wrote the queries\" and another \"set up Postgres\". Nothing shows that the team used generative AI, so the statement covers all hackathon teams.",
+      "suggestedFix": "Say that an agent wrote the queries for one teammate."
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The tasks are split among three people, and one fact does not reach the person who deploys.",
+      "inEvidence": "Hackathon work where structure and communication in the team mattered.",
+      "standing": "match",
+      "explanation": "A fact that a teammate did not pass on is a specific case of poor communication at a hackathon.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which connection setting is missing when the log shows a refused connection to 127.0.0.1.",
+      "inEvidence": "The success of teams at a hackathon and in team experiments.",
+      "standing": "different",
+      "explanation": "The player learns to read a connection error, and the claim measured team results. The claim does not give the fact that the answer needs: a local address in the log means that the app does not have the host of the cloud database.",
+      "suggestedFix": "Link a claim about configuration errors in deployed apps, or ask what the team must do differently at its next handover."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A gap in communication leaves the app without data.",
+      "inEvidence": "Success \"depended on team structure and communication, not computational expertise\".",
+      "standing": "match",
+      "explanation": "In both, weaker communication goes with a worse result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A team project at a hackathon.",
+      "inEvidence": "Small groups of students, and \"teams, not solo builders\".",
+      "standing": "match",
+      "explanation": "The case is a team at a hackathon, and no limit in the boundary changes which fact is missing.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Most likely forget to tell you\".",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question asks for the most likely missing fact, which fits a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A four-week student hackathon in 2025\" together with \"team experiments of 47 students\" and \"ten design teams of 40 students\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question takes as given that a teammate who forgot to share a fact caused the failure.",
+      "inEvidence": "Communication and structure went with success at a hackathon, and teamwork beat AI access in experiments.",
+      "severity": "minor",
+      "explanation": "The evidence links communication to the total result, and not to a failed deployment. The player who learns this shares the connection details, which a player who knows the exact finding also does.",
+      "suggestedFix": "Ask \"Which setting does the deployed app most likely lack?\", without the teammate as the cause."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team and one deployment.",
+      "inEvidence": "Results across several student teams.",
+      "severity": "none",
+      "explanation": "\"Most likely\" keeps the statement about this team an expectation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The host name is the most likely missing fact.",
+      "inEvidence": "No rate of missing facts is given.",
+      "severity": "none",
+      "explanation": "The question does not say that teams always forget the host name, or that this log always has one reason.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The log line shows why this app has no data.",
+      "inEvidence": "Team results, and no benchmark or corpus difference.",
+      "severity": "none",
+      "explanation": "The diagnosis rests on the address in the log, and the question asks for the most likely fact.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A hackathon team that can include people of any level.",
+      "inEvidence": "Student teams, one of the groups at a hackathon.",
+      "severity": "none",
+      "explanation": "The setting is the one that was studied, and the question makes no statement about professional teams.",
+      "suggestedFix": ""
+    }
+  ]
+}

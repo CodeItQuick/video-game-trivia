@@ -1,0 +1,7 @@
+{
+  "questionKey": "6Onsz/oaW1lJ",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives compare what the code can produce with what the specification needs, and find the rule that is out of range. The inferred one is only more exact about the random expression. The player calculates the range 0 to 5 and says which rule never occurs, so prediction fits. Each wrong answer is a rule that the calculation permits, so the choice needs the calculation and not a study.",
+  "flags": []
+}

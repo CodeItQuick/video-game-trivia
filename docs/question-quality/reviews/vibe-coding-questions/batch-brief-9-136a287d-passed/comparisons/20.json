@@ -1,0 +1,7 @@
+{
+  "questionKey": "9Wueeg3QrGBI",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives find the mistake in a prompt that each obedient tool repeats. The reviewer names the zero-based month, which is the author's required knowledge. The question \"Which line of the prompt makes both pages wrong?\" asks for that mistake. Diagnosis fits because the line is a cause. Conceptual understanding also fits, because the player must know how each date method works and where its value differs from the label. The knowledge is the behavior of a method and not the meaning of a term.",
+  "flags": []
+}

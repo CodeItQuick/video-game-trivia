@@ -1,0 +1,100 @@
+{
+  "questionKey": "iZsnfckNedTR",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An Android app that an agent generated.",
+      "inEvidence": "101 Android apps from 12 LLMs, OpenHarmony apps from eight LLMs, and 22 agent and model configurations.",
+      "standing": "match",
+      "explanation": "The app is a generated mobile app on one of the two studied platforms.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The app builds, installs and starts, but its Buy button calls a route that does not exist.",
+      "inEvidence": "\"A successful build hides whether a generated mobile app works\".",
+      "standing": "match",
+      "explanation": "The build gives no sign of the wrong URL, which is a hidden functional failure after a successful build.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The function fails only when the user taps Buy.",
+      "inEvidence": "Functional correctness and task completion, set against the build rate.",
+      "standing": "match",
+      "explanation": "The purchase is a function of the app, and the question sets it against a compiler error and a build warning. The claim does not name the 404, which follows from the missing route in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The build passes first, and the failure shows in use.",
+      "inEvidence": "Apps \"built in 95 to 100 percent of tasks while only 48 to 58 percent completed the task\".",
+      "standing": "match",
+      "explanation": "In both, the build succeeds more easily than the function.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One app and one typo, with no rate or model.",
+      "inEvidence": "Named benchmarks and models of 2025 and 2026, with a large effect of the agent design.",
+      "standing": "match",
+      "explanation": "The model and the agent design change how many apps work. They do not change what a build can show about a URL string.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The 404 after the tap is stated as the first sign.",
+      "inEvidence": "Moderate grade for the gap between build and function.",
+      "standing": "match",
+      "explanation": "The setup gives the called URL and the only route of the server, so the certainty comes from the case itself.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"AppForge in 2025\", \"SWE-Bench Mobile in 2026\" and \"OpenHarmony Bench in 2026 with eight LLMs\", with scores over fixed tasks"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The typo leads to a 404 when the button is used.",
+      "inEvidence": "Scores for builds and for working apps.",
+      "severity": "none",
+      "explanation": "The setup defines the typo and the route, so the link does not come from a correlation in the benchmarks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "This app has a wrong URL.",
+      "inEvidence": "Rates over 101 Android apps and other task sets.",
+      "severity": "none",
+      "explanation": "The defect is a given fact of the setup, and the question does not derive it from a rate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The question asks for the first sign of one known typo.",
+      "inEvidence": "A large part of the built apps did not complete the task.",
+      "severity": "none",
+      "explanation": "The question does not say that generated apps always fail after a build.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The reason for the failure is known from the start.",
+      "inEvidence": "Differences between build rate and completion across tasks.",
+      "severity": "none",
+      "explanation": "The player predicts where a known defect shows. No benchmark difference explains it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed agent and an Android app.",
+      "inEvidence": "Many models and agent configurations on Android and OpenHarmony.",
+      "severity": "none",
+      "explanation": "The evidence covers more than one system, and the question stays on a mobile app.",
+      "suggestedFix": ""
+    }
+  ]
+}

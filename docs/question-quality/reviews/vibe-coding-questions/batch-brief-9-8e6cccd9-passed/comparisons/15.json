@@ -1,0 +1,7 @@
+{
+  "questionKey": "YDePu36Mp+cv",
+  "promptVersion": "objective-brief-3",
+  "sameConcept": true,
+  "reason": "Both objectives are about a success message with no save behind it, and both ask the player to find that in the code. The answers are causes of an empty table, so diagnosis fits. The player must trace the handler and know that preventDefault stops the normal submission, which is the knowledge that the author expects. The setup shows the code but does not state the cause.",
+  "flags": []
+}

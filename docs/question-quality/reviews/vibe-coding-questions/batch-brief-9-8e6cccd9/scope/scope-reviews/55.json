@@ -1,0 +1,100 @@
+{
+  "questionKey": "58fq7RRN4qOE",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI agent that works on a member list app.",
+      "inEvidence": "\"A model\" that extends a codebase or builds an application.",
+      "standing": "match",
+      "explanation": "An agent that adds a page to an app is a case of a model that extends an application.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The app is stable, it needs one more page, and the sandbox starts empty.",
+      "inEvidence": "\"Extending a stable reference codebase\" against \"building the same application from zero\".",
+      "standing": "match",
+      "explanation": "The clone gives the agent the stable codebase, and the empty sandbox is the start from zero. The other options hold no editable source of the app. The claim did not test them, but they leave the agent without the codebase that the finding is about.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How easy the task is for the agent.",
+      "inEvidence": "Extension \"is easier for a model\".",
+      "standing": "match",
+      "explanation": "Both speak of how easy the work is for the model, and the question adds no other measure such as cost or speed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The existing code makes the task easier.",
+      "inEvidence": "The extension is easier than the build from zero.",
+      "standing": "match",
+      "explanation": "The effect of the existing codebase goes the same way.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says that the app is stable.",
+      "inEvidence": "The claim holds for a \"stable\" codebase, and the boundary names only one 2026 ViBench study.",
+      "standing": "match",
+      "explanation": "The question keeps the one condition that the claim gives. The boundary refers to another entry for the details of the study, and those details are not visible here.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Easiest\" among four things to put into the sandbox.",
+      "inEvidence": "Moderate grade for \"easier\".",
+      "standing": "match",
+      "explanation": "The superlative covers only the four options, and the clone is the only one that supplies the codebase. The question does not promise that the agent succeeds.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"The same 2026 ViBench study\", where the ease of two types of task is compared for a model. The name is the main sign, because the boundary gives no more detail"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The clone makes the task easier for the agent.",
+      "inEvidence": "A comparison of the same application with and without a reference codebase.",
+      "severity": "none",
+      "explanation": "The claim compares two starting points for \"the same application\", which supports a statement about the effect of the starting point.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One app and one agent.",
+      "inEvidence": "A general result for a model.",
+      "severity": "none",
+      "explanation": "The question asks for the best choice before the work starts, and it does not state a sure result for this task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The clone is the choice that helps the most.",
+      "inEvidence": "Extension is easier than a build from zero.",
+      "severity": "none",
+      "explanation": "\"Easiest\" is a comparison, and the question does not say that an extension always works.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The work did not start, and nothing failed.",
+      "inEvidence": "A difference between two types of task.",
+      "severity": "none",
+      "explanation": "There is no failed task in the setup that the question explains.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI agent.",
+      "inEvidence": "\"A model\" in one study, with no list of models in this entry.",
+      "severity": "none",
+      "explanation": "The claim itself speaks of a model in general, and the question makes no statement about all agents or about enterprise products.",
+      "suggestedFix": ""
+    }
+  ]
+}

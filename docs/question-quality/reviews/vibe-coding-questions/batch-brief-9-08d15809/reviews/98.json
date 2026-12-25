@@ -1,0 +1,68 @@
+{
+  "questionKey": "XbwsagXeMYOv",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A study found 541 faults that checkers miss in 300 pages. How many do you expect in 20 similar pages?",
+  "inferredObjective": "The player scales a fault rate from a sample to the own project, and does not take a clean checker report as proof of zero faults.",
+  "inferredConcept": "Estimate from a base rate, because a clean automatic check does not mean no faults",
+  "givenInformation": [
+    "You have 20 pages that an AI built",
+    "The automatic checker reports no faults",
+    "You did not replace the example text of the pictures",
+    "The study found 541 checker-invisible faults in 300 pages",
+    "The question assumes that your pages are like those of the study"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "541 divided by 300 is about 1.8 for each page, and 20 pages give about 36. The closest answer is about 35.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "A study of 300 AI-built pages found 541 faults that such checkers cannot see",
+    "your 20 web pages",
+    "If your pages are like those in the study"
+  ],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    { "text": "Your pages have the same fault rate as the pages of the study.", "kind": "stated", "changesAnswer": true, "resolvedBy": "\"If your pages are like those in the study\"" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for the faults on one page.", "answer": "D", "removedByText": true, "resolvedBy": "\"your pages\" and \"your 20 web pages\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The study found 541 such faults in AI-built pages.", "assumptions": ["The total does not depend on the number of pages"], "contradictsScenario": true, "standing": "wrong", "reason": "That total belongs to 300 pages, and you have 20.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The rate of 1.8 for each page gives about 36 for 20 pages.", "assumptions": ["The rate of the study applies"], "contradictsScenario": false, "standing": "defensible", "reason": "It scales the study to the size of the project, as the condition in the question allows.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The checker looked at the pages and reported nothing.", "assumptions": ["The checker sees all faults"], "contradictsScenario": true, "standing": "wrong", "reason": "The faults in question are those that such checkers cannot see.", "resolvedBy": "" },
+    { "answer": "D", "argument": "541 divided by 300 is about 2.", "assumptions": ["The question wants the rate for one page"], "contradictsScenario": true, "standing": "wrong", "reason": "It stops at the rate and does not multiply by the 20 pages.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "removableSentences": [
+    { "quote": "You skipped that step.", "reason": "The calculation uses the page counts and the fault count only." },
+    { "quote": "and told you to replace the example text of each picture", "reason": "It leads only to the skipped step, which no answer needs." }
+  ],
+  "unclearPhrases": [
+    { "quote": "for how many hidden faults do you plan?", "developerSays": "how many hidden faults do you expect?" }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "major",
+      "explanation": "\"told you to replace the example text of each picture. You skipped that step.\" is direct evidence about the same type of fault that the study counts. The player must weigh if the skipped step puts the pages above the study rate, and then drops it because the answer is a plain ratio.",
+      "recommendation": "Delete the clause about the example text and the sentence \"You skipped that step.\""
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"for how many hidden faults do you plan\" is a stiff way to ask for an estimate.",
+      "recommendation": "Write \"about how many hidden faults do you expect?\""
+    }
+  ],
+  "verdict": "reword"
+}

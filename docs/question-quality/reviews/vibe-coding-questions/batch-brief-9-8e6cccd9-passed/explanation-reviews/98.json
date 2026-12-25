@@ -1,0 +1,26 @@
+{
+  "explanationKey": "RcpNXIRfnKlS",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "b",
+  "transfer": {
+    "principle": "An automatic check can prove that a value is present, but a person must judge whether the value is meaningful.",
+    "situation": "A model extracts the due date from scanned invoices into JSON. A schema check passes for all files, because each has a date in the correct format. In one invoice, the extracted date is the print date, and payments start tomorrow.",
+    "action": "Do not start the payments on the schema result alone. Compare a sample of the extracted dates with the scanned invoices first.",
+    "difference": "The task is a release of payments from extracted data. The deciding fact is a date of the correct format with the wrong meaning, and no screen reader or accessible name is involved.",
+    "stopsWhere": "For a rule that is fully formal, such as a unique id or valid syntax, the automatic check is sufficient, and a manual review adds only cost.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the screen reader \"announces \\\"Icon button\\\" and never says that it deletes a draft\", which is the fault in the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It names the four displayed controls and the attributes in their markup. The alt text is an example from the study and is not attributed to the toolbar.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The mechanism is present: \"An aria-label replaces the text inside a button\", so the useful words are lost.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who suspected Print learns that aria-hidden \"hides only the icon, and the label still names the Print button\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The numbers 300 and 541 belong to \"A 2026 analysis\" and equal the claim. The advice to listen to each name is a separate sentence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year, the 300 generated interfaces and the three commercial models are all given.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player gets a step for after a clean report: listen to the name of each control with a screen reader.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The clean report and the complete markup are in the setup, and the explanation brings only the rules for accessible names.", "suggestedFix": "" },
+    { "check": "adds-no-cause", "passes": true, "reason": "That syntactic checkers cannot see the violations is in the claim. The explanation does not say why the models produced them.", "suggestedFix": "" },
+    { "check": "starts-with-principle", "passes": true, "reason": "Sentence one is the limit of a checker, and sentence two is the aria-label that replaces the text of the delete button. The study is near the end.", "suggestedFix": "" },
+    { "check": "transfers", "passes": true, "reason": "The difference between a value that exists and a value that makes sense decides whether payments can start.", "suggestedFix": "" }
+  ]
+}

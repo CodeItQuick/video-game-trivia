@@ -1,0 +1,37 @@
+{
+  "questionKey": "djFFoS6xGamk",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "The owner wrote measurable acceptance rules for labels, and the tool can measure its own output. What does the written list make possible for the tool?",
+  "inferredObjective": "The player knows that explicit, measurable criteria let an AI tool verify its own output.",
+  "inferredConcept": "Written acceptance criteria make automatic verification possible",
+  "givenInformation": ["The list fixes width, color and decimals", "The owner accepts every label that meets the list", "The list gives no reasons", "The tool can measure the labels", "One of its ten labels is 38 mm wide"],
+  "selectedAnswer": "B",
+  "selectedReason": "The list fully decides what is acceptable, and the tool can measure, so it can detect the label of 38 mm.",
+  "confidence": 0.98,
+  "decisiveClues": ["The owner accepts every label that meets the list", "can measure them", "One label is 38 mm wide"],
+  "assumedKnowledge": [],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Beginner",
+  "assumptions": [
+    { "text": "The list is the full measure of a good label", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The tool can measure width", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Quality is the judgment of the owner, and a tool only produces.", "assumptions": ["The owner has criteria outside the list"], "contradictsScenario": true, "standing": "wrong", "reason": "The owner accepts every label that meets the list, so no private criterion remains.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The rules are measurable and the tool measures, so it can compare each label with the rules.", "assumptions": ["The list decides acceptance"], "contradictsScenario": false, "standing": "defensible", "reason": "Each condition for a check is present in the text.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A tool that has the rules in its input will apply them while it works.", "assumptions": ["Reading the rules guarantees that the output follows them"], "contradictsScenario": true, "standing": "wrong", "reason": "It read the list and still made a label of 38 mm.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Knowledge of the present rules lets it extend them in the same style.", "assumptions": ["The purpose of the rules is clear from the list"], "contradictsScenario": true, "standing": "wrong", "reason": "The list has no reasons, so the tool does not know what the owner wants beyond it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

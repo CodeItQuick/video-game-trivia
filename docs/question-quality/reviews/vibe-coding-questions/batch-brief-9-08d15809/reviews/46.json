@@ -1,0 +1,120 @@
+{
+  "questionKey": "/Zkvh/I69LfR",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "New prices are almost unchecked. They can go out on web pages that are easy to correct and in letters that are final. When does each channel go out, so that customers know soon but no uncorrectable mistake leaves too early?",
+  "inferredObjective": "The player releases the reversible channel first, uses it to find mistakes, and delays the irreversible channel to its deadline.",
+  "inferredConcept": "Do reversible steps early and irreversible steps as late as the deadline permits",
+  "givenInformation": [
+    "The app calculated 3,000 prices, and five were checked",
+    "A web page shows the price with a button to report a mistake",
+    "A page can be corrected in a minute, and a letter cannot be called back",
+    "The new price applies from next month",
+    "Customers want to know the price soon",
+    "The letters must leave by Friday"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The pages inform customers at once and collect reports of mistakes. The letters wait until the last permitted day, so the corrections of the week reach them.",
+  "confidence": 0.96,
+  "decisiveClues": [
+    "You can correct a page in a minute, but you cannot call back a letter.",
+    "next to a button to report a mistake",
+    "the letters must leave by Friday"
+  ],
+  "assumedKnowledge": [
+    "An irreversible step needs more evidence than a reversible step"
+  ],
+  "solutionMethod": "stated-facts",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": true,
+  "difficulty": "Expert",
+  "assumptions": [
+    {
+      "text": "Reports from the pages between Monday and Friday correct the prices in the letters",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A wrong price on a page for a short time does little damage, because nobody pays it before next month",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "No customer may see a wrong price at any time",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "\"You can correct a page in a minute\" and \"Customers pay the new price from next month.\" make an early mistake on a page acceptable"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The correctable channel starts now and works as a check for the final channel.",
+      "assumptions": ["Some customers report mistakes before Friday"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It gives the earliest news and uses the full time before the step that cannot be undone.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Only five of 3,000 prices were checked, so more checks before any publication are careful.",
+      "assumptions": ["A wrong price on a page is as serious as one in a letter"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It delays the news without need, and it loses the reports that the pages can bring before the letters leave.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The letters have the deadline, so an early mailing removes the risk of a late one.",
+      "assumptions": ["The deadline is the main risk"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It sends the final channel first, with 2,995 unchecked prices.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "All customers get the news on the first day through both channels.",
+      "assumptions": ["Speed matters more than a wrong letter"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question limits the speed by the risk of a wrong price, and a wrong letter cannot be corrected.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "as early as",
+      "decidedBy": "The earliest day for each channel at which a wrong price can still be corrected or was probably found",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "removableSentences": [],
+  "unclearPhrases": [
+    {
+      "quote": "gives the news as early as the risk of a wrong price allows",
+      "developerSays": "tells customers as soon as possible, but keeps wrong prices out of the letters"
+    }
+  ],
+  "readingEffort": "medium",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"gives the news as early as the risk of a wrong price allows\" packs two aims into one stiff clause. It has one meaning, but it takes a second read.",
+      "recommendation": "Ask: \"Which plan tells customers their price soon and limits the damage of a wrong price?\""
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,97 @@
+{
+  "questionKey": "2TTpdUXsS8SN",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Developers in Cursor and GitHub Copilot sessions from 2025 and 2026.",
+      "inEvidence": "11,579 Cursor and GitHub Copilot sessions from 899 developers, 2025 to 2026.",
+      "standing": "match",
+      "explanation": "The tools and the years are the same. The setup only omits that the sessions were in public repositories.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The agent changed an export, and the developer sends one more chat message.",
+      "inEvidence": "Real IDE chat sessions in which developers hand over validation.",
+      "standing": "match",
+      "explanation": "A follow-up message after a code change is the moment at which validation is kept or handed over.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The habit is to leave validation to the AI. The example lets the agent run the tests and commit.",
+      "inEvidence": "Developers 'delegate diagnosis, comprehension and validation to the AI rather than checking code and outputs themselves'.",
+      "standing": "match",
+      "explanation": "With 'commit if it exits with 0' the developer sees neither code nor output. The diff and the response body are material that the developer reads, and the server start prepares a manual check.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Validation moves from the developer to the AI.",
+      "inEvidence": "Delegation to the AI in place of own checks.",
+      "standing": "match",
+      "explanation": "'Instead of checking code and output themselves' states the same shift.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Ties the habit to the sessions that were studied.",
+      "inEvidence": "Sessions committed to public repositories, and a grey literature review.",
+      "standing": "match",
+      "explanation": "The missing words 'public repositories' do not change which message is an example of the habit.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Developers 'often' left validation to the AI.",
+      "inEvidence": "A general pattern at moderate grade, without a rate.",
+      "standing": "match",
+      "explanation": "'Often' is not stronger than the claim, which states the pattern without a qualifier.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'11,579 Cursor and GitHub Copilot sessions from 899 developers committed to public repositories', with a 'grey literature review'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Describes a habit and asks for an example.",
+      "inEvidence": "Logged behavior.",
+      "severity": "none",
+      "explanation": "No effect of the habit on quality or defects is stated.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The player picks a message that would repeat the habit.",
+      "inEvidence": "Pattern across 899 developers.",
+      "severity": "none",
+      "explanation": "The question does not say that this player has the habit.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Often left validation to the AI'.",
+      "inEvidence": "Developers delegate validation.",
+      "severity": "none",
+      "explanation": "'Often' keeps the statement below 'always'.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The CSV export is not said to be broken.",
+      "inEvidence": "No comparison of systems.",
+      "severity": "none",
+      "explanation": "There is no failure whose cause is claimed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The finding is stated for Cursor and GitHub Copilot sessions only.",
+      "inEvidence": "The same two tools.",
+      "severity": "none",
+      "explanation": "'Your agent' only hosts an example of the habit. No rate is carried to other tools.",
+      "suggestedFix": ""
+    }
+  ]
+}
