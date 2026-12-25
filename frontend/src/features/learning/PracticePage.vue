@@ -3,6 +3,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue';
 import AppButton from '../../components/AppButton.vue';
 import ButtonGroup from '../../components/ButtonGroup.vue';
 import QuestionReview from '../../components/QuestionReview.vue';
+import QuestionSetup from '../../components/QuestionSetup.vue';
 import { useLessonIndex } from './lesson-index';
 import { useActiveTime } from '../../active-time';
 import { withTrack } from '../../lesson-link';
@@ -58,7 +59,7 @@ const isSending = ref(false);
 // What "Try again" repeats. Undefined when a second try cannot work.
 const retry = ref<() => Promise<void>>();
 
-// Each screen replaces the one before it, so the focus moves to its heading.
+// Each screen replaces the one before it, so the focus moves to its heading, or to the group of a question.
 const heading = ref<HTMLElement>();
 const focusHeading = async () => {
   await nextTick();
@@ -185,10 +186,12 @@ onUnmounted(() => {
       </section>
 
       <section v-else class="practice-question">
-        <h2 ref="heading" tabindex="-1" class="mb-8 outline-none">
-          <span v-if="practice.question.setup" class="question-setup">{{ practice.question.setup }}</span>
-          <span class="block text-2xl font-semibold font-heading leading-snug">{{ practice.question.text }}</span>
-        </h2>
+        <!-- QUIZ-1344. A block is not valid inside a heading, so the group takes the focus. Its
+             name is the setup and then the question. A block gives its label, and not its lines. -->
+        <div ref="heading" tabindex="-1" role="group" aria-labelledby="practice-setup practice-question" class="mb-8 outline-none">
+          <QuestionSetup v-if="practice.question.setup" id="practice-setup" :setup="practice.question.setup" />
+          <h2 id="practice-question" class="text-2xl font-semibold font-heading leading-snug">{{ practice.question.text }}</h2>
+        </div>
         <div role="group" aria-label="Answer options">
           <ButtonGroup
             :key="practice.question.key"

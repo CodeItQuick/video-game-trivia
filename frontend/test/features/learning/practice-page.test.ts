@@ -45,16 +45,17 @@ describe('PracticePage', () => {
     expect(answers).toEqual(['Answer A', 'Answer B', 'Answer C', 'Answer D']);
   });
 
-  // QUIZ-1336. The heading takes the focus, so it holds the setup too.
-  it('puts the setup before the question in the heading', async () => {
+  // QUIZ-1344. The group takes the focus, so its name says the setup and then the question.
+  it('moves the focus to a group that the setup and the question name', async () => {
     const session = asking('Q1', 0);
-    stubApi({ [SESSION]: { body: { ...session, question: { ...session.question, setup: 'A scenario. It has two sentences.' } } } });
-    const wrapper = await mountPage();
+    stubApi({ [SESSION]: { body: { ...session, question: { ...session.question, setup: 'The log says:\n```log\n02:00 stop\n```' } } } });
+    const wrapper = mount(PracticePage, { props: { hostAddress: HOST, sessionId: 's-1' }, attachTo: document.body });
+    await flushPromises();
 
-    const parts = textsAt(wrapper, '.practice-question h2 > span');
-    const setup = textAt(wrapper, '.question-setup');
-    expect(parts).toEqual(['A scenario. It has two sentences.', 'Q1']);
-    expect(setup).toBe('A scenario. It has two sentences.');
+    const names = document.activeElement!.getAttribute('aria-labelledby')!.split(' ').map(id => document.querySelector(`#${id}`)!.textContent);
+    const inHeading = wrapper.findAll('h2 pre');
+    expect(names).toEqual(['The log says:02:00 stop', 'Q1']);
+    expect(inHeading).toHaveLength(0);
   });
 
   it('sends the place of the chosen answer, and the time on the screen', async () => {

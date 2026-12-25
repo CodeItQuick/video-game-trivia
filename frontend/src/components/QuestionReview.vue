@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 import QuestionEvidence from './QuestionEvidence.vue';
 import QuestionReport from './QuestionReport.vue';
+import QuestionSetup from './QuestionSetup.vue';
 import type { QuestionReviewData } from './question-review-types';
 import type { LessonIndex } from '../features/lessons/lesson-types';
 
@@ -51,7 +52,7 @@ const hasWhy = computed(() => {
     >
       {{ heading }}{{ isPartialAnswer ? ' - Partial Credit' : '' }}
     </h3>
-    <p v-if="review.setup" class="question-setup">{{ review.setup }}</p>
+    <QuestionSetup v-if="review.setup" :setup="review.setup" />
     <p class="mb-4 text-lg font-semibold">{{ review.questionText }}</p>
 
     <!-- Ordered by CSS so the Why markup exists once, whichever side it sits on -->

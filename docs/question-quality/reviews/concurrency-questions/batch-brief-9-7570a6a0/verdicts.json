@@ -1,0 +1,21 @@
+{
+  "bank": "concurrency-questions",
+  "file": "concurrent-novice.ts",
+  "rubricVersion": "rubric-3",
+  "promptVersion": "reviewer-brief-9",
+  "verdicts": [
+    {
+      "position": 67,
+      "questionKey": "egeKgcbPDQfG",
+      "score": 94,
+      "verdict": "keep",
+      "why": "The score is 94 of 100, and that gives keep. The blind reviewer said reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: Only \"An order violation\" can attract a player. \"A lock deadlock\" and \"A thread livelock\" are failures in which threads make no progress. The setup shows no lock, no wait and no retry, and the copy runs. If either answer is supposed true, it does not explain a length that changes between the check and the copy. Fix: Replace at least one of answers C and D with a bug class that also gives a wrong value or an unsafe access under interleaving, such as a lost update.",
+        "Against the intent, difficulty: The reviewer judged Intermediate, and the tier junior asks for Beginner. Fix: Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

@@ -23,7 +23,7 @@
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {
-    exceptionFor, formatOf, formatReasons, proseWords, readGateInput, setupReasons, sortReasons, structuredWords, totalReasons, totalWords, wordCount,
+    exceptionFor, formatOf, formatReasons, proseWords, readGateInput, setupReasons, sortReasons, STRUCTURED, structuredWords, totalReasons, totalWords, wordCount,
 } from './word-budgets.mjs';
 
 function sentencesOf(text) {
@@ -36,7 +36,9 @@ export function frictionReasons(question, budgets) {
     const { max: maxStemWords, maxWithNoSetup } = budgets.formats[format].questionWords;
     const maxSetupSentences = budgets.shortFormOnly.maxSetupSentences;
     const stemWords = wordCount(question.question);
-    const setupSentences = question.setup ? sentencesOf(question.setup).length : 0;
+    // A block has no sentence, and it ends the sentence before it. QUIZ-1344.
+    const setupProse = (question.setup ?? '').replace(STRUCTURED, ' . ');
+    const setupSentences = sentencesOf(setupProse).filter(sentence => /[\p{L}\p{N}]/u.test(sentence)).length;
 
     const reasons = [...formatReasons(question, budgets)];
     // A long stem with no setup at all is the signature of a prose question that

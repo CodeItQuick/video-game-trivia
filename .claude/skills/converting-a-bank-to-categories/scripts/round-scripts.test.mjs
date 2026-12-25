@@ -71,6 +71,22 @@ test('append adds the comma that an old last element without one needs', () => {
     assert.match(readFileSync(path, 'utf8'), /},\r?\n    {\r?\n        question: 'A comma test stem/);
 });
 
+test('append writes a setup with a block as a list of lines', () => {
+    const dir = scratchBank();
+    const batch = join(dir, 'batch.json');
+    writeFileSync(batch, JSON.stringify([{ file: 'team-member.ts', claim: 'agile-01', question: { setup: 'The log says:\n```log\ncan\'t start\n```', ...question, question: 'A block test stem nobody has used?' } }]));
+    const r = run('append-questions.mjs', [join(dir, 'agile-questions'), join(dir, 'agile.md'), batch, '--apply']);
+    assert.equal(r.status, 0, r.stderr);
+    const bank = readFileSync(join(dir, 'agile-questions/team-member.ts'), 'utf8').replaceAll('\r\n', '\n');
+    assert.ok(bank.includes(`        setup: [
+            'The log says:',
+            '\`\`\`log',
+            'can\\'t start',
+            '\`\`\`',
+        ].join('\\n'),
+        question: 'A block test stem`));
+});
+
 test('level refuses an index below --from and never names c', () => {
     const dir = scratchBank();
     const fixes = join(dir, 'fixes.json');

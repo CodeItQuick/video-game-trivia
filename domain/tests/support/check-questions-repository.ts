@@ -14,11 +14,13 @@ const COPIED = [
     'scripts/bank-history.mjs',
     'scripts/checks/question-check.ts',
     'scripts/checks/explanation-check.ts',
+    'scripts/checks/setup-check.ts',
     '../.claude/skills/reviewing-question-clarity/scripts/explanation-reviews.mjs',
     '../.claude/skills/reviewing-question-clarity/scripts/review-schema.mjs',
     'src/question.ts',
     'src/question-key.ts',
     'src/question-intent.ts',
+    'src/setup-parts.ts',
 ];
 
 export type CheckRun = { exitCode: number | null; output: string; errors: string };
@@ -37,7 +39,8 @@ export class CheckQuestionsRepository {
         // A git hook sets GIT_DIR, and git then writes to the repository of the hook.
         const inherited = Object.entries(process.env).filter(([name]) => !name.startsWith('GIT_'));
         const temporary = { TMPDIR: this.temporaryFolder, TEMP: this.temporaryFolder, TMP: this.temporaryFolder };
-        this.environment = { ...Object.fromEntries(inherited), ...temporary };
+        // The copy has no node_modules, and `setup-check.ts` imports typescript.
+        this.environment = { ...Object.fromEntries(inherited), ...temporary, NODE_PATH: path.join(DOMAIN, 'node_modules') };
         for (const file of COPIED) {cpSync(path.join(DOMAIN, file), path.join(this.root, 'domain', file));}
         mkdirSync(this.temporaryFolder);
         this.write('docs/research/practice/area.md', '| area-1 | A claim | moderate | One study | [1] | — |\n| area-2 | A belief | folklore | Refuted | [2] | — |\n');

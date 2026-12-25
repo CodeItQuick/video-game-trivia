@@ -40,8 +40,10 @@ export function allStems(questionsRoot, except) {
     return owners;
 }
 
-/** The source text of a value of a bank. A list of texts stays on one line. */
+/** The source text of a value of a bank. A list of texts stays on one line. A text with a block
+ * is a list of its lines, so that a person can read it. QUIZ-1344. */
 function render(value, indent) {
+    if (typeof value === 'string' && value.includes('\n')) return `[\n${value.split('\n').map(line => `${indent}    ${quoted(line)},\n`).join('')}${indent}].join('\\n')`;
     if (typeof value === 'string') return quoted(value);
     if (typeof value !== 'object' || value === null) return String(value);
     if (Array.isArray(value) && value.every(one => typeof one === 'string')) return `[${value.map(quoted).join(', ')}]`;

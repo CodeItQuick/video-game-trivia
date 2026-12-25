@@ -99,6 +99,15 @@ describe('text that looks like the defect', () => {
     });
 });
 
+// QUIZ-1344. A player sees the lines of a block, and not the language after its fence.
+it('reads the lines of a block, and not its language', () => {
+    const answers = { ...base, a: 'The first deploy', b: 'The next deploy', e: 'The last deploy' };
+    const ofLanguage = issuesOf(rule, { ...answers, setup: '```yaml\nretries: 3\n```', c: 'The yaml' });
+    const ofLine = issuesOf(rule, { ...answers, setup: '```yaml\nretries: 3\n```', c: 'The retries' });
+
+    expect([ofLanguage, ofLine].map(issues => issues.filter(one => one.message.includes('only the key repeats')).length)).toEqual([0, 1]);
+});
+
 describe('the report', () => {
     const shared = { ...base, a: 'The proxy version', c: 'The session cache' };
 

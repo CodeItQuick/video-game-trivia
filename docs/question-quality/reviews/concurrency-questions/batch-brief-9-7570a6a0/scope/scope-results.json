@@ -1,0 +1,23 @@
+{
+  "bank": "concurrency-questions",
+  "file": "concurrent-novice.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 67,
+      "questionKey": "egeKgcbPDQfG",
+      "claimIds": [
+        "concurrency-110"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A study of Linux kernel patches, then a static tool that found 351 real bugs in Linux 6.8 and FreeBSD 14.1\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

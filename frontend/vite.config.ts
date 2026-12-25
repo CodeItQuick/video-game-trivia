@@ -14,6 +14,10 @@ export default defineConfig({
   optimizeDeps: {
     include: ['reka-ui'],
   },
+  // The parser of a setup is in the domain, and the dev server reads only `frontend/` by default.
+  server: {
+    fs: { allow: ['.', '../domain/src'] },
+  },
   build: {
     outDir: '../server/public'
   }

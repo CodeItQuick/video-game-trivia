@@ -135,10 +135,34 @@ body {
    QUIZ-1336. The facts before a question are normal text on every screen, so
    the question stays the most visible text. */
 .question-setup {
-  display: block;
-  max-width: 35rem; /* About 75 characters of DM Sans. */
+  display: grid;
+  /* `minmax(0, …)` keeps a long line of a block from widening the page. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
   margin-bottom: 1rem;
   line-height: 1.625;
+}
+
+.question-setup p {
+  max-width: 35rem; /* About 75 characters of DM Sans. */
+}
+
+/* QUIZ-1344. Code, a log or a configuration. Tailwind gives `pre` its fixed-width font. */
+.question-setup__block {
+  overflow-x: auto;
+  padding: 0.75rem 1rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--corner-md);
+  color: var(--color-text-primary);
+  font-size: var(--type-sm);
+  line-height: 1.6;
+  text-align: left;
+}
+
+.question-setup__block:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
 }
 
 /* ── Question and round fade ──

@@ -1,0 +1,14 @@
+{
+  "bank": "concurrency-questions",
+  "file": "concurrent-novice.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 67,
+      "questionKey": "egeKgcbPDQfG",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to classify interference by another thread between a check and the use that relies on it, and both name an atomicity violation. The question text tests this: it shows the two separate steps in code, gives the write between them, and asks \"What kind of concurrency bug is that check-then-use?\". The type conceptual-understanding fits, because the player applies the difference between bug classes to a case and does not choose an action or predict a result. The player needs the meaning of the four bug classes, but the written objective asks for exactly this classification, so that is not an accident. The order violation is a plausible wrong answer, and the player rejects it on substance.",
+      "flags": []
+    }
+  ]
+}

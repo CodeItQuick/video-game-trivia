@@ -131,6 +131,7 @@ Import these. Do not write them again.
 | Word count, format and budgets | `.claude/skills/sharpening-quiz-questions/scripts/word-budgets.mjs` |
 | Length of the key against the wrong answers | `keyLength` of `answer-length-stats.mjs` in the same folder |
 | Sentences of a text, and the words, commas and clauses of a sentence | `sentencesOf` and `countsOf` of `stem-stats.mjs` in the same folder |
+| The blocks and the tables of a text | `STRUCTURED` of `word-budgets.mjs`, as above |
 | The four answer letters | `DISPLAYED` of `domain/scripts/read-bank.mjs` |
 | The numbers and the ranges of an answer | `quantitiesOf` of `rules/numeric-answers.mjs` |
 | The ledger claims that key a question | `keyClaims` of `rules/ledger-numbers.mjs` |

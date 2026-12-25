@@ -89,7 +89,8 @@ node .claude/skills/reviewing-question-clarity/scripts/batch-prompts.mjs <folder
 
 The script writes one prompt file for each ten questions, and prints its path. Each prompt is
 `references/reviewer-brief.md`, word for word, with a list of questions. It leaves out a question
-that has a review, and it stops when the path shows the tier. For each prompt file, spawn one fresh agent of the type `question-reviewer`,
+that has a review, and it stops when the path shows the tier. A setup with a block comes a second time after the list, with its
+line breaks, because JSON shows them as `\n`. For each prompt file, spawn one fresh agent of the type `question-reviewer`,
 with only this text: "Read the file <path> and do exactly what it says. It is your complete task.
 Open no other file than the ones it names." That agent type has two tools, so it starts with a
 small context. If the type is not available, use a general agent.

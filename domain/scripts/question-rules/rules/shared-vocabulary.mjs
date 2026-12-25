@@ -65,7 +65,9 @@ The vocabulary of the setup with the question, and of each answer. `shared` hold
 an answer that the question also has, and `percent` is their part of the words of the answer.
 */
 function overlapOf({ setup, question, options }, settings) {
-    const asked = vocabulary(`${setup}\n${question}`, settings);
+    // The language after a fence is not a word that the player reads. QUIZ-1344.
+    const shownSetup = setup.replaceAll(/^```.*$/gm, '');
+    const asked = vocabulary(`${shownSetup}\n${question}`, settings);
     const answers = Object.fromEntries(DISPLAYED.map(slot => {
         const { words, phrases, last } = vocabulary(options[slot], settings);
         const shared = words.keys().filter(form => asked.words.has(form)).toArray();

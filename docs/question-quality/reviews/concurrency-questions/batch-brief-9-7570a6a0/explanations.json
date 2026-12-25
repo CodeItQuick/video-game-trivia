@@ -1,0 +1,28 @@
+{
+  "bank": "concurrency-questions",
+  "file": "concurrent-novice.ts",
+  "questions": [
+    {
+      "position": 67,
+      "questionKey": "egeKgcbPDQfG",
+      "explanationKey": "ZnBgf1rHavJR",
+      "setup": "A Linux kernel function copies a message:\n```c\nif (msg->length > BUFFER_SIZE)\n    return -EINVAL;\nmemcpy(buffer, msg->data, msg->length);\n```\nAnother thread changes the length after the check and before the copy.",
+      "question": "What kind of concurrency bug is that check-then-use?",
+      "correctAnswer": "An atomicity violation",
+      "wrongAnswers": {
+        "a": "An order violation",
+        "b": "A lock deadlock",
+        "e": "A thread livelock"
+      },
+      "explanation": "The check and the copy must happen as one step, and here another thread writes between them. That is an atomicity violation. It is not an order violation, because the other thread can write before the check or after the copy with no harm to this copy. No thread waits or retries, so it is no deadlock or livelock. When you check a shared value and then use it, copy it one time or hold a lock over both steps. In a study of Linux kernel patches, kernel races were the most common root cause of these check-then-use bugs.",
+      "evidence": [
+        {
+          "claimId": "concurrency-110",
+          "claim": "Kernel races are the most common root cause of time-of-check to time-of-use bugs in the kernel, and these bugs are atomicity violations on check-then-use operations",
+          "grade": "moderate",
+          "boundary": "A study of Linux kernel patches, then a static tool that found 351 real bugs in Linux 6.8 and FreeBSD 14.1, 287 harmful and 65 confirmed [153]. Kernel code only. Concurrency-36 covers check-then-act in Java collections"
+        }
+      ]
+    }
+  ]
+}

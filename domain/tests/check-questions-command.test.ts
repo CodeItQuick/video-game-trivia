@@ -58,6 +58,15 @@ describe('npm run check-questions', { timeout: 60_000 }, () => {
         expect(run.exitCode).toBe(1);
     });
 
+    it('exits 1 for a block of code that does not parse', () => {
+        repository.writeBank([{ ...which, setup: '```json\n{ "retries": 3, }\n```' }]);
+
+        const run = repository.check();
+
+        expect(run.errors).toContain('area-questions/rookie.ts #1: the json block of the setup has a syntax error');
+        expect(run.exitCode).toBe(1);
+    });
+
     it('compares --since with the commit where the branch left the ref', () => {
         repository.writeBank([which]);
         repository.commit();

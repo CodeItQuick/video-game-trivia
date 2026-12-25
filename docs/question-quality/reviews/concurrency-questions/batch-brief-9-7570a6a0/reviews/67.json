@@ -1,0 +1,120 @@
+{
+  "questionKey": "egeKgcbPDQfG",
+  "promptVersion": "reviewer-brief-9",
+  "paraphrase": "A function checks a shared length against a limit and then reads the length again for a copy. Another thread writes the length between the two reads. The question asks for the name of this class of concurrency bug.",
+  "inferredObjective": "The player can classify a race in which another thread interferes between a check and the use that relies on it.",
+  "inferredConcept": "Atomicity violation: steps that must run as one indivisible unit are open to interference from another thread",
+  "givenInformation": [
+    "The function rejects a message whose length is more than BUFFER_SIZE.",
+    "The function then reads msg->length again as the size of the memcpy.",
+    "Another thread changes the length after the check and before the copy.",
+    "The question calls the pattern a check-then-use."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The check and the copy are correct only if no other thread changes the length between them. The code does not make the two steps one atomic unit, and another thread writes between them. That is the definition of an atomicity violation.",
+  "confidence": 0.97,
+  "decisiveClues": [
+    "Another thread changes the length after the check and before the copy.",
+    "check-then-use"
+  ],
+  "assumedKnowledge": [
+    "An atomicity violation is interference inside a sequence of steps that must be indivisible.",
+    "An order violation is a failure of a required order between operations of different threads, such as a use before the initialization.",
+    "Deadlock and livelock are failures in which threads make no progress."
+  ],
+  "solutionMethod": "relevant-knowledge",
+  "developerFindsAnswer": true,
+  "outsiderFindsAnswer": false,
+  "difficulty": "Intermediate",
+  "assumptions": [
+    {
+      "text": "Another thread writes the length between the check and the copy.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The copy is safe only when it uses the same length that the check approved.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The terms atomicity violation and order violation have their usual meanings in the classification of concurrency bugs.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The write of the other thread arrives at the wrong time, so the bug is about the order of the events.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The words \"after the check and before the copy\" put the write inside a sequence of one thread. A write before the check or after the copy is harmless, so no fixed order between the threads is required."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The check and the memcpy form one logical operation on msg->length. The write of another thread lands inside it, so the checked value is not the used value. A lock around both steps, or one local copy of the length, repairs it.",
+      "assumptions": [
+        "The check and the copy must see the same length."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The stated interleaving is interference between two steps that must be indivisible, which is exactly this class of bug.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The bug appears only when the write comes between the check and the copy, so the timing of the write decides if the code fails.",
+      "assumptions": [
+        "The program intends that the write always comes before the check, or always after the copy."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The code is safe with the write on either side of the pair. The missing property is that the pair is indivisible, and not that one thread goes first.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Threads share a message, and a fault in the locks around shared data can be a deadlock.",
+      "assumptions": [
+        "Two or more threads hold locks and wait for each other."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The code takes no lock, and no thread waits. Both threads go on and the copy runs.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Two threads act on the same field and each one disturbs the work of the other.",
+      "assumptions": [
+        "The threads react to each other again and again and make no progress."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The code has no retry and no reaction to the other thread. The function completes with a wrong length.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "removableSentences": [],
+  "unclearPhrases": [],
+  "readingEffort": "low",
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only \"An order violation\" can attract a player. \"A lock deadlock\" and \"A thread livelock\" are failures in which threads make no progress. The setup shows no lock, no wait and no retry, and the copy runs. If either answer is supposed true, it does not explain a length that changes between the check and the copy.",
+      "recommendation": "Replace at least one of answers C and D with a bug class that also gives a wrong value or an unsafe access under interleaving, such as a lost update."
+    }
+  ],
+  "verdict": "reword"
+}

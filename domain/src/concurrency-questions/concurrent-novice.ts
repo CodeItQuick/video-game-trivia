@@ -746,7 +746,15 @@ const concurrentNoviceQuestions = [
         explanation: 'A study of Linux race condition CVEs, a preprint, reports that Dirty COW went unnoticed for years. Kernel races keep producing exploitable vulnerabilities, including privilege escalation. A race that hides for years can still be found and exploited.'
     },
     {
-        setup: 'A Linux kernel function checks a value, then uses it, and another thread changes the value in between.',
+        setup: [
+            'A Linux kernel function copies a message:',
+            '```c',
+            'if (msg->length > BUFFER_SIZE)',
+            '    return -EINVAL;',
+            'memcpy(buffer, msg->data, msg->length);',
+            '```',
+            'Another thread changes the length after the check and before the copy.',
+        ].join('\n'),
         question: 'What kind of concurrency bug is that check-then-use?',
         a: 'An order violation',
         b: 'A lock deadlock',
@@ -754,7 +762,41 @@ const concurrentNoviceQuestions = [
         e: 'A thread livelock',
         mmr: 100,
         tags: ['Races & Atomicity', 'Check-Then-Use Kind'],
-        explanation: 'A study of Linux kernel patches found that kernel races are the most common root cause of time-of-check to time-of-use bugs. These bugs are atomicity violations. The check and the use must happen as one step, and another thread runs between them.'
+        explanation: 'The check and the copy must happen as one step, and here another thread writes between them. That is an atomicity violation. It is not an order violation, because the other thread can write before the check or after the copy with no harm to this copy. No thread waits or retries, so it is no deadlock or livelock. When you check a shared value and then use it, copy it one time or hold a lock over both steps. In a study of Linux kernel patches, kernel races were the most common root cause of these check-then-use bugs.',
+        intent: {
+            learningObjective: 'Classify a check and a use that another thread can separate as an atomicity violation.',
+            assessmentType: 'conceptual-understanding',
+            intendedAudience: 'a novice in concurrency',
+            requiredKnowledge: ['threads can share memory', 'what an atomic operation is', 'how to read an if statement and a copy in C'],
+            essentialContext: ['Decisive clue: another thread changes the length after the check and before the copy', 'the check and the copy both read the length'],
+            misconceptionTested: 'a bug that depends on when a thread runs is always an order violation',
+            evidenceClaimIds: ['concurrency-110'],
+            distractors: [
+                {
+                    optionId: 'a',
+                    misconception: 'Each bug that depends on when a thread runs is an order violation.',
+                    whyPlausible: 'The bug appears only when the other thread runs at one moment.',
+                    whyIncorrect: 'No order of the two threads is required here. The other thread can run before the check or after the copy, and not between them.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'b',
+                    misconception: 'A deadlock is any harmful contact between two threads.',
+                    whyPlausible: 'A deadlock is the best known concurrency bug, and two threads are in this one.',
+                    whyIncorrect: 'The code takes no lock, and neither thread waits for the other.',
+                    isInvented: true,
+                },
+                {
+                    optionId: 'e',
+                    misconception: 'Two threads that disturb each other are in a livelock.',
+                    whyPlausible: 'In a livelock, the threads also react to changes that the other one makes.',
+                    whyIncorrect: 'In a livelock, no thread makes progress. Here the function continues and copies with the wrong length.',
+                    isInvented: true,
+                },
+            ],
+            needsSoftwareKnowledge: true,
+            reasoning: 'apply',
+        },
     },
     {
         setup: 'A study found that idle-time call stacks do not show which lock causes contention, but blaming the lock holder does.',

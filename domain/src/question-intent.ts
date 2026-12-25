@@ -106,4 +106,6 @@ export type QuestionIntent = {
     reasoning?: string;
     // Why an introductory or nontechnical objective needs only recall or no software knowledge.
     depthException?: string;
+    // True when a block of the setup has a syntax error, and the player must find it. QUIZ-1344.
+    hasSyntaxErrorOnPurpose?: boolean;
 };

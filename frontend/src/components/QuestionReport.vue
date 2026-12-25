@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { nextTick, ref } from 'vue';
 import { useLearningApi } from '../learning';
+import QuestionSetup from './QuestionSetup.vue';
 
 /**
 QUIZ-1178, QUIZ-1243. Tells the author what a player thinks of a question.
@@ -67,7 +68,10 @@ const onToggle = (event: Event) => emit('writing', (event.target as HTMLDetailsE
     <details v-else @toggle="onToggle">
       <summary class="cursor-pointer text-text-secondary py-3">{{ label }}</summary>
       <form class="mt-2 flex flex-col gap-3 max-w-md" @submit.prevent="send">
-        <p v-if="questionText" class="question-report__question text-text-secondary"><span v-if="setup" class="question-setup">{{ setup }}</span> <span class="block font-semibold text-text-primary">{{ questionText }}</span></p>
+        <div v-if="questionText" class="question-report__question text-text-secondary">
+          <QuestionSetup v-if="setup" :setup="setup" />
+          <p class="font-semibold text-text-primary">{{ questionText }}</p>
+        </div>
         <label class="flex flex-col gap-1">
           What do you think of it?
           <select v-model="reason" required class="question-report__reason min-h-11 px-3 rounded-lg border border-border-control bg-surface">
