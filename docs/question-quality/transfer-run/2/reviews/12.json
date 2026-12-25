@@ -1,0 +1,146 @@
+{
+  "questionKey": "agBO0trbiIog",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "In one trial of two AI app builders, which tool gave more apps that work, and was the difference large or small?",
+  "inferredObjective": "The question tests whether the player remembers the result of one trial. It tests no skill.",
+  "givenInformation": [
+    "64 builders made 128 small web apps with two AI tools",
+    "Each builder had 90 minutes and wrote 20 prompts on average",
+    "Tool A has 45 templates and costs 20 dollars a month",
+    "Tool B has 30 templates and costs 25 dollars a month",
+    "The team has five builders and two weeks for one small web app"
+  ],
+  "explanationOnly": [
+    "The number of builders and apps",
+    "The time limit and the average number of prompts"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "No fact of the text gives the number of apps that work for each tool. I picked Tool A with a small margin because it has more templates and two similar tools often come out close, which is weak support.",
+  "confidence": 0.3,
+  "inferredConcept": "Recall of a measured result. No principle that fits a different situation leads to the answer.",
+  "solutionMethod": "study-result",
+  "decisiveClues": [],
+  "assumedKnowledge": [
+    "The result of this one trial for each tool"
+  ],
+  "assumptions": [
+    {
+      "text": "More apps from Tool A worked than from Tool B",
+      "kind": "study-result",
+      "changesAnswer": true,
+      "resolvedBy": "The number of working apps for each tool in the trial"
+    },
+    {
+      "text": "The difference between the tools was small",
+      "kind": "study-result",
+      "changesAnswer": true,
+      "resolvedBy": "The two shares of working apps, and the limit between a small and a large margin"
+    },
+    {
+      "text": "The trial counted an app as working by a rule that does not change the order of the tools",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The rule that the trial used to decide that an app works"
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Tool A has 15 more templates, so more builders start from a base that already works, which can give a clear lead.",
+      "assumptions": [
+        "Templates decide if an app works, and their effect is large"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The text does not connect templates with working apps and gives no counts.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Tool B costs more with fewer templates, so its price can reflect a much better generator.",
+      "assumptions": [
+        "The higher price reflects much better output"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "A price of 25 dollars against 20 dollars is no evidence for working apps.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The prices are close, so the quality is probably close too, with a small lead for the more expensive tool.",
+      "assumptions": [
+        "Price and quality go together"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "This is a guess from the price. The text gives no result of the trial.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "More templates give Tool A some help, and 20 prompts for each builder reduce the effect of the start.",
+      "assumptions": [
+        "Templates help a little, and the rest of the two tools is equal"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The argument is possible, but no given fact makes it better than the other three.",
+      "resolvedBy": "The number of working apps for each tool in the trial"
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "more",
+      "decidedBy": "The count of apps that work for each tool",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The count for each tool and the rule for an app that works"
+    }
+  ],
+  "secondReadWords": [
+    "work"
+  ],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The question \"With which tool did more of the apps in the trial work?\" needs the measured result of the trial. The setup gives templates, prices and prompts, but no count of working apps. Only a reader of the study can answer.",
+      "recommendation": "Give the result for each tool in the setup, and ask for a decision that follows from it."
+    },
+    {
+      "part": "answers",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "No answer is defensible. The facts support each combination of Tool A or Tool B with a large or a small margin equally, and nothing says where a small margin ends.",
+      "recommendation": "Replace the four results with four decisions, of which the stated facts support one."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The setup describes a choice for \"five builders and two weeks for one small web app\", but the question ignores the team and asks for a past result to recall.",
+      "recommendation": "Ask what the team must do or check, so that the facts about the team matter."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The word \"work\" has no definition. It can mean that the app starts, that it meets all requirements or that it passes a test, and the count for each tool can change with the meaning.",
+      "recommendation": "State the rule that the trial used for an app that works."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The templates, the prices, the 90 minutes, the 20 prompts and the data of the team do not help with any answer.",
+      "recommendation": "Keep only the facts that the new question uses."
+    }
+  ],
+  "verdict": "replace"
+}

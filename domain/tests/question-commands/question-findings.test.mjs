@@ -1,0 +1,77 @@
+import path from 'node:path';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { findingsOf, findingsText, REPAIRS } from '../../scripts/question-findings.mjs';
+import { gateFindings } from '../../scripts/question-reviews/gate.mjs';
+import { Repository } from './repository.mjs';
+
+const question = { bank: 'area-questions', file: 'rookie.ts', index: 1, raw: { question: 'Which one?' } };
+const present = { promptVersion: 'brief-2', rubricVersion: 'rubric-2' };
+const approved = { question, status: 'approved', isReviewed: true, ...present };
+const rulesOf = (status, reworded = new Set([question])) => gateFindings([status], {
+    reworded, present, objectivesOf: () => ({}), keysOf: () => ({ questionKey: 'key', version: 'key' }),
+}).map(one => one.rule);
+
+describe('gateFindings', () => {
+    it.each([
+        ['a present approval', approved, []],
+        ['an approval of an older rubric', { ...approved, rubricVersion: 'rubric-1' }, ['QQ035']],
+        ['a review that waits', { ...approved, status: 'pending', why: 'a reason' }, ['QQ035']],
+        ['a recall question that needs a revision', { ...approved, status: 'revision', why: 'a reason' }, ['QQ036']],
+        ['a question for a person', { ...approved, status: 'person', why: 'a reason' }, ['QQ036']],
+    ])('gives the rules of %s', (_, status, rules) => {
+        expect(rulesOf(status)).toEqual(rules);
+    });
+
+    it('asks for no review of old words that nobody reviewed, when only the objective changed', () => {
+        expect(rulesOf({ question, status: 'pending', why: 'a reason', isReviewed: false }, new Set())).toEqual([]);
+    });
+
+    it('asks for a review when the objective of a reviewed question changed', () => {
+        expect(rulesOf({ question, status: 'pending', why: 'a reason', isReviewed: true }, new Set())).toEqual(['QQ035']);
+    });
+});
+
+describe('findingsOf', () => {
+    let repository;
+    let file;
+
+    beforeEach(() => {
+        repository = new Repository();
+        repository.writeBank([{ id: 'pinnedKey123', question: 'Which one?', a: 'one', b: 'two', c: 'three', e: 'four' }]);
+        file = path.join(repository.root, 'domain/src/area-questions/rookie.ts');
+    });
+
+    afterEach(() => {
+        repository.remove();
+    });
+
+    it('gives the key and the repair of an Error, and leaves out a warning and an accepted Error', () => {
+        const output = [`QQ001 Error  ${file} #1 b: the same`, `QQ005 Warning  ${file} #1 c: a word`, `QQ002 Error  ${file} #1 b: overlap (accepted: a reason)`].join('\n');
+
+        expect(findingsOf([{ check: 'rules', exitCode: 1, output }])).toEqual([
+            { rule: 'QQ001', questionKey: 'pinnedKey123', question: 'area-questions/rookie.ts #1', check: 'rules', message: 'the same', repair: 'Write a different wrong answer' },
+        ]);
+    });
+
+    it('names a problem of the schema that has no number', () => {
+        const [finding] = findingsOf([{ check: 'questions', exitCode: 1, output: '', errors: `${file} #1: the intent has no intendedAudience\n` }]);
+
+        expect(finding).toMatchObject({ rule: 'question-schema', message: 'the intent has no intendedAudience' });
+    });
+
+    it('reads no finding from a check that passed', () => {
+        expect(findingsOf([{ check: 'rules', exitCode: 0, output: `QQ001 Error  ${file} #1 b: the same` }])).toEqual([]);
+    });
+
+    it('prints each question one time, with a repair for each rule', () => {
+        const output = `QQ034 ${file} #1: no objective\nQQ035 ${file} #1: no review`;
+
+        const lines = findingsText(findingsOf([{ check: 'changed questions', exitCode: 1, output }])).split('\n');
+
+        expect(lines).toEqual([
+            'area-questions/rookie.ts #1  key pinnedKey123',
+            '  QQ034: no objective', `    Repair: ${REPAIRS.QQ034}`,
+            '  QQ035: no review', `    Repair: ${REPAIRS.QQ035}`,
+        ]);
+    });
+});

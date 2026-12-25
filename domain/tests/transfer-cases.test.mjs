@@ -42,6 +42,15 @@ describe('the comparison of reviews with the expected outcomes', () => {
         expect(resultsOf({ sound: review('keep', 'A') })).toEqual(['correct', 'missing']);
     });
 
+    it('reports a miss that a person accepted, and does not call it a false pass', () => {
+        const cases = [CASES[0], { ...CASES[1], knownMiss: 'The user kept the block.' }];
+
+        const rows = compareCases(cases, KEY, { sound: review('keep', 'A'), hidden: review('keep', 'B') });
+
+        expect(rows.map(one => one.result)).toEqual(['correct', 'known miss']);
+        expect(comparisonText(rows)).toContain('Known misses, which a person accepted: 1\n  hidden: keep, chose the key');
+    });
+
     it('marks a block whose serious findings do not name the expected defect', () => {
         const reviews = { hidden: review('reword', 'B', finding('brevity'), finding('sufficient-information', 'minor')) };
 
@@ -98,6 +107,7 @@ describe('the check of the expected outcomes', () => {
         ['an outcome with no question', [...CASES, { ...CASES[0], case: 'gone' }], 'gone: no question has this case'],
         ['an unknown outcome', [{ ...CASES[0], expected: 'keep' }, CASES[1]], "sound: the expected outcome is 'keep', not pass or block"],
         ['an outcome with no reason', [{ ...CASES[0], reason: ' ' }, CASES[1]], 'sound: the expected outcome has no reason'],
+        ['a known miss with no reason', [CASES[0], { ...CASES[1], knownMiss: ' ' }], 'hidden: the known miss has no reason'],
         ['a block with no category', [CASES[0], { ...CASES[1], categories: [] }], 'hidden: a block needs the known category of its defect'],
         ['words that changed', [{ ...CASES[0], words: 'old' }, CASES[1]], 'sound: the words changed after somebody wrote the expected outcome'],
     ])('refuses %s', (_, cases, problem) => {
@@ -194,6 +204,14 @@ describe('node domain/scripts/compare-transfer-cases.mjs', { timeout: 60_000 }, 
         expect(stdout).toContain('Reviewer: reviewer-brief-7\nFalse passes: 1 of 1 reviewed cases that a reviewer must block\n  screenshot-ranking: keep');
         expect(stdout).toContain('False rejections: 0 of 1 reviewed cases');
         expect(stdout).toContain('Missing reviews: 11 of 13');
+    });
+
+    it('passes the stored run of the present brief, and names its known miss', () => {
+        const { status, stdout } = run('--stored');
+
+        expect(stdout).toContain('Reviewer: reviewer-brief-8\nFalse passes: 0 of 5');
+        expect(stdout).toContain('Known misses, which a person accepted: 1\n  panel-ambiguity');
+        expect(status).toBe(0);
     });
 
     it('refuses a review that it cannot read', () => {

@@ -18,6 +18,7 @@ export function expectedProblems(questions, cases, wordsHash) {
         ...cases.filter(one => !['pass', 'block'].includes(one.expected)).map(one => `${one.case}: the expected outcome is '${one.expected}', not pass or block`),
         ...cases.filter(one => !one.reason?.trim()).map(one => `${one.case}: the expected outcome has no reason`),
         ...cases.filter(one => one.expected === 'block' && !(one.categories?.length > 0 && one.categories.every(name => CATEGORIES.includes(name)))).map(one => `${one.case}: a block needs the known category of its defect`),
+        ...cases.filter(one => one.knownMiss !== undefined && !one.knownMiss.trim?.()).map(one => `${one.case}: the known miss has no reason`),
         ...questions.filter(one => cases.some(other => other.case === one.case && other.words !== wordsHash(one))).map(one => `${one.case}: the words changed after somebody wrote the expected outcome`),
     ];
 }
@@ -40,13 +41,15 @@ export function reviewProblems(review, questionKey) {
 The result of one case. A reviewer passes a question only with the verdict `keep`. A question that
 must pass also needs the key as the selected answer. A wrong answer alone does not block a question.
 */
-function resultOf({ expected, categories }, correct, review) {
+function resultOf({ expected, categories, knownMiss }, correct, review) {
     if (!review) {return { result: 'missing' };}
     const isKept = review.verdict === 'keep';
     const isKey = review.selectedAnswer === correct;
     const defects = [...new Set(review.findings.filter(one => isSerious(one)).map(one => one.category))];
     const row = { verdict: review.verdict, choseKey: isKey, defects };
     if (expected === 'pass') {return { ...row, result: isKept && isKey ? 'correct' : 'false rejection' };}
+    // A person accepted this miss with a reason, so it stays in the report and does not fail the comparison.
+    if (isKept && knownMiss) {return { ...row, result: 'known miss' };}
     return { ...row, result: isKept ? 'false pass' : 'correct', isOtherDefect: !isKept && defects.every(one => !categories.includes(one)) };
 }
 
@@ -72,9 +75,11 @@ export function comparisonText(rows) {
     const rejections = withResult('false rejection');
     const others = rows.filter(one => one.isOtherDefect);
     const missing = withResult('missing');
+    const known = withResult('known miss');
     return [
         `False passes: ${passes.length} of ${reviewed('block')} reviewed cases that a reviewer must block`,
         ...passes.map(one => lineOf(one)),
+        ...(known.length > 0 ? [`Known misses, which a person accepted: ${known.length}`, ...known.map(one => lineOf(one))] : []),
         `False rejections: ${rejections.length} of ${reviewed('pass')} reviewed cases that a reviewer must pass`,
         ...rejections.map(one => lineOf(one)),
         `Blocked, but no serious finding names the expected defect: ${others.length}`,

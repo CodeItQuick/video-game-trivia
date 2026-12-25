@@ -1,0 +1,151 @@
+{
+  "bank": "fixtures",
+  "file": "transfer-questions.ts",
+  "seed": "transfer-cases-g",
+  "questions": [
+    {
+      "position": 7,
+      "questionKey": "VuT5BTbhoiQy",
+      "setup": "A coding agent built a complete ticket shop from your requirements. Before the launch, you plan a ten-minute demo. In the demo, one person searches for events on a date, selects a seat, pays and reads the confirmation page.",
+      "question": "Which fault is this demo least likely to show?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The seat is always wrong"
+        },
+        {
+          "label": "B",
+          "text": "The fee is always wrong"
+        },
+        {
+          "label": "C",
+          "text": "The date is always wrong"
+        },
+        {
+          "label": "D",
+          "text": "The order function usually leaves its database connection open, which causes trouble only after many orders and so stays hidden in a short demo"
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "CazDfiTiGhIm",
+      "setup": "An AI model generated a web service, and the service passes its functional tests. You send it constant traffic for two days, and its memory use grows. The service keeps recent replies in a cache in its memory. The cache has a small size limit. A colleague says: \"The growth is only the cache that fills.\"",
+      "question": "Which observation from the two days speaks against the cache as the only cause?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The memory grows as fast on day two as on day one"
+        },
+        {
+          "label": "B",
+          "text": "The memory returns to its first level after a restart"
+        },
+        {
+          "label": "C",
+          "text": "The memory is higher than after the functional tests"
+        },
+        {
+          "label": "D",
+          "text": "The memory grows while the traffic stays the same"
+        }
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "mgpsw6Eghx6G-2",
+      "setup": "You and an AI model improve a generated web page in ten rounds. The page must match a picture that you both have. Each round has two jobs: write the next instruction, and score the new page. The score only decides if the new page replaces the old one. You have time for one job in each round. In a trial of the same work, you each did both jobs. The pages got closer to the picture with your instructions, and moved away from it with instructions from the AI. The AI and you gave each page almost the same score.",
+      "question": "How do you divide the two jobs to get the closest match to the picture?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The AI writes each instruction, and you score each page"
+        },
+        {
+          "label": "B",
+          "text": "You and the AI exchange the two jobs after each round"
+        },
+        {
+          "label": "C",
+          "text": "You write the first instruction, and the AI writes the others"
+        },
+        {
+          "label": "D",
+          "text": "You write each instruction, and the AI scores each page"
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "N6Iyq4kcn5ON",
+      "setup": "An AI model writes analysis scripts, and experienced data analysts check them in a review tool. The tool shows the request, the script and the final numbers. The analysts read such scripts easily. But they often leave the tool to finish a check. You can add one panel.",
+      "question": "Which panel fits the checks that these analysts most likely do outside the tool?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A second script for the request from another model"
+        },
+        {
+          "label": "B",
+          "text": "A written explanation of each step in the script"
+        },
+        {
+          "label": "C",
+          "text": "The tables that the script makes between its steps"
+        },
+        {
+          "label": "D",
+          "text": "The results of unit tests for the script functions"
+        }
+      ]
+    },
+    {
+      "position": 11,
+      "questionKey": "SYO7CZUF7vEh",
+      "setup": "A 2026 study measured 100 university students. Students with better writing skill or higher computer science achievement got better vibe coding results. A colleague says: \"The computer science part only shows that these students have better cognitive skills in general.\"",
+      "question": "Which comparison tests what the colleague says?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Students with equal computer science achievement and different cognitive skills"
+        },
+        {
+          "label": "B",
+          "text": "Students with equal cognitive skills and different computer science achievement"
+        },
+        {
+          "label": "C",
+          "text": "Students with equal vibe coding results and different writing skill"
+        },
+        {
+          "label": "D",
+          "text": "Students with equal writing skill and different cognitive skills"
+        }
+      ]
+    },
+    {
+      "position": 12,
+      "questionKey": "agBO0trbiIog",
+      "setup": "In a trial, 64 builders made 128 small web apps with two AI tools. Each builder had 90 minutes and wrote 20 prompts on average. Tool A has 45 templates and costs 20 dollars a month. Tool B has 30 templates and costs 25 dollars a month. Your team has five builders and two weeks for one small web app.",
+      "question": "With which tool did more of the apps in the trial work?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Tool A, by a large margin"
+        },
+        {
+          "label": "B",
+          "text": "Tool B, by a large margin"
+        },
+        {
+          "label": "C",
+          "text": "Tool B, by a small margin"
+        },
+        {
+          "label": "D",
+          "text": "Tool A, by a small margin"
+        }
+      ]
+    }
+  ]
+}

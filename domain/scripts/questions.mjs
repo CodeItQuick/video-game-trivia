@@ -8,11 +8,13 @@
 // file holds no check. It gives the targets and the flags to the script of each check.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { performance } from 'node:perf_hooks';
 import process from 'node:process';
 import { parseArgs } from 'node:util';
 import { parseBanks } from '../../.claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs';
 import { changedFiles, defaultReference, mergeBase } from './bank-history.mjs';
 import { changedTargets, isRuleChanged, skillsToCheck } from './changes.mjs';
+import { findingsOf, findingsText } from './question-findings.mjs';
 import { REPOSITORY, runScript as run } from './run-script.mjs';
 
 const SKILLS = '.claude/skills';
@@ -68,6 +70,10 @@ const CHECKS = {
         if (changed && !isRuleChanged(changed)) {return passed('No rule changed\n');}
         return run('domain/scripts/measure-rules.mjs', ...targets, ...(json ? ['--json'] : []));
     },
+    'coverage': options => run('domain/scripts/question-coverage.mjs', ...options.targets, ...(options.json ? ['--json'] : [])),
+    'changed questions': ({ targets, reference }) => run('domain/scripts/check-reviews.mjs', ...targets, '--since', reference),
+    'objectives': () => run(`${SKILLS}/designing-learning-objectives/scripts/validate-objectives.mjs`),
+    'reviewer cases': () => run('domain/scripts/compare-transfer-cases.mjs', '--stored'),
     'citations': () => run('domain/scripts/generate-citations.mjs', '--check'),
     'citation wiring': () => run(`${SKILLS}/keying-a-bank-to-its-ledger/scripts/validate-citation-wiring.mjs`),
     'questions': ({ reference }) => run(...TS_NODE, 'domain/scripts/check-questions.ts', ...(reference ? ['--since', reference] : [])),
@@ -99,11 +105,18 @@ const COMMANDS = {
     'guessability': () => [['guesses', CHECKS.guesses]],
     'regression': () => [['regression', CHECKS.regression]],
     'report': () => [['report', CHECKS.report]],
+    'coverage': options => {
+        if (options.reference) {throw new Error('coverage counts a whole bank, so it has no --changed and no --base');}
+        return [['coverage', CHECKS.coverage]];
+    },
     'check': options => [
         ['rules', () => CHECKS.rules(asText(options))],
         ['guesses', () => CHECKS.guesses(asText(options))],
         ['questions', CHECKS.questions],
-        [REVIEWS, pendingReviews],
+        // With no ref, nothing shows which question changed, so the list of the pending reviews only prints.
+        options.reference ? ['changed questions', CHECKS['changed questions']] : [REVIEWS, pendingReviews],
+        ['objectives', CHECKS.objectives],
+        ['reviewer cases', CHECKS['reviewer cases']],
         // A target of this command is a bank, and these two checks read no bank.
         ['skills', () => CHECKS.skills(wholeRepository(options))],
         ['regression', () => CHECKS.regression(wholeRepository(options))],
@@ -112,7 +125,9 @@ const COMMANDS = {
 };
 
 // One check of one command prints as the script prints it, so `--json` is the JSON of that script.
-const WITH_OWN_OUTPUT = new Set(['lint', 'validate-skills', 'review:blind', 'guessability', 'regression', 'report']);
+const WITH_OWN_OUTPUT = new Set(['lint', 'validate-skills', 'review:blind', 'guessability', 'regression', 'report', 'coverage']);
+
+const secondsSince = start => Math.round((performance.now() - start) / 100) / 10;
 
 /**
 Runs the checks four at a time, because each one is a process of its own.
@@ -123,7 +138,9 @@ async function results(checks, options) {
     const work = async () => {
         for (let next = waiting.shift(); next; next = waiting.shift()) {
             const [at, [check, start]] = next;
-            done[at] = { check, ...(await start(options)) };
+            const from = performance.now();
+            const result = await start(options);
+            done[at] = { check, ...result, seconds: secondsSince(from) };
         }
     };
     await Promise.all([work(), work(), work(), work()]);
@@ -133,22 +150,29 @@ async function results(checks, options) {
 // A bank has hundreds of warnings, and they hide the Error that failed the check.
 const withoutWarnings = output => output.split('\n').filter(line => !/^QQ\d+ (?:Warning|Review) {2}/.test(line)).join('\n');
 
-function print(command, all, json) {
+function printFindings(findings) {
+    if (findings.length > 0) {console.log(`\nThe questions to revise:\n${findingsText(findings)}\n`);}
+}
+
+function print(command, all, { json, seconds }) {
     if (WITH_OWN_OUTPUT.has(command)) {
         const [{ output, errors = '' }] = all;
         process.stdout.write(json && errors === '' && !output.startsWith('{') ? `${JSON.stringify({ message: output.trim() })}\n` : output);
         process.stderr.write(errors);
         return;
     }
+    const findings = command === 'check' ? findingsOf(all) : [];
     if (json) {
-        console.log(JSON.stringify({ command, results: all }, undefined, 2));
+        console.log(JSON.stringify({ command, seconds, ...(command === 'check' && { findings }), results: all }, undefined, 2));
         return;
     }
     const failed = all.filter(one => one.exitCode !== 0);
     for (const { check, exitCode, output, errors = '' } of failed) {
         console.log(`\n${check}: exit code ${exitCode}\n${withoutWarnings(output)}${errors}`);
     }
-    for (const { check, exitCode } of all) {console.log(`${exitCode === 0 ? 'passes' : 'FAILS '}  ${check}`);}
+    printFindings(findings);
+    for (const one of all) {console.log(`${one.exitCode === 0 ? 'passes' : 'FAILS '}  ${one.check}  ${one.seconds} s`);}
+    console.log(`${all.length} check(s) in ${seconds} s, ${failed.length} failed`);
     if (command === 'validate-evidence') {
         const withWarnings = all.filter(one => one.exitCode === 0 && /^Warnings \(/m.test(one.output));
         for (const { output } of withWarnings) {console.log(`\n${output.trimEnd()}`);}
@@ -181,8 +205,9 @@ async function main() {
     const reference = isCompared ? values.base ?? defaultReference(REPOSITORY) : undefined;
     const changed = reference === undefined ? undefined : changedFiles(REPOSITORY, mergeBase(REPOSITORY, reference));
     const options = { targets: targets.map(target => path.resolve(target)), reference, changed, json: values.json, batch: values.batch ?? '10', again: values.again };
+    const from = performance.now();
     const all = await results(checksOf(options), options);
-    print(command, all, values.json);
+    print(command, all, { json: values.json, seconds: secondsSince(from) });
     return exitCodeOf(all);
 }
 

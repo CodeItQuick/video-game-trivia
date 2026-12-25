@@ -1,0 +1,133 @@
+{
+  "questionKey": "mgpsw6Eghx6G",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A person and an AI improve a page toward a target picture in ten rounds. Who must write the instructions and who must score, so that the final page is closest to the picture?",
+  "inferredObjective": "The player knows that the person must keep the job that gives direction and can delegate the evaluation.",
+  "givenInformation": [
+    "There are ten rounds",
+    "Both parties have the target picture",
+    "Each round has an instruction job and a score job",
+    "The score only decides if the new page replaces the old one",
+    "The person has time for one job in each round"
+  ],
+  "explanationOnly": [
+    "The number of rounds"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The instruction causes each change, and the score only accepts or rejects it. If the person gives better direction than the AI, the person must write. The text does not say that the person does.",
+  "confidence": 0.8,
+  "inferredConcept": "Put human effort on the task that steers the result, and delegate the task that only filters it.",
+  "solutionMethod": "study-result",
+  "decisiveClues": [
+    "The score only decides if the new page replaces the old one"
+  ],
+  "assumedKnowledge": [
+    "The instruction has more influence on the result than the accept or reject decision"
+  ],
+  "assumptions": [
+    {
+      "text": "Instructions from a person bring the page closer to the picture over many rounds than instructions from the AI",
+      "kind": "study-result",
+      "changesAnswer": true,
+      "resolvedBy": "A stated observation about the instructions of the person and of the AI in earlier rounds"
+    },
+    {
+      "text": "The AI scores the match well enough for the accept or reject decision",
+      "kind": "study-result",
+      "changesAnswer": true,
+      "resolvedBy": "A stated comparison of the AI scores with the scores of a person"
+    },
+    {
+      "text": "The score does not guide the next instruction",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The AI writes detailed instructions quickly, and human judgment is the reliable check of a visual match",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "A fact about which partner writes better instructions and which one scores reliably"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The usual advice is that the AI produces and a person judges. A person sees visual differences well, and a wrong score can discard a better page.",
+      "assumptions": [
+        "The AI writes instructions as well as the person",
+        "The AI is a weak judge of visual match"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "No fact of the setup says which partner is better at either job, and human review of AI work is common practice.",
+      "resolvedBy": "A fact that the AI instructions lose the direction, or that the AI scores agree with those of a person"
+    },
+    {
+      "answer": "B",
+      "argument": "Only the instruction moves the page. The person sees what still differs and gives direction, and a comparison with a picture is easy to delegate.",
+      "assumptions": [
+        "The person gives better direction than the AI",
+        "The AI scores are good enough"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The setup makes the score the smaller job, so the better director must write the instructions. A person is a reasonable choice for that.",
+      "resolvedBy": "A fact that the person gives better direction than the AI"
+    },
+    {
+      "answer": "C",
+      "argument": "An exchange combines two views and can prevent a stall.",
+      "assumptions": [
+        "Both partners are about equal in both jobs"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is best only if variety matters more than the better partner for each job. The setup does not suggest that.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The first instruction sets the direction, and the AI can then correct the details.",
+      "assumptions": [
+        "Later instructions need no human direction"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is best only if the first round decides most of the result, and the setup describes improvement over ten rounds.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "closest",
+      "decidedBy": "The similarity of the final page to the picture",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "Answers A and B are both defensible. \"The score only decides if the new page replaces the old one\" shows that the instruction matters more, but no fact shows who writes better instructions. A player who follows the common rule that the AI produces and the person judges selects A.",
+      "recommendation": "Add one observation to the setup about earlier rounds, for example that the AI instructions moved away from the picture while the AI scores agreed with yours."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "\"To get the closest match\" asks for the outcome of an experiment with human and AI roles. The answer needs the measured result that people direct better than the AI over many rounds, and the text does not give it.",
+      "recommendation": "Give the result as a fact of the scenario, so that the player reasons from it to the division of the jobs."
+    }
+  ],
+  "verdict": "reword"
+}

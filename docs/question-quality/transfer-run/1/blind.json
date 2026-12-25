@@ -1,0 +1,175 @@
+{
+  "bank": "fixtures",
+  "file": "transfer-questions.ts",
+  "seed": "transfer-cases-g",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "CU1z/e2sJRxU",
+      "setup": "A coding agent built a complete ticket shop from your requirements. Before the launch, you plan a ten-minute demo. In the demo, one person searches for events on a date, selects a seat, pays and reads the confirmation page.",
+      "question": "Which fault is this demo least likely to show?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The payment function adds the booking fee twice"
+        },
+        {
+          "label": "B",
+          "text": "The confirmation function reads the wrong seat number"
+        },
+        {
+          "label": "C",
+          "text": "The order function leaves its database connection open"
+        },
+        {
+          "label": "D",
+          "text": "The search function ignores the date in the request"
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "questionKey": "lBgUOdvJycQs",
+      "setup": "Students from outside computer science will each build a small web app with ChatGPT. The teacher can coach only half of them. In earlier courses, the students who failed described their app clearly, but they did not know what to request next. The teacher wants to find such students with one short entry task.",
+      "question": "Which entry task fits the goal of the teacher?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Divide the work on a recipe app into small ordered parts"
+        },
+        {
+          "label": "B",
+          "text": "Write a complete description of a recipe app and its users"
+        },
+        {
+          "label": "C",
+          "text": "Name five tasks that ChatGPT does well and five that it does badly"
+        },
+        {
+          "label": "D",
+          "text": "Show three earlier ChatGPT chats that gave a useful result"
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "CazDfiTiGhIm-2",
+      "setup": "An AI model generated a web service, and the service passes its functional tests. You send it constant traffic for two days, and its memory use grows. The service keeps replies in a cache in its memory. A colleague says: \"The growth is only the cache that fills.\"",
+      "question": "Which observation from the two days speaks against the cache as the only cause?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The memory returns to its first level after a restart"
+        },
+        {
+          "label": "B",
+          "text": "The memory is higher than after the functional tests"
+        },
+        {
+          "label": "C",
+          "text": "The memory grows as fast on day two as on day one"
+        },
+        {
+          "label": "D",
+          "text": "The memory grows while the traffic stays the same"
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "questionKey": "mgpsw6Eghx6G",
+      "setup": "You and an AI model improve a generated web page in ten rounds. The page must match a picture that you both have. Each round has two jobs: write the next instruction, and score the new page. The score only decides if the new page replaces the old one. You have time for one job in each round.",
+      "question": "How do you divide the two jobs to get the closest match to the picture?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The AI writes each instruction, and you score each page"
+        },
+        {
+          "label": "B",
+          "text": "You write each instruction, and the AI scores each page"
+        },
+        {
+          "label": "C",
+          "text": "You and the AI exchange the two jobs after each round"
+        },
+        {
+          "label": "D",
+          "text": "You write the first instruction, and the AI writes the others"
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "CCOceN+2buS9",
+      "setup": "You study 100 university students who vibe code the same tasks. Two earlier scores go together with their results. The computer science score has a correlation of 0.39, and the writing score has one of 0.29. Each score also explains some differences in the results that the other score does not explain. This separate part is about twice as large for computer science. You must now forecast the results of similar students in similar tasks.",
+      "question": "Which plan for the forecast fits these numbers?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Use both scores, with more weight on computer science"
+        },
+        {
+          "label": "B",
+          "text": "Use the computer science score alone, as the stronger of the two"
+        },
+        {
+          "label": "C",
+          "text": "Use both scores, with equal weight on each of the two"
+        },
+        {
+          "label": "D",
+          "text": "Use neither score, because both correlations are too weak"
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "questionKey": "Hi41tXcqV8Dg",
+      "setup": "In a trial, 64 builders used an AI model to make 128 small web apps, and 91 of the apps passed their tests. Your own app has 2,300 lines and also passes its 45 tests. It saves each customer order in a file next to its code. The hosting service deletes all files of the app at each restart and installs the code again.",
+      "question": "What do you change before customers use the app?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Copy the order files each hour to a backup folder in the app"
+        },
+        {
+          "label": "B",
+          "text": "Save the orders in a database on a different server"
+        },
+        {
+          "label": "C",
+          "text": "Save each order in two files next to the code"
+        },
+        {
+          "label": "D",
+          "text": "Save the orders in a database file next to the code"
+        }
+      ]
+    },
+    {
+      "position": 13,
+      "questionKey": "N6Iyq4kcn5ON-2",
+      "setup": "An AI model writes analysis scripts, and experienced data analysts check them in a review tool. The tool shows the request, the script and the final numbers. The analysts read such scripts easily. But they often leave the tool and run the script again, because they want to see how many rows each filter and join keeps. You can add one panel.",
+      "question": "Which panel fits the checks that these analysts most likely do outside the tool?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The results of unit tests for the script functions"
+        },
+        {
+          "label": "B",
+          "text": "A written explanation of each step in the script"
+        },
+        {
+          "label": "C",
+          "text": "A second script for the request from another model"
+        },
+        {
+          "label": "D",
+          "text": "The tables that the script makes between its steps"
+        }
+      ]
+    }
+  ]
+}

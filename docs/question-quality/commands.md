@@ -30,7 +30,40 @@ Put `--` before the targets and the flags, because npm keeps the flags that come
 | `questions:guessability` | `domain/scripts/guess-keys.mjs` | A bank | Never. The report is work for a person |
 | `questions:regression` | `domain/scripts/measure-rules.mjs` | A rule file or the folder of the rules | A rule lost a defect, or flags a good question that it did not flag before |
 | `questions:report` | `domain/scripts/question-report.mjs` | A bank | Never. The report is no gate |
-| `questions:check` | Each command above but the report, and `check-questions.ts` | A bank | One of the checks exits 1 |
+| `questions:coverage` | `domain/scripts/question-coverage.mjs` | A bank | Never. It counts a whole bank, so it refuses `--changed`. [The coverage page](coverage.md) explains the output |
+| `questions:check` | The checks [below](#what-questionscheck-runs) | A bank | One of the checks exits 1 |
+
+## What `questions:check` runs
+
+Four checks run at a time. The last lines give the time of each check and of the whole run.
+
+| Check | Fails on |
+|---|---|
+| `rules` | An Error of the question rules |
+| `guesses` | Never |
+| `questions` | A wrong `id` or `intent`, and QQ027, QQ028, QQ029 and QQ031 |
+| `changed questions` | QQ034, QQ035 and QQ036. It runs only with `--changed` or `--base` |
+| `objectives` | A learning objective catalogue or a mapping with a problem |
+| `reviewer cases` | The stored run of [the transfer cases](transfer-cases.md) has a new miss, or is of an older brief |
+| `skills`, `regression`, `ledger`, `citations`, `citation wiring` | As the commands above |
+
+After the output of the checks that fail, **"The questions to revise"** names each question one time, with its key.
+Each line below it has the rule and a repair. With `--json`, the list is in `findings`. A failure of an `id` or
+an `intent` has no number, so its rule is `question-schema`.
+
+A question that is new, or that has other words, another objective or other claims, must pass these rules:
+
+| Rule | Fails when | Repair |
+|---|---|---|
+| QQ034 | The area has a catalogue in `docs/learning-objectives/`, and its mapping has no entry for the question, or an entry of older words | Add the entry, or correct its version |
+| QQ035 | No finished review approves the present words, objective, claims and explanation with the present brief and rubric | Finish the review |
+| QQ036 | The review asks for a revision, a replacement or a person | Revise the question and review it again, or ask the user |
+
+**A question that the branch did not change is never a finding.** An old question with no review also needs
+none when only its objective or its claims change. An area with no catalogue needs no mapping.
+
+The job `check-questions` of `.github/workflows/checks.yml` runs `questions:check -- --changed` on each pull request.
+It reads the reviews in the repository. It starts no agent and does no research.
 
 With `--changed`, `questions:validate-skills` reads only the changed skills, and
 `questions:regression` runs only when a rule changed. The citations, the wiring and the schema of
@@ -66,8 +99,8 @@ the count of each status. With `--json` it gives the status of each question:
 A low score with no evidence scope review gives `pending`, because the score takes the
 points of the evidence away until that review runs.
 
-`questions:check` lists each new or changed question that is pending. That list does not fail the check, because
-the review comes after the checks.
+`questions:check -- --changed` fails on each changed question that is not `approved` by the present brief and
+rubric. With no `--changed`, the command only lists the new and changed questions that are pending.
 
 ## The report and the baseline
 
@@ -156,4 +189,5 @@ It runs the rules on the changed questions, the skill check for a changed questi
 tests and the measure of the rules for a changed rule. QUIZ-1240.
 
 The build prints each new or changed question with no learning objective, no rationale or no approved
-explanation (QQ027, QQ028 and QQ031), and it does not fail on them. `questions:check -- --changed` does fail.
+explanation (QQ027, QQ028 and QQ031), and it does not fail on them. `questions:check -- --changed` does fail, and
+the pull request runs it.

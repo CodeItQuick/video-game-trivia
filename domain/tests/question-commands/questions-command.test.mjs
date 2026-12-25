@@ -32,6 +32,7 @@ describe('node domain/scripts/questions.mjs', { timeout: 60_000 }, () => {
             ['questions:guessability', 'node ./domain/scripts/questions.mjs guessability'],
             ['questions:regression', 'node ./domain/scripts/questions.mjs regression'],
             ['questions:report', 'node ./domain/scripts/questions.mjs report'],
+            ['questions:coverage', 'node ./domain/scripts/questions.mjs coverage'],
             ['questions:check', 'node ./domain/scripts/questions.mjs check'],
         ]);
     });
@@ -66,6 +67,14 @@ describe('node domain/scripts/questions.mjs', { timeout: 60_000 }, () => {
         expect(status).toBe(1);
     });
 
+    it('check gives the rule, the key and the repair of each failure as JSON', () => {
+        repository.writeBank([clean, { ...twice, id: 'pinnedKey123' }]);
+
+        const { findings } = JSON.parse(run('check', 'domain/src/area-questions', '--json').stdout);
+
+        expect(findings).toMatchObject([{ rule: 'QQ001', questionKey: 'pinnedKey123', question: 'area-questions/rookie.ts #2', repair: 'Write a different wrong answer' }]);
+    });
+
     it('validate-evidence checks the ledger of a bank question, and prints JSON', () => {
         const question = path.join(import.meta.dirname, '../../src/devops-questions/rookie.ts#3');
 
@@ -91,6 +100,7 @@ describe('node domain/scripts/questions.mjs', { timeout: 60_000 }, () => {
         ['an unknown command', ['judge'], 'usage: node domain/scripts/questions.mjs <'],
         ['a target that does not exist', ['lint', 'no-bank'], 'no-bank does not exist'],
         ['a target with no ledger', ['validate-evidence', PACKAGE], 'no ledger names these targets'],
+        ['coverage of the changed questions', ['coverage', '--base', 'HEAD'], 'coverage counts a whole bank'],
         ['an empty ref', ['validate-evidence', '--base', ''], "'' is not one"],
         ['a script that is no rule', ['regression', COMMAND], 'holds no rule'],
         ['a ref that git does not know', ['lint', '--base', 'no-ref'], "'no-ref' is not one"],

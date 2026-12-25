@@ -1,0 +1,103 @@
+{
+  "questionKey": "lBgUOdvJycQs",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A teacher wants a short test that finds students who can describe an app but cannot choose the next request. Which task measures that weakness?",
+  "inferredObjective": "The player can match a screening task to the skill that separated failure from success, and not to a skill that the failing students already had.",
+  "givenInformation": [
+    "The students are from outside computer science and build a small web app with ChatGPT",
+    "The teacher can coach only half of them",
+    "Earlier failing students described their app clearly",
+    "Those students did not know what to request next",
+    "The teacher wants one short entry task"
+  ],
+  "explanationOnly": [
+    "The students are from outside computer science"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "To know what to request next is to split the work into steps and order them. Only this task makes the student do that.",
+  "confidence": 0.94,
+  "inferredConcept": "A screening task must exercise the exact skill whose absence caused the failure.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "described their app clearly",
+    "they did not know what to request next"
+  ],
+  "assumedKnowledge": [
+    "The next request to an AI tool comes from a division of the work into ordered steps"
+  ],
+  "assumptions": [
+    {
+      "text": "The failing students lacked the skill to choose the next request",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A student who can order the parts of an app also knows what to request next",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The task must measure how well a student specifies an app, because clear requirements help an AI tool",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The words \"described their app clearly\" say that the failing students already had this skill."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A student who cannot produce the ordered parts shows the same gap that stopped the earlier students.",
+      "assumptions": [
+        "Ordered parts correspond to successive requests"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only task whose result differs between students with and without the described weakness.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A good description is the base of each prompt, so a weak one predicts trouble.",
+      "assumptions": [
+        "The failing students describe apps badly"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The earlier failing students described their app clearly, so they pass this task and stay hidden.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A student who knows the limits of the tool chooses more suitable requests.",
+      "assumptions": [
+        "Ignorance of the tool limits caused the failures"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "General knowledge of the tool does not show if a student can find the next step of an app.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Real chats show real behavior, and a chat with several turns can show how a student continues.",
+      "assumptions": [
+        "The chats have many turns and concern a task with several steps"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The student selects successes on any subject, and one simple request is enough for a useful result. Only special chats show the skill.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}
