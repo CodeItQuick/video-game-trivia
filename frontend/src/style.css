@@ -143,15 +143,28 @@ body {
   line-height: 1.625;
 }
 
-.question-setup p {
+.question-setup p,
+.question-setup__list {
   max-width: 35rem; /* About 75 characters of DM Sans. */
 }
 
-/* QUIZ-1344. Code, a log or a configuration. Tailwind gives `pre` its fixed-width font. */
-.question-setup__block {
+/* Tailwind removes the numbers, and Safari then reads no list. */
+.question-setup__list {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+
+/* A block or a table. */
+.question-setup__box {
   overflow-x: auto;
-  padding: 0.75rem 1rem;
-  background-color: var(--color-surface);
+  /* A shade at an edge says that more is past it. The first two layers move with the content and
+     cover the shade at the end. */
+  background:
+    linear-gradient(to right, var(--color-surface) 40%, transparent) left / 2rem 100% no-repeat local,
+    linear-gradient(to left, var(--color-surface) 40%, transparent) right / 2rem 100% no-repeat local,
+    linear-gradient(to right, var(--color-border-control), transparent) left / 0.5rem 100% no-repeat scroll,
+    linear-gradient(to left, var(--color-border-control), transparent) right / 0.5rem 100% no-repeat scroll,
+    var(--color-surface);
   border: 1px solid var(--color-border-control);
   border-radius: var(--corner-md);
   color: var(--color-text-primary);
@@ -160,9 +173,38 @@ body {
   text-align: left;
 }
 
-.question-setup__block:focus-visible {
+.question-setup__box:focus-visible {
   outline: 2px solid var(--color-text-primary);
   outline-offset: 2px;
+}
+
+/* QUIZ-1344. Code, a log or a configuration. Tailwind gives `pre` its fixed-width font. */
+.question-setup__block {
+  padding: 0.75rem 1rem;
+}
+
+/* QUIZ-1345. */
+.question-setup__table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.question-setup__table :is(th, td) {
+  min-width: 5rem; /* A narrow window scrolls the box, and does not crush a column. */
+  padding: 0.5rem 0.75rem;
+  vertical-align: top;
+}
+
+.question-setup__table tbody tr {
+  border-top: 1px solid var(--color-border);
+}
+
+.question-setup__table th {
+  font-weight: 600;
+}
+
+.question-setup__table thead th {
+  vertical-align: bottom;
 }
 
 /* ── Question and round fade ──
