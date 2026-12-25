@@ -90,6 +90,8 @@ describe('node domain/scripts/questions.mjs', { timeout: 60_000 }, () => {
 
     it('check with no ref only lists that question', () => {
         repository.writeBank([clean]);
+        // The test job of GitHub has one commit and no main.
+        repository.environment.QUESTIONS_BASE = 'HEAD';
 
         const { status, stdout } = run('check', 'domain/src/area-questions');
 
