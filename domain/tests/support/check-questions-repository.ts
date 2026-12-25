@@ -14,6 +14,8 @@ const COPIED = [
     'scripts/bank-history.mjs',
     'scripts/checks/question-check.ts',
     'scripts/checks/explanation-check.ts',
+    '../.claude/skills/reviewing-question-clarity/scripts/explanation-reviews.mjs',
+    '../.claude/skills/reviewing-question-clarity/scripts/review-schema.mjs',
     'src/question.ts',
     'src/question-key.ts',
     'src/question-intent.ts',
