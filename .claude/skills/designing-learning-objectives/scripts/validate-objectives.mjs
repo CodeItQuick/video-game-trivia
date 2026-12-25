@@ -268,11 +268,10 @@ async function main(args) {
     return problems.length + unreadable > 0 ? 1 : 0;
 }
 
+// No top-level await, because the domain commands load this file with `require`. QUIZ-1337.
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-    try {
-        process.exitCode = await main(process.argv.slice(2));
-    } catch (error) {
+    main(process.argv.slice(2)).then(code => { process.exitCode = code; }, error => {
         console.error(error.message);
         process.exitCode = 1;
-    }
+    });
 }
