@@ -32,7 +32,8 @@ Below the tables, the command lists these questions and scenarios:
 - The questions with no objective.
 - The mapped questions whose words changed after the mapping.
 - The mapped keys that the bank does not hold.
-- The scenarios of the catalogue with no question.
+- The scenarios of the catalogue with no question, when the target is a whole bank. Another file can hold a scenario that
+  one file does not use.
 
 The text shows ten places of each list. The JSON holds each key, and `places` gives the place of a key.
 
