@@ -8,19 +8,21 @@
 //   node scripts/option-parallelism.mjs domain/src/software-testing-questions
 //   node scripts/option-parallelism.mjs domain/src/software-testing-questions/senior-tester.ts
 //
-// Exits 1 when any question is flagged, so it can gate a commit.
+// Exits 1 when any question is flagged, so it can gate a commit. Only a colon that `c`
+// alone has is a flag. The voice, the opening and the connector are advice, because
+// symmetry is below a clear answer in precedence.md. QUIZ-1326.
 //
 // Two narrowing rules keep this from firing on everything:
 //
-//   1. It flags the ODD ONE OUT, so three options must agree and one must not.
+//   1. It reports the ODD ONE OUT, so three options must agree and one must not.
 //      Four options in four different shapes are fine: variety is not a tell,
 //      a lone deviation is.
-//   2. It flags only when the odd one out is `c`. A wrong answer that stands out
+//   2. It reports only when the odd one out is `c`. A wrong answer that stands out
 //      does not show the key. Only the CORRECT answer differing from all three wrong ones
 //      lets a candidate pick it without reading it.
 //
 // Pass --all to see deviations in a, b and e as well. They are reported for
-// context and never counted as flags.
+// context and never counted.
 
 import path from 'node:path';
 import { banksForGate } from '../../../../domain/scripts/read-bank.mjs';
@@ -74,6 +76,7 @@ function oddOneOut(valueByLetter) {
 }
 
 let flagged = 0;
+let advised = 0;
 let total = 0;
 
 for (const { file, questions } of banksForGate(target)) {
@@ -87,7 +90,7 @@ for (const { file, questions } of banksForGate(target)) {
         // among themselves about everything else.
         const withColon = Object.entries(options).filter(([, v]) => /\S:\s/.test(v)).map(([l]) => l);
         if (withColon.length === 1 && withColon[0] === 'c') {
-            reasons.push({ letter: 'c', text: 'punctuation: c is the only option with a colon-gloss' });
+            reasons.push({ letter: 'c', isFlag: true, text: 'punctuation: c is the only option with a colon-gloss' });
         }
 
         const voice = oddOneOut(
@@ -113,14 +116,15 @@ for (const { file, questions } of banksForGate(target)) {
 
         const leaks = reasons.filter(r => r.letter === 'c');
         const context = reasons.filter(r => r.letter !== 'c');
-        if (leaks.length) flagged++;
+        if (leaks.some(r => r.isFlag)) flagged++;
+        else if (leaks.length) advised++;
         if (leaks.length || (showAll && context.length)) {
             console.log(`${path.basename(file).padEnd(18)} #${i + 1}`);
-            for (const r of leaks) console.log(`    ${r.text}`);
+            for (const r of leaks) console.log(`    ${r.isFlag ? '' : 'advice: '}${r.text}`);
             if (showAll) for (const r of context) console.log(`    (not a tell) ${r.text}`);
         }
     });
 }
 
-console.log(`\n${flagged}/${total} questions flagged`);
+console.log(`\n${flagged}/${total} questions flagged, ${advised} with advice only`);
 process.exit(flagged ? 1 : 0);
