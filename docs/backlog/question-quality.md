@@ -4204,7 +4204,12 @@ reasons behind each wrong answer (QUIZ-1212), the guess strategies (E99), the bl
 bank changes before QUIZ-1347. The bank tickets of E103, QUIZ-1294 to QUIZ-1321, wait for the decision of QUIZ-1349.
 
 ### QUIZ-1338 · Measure the reading effort of each question
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-25. `word-budgets.json` holds the targets and the limits of section 1, and one set serves all three formats. A length is
+always a warning, and an exception with a reason accepts it. `questions:report` prints the table "Reading effort" against the targets and the
+saved baseline. Code, logs and tables count apart. A setup that loses a fact also loses its approval (QQ035), and a test holds that. The
+Vibe Coding bank has 124 words, 245 long setups and 364 long questions. Its reading grade is 4.0, below the target of 8 to 10, so its words are
+too simple and its texts are too long. QQ016 now also warns on six good questions of the regression set, because each one is past a limit.
 **Covers:** 1.1 to 1.11, 2.2, 2.3, 12.2, 12.8, 12.10
 **Discovered by:** the user on 2026-12-25. The Vibe Coding questions grew from 98 to 124 words in QUIZ-1333, and each check passed.
 
@@ -4564,7 +4569,7 @@ one. One file of 100 questions tests the new rules for less, and the other three
 | QUIZ-1333 | Pilot the new approach on the Vibe Coding quiz | E105 Teach Transferable Concepts in Developer Quizzes | P1 | Yes |
 | QUIZ-1334 | Settle the two test questions where the new reviewer disagrees with the expected result | E105 Teach Transferable Concepts in Developer Quizzes | P1 | Yes |
 | QUIZ-1335 | QQ029 asks for a claim where the guide of the assessment types does not | E101 Question Quality Regression Suite | P3 | No |
-| QUIZ-1338 | Measure the reading effort of each question | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
+| QUIZ-1338 | Measure the reading effort of each question | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
 | QUIZ-1339 | Write a question in the words of a developer | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
 | QUIZ-1340 | Give each question a technical difficulty and the knowledge that it needs | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
 | QUIZ-1341 | Keep examples of long, shallow and unnatural questions as fixed tests | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
