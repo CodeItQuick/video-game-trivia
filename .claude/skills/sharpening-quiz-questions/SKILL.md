@@ -160,6 +160,7 @@ has an example that is valid and one that is not.
 **A new question names its assessment type in `intent.assessmentType`.** Pick the type
 before you write the setup, because each type needs different facts there. The type is the
 thinking that the player does. The `format` and the look of the setup are a separate choice.
+State also `needsSoftwareKnowledge` and `reasoning`, as `docs/question-quality/difficulty.md` says.
 
 **Before you write new questions for a bank, read which types it lacks.** Run
 `node domain/scripts/question-types.mjs domain/src/<area>-questions` from the repository

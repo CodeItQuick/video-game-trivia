@@ -166,6 +166,7 @@ Others compare the key, the explanation and the objective with the ledger row.
   empty list) and `distractors` for `a`, `b` and `e`. The first entry of `essentialContext` starts with `Decisive clue:`.
   In a distractor, `misconception` says what the player misunderstands, and `whyIncorrect` names the fact of the setup. In a distractor, use `evidenceClaimId` only for a ledger row below that
   documents the belief. If none does, write `isInvented: true`.
+- `intent` also has `needsSoftwareKnowledge` and `reasoning`. `<ROOT>/docs/question-quality/difficulty.md` has the rubric for both and for `<TIER>`.
 - The assessment type follows the answers. If each answer is something that the player does, the type is `practical-application`, also when the
   choice needs a distinction. If the player says what a result supports, the type is `evidence-interpretation`.
 - The objective names what the question really asks. It is one verb: choose, diagnose, distinguish, predict,
