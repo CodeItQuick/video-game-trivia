@@ -4041,7 +4041,7 @@ its questions at random, so a player does not always get this one. PR #329.
 - Verify the lesson and quiz route, including the existing progress and replay behaviour. Document how to reuse this pattern without adding a new game or a second mastery store.
 
 ### QUIZ-1332 · Enforce the new review rules on changed questions
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-1324, QUIZ-1325, QUIZ-1326, QUIZ-1327, QUIZ-1328, QUIZ-1329
 **Discovered by:** the Vibe Coding review on 2026-12-25. A local authoring improvement is lost if the shared checks still accept a study-dependent key.
 
@@ -4052,6 +4052,12 @@ its questions at random, so a player does not always get this one. PR #329.
 - Require valid intent and objective mapping for new or materially rewritten pilot items. Reuse current review artefacts only when the text, objective, evidence and rubric version match. Avoid mass invalidation of untouched banks.
 - Run independent checks concurrently where safe. Reuse QUIZ-1322 batching without giving blind reviewers the key. Test empty changes, stale reviews, missing evidence, a passing reasoning item and a blocked recall item.
 - Report suite outcomes and runtime against the baseline. Do not require live research calls in CI or silently waive a failed review.
+
+**Shipped:** 2026-12-25. `domain/scripts/check-reviews.mjs` adds the rules QQ034 (no objective in the mapping), QQ035 (no present
+approval) and QQ036 (the review asks for a change) to `questions:check -- --changed`. `questions:check` also runs the objectives and the
+stored reviewer run of `docs/question-quality/transfer-run/`, and it ends with each question to revise, its key, its rules and a repair for
+each one. `questions:coverage` is a new command. The job `check-questions` of `checks.yml` runs the check on each pull request. The command
+takes about 4.5 s with `--changed` and about 5.3 s whole, as before. `panel-ambiguity` is a recorded known miss, which the report names.
 
 ### QUIZ-1333 · Pilot the new approach on the Vibe Coding quiz
 **Type:** Feature | **Priority:** P1
@@ -4219,6 +4225,6 @@ miss is `panel-ambiguity`, and `docs/question-quality/transfer-cases.md` names i
 | QUIZ-1329 | Measure coverage and missed opportunities in an existing bank | E105 Teach Transferable Concepts in Developer Quizzes | P2 | Yes |
 | QUIZ-1330 | Measure learning on a different example | E105 Teach Transferable Concepts in Developer Quizzes | P2 | Yes |
 | QUIZ-1331 | Practise a lesson concept in a fresh quiz scenario | E105 Teach Transferable Concepts in Developer Quizzes | P2 | Yes |
-| QUIZ-1332 | Enforce the new review rules on changed questions | E105 Teach Transferable Concepts in Developer Quizzes | P1 | No |
+| QUIZ-1332 | Enforce the new review rules on changed questions | E105 Teach Transferable Concepts in Developer Quizzes | P1 | Yes |
 | QUIZ-1333 | Pilot the new approach on the Vibe Coding quiz | E105 Teach Transferable Concepts in Developer Quizzes | P1 | No |
 | QUIZ-1334 | Settle the two test questions where the new reviewer disagrees with the expected result | E105 Teach Transferable Concepts in Developer Quizzes | P1 | Yes |
