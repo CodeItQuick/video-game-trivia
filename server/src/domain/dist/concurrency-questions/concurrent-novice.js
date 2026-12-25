@@ -764,10 +764,10 @@ const concurrentNoviceQuestions = [
         e: 'A thread livelock',
         mmr: 100,
         tags: ['Races & Atomicity', 'Check-Then-Use Kind'],
-        explanation: 'A study of Linux kernel patches found that kernel races are the most common root cause of time-of-check to time-of-use bugs. These bugs are atomicity violations. The check and the use must happen as one step, and another thread runs between them.',
+        explanation: 'The check and the copy must happen as one step, and here another thread writes between them. That is an atomicity violation. It is not an order violation, because the other thread can write before the check or after the copy with no harm to this copy. No thread waits or retries, so it is no deadlock or livelock. When you check a shared value and then use it, copy it one time or hold a lock over both steps. In a study of Linux kernel patches, kernel races were the most common root cause of these check-then-use bugs.',
         intent: {
-            learningObjective: 'Diagnose a check and a use that another thread can separate as an atomicity violation.',
-            assessmentType: 'diagnosis',
+            learningObjective: 'Classify a check and a use that another thread can separate as an atomicity violation.',
+            assessmentType: 'conceptual-understanding',
             intendedAudience: 'a novice in concurrency',
             requiredKnowledge: ['threads can share memory', 'what an atomic operation is', 'how to read an if statement and a copy in C'],
             essentialContext: ['Decisive clue: another thread changes the length after the check and before the copy', 'the check and the copy both read the length'],

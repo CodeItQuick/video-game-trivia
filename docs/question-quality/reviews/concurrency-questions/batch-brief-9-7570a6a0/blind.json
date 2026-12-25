@@ -1,0 +1,31 @@
+{
+  "bank": "concurrency-questions",
+  "file": "concurrent-novice.ts",
+  "seed": "1798216467182",
+  "questions": [
+    {
+      "position": 67,
+      "questionKey": "egeKgcbPDQfG",
+      "setup": "A Linux kernel function copies a message:\n```c\nif (msg->length > BUFFER_SIZE)\n    return -EINVAL;\nmemcpy(buffer, msg->data, msg->length);\n```\nAnother thread changes the length after the check and before the copy.",
+      "question": "What kind of concurrency bug is that check-then-use?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "An atomicity violation"
+        },
+        {
+          "label": "B",
+          "text": "An order violation"
+        },
+        {
+          "label": "C",
+          "text": "A lock deadlock"
+        },
+        {
+          "label": "D",
+          "text": "A thread livelock"
+        }
+      ]
+    }
+  ]
+}

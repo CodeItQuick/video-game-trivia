@@ -1,0 +1,100 @@
+{
+  "questionKey": "egeKgcbPDQfG",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One function in the Linux kernel that checks a message length and then copies the message.",
+      "inEvidence": "Time-of-check to time-of-use bugs in the kernel, from Linux kernel patches and from Linux 6.8 and FreeBSD 14.1. Kernel code only.",
+      "standing": "match",
+      "explanation": "The setup says \"A Linux kernel function\", so the case is inside the boundary \"Kernel code only\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Another thread changes the length after the check and before the copy that uses it.",
+      "inEvidence": "Kernel races that cause time-of-check to time-of-use bugs on check-then-use operations.",
+      "standing": "match",
+      "explanation": "The `if` is the check, the `memcpy` is the use, and the write of the other thread between them is the race. This is the situation that the claim describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The class of the bug is an atomicity violation.",
+      "inEvidence": "\"these bugs are atomicity violations on check-then-use operations\"",
+      "standing": "match",
+      "explanation": "The question asks for the kind of bug, and the claim gives that same classification. The question does not ask about frequency or harm.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The write of another thread between the check and the copy makes the check-then-use a concurrency bug.",
+      "inEvidence": "Kernel races are the root cause, and the time-of-check to time-of-use bugs are the result.",
+      "standing": "match",
+      "explanation": "Both go from the race to the check-then-use bug.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names the Linux kernel and makes no statement about other code.",
+      "inEvidence": "Kernel code only. Another claim covers check-then-act in Java collections.",
+      "standing": "match",
+      "explanation": "The limit that matters is the kernel, and the setup states it. The counts of the tool do not change the classification.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The bug is an atomicity violation, with no hedge.",
+      "inEvidence": "The claim states the classification with no hedge. The grade is moderate.",
+      "standing": "match",
+      "explanation": "The words \"these bugs are atomicity violations\" are as definite as the answer. The setup also states the interleaving, so the case has no open fact.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A study of Linux kernel patches, then a static tool that found 351 real bugs in Linux 6.8 and FreeBSD 14.1\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The setup states that another thread changes the length between the two steps, and the question asks for the name of that bug.",
+      "inEvidence": "An analysis of patches names kernel races as the most common root cause and classifies the bugs.",
+      "severity": "none",
+      "explanation": "The question asks for a classification, \"What kind of concurrency bug\", and predicts no effect from a correlation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One function has an atomicity violation.",
+      "inEvidence": "The claim classifies check-then-use bugs from kernel races as atomicity violations.",
+      "severity": "none",
+      "explanation": "The classification applies to each bug of this kind. It is not an average or a rate that the question applies to one case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No statement about how often such bugs occur.",
+      "inEvidence": "Races are \"the most common root cause\" of these bugs.",
+      "severity": "none",
+      "explanation": "The setup gives the race as a fact, so the question does not turn \"most common\" into \"always\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The bug is named from the code and from the stated write of another thread.",
+      "inEvidence": "A classification of kernel bugs, with no difference between scores.",
+      "severity": "none",
+      "explanation": "The facts of the case decide the answer. The question uses no measured difference across tasks to explain a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A function in the Linux kernel.",
+      "inEvidence": "Kernel code only, from Linux and FreeBSD.",
+      "severity": "none",
+      "explanation": "The question stays with the studied system and does not extend the finding to application code.",
+      "suggestedFix": ""
+    }
+  ]
+}

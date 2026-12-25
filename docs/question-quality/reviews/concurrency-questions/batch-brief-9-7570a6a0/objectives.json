@@ -1,0 +1,56 @@
+{
+  "bank": "concurrency-questions",
+  "file": "concurrent-novice.ts",
+  "questions": [
+    {
+      "position": 67,
+      "questionKey": "egeKgcbPDQfG",
+      "setup": "A Linux kernel function copies a message:\n```c\nif (msg->length > BUFFER_SIZE)\n    return -EINVAL;\nmemcpy(buffer, msg->data, msg->length);\n```\nAnother thread changes the length after the check and before the copy.",
+      "question": "What kind of concurrency bug is that check-then-use?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "An atomicity violation"
+        },
+        {
+          "label": "B",
+          "text": "An order violation"
+        },
+        {
+          "label": "C",
+          "text": "A lock deadlock"
+        },
+        {
+          "label": "D",
+          "text": "A thread livelock"
+        }
+      ],
+      "written": {
+        "learningObjective": "Classify a check and a use that another thread can separate as an atomicity violation.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "threads can share memory",
+          "what an atomic operation is",
+          "how to read an if statement and a copy in C"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can classify a race in which another thread interferes between a check and the use that relies on it.",
+        "inferredConcept": "Atomicity violation: steps that must run as one indivisible unit are open to interference from another thread",
+        "selectedReason": "The check and the copy are correct only if no other thread changes the length between them. The code does not make the two steps one atomic unit, and another thread writes between them. That is the definition of an atomicity violation.",
+        "solutionMethod": "relevant-knowledge",
+        "decisiveClues": [
+          "Another thread changes the length after the check and before the copy.",
+          "check-then-use"
+        ],
+        "assumedKnowledge": [
+          "An atomicity violation is interference inside a sequence of steps that must be indivisible.",
+          "An order violation is a failure of a required order between operations of different threads, such as a use before the initialization.",
+          "Deadlock and livelock are failures in which threads make no progress."
+        ],
+        "giveaways": []
+      }
+    }
+  ],
+  "withoutIntent": []
+}

@@ -1,0 +1,77 @@
+{
+  "bank": "concurrency-questions",
+  "file": "concurrent-novice.ts",
+  "seed": "1798216467182",
+  "promptVersion": "reviewer-brief-9",
+  "date": "2026-12-25T16:35:30.292Z",
+  "results": [
+    {
+      "bank": "concurrency-questions",
+      "file": "concurrent-novice.ts",
+      "position": 67,
+      "questionKey": "egeKgcbPDQfG",
+      "tags": [
+        "Races & Atomicity",
+        "Check-Then-Use Kind"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.97,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The write of the other thread arrives at the wrong time, so the bug is about the order of the events.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The words \"after the check and before the copy\" put the write inside a sequence of one thread. A write before the check or after the copy is harmless, so no fixed order between the threads is required."
+        }
+      ],
+      "inferredObjective": "The player can classify a race in which another thread interferes between a check and the use that relies on it.",
+      "inferredConcept": "Atomicity violation: steps that must run as one indivisible unit are open to interference from another thread",
+      "solutionMethod": "relevant-knowledge",
+      "decisiveClues": [
+        "Another thread changes the length after the check and before the copy.",
+        "check-then-use"
+      ],
+      "assumedKnowledge": [
+        "An atomicity violation is interference inside a sequence of steps that must be indivisible.",
+        "An order violation is a failure of a required order between operations of different threads, such as a use before the initialization.",
+        "Deadlock and livelock are failures in which threads make no progress."
+      ],
+      "judged": {
+        "difficulty": "Intermediate",
+        "readingEffort": "low",
+        "developerFindsAnswer": true,
+        "outsiderFindsAnswer": false,
+        "removableSentences": [],
+        "unclearPhrases": []
+      },
+      "measured": {
+        "setupWords": 19,
+        "questionWords": 8,
+        "answerWords": 12,
+        "totalWords": 39,
+        "removableWords": 0
+      },
+      "intentFindings": [
+        {
+          "about": "difficulty",
+          "explanation": "The reviewer judged Intermediate, and the tier junior asks for Beginner.",
+          "recommendation": "Change the technical reasoning to Beginner, as docs/question-quality/difficulty.md says, and do not make the text longer for it. If the objective needs the other level, write the question for that tier."
+        }
+      ],
+      "categories": [
+        "distractor-quality"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    }
+  ]
+}

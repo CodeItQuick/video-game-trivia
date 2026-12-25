@@ -1,0 +1,51 @@
+{
+  "bank": "concurrency-questions",
+  "file": "concurrent-novice.ts",
+  "results": [
+    {
+      "position": 67,
+      "questionKey": "egeKgcbPDQfG",
+      "explanationKey": "5BMwVW+DmikH",
+      "promptVersion": "explanation-brief-2",
+      "status": "revise",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "A check and the use that relies on it must happen as one step, or another thread can run between them and make the check worthless.",
+        "situation": "A reviewer must accept or reject a fix for a crash in a session cache. The fix replaces a plain map with a map that locks inside each method. The code still calls `has(key)` and then `get(key)`, and a cleanup thread removes expired keys.",
+        "action": "Reject the fix. Each call is safe alone, but the two calls are not one step, so the cleanup thread can remove the key between them. Use one call that gets the value or reports that it is absent, or hold one lock across both calls.",
+        "difference": "The task is to judge a proposed fix, not to name a bug. The deciding fact is that locks exist but each one covers only one call, while the question has no lock and states the interleaving.",
+        "stopsWhere": "A worker thread uses a configuration object before the main thread creates it. The use is already one step, so the principle gives no advice. The threads need a guaranteed order.",
+        "kind": "new-situation"
+      },
+      "failures": [
+        {
+          "check": "answers-distractor",
+          "reason": "A player who picked \"An order violation\" can think that the write came at the wrong time, so the order was wrong. The explanation never says that no fixed order between the two threads is needed here, so this player does not learn why the choice is wrong.",
+          "suggestedFix": "Add one short sentence: the other thread can write before the check or after the copy with no harm to this copy, so the code needs no fixed order between the threads."
+        },
+        {
+          "check": "starts-with-principle",
+          "reason": "The first words are \"A study of Linux kernel patches found\". The first two sentences give the study and the label, and the deciding idea, \"must happen as one step\", comes only in the third sentence.",
+          "suggestedFix": "Move the last sentence to the start, and put the study after it."
+        }
+      ]
+    },
+    {
+      "position": 67,
+      "questionKey": "egeKgcbPDQfG",
+      "explanationKey": "ZnBgf1rHavJR",
+      "promptVersion": "explanation-brief-2",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "transfer": {
+        "principle": "When several steps are correct only as one unit, a write from another thread between them breaks the result. Take one private copy of the shared data, or hold a lock over all the steps.",
+        "situation": "A service reads a database host from a shared settings object, and then reads the password with a second call. An administrator job replaces both values during a credential rotation. Each single read and write is thread-safe, but sometimes the service connects to the new host with the old password.",
+        "action": "Treat the two reads as one step. Read one immutable settings snapshot that holds both values, or hold the same lock over both reads and over the replacement of both values.",
+        "difference": "The task is to repair a design, not to name a bug. The deciding fact is that two related values must come from the same version. There is no check of a value before its use, and no value is read twice.",
+        "stopsWhere": "A worker thread uses a connection before the startup thread creates it. A lock over the steps of each thread does not make the creation occur first. That failure needs a signal or a join that enforces the order.",
+        "kind": "new-situation"
+      },
+      "failures": []
+    }
+  ]
+}

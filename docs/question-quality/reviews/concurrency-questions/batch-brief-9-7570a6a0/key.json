@@ -1,0 +1,65 @@
+{
+  "bank": "concurrency-questions",
+  "file": "concurrent-novice.ts",
+  "seed": "1798216467182",
+  "questions": [
+    {
+      "position": 67,
+      "questionKey": "egeKgcbPDQfG",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Races & Atomicity",
+        "Check-Then-Use Kind"
+      ],
+      "intent": {
+        "learningObjective": "Classify a check and a use that another thread can separate as an atomicity violation.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a novice in concurrency",
+        "requiredKnowledge": [
+          "threads can share memory",
+          "what an atomic operation is",
+          "how to read an if statement and a copy in C"
+        ],
+        "essentialContext": [
+          "Decisive clue: another thread changes the length after the check and before the copy",
+          "the check and the copy both read the length"
+        ],
+        "misconceptionTested": "a bug that depends on when a thread runs is always an order violation",
+        "evidenceClaimIds": [
+          "concurrency-110"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Each bug that depends on when a thread runs is an order violation.",
+            "whyPlausible": "The bug appears only when the other thread runs at one moment.",
+            "whyIncorrect": "No order of the two threads is required here. The other thread can run before the check or after the copy, and not between them.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A deadlock is any harmful contact between two threads.",
+            "whyPlausible": "A deadlock is the best known concurrency bug, and two threads are in this one.",
+            "whyIncorrect": "The code takes no lock, and neither thread waits for the other.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Two threads that disturb each other are in a livelock.",
+            "whyPlausible": "In a livelock, the threads also react to changes that the other one makes.",
+            "whyIncorrect": "In a livelock, no thread makes progress. Here the function continues and copies with the wrong length.",
+            "isInvented": true
+          }
+        ],
+        "needsSoftwareKnowledge": true,
+        "reasoning": "apply"
+      }
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "explanationKey": "ZnBgf1rHavJR",
+  "promptVersion": "explanation-brief-2",
+  "strongestDistractor": "a",
+  "transfer": {
+    "principle": "When several steps are correct only as one unit, a write from another thread between them breaks the result. Take one private copy of the shared data, or hold a lock over all the steps.",
+    "situation": "A service reads a database host from a shared settings object, and then reads the password with a second call. An administrator job replaces both values during a credential rotation. Each single read and write is thread-safe, but sometimes the service connects to the new host with the old password.",
+    "action": "Treat the two reads as one step. Read one immutable settings snapshot that holds both values, or hold the same lock over both reads and over the replacement of both values.",
+    "difference": "The task is to repair a design, not to name a bug. The deciding fact is that two related values must come from the same version. There is no check of a value before its use, and no value is read twice.",
+    "stopsWhere": "A worker thread uses a connection before the startup thread creates it. A lock over the steps of each thread does not make the creation occur first. That failure needs a signal or a join that enforces the order.",
+    "kind": "new-situation"
+  },
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "It says \"That is an atomicity violation\", which is the marked answer, and it rejects the three other bug types. No sentence supports another answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "\"The check and the copy\" and \"another thread writes between them\" match the displayed code and its last sentence. The order violation, the deadlock and the livelock are all displayed answers, and the text names them by words and not by position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the reason: the two steps \"must happen as one step, and here another thread writes between them\". That connects the scenario to the meaning of an atomicity violation.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A player who picked the order violation reads that the other thread \"can write before the check or after the copy with no harm to this copy\". So no fixed order between the threads is necessary, and only the interruption does harm.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "Only the last sentence reports research, and it starts with \"In a study of Linux kernel patches\". Its claim about the most common root cause matches the evidence. The advice to copy the value or hold a lock stands before it and is not attributed to the study.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "The limit that matters is \"Kernel code only\", and the explanation names \"Linux kernel patches\" and \"kernel races\". The counts of the static tool do not change how a player classifies this bug.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "It gives a practical action: \"When you check a shared value and then use it, copy it one time or hold a lock over both steps.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already says that another thread changes the length \"after the check and before the copy\". The statement that no thread waits or retries follows from the displayed code, which has no lock and no loop.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-cause",
+      "passes": true,
+      "reason": "The study sentence reports that races were the most common root cause, which the claim itself says. The explanation gives no further story about why races were the most common.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "starts-with-principle",
+      "passes": true,
+      "reason": "The first sentence gives the general idea, \"must happen as one step\", and the deciding fact, \"another thread writes between them\". The second sentence names the bug. The study comes last.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "transfers",
+      "passes": true,
+      "reason": "The idea that steps must act as one unit, with one copy or one lock over all of them, decides the repair of two related settings that a rotation can separate. That case has no check-then-use and asks for a design action.",
+      "suggestedFix": ""
+    }
+  ]
+}
