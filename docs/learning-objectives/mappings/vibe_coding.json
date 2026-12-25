@@ -1,0 +1,21 @@
+{
+  "area": "vibe_coding",
+  "questions": [
+    {
+      "questionKey": "vt6yoQqEpmRL",
+      "version": "vt6yoQqEpmRL",
+      "file": "junior.ts",
+      "objectiveId": "vibe_coding.name-what-a-passed-check-did-not-see",
+      "scenarioId": "vibe_coding.name-what-a-passed-check-did-not-see.image-text"
+    }
+  ],
+  "lessons": [
+    {
+      "lessonId": "silent-failures",
+      "exampleClaimId": "vibe_coding-100",
+      "objectiveId": "vibe_coding.name-what-a-passed-check-did-not-see",
+      "scenarioId": "vibe_coding.name-what-a-passed-check-did-not-see.same-screenshot",
+      "questionKey": "vt6yoQqEpmRL"
+    }
+  ]
+}

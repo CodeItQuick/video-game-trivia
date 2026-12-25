@@ -65,3 +65,28 @@ situations practice them. E105 made this folder. It is authoring data. No player
 - A question with no entry is unmapped. A report says so, and never guesses an objective.
 - A cosmetic edit keeps `questionKey` and changes `version`, as ADR 0006 says.
 - The blind form of a question holds nothing of these two files.
+
+## The link to a lesson
+
+A mapping can also hold the list `lessons`, beside `questions`. Each entry joins the worked example of a lesson to one
+scored question on the same objective. QUIZ-1331.
+
+```json
+{
+  "lessons": [
+    {
+      "lessonId": "the id of a lesson in domain/src/lessons/",
+      "exampleClaimId": "vibe_coding-100",
+      "objectiveId": "vibe_coding.short-kebab-name",
+      "scenarioId": "vibe_coding.short-kebab-name.second-situation",
+      "questionKey": "the key of a question in the list `questions`"
+    }
+  ]
+}
+```
+
+- `exampleClaimId` names the finding whose `aside` holds the worked example.
+- `scenarioId` is the situation of the worked example. The question must have a different one.
+- `validate-objectives.mjs` checks that the lesson, the example and the question exist. It compares only the ids of the
+  situations, so read the two texts beside each other.
+- The list is optional, and it holds no result of a player. The progress and the answers stay in their present stores.
