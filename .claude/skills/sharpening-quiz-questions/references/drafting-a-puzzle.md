@@ -152,6 +152,6 @@ changes no reasoning (`context-checklist.md`, section 9). The targets for the le
 4. Say the takeaway in one sentence with no name of a study. If you cannot, the question teaches a statistic.
 5. Read the setup one time, and name the decision that the question asks for. If you cannot, cut or split it.
 
-**What a script sees.** `question-friction.mjs` fails a long question with no setup, and `short-form-stats.mjs` fails a
-short one. No script sees that a setup lost one necessary fact, because each sentence that stays is correct. Step 2 of
+**What a script sees.** `question-friction.mjs` fails a question of more than 10 words with no setup. `short-form-stats.mjs` fails one of 8 words or fewer,
+in the short form only. Each other question passes both when its setup is gone. No script sees that a setup lost one necessary fact, because each sentence that stays is correct. Step 2 of
 this list, the eval `catches-a-removed-fact` and the blind review find that.
