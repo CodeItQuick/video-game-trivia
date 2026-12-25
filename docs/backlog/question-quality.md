@@ -597,18 +597,6 @@ no study. They got another type to pass the rule. The review of the objectives t
 - A test holds both cases
 - `junior.ts#22`, `junior.ts#91` and `mid.ts#87` of the Vibe Coding bank have the type `evidence-interpretation` again, with a new review of the objective
 
-### QUIZ-1352 · Stop two rules that flag correct text in the effort group
-**Type:** Bug | **Priority:** P3
-**Discovered by:** QUIZ-1341 on 2026-12-25. QQ007 flags a semicolon in two good questions, `dev-questions/mid-level-developer.ts#23` and
-`#96`. QQ010 flags a correct technical name as an unknown acronym in one question of the measurement half. An author gets a warning with nothing
-to correct.
-
-**Value alone:** a warning of these two rules names a real defect.
-
-**Acceptance Criteria:**
-- Neither rule gives these three flags, and `measure-rules.mjs` shows no lost defect in either group
-- The author of the correction does not read `effort-held-out-questions.ts`. The product names in the banks are enough for QQ010
-
 ### QUIZ-1351 · Correct the minor findings of the E105 review
 **Type:** Bug | **Priority:** P2
 **Discovered by:** the adversarial review of E105 on 2026-12-25. `docs/notes/2026-12-25-e105-adversarial-review.md` holds the place, the
@@ -4456,7 +4444,15 @@ one. One file of 100 questions tests the new rules for less, and the other three
 - QUIZ-1294 to QUIZ-1321 name the new procedure, or this ticket closes them with the reason
 
 ### QUIZ-1350 · Give a ten-question quiz a planned mix of difficulty
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-25. Each quiz on one bank draws two junior, five mid and three senior questions, in a random order. `DIFFICULTY_MIX` in
+`tiered-questioner.ts` holds the mix. A repeated mistake takes the place of the nearest planned question, a drafted topic comes before the mix, and
+the nearest tier fills a short one. The role tests keep their climb. The quizzes with no tiers do not change: `folklore`, `grade-the-claim`,
+`mbti`, `leadership` and `work-style`.
+**Staff questions** stay reachable in the role tests, for a player who reached that tier, after a mistake on one, and when the other tiers are used
+up. The `frontend` bank is in no role test. A player of that bank meets a staff question after about 30 quizzes, or earlier with a topic.
+**Titles:** the planned mix gives fewer points, so the user chose lower title limits. They changed in the developer quiz and in 21 others. A
+branch still needs the points of six staff questions, so in most banks it needs two quizzes or more.
 **Depends on:** QUIZ-1340
 **Covers:** 6.7, 6.9
 **Discovered by:** the user on 2026-12-25. The criteria ask for two Beginner, five Intermediate and three Advanced questions. The quiz draws at random.
@@ -4468,6 +4464,36 @@ one. One file of 100 questions tests the new rules for less, and the other three
 - A drafted topic, a repeated mistake and a tier with too few unseen questions still work, and a test covers each one
 - The role test and the skill rating keep their own order. The ticket says which quizzes use the mix
 - Staff questions stay reachable, and the ticket says how
+
+### QUIZ-1352 · Stop two rules that flag correct text in the effort group
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-25. QQ010 accepts 18 products, protocols and web standards that developers know by their letters, a name such as
+SWE-agent, and one definition for a list of names. It flags 264 bank questions in place of 327, and no rule lost a defect in either group. QQ007
+did not change, because its two flags are correct: 52 keys in the banks have a semicolon, and no wrong answer has one. The user decided to
+keep the rule. The two examples name the tell, and QUIZ-1353 rewords the keys.
+**Discovered by:** QUIZ-1341 on 2026-12-25. QQ007 flags a semicolon in two good questions, `dev-questions/mid-level-developer.ts#23` and
+`#96`. QQ010 flags a correct technical name as an unknown acronym in one question of the measurement half. An author gets a warning with nothing
+to correct.
+
+**Value alone:** a warning of these two rules names a real defect.
+
+**Acceptance Criteria:**
+- Neither rule gives these three flags, and `measure-rules.mjs` shows no lost defect in either group
+- The author of the correction does not read `effort-held-out-questions.ts`. The product names in the banks are enough for QQ010
+
+### QUIZ-1353 · Reword the 52 keys that a semicolon shows
+**Type:** Bug | **Priority:** P2
+**Discovered by:** QUIZ-1352 on 2026-12-25. In all banks, 52 correct answers have a semicolon, and none of the wrong answers has one. 47 are in
+`dev-questions/mid-level-developer.ts`, 3 in `dev-questions/junior-developer.ts`, 1 in `llm-apis-questions/mid.ts` and 1 in
+`observability-questions/service-owner.ts`. A player who picks the semicolon is always right.
+
+**Value alone:** a player must know the subject to answer these 52 questions.
+
+**Acceptance Criteria:**
+- No key has a semicolon that its wrong answers do not have. The key and the wrong answers join two halves in the same way, for example with "while"
+- QQ007 names none of the 52 questions, also not for a comma or a colon
+- The meaning, the position and the objective of each question stay the same, and each changed question passes the checks of `workflow.md`
+- The two copies in `effort-tuning-questions.ts` keep their text, because they are fixed examples
 
 ---
 
@@ -4619,6 +4645,7 @@ one. One file of 100 questions tests the new rules for less, and the other three
 | QUIZ-1347 | Rewrite one Vibe Coding file as the pilot | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
 | QUIZ-1348 | Let developers judge the rewritten questions | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
 | QUIZ-1349 | Decide on the other files and the other banks | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
-| QUIZ-1350 | Give a ten-question quiz a planned mix of difficulty | E106 Reduce Reading Effort and Increase Technical Depth | P3 | No |
+| QUIZ-1350 | Give a ten-question quiz a planned mix of difficulty | E106 Reduce Reading Effort and Increase Technical Depth | P3 | Yes |
 | QUIZ-1351 | Correct the minor findings of the E105 review | E101 Question Quality Regression Suite | P2 | No |
-| QUIZ-1352 | Stop two rules that flag correct text in the effort group | E106 Reduce Reading Effort and Increase Technical Depth | P3 | No |
+| QUIZ-1352 | Stop two rules that flag correct text in the effort group | E106 Reduce Reading Effort and Increase Technical Depth | P3 | Yes |
+| QUIZ-1353 | Reword the 52 keys that a semicolon shows | E106 Reduce Reading Effort and Increase Technical Depth | P2 | No |

@@ -503,14 +503,14 @@ fastify.get('/api/', async function (request, reply) {
             questionerForPlayer(questionerType, noneAnswered, gotWrong, drafted));
     }
 
-    // QUIZ-153. This is where the two formats part. A branch sitting samples
-    // the whole bank; the role test climbs, and its thirteen branch questioners
+    // QUIZ-153. This is where the two formats part. A branch sitting draws the
+    // planned mix of tiers (QUIZ-1350); the role test climbs, and its thirteen branch questioners
     // must keep climbing because RoleTrackQuestioner drives them through
     // resumeAt, which a random draw ignores.
-    const canDrawAtRandom = typeof questioner.drawEveryTierAtRandom === 'function';
-    const isRandomDraw = !roleTest && canDrawAtRandom;
-    if (isRandomDraw) {
-        questioner.drawEveryTierAtRandom();
+    const canDrawMix = typeof questioner.drawPlannedMix === 'function';
+    const isMixDrawn = !roleTest && canDrawMix;
+    if (isMixDrawn) {
+        questioner.drawPlannedMix();
     }
 
     // QUIZ-075. A player with no stored tier, and a quiz with no tiers at all,

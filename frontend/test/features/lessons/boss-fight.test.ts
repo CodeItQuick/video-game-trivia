@@ -60,6 +60,13 @@ describe('BossFight', () => {
     expect(segments).toBe(4);
   });
 
+  // QUIZ-1336.
+  it('puts the setup before the question', () => {
+    const wrapper = mountFight();
+    const texts = wrapper.findAll('.question-setup, .boss-question').map(element => element.text());
+    expect(texts).toEqual(['Setup 1.', 'Question 1?']);
+  });
+
   // QUIZ-704.
   it('announces each answer, and the end of the hearts, from one live region', async () => {
     const wrapper = mountOneQuestionFight();

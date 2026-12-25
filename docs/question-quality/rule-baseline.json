@@ -48,7 +48,7 @@
         "QQ010": {
             "severity": "Warning",
             "category": "comprehension",
-            "settings": "fdc15c3ca89c"
+            "settings": "4cfa35b4c8d2"
         },
         "QQ012": {
             "severity": "Review",
@@ -58,22 +58,22 @@
         "QQ013": {
             "severity": "Warning",
             "category": "comprehension",
-            "settings": "fdc15c3ca89c"
+            "settings": "4cfa35b4c8d2"
         },
         "QQ015": {
             "severity": "Warning",
             "category": "comprehension",
-            "settings": "fdc15c3ca89c"
+            "settings": "4cfa35b4c8d2"
         },
         "QQ016": {
             "severity": "Warning",
             "category": "brevity",
-            "settings": "fdc15c3ca89c"
+            "settings": "4cfa35b4c8d2"
         },
         "QQ017": {
             "severity": "Review",
             "category": "comprehension",
-            "settings": "fdc15c3ca89c"
+            "settings": "4cfa35b4c8d2"
         },
         "QQ020": {
             "severity": "Review",

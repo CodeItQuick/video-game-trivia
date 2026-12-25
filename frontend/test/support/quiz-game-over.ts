@@ -10,6 +10,7 @@ import { frontendQuizDefinition } from '../../src/quizzes/frontend-specialisatio
 import { securityQuizDefinition } from '../../src/quizzes/security/security-quiz.definition';
 import { softwareTestingQuizDefinition } from '../../src/quizzes/software-testing/software-testing-quiz.definition';
 import { systemDesignQuizDefinition } from '../../src/quizzes/system-design/system-design-quiz.definition';
+import { vibeCodingQuizDefinition } from '../../src/quizzes/vibe-coding/vibe-coding-quiz.definition';
 
 import LeadershipGameOver from '../../src/quizzes/leadership/GameOver.vue';
 import MbtiGameOver from '../../src/quizzes/mbti/GameOver.vue';
@@ -71,13 +72,13 @@ export const rankedGameOvers: RankedGameOver[] = [
     intro: 'You completed the Developer Quiz by answering 10 questions!',
     bands: [
       { below: 2000, rank: 'Learning the Basics' },
-      { below: 2500, rank: 'Junior Developer' },
-      { below: 3000, rank: 'Mid-Level Developer' },
-      { below: 3500, rank: 'Senior Developer' },
-      { below: 4000, rank: 'Staff Engineer' },
-      { below: 4500, rank: 'Principal Engineer' },
-      { below: 5000, rank: 'Distinguished Engineer' },
-      { below: 5500, rank: 'Technical Fellow' },
+      { below: 2250, rank: 'Junior Developer' },
+      { below: 2500, rank: 'Mid-Level Developer' },
+      { below: 2800, rank: 'Senior Developer' },
+      { below: 3100, rank: 'Staff Engineer' },
+      { below: 3300, rank: 'Principal Engineer' },
+      { below: 3500, rank: 'Distinguished Engineer' },
+      { below: 3650, rank: 'Technical Fellow' },
       { below: Infinity, rank: '\u{1F3C6} Tech Legend' },
     ],
   },
@@ -87,10 +88,10 @@ export const rankedGameOvers: RankedGameOver[] = [
     intro: 'You completed the DevOps & Cloud Quiz by answering 10 questions!',
     bands: [
       { below: 2000, rank: 'On-Call Rookie' },
-      { below: 2500, rank: 'Site Reliability Engineer' },
-      { below: 3000, rank: 'Senior SRE' },
-      { below: 3500, rank: 'Platform Engineer' },
-      { below: 4000, rank: 'Staff Platform Engineer' },
+      { below: 2400, rank: 'Site Reliability Engineer' },
+      { below: 2850, rank: 'Senior SRE' },
+      { below: 3250, rank: 'Platform Engineer' },
+      { below: 3700, rank: 'Staff Platform Engineer' },
       { below: Infinity, rank: '\u{1F525} Reliability Legend' },
     ],
   },
@@ -167,6 +168,20 @@ export const rankedGameOvers: RankedGameOver[] = [
       { below: 3500, rank: 'Staff Architect' },
       { below: 4000, rank: 'Distinguished Architect' },
       { below: Infinity, rank: '\u{1F3C6} Systems Legend' },
+    ],
+  },
+  // Stands for the twenty quizzes whose tiers are worth 100, 200, 300 and 400.
+  {
+    id: 'vibe-coding',
+    component: vibeCodingQuizDefinition.gameOverComponent,
+    intro: 'You completed the Vibe Coding Quiz by answering 10 questions!',
+    bands: [
+      { below: 2000, rank: 'Aspiring Vibe Coder' },
+      { below: 2400, rank: 'Junior Vibe Coder' },
+      { below: 2850, rank: 'Mid-level Vibe Coder' },
+      { below: 3250, rank: 'Senior Vibe Coder' },
+      { below: 3700, rank: 'Staff Vibe Coder' },
+      { below: Infinity, rank: '\u{1F3C6} Vibe Architect' },
     ],
   },
 ];

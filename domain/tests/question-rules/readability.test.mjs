@@ -32,6 +32,7 @@ it.each([
     ['a target with this name', { setup: 'Your team has a target called SLO.' }],
     ['a sentence that says what it is', { setup: 'The SLO is a target.' }],
     ['a sentence that says what it means', { setup: 'SLO means a target.' }],
+    ['one gloss for a list of two', { setup: 'Your team tracks SLO and SLI, two targets.' }],
     ['a question that asks for its meaning', { question: 'What does SLO stand for?' }],
 ])('QQ010 accepts %s', (_, change) => {
     const issues = issuesOf(acronyms, { ...base, ...change });
@@ -42,6 +43,8 @@ it.each([
 it.each([
     ['a known plural with a number', 'GPT-4 calls two APIs.'],
     ['a name with small letters', 'SWE-bench runs on GitHub.'],
+    ['a name with a small word', 'You start SWE-agent on the task.'],
+    ['a product and a protocol', 'The client uses JDBC and MQTT.'],
     ['code', 'You set `SLO` in the file.'],
 ])('QQ010 does not read %s as an unknown acronym', (_, setup) => {
     const issues = issuesOf(acronyms, { ...base, setup });
@@ -69,6 +72,15 @@ it.each([
     const issues = issuesOf(acronyms, { ...base, setup });
 
     expect(issues.map(({ field }) => field)).toEqual(['setup']);
+});
+
+it('QQ010 does not take the clause after a list for its gloss', () => {
+    const issues = issuesOf(acronyms, { ...base, setup: 'After you miss the SLO and SLI, two teams wait.' });
+
+    expect(issues.map(({ message }) => message)).toEqual([
+        "'SLO' has no definition in the question, and it is not a known acronym",
+        "'SLI' has no definition in the question, and it is not a known acronym",
+    ]);
 });
 
 it('QQ010 accepts a gloss between two commas after the start of the sentence', () => {

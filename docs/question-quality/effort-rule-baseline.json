@@ -48,7 +48,7 @@
         "QQ010": {
             "severity": "Warning",
             "category": "comprehension",
-            "settings": "fdc15c3ca89c"
+            "settings": "4cfa35b4c8d2"
         },
         "QQ012": {
             "severity": "Review",
@@ -58,22 +58,22 @@
         "QQ013": {
             "severity": "Warning",
             "category": "comprehension",
-            "settings": "fdc15c3ca89c"
+            "settings": "4cfa35b4c8d2"
         },
         "QQ015": {
             "severity": "Warning",
             "category": "comprehension",
-            "settings": "fdc15c3ca89c"
+            "settings": "4cfa35b4c8d2"
         },
         "QQ016": {
             "severity": "Warning",
             "category": "brevity",
-            "settings": "fdc15c3ca89c"
+            "settings": "4cfa35b4c8d2"
         },
         "QQ017": {
             "severity": "Review",
             "category": "comprehension",
-            "settings": "fdc15c3ca89c"
+            "settings": "4cfa35b4c8d2"
         },
         "QQ020": {
             "severity": "Review",
@@ -117,57 +117,42 @@
         }
     },
     "flags": {
-        "domain/src/vibe-coding-questions/staff.ts#27": [
-            "QQ016"
-        ],
-        "domain/src/vibe-coding-questions/mid.ts#14": [
-            "QQ016"
-        ],
-        "domain/src/vibe-coding-questions/mid.ts#41": [
-            "QQ016"
-        ],
-        "domain/src/vibe-coding-questions/staff.ts#91": [
-            "QQ016"
-        ],
         "domain/src/concurrency-questions/systems-engineer.ts#33": [
             "QQ016"
         ],
-        "domain/src/llm-evaluation-questions/mid.ts#42": [
+        "domain/src/vibe-coding-questions/staff.ts#27": [
             "QQ016"
         ],
         "domain/src/vibe-coding-questions/senior.ts#16": [
             "QQ016"
         ],
-        "domain/src/vibe-coding-questions/senior.ts#66": [
+        "domain/src/vibe-coding-questions/staff.ts#91": [
             "QQ016"
         ],
-        "domain/src/dev-questions/mid-level-developer.ts#96": [
+        "domain/src/vibe-coding-questions/mid.ts#14": [
+            "QQ016"
+        ],
+        "domain/src/dev-questions/mid-level-developer.ts#23": [
             "QQ007"
         ],
         "domain/src/llm-evaluation-questions/senior.ts#58": [
             "QQ012",
             "QQ016"
         ],
+        "domain/src/dev-questions/mid-level-developer.ts#96": [
+            "QQ007"
+        ],
+        "domain/src/llm-evaluation-questions/mid.ts#42": [
+            "QQ016"
+        ],
         "domain/src/vibe-coding-questions/staff.ts#59": [
             "QQ016"
         ],
-        "domain/src/dev-questions/mid-level-developer.ts#23": [
-            "QQ007"
-        ],
-        "domain/src/vibe-coding-questions/mid.ts#46": [
+        "domain/src/vibe-coding-questions/senior.ts#66": [
             "QQ016"
         ],
-        "domain/src/vibe-coding-questions/senior.ts#50": [
+        "domain/src/vibe-coding-questions/mid.ts#41": [
             "QQ016"
-        ],
-        "domain/src/vibe-coding-questions/staff.ts#67": [
-            "QQ016"
-        ],
-        "domain/src/vibe-coding-questions/mid.ts#62": [
-            "QQ016"
-        ],
-        "domain/src/agent-specs-questions/mid.ts#54": [
-            "QQ010"
         ],
         "domain/src/vibe-coding-questions/senior.ts#98": [
             "QQ016"
@@ -175,13 +160,25 @@
         "domain/src/vibe-coding-questions/junior.ts#36": [
             "QQ016"
         ],
-        "domain/src/agent-specs-questions/mid.ts#69": [
-            "QQ009"
+        "domain/src/vibe-coding-questions/staff.ts#67": [
+            "QQ016"
+        ],
+        "domain/src/vibe-coding-questions/mid.ts#46": [
+            "QQ016"
         ],
         "domain/src/concurrency-questions/principal-systems-engineer.ts#70": [
             "QQ009"
         ],
+        "domain/src/vibe-coding-questions/senior.ts#50": [
+            "QQ016"
+        ],
+        "domain/src/agent-specs-questions/mid.ts#69": [
+            "QQ009"
+        ],
         "domain/src/vibe-coding-questions/staff.ts#35": [
+            "QQ016"
+        ],
+        "domain/src/vibe-coding-questions/mid.ts#62": [
             "QQ016"
         ],
         "domain/src/vibe-coding-questions/senior.ts#82": [
