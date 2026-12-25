@@ -25,7 +25,7 @@ import { pathToFileURL } from 'node:url';
 import { answerReasons, DISPLAYED, exceptionFor, formatOf, readGateInput, sortReasons, wordCount } from './word-budgets.mjs';
 
 // Imperative verbs the "next move" format opens with. Hand-maintained: a word
-// missing from here reads as a noun phrase, so a mixed-shape flag on two actions
+// missing from here reads as a noun phrase, so a mixed-shape warning on two actions
 // can mean that this list is short.
 //
 // Words that are both verb and noun in this domain are deliberately absent:
@@ -128,7 +128,7 @@ function synonymPairs(options) {
     return pairs;
 }
 
-// The minority side of a category split. A 2/2 split is a flag too, and it can mean
+// The minority side of a category split. A 2/2 split is a warning too, and it can mean
 // that the verb list is short.
 function categorySplit(options) {
     const byClass = new Map();
@@ -148,6 +148,8 @@ function categorySplit(options) {
 /** Each reason that this gate has for one question, as `{ level, text }`. */
 export function shortFormReasons(question, budgets) {
     const flag = text => ({ level: 'flag', text });
+    // Symmetry is below a clear answer in precedence.md, so an uneven set is advice. QUIZ-1326.
+    const advice = text => ({ level: 'warning', text });
     const isShort = formatOf(question, budgets) === 'short';
     const present = DISPLAYED.filter(l => question.options[l] !== undefined);
     const options = Object.fromEntries(present.map(l => [l, question.options[l]]));
@@ -156,10 +158,10 @@ export function shortFormReasons(question, budgets) {
 
     const counts = present.map(l => wordCount(options[l]));
     const spread = Math.max(...counts) - Math.min(...counts);
-    if (isShort && spread > budgets.shortFormOnly.maxAnswerBandSpread) reasons.push(flag(`word band spread ${spread}`));
+    if (isShort && spread > budgets.shortFormOnly.maxAnswerBandSpread) reasons.push(advice(`word band spread ${spread}`));
 
     const split = isShort ? categorySplit(options) : null;
-    if (split) reasons.push(flag(split));
+    if (split) reasons.push(advice(split));
 
     reasons.push(...synonymPairs(options).map(flag));
 

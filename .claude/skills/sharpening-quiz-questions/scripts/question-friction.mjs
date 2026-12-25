@@ -46,9 +46,15 @@ export function frictionReasons(question, budgets) {
     }
     reasons.push(...setupReasons(question, budgets));
     if (format === 'short' && setupSentences > maxSetupSentences) {
-        reasons.push({ level: 'flag', text: `setup is ${setupSentences} sentences (max ${maxSetupSentences})` });
+        reasons.push({ level: 'warning', text: `setup is ${setupSentences} sentences (recommended ${maxSetupSentences} for short form)` });
     }
-    if (stemWords > maxStemWords) reasons.push({ level: 'flag', text: `stem is ${stemWords}w (max ${maxStemWords})` });
+    // Two short sentences are clearer than one compressed one, so the two limits of the short form are
+    // advice. short-form-stats.mjs flags a question sentence that is too long in each format. QUIZ-1326.
+    if (stemWords > maxStemWords) {
+        reasons.push(format === 'short'
+            ? { level: 'warning', text: `stem is ${stemWords}w (recommended ${maxStemWords} for short form)` }
+            : { level: 'flag', text: `stem is ${stemWords}w (max ${maxStemWords})` });
+    }
     reasons.push(...totalReasons(question, budgets));
     return reasons;
 }

@@ -66,9 +66,9 @@ test('a setup past the maximum is a flag, and the total is a warning', () => {
     ]);
 });
 
-test('a short-form setup of three sentences is a flag', () => {
+test('a short-form setup of three sentences is a warning', () => {
     assert.deepEqual(frictionReasons(question({ setup: 'One fact. Two facts. Three facts.' }), BUDGETS), [
-        { level: 'flag', text: 'setup is 3 sentences (max 2)' },
+        { level: 'warning', text: 'setup is 3 sentences (recommended 2 for short form)' },
     ]);
 });
 
@@ -76,9 +76,9 @@ test('a scenario setup of three sentences has no reason', () => {
     assert.deepEqual(frictionReasons(question({ format: 'scenario', setup: 'One fact. Two facts. Three facts.' }), BUDGETS), []);
 });
 
-test('a short-form question sentence of 11 words is a flag', () => {
+test('a short-form question sentence of 11 words is a warning', () => {
     assert.deepEqual(frictionReasons(question({ question: words(11) }), BUDGETS), [
-        { level: 'flag', text: 'stem is 11w (max 10)' },
+        { level: 'warning', text: 'stem is 11w (recommended 10 for short form)' },
     ]);
 });
 
@@ -133,7 +133,7 @@ test('a scenario question past the limit with no setup is flagged as a scenario 
 test('a long question sentence with no setup is flagged as a scenario in the stem', () => {
     assert.deepEqual(frictionReasons(question({ setup: '', question: words(11) }), BUDGETS), [
         { level: 'flag', text: 'no setup, stem carries the scenario (11w)' },
-        { level: 'flag', text: 'stem is 11w (max 10)' },
+        { level: 'warning', text: 'stem is 11w (recommended 10 for short form)' },
     ]);
 });
 

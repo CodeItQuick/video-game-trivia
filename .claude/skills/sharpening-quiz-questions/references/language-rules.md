@@ -24,6 +24,7 @@ count.
 9. A definition does not reveal the key
 10. An abstract idea as behavior that a person can observe
 11. A player can answer with no lesson open
+12. Conversational wording, and style as advice
 
 ## 1. Complete sentences
 
@@ -127,3 +128,14 @@ player who read no lesson.
 
 - Valid: `setup: 'Two prompts ask for the same task in different words.'`
 - Invalid: `setup: 'Think of the "same request, different words" game from the lesson.'`
+
+## 12. Conversational wording, and style as advice
+
+Prefer the words that a colleague uses in a conversation. When a rule on style makes a clear sentence
+harder to read, keep the clear sentence and report the advice of the script. The gates print commas, clauses,
+an uneven grammar and a third setup sentence as advice, and they do not fail on them.
+
+- Valid: `question: 'What do you do first, before you look for the cause?'` It has two clauses, and it is clear.
+- Invalid: `question: 'What is the first action?'` when the player then asks "before what?".
+
+This rule does not cover a missing fact, a second meaning or an em dash. Each one is still a defect.

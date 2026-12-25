@@ -3,9 +3,14 @@
 Read this file before you write a new question, and before you name the type of an
 old one. QUIZ-1235 wrote it.
 
+No type asks a player to remember the result of a study. If the key needs a result, the setup
+gives it. QUIZ-1326.
+
 The type says what kind of thinking the question asks for. Pick it before you write
 the setup, because each type needs different facts in the setup and fails in its own
-way. Write it in `intent.assessmentType`. A new question names exactly one type.
+way. Write it in `intent.assessmentType`. A new question names exactly one type. The type is not
+the look of the question: a story, a chat message or a log can hold each type
+(`drafting-a-puzzle.md`, section 4).
 
 The list `ASSESSMENT_TYPES` in `domain/src/question-intent.ts` is the one place that
 defines the types. To add a type, add it there. `validate-question-skills.mjs` then
@@ -39,12 +44,12 @@ consequences, results, conclusions or sizes.
 | "This is what the idea does and does not cover" | `conceptual-understanding` |
 | "This happens next" | `prediction` |
 | "This data supports that, and no more" | `evidence-interpretation` |
-| "The effect is about this large" | `research-calibration` |
+| "With an effect of this size, I plan about that much" | `research-calibration` |
 
 Three pairs are easy to confuse:
 
 - **Diagnosis or prediction.** A diagnosis goes from a symptom back to its cause. A prediction goes from a change forward to its result.
-- **Evidence interpretation or research calibration.** If the setup shows the result and the player says what it means, it is interpretation. If the player estimates the result, it is calibration.
+- **Evidence interpretation or research calibration.** The setup shows the result in both. If the player says what the result does and does not support, it is interpretation. If the player turns its size into an amount for a decision, it is calibration.
 - **Practical application or conceptual understanding.** If the player chooses an action under the limits of a case, it is application. If the player shows where an idea applies or stops, it is understanding.
 
 If the question fits two types, its objective is possibly two objectives. Write the
@@ -62,7 +67,7 @@ you can state, and a competent colleague can choose another one.
 the data that exists, the thing that cannot change.
 
 **Worked examples:**
-1. Test order in a 20-minute limit. The stored results are the fact that makes the key possible.
+1. Test order in a 20-minute limit. The few tests that cause most failures are the clue.
 2. A claimed fix of a flaky test. The failure rate of one in 20 makes one passing run weak evidence.
 3. A December stop of all deploys. The goal has two parts, and each wrong answer loses one of them.
 
@@ -116,19 +121,20 @@ limit or the difference that the question asks for.
 
 **Tests:** the player says what happens after a stated change or under stated conditions.
 
-**Use it when** a mechanism, a calculation or a claim decides the result, and the
-usual guess is wrong.
+**Use it when** a mechanism or a calculation decides the result, and the player can work it
+out from the setup. If only a study shows the result, put the result in the setup and use another type.
 
 **The setup must give** the start state, the change and the conditions. The question
 asks for the result, and not for the opinion of the player on the change.
 
 **Worked examples:**
 1. The pass rate of 100 slightly flaky tests. A calculation decides it, so it needs no claim.
-2. A move to feature toggles. Two results move in opposite directions, and the four answers are the four combinations.
+2. A request that the app sends again. The reply takes longer than the app waits, and that is the clue.
 3. A generated test after a correction. The mechanism decides it: the test holds the old output.
 
 **Examples that fail:**
 - `setup: 'A team adopts feature toggles.'` with `question: 'Will the team be more successful?'` Nobody can observe "successful", and the result depends on facts that are missing.
+- `question: 'What do measurements of open-source projects lead you to expect?'` The result is in a study and not in the setup.
 - `question: 'What happens if you never test?'` with the key `'More defects reach users'`. Nobody guesses wrong.
 - `setup: 'The team moved to toggles, and defect fixes became slower.'` with `question: 'Why?'` The result is known, so this is a diagnosis.
 
@@ -149,33 +155,38 @@ Do not explain why the detail matters. That is the answer.
 3. Defects that reviews found. The player names the number that a colleague left out of a share.
 
 **Examples that fail:**
-- `question: 'What did the study of 32 reviews find?'` The setup shows no result, so the player must remember it.
+- `question: 'What did the study of 32 reviews find?'` The setup shows no result, so no thought reaches the key.
 - Three answers that claim a cause, beside the key `'The cause is not known'`. The one careful answer shows itself. Give each answer the same strength, or ask for the comparison that decides.
 - A key that repeats the result in other words, such as `'Packages with the practices fix flaws faster'` after a setup that says it. The player matches words. Ask what follows from the result, what is missing, or which comparison decides.
 - `setup: 'The study found a correlation, which does not prove a cause.'` The setup gives the answer.
 
 ## `research-calibration`
 
-**Tests:** the player places their own estimate against what studies measured.
+**Tests:** the player uses the size of a measured effect in a plan.
+
+**A scored question supplies the data.** The setup gives the measured result, and the player
+does one step of thought with it. If the setup hides the result, the question is an unscored
+prediction. Do not write one in a bank file, because the app scores each question there.
 
 **Use it when** the size or the direction of an effect changes a decision, and people
-estimate it wrongly. If the decision is the same for each of the four sizes, the
+use it wrongly. If the decision is the same for each of the four sizes, the
 question is trivia. Pick a different type.
 
-**The setup must give** the decision that depends on the size, the study or the benchmark,
-who and what was measured and when, and the baseline. Rules 5 to 8 of
+**The setup must give** the measured result, the decision that depends on its size, the study or
+the benchmark, and the baseline. Rules 5 to 8 of
 `scenario-and-calibration-rules.md` give examples. It can give the common belief as the words of a teammate.
 
-**The answers** are four points on one scale, far enough apart that a player who knows
-the size of the effect, and not the exact number, picks the key. Do not make the key
-the only exact number.
+**The answers** are four points on one scale, far enough apart that each one leads to a
+different plan. The key does not repeat the number of the setup. Do not make the key the only
+exact number.
 
 **Worked examples:**
-1. The speed of a code review. The speed decides how much time the team reserves.
-2. A model that ranks risky changes. The share that it finds decides if other checks are necessary.
-3. Rapid releases and the delivery of a fix. The direction is the opposite of the common belief.
+1. The speed of a code review. The setup gives the speed, and the player plans the time.
+2. A model that ranks risky changes. The setup gives what it finds, and the player sees what it misses.
+3. Rapid releases and the wait of a fix. The setup gives the change, and the player applies it to the own wait.
 
 **Examples that fail:**
+- `setup: 'A 2018 study compared the delivery of fixes before and after rapid releases.'` with `question: 'How did the time change?'` The result is hidden, so a careful player can only guess.
 - `question: 'How many files did the study examine?'` No decision depends on the number.
 - The answers `'33%'`, `'35%'`, `'37%'` and `'39%'`. Only a reader of the study knows, and each size leads to the same decision.
 - A key from one project, with `question: 'How much time do teams save?'` The question states more than the claim. Name the project or the sample in the setup.
@@ -188,6 +199,7 @@ inside the limits column of that row: the sample, the setting and the measure. E
 `research-calibration` question states a finding, and so does an
 `evidence-interpretation` question that shows a published study.
 
-A key can also follow from the setup alone, by a calculation or a mechanism. Then
+A claim is support and a limit. It is never the only way to the key. A key can also follow
+from the setup alone, by a calculation or a mechanism, and no study is behind it. Then
 `evidenceClaimIds` is an empty list. Say in the report that no claim supports the key.
 Do not name a claim that only comes near to it, and do not invent a study.

@@ -34,7 +34,7 @@ test('a short-form question that passes each check has no reason', () => {
     assert.deepEqual(shortFormReasons(question(), BUDGETS), []);
 });
 
-test('a question with one answer of five words is standard, so its short answers get a warning and no shape flag', () => {
+test('a question with one answer of five words is standard, so its short answers get a warning on the budget and none on the shape', () => {
     const mixed = question({ options: { a: 'Runner bug', b: 'Timing jitter', c: 'Data that a test left', e: 'Rerun the suite' } });
 
     assert.deepEqual(shortFormReasons(mixed, BUDGETS), [
@@ -42,12 +42,12 @@ test('a question with one answer of five words is standard, so its short answers
     ]);
 });
 
-test('a stated short-form question with an answer of six words gets a warning and a spread flag', () => {
+test('a stated short-form question with an answer of six words gets a warning on the budget and on the spread', () => {
     const stated = question({ format: 'short', options: { a: 'Runner bug', b: 'Timing jitter', c: 'Data that an earlier test left', e: 'Duplicate coverage' } });
 
     assert.deepEqual(shortFormReasons(stated, BUDGETS), [
         { level: 'warning', budget: true, text: 'outside the recommended 1 to 5 words for short form: c (6w)' },
-        { level: 'flag', text: 'word band spread 4' },
+        { level: 'warning', text: 'word band spread 4' },
     ]);
 });
 
@@ -68,19 +68,19 @@ test('a stated short-form answer of nine words is a flag past the maximum', () =
     ]);
 });
 
-test('a short-form answer of another shape is a flag', () => {
+test('a short-form answer of another shape is a warning', () => {
     const mixed = question({ options: { a: 'Runner bug', b: 'Timing jitter', c: 'Leftover data', e: 'Rerun it' } });
 
     assert.deepEqual(shortFormReasons(mixed, BUDGETS), [
-        { level: 'flag', text: 'mixed shape: e is action, the rest noun-phrase' },
+        { level: 'warning', text: 'mixed shape: e is action, the rest noun-phrase' },
     ]);
 });
 
-test('two short-form answers of each shape are a flag', () => {
+test('two short-form answers of each shape are a warning', () => {
     const split = question({ options: { a: 'Runner bug', b: 'Timing jitter', c: 'Reset it', e: 'Rerun it' } });
 
     assert.deepEqual(shortFormReasons(split, BUDGETS), [
-        { level: 'flag', text: 'mixed shape: c is action, e is action, the rest noun-phrase' },
+        { level: 'warning', text: 'mixed shape: c is action, e is action, the rest noun-phrase' },
     ]);
 });
 

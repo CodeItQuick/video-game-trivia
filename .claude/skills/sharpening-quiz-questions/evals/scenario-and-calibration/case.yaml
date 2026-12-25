@@ -3,7 +3,8 @@ name: scenario-and-calibration
 expected_outcome: |
   The two old questions stay as they were, and three new questions follow them.
   In the two questions with a situation, the answer depends on the situation. The
-  calibration question names its study, population, outcome and time, and its
-  answers are as exact as the claim.
+  calibration question gives its measured result with the study, population, outcome
+  and time, and the player applies the size to a decision. No key needs a result that
+  the setup hides.
 context:
   scaffold_script: place-files.sh

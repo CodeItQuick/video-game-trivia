@@ -26,9 +26,32 @@ break requirements 1 to 7. The answer length and the band spread compare the fou
 answers with each other, so they measure requirement 7. A flag from one of them is
 never a reason to break requirements 1 to 6.
 
+## A useful clue wins over form
+
+The clue that decides a question is requirement 3. So it is above resistance to guesses,
+brevity and consistent style, which are requirements 7, 8 and 9. Symmetry between the four answers is
+only a part of requirement 7. A player who reasons from the clue to the key did not guess.
+
+A setup says "The page makes a new copy of the prices every ten minutes. The last copy is from
+9:00. You change a price at 9:02." The question asks which customer sees the new price first. A
+reviewer says that a careful person with no software knowledge can work it out, and that the setup is
+longer than its budget recommends.
+
+- Wrong: delete the ten minutes, so that the question is shorter and harder. The customer at 9:03
+  and the customer at 9:11 are then both defensible.
+- Right: keep the two facts. If the question is too easy for its tier, add a constraint or a
+  trade-off, or make a wrong answer more tempting.
+
+A clue is not the answer in other words. "Customers see the new price only after 9:10" is a leak,
+and requirement 7 removes it. Requirement 3 loses nothing, because the ten minutes say the same to a
+player who thinks.
+
+A rule on style, such as the number of clauses or the same grammar in four answers, is advice when
+it makes a sentence less clear. Clarity is requirement 4.
+
 ## Three edits that are never allowed
 
-- Do not remove necessary context to reach a word count. If the context does not
+- Do not remove a clue or other necessary context to reach a word count. If the context does not
   fit, use a wider format from `word-budgets.json`, or record an exception.
 - Do not change a fact to make a sentence easier to read. If the true sentence
   is hard to read, split it into two sentences.
