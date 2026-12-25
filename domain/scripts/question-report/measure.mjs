@@ -30,6 +30,23 @@ function longOf(questions) {
     };
 }
 
+const hasDepth = ({ intent }) => intent?.needsSoftwareKnowledge !== undefined && intent.reasoning !== undefined;
+
+/**
+The technical depth that the intents state. A question with a written exception is in `withException`
+and in no other count. A question that does not state both fields is in no count.
+*/
+function depthOf(questions) {
+    const all = questions.filter(one => hasDepth(one));
+    const counted = all.filter(one => one.intent.depthException === undefined);
+    return {
+        stated: counted.length,
+        withException: all.length - counted.length,
+        needsSoftwareKnowledge: counted.filter(one => one.intent.needsSoftwareKnowledge).length,
+        recall: counted.filter(one => one.intent.reasoning === 'recall').length,
+    };
+}
+
 /**
 The measure of one bank. `issues`, `rows` and `guesses` are the parts of the three checks that belong
 to the bank: the open issues of the rules, the review status of each question, and each strategy.
@@ -51,6 +68,7 @@ export function measureOf({ questions, issues, rows, guesses }) {
             codeAndTables: sum(questions, one => sum([one.setup, one.question, ...DISPLAYED.map(slot => one.options[slot])], text => structuredWords(text))),
         },
         long: longOf(questions),
+        depth: depthOf(questions),
         plain: added([{ letters: 0, words: 0, sentences: 0 }, ...questions.map(one => plainCounts(one, settings))]),
         guesses: Object.fromEntries(guesses.map(({ strategy, choices, correct }) => [strategy, { choices, correct }])),
     };
@@ -114,5 +132,24 @@ export function readingOf({ questions = 0, words, long, plain }) {
         { name: `questions with an answer over ${formats.standard.answerWords.limit} words`, target: 'a reason', value: long.answer },
         { name: 'long questions with a written reason', target: '', value: long.withReason },
         { name: 'words of code, logs and tables', target: '', value: words.codeAndTables },
+    ];
+}
+
+/**
+The technical depth of a measure: each share of E106 with its target. A share is a percent of the
+questions that state their depth and have no exception, and it has no value when no question does. A
+measure with no such counts, such as an old baseline, gives nothing.
+*/
+export function depthSharesOf({ questions = 0, depth }) {
+    if (!questions || !depth) {return [];}
+    const { stated, withException, needsSoftwareKnowledge, recall } = depth;
+    const share = part => mean(100 * part, stated);
+    return [
+        { name: '% that needs software knowledge', target: '70 or more', value: share(needsSoftwareKnowledge) },
+        { name: '% that applies, analyzes or evaluates', target: '60 or more', value: share(stated - recall) },
+        { name: '% that asks only for recall', target: '20 or less', value: share(recall) },
+        { name: 'questions in these shares', target: '', value: stated },
+        { name: 'questions with a written exception', target: '', value: withException },
+        { name: 'questions that do not state their depth', target: '', value: questions - stated - withException },
     ];
 }

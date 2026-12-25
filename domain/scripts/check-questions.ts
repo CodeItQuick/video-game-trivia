@@ -8,6 +8,8 @@
 // and a rationale for each wrong answer. A wrong answer that changed needs a new
 // rationale, unless the `id` of the question pins its old key (a cosmetic edit).
 //     npm run check-questions -- --since main
+// Rule QQ037 asks if it needs software knowledge, and which reasoning it needs. Without `--since` it
+// fails a question of the senior or staff tier that asks only for recall.
 // Rule QQ031 asks for an explanation too, with an approved review of the present words and claims.
 //
 // With `--keys <bank file>` it prints the key of each question of that file, and
@@ -17,7 +19,7 @@
 // It reads domain/src through ts-node, not the compiled dist (QUIZ-879).
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
-import { changedWithoutObjective, changedWithoutRationale, idProblems, intentProblems, keyOf, type BankFile } from './checks/question-check.js';
+import { changedWithoutDepth, changedWithoutObjective, changedWithoutRationale, idProblems, intentProblems, keyOf, type BankFile } from './checks/question-check.js';
 import { mergeBase, questionsAt } from './bank-history.mjs';
 import { explanationProblems, explanationStatuses } from './checks/explanation-check.js';
 import { questionsOf, questionsOfText } from './load-bank.js';
@@ -85,7 +87,7 @@ for (const folder of folders) {
     for (const one of files) {
         if (one.questions.length === 0) {continue;}
         const base = questionsAt(ROOT, since, path.join(SRC, one.file), one.questions);
-        problems.push(...changedWithoutObjective(one, base), ...changedWithoutRationale(one, base), ...explanationProblems(one, base, statuses));
+        problems.push(...changedWithoutObjective(one, base), ...changedWithoutRationale(one, base), ...changedWithoutDepth(one, base), ...explanationProblems(one, base, statuses));
     }
 }
 

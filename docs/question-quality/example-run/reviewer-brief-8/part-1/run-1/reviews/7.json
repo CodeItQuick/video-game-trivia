@@ -1,0 +1,125 @@
+{
+  "questionKey": "E6OKO8YdEZCP",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The first step of a chain sometimes misreads a digit, and better prompts did not help. What do you ask for now, so that the list for the purchase of tomorrow is correct?",
+  "inferredObjective": "The player can put a human correction directly after an unreliable step, before later steps use its output.",
+  "givenInformation": [
+    "The first part reads a photo of a card and shows the amounts.",
+    "It reads a 1 as a 7 on three of 30 cards.",
+    "Two better prompts did not change that.",
+    "The second part multiplies the amounts, and the third prints the list.",
+    "The dyer has her cards beside her.",
+    "She buys the dye tomorrow."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The errors start in the first part, and prompts did not remove them. The dyer has the true amounts beside her, so she can correct each error before the multiplication hides it.",
+  "confidence": 0.96,
+  "inferredConcept": "Correct an unreliable output at its source, with a person who has the truth, before later steps build on it.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "two better prompts did not change that",
+    "The dyer has her cards beside her",
+    "she buys the dye tomorrow"
+  ],
+  "assumedKnowledge": [
+    "An error in an early step passes through all later steps."
+  ],
+  "assumptions": [
+    {
+      "text": "The dyer can compare the amounts with the original cards.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "\"The dyer has her cards beside her\"."
+    },
+    {
+      "text": "A third prompt is unlikely to remove an error that two better prompts did not change.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The second and third parts do not exist yet, and time is left to build them after this request.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement in the setup of which parts are finished."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The most urgent need is a list of any kind by tomorrow, so the missing parts come first.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The question asks for a list that \"has the correct amounts\"."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The error is specific, and examples of the two digits are a stronger aid than a general instruction.",
+      "assumptions": [
+        "The earlier prompts had no such examples, and examples remove every error."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Two better prompts changed nothing, and even a better rate does not guarantee the list of tomorrow. The dyer can compare the amounts with certainty.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "It completes the app before the purchase, and a 7 in place of a 1 makes an amount larger, so a warning can catch it.",
+      "assumptions": [
+        "Each wrong amount looks large, and the dyer traces it back to its card."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A warning does not correct an amount. A small amount that is wrong gets no warning, and a large correct one does.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The person with the cards sees the 7 beside the real 1 and corrects it before any later step uses it.",
+      "assumptions": [
+        "The dyer compares each amount with care."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that turns the wrong inputs into correct ones by tomorrow with means that the setup gives.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Typed amounts separate the multiplication from the reading, so the test shows if the second part is right.",
+      "assumptions": [
+        "The multiplication is the main risk for the list."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The known fault is in the reading. A correct multiplication of a wrong 7 still gives a wrong list.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "next",
+      "decidedBy": "The outcome: a shopping list with the correct amounts tomorrow.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"The second part multiplies the amounts for an order, and the third prints a shopping list\" sounds as if both parts exist. Answers B and D request them, so the player learns only from the answers that they are not built. The best answer stays the same.",
+      "recommendation": "Say in the setup that only the first part is built."
+    }
+  ],
+  "verdict": "keep"
+}

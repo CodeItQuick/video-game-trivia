@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // Measures the question rules on the regression set, and compares the result with the baseline. QUIZ-1200.
 //
-//     node domain/scripts/measure-rules.mjs [rule file or folder ...] [--save] [--json]
+//     node domain/scripts/measure-rules.mjs [rule file or folder ...] [--group effort] [--save] [--json]
 //
 // docs/question-quality/regression-set.md describes the 106 questions. The report gives the
 // held-out part apart, because nobody tunes a rule on it. `--save` writes the baseline
 // docs/question-quality/rule-baseline.json. Read the changes before you save them.
+// `--group effort` measures the 32 examples of QUIZ-1341 in place of the 106 questions, against their own baseline.
 // A target, such as question-rules/rules/qq001.mjs, limits the table and the changes to its rules.
 // A rule that the code no longer has is always in the changes.
 //
@@ -22,9 +23,13 @@ import { readBanks } from './read-bank.mjs';
 const REPOSITORY = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const RULES = path.join(REPOSITORY, 'domain/scripts/question-rules/rules');
 const FIXTURES = path.join(REPOSITORY, 'docs/question-quality/fixtures');
-const baseline = path.join(REPOSITORY, 'docs/question-quality/rule-baseline.json');
+// The files of each group. A group has its own baseline, so one never changes the numbers of the other.
+const GROUPS = {
+    judged: { originals: ['reviewed'], tuning: ['tuning'], heldOut: ['held-out'], corrected: ['corrected'], baseline: 'rule-baseline.json' },
+    effort: { originals: [], tuning: ['effort-tuning'], heldOut: ['effort-held-out'], corrected: [], baseline: 'effort-rule-baseline.json' },
+};
 
-const read = name => readBanks(path.join(FIXTURES, `${name}-questions.ts`)).banks[0].questions;
+const read = names => names.flatMap(name => readBanks(path.join(FIXTURES, `${name}-questions.ts`)).banks[0].questions);
 const percent = share => share === undefined ? '-' : `${Math.round(100 * share)}%`;
 
 function table(rows) {
@@ -88,14 +93,17 @@ function changesOf(changes, ids, rules) {
 }
 
 async function main() {
-    const { values, positionals } = parseArgs({ allowPositionals: true, options: { save: { type: 'boolean' }, json: { type: 'boolean' } } });
+    const { values, positionals } = parseArgs({ allowPositionals: true, options: { group: { type: 'string', default: 'judged' }, save: { type: 'boolean' }, json: { type: 'boolean' } } });
     if (values.save && positionals.length > 0) {throw new Error('--save writes the baseline of all rules, so it takes no target');}
+    if (!Object.hasOwn(GROUPS, values.group)) {throw new Error(`no group '${values.group}'. The groups are ${Object.keys(GROUPS).join(', ')}`);}
+    const group = GROUPS[values.group];
+    const baseline = path.join(REPOSITORY, 'docs/question-quality', group.baseline);
     const rules = await loadRules();
     const ids = positionals.length > 0 ? await ruleIdsOf(positionals) : new Set(rules.map(rule => rule.id));
-    const originals = read('reviewed');
-    const tuning = [...originals, ...read('tuning')];
-    const heldOut = read('held-out');
-    const corrected = read('corrected');
+    const originals = read(group.originals);
+    const tuning = [...originals, ...read(group.tuning)];
+    const heldOut = read(group.heldOut);
+    const corrected = read(group.corrected);
     const all = [...tuning, ...heldOut];
 
     const flags = flagsOf(rules, all, one => one.raw.source);

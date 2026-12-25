@@ -1,0 +1,102 @@
+{
+  "questionKey": "KWmQl8zCMEBO",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A model does worse on new text than on an old public test. Which extra measurement shows whether memorized questions, and not a harder test, cause the full drop of 25 points?",
+  "inferredObjective": "The player can choose a measurement that removes memorization and keeps difficulty constant.",
+  "givenInformation": [
+    "The model scores 91 percent on an old public benchmark.",
+    "It scores 66 percent on a benchmark of text from after its training cutoff.",
+    "Benchmarks of such new text show little memorization.",
+    "Nobody compared the difficulty of the two benchmarks.",
+    "A colleague says that memorization explains the whole gap."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "The two benchmarks differ in memorization and possibly in difficulty. Rewritten old questions at the same difficulty change only the first of these. If the score falls to about 66, the claim holds. If it stays well above 66, something else explains part of the gap.",
+  "confidence": 0.96,
+  "inferredConcept": "To test one cause, change that cause and keep the other possible causes constant.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Nobody compared the difficulty of the two benchmarks",
+    "memorization of the old questions explains the whole gap"
+  ],
+  "assumedKnowledge": [
+    "A model that memorized the text of a question loses much of that help when the question is rewritten."
+  ],
+  "assumptions": [
+    {
+      "text": "The difficulty of the two benchmarks can differ.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A rewrite removes most of the advantage that memorization gives.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Hard questions are difficult to solve by reasoning, so a high score on them hints at memorization.",
+      "assumptions": [
+        "A high score on hard questions comes from memory and not from skill."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The original words keep the memorization in place, and the selection changes the difficulty. The score cannot separate the two causes.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The same questions in new words form a control: difficulty stays, and recall of the text goes away.",
+      "assumptions": [
+        "The rewrite holds the difficulty, as the answer says."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only score that changes memorization alone, so its size shows how much of the gap memorization explains.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A second low score on recent text shows that the 66 percent is not an accident of one benchmark.",
+      "assumptions": [
+        "The second recent benchmark has the difficulty of the old one."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Its difficulty is also unknown, so a low score still fits both memorization and harder questions.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A second high score on old public text shows a pattern of high results on material that the model possibly saw.",
+      "assumptions": [
+        "Old benchmarks have the same difficulty as the new one."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A high score there can come from memorization or from easy questions, so it repeats the open problem.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "The score must separate memorization from difficulty. The setup gives the claim and says that nobody compared the difficulty.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

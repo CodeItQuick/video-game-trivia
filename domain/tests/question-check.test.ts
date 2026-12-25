@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { changedWithoutObjective, changedWithoutRationale, idProblems, intentProblems, keyOf } from '../scripts/checks/question-check.js';
+import { changedWithoutDepth, changedWithoutObjective, changedWithoutRationale, idProblems, intentProblems, keyOf } from '../scripts/checks/question-check.js';
 
 const which = { question: 'Which one?', a: 'a', b: 'b', c: 'c', e: 'e' };
 const other = { question: 'Other one?', a: 'v', b: 'w', c: 'x', e: 'z' };
@@ -225,6 +225,101 @@ describe('intentProblems', () => {
         const problems = intentProblems([{ file: 'x-questions/a.ts', questions: [question] }], claims);
 
         expect(problems).toEqual([]);
+    });
+});
+
+describe('intentProblems of the technical depth, rule QQ037', () => {
+    const recall = { ...which, intent: { ...intent, needsSoftwareKnowledge: true, reasoning: 'recall' } };
+
+    it.each([
+        ['devops-questions/platform.ts', 'senior tier is Advanced'],
+        ['system-design-questions/staff.ts', 'senior tier is Advanced'],
+        ['devops-questions/staff.ts', 'staff tier is Expert'],
+        ['vibe-coding-questions/senior.ts', 'senior tier is Advanced'],
+    ])('fails a recall question in %s', (file, level) => {
+        const problems = intentProblems([{ file, questions: [other, recall] }], claims);
+
+        expect(problems).toEqual([`QQ037 ${file} #2: the question asks only for recall, and the ${level}`]);
+    });
+
+    it.each(['devops-questions/rookie.ts', 'devops-questions/sre.ts', 'vibe-coding-questions/junior.ts', 'vibe-coding-questions/mid.ts'])('passes a recall question in %s', file => {
+        const problems = intentProblems([{ file, questions: [recall] }], claims);
+
+        expect(problems).toEqual([]);
+    });
+
+    it('fails a recall question in the staff tier that has an exception', () => {
+        const question = { ...recall, intent: { ...recall.intent, depthException: 'The objective is introductory.' } };
+
+        const problems = intentProblems([{ file: 'vibe-coding-questions/staff.ts', questions: [question] }], claims);
+
+        expect(problems).toEqual(['QQ037 vibe-coding-questions/staff.ts #1: the question asks only for recall, and the staff tier is Expert']);
+    });
+
+    it('fails a recall question in a file with no known tier', () => {
+        const problems = intentProblems([{ file: 'x-questions/a.ts', questions: [recall] }], claims);
+
+        expect(problems).toEqual(['QQ037 x-questions/a.ts #1: the question asks only for recall, and TIER_FILES of domain/src/question-intent.ts gives its file no tier']);
+    });
+
+    it.each([
+        ['an unknown reasoning', { reasoning: 'guess' }, "the reasoning 'guess' is not one of recall, apply, analyze, evaluate"],
+        ['software knowledge that nothing names', { needsSoftwareKnowledge: true, requiredKnowledge: [] }, 'the question needs software knowledge, and requiredKnowledge does not name it'],
+        ['an exception with no reason', { needsSoftwareKnowledge: false, depthException: ' ' }, 'the depthException gives no reason'],
+        ['an exception that it does not need', { needsSoftwareKnowledge: true, reasoning: 'apply', depthException: 'It is new.' }, 'the intent has a depthException, and the question needs none'],
+    ])('reports %s', (_name, fields, problem) => {
+        const question = { ...which, intent: { ...intent, ...fields } };
+
+        const problems = intentProblems([{ file: 'vibe-coding-questions/senior.ts', questions: [question] }], claims);
+
+        expect(problems).toEqual([`vibe-coding-questions/senior.ts #1: ${problem}`]);
+    });
+
+    it.each([
+        ['needs no software knowledge', { needsSoftwareKnowledge: false, reasoning: 'apply' }],
+        ['asks only for recall', { needsSoftwareKnowledge: true, reasoning: 'recall' }],
+    ])('passes an exception of a junior question that %s', (_name, fields) => {
+        const question = { ...which, intent: { ...intent, ...fields, depthException: 'The objective is introductory.' } };
+
+        const problems = intentProblems([{ file: 'vibe-coding-questions/junior.ts', questions: [question] }], claims);
+
+        expect(problems).toEqual([]);
+    });
+});
+
+describe('changedWithoutDepth, rule QQ037', () => {
+    const stated = { ...which, intent: { ...intent, needsSoftwareKnowledge: false, reasoning: 'apply' } };
+
+    it('passes an old question that states nothing and did not change', () => {
+        const problems = changedWithoutDepth({ file: 'x-questions/a.ts', questions: [which] }, [which]);
+
+        expect(problems).toEqual([]);
+    });
+
+    it('fails a new question with no intent, and names the two fields', () => {
+        const problems = changedWithoutDepth({ file: 'x-questions/a.ts', questions: [which, other] }, [which]);
+
+        expect(problems).toEqual(['QQ037 x-questions/a.ts #2: the intent does not state needsSoftwareKnowledge and reasoning']);
+    });
+
+    it('names only the field that a changed question does not state', () => {
+        const changed = { ...which, c: 'changed', intent: { ...intent, needsSoftwareKnowledge: false } };
+
+        const problems = changedWithoutDepth({ file: 'x-questions/a.ts', questions: [changed] }, [which]);
+
+        expect(problems).toEqual(['QQ037 x-questions/a.ts #1: the intent does not state reasoning']);
+    });
+
+    it('passes a changed question that states both', () => {
+        const problems = changedWithoutDepth({ file: 'x-questions/a.ts', questions: [{ ...stated, c: 'changed' }] }, [which]);
+
+        expect(problems).toEqual([]);
+    });
+
+    it('fails a question that lost both fields while its words stayed', () => {
+        const problems = changedWithoutDepth({ file: 'x-questions/a.ts', questions: [{ ...which, intent }] }, [stated]);
+
+        expect(problems).toEqual(['QQ037 x-questions/a.ts #1: the intent does not state needsSoftwareKnowledge and reasoning']);
     });
 });
 

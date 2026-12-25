@@ -1,0 +1,95 @@
+{
+  "questionKey": "ohj+2gKMyJ3E",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The organizer draws ten times as many chats from the same pool. What happens to the part of the votes that women cast?",
+  "inferredObjective": "The player can predict that a larger random draw keeps the imbalance of the pool that it comes from.",
+  "givenInformation": [
+    "Half of the people at the hackathon are women.",
+    "Women start far fewer code chats than men.",
+    "The organizer draws 200 code chats by lot, and each chat gives one vote.",
+    "Only a small share of these votes comes from women.",
+    "A colleague says that a draw of 2,000 chats makes the votes fair."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The lot picks chats and not people. The expected share of women in the draw equals their share of all code chats, and that share is low at any draw size.",
+  "confidence": 0.97,
+  "inferredConcept": "A larger sample reduces random error, but it does not correct a bias in the source of the sample.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "They start far fewer code chats with the AI tool than the men do",
+    "each chat gives one vote",
+    "2,000 of the code chats by lot"
+  ],
+  "assumedKnowledge": [
+    "A large random draw comes close to the proportions of its pool."
+  ],
+  "assumptions": [
+    {
+      "text": "The second draw comes from the same kind of pool, in which women have few chats.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A random draw follows the proportions of its pool more closely as it grows.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The pool of chats has few from women, and more draws from it show the same proportion with more precision.",
+      "assumptions": [
+        "The pool stays the same."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The setup gives the low number of chats as the cause, and the size of the draw does not affect that cause.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Each new chat probably comes from a man, so the men gain more votes with every draw.",
+      "assumptions": [
+        "The share, and not only the count, moves toward the men with each chat."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The number of votes from men grows faster, but the number from women grows too, so the share stays near that of the pool.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Half of the people are women, and a larger sample normally gives a result closer to the truth.",
+      "assumptions": [
+        "The lot draws people, or women and men start equal numbers of chats."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The draw is from chats, in which women are far below half. Bad luck is not the cause of the low share.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A lot is random, so nobody can know the result of one draw exactly.",
+      "assumptions": [
+        "A draw of 2,000 still varies by a large amount."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Random variation gets smaller as the draw grows, so 2,000 chats give a more stable share than 200.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

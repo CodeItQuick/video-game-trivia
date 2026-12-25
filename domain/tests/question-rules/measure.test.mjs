@@ -98,11 +98,23 @@ it('names a corrected version with a flag for the defect of its original only', 
     expect(uncorrected(rules, corrected, originals, { First: ['QQ902'] })).toEqual({});
 });
 
-it('finds no regression in the rules of this repository', { timeout: 30_000 }, () => {
-    const command = path.join(import.meta.dirname, '../../scripts/measure-rules.mjs');
-    const { stdout, stderr, status } = spawnSync(process.execPath, [command], { encoding: 'utf8' });
+const measure = (...options) => spawnSync(process.execPath, [path.join(import.meta.dirname, '../../scripts/measure-rules.mjs'), ...options], { encoding: 'utf8' });
+
+it.each([
+    ['the 106 judged questions', [], 'Tuning part: 58 questions, 12 of them good'],
+    ['the effort group', ['--group', 'effort'], 'Tuning part: 16 questions, 6 of them good'],
+])('finds no regression in the rules of this repository on %s', { timeout: 30_000 }, (_, options, firstLine) => {
+    const { stdout, stderr, status } = measure(...options);
 
     expect(stderr).toBe('');
+    expect(stdout.split('\n', 1)).toEqual([firstLine]);
     expect(stdout).not.toContain('REGRESSION');
     expect(status).toBe(0);
+});
+
+it('refuses a group that does not exist', () => {
+    const { stderr, status } = measure('--group', 'other');
+
+    expect(stderr).toBe("no group 'other'. The groups are judged, effort\n");
+    expect(status).toBe(2);
 });

@@ -597,6 +597,18 @@ no study. They got another type to pass the rule. The review of the objectives t
 - A test holds both cases
 - `junior.ts#22`, `junior.ts#91` and `mid.ts#87` of the Vibe Coding bank have the type `evidence-interpretation` again, with a new review of the objective
 
+### QUIZ-1352 · Stop two rules that flag correct text in the effort group
+**Type:** Bug | **Priority:** P3
+**Discovered by:** QUIZ-1341 on 2026-12-25. QQ007 flags a semicolon in two good questions, `dev-questions/mid-level-developer.ts#23` and
+`#96`. QQ010 flags a correct technical name as an unknown acronym in one question of the measurement half. An author gets a warning with nothing
+to correct.
+
+**Value alone:** a warning of these two rules names a real defect.
+
+**Acceptance Criteria:**
+- Neither rule gives these three flags, and `measure-rules.mjs` shows no lost defect in either group
+- The author of the correction does not read `effort-held-out-questions.ts`. The product names in the banks are enough for QQ010
+
 ### QUIZ-1351 · Correct the minor findings of the E105 review
 **Type:** Bug | **Priority:** P2
 **Discovered by:** the adversarial review of E105 on 2026-12-25. `docs/notes/2026-12-25-e105-adversarial-review.md` holds the place, the
@@ -4262,7 +4274,11 @@ one writer for each brief, so the difference in verdicts proves nothing.
 - `questions:validate-skills` passes
 
 ### QUIZ-1340 · Give each question a technical difficulty and the knowledge that it needs
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-25. `docs/question-quality/difficulty.md` defines the four levels for all banks, and `question-intent.ts` maps each tier to its level.
+The intent states `needsSoftwareKnowledge` and `reasoning`, and QQ037 asks for both on a new or changed question. QQ037 also fails a recall question
+in the senior or staff tier. `questions:report` prints three shares against 70%, 60% and 20%, and it counts exceptions and unlabeled questions apart.
+No present question states the fields, so no share has a value yet.
 **Covers:** 5.2 to 5.5, 5.11, 6.1, 6.2, 6.4 to 6.6, 6.8, 6.9
 **Discovered by:** the user on 2026-12-25. The tier of a question is only the file that holds it. Nothing says which reasoning a tier needs.
 
@@ -4279,7 +4295,11 @@ one writer for each brief, so the difference in verdicts proves nothing.
 - The rubric says that a rare term or a longer text does not raise the level
 
 ### QUIZ-1341 · Keep examples of long, shallow and unnatural questions as fixed tests
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-25. 32 examples in two halves of 16, with expected results from before the first run. The user confirmed all of them. The
+rules name 6 of the 20 known defects, all by length, and no rule flags one of the four examples with technical terms. `reviewer-brief-8` finds 6 of
+the 20 as serious. It finds no unnatural words and no simple question in complicated words, and it rejects 7 of the 12 good questions. The section
+"The effort group" of `docs/question-quality/regression-set.md` holds the counts.
 **Covers:** 14.1 to 14.7
 **Discovered by:** the user on 2026-12-25. The 106 judged questions of E101 have no example of a simple question in complicated words.
 
@@ -4315,7 +4335,11 @@ one writer for each brief, so the difference in verdicts proves nothing.
 - The key, the tier and the intent stay out of the blind input
 
 ### QUIZ-1343 · Find a key that is only the careful or the generic advice
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-25. `guess-keys.mjs` has two more strategies, and its report names who decided each one. A script finds generic advice: 30 of 125
+choices are the key, 24.0%, and no bank has the 30 choices that a conclusion needs. Fresh agents find the most careful answer from the four
+answers alone, through `careful-answers.mjs`. In 100 Vibe Coding questions, 35 have a most careful answer, and it is the key in 20, 57.1%, with an
+interval of 33.8% to 77.7%. The report names the 20 questions, and QUIZ-1347 can use them. The other banks are not measured.
 **Covers:** 9.9, 9.10, 10.4, 10.5
 **Discovered by:** the user on 2026-12-25. The strategies of `guess-keys.mjs` look at the form of an answer. None picks "add a test"
 or "ask an expert".
@@ -4585,10 +4609,10 @@ one. One file of 100 questions tests the new rules for less, and the other three
 | QUIZ-1335 | QQ029 asks for a claim where the guide of the assessment types does not | E101 Question Quality Regression Suite | P3 | No |
 | QUIZ-1338 | Measure the reading effort of each question | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
 | QUIZ-1339 | Write a question in the words of a developer | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
-| QUIZ-1340 | Give each question a technical difficulty and the knowledge that it needs | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
-| QUIZ-1341 | Keep examples of long, shallow and unnatural questions as fixed tests | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
+| QUIZ-1340 | Give each question a technical difficulty and the knowledge that it needs | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
+| QUIZ-1341 | Keep examples of long, shallow and unnatural questions as fixed tests | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
 | QUIZ-1342 | Review the reading effort and the technical depth apart | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
-| QUIZ-1343 | Find a key that is only the careful or the generic advice | E106 Reduce Reading Effort and Increase Technical Depth | P2 | No |
+| QUIZ-1343 | Find a key that is only the careful or the generic advice | E106 Reduce Reading Effort and Increase Technical Depth | P2 | Yes |
 | QUIZ-1344 | Show code and logs in a question | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
 | QUIZ-1345 | Show a table or an ordered list in a question | E106 Reduce Reading Effort and Increase Technical Depth | P2 | No |
 | QUIZ-1346 | Rank and gate questions by reading effort and technical depth | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
@@ -4597,3 +4621,4 @@ one. One file of 100 questions tests the new rules for less, and the other three
 | QUIZ-1349 | Decide on the other files and the other banks | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
 | QUIZ-1350 | Give a ten-question quiz a planned mix of difficulty | E106 Reduce Reading Effort and Increase Technical Depth | P3 | No |
 | QUIZ-1351 | Correct the minor findings of the E105 review | E101 Question Quality Regression Suite | P2 | No |
+| QUIZ-1352 | Stop two rules that flag correct text in the effort group | E106 Reduce Reading Effort and Increase Technical Depth | P3 | No |

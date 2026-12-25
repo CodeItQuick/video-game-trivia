@@ -1,0 +1,44 @@
+{
+  "questionKey": "fbSGpjDxLCJf",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A faulty billing app ran from Monday to Wednesday noon. After the return to the old app, which wrong bills are beyond correction?",
+  "inferredObjective": "The player can separate the effects that a rollback can repair from the effects that already left the system.",
+  "givenInformation": ["The new app started on Monday morning and each bill is wrong", "Bills appear on the web page at once", "Bills also go into letters, and a driver takes the letters of the day to the post at six", "The return to the old app is on Wednesday at noon", "The old app corrects every bill that the company can still change"],
+  "explanationOnly": ["The number of 100 bills a day"],
+  "selectedAnswer": "D",
+  "selectedReason": "The letters of Monday and Tuesday left at six on those days. The company still holds the letters of Wednesday at noon, and it controls all web pages, so the old app corrects these.",
+  "confidence": 0.96,
+  "inferredConcept": "A rollback repairs only the state that you still control. Effects that were sent out stay.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["a driver takes the letters of the day to the post at six", "On Wednesday at noon", "It corrects every bill that the company can still change"],
+  "assumedKnowledge": ["A company can change its own web page, and it cannot change a posted letter"],
+  "assumptions": [
+    { "text": "Six is six in the evening, after the letters of the day are written.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The company can change the web pages of its customers.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The correction is complete by Wednesday afternoon.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The driver leaves at six in the morning, so the first letters of Wednesday are possibly already in the post.", "answer": "C", "removedByText": true, "resolvedBy": "\"the letters of the day\" and the start on \"Monday morning\" place the trip after the work of the day" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The old app is correct and corrects the bills, so no wrong bill remains.", "assumptions": ["The company can still change every bill"], "contradictsScenario": true, "standing": "wrong", "reason": "The company cannot change letters that are in the post.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Everything published before Wednesday already reached the customers, on paper and on the web.", "assumptions": ["A published web page is final"], "contradictsScenario": true, "standing": "wrong", "reason": "The company controls the web pages, and the old app corrects what the company can change.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The new app also wrote wrong bills on Wednesday morning, and these went into letters.", "assumptions": ["The letters of Wednesday left before noon"], "contradictsScenario": true, "standing": "wrong", "reason": "The driver comes at six, so at noon the company still holds these letters.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Two trips to the post took place before the fault was found, and all else is still in the hands of the company.", "assumptions": ["Six is in the evening"], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the times and the reach of the correction that the setup states.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "Answer A gives a reason (\"because the old app replaces each wrong bill\"), and the other three answers only name bills.",
+      "recommendation": "Shorten answer A to \"No letter and no web page\"."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,48 @@
+{
+  "questionKey": "jpvLd2llA7RX",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A client sends an order-creating POST again after a timeout. Which mechanism makes sure that the second send does not make a second order?",
+  "inferredObjective": "The player knows that an idempotency key lets the server recognize a repeated create request.",
+  "givenInformation": ["The request is a POST that creates an order", "The client retries it after a network timeout"],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "After a timeout the client does not know if the server created the order. A key that stays the same on each retry lets the server detect the repeat and return the first result.",
+  "confidence": 0.99,
+  "inferredConcept": "An operation with an unknown outcome is safe to repeat only when the receiver can recognize the repeat.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["retries a POST that creates an order", "created twice"],
+  "assumedKnowledge": ["What an idempotency key is", "A timeout does not prove that the server did not process the request"],
+  "assumptions": [
+    { "text": "The server stores the key and checks it on each request.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The first request possibly succeeded before the timeout.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A larger payload can carry more fields that identify the order.", "assumptions": ["The added data is a unique identifier that the server checks"], "contradictsScenario": false, "standing": "wrong", "reason": "Size does not let the server recognize a repeat.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Each retry is one more chance of a duplicate, so fewer retries give fewer duplicates.", "assumptions": ["The number of retries falls to zero"], "contradictsScenario": true, "standing": "wrong", "reason": "One retry is enough to create a second order, and the scenario has a retry.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A shorter timeout ends the slow request early, before it creates the order.", "assumptions": ["A client timeout cancels the work on the server"], "contradictsScenario": false, "standing": "wrong", "reason": "The server can still finish the work, and a shorter timeout causes more retries.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The same key on both sends lets the server return the first order and create no second one.", "assumptions": ["The server honors the key"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that removes the duplicate while the retry stays.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "D",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Larger payloads\" has no link to duplicate orders, and \"Shorter timeouts\" plainly leads to more retries. Only \"Fewer retries\" can attract a person with some knowledge.",
+      "recommendation": "Replace \"Larger payloads\" and \"Shorter timeouts\" with real mechanisms that people confuse with this one, such as exponential backoff or a database transaction."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Three answers have the pattern of a comparative and a noun (\"Larger\", \"Fewer\", \"Shorter\"). \"Idempotency keys\" is the only named technique, so the form alone points to it.",
+      "recommendation": "Make each answer a named technique of the same kind."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,391 @@
+{
+  "bank": "fixtures",
+  "file": "effort-held-out-questions.ts",
+  "seed": "quiz-1341",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "o54Zw+3JRi7/",
+      "setup": "New developers without accessibility training build recipe pages with an AI assistant. The assistant gives each picture the hidden text \"Describe this picture\", which blind visitors hear. It adds a note that asks the developer to replace the text. In a 2025 study, novice developers skipped manual steps like this one. Your checker reports each picture without hidden text. Your release script can search the files and stop a release.",
+      "question": "If your developers act like those in the study, which rule keeps the example text offline?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The script stops a release when it finds that text"
+        },
+        {
+          "label": "B",
+          "text": "The assistant repeats its note at the end of each answer"
+        },
+        {
+          "label": "C",
+          "text": "The checker must report no picture before a release"
+        },
+        {
+          "label": "D",
+          "text": "Each developer reads a list of open steps before a release"
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "questionKey": "8NGSoilyJBGx",
+      "setup": "An AI tool built your calendar app and one test. The test takes a picture of the page and compares it with the design, which shows a delete button beside each entry. It uses the screen size and the entries of Mia. The test passes today, but Mia says that she cannot delete an entry.",
+      "question": "Which fault fits the words of Mia and also the passed test?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The delete button has the same color as the page"
+        },
+        {
+          "label": "B",
+          "text": "A press on the delete button starts no code"
+        },
+        {
+          "label": "C",
+          "text": "The delete button is outside the edge of the page"
+        },
+        {
+          "label": "D",
+          "text": "An entry on the calendar covers the delete button"
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "ITtx5m+xzuxF",
+      "setup": "You choose the next coding feature of an AI tool, and it must suit women and men. At a large hackathon, women used AI less than men for coding. For brainstorming, the gap was small or reversed. Your team first read only the coding chats from your tool. Now it also reads the brainstorming chats, and many women speak there. No chat mixes the two subjects. A colleague says: \"Now we heard everybody who uses the tool.\"",
+      "question": "Which users of the tool still have no say about the coding feature in these chats?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Women who use the tool for coding and not for brainstorming"
+        },
+        {
+          "label": "B",
+          "text": "Women who use the tool for brainstorming and not for coding"
+        },
+        {
+          "label": "C",
+          "text": "Men who use the tool for coding and not for brainstorming"
+        },
+        {
+          "label": "D",
+          "text": "Women who use the tool for coding and for brainstorming"
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "questionKey": "9guqanjOtTNO",
+      "setup": "A nurse who cannot write code built a stock app for her clinic with an AI tool. It took her 13 hours. She wrote eight requirements from the daily work of her clinic. She tried each one on the real stock, and the app met all eight. Now a manager wants the app in six clinics on Monday. He says: \"It met every requirement, so it is ready for all of them.\"",
+      "question": "Which fact makes her check say less about the other five clinics than about hers?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The nurse who tried the app cannot write code"
+        },
+        {
+          "label": "B",
+          "text": "The build of the app took only 13 hours"
+        },
+        {
+          "label": "C",
+          "text": "The nurse took the requirements from her daily work"
+        },
+        {
+          "label": "D",
+          "text": "The check covered only eight requirements"
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "94gcCXlomySO",
+      "setup": "Your team fixes a concurrency bug in an open-source project, and the first fix passes review.",
+      "question": "What else can such a first concurrency fix bring?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Faster build times"
+        },
+        {
+          "label": "B",
+          "text": "Shorter log output"
+        },
+        {
+          "label": "C",
+          "text": "Lower memory use"
+        },
+        {
+          "label": "D",
+          "text": "New concurrency bugs"
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "questionKey": "Nmo8c4nG8fUv",
+      "setup": "Your lock-free C++ map uses epoch-based reclamation to free removed nodes. One reader thread stalls for minutes.",
+      "question": "What happens to memory while that thread stalls?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It shrinks quickly"
+        },
+        {
+          "label": "B",
+          "text": "It frees early"
+        },
+        {
+          "label": "C",
+          "text": "Unfreed memory grows"
+        },
+        {
+          "label": "D",
+          "text": "It stays constant"
+        }
+      ]
+    },
+    {
+      "position": 7,
+      "questionKey": "zilGg6iruqBq",
+      "setup": "Three volunteers build an app for a food bank. Ines knows the visitors, Karl knows the old stock system, and Lea writes the requests to the AI tool. The app must show how many loaves, bottles or bags are left of each product. It copies its numbers from the old system. For bread it shows 4, and Ines counts 40 loaves. For milk it shows 5, and she counts 60 bottles. Ten of the 30 products are not on the shelf today. The next request must correct the numbers of all products.",
+      "question": "Who can give Lea the fact that is missing for the next request about the stock?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Ines, because she can count what is really on the shelf"
+        },
+        {
+          "label": "B",
+          "text": "Nobody, because Lea can ask for the number times ten"
+        },
+        {
+          "label": "C",
+          "text": "Karl, because he knows what each old number counts"
+        },
+        {
+          "label": "D",
+          "text": "The AI tool, because it can compare the numbers with the counts"
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "hgbzPRVa6zWb",
+      "setup": "A 2026 benchmark scored six LLMs on their clarifying questions and on the requirements document they produced.",
+      "question": "What else do you check besides question quality?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Token cost"
+        },
+        {
+          "label": "B",
+          "text": "Question count"
+        },
+        {
+          "label": "C",
+          "text": "Final document"
+        },
+        {
+          "label": "D",
+          "text": "Response time"
+        }
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "jpvLd2llA7RX",
+      "setup": "Your client retries a POST that creates an order after a network timeout.",
+      "question": "What stops a retried order from being created twice?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Larger payloads"
+        },
+        {
+          "label": "B",
+          "text": "Fewer retries"
+        },
+        {
+          "label": "C",
+          "text": "Shorter timeouts"
+        },
+        {
+          "label": "D",
+          "text": "Idempotency keys"
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "yrk1oDc+GPGX",
+      "setup": "Version 4 of a picture frame shop app showed every order. Version 5 added a login, a color theme and a new date format, and now the old orders do not appear. You start version 4 again with the same storage, and it does not show the old orders either. Version 4 reads only the customer, the price and the date of each order. It skips an order if it cannot read one of these three.",
+      "question": "Which fault in version 5 explains what both versions of the frame shop app show?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Its login shows each person only their own orders"
+        },
+        {
+          "label": "B",
+          "text": "It saved the old orders again without an owner"
+        },
+        {
+          "label": "C",
+          "text": "It saved the old orders again with damaged dates"
+        },
+        {
+          "label": "D",
+          "text": "Its list cannot read the dates that version 4 saved"
+        }
+      ]
+    },
+    {
+      "position": 11,
+      "questionKey": "wZg7u+Mb0S/r",
+      "setup": "You turn on provider prompt caching, which reuses work for an identical prompt prefix. Your system prompt starts with the current timestamp.",
+      "question": "Which change gives more consistent savings?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Send each request to a different model to spread load"
+        },
+        {
+          "label": "B",
+          "text": "Shorten the system prompt so that it is never cached"
+        },
+        {
+          "label": "C",
+          "text": "Move dynamic content, such as the timestamp, to the end"
+        },
+        {
+          "label": "D",
+          "text": "Cache the whole context, including every tool result"
+        }
+      ]
+    },
+    {
+      "position": 12,
+      "questionKey": "+BbhYL2px2M1",
+      "setup": "You deploy to a small slice of traffic and watch the error rate before continuing.",
+      "question": "What is that technique called?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A canary release"
+        },
+        {
+          "label": "B",
+          "text": "A rolling update"
+        },
+        {
+          "label": "C",
+          "text": "Blue-green deployment"
+        },
+        {
+          "label": "D",
+          "text": "A dark launch"
+        }
+      ]
+    },
+    {
+      "position": 13,
+      "questionKey": "fbSGpjDxLCJf",
+      "setup": "On Monday morning, a new app starts to write the bills of a water company. It writes 100 bills a day, and each one has a wrong amount. Every bill appears on the web page of the customer at once. It also goes into a letter, and a driver takes the letters of the day to the post at six. On Wednesday at noon, you notice the fault and go back to the old app. It corrects every bill that the company can still change.",
+      "question": "Which bills still show a wrong amount on Wednesday afternoon?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "None, because the old app replaces each wrong bill with a correct one"
+        },
+        {
+          "label": "B",
+          "text": "The letters and the web pages of Monday and Tuesday"
+        },
+        {
+          "label": "C",
+          "text": "The letters of Monday, Tuesday and Wednesday, but no web page"
+        },
+        {
+          "label": "D",
+          "text": "The letters of Monday and Tuesday, but no web page"
+        }
+      ]
+    },
+    {
+      "position": 14,
+      "questionKey": "D1q9zgevodO6",
+      "setup": "You study programming and build an app on Replit, an AI app builder. A new chat once rounded your prices in another way, so your note for Monday holds the rounding rule. It lists no open faults. In a 2025 study, 19 students built apps on Replit, and 61 percent of their prompts were debugging requests.",
+      "question": "If Monday follows that share, how many of your 20 prompts are about faults, the part that your note omits?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 16 prompts"
+        },
+        {
+          "label": "B",
+          "text": "About 4 prompts"
+        },
+        {
+          "label": "C",
+          "text": "About 12 prompts"
+        },
+        {
+          "label": "D",
+          "text": "About 8 prompts"
+        }
+      ]
+    },
+    {
+      "position": 15,
+      "questionKey": "nSaUKIVptgj5",
+      "setup": "On your campsite page, all testers used a mouse. They opened the calendar, clicked the day of arrival, clicked beside the calendar and sent the booking. One regular guest uses only the keyboard, where the Tab key goes to the next control. She opens the calendar and picks 4 July, and the date field shows it. From then on, Tab takes her from day to day, and after 31 July back to 1 July. On another visit she leaves the calendar closed, and Tab takes her to the Send button.",
+      "question": "What most likely stops this guest from sending a booking with a date?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Tab cannot stop at the Send button of the page"
+        },
+        {
+          "label": "B",
+          "text": "The page did not accept the day that she picked"
+        },
+        {
+          "label": "C",
+          "text": "Only a mouse click closes the calendar after she opens it"
+        },
+        {
+          "label": "D",
+          "text": "The page waits for a second day, the end of her stay"
+        }
+      ]
+    },
+    {
+      "position": 16,
+      "questionKey": "zCYdGm1OS4+9",
+      "setup": "A 2026 study of 21,120 SWE-agent runs gave agents a standard plan or no plan.",
+      "question": "How did the standard plan change issue resolution?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Blocked it"
+        },
+        {
+          "label": "B",
+          "text": "Hurt it"
+        },
+        {
+          "label": "C",
+          "text": "Left it unchanged"
+        },
+        {
+          "label": "D",
+          "text": "Improved it"
+        }
+      ]
+    }
+  ]
+}

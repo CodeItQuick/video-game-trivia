@@ -1,0 +1,44 @@
+{
+  "questionKey": "yrk1oDc+GPGX",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Old orders vanished after an upgrade, and a return to the old version on the same storage does not bring them back. Which fault in the new version accounts for both facts?",
+  "inferredObjective": "The player can use a failed rollback to separate a display fault from damaged stored data, and can match the damage to the fields that the old version reads.",
+  "givenInformation": ["Version 4 showed every order before", "Version 5 added a login, a color theme and a new date format", "The old orders do not appear in version 5", "Version 4 on the same storage does not show them now", "Version 4 reads only customer, price and date, and skips an order if it cannot read one of them"],
+  "explanationOnly": ["The color theme"],
+  "selectedAnswer": "C",
+  "selectedReason": "Version 4 did not change, so the stored data did. Version 4 skips an order only for an unreadable customer, price or date, and a damaged date is one of these.",
+  "confidence": 0.94,
+  "inferredConcept": "If old code fails on data that it read before, the data changed, and a code rollback does not repair it.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["You start version 4 again with the same storage, and it does not show the old orders either", "Version 4 reads only the customer, the price and the date of each order", "It skips an order if it cannot read one of these three"],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "Version 4 uses the same storage as before.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Version 5 also cannot show an order with a damaged date.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The \"owner\" of answer B is a new login field and not the customer that version 4 reads.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement that the owner is the login account that version 5 adds to an order" }
+  ],
+  "otherReadings": [
+    { "reading": "The owner of an order is its customer, so version 5 removed a field that version 4 needs.", "answer": "B", "removedByText": false, "resolvedBy": "Name the field in answer B as the new login account" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The new login filters the list, and old orders belong to no login, so version 5 hides them.", "assumptions": ["Only version 5 fails to show the orders"], "contradictsScenario": true, "standing": "wrong", "reason": "Version 4 has no login filter and also does not show the orders.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Version 5 wrote the orders again with no person attached. Version 5 cannot match them to a login, and version 4 cannot read the customer.", "assumptions": ["The owner is the customer field"], "contradictsScenario": false, "standing": "edge-case", "reason": "If the owner is a new login field, version 4 does not read it and shows the orders. The answer holds only if owner means customer.", "resolvedBy": "Name the owner as the login account that version 5 added" },
+    { "answer": "C", "argument": "Version 5 converted the dates and wrote them back damaged, so each version fails on the same stored date.", "assumptions": ["Version 5 wrote to the shared storage"], "contradictsScenario": false, "standing": "defensible", "reason": "The date is one of the three fields that version 4 needs, so the damage explains both versions.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Version 5 has a new date format, so its list fails on dates in the old format.", "assumptions": ["The stored dates did not change"], "contradictsScenario": true, "standing": "wrong", "reason": "With unchanged dates, version 4 reads its own format and shows the orders.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["owner"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"without an owner\" uses a term that the setup does not define. The natural owner of an order is its customer, and version 4 skips an order without a readable customer. With that reading, answer B also explains both versions.",
+      "recommendation": "Say in answer B that the missing item is the new login account, for example \"without a login account\"."
+    }
+  ],
+  "verdict": "reword"
+}

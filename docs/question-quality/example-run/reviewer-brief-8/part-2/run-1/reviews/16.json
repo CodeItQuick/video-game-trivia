@@ -1,0 +1,62 @@
+{
+  "questionKey": "zCYdGm1OS4+9",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "In one particular study of a coding agent, did a standard plan raise, lower or not change the share of resolved issues?",
+  "inferredObjective": "The player remembers the direction of one result of one study.",
+  "givenInformation": ["The study is from 2026 and has 21,120 SWE-agent runs", "Agents got a standard plan or no plan"],
+  "explanationOnly": ["The year of the study", "The number of runs"],
+  "selectedAnswer": "D",
+  "selectedReason": "A plan that orders the usual steps of a fix probably helps an agent, but the text gives no result that supports this.",
+  "confidence": 0.65,
+  "inferredConcept": "Explicit process guidance can change how well an agent completes a task.",
+  "solutionMethod": "study-result",
+  "decisiveClues": [],
+  "assumedKnowledge": ["SWE-agent is a coding agent that tries to resolve repository issues", "The result of this study"],
+  "assumptions": [
+    { "text": "The study measured a higher resolution rate with the standard plan than with no plan.", "kind": "study-result", "changesAnswer": true, "resolvedBy": "The resolution rates of the two groups in the study" },
+    { "text": "The standard plan is a sound sequence of steps that fits the tasks.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The content of the standard plan" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A rigid plan can use up the budget of the agent before it makes a fix.", "assumptions": ["No run with the plan resolved an issue"], "contradictsScenario": false, "standing": "wrong", "reason": "A total stop of all issue resolution is not credible for an ordinary plan over so many runs.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A generic plan can force steps that a task does not need and distract a capable model.", "assumptions": ["The plan fits the tasks badly"], "contradictsScenario": false, "standing": "edge-case", "reason": "The text gives neither the plan nor a result, so this holds only if the study measured it.", "resolvedBy": "The resolution rates of the two groups" },
+    { "answer": "C", "argument": "Current models already follow the usual steps, so a standard plan adds nothing.", "assumptions": ["The agents already work in this order"], "contradictsScenario": false, "standing": "edge-case", "reason": "It is a credible outcome, but nothing in the text supports it above the others.", "resolvedBy": "The resolution rates of the two groups" },
+    { "answer": "D", "argument": "A plan keeps the agent on the steps of reproduction, fix and test, so it finishes more issues.", "assumptions": ["The plan suits the tasks and the agents follow it"], "contradictsScenario": false, "standing": "edge-case", "reason": "It is the likely direction, but the given facts do not make it correct.", "resolvedBy": "The resolution rates of the two groups" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["standard plan"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "The given facts make no answer correct. \"Hurt it\", \"Left it unchanged\" and \"Improved it\" are all credible results of a comparison between \"a standard plan or no plan\".",
+      "recommendation": "Replace the question with a work decision about plans for agents that the given facts decide."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "\"How did the standard plan change issue resolution?\" asks for a measured result that only a reader of the study knows. The result in the setup would state the answer.",
+      "recommendation": "Move the study result to the explanation, and do not ask for it."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"standard plan\" has no definition. The player does not know if it is a generic list of steps, a plan by the agent or a plan by a person, and the expected effect depends on it.",
+      "recommendation": "Say in a few words what the plan contains and who wrote it."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks the player to recall the outcome of one study, and it describes no decision at work.",
+      "recommendation": "Ask what a developer does with a plan in a described situation."
+    }
+  ],
+  "verdict": "replace"
+}

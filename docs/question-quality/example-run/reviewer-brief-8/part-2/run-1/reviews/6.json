@@ -1,0 +1,60 @@
+{
+  "questionKey": "Nmo8c4nG8fUv",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "A lock-free map frees removed nodes only when an epoch is safe. What does a reader that stalls for a long time do to the memory of the process?",
+  "inferredObjective": "The player knows that one stalled reader blocks reclamation in an epoch scheme, so removed nodes collect in memory.",
+  "givenInformation": [
+    "The map is lock-free and in C++.",
+    "Epoch-based reclamation frees the removed nodes.",
+    "One reader thread stalls for minutes."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "A reader inside an old epoch prevents the advance of the epoch. The nodes that other threads remove cannot be freed and collect until the reader continues.",
+  "confidence": 0.96,
+  "inferredConcept": "When cleanup waits for the slowest participant, one stalled participant lets garbage grow without a limit.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [
+    "epoch-based reclamation",
+    "One reader thread stalls for minutes"
+  ],
+  "assumedKnowledge": [
+    "Epoch-based reclamation frees a node only after each active reader left the epoch in which the node was removed."
+  ],
+  "assumptions": [
+    { "text": "Epoch-based reclamation waits for all active readers.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The reader stalls during a read, while it holds its epoch.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement that the thread stalls in the middle of a lookup" },
+    { "text": "Other threads continue to remove nodes during the stall.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement that other threads continue to remove entries" }
+  ],
+  "otherReadings": [
+    { "reading": "The reader stalls between two reads and holds no epoch, so reclamation continues as usual.", "answer": "D", "removedByText": false, "resolvedBy": "A statement that the thread stalls in the middle of a lookup" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A stalled thread allocates nothing, so the process needs less memory.", "assumptions": ["Reclamation continues without the stalled reader."], "contradictsScenario": false, "standing": "wrong", "reason": "A stall gives no cause for extra frees, and a reader in an epoch blocks the frees.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The scheme can treat a silent reader as gone and free the nodes at once.", "assumptions": ["The scheme ignores a reader after a timeout."], "contradictsScenario": false, "standing": "wrong", "reason": "Epoch-based reclamation has no such timeout, because an early free lets the reader use freed memory.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The stalled reader holds the old epoch, so all later removed nodes wait and the garbage grows.", "assumptions": ["The reader stalls inside a read.", "Other threads remove nodes."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the known weakness of this scheme, and a stalled reader in this context usually means a stall inside a read.", "resolvedBy": "" },
+    { "answer": "D", "argument": "If the reader holds no epoch, or no thread removes a node, the amount of garbage does not change.", "assumptions": ["The stall occurs outside a read, or the map has no removals."], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup does not exclude it, but the words about removed nodes and a reader suggest the usual case.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"One reader thread stalls for minutes\" does not say that the thread stalls during a read, and the setup does not say that other threads continue to remove nodes. If one of these is false, the garbage does not grow and \"It stays constant\" is the better answer.",
+      "recommendation": "Say that the reader stalls in the middle of a lookup while other threads continue to remove entries."
+    },
+    {
+      "part": "answers",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "Three answers start with \"It\", and only \"Unfreed memory grows\" has its own subject. \"It frees early\" is also not clear, because memory does not free something.",
+      "recommendation": "Give all four answers the same subject, for example the removed nodes."
+    }
+  ],
+  "verdict": "reword"
+}

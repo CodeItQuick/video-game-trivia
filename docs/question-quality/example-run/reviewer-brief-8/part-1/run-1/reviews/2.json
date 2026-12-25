@@ -1,0 +1,120 @@
+{
+  "questionKey": "MaL/VYNAfyng",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Part of the remaining work is like the work already done, and part is untried. The client needs dates tomorrow, accepts them per part, and charges for lateness. What do you commit to?",
+  "inferredObjective": "The player can commit to a date only for the work that past pace predicts, and can hold back the dates of untried work until a trial.",
+  "givenInformation": [
+    "Eight screens took one day each, with invented data.",
+    "Four similar screens are left.",
+    "The supplier link, the bank link and the release are left, and nobody has tried them.",
+    "The shop starts to plan with the dates tomorrow.",
+    "The shop accepts a separate date for each part.",
+    "You pay for each late part."
+  ],
+  "explanationOnly": [
+    "In interviews, product teams named such links and releases as the main obstacle after a first version."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The four screens resemble eight finished ones, so their pace is known. The links and the release have no evidence, and a late part costs money. The shop accepts separate dates, so it gets one useful date tomorrow and the rest after a trial.",
+  "confidence": 0.96,
+  "inferredConcept": "An estimate is valid only for work that resembles the work it was measured on, so unknown work needs a trial before a commitment.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Four similar screens are left",
+    "Nobody has tried these three",
+    "Tomorrow, the shop starts to plan with your dates",
+    "It accepts a separate date for each part, and you pay for each late part"
+  ],
+  "assumedKnowledge": [
+    "The pace of screens with invented data does not predict the time for a link to an external system."
+  ],
+  "assumptions": [
+    {
+      "text": "The remaining screens take about as long as the first eight.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup calls them \"similar screens\"."
+    },
+    {
+      "text": "The shop accepts dates for separate parts.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says \"It accepts a separate date for each part\"."
+    },
+    {
+      "text": "Screen work gives no reliable pace for external links and a release.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The safest promise is no date at all until every unknown is gone.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "\"Tomorrow, the shop starts to plan with your dates\" and \"It accepts a separate date for each part\"."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "One date that rests on a trial is honest, and it avoids a payment for a part that nobody understands yet.",
+      "assumptions": [
+        "The shop can wait for its first date."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The shop plans from tomorrow and takes dates per part. This promise holds back the screen date, which is already known.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "It gives the shop a date that evidence supports, and it delays only the dates that have no evidence.",
+      "assumptions": [
+        "The similar screens keep the known pace."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It meets the need for a date tomorrow and does not risk a payment for untried parts.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Eight screens in eight days is a real measurement, and the client gets one clear date.",
+      "assumptions": [
+        "The links and the release take as long as a screen."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The measured pace covers screens with invented data only. Nobody has tried the other three parts, and lateness costs money.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A factor of two is a common margin for unknown work, and the client can plan at once.",
+      "assumptions": [
+        "Twice the time is enough for the untried parts."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The factor has no evidence behind it. A split promise is possible and avoids the bet.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"In interviews, product teams named such links and releases as the main obstacle after a first version\" is not necessary. \"Nobody has tried these three\" already shows that the parts are uncertain, and the setup is long.",
+      "recommendation": "Move the sentence about the interviews to the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

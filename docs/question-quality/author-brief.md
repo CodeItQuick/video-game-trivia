@@ -118,6 +118,7 @@ When you hesitate between two angles, take the simplest question that practices 
   In a distractor, `misconception` says what the player misunderstands, `whyPlausible` says why a developer picks the answer, and `whyIncorrect`
   names the fact that makes it wrong or weaker. Use `evidenceClaimId` only for a ledger row below that
   documents the belief. If none does, write `isInvented: true`.
+- `intent` also has `needsSoftwareKnowledge` and `reasoning`. `<ROOT>/docs/question-quality/difficulty.md` has the rubric for both and for `<TIER>`.
 - The assessment type follows the answers. If each answer is something that the player does, the type is `practical-application`, also when the
   choice needs a distinction. If the player says what a result supports, the type is `evidence-interpretation`.
 - The objective names what the question really asks. It is one verb: choose, diagnose, distinguish, predict,

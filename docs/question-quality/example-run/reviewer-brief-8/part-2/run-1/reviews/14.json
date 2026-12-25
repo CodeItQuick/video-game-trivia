@@ -1,0 +1,64 @@
+{
+  "questionKey": "D1q9zgevodO6",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "What is 61 percent of 20 prompts?",
+  "inferredObjective": "The player can apply a given percentage to a given count. The intended lesson is probably that a handover note must list open faults, but the answer does not test it.",
+  "givenInformation": ["61 percent of the prompts in the study were debugging requests", "Monday has 20 prompts and follows that share", "The note holds the rounding rule and lists no open faults"],
+  "explanationOnly": ["The app builder is Replit", "The study is from 2025 and had 19 students", "A new chat once rounded the prices in another way", "The note omits the faults"],
+  "selectedAnswer": "C",
+  "selectedReason": "61 percent of 20 is 12.2, which is about 12.",
+  "confidence": 0.98,
+  "inferredConcept": "Apply a proportion from a sample to a count of your own.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": ["61 percent of their prompts were debugging requests", "your 20 prompts"],
+  "assumedKnowledge": ["A debugging request is a prompt about a fault"],
+  "assumptions": [
+    { "text": "Monday follows the share of the study.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Prompts about faults are the debugging requests of the study.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for the prompts outside the 61 percent, because \"the part that your note omits\" sounds like a remainder.", "answer": "D", "removedByText": true, "resolvedBy": "\"about faults\" names the debugging share" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Faults take most of the prompts, so a high number seems right.", "assumptions": ["The share is about 80 percent"], "contradictsScenario": true, "standing": "wrong", "reason": "The given share is 61 percent, not 80.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The note already prevents some faults, so few prompts remain.", "assumptions": ["The share is about 20 percent"], "contradictsScenario": true, "standing": "wrong", "reason": "The question fixes the share at that of the study.", "resolvedBy": "" },
+    { "answer": "C", "argument": "0.61 times 20 is 12.2.", "assumptions": ["Monday follows the study"], "contradictsScenario": false, "standing": "defensible", "reason": "The two given numbers lead to it directly.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The remainder, 39 percent of 20, is about 8.", "assumptions": ["The question asks for the prompts that are not about faults"], "contradictsScenario": true, "standing": "wrong", "reason": "The question asks for the prompts about faults.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["the part that your note omits", "your note for Monday holds the rounding rule"],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The answer is only 61 percent of 20. The question itself says that the note omits the faults, so the one useful decision, what to add to the note, is not tested.",
+      "recommendation": "Replace the calculation with a question that asks what the note for the next chat must contain."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"the part that your note omits\" follows \"faults\" and can point to the faults, to the prompts or to a remainder. The player reads the sentence twice to find that it only asks for the share.",
+      "recommendation": "Delete \"the part that your note omits\"."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only \"About 8 prompts\" comes from a likely mistake, the remainder. No mistake with the given numbers leads to 16 or 4.",
+      "recommendation": "Use wrong answers that come from real misjudgments of the situation."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentences about the rounding rule and the note, and the detail \"19 students\", add no fact that the answer needs.",
+      "recommendation": "Delete them, or ask a question that uses them."
+    }
+  ],
+  "verdict": "replace"
+}

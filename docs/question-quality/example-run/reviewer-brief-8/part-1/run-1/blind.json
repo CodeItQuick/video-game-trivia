@@ -1,0 +1,391 @@
+{
+  "bank": "fixtures",
+  "file": "effort-tuning-questions.ts",
+  "seed": "quiz-1341",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "7g7hL1uGFRDN",
+      "setup": "In your Linux driver, an interrupt handler can wait for a spinlock that the interrupted code on the same processor holds. Any local user can trigger this. A tool found 76 unknown kernel deadlocks of this type. Developers fixed 46, and two got an ID as public vulnerabilities. The security team asks about the impact.",
+      "question": "Which impact do you report for your driver?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Memory corruption, because two pieces of code use one lock"
+        },
+        {
+          "label": "B",
+          "text": "Denial of service, because a user can make the processor hang"
+        },
+        {
+          "label": "C",
+          "text": "Higher privileges, because a user can run code in the kernel"
+        },
+        {
+          "label": "D",
+          "text": "No security impact, because the bug does not expose any data"
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "questionKey": "MaL/VYNAfyng",
+      "setup": "An AI tool built eight screens of an app for a repair shop, one each day, with invented data. Four similar screens are left. Links to the parts supplier and to the bank are also left, and so is the release on the servers of the shop. Nobody has tried these three. In interviews, product teams named such links and releases as the main obstacle after a first version. Tomorrow, the shop starts to plan with your dates. It accepts a separate date for each part, and you pay for each late part.",
+      "question": "Which promise do you make to the repair shop tomorrow?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A date for the whole app, after a trial of the links and the release"
+        },
+        {
+          "label": "B",
+          "text": "A date for the screens now, and later dates after a trial of the rest"
+        },
+        {
+          "label": "C",
+          "text": "One date for the whole app, at the pace of the first eight screens"
+        },
+        {
+          "label": "D",
+          "text": "One date for the whole app, at half the pace of these screens"
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "kzUwMkyypAqz",
+      "setup": "Leadership wants a two-year technical roadmap and the market shifted twice last year.",
+      "question": "How should technical roadmaps be created?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Create rigid multi-year plans and never deviate from them"
+        },
+        {
+          "label": "B",
+          "text": "Plan one quarter ahead and no further"
+        },
+        {
+          "label": "C",
+          "text": "Connect technical initiatives to business outcomes with flexibility"
+        },
+        {
+          "label": "D",
+          "text": "Let the newest intern decide the entire roadmap for the year"
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "questionKey": "EL3UxlZHW26p",
+      "setup": "Your web app checks in code that an order always has a customer, and the schema declares no foreign key.",
+      "question": "When do such missing constraints usually get added?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "At design time"
+        },
+        {
+          "label": "B",
+          "text": "During code review"
+        },
+        {
+          "label": "C",
+          "text": "Never at all"
+        },
+        {
+          "label": "D",
+          "text": "After an incident"
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "TJGFSfozPbKB",
+      "setup": "An AI agent wrote a cake-order app. Since the first day, its package list has one line: chart-kit, with no version. The builder ran the install command in March, and a colleague ran it in July with the same files. Both logs end without an error. March: \"added chart-kit 4, added color-kit 2\". July: \"added chart-kit 5\". The app starts on the laptop of the builder. On the laptop of the colleague, it stops with \"color-kit is missing\".",
+      "question": "Why did only the install in March add color-kit?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The laptop of the colleague blocked color-kit, and the log left that out"
+        },
+        {
+          "label": "B",
+          "text": "chart-kit 4 brought color-kit along, and chart-kit 5 does not bring it"
+        },
+        {
+          "label": "C",
+          "text": "The list named color-kit in March, and the agent removed the name later"
+        },
+        {
+          "label": "D",
+          "text": "The laptop of the builder had color-kit already, and the install kept it"
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "questionKey": "8Yx+yCx5Dpo0",
+      "setup": "An AI built a page with a smooth chart of the monthly visits to a city archive. You ask for its steps. First, the code puts a guess into each month with no count. Then each point of the chart becomes the average of three months: the month before, the month itself and the month after. The door counter was broken in May, June and July, and it worked in all other months. The page does not mention a guess.",
+      "question": "Which points of the archive chart contain a guess?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The points from May to July"
+        },
+        {
+          "label": "B",
+          "text": "The points from April to August"
+        },
+        {
+          "label": "C",
+          "text": "The points from January to December"
+        },
+        {
+          "label": "D",
+          "text": "The points from May to August"
+        }
+      ]
+    },
+    {
+      "position": 7,
+      "questionKey": "E6OKO8YdEZCP",
+      "setup": "You build an app for a wool dyer in three parts. The first part reads a photo of a handwritten recipe card and shows the amounts. It reads a 1 as a 7 on three of 30 cards, and two better prompts did not change that. The second part multiplies the amounts for an order, and the third prints a shopping list. The dyer has her cards beside her, and she buys the dye tomorrow.",
+      "question": "What do you request next, so that the shopping list of tomorrow has the correct amounts?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A third prompt for the first part, with examples of a 1 and a 7"
+        },
+        {
+          "label": "B",
+          "text": "The other two parts, with a warning beside each large amount on the list"
+        },
+        {
+          "label": "C",
+          "text": "A step after the first part, where the dyer corrects the amounts it read"
+        },
+        {
+          "label": "D",
+          "text": "The second part, with a test of its multiplication on amounts that you type"
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "i0YxAFAh2816",
+      "setup": "Many Java threads retry compare-and-swap on one hot AtomicReference, and most of their attempts fail.",
+      "question": "Why do the failed attempts slow the successful ones?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "They congest the interconnect"
+        },
+        {
+          "label": "B",
+          "text": "They hold a lock"
+        },
+        {
+          "label": "C",
+          "text": "They pause the collector"
+        },
+        {
+          "label": "D",
+          "text": "They flush the disk"
+        }
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "5jpzF5Dlv0J9",
+      "setup": "Two users edit the same record and you must decide how the conflict is handled.",
+      "question": "What is the difference between optimistic and pessimistic locking?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Optimistic detects conflict at commit; pessimistic prevents it by locking"
+        },
+        {
+          "label": "B",
+          "text": "Pessimistic locking applies to databases and never to in-memory state"
+        },
+        {
+          "label": "C",
+          "text": "Pessimistic locking detects conflicts after the transaction commits"
+        },
+        {
+          "label": "D",
+          "text": "Optimistic locking uses row locks while pessimistic uses table locks"
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "KWmQl8zCMEBO",
+      "setup": "A model scores 91 percent on an old public benchmark. It scores 66 percent on a new benchmark, which uses only text published after the training cutoff of the model. Such benchmarks show little memorization. Nobody compared the difficulty of the two benchmarks. A colleague says that memorization of the old questions explains the whole gap.",
+      "question": "Which additional score of the model tests this claim best?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The score on the hardest old questions, in their original words"
+        },
+        {
+          "label": "B",
+          "text": "The score on the old questions, rewritten at the same difficulty"
+        },
+        {
+          "label": "C",
+          "text": "The score on a second benchmark of recent text"
+        },
+        {
+          "label": "D",
+          "text": "The score on a second old public benchmark"
+        }
+      ]
+    },
+    {
+      "position": 11,
+      "questionKey": "ncPfC5FiTCD0",
+      "setup": "An order spans three services and must not leave stock reserved when payment fails.",
+      "question": "What is the difference between saga pattern and two-phase commit?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Two-phase commit scales better because no coordinator is involved"
+        },
+        {
+          "label": "B",
+          "text": "A saga compensates to undo; 2PC holds locks until all agree"
+        },
+        {
+          "label": "C",
+          "text": "A saga holds locks for longer, whereas 2PC releases them immediately"
+        },
+        {
+          "label": "D",
+          "text": "Two-phase commit works across services while sagas work in one process"
+        }
+      ]
+    },
+    {
+      "position": 12,
+      "questionKey": "rh0zuPHmocvc",
+      "setup": "On a commonsense benchmark, your new model scores 83 percent and your old model scores 81 percent. A score is the share of answers that match the labels. A 2024 audit found that label noise, such as wrong labels, moved ChatGPT's estimated performance on such benchmarks by more than 4 percent. Your team can check only some of the labels.",
+      "question": "Which questions do you check first to learn if wrong labels caused the lead?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Questions where both models gave the same wrong answer"
+        },
+        {
+          "label": "B",
+          "text": "Questions where only one of the models was correct"
+        },
+        {
+          "label": "C",
+          "text": "Questions from a random sample of the full benchmark"
+        },
+        {
+          "label": "D",
+          "text": "Questions where both models gave the correct answer"
+        }
+      ]
+    },
+    {
+      "position": 13,
+      "questionKey": "yI1bkhNzUZL1",
+      "setup": "A judo club always sorts people by family name. Your request to the AI was: \"Show the members and the coaches on two pages, each sorted by name.\" Both pages call the same sort function, which gets only the list. The Members page shows Adam Archer, Bella Hill, Carl Moss, Dina Young. The club says that this page is right. The Coaches page shows Eva Young, Finn Archer, Gina Moss, Hugo Hill. The club says that this page is wrong.",
+      "question": "Why does the club see the right order for the members and the wrong order for the coaches?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The function sorts by first name, and for these members both names give one order"
+        },
+        {
+          "label": "B",
+          "text": "The function sorts by family name, and the Coaches page shows its list before the sort"
+        },
+        {
+          "label": "C",
+          "text": "The request fits the members, and the coaches need a sort rule of their own"
+        },
+        {
+          "label": "D",
+          "text": "The AI took \"name\" as the family name for members and as the first name for coaches"
+        }
+      ]
+    },
+    {
+      "position": 14,
+      "questionKey": "ohj+2gKMyJ3E",
+      "setup": "Half of the people at a large hackathon are women. They start far fewer code chats with the AI tool than the men do. The organizer wants the next feature of the tool to suit everybody. She draws 200 of the code chats by lot, and each chat gives one vote for a feature. Only a small share of the votes comes from women. A colleague says: \"Draw 2,000 of the code chats by lot. Then the votes are fair.\"",
+      "question": "What do you predict for the share of votes from women in the 2,000 code chats?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It stays far below half, because women start fewer of these chats"
+        },
+        {
+          "label": "B",
+          "text": "It drops close to zero, because each added chat favors the men"
+        },
+        {
+          "label": "C",
+          "text": "It moves close to half, because a larger draw evens out bad luck"
+        },
+        {
+          "label": "D",
+          "text": "It moves up or down widely, because the lot picks the chats"
+        }
+      ]
+    },
+    {
+      "position": 15,
+      "questionKey": "is8K+vd1N/HX",
+      "setup": "Your app imports `color-kit`, but `package.json` lists only `chart-kit`. After an upgrade of `chart-kit`, the import fails.",
+      "question": "What most likely changed?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "`color-kit` is no longer a transitive dependency of `chart-kit`"
+        },
+        {
+          "label": "B",
+          "text": "The lockfile still pins the old version of `chart-kit`"
+        },
+        {
+          "label": "C",
+          "text": "`chart-kit` now needs a newer version of Node.js"
+        },
+        {
+          "label": "D",
+          "text": "`color-kit` moved from the dependencies to the dev dependencies"
+        }
+      ]
+    },
+    {
+      "position": 16,
+      "questionKey": "JZRyTmSr6mxM",
+      "setup": "Your ferry app sends no tickets. Two repairs by the AI fail. After the second one, an error text names mail-keys.txt, a file that you did not know about. You put this text in your third request, and you ask again for a repair. The third repair fails with exactly the same error text. A colleague writes a fourth request to the same AI. It has new words, the same error text and the same goal.",
+      "question": "What makes the fourth request a repeat, when the third request was not one?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It holds only facts sent before"
+        },
+        {
+          "label": "B",
+          "text": "It goes to an AI that failed before"
+        },
+        {
+          "label": "C",
+          "text": "It comes after a repair that failed"
+        },
+        {
+          "label": "D",
+          "text": "It asks for the same result as before"
+        }
+      ]
+    }
+  ]
+}

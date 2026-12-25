@@ -35,7 +35,7 @@ describe('node domain/scripts/guess-keys.mjs', { timeout: 30_000 }, () => {
         const { total, banks } = JSON.parse(stdout);
 
         expect(status).toBe(0);
-        expect(total).toHaveLength(13);
+        expect(total).toHaveLength(15);
         expect(total[0]).toMatchObject({ strategy: 'longest', questions: 2, choices: 2, correct: 1 });
         expect(banks.map(({ name, results }) => [name, results[0].correct])).toEqual([['long-questions', 1], ['short-questions', 0]]);
     });
@@ -54,8 +54,27 @@ describe('node domain/scripts/guess-keys.mjs', { timeout: 30_000 }, () => {
         const { stdout, status } = run('long-questions');
 
         expect(status).toBe(0);
-        expect(stdout).toMatch(/^longest +1 +1 +1 +100\.0% +100\.0% .* \+75\.0 +Too few choices$/m);
+        expect(stdout).toMatch(/^longest +script +1 +1 +1 +100\.0% +100\.0% .* \+75\.0 +Too few choices$/m);
         expect(stdout).toContain('No question carries a pattern of this bank.');
+    });
+
+    it('says that a bank with no agent choice is not measured, and gives it no accuracy', () => {
+        writeBank('long-questions', [longKey]);
+
+        const { stdout } = run('long-questions');
+
+        expect(stdout).toMatch(/^most careful +agent +0 +0 +0 +- +- +- +- +Not measured$/m);
+        expect(stdout).toMatch(/^most careful \(agent\) .*\nlong-questions +0 +0 +0 +- +- +- +- +Not measured$/m);
+    });
+
+    it('names the questions behind a bank whose keys are the generic advice', () => {
+        const advised = Array.from({ length: 40 }, (_, index) => ({ question: `Advice ${index}?`, a: 'Restart the servers', b: 'Raise the memory limit', c: 'Ask a senior engineer', e: 'Drop the old table now' }));
+        writeBank('advice-questions', advised);
+
+        const { stdout } = run('advice-questions');
+
+        expect(stdout).toMatch(/^generic advice \(script\) .*\nadvice-questions +40 +40 +40 .* Critical$/m);
+        expect(stdout).toMatch(/^ {2}advice-questions\/rookie\.ts#40 {2}.*generic advice/m);
     });
 
     it('names each question that carries a pattern of its bank', () => {

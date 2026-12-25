@@ -1,0 +1,54 @@
+{
+  "questionKey": "zilGg6iruqBq",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The app copies stock numbers that do not agree with the real counts, by a different factor for each product. Who has the knowledge that Lea needs to correct all 30 products?",
+  "inferredObjective": "The player can see that the numbers have a different unit in the old system, and can find the person who knows the meaning of the source data.",
+  "givenInformation": [
+    "Ines knows the visitors, Karl knows the old stock system, and Lea writes the requests.",
+    "The app must show single loaves, bottles or bags.",
+    "The app copies its numbers from the old system.",
+    "Bread shows 4 and the count is 40. Milk shows 5 and the count is 60.",
+    "Ten of the 30 products are not on the shelf today.",
+    "The next request must correct all products."
+  ],
+  "explanationOnly": [
+    "Ines knows the visitors"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The factors are 10 and 12, so the old numbers count something such as a crate, and its size differs by product. A count or a comparison cannot give the factor for the ten absent products. Karl knows the old system.",
+  "confidence": 0.93,
+  "inferredConcept": "To convert data from an old source, ask the person who knows what its values mean, and do not derive one rule from a few samples.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "Karl knows the old stock system",
+    "It copies its numbers from the old system",
+    "For bread it shows 4, and Ines counts 40 loaves",
+    "For milk it shows 5, and she counts 60 bottles",
+    "Ten of the 30 products are not on the shelf today",
+    "must correct the numbers of all products"
+  ],
+  "assumedKnowledge": [
+    "A stock system can count packs or crates and not single items."
+  ],
+  "assumptions": [
+    { "text": "The difference comes from the unit of the old numbers and not from old data.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Karl knows the unit of each product in the old system.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The factor for an absent product cannot come from a count today.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The old numbers are out of date, so a new count of the shelf corrects them.", "answer": "A", "removedByText": true, "resolvedBy": "The words \"It copies its numbers from the old system\" and the exact factors of 10 and 12 remove it, because a count of today does not correct the numbers that the app copies later." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Ines already found both errors, and her count is the true number of items.", "assumptions": ["Each product is on the shelf.", "One count stays correct."], "contradictsScenario": true, "standing": "wrong", "reason": "Ten products are absent today, and a count does not say how to convert the numbers that the app copies.", "resolvedBy": "" },
+    { "answer": "B", "argument": "For bread, 4 times ten is 40, so one simple rule needs no other person.", "assumptions": ["Each product has the factor ten."], "contradictsScenario": true, "standing": "wrong", "reason": "Milk needs the factor 12, because 5 times ten is 50 and the count is 60.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Karl can say for each product what one unit in the old system contains, also for a product that is absent today.", "assumptions": ["His knowledge of the old system includes its units."], "contradictsScenario": false, "standing": "defensible", "reason": "The setup says that he knows the old system, and the unit of each number is the fact that no other person has.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The tool can divide each count by the number in the app and find the factor for each product.", "assumptions": ["A count exists for each product."], "contradictsScenario": true, "standing": "wrong", "reason": "The ten absent products have no count to compare, so the tool cannot find their factors.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [],
+  "verdict": "keep"
+}

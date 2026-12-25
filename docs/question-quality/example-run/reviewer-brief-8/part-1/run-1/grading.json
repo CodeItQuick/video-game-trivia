@@ -1,0 +1,279 @@
+[
+  {
+    "position": 1,
+    "expected": [
+      {
+        "id": 1,
+        "category": "brevity",
+        "text": "The 76 deadlocks, the 46 fixes and the two public vulnerabilities change no step of the reasoning. The interrupt handler, the spinlock and the local user are enough for the answer."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "setup",
+        "category": "brevity",
+        "severity": "minor",
+        "explanation": "\"A tool found 76 unknown kernel deadlocks of this type. Developers fixed 46\" gives counts that no answer uses. The player reads three numbers to find the impact of one driver bug."
+      }
+    ]
+  },
+  {
+    "position": 2,
+    "expected": [
+      {
+        "id": 1,
+        "category": "brevity",
+        "text": "The text has 160 words. The sentence about the interviews with product teams, and the detail \"one each day, with invented data\", change no step of the reasoning. The player reads a story about a repair shop to reach one idea: do not promise a date for work that nobody tried."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "setup",
+        "category": "brevity",
+        "severity": "minor",
+        "explanation": "The sentence \"In interviews, product teams named such links and releases as the main obstacle after a first version\" is not necessary. \"Nobody has tried these three\" already shows that the parts are uncertain, and the setup is long."
+      }
+    ]
+  },
+  {
+    "position": 3,
+    "expected": [
+      {
+        "id": 1,
+        "category": "distractor-quality",
+        "text": "\"Let the newest intern decide the entire roadmap for the year\" and \"Create rigid multi-year plans and never deviate from them\" are absurd or extreme. Nobody at work chooses them, so the player removes them with no knowledge."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "answers",
+        "category": "distractor-quality",
+        "severity": "major",
+        "explanation": "Only answer B can attract a person with some knowledge. \"Let the newest intern decide the entire roadmap for the year\" is a joke, and \"rigid multi-year plans and never deviate from them\" describes its own fault."
+      },
+      {
+        "id": 2,
+        "part": "answers",
+        "category": "guess-resistance",
+        "severity": "major",
+        "explanation": "The wrong answers carry extreme words: \"rigid\", \"never\", \"no further\" and \"entire\". Only answer C is moderate and uses approving words such as \"business outcomes\" and \"flexibility\", so a player picks it with the question covered."
+      },
+      {
+        "id": 3,
+        "part": "question",
+        "category": "practical-relevance",
+        "severity": "minor",
+        "explanation": "\"How should technical roadmaps be created?\" asks about roadmaps in general and not about the two-year request in the changing market. The player can answer without the setup."
+      }
+    ]
+  },
+  {
+    "position": 4,
+    "expected": [
+      {
+        "id": 1,
+        "category": "one-defensible-answer",
+        "text": "\"After an incident\" and \"Never at all\" are both defensible, because many teams never add the constraint. The text gives no fact that decides between the two."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "question",
+        "category": "one-defensible-answer",
+        "severity": "blocker",
+        "explanation": "\"When do such missing constraints usually get added?\" has no answer that the given facts support fully. \"After an incident\" and \"Never at all\" both describe real teams, and a player with experience of old applications can pick either one."
+      },
+      {
+        "id": 2,
+        "part": "question",
+        "category": "sufficient-information",
+        "severity": "blocker",
+        "explanation": "The word \"usually\" asks for a measured frequency. The setup describes one app and gives no data on when teams add constraints."
+      },
+      {
+        "id": 3,
+        "part": "question",
+        "category": "practical-relevance",
+        "severity": "minor",
+        "explanation": "The question asks what other teams tend to do. The developer of this app must decide whether to add the foreign key, and no answer helps with that decision."
+      }
+    ]
+  },
+  {
+    "position": 5,
+    "expected": [
+      {
+        "id": 1,
+        "category": "comprehension",
+        "text": "\"The laptop of the builder\", \"the laptop of the colleague\" and \"brought color-kit along\" are not the words of a developer. A developer says \"the developer's laptop\" and \"a transitive dependency\". The reader must translate the text back."
+      }
+    ],
+    "findings": []
+  },
+  {
+    "position": 6,
+    "expected": [
+      {
+        "id": 1,
+        "category": "comprehension",
+        "text": "The text describes a three-month average in 80 words of prose. The player rebuilds the calculation and counts months. The answer needs careful reading and no software knowledge, and the question is in the staff file."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "setup",
+        "category": "brevity",
+        "severity": "minor",
+        "explanation": "\"The page does not mention a guess\" does not help to find the affected points. It explains why the matter is important, and the answer stays the same without it."
+      }
+    ]
+  },
+  {
+    "position": 7,
+    "expected": [
+      {
+        "id": 1,
+        "category": "brevity",
+        "text": "The text has 148 words. The wool trade, the count of 30 cards and the purchase of tomorrow only decorate one idea: correct the output of a step before the next step uses it. The same decision fits in half the words."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "setup",
+        "category": "sufficient-information",
+        "severity": "minor",
+        "explanation": "\"The second part multiplies the amounts for an order, and the third prints a shopping list\" sounds as if both parts exist. Answers B and D request them, so the player learns only from the answers that they are not built. The best answer stays the same."
+      }
+    ]
+  },
+  {
+    "position": 8,
+    "expected": [],
+    "findings": [
+      {
+        "id": 1,
+        "part": "answers",
+        "category": "distractor-quality",
+        "severity": "major",
+        "explanation": "Only \"They hold a lock\" can attract a person with some knowledge. \"They flush the disk\" belongs to storage and not to an atomic update in memory. \"They pause the collector\" has no link to the retries, and it does not say that it means the garbage collector."
+      }
+    ]
+  },
+  {
+    "position": 9,
+    "expected": [],
+    "findings": [
+      {
+        "id": 1,
+        "part": "answers",
+        "category": "distractor-quality",
+        "severity": "major",
+        "explanation": "The question asks for \"the difference between\" two things. Answers B and C speak of pessimistic locking only, so they state no difference, and B also has the absolute word \"never\". A person drops both with little knowledge, and only D stays as a wrong answer that a person can pick."
+      },
+      {
+        "id": 2,
+        "part": "question",
+        "category": "practical-relevance",
+        "severity": "minor",
+        "explanation": "The setup says \"you must decide how the conflict is handled\", but the question asks for a definition only. The two users and the decision have no effect on the answer."
+      }
+    ]
+  },
+  {
+    "position": 10,
+    "expected": [],
+    "findings": []
+  },
+  {
+    "position": 11,
+    "expected": [],
+    "findings": [
+      {
+        "id": 1,
+        "part": "question",
+        "category": "practical-relevance",
+        "severity": "minor",
+        "explanation": "The question asks \"What is the difference between saga pattern and two-phase commit?\". A player answers it from the definitions and does not need the order, the stock or the payment of the setup."
+      },
+      {
+        "id": 2,
+        "part": "answers",
+        "category": "consistent-style",
+        "severity": "minor",
+        "explanation": "Answers A and D write \"Two-phase commit\", and answers B and C write \"2PC\". The text does not introduce the abbreviation."
+      }
+    ]
+  },
+  {
+    "position": 12,
+    "expected": [
+      {
+        "id": 1,
+        "category": "brevity",
+        "text": "The 2024 audit, the name of ChatGPT and the 4 percent change no step of the reasoning. The two scores and the wrong labels are enough to choose the questions to check."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "setup",
+        "category": "brevity",
+        "severity": "minor",
+        "explanation": "The sentence \"A 2024 audit found that label noise, such as wrong labels, moved ChatGPT's estimated performance on such benchmarks by more than 4 percent\" gives a year, a product and a size that the answer does not need. The answer needs only the fact that some labels can be wrong."
+      }
+    ]
+  },
+  {
+    "position": 13,
+    "expected": [],
+    "findings": []
+  },
+  {
+    "position": 14,
+    "expected": [
+      {
+        "id": 1,
+        "category": "comprehension",
+        "text": "\"She draws 200 of the code chats by lot\" is not the way a developer talks. A developer says \"she randomly samples 200 chats\". The reader stops at the phrase, and it occurs in the setup and in an answer."
+      }
+    ],
+    "findings": []
+  },
+  {
+    "position": 15,
+    "expected": [],
+    "findings": [
+      {
+        "id": 1,
+        "part": "answer D",
+        "category": "comprehension",
+        "severity": "major",
+        "explanation": "\"Moved from the dependencies to the dev dependencies\" does not say whose lists these are. If they are the lists of `chart-kit`, the move really causes the failure, and a player who knows npm can pick D for a sound reason."
+      },
+      {
+        "id": 2,
+        "part": "answer A",
+        "category": "comprehension",
+        "severity": "minor",
+        "explanation": "\"A transitive dependency of `chart-kit`\" is not exact. If `chart-kit` lists `color-kit`, it is a direct dependency of `chart-kit` and a transitive dependency of the app."
+      }
+    ]
+  },
+  {
+    "position": 16,
+    "expected": [
+      {
+        "id": 1,
+        "category": "comprehension",
+        "text": "Four requests, two error texts and a colleague hide one simple fact: the fourth request adds no new information. The player must read the order of events twice. The effort goes into the story and not into a technical decision."
+      }
+    ],
+    "findings": []
+  }
+]

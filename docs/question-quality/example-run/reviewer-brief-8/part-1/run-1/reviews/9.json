@@ -1,0 +1,98 @@
+{
+  "questionKey": "5jpzF5Dlv0J9",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "How do optimistic locking and pessimistic locking differ in the way that they treat two writers of one record?",
+  "inferredObjective": "The player knows the definitions of the two locking strategies: one checks for a conflict late, the other blocks it early.",
+  "givenInformation": [
+    "Two users edit the same record.",
+    "The player must decide how the conflict is handled."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Optimistic locking lets both users work and checks a version at the write or commit. Pessimistic locking takes a lock first, so the second writer waits.",
+  "confidence": 0.98,
+  "inferredConcept": "A system can prevent a conflict before the work starts, or let the work continue and detect the conflict at the end.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": [],
+  "assumedKnowledge": [
+    "Optimistic locking takes no lock during the edit and compares a version or timestamp when it saves.",
+    "Pessimistic locking takes a lock before the edit."
+  ],
+  "assumptions": [
+    {
+      "text": "The two terms have their usual meaning in concurrency control.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It states the time and the means of each strategy, and both halves match the standard definitions.",
+      "assumptions": [
+        "\"At commit\" includes the version check at the write."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Both halves are true, and together they state the difference.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Most people meet pessimistic locking as SELECT FOR UPDATE in a database.",
+      "assumptions": [
+        "A mutex on in-memory state does not count as pessimistic locking."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A mutex is a pessimistic lock on in-memory state, and the answer says nothing about optimistic locking.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "One of the two strategies does detect conflicts late, and a person can mix up the names.",
+      "assumptions": [
+        "The names of the strategies are swapped."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A pessimistic lock blocks the other writer before the change, so it does not wait until after the commit.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Optimistic sounds lighter, and a row lock is lighter than a table lock.",
+      "assumptions": [
+        "The two terms describe the size of a lock."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Optimistic locking holds no row lock during the edit, and pessimistic locking often locks one row only.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The question asks for \"the difference between\" two things. Answers B and C speak of pessimistic locking only, so they state no difference, and B also has the absolute word \"never\". A person drops both with little knowledge, and only D stays as a wrong answer that a person can pick.",
+      "recommendation": "Make answers B and C state a claim about both strategies, for example with the two roles swapped."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The setup says \"you must decide how the conflict is handled\", but the question asks for a definition only. The two users and the decision have no effect on the answer.",
+      "recommendation": "Add one fact about the edits, such as how often they conflict, and ask which strategy fits."
+    }
+  ],
+  "verdict": "reword"
+}

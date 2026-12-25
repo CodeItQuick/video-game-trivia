@@ -1,0 +1,55 @@
+{
+  "questionKey": "o54Zw+3JRi7/",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "An assistant fills the hidden text of each picture with a placeholder, and the developers will probably ignore the note to replace it. Which rule stops pages with that placeholder from going live?",
+  "inferredObjective": "The player can see that a check for a missing value passes a placeholder value, and that a step which people skip needs an automatic block that looks for the placeholder itself.",
+  "givenInformation": [
+    "The assistant writes the hidden text \"Describe this picture\" for each picture.",
+    "The assistant adds a note that asks the developer to replace the text.",
+    "Novice developers in a study skipped manual steps like this one.",
+    "The checker reports only pictures without hidden text.",
+    "The release script can search the files and stop a release."
+  ],
+  "explanationOnly": [
+    "The year of the study",
+    "Blind visitors hear the hidden text"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The script needs no action from a developer and it looks for the placeholder. The checker sees that hidden text exists, so it reports nothing. The other two rules depend on a manual step that these developers skip.",
+  "confidence": 0.97,
+  "inferredConcept": "An automatic gate must test for the actual fault, because a presence check accepts a placeholder and a reminder depends on people.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "novice developers skipped manual steps like this one",
+    "Your checker reports each picture without hidden text",
+    "Your release script can search the files and stop a release"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    { "text": "The developers skip the replacement of the text and other manual steps.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The checker does not report a picture that has the placeholder as its hidden text.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Each page goes online through the release script.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The script finds the exact placeholder in the files and blocks the release, so a skipped manual step cannot put it online.", "assumptions": ["The placeholder is a fixed text that a search can find."], "contradictsScenario": false, "standing": "defensible", "reason": "The setup gives the fixed text and says that the script can search the files and stop a release.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A reminder that comes back after each answer is harder to miss than one single note.", "assumptions": ["The developers act on a note when they see it more often."], "contradictsScenario": true, "standing": "wrong", "reason": "The replacement stays a manual step, and the developers skip such steps.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A clean checker report as a release condition is an automatic gate for accessibility.", "assumptions": ["The checker reports a picture with placeholder text."], "contradictsScenario": true, "standing": "wrong", "reason": "The checker reports only pictures without hidden text, and each of these pictures has some.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A list of open steps shows the developers what is left before the release.", "assumptions": ["The developers read the list and do the steps."], "contradictsScenario": true, "standing": "wrong", "reason": "To read the list and to act on it are manual steps, and nothing stops the release when they are skipped.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The question says \"the example text\", but the setup never uses that name. The setup calls it \"the hidden text\". The player must connect the two names.",
+      "recommendation": "Use one name in both places, for example quote \"Describe this picture\" in the question."
+    }
+  ],
+  "verdict": "keep"
+}

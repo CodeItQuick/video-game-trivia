@@ -1,0 +1,118 @@
+{
+  "questionKey": "rh0zuPHmocvc",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The new model leads by two points, and some labels are possibly wrong. With a limited number of label checks, which group of questions shows whether the lead is real?",
+  "inferredObjective": "The player can see which items produce a difference between two scores, and can spend a limited check on them.",
+  "givenInformation": [
+    "The new model scores 83 percent and the old model scores 81 percent on one benchmark.",
+    "A score is the share of answers that match the labels.",
+    "Some labels in such benchmarks are wrong, and the effect can be larger than the lead.",
+    "The team can check only some of the labels."
+  ],
+  "explanationOnly": [
+    "The audit is from 2024.",
+    "The audit measured ChatGPT."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A question that both models get right, or both get wrong, adds the same amount to each score. Only questions with one correct model make the two-point lead, so a wrong label there bears directly on it.",
+  "confidence": 0.95,
+  "inferredConcept": "A difference between two totals comes only from the items on which the two sides differ.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "A score is the share of answers that match the labels",
+    "if wrong labels caused the lead",
+    "Your team can check only some of the labels"
+  ],
+  "assumedKnowledge": [],
+  "assumptions": [
+    {
+      "text": "Both models answered the same questions.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "\"Correct\" in the answers means that the model matched the present label.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The team wants to know how many labels of the whole benchmark are wrong.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The words \"to learn if wrong labels caused the lead\" set the goal."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "When two models agree on an answer that the label rejects, the label is a strong suspect.",
+      "assumptions": [
+        "The goal is to find many wrong labels."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A corrected label there raises both scores by the same amount, so the lead stays as it is.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "These questions are the full source of the lead, so each check gives information about it.",
+      "assumptions": [
+        "The scores count matches with the labels."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "A wrong label in this group can move a point from one model to the other, and no other listed group holds the present lead.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A random sample has no selection bias and gives a fair estimate of the label noise.",
+      "assumptions": [
+        "The team wants the noise rate and has many checks."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Most sampled questions are ones on which the models agree, so a small number of checks says little about the lead.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Most of the score comes from these questions, so errors there affect the reported numbers most.",
+      "assumptions": [
+        "The size of each score matters and not the gap."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A corrected label there normally lowers both scores together and leaves the gap unchanged.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "first",
+      "decidedBy": "The limited number of checks and the goal to explain the lead decide the order. The setup and the question state both.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"A 2024 audit found that label noise, such as wrong labels, moved ChatGPT's estimated performance on such benchmarks by more than 4 percent\" gives a year, a product and a size that the answer does not need. The answer needs only the fact that some labels can be wrong.",
+      "recommendation": "Replace the sentence with \"Some labels of the benchmark can be wrong\" and move the audit to the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

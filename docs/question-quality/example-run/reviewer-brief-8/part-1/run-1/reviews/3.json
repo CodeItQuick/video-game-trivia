@@ -1,0 +1,120 @@
+{
+  "questionKey": "kzUwMkyypAqz",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "Leaders want a plan for two years in an unstable market. What is a good way to make a technical roadmap?",
+  "inferredObjective": "The player knows that a long roadmap ties technical work to business outcomes and stays open to change.",
+  "givenInformation": [
+    "Leadership wants a two-year technical roadmap.",
+    "The market shifted twice last year."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "It is the only answer that gives leadership a long view and also allows for a market that changes. The extreme words of the other answers show the same choice without the setup.",
+  "confidence": 0.99,
+  "inferredConcept": "A long plan in an uncertain environment fixes the goals and leaves the route open to change.",
+  "solutionMethod": "giveaway",
+  "decisiveClues": [
+    "two-year technical roadmap",
+    "the market shifted twice last year"
+  ],
+  "assumedKnowledge": [
+    "A roadmap can state outcomes without fixed details for each period."
+  ],
+  "assumptions": [
+    {
+      "text": "The roadmap must cover two years.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says \"a two-year technical roadmap\"."
+    },
+    {
+      "text": "More market shifts are possible, so the plan must be able to change.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The market is so unstable that any plan beyond the near term has no value.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "\"Leadership wants a two-year technical roadmap\"."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A fixed plan gives teams a stable direction and gives leadership the two years that it wants.",
+      "assumptions": [
+        "The conditions stay the same for the whole period."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The market shifted twice in one year, so a plan that can never change soon stops fitting.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Two shifts in one year make distant plans unreliable, so a team commits only to what it can foresee.",
+      "assumptions": [
+        "Leadership accepts a plan for one quarter."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Leadership wants two years. This answer refuses the request and gives no longer direction.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Business outcomes last longer than individual projects, and flexibility lets the team change the projects after a shift.",
+      "assumptions": [
+        "Leadership accepts a roadmap that can change."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It covers the long period and the unstable market at the same time.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A new person has no attachment to old decisions and can see the system with fresh eyes.",
+      "assumptions": [
+        "An intern knows the business and the system well enough to set the whole direction."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The newest intern has the least context, and the answer covers one year only. Nobody proposes this in earnest.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "C",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only answer B can attract a person with some knowledge. \"Let the newest intern decide the entire roadmap for the year\" is a joke, and \"rigid multi-year plans and never deviate from them\" describes its own fault.",
+      "recommendation": "Replace answers A and D with plans that real teams make, such as a detailed list of projects with dates for each quarter of the two years."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The wrong answers carry extreme words: \"rigid\", \"never\", \"no further\" and \"entire\". Only answer C is moderate and uses approving words such as \"business outcomes\" and \"flexibility\", so a player picks it with the question covered.",
+      "recommendation": "Remove the extreme words from the wrong answers, and state answer C as a concrete action in place of a list of good qualities."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"How should technical roadmaps be created?\" asks about roadmaps in general and not about the two-year request in the changing market. The player can answer without the setup.",
+      "recommendation": "Ask which roadmap the player gives to this leadership team."
+    }
+  ],
+  "verdict": "reword"
+}

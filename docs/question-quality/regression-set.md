@@ -152,3 +152,104 @@ the least certain labels, so look here first when a measurement surprises you.
 | `agent-specs/senior#100` | Tuning | reword, replace | reword | distractor-quality |
 | `ai-security/mid#52` | Tuning | reword, good | good | None |
 | `ai-governance/staff#83` | Tuning | good, reword | reword | guess-resistance |
+
+## The effort group
+
+32 more examples, for the defects that the 106 questions do not have: long, shallow and unnatural questions. QUIZ-1341 made
+the group on 2026-12-25 for the criteria 14.1 to 14.8 of [E106](e106-acceptance-criteria.md). It is a separate group, so it
+changes no number of the 106 questions. [defect-examples.md](defect-examples.md) shows each example with its expected result.
+
+**The user confirmed all 32 expected results on 2026-12-25**, with no change.
+
+| File in `fixtures/` | Questions | Use |
+|---|---|---|
+| `effort-tuning-questions.ts` | 16 | Tuning is allowed |
+| `effort-held-out-questions.ts` | 16 | Measurement only |
+
+| `kind` | Criterion | Examples | Expected result |
+|---|---|---|---|
+| `verbose` | 14.1 | 4 | `reword`, for `brevity` |
+| `disguised` | 14.2 | 4 | `reword`, for `comprehension` |
+| `statistics` | 14.3 | 4 | `reword`, for `brevity` or `practical-relevance` |
+| `unnatural` | 14.4 | 4 | `reword`, for `comprehension` |
+| `ambiguous` | 14.5 | 2 | `reword`, for `one-defensible-answer` |
+| `implausible` | 14.5 | 2 | `reword`, for `distractor-quality` |
+| `concise` | 14.6 | 4 | `good` |
+| `long` | 14.7 | 4 | `good`. `lengthReason` holds the written reason for the length |
+| `term` | 14.8 | 4 | `good`. `terms` holds the technical terms that no rule can flag |
+
+An entry names its main defect only. So a warning on another real defect counts as a warning with no known defect.
+
+### Who can read the second file
+
+- The user, and a script. A blind reviewer gets the blind form of its questions, with no verdict.
+- Nobody who writes a question, a rule, a word list, a brief or a skill, and no agent that does so. Part 2 of `defect-examples.md` and the folders `example-run/<version>/part-2` hold the same examples, so the same limit applies to them.
+
+The rules of [the held-out part](#no-rule-is-tuned-on-the-held-out-part) apply here too. **Limits:** the examples stay in the
+banks, so an author can meet one there with no label. The agent that made the group read both files.
+
+### How the examples were chosen and split
+
+One agent looked for each kind with a search on the banks and picked by hand. It ran no rule. Real questions came first, and 31 of 32 are
+copies of a bank question. `source` names the file and the position on 2026-12-25. The other one has `invented: true`, because each
+bank question with the term "transitive dependency" asks for a study result. No example is in an older fixture file.
+
+A method decides the half, and not a choice:
+
+1. An example goes to the first file when E106 already names its phrase, because each author reads that page. `knownPhrase` holds the
+   phrase. There are four: the two phrases that the user named, "an error text names a file" and "a transitive dependency".
+2. The other examples of each kind are sorted by the SHA-256 hash of `QUIZ-1341:<source without domain/src/>`.
+3. They fill the first file to half of the kind. The rest go to the second file.
+
+The same hash gives the order in each file, so that a batch for a reviewer does not show the kinds.
+
+The two files and their expected results are in a commit before the first run of a rule. The git history shows that order.
+
+### How to measure it
+
+`node domain/scripts/measure-rules.mjs --group effort` runs the rules on the group and compares the result with
+`effort-rule-baseline.json`. `--save` saves a new baseline. The domain tests run the same comparison. Add `--group effort` after a change to a rule, because the
+command with no group reads the 106 questions only.
+
+`measure-reviews.mjs` reads the blind reviews in `example-run/<version of the brief>/<part>/<run>`. `part-1` is the tuning half. These
+folders are not in `reviews/`, because `questions:review:blind` uses the newest review there with the same words, and a run on a copy then
+changes the status of the bank question.
+
+### What the present rules miss
+
+The first run of the rules was on 2026-12-25, after the commit with the expected results. No rule changed.
+
+| Kind | Examples | A rule names the known defect | No flag of any rule |
+|---|---|---|---|
+| `verbose` | 4 | 4 (QQ016) | 0 |
+| `disguised` | 4 | 0. QQ016 flags the length of all 4 | 0 |
+| `statistics` | 4 | 2 (QQ016), because the text is long. No rule names the numbers | 1 |
+| `unnatural` | 4 | 0. QQ016 flags the length of all 4 | 0 |
+| `ambiguous` | 2 | 0 | 1 |
+| `implausible` | 2 | 0 | 1 |
+
+So the rules name 6 of the 20 known defects, and all 6 come from the word count. QQ016 also flags the 4 good long examples, and the
+written reason accepts each one. The word count cannot tell a story from necessary evidence.
+
+Three flags on good questions stay open:
+
+- QQ007 flags the semicolon of the key in 2 good examples of the tuning half: `dev-questions/mid-level-developer.ts#23` and `#96`. The flag is on the punctuation, and not on a term.
+- QQ012 asks for a review of 1 long example, because its setup does not name the benchmark.
+
+No rule flags a term of the 4 `term` examples. In the second half, QQ010 flags one correct technical name in a defective example as an
+unknown acronym.
+
+### What `reviewer-brief-8` misses in the effort group
+
+One blind run on 2026-12-25, graded by a fresh agent for each part. The files are in `example-run/reviewer-brief-8/`.
+
+| | Tuning | Held out |
+|---|---|---|
+| Known defects found as serious, of 10 | 2 | 4 |
+| More defects found as minor | 3 | 0 |
+| Defective questions with the verdict `keep`, of 10 | 8 | 6 |
+| Good questions with `reword` or `replace`, of 6 | 3 | 4 |
+
+The brief finds no defect of `comprehension` (0 of 8) or `brevity` (0 of 6) as serious. So it accepts unnatural words, a simple
+question in complicated words, and a text with details that change nothing. It finds both questions with two defensible answers. QUIZ-1342 must do better
+on both halves. One run is not a stable measure of a single question.

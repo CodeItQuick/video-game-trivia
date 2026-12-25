@@ -1,0 +1,125 @@
+{
+  "questionKey": "is8K+vd1N/HX",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "The app uses a package that it never declared, and an upgrade of a declared package breaks that import. What is the probable cause?",
+  "inferredObjective": "The player can recognize an import that worked only because another package installed the module.",
+  "givenInformation": [
+    "The app imports `color-kit`.",
+    "`package.json` lists only `chart-kit`.",
+    "The import fails after an upgrade of `chart-kit`."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The app did not declare `color-kit`, so the package came in through `chart-kit`. The new version of `chart-kit` no longer brings it, so the import finds nothing.",
+  "confidence": 0.93,
+  "inferredConcept": "Code that relies on something it did not declare breaks when the unrelated provider of that thing changes.",
+  "solutionMethod": "stated-facts",
+  "decisiveClues": [
+    "`package.json` lists only `chart-kit`",
+    "After an upgrade of `chart-kit`, the import fails"
+  ],
+  "assumedKnowledge": [
+    "npm can place the dependencies of a dependency where the app can import them."
+  ],
+  "assumptions": [
+    {
+      "text": "`color-kit` was installed before only because `chart-kit` needed it.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "\"The dependencies\" in answer D are those of the app and not those of `chart-kit`.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "Answer D names the package whose dependency lists it means."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Answer D speaks of the `package.json` of `chart-kit`. Its new version lists `color-kit` as a dev dependency, so npm does not install it for the app.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "Answer D says \"in the `package.json` of your app\"."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The only declared package changed, and an undeclared import broke. A dropped dependency explains both facts.",
+      "assumptions": [
+        "`color-kit` came in through `chart-kit`."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It covers each way in which the new version stops the install of `color-kit`, so it is at least as probable as any special case.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A stale lockfile often causes trouble after an upgrade.",
+      "assumptions": [
+        "The upgrade did not change the lockfile."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A pin to the old version keeps the old dependency tree, in which the import worked.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A new major version often raises the required version of Node.js, and this can break an app.",
+      "assumptions": [
+        "The Node.js version of the app is too old."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "This causes a warning or a failure in `chart-kit`, and not a failed import of `color-kit`.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "If the authors of `chart-kit` moved `color-kit` to their dev dependencies, npm stops the install of it for users, and the import fails.",
+      "assumptions": [
+        "The lists belong to `chart-kit`."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "For the app, the setup rules it out, because `package.json` does not list `color-kit`. For `chart-kit`, it is one special case of answer A.",
+      "resolvedBy": "Answer D names the app as the owner of the lists."
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The change must explain why an undeclared import fails directly after an upgrade of the one declared package. The setup gives these facts.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "the dependencies",
+    "a transitive dependency of `chart-kit`"
+  ],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Moved from the dependencies to the dev dependencies\" does not say whose lists these are. If they are the lists of `chart-kit`, the move really causes the failure, and a player who knows npm can pick D for a sound reason.",
+      "recommendation": "Name the owner: \"`color-kit` moved to the dev dependencies of your app\"."
+    },
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"A transitive dependency of `chart-kit`\" is not exact. If `chart-kit` lists `color-kit`, it is a direct dependency of `chart-kit` and a transitive dependency of the app.",
+      "recommendation": "Write \"`chart-kit` no longer depends on `color-kit`\"."
+    }
+  ],
+  "verdict": "reword"
+}

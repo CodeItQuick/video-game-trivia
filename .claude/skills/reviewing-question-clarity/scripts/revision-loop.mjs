@@ -27,6 +27,8 @@ const REPOSITORY = fileURLToPath(new URL('../../../../', import.meta.url));
 export const MOST_DRAFTS = 3;
 // The fields of the intent that a revision keeps. The wrong answers can change, and so can their rationale.
 const KEPT = ['learningObjective', 'assessmentType', 'requiredKnowledge', 'essentialContext', 'evidenceClaimIds'];
+// The author adds these to an old question that does not state them, so a draft keeps only what the original states.
+const KEPT_WHEN_STATED = ['needsSoftwareKnowledge', 'reasoning', 'depthException'];
 
 const text = { type: 'string', minLength: 1 };
 export const RESPONSES_SCHEMA = {
@@ -70,7 +72,8 @@ export function contextProblems({ context }, facts, { setup = '', question }) {
 }
 
 /** The fields of the intent that a draft changed, and may not. */
-export const changedIntent = (original, draft) => KEPT.filter(name => JSON.stringify(original.intent?.[name]) !== JSON.stringify(draft.intent?.[name]));
+export const changedIntent = (original, draft) => [...KEPT, ...KEPT_WHEN_STATED.filter(name => original.intent?.[name] !== undefined)]
+    .filter(name => JSON.stringify(original.intent?.[name]) !== JSON.stringify(draft.intent?.[name]));
 
 /** The defects of a verdict by name: a critical kind, or a dimension of the rubric. */
 function defectsByName({ critical }, { dimensions }) {

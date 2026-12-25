@@ -1,0 +1,48 @@
+{
+  "questionKey": "+BbhYL2px2M1",
+  "promptVersion": "reviewer-brief-8",
+  "paraphrase": "What is the name for a release that goes to a small part of the traffic first, with a look at errors before it goes further?",
+  "inferredObjective": "The player can match the description of a release strategy to its name.",
+  "givenInformation": ["The deploy reaches a small slice of traffic", "You watch the error rate before you continue"],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "A small share of real traffic plus a health check before expansion is the definition of a canary release.",
+  "confidence": 0.98,
+  "inferredConcept": "Expose a change to a small group first, and expand only on good evidence, to limit the damage of a fault.",
+  "solutionMethod": "relevant-knowledge",
+  "decisiveClues": ["a small slice of traffic", "watch the error rate before continuing"],
+  "assumedKnowledge": ["The names and the differences of the common release strategies"],
+  "assumptions": [
+    { "text": "The slice receives the new version as live traffic.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The industry uses the name canary for this pattern.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The canary takes a small share of traffic, and its error rate decides if the release continues.", "assumptions": ["Standard terminology"], "contradictsScenario": false, "standing": "defensible", "reason": "Both parts of the description match the definition.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A rolling update also starts with a few instances, so a small share of traffic meets the new version first.", "assumptions": ["The rollout pauses for a check of the error rate"], "contradictsScenario": false, "standing": "wrong", "reason": "A rolling update is defined by the replacement of instances in turn, not by a chosen traffic slice and a decision on its metrics.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Blue-green also keeps the old version ready while you check the new one.", "assumptions": ["The switch moves only part of the traffic"], "contradictsScenario": true, "standing": "wrong", "reason": "Blue-green moves the traffic between two full environments, normally all at once.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A dark launch also exposes new code to production traffic so that you can observe it early.", "assumptions": ["Users do not see the change"], "contradictsScenario": false, "standing": "wrong", "reason": "A dark launch hides the feature from users. The setup describes a limited share of traffic and not a hidden feature.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "giveaways": [],
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"What is that technique called?\" asks for a name only. The setup already describes the full practice, so the player makes no release decision.",
+      "recommendation": "Ask which strategy fits a stated release risk, and keep the same four answers."
+    },
+    {
+      "part": "answer C",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "\"Blue-green deployment\" has no article, and the other three answers start with \"A\".",
+      "recommendation": "Write \"A blue-green deployment\"."
+    }
+  ],
+  "verdict": "keep"
+}
