@@ -597,16 +597,16 @@ no study. They got another type to pass the rule. The review of the objectives t
 - A test holds both cases
 - `junior.ts#22`, `junior.ts#91` and `mid.ts#87` of the Vibe Coding bank have the type `evidence-interpretation` again, with a new review of the objective
 
-### QUIZ-1352 · Stop two rules that flag good questions of the effort group
+### QUIZ-1352 · Stop two rules that flag correct text in the effort group
 **Type:** Bug | **Priority:** P3
 **Discovered by:** QUIZ-1341 on 2026-12-25. QQ007 flags a semicolon in two good questions, `dev-questions/mid-level-developer.ts#23` and
-`#96`. QQ010 flags a correct product name as an unknown acronym in one good question of the measurement half. An author gets a warning with nothing to
-correct.
+`#96`. QQ010 flags a correct technical name as an unknown acronym in one question of the measurement half. An author gets a warning with nothing
+to correct.
 
 **Value alone:** a warning of these two rules names a real defect.
 
 **Acceptance Criteria:**
-- Neither rule flags these good questions, and `measure-rules.mjs` shows no lost defect in either group
+- Neither rule gives these three flags, and `measure-rules.mjs` shows no lost defect in either group
 - The author of the correction does not read `effort-held-out-questions.ts`. The product names in the banks are enough for QQ010
 
 ### QUIZ-1351 · Correct the minor findings of the E105 review
@@ -4622,4 +4622,4 @@ one. One file of 100 questions tests the new rules for less, and the other three
 | QUIZ-1349 | Decide on the other files and the other banks | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
 | QUIZ-1350 | Give a ten-question quiz a planned mix of difficulty | E106 Reduce Reading Effort and Increase Technical Depth | P3 | No |
 | QUIZ-1351 | Correct the minor findings of the E105 review | E101 Question Quality Regression Suite | P2 | No |
-| QUIZ-1352 | Stop two rules that flag good questions of the effort group | E106 Reduce Reading Effort and Increase Technical Depth | P3 | No |
+| QUIZ-1352 | Stop two rules that flag correct text in the effort group | E106 Reduce Reading Effort and Increase Technical Depth | P3 | No |
