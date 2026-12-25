@@ -146,6 +146,8 @@ Before you finish, do five tests for each question, and correct what you find:
 5. Give the question to a careful lawyer who knows no software. The lawyer matches words, does arithmetic and applies common sense. If the
    lawyer finds the key, move the decisive software fact out of the text and into `requiredKnowledge`. In the pilot of E106, 53 of 100
    first drafts failed this test ([the report](mid-pilot-e106.md)). If the claim leaves no place for such a fact, write a `depthException`.
+   The claim must still decide the key. If a software fact decides it, the evidence review fails, as it did for 12 of 31 first drafts of
+   the junior file ([the report](junior-e106.md)). Put the software fact into the wrong answers.
 
 Do not change a file of the repository. Your answer is one sentence for each position that has a problem which
 you did not solve, or the word "done".
