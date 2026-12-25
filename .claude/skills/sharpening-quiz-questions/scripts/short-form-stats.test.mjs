@@ -95,11 +95,22 @@ test('two answers that differ only by synonyms are a flag', () => {
 test('two standard answers that are the same answer are a flag', () => {
     const repeated = question({
         format: 'standard',
-        options: { a: 'The data of the test', b: 'The test data', c: 'A wait of fixed length', e: 'A call to the network' },
+        options: { a: 'The data of the test', b: 'Data in a test', c: 'A wait of fixed length', e: 'A call to the network' },
     });
 
     assert.deepEqual(shortFormReasons(repeated, BUDGETS), [
-        { level: 'flag', text: 'a/b are the same answer ("The data of the test" / "The test data")' },
+        { level: 'flag', text: 'a/b are the same answer ("The data of the test" / "Data in a test")' },
+    ]);
+});
+
+test('two answers with the same words in another order are a warning', () => {
+    const swapped = question({
+        format: 'standard',
+        options: { a: 'Fewer pictures and more texts', b: 'More pictures and fewer texts', c: 'A wait of fixed length', e: 'A call to the network' },
+    });
+
+    assert.deepEqual(shortFormReasons(swapped, BUDGETS), [
+        { level: 'warning', text: 'a/b have the same words in another order ("Fewer pictures and more texts" / "More pictures and fewer texts")' },
     ]);
 });
 
