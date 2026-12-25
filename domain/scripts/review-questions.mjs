@@ -49,11 +49,12 @@ async function placesWithError(questions) {
 
 /**
 Writes the blind form of the questions of one file. The name of the folder holds the version of the
-brief and a hash of the words, so the same batch always gets the same folder.
+brief and a hash of the words, so the same batch always gets the same folder. It does not hold the name of
+the file, because a blind reviewer sees the path and must not see the tier. blind.json names the file.
 */
 function prepare(root, file, questions) {
     const digest = hash('sha256', JSON.stringify(questions.map(one => wordsOf(one.raw))), 'hex').slice(0, 8);
-    const folder = path.join(root, questions[0].bank, `${path.basename(file, '.ts')}-${PROMPT_VERSION.replace('reviewer-', '')}-${digest}`);
+    const folder = path.join(root, questions[0].bank, `batch-${PROMPT_VERSION.replace('reviewer-', '')}-${digest}`);
     const positions = questions.map(one => one.index);
     // The script writes this file last, so a run that stopped between the two files starts again.
     if (!existsSync(path.join(folder, 'key.json'))) {
