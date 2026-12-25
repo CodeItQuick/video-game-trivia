@@ -3,7 +3,7 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { setupReasons } from '../../../.claude/skills/sharpening-quiz-questions/scripts/word-budgets.mjs';
 import { readBankFile } from '../../scripts/read-bank.mjs';
-import { DRAFT, questionOfReview, REVIEWS, reviewWithPresentBrief } from './present-review.mjs';
+import { changeJson, DRAFT, questionOfReview, REVIEWS, reviewWithPresentBrief } from './present-review.mjs';
 import { Repository } from './repository.mjs';
 
 const COMMAND = path.join(import.meta.dirname, '../../scripts/check-reviews.mjs');
@@ -96,13 +96,25 @@ describe('node domain/scripts/check-reviews.mjs', { timeout: 60_000 }, () => {
         expect(status).toBe(1);
     });
 
-    it('exits 1 for a new question that a review rejected', () => {
+    it('exits 1 for a new question that a present review rejected', () => {
+        const flag = { aspect: 'population', standing: 'wider', explanation: 'Only one model.', suggestedFix: 'Name the model.' };
+        changeJson(path.join(review, 'scope/scope-results.json'), record => ({ ...record, results: record.results.map(one => ({ ...one, passes: false, flags: [flag] })) }));
+        reviewWithPresentBrief(review);
+        repository.writeBank([old, approved], BANK);
+
+        const { status, stdout } = check();
+
+        expect(stdout).toContain('QQ036 llm-apis-questions/senior.ts #2: The review asks for a revision.');
+        expect(status).toBe(1);
+    });
+
+    it('asks for a new review of a new question that an older brief rejected', () => {
         cpSync(path.join(REVIEWS, 'senior-90'), path.join(path.dirname(review), 'original'), { recursive: true });
         repository.writeBank([old, questionOfReview(path.join(REVIEWS, 'senior-90'))], BANK);
 
         const { status, stdout } = check();
 
-        expect(stdout).toContain('QQ036 llm-apis-questions/senior.ts #2: The review asks for a replacement.');
+        expect(stdout).toContain('QQ035 llm-apis-questions/senior.ts #2: reviewer-brief-7 and rubric-1 rejected it, and a changed question needs reviewer-brief-8 and rubric-2');
         expect(status).toBe(1);
     });
 
