@@ -76,9 +76,9 @@ describe('findingsOf', () => {
     });
 
     it('prints the file of a problem that has no question key', () => {
-        const [first] = findingsText(findingsOf([{ check: 'objectives', exitCode: 1, output: 'docs/learning-objectives/x.json: has no objective\n' }])).split('\n');
+        const text = findingsText(findingsOf([{ check: 'objectives', exitCode: 1, output: 'docs/learning-objectives/x.json: has no objective\n' }]));
 
-        expect(first).toBe('docs/learning-objectives/x.json');
+        expect(text).toMatch(/^docs\/learning-objectives\/x\.json\n {2}objective-schema: has no objective\n/);
     });
 
     it('reads no finding from a check that passed', () => {

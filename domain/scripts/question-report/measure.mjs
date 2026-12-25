@@ -15,18 +15,23 @@ const { settings } = JSON.parse(readFileSync(path.join(import.meta.dirname, '../
 const countBy = (all, nameOf) => Object.fromEntries([...Map.groupBy(all, one => nameOf(one))].map(([name, own]) => [name, own.length]).toSorted(([one], [two]) => one.localeCompare(two)));
 const sum = (all, valueOf) => all.reduce((total, one) => total + valueOf(one), 0);
 
-const isPast = (reasons, question) => reasons(question, budgets).some(one => one.pastLimit);
-const isLong = question => [setupReasons, totalReasons, answerReasons].some(reasons => isPast(reasons, question));
+const LIMITS = { setup: setupReasons, total: totalReasons, answer: answerReasons };
+
+/**
+The limits of word-budgets.json that a question passes: `setup`, `total` and `answer`.
+*/
+export const limitsPassed = question => Object.keys(LIMITS).filter(name => LIMITS[name](question, budgets).some(one => one.pastLimit));
+
+export const hasWrittenReason = question => exceptionFor(question.file, question, budgets) !== undefined;
 
 /**
 The questions past a limit of word-budgets.json, and how many of them have a written reason.
 */
 function longOf(questions) {
+    const long = questions.map(question => ({ question, passed: limitsPassed(question) })).filter(one => one.passed.length > 0);
     return {
-        setup: questions.filter(one => isPast(setupReasons, one)).length,
-        total: questions.filter(one => isPast(totalReasons, one)).length,
-        answer: questions.filter(one => isPast(answerReasons, one)).length,
-        withReason: questions.filter(one => isLong(one) && exceptionFor(one.file, one, budgets) !== undefined).length,
+        ...Object.fromEntries(Object.keys(LIMITS).map(name => [name, long.filter(one => one.passed.includes(name)).length])),
+        withReason: long.filter(one => hasWrittenReason(one.question)).length,
     };
 }
 
@@ -112,6 +117,14 @@ export function dimensionsOf(rows) {
 
 const range = ({ targetMin, targetMax }) => `${targetMin} to ${targetMax}`;
 const mean = (part, whole) => whole ? Number((part / whole).toFixed(1)) : undefined;
+
+/**
+The reading grade of the setup and the question, with no technical term, or undefined for a question with no other word.
+*/
+export function gradeOfQuestion(question) {
+    const counts = plainCounts(question, settings);
+    return counts.words ? mean(gradeOf(counts), 1) : undefined;
+}
 
 /**
 The reading effort of a measure: each value of E106 with its target. A measure with no such counts, such
