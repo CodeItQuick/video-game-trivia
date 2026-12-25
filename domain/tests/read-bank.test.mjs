@@ -27,6 +27,23 @@ describe('readBankText', () => {
         });
     });
 
+    // QUIZ-1344. A line of code can start with `export const`, because its line of the bank starts with a quote.
+    it('reads a setup with a block that is a list of lines', () => {
+        const text = `const questions = [{
+            setup: [
+                'The module says:',
+                '\`\`\`javascript',
+                'export const retries = 3;',
+                '\`\`\`',
+            ].join('\\n'),
+            question: 'Which?', ${answers} }];
+        export default questions;`;
+
+        const read = readBankText(text);
+
+        expect(read.questions[0].setup).toBe('The module says:\n```javascript\nexport const retries = 3;\n```');
+    });
+
     it('reads a list with a type, a type import and a byte order mark', () => {
         const text = `\u{FEFF}import type { Raw } from './raw.js';\nconst questions: Raw[] = [{ question: 'Which?', ${answers} }];\nexport default questions;`;
 

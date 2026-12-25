@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Fails the domain build when a bank breaks an id rule of ADR 0006 (QUIZ-1262)
 // or holds an intent that is not valid (QUIZ-1207), such as one that names a claim
-// that is not in the ledger (rule QQ029, QUIZ-1225).
+// that is not in the ledger (rule QQ029, QUIZ-1225). It also fails a block of a setup that the app
+// cannot show, and a JavaScript, TypeScript or JSON block that does not parse (QUIZ-1344).
 //
 // With `--since <git ref>` it also runs rules QQ027 and QQ028: a bank question that is new
 // or changed since the branch left that ref must state a learning objective,
@@ -21,6 +22,7 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { changedWithoutDepth, changedWithoutObjective, changedWithoutRationale, idProblems, intentProblems, keyOf, type BankFile } from './checks/question-check.js';
 import { mergeBase, questionsAt } from './bank-history.mjs';
+import { setupProblems } from './checks/setup-check.js';
 import { explanationProblems, explanationStatuses } from './checks/explanation-check.js';
 import { questionsOf, questionsOfText } from './load-bank.js';
 import { BANKS_FOLDER } from './read-bank.mjs';
@@ -82,7 +84,7 @@ for (const folder of folders) {
         .filter(name => name.endsWith('.ts'))
         .map(name => ({ file: `${folder}/${name}`, questions: questionsOf(path.join(SRC, folder, name)) }));
     questionCount += files.reduce((sum, one) => sum + one.questions.length, 0);
-    problems.push(...idProblems(files), ...intentProblems(files, claimGradesOf(folder)));
+    problems.push(...idProblems(files), ...intentProblems(files, claimGradesOf(folder)), ...setupProblems(files));
     if (!since) {continue;}
     for (const one of files) {
         if (one.questions.length === 0) {continue;}
