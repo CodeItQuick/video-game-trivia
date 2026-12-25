@@ -1,0 +1,192 @@
+{
+    "configuration": {
+        "QQ001": {
+            "severity": "Error",
+            "category": "one-defensible-answer",
+            "settings": "7a3890529600"
+        },
+        "QQ002": {
+            "severity": "Error",
+            "category": "one-defensible-answer",
+            "settings": "63141d6d9f7b"
+        },
+        "QQ003": {
+            "severity": "Error",
+            "category": "comprehension",
+            "settings": "63141d6d9f7b"
+        },
+        "QQ004": {
+            "severity": "Warning",
+            "category": "comprehension",
+            "settings": "63141d6d9f7b"
+        },
+        "QQ005": {
+            "severity": "Warning",
+            "category": "guess-resistance",
+            "settings": "7f2e01152421"
+        },
+        "QQ006": {
+            "severity": "Warning",
+            "category": "guess-resistance",
+            "settings": "7f2e01152421"
+        },
+        "QQ007": {
+            "severity": "Warning",
+            "category": "guess-resistance",
+            "settings": "7f2e01152421"
+        },
+        "QQ008": {
+            "severity": "Warning",
+            "category": "guess-resistance",
+            "settings": "beda9ae89836"
+        },
+        "QQ009": {
+            "severity": "Warning",
+            "category": "guess-resistance",
+            "settings": "4cf2a2863519"
+        },
+        "QQ010": {
+            "severity": "Warning",
+            "category": "comprehension",
+            "settings": "fdc15c3ca89c"
+        },
+        "QQ012": {
+            "severity": "Review",
+            "category": "sufficient-information",
+            "settings": "416d1063b41c"
+        },
+        "QQ013": {
+            "severity": "Warning",
+            "category": "comprehension",
+            "settings": "fdc15c3ca89c"
+        },
+        "QQ015": {
+            "severity": "Warning",
+            "category": "comprehension",
+            "settings": "fdc15c3ca89c"
+        },
+        "QQ016": {
+            "severity": "Warning",
+            "category": "brevity",
+            "settings": "fdc15c3ca89c"
+        },
+        "QQ017": {
+            "severity": "Review",
+            "category": "comprehension",
+            "settings": "fdc15c3ca89c"
+        },
+        "QQ020": {
+            "severity": "Review",
+            "category": "sufficient-information",
+            "settings": "416d1063b41c"
+        },
+        "QQ022": {
+            "severity": "Review",
+            "category": "brevity",
+            "settings": "416d1063b41c"
+        },
+        "QQ023": {
+            "severity": "Review",
+            "category": "factual-correctness",
+            "settings": "416d1063b41c"
+        },
+        "QQ024": {
+            "severity": "Review",
+            "category": "consistent-style",
+            "settings": "416d1063b41c"
+        },
+        "QQ025": {
+            "severity": "Error",
+            "category": "one-defensible-answer",
+            "settings": "2f076bea83d2"
+        },
+        "QQ026": {
+            "severity": "Review",
+            "category": "sufficient-information",
+            "settings": "416d1063b41c"
+        },
+        "QQ032": {
+            "severity": "Warning",
+            "category": "comprehension",
+            "settings": "7a3890529600"
+        },
+        "QQ033": {
+            "severity": "Warning",
+            "category": "factual-correctness",
+            "settings": "3b349ecde54f"
+        }
+    },
+    "flags": {
+        "domain/src/vibe-coding-questions/staff.ts#27": [
+            "QQ016"
+        ],
+        "domain/src/vibe-coding-questions/mid.ts#14": [
+            "QQ016"
+        ],
+        "domain/src/vibe-coding-questions/mid.ts#41": [
+            "QQ016"
+        ],
+        "domain/src/vibe-coding-questions/staff.ts#91": [
+            "QQ016"
+        ],
+        "domain/src/concurrency-questions/systems-engineer.ts#33": [
+            "QQ016"
+        ],
+        "domain/src/llm-evaluation-questions/mid.ts#42": [
+            "QQ016"
+        ],
+        "domain/src/vibe-coding-questions/senior.ts#16": [
+            "QQ016"
+        ],
+        "domain/src/vibe-coding-questions/senior.ts#66": [
+            "QQ016"
+        ],
+        "domain/src/dev-questions/mid-level-developer.ts#96": [
+            "QQ007"
+        ],
+        "domain/src/llm-evaluation-questions/senior.ts#58": [
+            "QQ012",
+            "QQ016"
+        ],
+        "domain/src/vibe-coding-questions/staff.ts#59": [
+            "QQ016"
+        ],
+        "domain/src/dev-questions/mid-level-developer.ts#23": [
+            "QQ007"
+        ],
+        "domain/src/vibe-coding-questions/mid.ts#46": [
+            "QQ016"
+        ],
+        "domain/src/vibe-coding-questions/senior.ts#50": [
+            "QQ016"
+        ],
+        "domain/src/vibe-coding-questions/staff.ts#67": [
+            "QQ016"
+        ],
+        "domain/src/vibe-coding-questions/mid.ts#62": [
+            "QQ016"
+        ],
+        "domain/src/agent-specs-questions/mid.ts#54": [
+            "QQ010"
+        ],
+        "domain/src/vibe-coding-questions/senior.ts#98": [
+            "QQ016"
+        ],
+        "domain/src/vibe-coding-questions/junior.ts#36": [
+            "QQ016"
+        ],
+        "domain/src/agent-specs-questions/mid.ts#69": [
+            "QQ009"
+        ],
+        "domain/src/concurrency-questions/principal-systems-engineer.ts#70": [
+            "QQ009"
+        ],
+        "domain/src/vibe-coding-questions/staff.ts#35": [
+            "QQ016"
+        ],
+        "domain/src/vibe-coding-questions/senior.ts#82": [
+            "QQ016"
+        ]
+    },
+    "uncorrected": {}
+}
