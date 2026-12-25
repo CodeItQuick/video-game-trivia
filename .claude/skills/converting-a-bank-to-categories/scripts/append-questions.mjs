@@ -4,11 +4,11 @@
 //
 //   node append-questions.mjs <bank-dir> <ledger.md> <batch.json> [--apply]
 //
-// batch.json is an array of { file, claim, distractor?, question }, where `file`
+// batch.json is an array of { file, claim?, distractor?, question }, where `file`
 // is the tier file name, `claim` the ledger id it keys, `distractor` an optional
 // folklore id one wrong answer encodes,
-// and `question` is a RawQuestion object (setup?, question, a, b, c, e, mmr,
-// tags, explanation?). Every stem is checked against every bank under
+// and `question` is a RawQuestion object, which is written with all its fields. A
+// question with no claim gets no reference. Every stem is checked against every bank under
 // domain/src before anything is written, and one collision refuses the whole
 // batch: generate-citations.mjs keys the citations file by stem text, so a
 // shared stem makes a citation ambiguous (QUIZ-247). Appending, never
@@ -21,7 +21,8 @@ import { join, basename, resolve } from 'node:path';
 
 const STEM = /question:\s*'((?:[^'\\]|\\.)*)'/g;
 const unescape = s => s.replace(/\\'/g, "'").replace(/\\"/g, '"');
-const escape = s => s.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+// JSON escapes a backslash and a line break as a JavaScript string does. Only the quotes differ.
+const quoted = s => `'${JSON.stringify(s).slice(1, -1).replaceAll('\\"', '"').replaceAll("'", "\\'")}'`;
 
 function allStems(questionsRoot) {
     const owners = new Map();
@@ -34,18 +35,19 @@ function allStems(questionsRoot) {
     return owners;
 }
 
-function renderQuestion(q) {
-    const lines = ['    {'];
-    if (q.setup) lines.push(`        setup: '${escape(q.setup)}',`);
-    lines.push(`        question: '${escape(q.question)}',`);
-    for (const k of ['a', 'b', 'c', 'e']) lines.push(`        ${k}: '${escape(q[k])}',`);
-    lines.push(`        mmr: ${q.mmr},`);
-    lines.push(`        tags: [${q.tags.map(t => `'${escape(t)}'`).join(', ')}],`);
-    if (q.explanation) lines.push(`        explanation: '${escape(q.explanation)}'`);
-    else lines[lines.length - 1] = lines[lines.length - 1].replace(/,$/, '');
-    lines.push('    },');
-    return lines.join('\n');
+/** The source text of a value of a bank. A list of texts stays on one line. */
+function render(value, indent) {
+    if (typeof value === 'string') return quoted(value);
+    if (typeof value !== 'object' || value === null) return String(value);
+    if (Array.isArray(value) && value.every(one => typeof one === 'string')) return `[${value.map(quoted).join(', ')}]`;
+    const inner = `${indent}    `;
+    const [open, close, entries] = Array.isArray(value)
+        ? ['[', ']', value.map(one => render(one, inner))]
+        : ['{', '}', Object.entries(value).filter(([, one]) => one !== undefined).map(([key, one]) => `${key}: ${render(one, inner)}`)];
+    return [open, ...entries.map(entry => `${inner}${entry},`), `${indent}${close}`].join('\n');
 }
+
+const renderQuestion = question => `    ${render(question, '    ')},`;
 
 function addReference(ledgerText, claimId, ref) {
     const nl = ledgerText.includes('\r\n') ? '\r\n' : '\n';
@@ -110,9 +112,9 @@ function main(argv) {
         for (const entry of entries) {
             index += 1;
             const ref = `${basename(file)}#${index}:key`;
-            ledger = addReference(ledger, entry.claim, ref);
+            if (entry.claim) ledger = addReference(ledger, entry.claim, ref);
             if (entry.distractor) ledger = addReference(ledger, entry.distractor, `${basename(file)}#${index}:distractor`);
-            report.push(`${ref} -> ${entry.claim}${entry.distractor ? ` (distractor ${entry.distractor})` : ''}`);
+            report.push(`${ref} -> ${entry.claim ?? 'no claim'}${entry.distractor ? ` (distractor ${entry.distractor})` : ''}`);
         }
         if (apply) writeFileSync(path, src);
     }
