@@ -2812,7 +2812,10 @@ one-sentence setups. A player reads six centered headline lines, and can miss th
 ---
 
 ### QUIZ-1337 · The scripts that build a bank file from drafts are not in the repository
-**Type:** Tech Debt | **Priority:** P2
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-25. In `domain/`, `npm run drafts-to-bank -- <bank file> <drafts> [--apply]` writes the drafts into the bank, the ledger and
+the mapping, and never moves a question. `npm run claims-without-question -- <area>` lists the lesson claims that no question uses, and the
+lessons with fewer than five keyed questions. Both have tests, and `docs/question-quality/remediation.md` names both.
 **Discovered by:** QUIZ-1333 on 2026-12-25. Its helper scripts were in a temporary folder: one puts the draft files into the bank, the ledger and
 the mapping, and one lists the lesson claims that no question uses. The next bank of QUIZ-1294 to QUIZ-1321 needs both. Without the second
 one, the domain build failed three times with "unknown claim" after the reviews were finished.
@@ -3165,4 +3168,4 @@ The cost: a red domain suite that no change caused, which reads as a regression.
 | QUIZ-1252 | A repeated answer counts again, and an answer that is no number is wrong | E2 Tech Debt | P2 | No |
 | QUIZ-1253 | A mistake from before the history disappears when its question is reworded | E2 Tech Debt | P3 | No |
 | QUIZ-1336 | A long setup hides the question on the screen | E2 Tech Debt | P1 | Yes |
-| QUIZ-1337 | The scripts that build a bank file from drafts are not in the repository | E2 Tech Debt | P2 | No |
+| QUIZ-1337 | The scripts that build a bank file from drafts are not in the repository | E2 Tech Debt | P2 | Yes |

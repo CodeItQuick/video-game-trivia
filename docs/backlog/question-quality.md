@@ -584,18 +584,18 @@ version, so that the fixtures run one time and not two.
 **Discovered by:** the new junior bank of QUIZ-1333 on 2026-12-25. `assessment-types.md` asks for a claim only when an
 `evidence-interpretation` question shows a published study. QQ029 in `domain/scripts/checks/question-check.ts`
 asks for one from each question of that type. Eight questions interpret a log or a test in their setup, with
-no study. They got another type to pass the rule. The review of the objectives then said that the type of three of them,
-`junior.ts#22`, `junior.ts#91` and `mid.ts#87`, does not fit.
+no study. They got another type to pass the rule. The review of the objectives then said that the type of four questions,
+`junior.ts#22`, `junior.ts#91`, `mid.ts#54` and `mid.ts#87`, does not fit.
 
 **Progress on 2026-12-25:** QQ029 accepts an `evidence-interpretation` question with no claim, and two tests hold both cases (`abce02b7`).
-**Open:** the types of the three questions. E106 rewrites these files, so correct a type there, or here if E106 stops.
+**Open:** the types of the four questions. E106 rewrites these files, so correct a type there, or here if E106 stops.
 
 **Value alone:** an author gives the type that the player needs, and not the type that the rule accepts.
 
 **Acceptance Criteria:**
 - QQ029 accepts an `evidence-interpretation` question with no claim. It still asks for one from `research-calibration`
 - A test holds both cases
-- `junior.ts#22`, `junior.ts#91` and `mid.ts#87` of the Vibe Coding bank have the type `evidence-interpretation` again, with a new review of the objective
+- `junior.ts#22`, `junior.ts#91`, `mid.ts#54` and `mid.ts#87` of the Vibe Coding bank have the type `evidence-interpretation` again, with a new review of the objective
 
 ### QUIZ-1351 · Correct the minor findings of the E105 review
 **Type:** Bug | **Priority:** P2
@@ -608,9 +608,13 @@ Some of them change a file that an E106 story changes too. Correct those in that
 |---|---|
 | G2, E5, F2, F3, H4 | Done in QUIZ-1342 on 2026-12-25 |
 | B1, B2, B3 | Done in QUIZ-1342 on 2026-12-25 |
-| H2, H3, H5 | In QUIZ-1346, which changes `questions:check` |
+| H2, H3, H5 | Done in QUIZ-1346 on 2026-12-25 |
 | C1, D5, E3 | Before QUIZ-1347, which needs the baseline, two versions of one key and one rule for a `limits` claim |
 | A1, A2, C2, C4, D3, D4, E1, E2, E4, F1, F6, G3, G4, H6 | At any time |
+
+**Progress on 2026-12-25:** each finding of the table is corrected, except E3. The note names the commit of each one.
+Of the 21 findings that no refuter tested, 6 are corrected and 3 are dropped. 12 stay open with a reason, and 3 of those are not reproduced yet.
+**Open:** the user picks the rule for E3.
 
 **Value alone:** the tools and the pages of E105 say and do the same thing.
 
@@ -618,6 +622,26 @@ Some of them change a file that an E106 story changes too. Correct those in that
 - Each open finding of the note has a correction with a test, or a reason why it stays. The note names the commit
 - The user picks the rule for E3: a `limits` claim can be behind a key, or it cannot
 - Someone reproduces each finding of the part "Minor findings that no refuter tested" first, and then corrects or drops it
+
+### QUIZ-1354 · The shares of the wrong answers are too low when a question has two versions
+**Type:** Bug | **Priority:** P2
+**Discovered by:** QUIZ-1351 on 2026-12-25. `distractorsOf` in `domain/src/question-metrics.ts` drops an old wrong answer whose words changed, and it
+still counts the old correct answers. The share of each present wrong answer is then too low. No shipped question has two versions of one key.
+QUIZ-1347 can make the first ones.
+**Value alone:** the report shows which wrong answer attracts players, also after an edit of the words.
+**Acceptance Criteria:**
+- The shares use only answers that the player gave to the present choices
+- A test holds a question with an old and a new wrong answer under one key
+
+### QUIZ-1355 · Two bank scripts fail on an unknown claim and on a backslash
+**Type:** Bug | **Priority:** P3
+**Discovered by:** QUIZ-1337 on 2026-12-25. `append-questions.mjs --apply` writes the first bank files before it finds an unknown claim in a later one, so
+the bank and the ledger do not agree after the error. `stemsOf` in `generate-citations.mjs` does not decode a backslash, so a question with one
+loses its citation. No present question has a backslash.
+**Value alone:** a failed command changes no file, and each keyed question shows its citation.
+**Acceptance Criteria:**
+- `append-questions.mjs --apply` with an unknown claim writes no file, and a test holds it
+- A question with a backslash keeps its citation, and a test holds it
 
 ---
 
@@ -4385,9 +4409,13 @@ or "ask an expert".
 - The `interface-review` skill ran on the change
 
 ### QUIZ-1346 · Rank and gate questions by reading effort and technical depth
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-1338, QUIZ-1340, QUIZ-1342
 **Covers:** 12.1, 12.4 to 12.6, 12.9, 13.1 to 13.4, 14.9, 14.10
+**Shipped:** 2026-12-25. `rank-questions.mjs` has eight levels, and a high reading effort with a low depth comes before a cosmetic defect. `--json` gives one record for
+each question, and `null` is a value that nobody measured. A finding is blocking or advisory. `questions:check -- --changed` prints the advice, and
+`questions:report` shows the shares of each bank. It also corrects H2, H3 and H5 of the E105 review. No question has a depth value yet, so the
+order changes only after QUIZ-1347.
 **Discovered by:** the user on 2026-12-25. `rank-questions.mjs` orders a bank by its defects, and it does not know length or depth.
 
 **Value alone:** a maintainer gets the list of questions to rewrite first, and the questions to leave alone.
@@ -4651,7 +4679,7 @@ to correct.
 | QUIZ-1343 | Find a key that is only the careful or the generic advice | E106 Reduce Reading Effort and Increase Technical Depth | P2 | Yes |
 | QUIZ-1344 | Show code and logs in a question | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
 | QUIZ-1345 | Show a table or an ordered list in a question | E106 Reduce Reading Effort and Increase Technical Depth | P2 | No |
-| QUIZ-1346 | Rank and gate questions by reading effort and technical depth | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
+| QUIZ-1346 | Rank and gate questions by reading effort and technical depth | E106 Reduce Reading Effort and Increase Technical Depth | P1 | Yes |
 | QUIZ-1347 | Rewrite one Vibe Coding file as the pilot | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
 | QUIZ-1348 | Let developers judge the rewritten questions | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
 | QUIZ-1349 | Decide on the other files and the other banks | E106 Reduce Reading Effort and Increase Technical Depth | P1 | No |
@@ -4659,3 +4687,5 @@ to correct.
 | QUIZ-1351 | Correct the minor findings of the E105 review | E101 Question Quality Regression Suite | P2 | No |
 | QUIZ-1352 | Stop two rules that flag correct text in the effort group | E106 Reduce Reading Effort and Increase Technical Depth | P3 | Yes |
 | QUIZ-1353 | Reword the 52 keys that a semicolon shows | E106 Reduce Reading Effort and Increase Technical Depth | P2 | No |
+| QUIZ-1354 | The shares of the wrong answers are too low when a question has two versions | E101 Question Quality Regression Suite | P2 | No |
+| QUIZ-1355 | Two bank scripts fail on an unknown claim and on a backslash | E101 Question Quality Regression Suite | P3 | No |
