@@ -188,15 +188,14 @@ reviews, and it changes no bank file. It exits 0 for each ranking.
 | `critical` | A review confirmed another critical defect, such as two defensible answers, or a rule finds an Error of that kind |
 | `defect` | A rule gives a Warning, a review did not keep the question, or a player reported it |
 | `cosmetic` | Only the brevity or the style is wrong |
-| `keep` | No rule and no review found a defect. The ranking leaves it out |
 
 Inside a level, the order is: the player reports, the first role test, the displays, then the number of
 defects. The first role test is the easy tier of the track that `/` opens. A Review severity asks a reader and
-breaks no rule, so it gives no level. `keep` does not mean that a review approved the question.
+breaks no rule, so it gives no level.
 
 ### The reading effort and the technical depth
 
-QUIZ-1346 added the reading effort and the depth to the ranking. **The row `keep` below replaces the row of the table above.** The order is
+QUIZ-1346 added the reading effort and the depth to the ranking. The table below has four more levels. The order is
 `factual`, `critical`, `disguised`, `defect`, `shallow`, `cosmetic`, `unproven` and `keep`.
 
 | Level | Meaning |
