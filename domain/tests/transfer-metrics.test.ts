@@ -165,6 +165,21 @@ describe('transferReport on each question', () => {
         }]);
     });
 
+    // Ann is the first player of the history, so her answers come first when the report groups the players.
+    it('gives the wrong answers of the newest wording, whatever the player', () => {
+        const mapping = [
+            { ...MAPPING[4], version: 'xsPUfn9aE1bU' },
+            { ...MAPPING[4], version: 'ubvL6DG2CH4q' },
+        ];
+        const oldWording = wrong(ONE_MINUTE_LATER, { ...RECIPE, playerId: 'bob' });
+        const newWording = wrong(ONE_DAY_LATER, { ...RECIPE, chosenAnswer: 'Ship it now', answerOrder: ['Ship it now', KEY, 'Add a log', 'Ask the author'] });
+
+        const { questions } = transferReport(mapping, { answers: [right(NOON, RECIPE), oldWording, newWording] });
+
+        expect(questions[0]?.answers).toBe(3);
+        expect(questions[0]?.distractors?.map(distractor => distractor.answer)).toEqual(['Ship it now', 'Add a log', 'Ask the author']);
+    });
+
     it('gives no value to a question that nobody answered', () => {
         const { questions } = transferReport(MAPPING.slice(4), { answers: [], displays: [], reports: [] });
         expect(questions[0]).toMatchObject({
