@@ -69,7 +69,7 @@ node domain/scripts/question-coverage.mjs domain/src/vibe-coding-questions --che
 The command exits 0 when the file equals the run. It exits 1 when the file differs, and it names each part that
 differs.
 
-QUIZ-1331 saved the baseline with the catalogue and the first mapped question, so 399 of the 400 questions are unmapped.
+QUIZ-1351 saved the baseline after E105 replaced the bank. Each of the 400 questions has a mapping, and each scenario has a question.
 When the mapping, the catalogue or the bank changes, `--check` exits 1. First read the new report. Then save the
 baseline again:
 
