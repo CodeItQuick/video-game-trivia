@@ -58,6 +58,7 @@ intent: {
 | `distractors` | One entry for each of `a`, `b` and `e`: the misconception, why it is plausible, why it is incorrect, and its claim id or `isInvented: true`. `references/distractor-rules.md`, rule 9, has the fields and an example. |
 | `needsSoftwareKnowledge` | `true` when the player needs the knowledge or the experience of a developer, and then `requiredKnowledge` names it. |
 | `reasoning` | `recall`, `apply`, `analyze` or `evaluate`: the hardest step to the key. `docs/question-quality/difficulty.md` has the rubric of the four levels. |
+| `hasSyntaxErrorOnPurpose` | Optional. `true` when a block of the setup has a syntax error that the question is about. `references/structure-rules.md`, rule 8. |
 | `depthException` | Optional. Why an introductory or nontechnical objective needs only recall or no software knowledge. |
 
 - Valid objective: `'Diagnose a test that fails only after another test as shared state.'`

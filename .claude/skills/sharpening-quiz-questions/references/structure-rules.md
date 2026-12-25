@@ -18,6 +18,7 @@ of `docs/question-quality/precedence.md`.
 5. Clear with the answers hidden
 6. Both sides, the wanted outcome, or the symptoms
 7. Each sentence of a setup adds a fact
+8. Code, a log or a configuration goes in a block
 
 ## 1. The setup gives the circumstances before the question
 
@@ -97,3 +98,41 @@ scenario that adds no fact is decoration.
 Never delete the decisive clue, also when it makes the question easier
 (`drafting-a-puzzle.md`). Do not delete a sentence that gives a fact that the answer needs. The context
 checklist in `context-checklist.md` lists those facts.
+
+## 8. Code, a log or a configuration goes in a block
+
+Use a block when the player must read the thing itself: a line of code, a message of a tool, a
+value of a configuration. A developer reads four lines of a log faster than a paragraph about them.
+Keep prose when one short sentence says the same fact, or when the answer does not depend on the lines.
+
+A setup stays one string. In a bank file, write it as a list of lines, so that a person can read it:
+
+```ts
+setup: [
+    'The export job fails each night. Its log says:',
+    '```log',
+    '02:00:01 ERROR connect ECONNREFUSED 10.0.0.4:5432',
+    '```',
+    'The database restarts at 02:00.',
+].join('\n'),
+```
+
+- Name the language after the first fence: `javascript`, `typescript`, `python`, `java`, `c`, `sql`,
+  `html`, `css`, `bash`, `dockerfile`, `json`, `yaml`, `diff` or `log`. `BLOCK_LABELS` in
+  `domain/src/setup-parts.ts` holds this list.
+- Put a block in the setup only. The question and the answers show no block.
+- Use single quotes for the lines, because the script for the citations reads the source of the file.
+- Keep only the lines that the answer needs, and 12 lines at most. Rule QQ038 warns above that.
+- Keep each line short. A phone shows about 35 characters, and the player scrolls to read the rest.
+- Use real names and real conventions: `orderTotal`, and not `foo`. Use the true format of the tool.
+- Write a message that the tool really prints. If you can, run the tool and copy its output.
+- Tell the player in prose what the block is. Do not also say in prose what its lines say.
+- Do not mark the wrong line, and do not explain it in a comment of the code.
+
+The domain build parses a block of JavaScript, TypeScript or JSON, and fails on a syntax error. Read a block
+of another language yourself, because no check parses it. If the error is the subject of the question, write
+`hasSyntaxErrorOnPurpose: true` in the `intent`. The build then fails if the block has no error.
+
+- Valid: the setup above. The player reads the refused port in the log.
+- Invalid: `setup: 'The log has a line from one second after 02:00 that says that the connection to port 5432 was refused.'`
+- Invalid: a log of 30 lines, with 28 lines that no answer needs.

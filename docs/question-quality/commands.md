@@ -41,7 +41,7 @@ Four checks run at a time. The last lines give the time of each check and of the
 |---|---|
 | `rules` | An Error of the question rules |
 | `guesses` | Never |
-| `questions` | A wrong `id` or `intent`, and QQ027, QQ028, QQ029, QQ031 and QQ037 |
+| `questions` | A wrong `id` or `intent`, a block in a setup that no screen can read or that does not parse, and QQ027, QQ028, QQ029, QQ031 and QQ037 |
 | `changed questions` | QQ034, QQ035 and QQ036. It runs only with `--changed` or `--base` |
 | `objectives` | A learning objective catalogue or a mapping with a problem |
 | `reviewer cases` | The stored run of [the transfer cases](transfer-cases.md) has a new miss, or is of an older brief |
